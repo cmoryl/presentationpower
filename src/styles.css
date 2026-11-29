@@ -1653,3 +1653,12 @@ body:has([data-sjb-shell-masthead]) [data-sjb-trail-masthead] { display: none; }
 .sjb-site-nav--stuck .sjb-site-nav-link { padding-block: 0.5rem; gap: 0.35rem; }
 .sjb-site-nav--stuck .sjb-site-nav-link svg { block-size: 1.15rem; inline-size: 1.15rem; }
 @media (prefers-reduced-motion: reduce) { .sjb-site-nav--stuck .sjb-site-nav-link { transition: none; } }
+
+/* Module-library cards: the design-system Button sizes its own icon with
+   `[&_svg]:size-4`, and that descendant selector also reaches the slide
+   preview inside the card, squashing charts, icons and logos to one small
+   square. Restore the artwork's own attribute sizing inside a preview only;
+   SVGs sized by class or inline style carry no width/height attribute and so
+   keep their own rules. */
+[data-preview-role="module-preview"] svg[width] { width: revert; }
+[data-preview-role="module-preview"] svg[height] { height: revert; }
