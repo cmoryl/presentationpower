@@ -387,8 +387,8 @@ function sanJuanBowlEntry(): EventEntry {
       },
       {
         id: "badges",
-        tools: [],
-        waitingOn: "Bowl-specific name badges and pillars",
+        tools: [{ label: "Badges & credentials", detail: "Working final badge, eleven credential designs and terms, with downloads and live Canva links.", link: { to: "/events/san-juan-bowl/badges" } }],
+        waitingOn: "Bowl-specific pillars",
       },
       { id: "knowledge", tools: [], waitingOn: "Bowl-specific event knowledge" },
     ],
@@ -542,7 +542,7 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
     title: "Signs & print",
     summary: "On-site signs, badges and apparel.",
     tools: [
-      { label: "Attendee badges", detail: "Front and back badge comps for Guest, VIP, Media and Staff.", link: { to: "/events/san-juan-bowl/badges" } },
+      { label: "Attendee badges", detail: "Working final attendee badge, eleven credential designs and terms, with Canva links and downloads.", link: { to: "/events/san-juan-bowl/badges" } },
       { label: "Marketing T-shirts", detail: "Front and back T-shirt comps for staff, fans, VIP and media.", link: { to: "/events/san-juan-bowl/tshirts" } },
     ],
   },

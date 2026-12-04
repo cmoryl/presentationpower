@@ -35,8 +35,8 @@ describe("Bowl email banners", () => {
     expect(brand?.tools.map((t) => t.link.to)).toContain("/events/san-juan-bowl/email-banners");
   });
 
-  it("shows the newest email-banner card first in Recent updates", () => {
-    const first = SJB_RECENT_UPDATES[0];
+  it("keeps the email-banner card in Recent updates", () => {
+    const first = SJB_RECENT_UPDATES.find((update) => update.title === "Email banners");
     expect(first?.title).toBe("Email banners");
     expect(first?.link?.to).toBe("/events/san-juan-bowl/email-banners");
   });

@@ -215,3 +215,6 @@
 
 ## Current email banner refresh
 - [x] Refreshed all twelve current Canva email pages at 800 × 350 with pixel-preserving metadata cleanup. Desktop/mobile gallery, all twelve served-file byte comparisons and a real PNG download verified; four focused tests passed.
+
+## Current Bowl badges refresh
+- [x] Refreshed final badge PNG/JPG and all twelve credential pages (eleven badges plus terms), preserving cleaned Canva pixels. Desktop/mobile gallery, all fourteen served-file byte comparisons and three actual downloads verified; ten focused tests passed. Lanyards retained.
