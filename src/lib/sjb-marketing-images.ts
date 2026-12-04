@@ -4,6 +4,8 @@ import angled from "@/assets/sjb-marketing-images/shutterstock-626425616.jpg.ass
 import goldSmoke from "@/assets/sjb-marketing-images/shutterstock-2088424402.jpg.asset.json";
 import ball from "@/assets/sjb-marketing-images/shutterstock-609512696.jpg.asset.json";
 import blueGold from "@/assets/sjb-marketing-images/shutterstock-2728018009.jpg.asset.json";
+import stadiumOriginal from "@/assets/sjb-marketing-images/stadium-original.png.asset.json";
+import stadiumPrint from "@/assets/sjb-marketing-images/stadium-300dpi.png.asset.json";
 import type { SjbProductionVisual } from "./sjb-production-visuals";
 
 export interface SjbMarketingImage extends SjbProductionVisual {
@@ -29,3 +31,22 @@ export const SJB_MARKETING_IMAGES: readonly SjbMarketingImage[] = [
   download: `shutterstock_${image.stockId}.jpg`,
   source: `Shutterstock ${image.stockId} · ${image.width} × ${image.height} px · Supplied original · Marketing licence confirmed by user`,
 }));
+
+/** Separate supplied campaign background; DPI tagging does not create additional detail. */
+export const SJB_MARKETING_STADIUM = {
+  label: "Stadium · Reusable campaign background",
+  image: stadiumPrint.url,
+  download: "Stadium_300dpi.png",
+  original: stadiumOriginal.url,
+  originalDownload: "Stadium_original.webp",
+  width: 1440,
+  height: 1920,
+  dpi: 300,
+  printWidthInches: 4.8,
+  printHeightInches: 6.4,
+  tier: 3,
+  source: "Supplied stadium artwork · 1440 × 1920 px · 300 DPI PNG · 4.8 × 6.4 in at 300 DPI · Pixels unchanged; not verified venue photography",
+} as const satisfies SjbProductionVisual & {
+  original: string; originalDownload: string; width: number; height: number;
+  dpi: number; printWidthInches: number; printHeightInches: number; tier: 3;
+};

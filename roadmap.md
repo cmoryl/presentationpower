@@ -1,4 +1,8 @@
 # Roadmap
+## Supplied Bowl stadium marketing background
+- [x] Preserve supplied original and add an identical-pixel true PNG tagged 300 DPI, with native 1440 × 1920 dimensions and honest 4.8 × 6.4 in print size.
+- [x] Verified byte-identical original delivery, identical-pixel true PNG with 300 DPI metadata, nine focused tests, signed-out redirect, public-share exclusion and automatic build.
+- [ ] Signed-in gallery check blocked: no matching requester account; temporary test-account creation returns HTTP 500. Downloaded images and private access checked separately.
 ## Supplied Creator Zone test comps and sources
 - [x] Inspected two overview boards and archive: twelve kits with 72 JPGs, 60 PDF-compatible AI files and 60 SVG files; macOS metadata excluded.
 - [x] Add supplied test-comp gallery with sixty individual preview downloads and twelve AI/SVG source packs, preserving originals and current live artwork.

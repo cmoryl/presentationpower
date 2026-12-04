@@ -72,11 +72,11 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     open: ["Sizes are stock sizes, not a vendor spec.", "Prop phrases are placeholder copy.", "Photo plates are concept resolution.", "Eleven existing Canva pages are saved separately as demo references (December 4 snapshot); no installation photography or production approval is implied.", "Six supplied Shutterstock marketing originals added to the designer image area; user confirmed marketing licensing. These source images do not replace live Creator Zone artwork or imply approval of a finished design.", "Twelve supplied Football/Fun test kits added separately with 60 AI and 60 SVG originals in source packs. No live Canva connection, Illustrator fidelity or print approval is certified. Source banner filenames state 33 × 80 in versus the written 33.5 × 80 in brief; confirm with the vendor."],
   },
   {
-    id: "screen-loops", name: "Screen loops", tier: 3, status: "live", updated: "2026-12-03",
+    id: "screen-loops", name: "Screen loops", tier: 3, status: "live", updated: "2026-12-04",
     liveFile: { label: 'Canva · "large screen anamate" and "Side anamated banners" (TransPerfect Canva account; no share link recorded)' },
-    links: [{ label: "Billboard source artwork", url: "/events/san-juan-bowl/billboards" }],
+    links: [{ label: "Billboard source artwork", url: "/events/san-juan-bowl/billboards" }, { label: "Supplied stadium background · Marketing images", url: "#bowl-marketing-images" }],
     specs: ["Large screen 3840 × 960 and side strip 1920 × 70; 12 s seamless at 30 fps, built to run in sync from the Canva designs."],
-    direction: [], open: ["Stadium background photo is low resolution and stays soft."],
+    direction: [], open: ["Supplied stadium campaign background added to Marketing images: 1440 × 1920 px, unchanged original plus an identical-pixel 300 DPI PNG (4.8 × 6.4 in at 300 DPI). DPI metadata does not increase detail; screen-loop placements remain resolution-limited. Existing live screen artwork is unchanged."],
   },
   {
     id: "tagline", name: "Tagline", tier: 3, status: "in progress", updated: "2026-12-02",
