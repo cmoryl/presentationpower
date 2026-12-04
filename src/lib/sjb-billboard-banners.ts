@@ -12,6 +12,13 @@ import p840Es from "@/assets/sjb/sjb-billboard-banner-p840-es.png.asset.json";
 import p840En from "@/assets/sjb/sjb-billboard-banner-p840-en.png.asset.json";
 import p1472Es from "@/assets/sjb/sjb-billboard-banner-p1472-es.png.asset.json";
 import p1472En from "@/assets/sjb/sjb-billboard-banner-p1472-en.png.asset.json";
+import nVs from "@/assets/sjb/sjb-billboard-banner-vs840-en.png.asset.json";
+import nVsTix from "@/assets/sjb/sjb-billboard-banner-vstix840-en.png.asset.json";
+import nGoldTix from "@/assets/sjb/sjb-billboard-banner-goldtix840-en.png.asset.json";
+import nVsField from "@/assets/sjb/sjb-billboard-banner-vsfield840-en.png.asset.json";
+import nFirst from "@/assets/sjb/sjb-billboard-banner-firstever840-en.png.asset.json";
+import nCrouch from "@/assets/sjb/sjb-billboard-banner-crouch840-en.png.asset.json";
+import nHelmetEs from "@/assets/sjb/sjb-billboard-banner-helmet1472-es.png.asset.json";
 
 export interface SjbBillboardBanner {
   id: string;
@@ -41,6 +48,13 @@ export const SJB_BILLBOARD_BANNERS: SjbBillboardBanner[] = [
   { look: "Player in gold", id: "banner-g840-en", lang: "en", w: 840, h: 720, image: g840En.url, download: "san-juan-bowl-billboard-gold-840x720-en.png", edit: P840, alt: altG },
   { look: "Player in gold", id: "banner-g1472-en", lang: "en", w: 1472, h: 1280, image: g1472En.url, download: "san-juan-bowl-billboard-gold-1472x1280-en.png", edit: P1472, alt: altG },
   { look: "Wide player in gold light", id: "banner-w840x400-en", lang: "en", w: 840, h: 400, image: w840En.url, download: "san-juan-bowl-billboard-wide-840x400-en.png", edit: W840, alt: altW },
+  { look: "Team vs team", id: "banner-vs840-en", lang: "en", w: 840, h: 720, image: nVs.url, download: "san-juan-bowl-billboard-team-vs-840x720-en.png", edit: P840, alt: "Digital billboard, English: San Juan Bowl shield over a lit stadium, TEAM vs TEAM placeholders, December 16, 2026, Hiram Bithorn Stadium, San Juan, www.sanjuanbowl.com, CBS Sports Network and Ticketera" },
+  { look: "Buy tickets now", id: "banner-vstix840-en", lang: "en", w: 840, h: 720, image: nVsTix.url, download: "san-juan-bowl-billboard-buy-tickets-840x720-en.png", edit: P840, alt: "Digital billboard, English: Buy tickets now with TEAM vs TEAM placeholders over a lit stadium, December 16, 2026, Hiram Bithorn Stadium, San Juan, www.sanjuanbowl.com" },
+  { look: "Buy tickets now, player in gold", id: "banner-goldtix840-en", lang: "en", w: 840, h: 720, image: nGoldTix.url, download: "san-juan-bowl-billboard-buy-tickets-gold-840x720-en.png", edit: P840, alt: "Digital billboard, English: Buy tickets now beside a player in gold, TEAM vs TEAM placeholders, December 16, 2026, Hiram Bithorn Stadium, San Juan, www.sanjuanbowl.com" },
+  { look: "Team vs team on the field", id: "banner-vsfield840-en", lang: "en", w: 840, h: 720, image: nVsField.url, download: "san-juan-bowl-billboard-team-vs-field-840x720-en.png", edit: P840, alt: "Digital billboard, English: San Juan Bowl shield above TEAM vs TEAM placeholders on a stadium field" },
+  { look: "First-ever, player in gold", id: "banner-first840-en", lang: "en", w: 840, h: 720, image: nFirst.url, download: "san-juan-bowl-billboard-first-ever-gold-840x720-en.png", edit: P840, alt: "Digital billboard, English: The first-ever American college football game in Puerto Rico, player in gold, December 16, 2026, Hiram Bithorn Stadium, San Juan, www.sanjuanbowl.com" },
+  { look: "Crouching player", id: "banner-crouch840-en", lang: "en", w: 840, h: 720, image: nCrouch.url, download: "san-juan-bowl-billboard-crouching-player-840x720-en.png", edit: P840, alt: "Digital billboard, English: San Juan Bowl shield beside a crouching player, December 16, 2026, Hiram Bithorn Stadium, San Juan, www.sanjuanbowl.com, CBS Sports Network and Ticketera" },
+  { look: "Player in dark helmet", id: "banner-helmet1472-es", lang: "es", w: 1472, h: 1280, image: nHelmetEs.url, download: "san-juan-bowl-billboard-dark-helmet-1472x1280-es.png", edit: P1472, alt: "Digital billboard, Spanish: San Juan Bowl shield and CBS Sports Network beside a player in a dark helmet, Hiram Bithorn Stadium, San Juan, 16 de diciembre, 2026, www.sanjuanbowl.com, partner logos" },
   { look: "Catch under the lights", id: "banner-840-en", lang: "en", w: 840, h: 720, image: s840En.url, download: "san-juan-bowl-billboard-840x720-en.png", edit: C840, alt: alt("en") },
   { look: "Catch under the lights", id: "banner-840-es", lang: "es", w: 840, h: 720, image: s840Es.url, download: "san-juan-bowl-billboard-840x720-es.png", edit: C840, alt: alt("es") },
   { look: "Catch under the lights", id: "banner-1472-en", lang: "en", w: 1472, h: 1280, image: s1472En.url, download: "san-juan-bowl-billboard-1472x1280-en.png", edit: C1472, alt: alt("en") },
