@@ -3,6 +3,7 @@ import { SJB_RECENT_CANVA } from "./sjb-recent-canva";
 import { SJB_CREDENTIAL_BADGES } from "./sjb-credential-badges";
 import { SJB_LANYARD_FILES } from "./sjb-lanyards";
 import { SJB_EL_GRAN_COMBO_CANVA } from "./sjb-el-gran-combo";
+import { SJB_FEATHER_FLAGS, SJB_FEATHER_FLAG_ILLUSTRATOR } from "./sjb-feather-flags";
 
 export interface SjbWorkstream {
   id: string;
@@ -101,10 +102,13 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     open: ["Confirm which league logos."],
   },
   {
-    id: "feather-flags", name: "Feather flags", tier: 2, status: "concept", updated: "2026-11-25",
-    liveFile: { label: "Live generic feather-flag template" },
-    specs: ["30 × 132 in generic, with bleed, safe zone and pole sleeve."], direction: [],
-    open: ["Printer's exact size and die line.", "Logo not yet placed."],
+    id: "feather-flags", name: "Feather flags", tier: 2, status: "in progress", updated: "2026-12-04",
+    liveFile: { label: "3_flags.ai · Supplied designer Illustrator file, three artboards", url: SJB_FEATHER_FLAG_ILLUSTRATOR.url },
+    previews: SJB_FEATHER_FLAGS.map((flag) => ({ label: flag.label, url: flag.image })),
+    links: SJB_FEATHER_FLAGS.map((flag, index) => ({ label: `Flag ${index + 1} · Original PDF`, url: flag.pdf })),
+    specs: ["Three supplied designs: gold/full badge, white/wave lettering, navy/wave lettering.", "Each supplied PDF page and Illustrator artboard measures 24.5 × 105.5 in (1764 × 7596 pt); this replaces the earlier generic 30 × 132 in template description."],
+    direction: ["Latest supplied designer files are the baseline; original Illustrator and PDFs remain unchanged. Previews are raster renderings for inspection only."],
+    open: ["Confirm printer's exact die line, finished size, bleed, safe zone and pole sleeve; PDF page dimensions alone do not establish these.", "Designer sign-off and vendor print approval are not recorded; no live Canva link was supplied."],
   },
   {
     id: "lanyards", name: "Lanyards", tier: 2, status: "in progress", updated: "2026-11",

@@ -6,6 +6,7 @@ import coachWaves from "@/assets/sjb-bus-wrap-references/coach-wave-layouts.png.
 import coachBoard from "@/assets/sjb-bus-wrap-references/coach-wrap-concept-board.png.asset.json";
 import coachTemplate from "@/assets/sjb-bus-wrap-references/coach-template-layout.png.asset.json";
 import cityBoard from "@/assets/sjb-bus-wrap-references/city-bus-concept-board.png.asset.json";
+import { SJB_FEATHER_FLAGS } from "./sjb-feather-flags";
 
 export interface SjbProductionVisual {
   label: string;
@@ -37,6 +38,7 @@ function canvaVisuals(ids: readonly string[]): SjbProductionVisual[] {
 }
 
 const available: Record<string, SjbProductionVisual[]> = {
+  "feather-flags": [...SJB_FEATHER_FLAGS],
   credentials: SJB_CREDENTIAL_BADGES.map((badge) => ({
     label: badge.label, image: badge.image, download: badge.download,
     source: "Saved credential artwork · December 4 export", sourceUrl: SJB_CREDENTIAL_CANVA_URL,

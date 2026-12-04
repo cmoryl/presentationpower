@@ -545,7 +545,7 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
       { label: "Digital billboards", detail: "English and Spanish artwork, downloads and examples.", link: { to: "/events/san-juan-bowl/billboards" } },
       { label: "Main stage", detail: "Designer live-file location, direction and open vendor requirements.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "main-stage" } },
       { label: "Pennant banners", detail: "Working variations and production requirements.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "pennant-banners" } },
-      { label: "Feather flags", detail: "Concept template; printer die line still required.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "feather-flags" } },
+      { label: "Feather flags", detail: "Three updated designs with previews, original PDFs and Illustrator source; vendor specifications pending.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "feather-flags" } },
       { label: "Bus window wraps", detail: "Designer comps; windows only.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "bus-wraps" } },
       { label: "Screen loops", detail: "Large screen and side-strip working-file references.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "screen-loops" } },
     ],

@@ -7,7 +7,7 @@ import type { SjbProductionVisual } from "@/lib/sjb-production-visuals";
 export interface ProductionVisualsProps {
   visuals: readonly SjbProductionVisual[];
   missing?: string | null;
-  layout?: "standard" | "wide";
+  layout?: "standard" | "wide" | "portrait";
 }
 
 export function ProductionVisuals({ visuals, missing, layout = "standard" }: ProductionVisualsProps) {
@@ -20,10 +20,10 @@ export function ProductionVisuals({ visuals, missing, layout = "standard" }: Pro
   );
   return (
     <>
-      <div className={`mt-4 grid gap-4 ${visuals.length > 1 ? `sm:grid-cols-2 ${layout === "standard" ? "lg:grid-cols-3" : ""}` : ""}`}>
+      <div className={`mt-4 grid gap-4 ${visuals.length > 1 ? `sm:grid-cols-2 ${layout !== "wide" ? "lg:grid-cols-3" : ""}` : ""}`}>
         {visuals.map((visual) => (
           <figure key={visual.image} className="min-w-0">
-            <Button variant="ghost" className={`group relative ${layout === "wide" ? "aspect-[5/2]" : "aspect-[4/3]"} h-auto w-full overflow-hidden rounded-md border border-border bg-muted p-3`} onClick={() => setSelected(visual)} aria-label={`Enlarge ${visual.label}`} title={`Enlarge ${visual.label}`}>
+            <Button variant="ghost" className={`group relative ${layout === "wide" ? "aspect-[5/2]" : layout === "portrait" ? "aspect-[1/2]" : "aspect-[4/3]"} h-auto w-full overflow-hidden rounded-md border border-border bg-muted p-3`} onClick={() => setSelected(visual)} aria-label={`Enlarge ${visual.label}`} title={`Enlarge ${visual.label}`}>
               <img src={visual.image} alt={visual.label} loading="lazy" className="h-full w-full object-contain" />
               <Maximize2 className="absolute right-2 top-2 size-6 rounded bg-background p-1 text-foreground" aria-hidden />
             </Button>

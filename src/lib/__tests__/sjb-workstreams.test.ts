@@ -9,15 +9,16 @@ describe("Bowl design-session governance", () => {
       ["credentials", 2, "live"], ["matchup-tee", 3, "live"], ["main-stage", 2, "in progress"],
       ["pennant-banners", 2, "in progress"], ["creator-zone", 3, "concept"], ["screen-loops", 3, "live"],
       ["tagline", 3, "in progress"], ["bus-wraps", 2, "in progress"], ["flag-football-jerseys", 2, "in progress"],
-      ["feather-flags", 2, "concept"], ["lanyards", 2, "in progress"], ["bowl-icon", 1, "exploratory"],
+      ["feather-flags", 2, "in progress"], ["lanyards", 2, "in progress"], ["bowl-icon", 1, "exploratory"],
     ]);
   });
   it("retains supplied date precision instead of inventing days", () => {
     expect(SJB_WORKSTREAMS.map((w) => w.updated)).toEqual([
-      "2026-12-02", "2026-12-04", "2026-12-03", "2026-12-02", "2026-12-03", "2026-12-03",
-      "2026-12-02", "2026-12-02", "2026-11", "2026-11-25", "2026-11", "2026-10-26",
+      "2026-12-02", "2026-12-04", "2026-12-03", "2026-12-02", "2026-12-03", "2026-12-04",
+      "2026-12-02", "2026-12-02", "2026-11", "2026-12-04", "2026-11", "2026-10-26",
     ]);
-    expect(SJB_WORKSTREAMS.filter((w) => w.liveFile.url).map((w) => w.liveFile.url)).toEqual(["https://canva.link/tr0kxesukzrcnoa"]);
+    expect(SJB_WORKSTREAMS.find((w) => w.id === "credentials")?.liveFile.url).toBe("https://canva.link/tr0kxesukzrcnoa");
+    expect(SJB_WORKSTREAMS.find((w) => w.id === "feather-flags")?.liveFile.url).toMatch(/^\/__l5e\/assets-v1\//);
   });
   it("requires sign-in for the internal register without closing the public Bowl guide", () => {
     expect(requiresSignInPath("/events/san-juan-bowl/production")).toBe(true);

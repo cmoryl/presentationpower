@@ -1,4 +1,7 @@
 # Roadmap
+## Updated Bowl feather flags
+- [x] Inspect all three supplied PDFs and three-artboard Illustrator source; preserve originals and add faithful tall previews, original links and updated signage listing.
+- [x] Verified all four originals byte-identical, three 465 × 2000 previews, measured source dimensions, signed-in enlargement/download, phone fit, signed-out gate, sixteen focused tests and automatic build. Supplied artwork was visually inspected without modification; vendor print approval remains unverified.
 ## Supplied Bowl stadium marketing background
 - [x] Preserve supplied original and add an identical-pixel true PNG tagged 300 DPI, with native 1440 × 1920 dimensions and honest 4.8 × 6.4 in print size.
 - [x] Verified byte-identical original delivery, identical-pixel true PNG with 300 DPI metadata, nine focused tests, signed-out redirect, public-share exclusion and automatic build.
