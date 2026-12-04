@@ -1,4 +1,7 @@
 import { SJB_COLORS } from "./san-juan-bowl";
+import { SJB_RECENT_CANVA } from "./sjb-recent-canva";
+import { SJB_CREDENTIAL_BADGES } from "./sjb-credential-badges";
+import { SJB_LANYARD_FILES } from "./sjb-lanyards";
 
 export interface SjbWorkstream {
   id: string;
@@ -8,6 +11,8 @@ export interface SjbWorkstream {
   /** ISO date, retaining month precision when the design session supplied no day. */
   updated: string;
   liveFile: { label: string; url?: string };
+  previews?: { label: string; url: string }[];
+  links?: { label: string; url: string }[];
   specs: string[];
   direction: string[];
   open: string[];
@@ -20,6 +25,8 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
   {
     id: "credentials", name: "Credentials", tier: 2, status: "live", updated: "2026-12-02",
     liveFile: { label: "SJB-Credential-Cards", url: "https://canva.link/tr0kxesukzrcnoa" },
+    previews: SJB_CREDENTIAL_BADGES.map((badge) => ({ label: badge.label, url: badge.image })),
+    links: [{ label: "Badges and credentials", url: "/events/san-juan-bowl/badges" }],
     specs: ["13 pages, each 4 × 6 in: 10 proposal fronts, Creator/Influencer front, back with mandatory terms, F&B wristbands.", "Zone colours: Field #1B7A3E, Team Area #C8102E, Clubhouse #C2410C, Press Box #6A2C91, Broadcast #1257A8, VIP #FFD500, Service #4B5563."],
     direction: ["One card per page, vector shapes and live editable type, no top holes.", "The Credential Guidelines text is mandatory on the back; wristband terms sit on the back with the access key."],
     open: ["Creator/Influencer pass name, band colour (#0A9396) and zones are proposed, not signed off.", `The credential proposal's navy/yellow/cyan (#0C0F22 / #FFD500 / #00ADE8) differ slightly from the brand master (${masterColours}) — align to master.`],
@@ -33,7 +40,7 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
   },
   {
     id: "main-stage", name: "Main stage", tier: 2, status: "in progress", updated: "2026-12-03",
-    liveFile: { label: "Dropbox · Design Team Folder/SJB/Main Stage - Master Live Project/ (master SVG, 15 per-area files, links, proofs)" },
+    liveFile: { label: "Dropbox · Design Team Folder/SJB/Main Stage - Master Live Project/ (master SVG, 15 per-area files, links, proofs; preview: SJB-Main-Stage-MASTER-Preview.png)" },
     specs: [],
     direction: ["Artwork follows the logo's flat illustration style, not 3D; nothing stretched.", "Outer LED panels mirror about the centre panel's sun and waves; hanging side banners are the pennant banner set; designer adds logos himself."],
     open: ["Pennant variation not chosen.", "Vendor sizes needed.", "Files are sRGB with no PMS/CMYK yet.", "Header, wings and barricade art still follow the concept render's shaded look."],
@@ -48,13 +55,22 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
   {
     id: "creator-zone", name: "Creator Zone (influencer area)", tier: 3, status: "concept", updated: "2026-12-03",
     liveFile: { label: "Canva interactive walls and booth kits" },
+    previews: SJB_RECENT_CANVA.filter((design) => ["DAHcnBwf_mM", "DAHcnGeNFN4"].includes(design.id)).flatMap((design) => design.pages.map((page) => ({ label: `${design.title} · ${page.label}`, url: page.image }))),
+    links: [
+      { label: "Make the Catch · 20 × 8 ft", url: "https://www.canva.com/d/FsJFrRkDWiuuACb" },
+      { label: "It's Good · 20 × 8 ft", url: "https://www.canva.com/d/nH2QzD4DNv7kUFN" },
+      { label: "Player of the Game · 20 × 8 ft", url: "https://www.canva.com/d/I6x3z920uMSniJp" },
+      { label: "Wepa Bubble · 20 × 8 ft", url: "https://www.canva.com/d/IzyPDCw8g9UI4jP" },
+      { label: "Billboard source artwork", url: "/events/san-juan-bowl/billboards" },
+    ],
     specs: ["Interactive walls, 20 × 8 ft: Make the Catch, Measure Up, It's Good, Player of the Game, Wepa Bubble.", "12 booth kits: side banners 33.5 × 80 in, 48 in floor decal, hand props, selfie frame."],
     direction: ["Bad-ass, fast-action football; professional, modern, cinematic; interactive (the guest has a job and a place to stand); bowl marketing included; built from the most recent billboard designs."],
     open: ["Sizes are stock sizes, not a vendor spec.", "Prop phrases are placeholder copy.", "Photo plates are concept resolution."],
   },
   {
     id: "screen-loops", name: "Screen loops", tier: 3, status: "live", updated: "2026-12-03",
-    liveFile: { label: 'Canva · "large screen anamate" and "Side anamated banners"' },
+    liveFile: { label: 'Canva · "large screen anamate" and "Side anamated banners" (TransPerfect Canva account; no share link recorded)' },
+    links: [{ label: "Billboard source artwork", url: "/events/san-juan-bowl/billboards" }],
     specs: ["Large screen 3840 × 960 and side strip 1920 × 70; 12 s seamless at 30 fps, built to run in sync from the Canva designs."],
     direction: [], open: ["Stadium background photo is low resolution and stays soft."],
   },
@@ -88,6 +104,8 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
   {
     id: "lanyards", name: "Lanyards", tier: 2, status: "in progress", updated: "2026-11",
     liveFile: { label: "PMS lanyard working files" },
+    previews: SJB_LANYARD_FILES.preview ? [{ label: "Five lanyard colourways · Supplied template", url: SJB_LANYARD_FILES.preview }] : [],
+    links: [{ label: "Badges and lanyards", url: "/events/san-juan-bowl/badges" }],
     specs: ["Colours specified in PMS using the brand guide's Pantone references."], direction: [], open: [],
   },
   {

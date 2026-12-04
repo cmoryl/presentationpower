@@ -4,6 +4,8 @@ import { SjbShell } from "@/components/events/SjbShare";
 import { SJB_EXPRESSION_TIERS } from "@/lib/san-juan-bowl";
 import { SJB_WORKSTREAMS } from "@/lib/sjb-workstreams";
 import { useSessionUser } from "@/hooks/use-session-user";
+import { SJB_PRODUCTION_PRINT_MATERIALS, SJB_PRODUCTION_VISUALS } from "@/lib/sjb-production-visuals";
+import { ProductionVisuals } from "./ProductionVisuals";
 
 export function ProductionPage() {
   const userId = useSessionUser();
@@ -13,18 +15,24 @@ export function ProductionPage() {
       <main className="mx-auto max-w-6xl px-6 py-10 text-foreground">
         <h1 className="text-3xl font-semibold">Production register</h1>
         <p className="mt-2 text-sm text-muted-foreground">Internal · Designer live files, standing direction and open production items.</p>
+        <nav aria-label="Production sections" className="mt-6 flex flex-wrap gap-2">
+          {SJB_EXPRESSION_TIERS.map((tier) => <Button key={tier.tier} asChild variant="outline" size="sm"><a href={`#production-tier-${tier.tier}`}>Tier {tier.tier} · {tier.name}</a></Button>)}
+          <Button asChild variant="outline" size="sm"><a href="#print-materials">Print Materials</a></Button>
+        </nav>
         {SJB_EXPRESSION_TIERS.map((tier) => (
           <section key={tier.tier} aria-labelledby={`production-tier-${tier.tier}`} className="mt-10">
-            <h2 id={`production-tier-${tier.tier}`} className="border-b border-border pb-3 text-xl font-semibold">Tier {tier.tier} · {tier.name}</h2>
+            <h2 id={`production-tier-${tier.tier}`} className="scroll-mt-48 border-b border-border pb-3 text-xl font-semibold">Tier {tier.tier} · {tier.name}</h2>
             <div className="divide-y divide-border">
               {SJB_WORKSTREAMS.filter((work) => work.tier === tier.tier).map((work) => (
-                <article key={work.id} id={work.id} className="py-6">
+                <article key={work.id} id={work.id} className="scroll-mt-48 py-6">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h3 className="text-lg font-semibold">{work.name}</h3>
                     <p className="text-sm text-muted-foreground"><span className="font-medium text-foreground">{work.status}</span> · <time dateTime={work.updated}>{work.updated}</time></p>
                   </div>
                   <p className="mt-2 break-words text-sm text-muted-foreground">{work.liveFile.label}</p>
                   {work.liveFile.url && <Button asChild variant="outline" size="sm" className="mt-2"><a href={work.liveFile.url} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Open live file</a></Button>}
+                  {work.links?.length ? <div className="mt-3 flex flex-wrap gap-2">{work.links.map((link) => <Button key={link.url} asChild variant="outline" size="sm"><a href={link.url} {...(link.url.startsWith("https://") ? { target: "_blank", rel: "noreferrer" } : {})}><ExternalLink aria-hidden />{link.label}</a></Button>)}</div> : null}
+                  <ProductionVisuals visuals={SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === work.id)?.visuals ?? []} missing={SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === work.id)?.missing ?? null} />
                   <div className="mt-4 grid gap-5 md:grid-cols-3">
                     <WorkItems title="Specifications" items={work.specs} />
                     <WorkItems title="Designer direction" items={work.direction} />
@@ -35,6 +43,19 @@ export function ProductionPage() {
             </div>
           </section>
         ))}
+        <section aria-labelledby="print-materials" className="mt-12 border-t border-border pt-6">
+          <h2 id="print-materials" className="scroll-mt-48 text-2xl font-semibold">Print Materials</h2>
+          <p className="mt-2 text-sm text-muted-foreground">Saved posters, flyers, tabletop pieces and napkins. These PNGs are artwork previews, not press-ready masters; confirm the printer’s specifications in the live source file.</p>
+          {SJB_PRODUCTION_PRINT_MATERIALS.map((material) => (
+            <article key={material.id} className="mt-6 border-b border-border pb-6">
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div><h3 className="text-lg font-semibold">{material.title}</h3><p className="mt-1 text-sm text-muted-foreground">{material.size}</p></div>
+                <Button asChild variant="outline" size="sm"><a href={material.canvaUrl} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Open in Canva</a></Button>
+              </div>
+              <ProductionVisuals visuals={material.visuals} />
+            </article>
+          ))}
+        </section>
       </main>
     </SjbShell>
   );

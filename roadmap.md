@@ -1,4 +1,8 @@
 # Roadmap
+## Bowl production visuals and print materials
+- [x] Add source-labelled artwork previews and enlargement to the production register, retaining nine Preview to follow states for unhosted work.
+- [x] Add Print Materials from the existing poster, flyer, tabletop and napkin files; signed-in desktop/phone, all 30 images, enlargement and no-overflow verified without page errors.
+- [x] Apply optional previews/links fields, four supplied Creator Zone wall links and existing badges/billboards links; keep unhosted files unlinked. Full vitest: 2865 passed, six previously recorded unrelated failures; automatic build OK, manual tsgo prohibited by platform instructions.
 ## Whole-build module and Canva reevaluation
 - [x] Reviewed competing module/edit/save/review/export paths; findings and recommended sequence in .lovable/reviews/module-canva-build-review.md. No app behavior or saved records changed.
 - [x] User confirmed Element-first: new modular work is built and approved in Claude/Element; Canva receives checked editable handoffs only when needed.
@@ -222,5 +226,5 @@
 ## SJB design-session sync
 - [x] Expression tiers and scoped guide rules updated; both venue-date SVGs retain DATE TBC (visible text and desc). No saved SVG generator found; original downloads, packs and PDF unchanged.
 - [x] Twelve typed workstreams and signed-in register/navigation added. Public guide, mobile layout and signed-out redirect verified.
-- [ ] Signed-in production-register verification: blocked because test-account creation returned auth HTTP 500; no substitute or simulated session used.
+- [x] Signed-in production-register verified on December 4 with the requesting preview user's real session; all twelve workstreams render, artwork enlargement and phone layout pass.
 - [x] Standing rules and public-safe matchup baseline note added; no saved brand-kit JSON export script found, so both JSON copies remain unchanged. Full run: 2861 passed, 7 failed; corrected the outdated built-badge availability test and focused rerun passed, leaving six previously recorded unrelated failures. Automatic preview build checks pass; manual tsgo not run under platform instructions.
