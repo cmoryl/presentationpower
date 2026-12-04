@@ -7,6 +7,7 @@ import { SJB_EVENT } from '@/lib/san-juan-bowl';
 import { sjbCanvaSize } from '@/lib/sjb-canva-gallery';
 import { SJB_SOCIAL_STUDIO_COLLECTIONS, SJB_SOCIAL_STUDIO_DESIGNS, sjbSocialStudioSequences, filterSjbSocialStudio, type SjbSocialStudioDesign } from '@/lib/sjb-social-studio';
 import { SjbCampaignAssets } from './SjbCampaignAssets';
+import { SjbRecentCanvaWork } from './SjbRecentCanvaWork';
 import { SJB_CALENDAR_STYLE, SJB_CALENDAR_MARKS } from '@/lib/sjb-calendar-style';
 import coverAll from '@/assets/sjb-card-covers/all.jpg';
 import shieldDark from '@/assets/san-juan-bowl/sjb-logo-dark.svg.asset.json';
@@ -73,6 +74,7 @@ export function SjbSocialStudio() {
         <div><p className="text-sm text-muted-foreground">{SJB_EVENT.name}</p><h1 className="mt-1 text-3xl font-bold">Social designs</h1><p className="mt-2 text-sm text-muted-foreground">Calendar artwork · Live Canva files</p></div>
         <Button asChild variant="outline"><a href="https://www.canva.com/folder/FAHapVESyK8" target="_blank" rel="noreferrer"><ExternalLink />Canva folder</a></Button>
       </header>
+      <SjbRecentCanvaWork area="social" id="bowl-new-ads" title="New social ads" />
       <nav aria-label="Design campaigns" className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
         {[{ id: 'all', name: 'All campaigns', blurb: 'All active social designs' }, ...SJB_SOCIAL_STUDIO_COLLECTIONS].map(c => {
           const active = collectionId === c.id;

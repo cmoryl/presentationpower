@@ -8,6 +8,7 @@ import { SjbApplicationGallery } from "@/components/brand/SjbApplicationGallery"
 import { ConstructionSection, LargeFormatSection } from "@/components/events/SjbDesignerSections";
 import masterKit from "@/assets/sjb/master-logo-kit.zip.asset.json";
 import brandGuide from "@/assets/sjb/brand-guide.pdf.asset.json";
+import { SjbRecentCanvaWork } from "./SjbRecentCanvaWork";
 import { BrandKitPdfExport } from "@/components/brand/BrandKitPdfExport";
 import { SjbLettering } from "@/components/events/SjbLettering";
 import { SjbLanyards } from "@/components/events/SjbLanyards";
@@ -376,6 +377,7 @@ export function SjbBrandKit() {
           <h2 id="sjb-animations-heading" className="text-2xl font-semibold text-foreground">Animations</h2>
           <SjbLogoAnimation />
         </section>
+        <div data-export-ignore="true"><SjbRecentCanvaWork area="print" id="bowl-recent-print" title="New posters, print & event files" /></div>
         <SjbBrandKitBody />
         {/* Designer content (construction + production) lives on this one page. */}
         <section id="bowl-construction"><ConstructionSection /></section>
