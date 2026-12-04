@@ -4,6 +4,7 @@ import { SJB_CREDENTIAL_BADGES } from "./sjb-credential-badges";
 import { SJB_LANYARD_FILES } from "./sjb-lanyards";
 import { SJB_EL_GRAN_COMBO_CANVA } from "./sjb-el-gran-combo";
 import { SJB_FEATHER_FLAGS, SJB_FEATHER_FLAG_ILLUSTRATOR } from "./sjb-feather-flags";
+import { SJB_BUS_WINDOW_SETS, SJB_BUS_WINDOW_PACKAGE } from "./sjb-bus-windows";
 
 export interface SjbWorkstream {
   id: string;
@@ -87,12 +88,13 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     open: ["Spanish version."],
   },
   {
-    id: "bus-wraps", name: "Bus wraps", tier: 2, status: "in progress", updated: "2026-12-02",
-    liveFile: { label: "Designer’s Illustrator comps on the buses 1 & 2 template" },
-    specs: ["Windows only — no body graphics."],
+    id: "bus-wraps", name: "Bus window graphics", tier: 2, status: "in progress", updated: "2026-12-04",
+    liveFile: { label: 'Supplied print package, built December 4 from Chris’s "current bus desin.ai" saved at 15:20; original Illustrator source not included.' },
+    previews: SJB_BUS_WINDOW_SETS.map((set) => ({ label: set.label, url: set.image })),
+    specs: ["Windows only — no body graphics.", "Six buses in three pairs: 181/1070, 179/180 and VH1/VH2. 49 individual panel PDFs, each quantity 2: 98 pieces total.", "Supplied panel PDFs are 1:1 with TrimBox and 1 in bleed per side; layout proofs are 1:10. Package reports FASTSIGNS Guaynabo scope, RGB and outlined type. Confirm bleed with vendor; package colours are reported source values, not new brand masters."],
     direction: ["Waves truly interpreted and continued from the logo, symmetrical each side, never stretched or repeated; TRANSPERFECT ribbon over SAN JUAN BOWL, kept modest in size."],
-    links: [{ label: "Next-year bus wrap references", url: "#bus-wrap-references" }],
-    open: ["Render all bus variations.", "Photoreal city-scene renders.", "Four supplied bus-wrap examples added for possible use next year; separate future references, not a replacement for the windows-only live brief. Full-body wraps, alternate colours and restyled marks need designer review; vehicle templates, production claims and future event details remain unconfirmed."],
+    links: [{ label: "Printer cut list · CSV", url: SJB_BUS_WINDOW_PACKAGE.cutList }, { label: "Package instructions · README", url: SJB_BUS_WINDOW_PACKAGE.readme }, ...SJB_BUS_WINDOW_SETS.map((set) => ({ label: `${set.label} · Layout PDF`, url: set.sourceUrl ?? "" })), { label: "Next-year bus wrap references", url: "#bus-wrap-references" }],
+    open: ["Before release: replace the low-resolution ticketera logo (package reports about 16 ppi) with a vector original; test the white-on-navy QR on printed perforated film (package reports 63–84 ppi).", "Front windshield panels for buses 1–4 are proposed additions, not in the live source. Confirm changed window ordering, omitted second date panels, re-cropped narrow logo panels, rectangular door/window cuts and unmeasured pillar gaps with Chris and the vendor.", "Photoreal installation renders and vendor release approval are not supplied. The three current layout proofs do not establish sign-off.", "Four next-year bus-wrap examples remain separate future references; full-body wraps, alternate colours, restyled marks and future event details remain unconfirmed."],
   },
   {
     id: "flag-football-jerseys", name: "Flag football jerseys", tier: 2, status: "in progress", updated: "2026-11",

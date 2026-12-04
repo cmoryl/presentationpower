@@ -1,4 +1,4 @@
-import { ExternalLink } from "lucide-react";
+import { Download, ExternalLink } from "lucide-react";
 import { useEffect } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { Button } from "@/design-system/element";
@@ -12,6 +12,7 @@ import { SJB_CREATOR_ZONE_DEMOS } from "@/lib/sjb-creator-zone-demos";
 import { MarketingImages } from "./MarketingImages";
 import { CreatorZoneKits } from "./CreatorZoneKits";
 import { ElGranComboMaterials } from "./ElGranComboMaterials";
+import { SJB_BUS_WINDOW_PACKAGE } from "@/lib/sjb-bus-windows";
 
 export function ProductionPage() {
   const userId = useSessionUser();
@@ -52,7 +53,8 @@ export function ProductionPage() {
                   <p className="mt-2 break-words text-sm text-muted-foreground">{work.liveFile.label}</p>
                   {work.liveFile.url && <Button asChild variant="outline" size="sm" className="mt-2"><a href={work.liveFile.url} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Open live file</a></Button>}
                   {work.links?.length ? <div className="mt-3 flex flex-wrap gap-2">{work.links.map((link) => <Button key={link.url} asChild variant="outline" size="sm"><a href={link.url} {...(link.url.startsWith("https://") ? { target: "_blank", rel: "noreferrer" } : {})}><ExternalLink aria-hidden />{link.label}</a></Button>)}</div> : null}
-                  <ProductionVisuals layout={work.id === "feather-flags" ? "portrait" : "standard"} visuals={SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === work.id)?.visuals ?? []} missing={SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === work.id)?.missing ?? null} />
+                  {work.id === "bus-wraps" && <div className="mt-4"><Button asChild variant="outline" size="sm"><a href={SJB_BUS_WINDOW_PACKAGE.url} download={SJB_BUS_WINDOW_PACKAGE.filename}><Download aria-hidden />Download current bus-window package · ZIP</a></Button><p className="mt-2 text-sm text-muted-foreground">This year’s supplied package: three bus-pair layouts, 49 full-size panel PDFs and printer instructions. Originals unchanged; review the open release checks below before printing.</p></div>}
+                  <ProductionVisuals layout={work.id === "feather-flags" ? "portrait" : work.id === "bus-wraps" ? "wide" : "standard"} visuals={SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === work.id)?.visuals ?? []} missing={SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === work.id)?.missing ?? null} />
                   {work.id === "creator-zone" && <CreatorZoneKits />}
                   {work.id === "bus-wraps" && <section id="bus-wrap-references" aria-labelledby="bus-wrap-references-heading" className="mt-8 scroll-mt-48 border-t border-border pt-6">
                     <h4 id="bus-wrap-references-heading" className="text-xl font-semibold">Bus wraps · Next-year references</h4>

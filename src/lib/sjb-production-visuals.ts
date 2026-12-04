@@ -7,6 +7,7 @@ import coachBoard from "@/assets/sjb-bus-wrap-references/coach-wrap-concept-boar
 import coachTemplate from "@/assets/sjb-bus-wrap-references/coach-template-layout.png.asset.json";
 import cityBoard from "@/assets/sjb-bus-wrap-references/city-bus-concept-board.png.asset.json";
 import { SJB_FEATHER_FLAGS } from "./sjb-feather-flags";
+import { SJB_BUS_WINDOW_SETS } from "./sjb-bus-windows";
 
 export interface SjbProductionVisual {
   label: string;
@@ -38,6 +39,7 @@ function canvaVisuals(ids: readonly string[]): SjbProductionVisual[] {
 }
 
 const available: Record<string, SjbProductionVisual[]> = {
+  "bus-wraps": [...SJB_BUS_WINDOW_SETS],
   "feather-flags": [...SJB_FEATHER_FLAGS],
   credentials: SJB_CREDENTIAL_BADGES.map((badge) => ({
     label: badge.label, image: badge.image, download: badge.download,

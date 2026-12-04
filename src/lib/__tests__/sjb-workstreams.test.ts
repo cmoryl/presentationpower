@@ -15,7 +15,7 @@ describe("Bowl design-session governance", () => {
   it("retains supplied date precision instead of inventing days", () => {
     expect(SJB_WORKSTREAMS.map((w) => w.updated)).toEqual([
       "2026-12-02", "2026-12-04", "2026-12-03", "2026-12-02", "2026-12-03", "2026-12-04",
-      "2026-12-02", "2026-12-02", "2026-11", "2026-12-04", "2026-11", "2026-10-26",
+      "2026-12-02", "2026-12-04", "2026-11", "2026-12-04", "2026-11", "2026-10-26",
     ]);
     expect(SJB_WORKSTREAMS.find((w) => w.id === "credentials")?.liveFile.url).toBe("https://canva.link/tr0kxesukzrcnoa");
     expect(SJB_WORKSTREAMS.find((w) => w.id === "feather-flags")?.liveFile.url).toMatch(/^\/__l5e\/assets-v1\//);

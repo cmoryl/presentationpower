@@ -1,4 +1,8 @@
 # Roadmap
+## Current-year Bowl bus-window package
+- [x] Add three supplied layout previews, unchanged complete ZIP, layout PDFs, cut list and README; keep next-year references separate and preserve release warnings.
+- [x] Verified all nine served files byte-identical, 49 panel PDF trim/bleed dimensions and 98 pieces, sixteen focused tests, sign-in redirect, public-share exclusion and automatic build; inspected all three supplied proof images without alteration.
+- [ ] Signed-in gallery/enlargement/download-click and phone checks blocked: requester session unavailable and temporary test-user creation returns HTTP 500. Vendor release approval remains unverified; supplied README warnings stay visible.
 ## Updated Bowl feather flags
 - [x] Inspect all three supplied PDFs and three-artboard Illustrator source; preserve originals and add faithful tall previews, original links and updated signage listing.
 - [x] Verified all four originals byte-identical, three 465 × 2000 previews, measured source dimensions, signed-in enlargement/download, phone fit, signed-out gate, sixteen focused tests and automatic build. Supplied artwork was visually inspected without modification; vendor print approval remains unverified.
