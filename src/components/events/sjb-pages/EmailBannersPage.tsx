@@ -22,7 +22,7 @@ export function EmailBannersPage() {
           <p className="font-mono text-[11px] uppercase tracking-wider text-[#666666]">Approved marketing assets</p>
           <h1 className="mt-1 text-[32px] font-bold leading-tight">Email banners</h1>
           <p className="mt-1 max-w-3xl text-[14px] text-[#666666]">
-            Six approved banners, live in Canva: three artwork looks in English and Spanish, all{" "}
+            {SJB_EMAIL_BANNERS.length} banners, live in Canva, with English and Spanish artwork, all{" "}
             {SJB_EMAIL_BANNER_SIZE.width} × {SJB_EMAIL_BANNER_SIZE.height} px. Each carries the Bowl shield,
             {" "}{SJB_EVENT.venue} · {SJB_EVENT.city.split(",")[0]}, {SJB_EVENT.datesLabel} and
             {" "}WWW.SANJUANBOWL.COM.
@@ -44,7 +44,7 @@ export function EmailBannersPage() {
 
         <section aria-labelledby="bowl-email-banner-list">
           <h2 id="bowl-email-banner-list" className="text-[20px] font-bold">
-            All six banners
+            All {SJB_EMAIL_BANNERS.length} banners
           </h2>
           <ul className="mt-4 grid gap-5 sm:grid-cols-2">
             {SJB_EMAIL_BANNERS.map((b) => (

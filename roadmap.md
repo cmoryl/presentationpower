@@ -212,3 +212,6 @@
 - [x] Multi-page demo pages no longer print "PAGE x / y" in the artwork (cover, headline, details, tickets, grid chips, MP4/PDF/ZIP captures) — verified live: check finds 11 when a number is present, 0 now.
 
 - [x] Set 5 design-asset pages removed: app + share routes and page component deleted, section tab, trail label, share tab, Recent-updates card and Social "View design assets" link gone; `src/lib/sjb-set5-*.ts` registries and `src/assets/sjb-set5-*` artwork pointers kept unreferenced so the artwork stays recoverable.
+
+## Current email banner refresh
+- [x] Refreshed all twelve current Canva email pages at 800 × 350 with pixel-preserving metadata cleanup. Desktop/mobile gallery, all twelve served-file byte comparisons and a real PNG download verified; four focused tests passed.

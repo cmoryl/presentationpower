@@ -9,7 +9,7 @@ import stadiumHome from "@/assets/sjb-stadium/stadium-night-wide-16x9.jpg";
 import { KIT_RELEASES } from "./brand-kit-releases";
 import { selectedBillboardArtwork } from "./sjb-selected-billboards";
 import animationPreview from "@/assets/san-juan-bowl/bowl-logo-animation-preview.jpg.asset.json";
-import emailBanner from "@/assets/sjb/sjb-email-player-en.png.asset.json";
+import emailBanner from "@/assets/sjb/email-dec04-page-01.png.asset.json";
 
 export interface SjbRecentUpdate {
   title: string;
@@ -33,8 +33,8 @@ const bowlKitDate = new Date(`${bowlKit.released}T00:00:00Z`).toLocaleDateString
 export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
   {
     title: "Email banners",
-    detail: "Six approved banners live in Canva — three artwork looks in English and Spanish, 800 × 350, with PNG downloads.",
-    date: "Nov 25, 2026",
+    detail: "Twelve current Canva banners, including new gold-player artwork, with English and Spanish designs and full-size PNG downloads.",
+    date: "Dec 4, 2026",
     image: emailBanner.url,
     link: { to: "/events/san-juan-bowl/email-banners" },
   },
