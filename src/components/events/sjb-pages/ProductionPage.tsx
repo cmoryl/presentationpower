@@ -6,7 +6,7 @@ import { SjbShell } from "@/components/events/SjbShare";
 import { SJB_EXPRESSION_TIERS } from "@/lib/san-juan-bowl";
 import { SJB_WORKSTREAMS } from "@/lib/sjb-workstreams";
 import { useSessionUser } from "@/hooks/use-session-user";
-import { SJB_PRODUCTION_PRINT_MATERIALS, SJB_PRODUCTION_VISUALS } from "@/lib/sjb-production-visuals";
+import { SJB_BUS_WRAP_REFERENCES, SJB_PRODUCTION_PRINT_MATERIALS, SJB_PRODUCTION_VISUALS } from "@/lib/sjb-production-visuals";
 import { ProductionVisuals } from "./ProductionVisuals";
 import { SJB_CREATOR_ZONE_DEMOS } from "@/lib/sjb-creator-zone-demos";
 
@@ -29,6 +29,7 @@ export function ProductionPage() {
           {SJB_EXPRESSION_TIERS.map((tier) => <Button key={tier.tier} asChild variant="outline" size="sm"><a href={`#production-tier-${tier.tier}`}>Tier {tier.tier} · {tier.name}</a></Button>)}
           <Button asChild variant="outline" size="sm"><a href="#print-materials">Print Materials</a></Button>
           <Button asChild variant="outline" size="sm"><a href="#creator-zone-demos">Creator Zone demos</a></Button>
+          <Button asChild variant="outline" size="sm"><a href="#bus-wrap-references">Bus wrap references</a></Button>
         </nav>
         {SJB_EXPRESSION_TIERS.map((tier) => (
           <section key={tier.tier} aria-labelledby={`production-tier-${tier.tier}`} className="mt-10">
@@ -44,6 +45,12 @@ export function ProductionPage() {
                   {work.liveFile.url && <Button asChild variant="outline" size="sm" className="mt-2"><a href={work.liveFile.url} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Open live file</a></Button>}
                   {work.links?.length ? <div className="mt-3 flex flex-wrap gap-2">{work.links.map((link) => <Button key={link.url} asChild variant="outline" size="sm"><a href={link.url} {...(link.url.startsWith("https://") ? { target: "_blank", rel: "noreferrer" } : {})}><ExternalLink aria-hidden />{link.label}</a></Button>)}</div> : null}
                   <ProductionVisuals visuals={SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === work.id)?.visuals ?? []} missing={SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === work.id)?.missing ?? null} />
+                  {work.id === "bus-wraps" && <section id="bus-wrap-references" aria-labelledby="bus-wrap-references-heading" className="mt-8 scroll-mt-48 border-t border-border pt-6">
+                    <h4 id="bus-wrap-references-heading" className="text-xl font-semibold">Bus wraps · Next-year references</h4>
+                    <p className="mt-2 text-sm text-muted-foreground">Four supplied examples for possible use next year, not selected or approved production designs. The existing windows-only brief and designer’s live file remain unchanged.</p>
+                    <p className="mt-2 text-sm text-muted-foreground">Dates, colours, measurements and claims such as “official” or “production-ready” inside these images belong to the supplied studies; they do not confirm next year’s event details, brand approval or print readiness. Designer sign-off and vehicle-specific vendor templates are still required.</p>
+                    <ProductionVisuals visuals={SJB_BUS_WRAP_REFERENCES} layout="wide" />
+                  </section>}
                   {work.id === "creator-zone" && <section id="creator-zone-demos" aria-labelledby="creator-zone-demos-heading" className="mt-8 scroll-mt-48 border-t border-border pt-6">
                     <h4 id="creator-zone-demos-heading" className="text-xl font-semibold">Creator Zone · Demo references</h4>
                     <p className="mt-2 text-sm text-muted-foreground">Existing Canva concepts for future reference, captured December 4, 2026. These are artwork demos, not photographs of a built area; vendor sizes and designer sign-off remain pending.</p>

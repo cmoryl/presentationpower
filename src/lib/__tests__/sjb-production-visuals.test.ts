@@ -1,8 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { SJB_PRODUCTION_PRINT_MATERIALS, SJB_PRODUCTION_VISUALS } from "../sjb-production-visuals";
+import { SJB_BUS_WRAP_REFERENCES, SJB_PRODUCTION_PRINT_MATERIALS, SJB_PRODUCTION_VISUALS } from "../sjb-production-visuals";
 import { SJB_WORKSTREAMS } from "../sjb-workstreams";
 
 describe("Bowl production artwork references", () => {
+  it("keeps all four next-year bus references separate from current live previews", () => {
+    expect(SJB_BUS_WRAP_REFERENCES).toHaveLength(4);
+    expect(new Set(SJB_BUS_WRAP_REFERENCES.map((visual) => visual.image)).size).toBe(4);
+    expect(SJB_BUS_WRAP_REFERENCES.every((visual) => visual.image.startsWith("/__l5e/assets-v1/") && visual.download?.endsWith(".png"))).toBe(true);
+    expect(SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === "bus-wraps")?.visuals).toEqual([]);
+    expect(SJB_WORKSTREAMS.find((work) => work.id === "bus-wraps")?.specs).toEqual(["Windows only — no body graphics."]);
+    expect(SJB_WORKSTREAMS.find((work) => work.id === "bus-wraps")?.status).toBe("in progress");
+  });
   it("covers every production workstream without inventing missing designer files", () => {
     expect(SJB_PRODUCTION_VISUALS.map((entry) => entry.workstreamId)).toEqual(SJB_WORKSTREAMS.map((work) => work.id));
     expect(SJB_PRODUCTION_VISUALS.filter((entry) => entry.visuals.length).map((entry) => entry.workstreamId)).toEqual(["credentials", "creator-zone", "lanyards"]);

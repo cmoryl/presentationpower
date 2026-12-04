@@ -1,4 +1,7 @@
 # Roadmap
+## Bowl future bus-wrap references
+- [x] Save all four supplied images unchanged and add a separate next-year reference gallery under Bus wraps, retaining the windows-only live brief and production status.
+- [x] Verified all four images at original dimensions, signed-in gallery/enlargement, byte-identical PNG download, phone no-overflow and signed-out redirect; six focused tests and automatic build pass.
 ## Creator Zone demo references
 - [x] Retrieved eleven existing Canva pages: six interactive walls plus stadium/backdrop/scene references; metadata stripped with identical pixels, saved separately from the two baseline previews. No generated artwork or approval claims.
 - [x] Verified all eleven 2000 × 800 images, desktop/phone gallery, enlargement, byte-identical PNG download and signed-out redirect; fifteen focused tests and automatic build pass. Demo artwork is not installation photography.

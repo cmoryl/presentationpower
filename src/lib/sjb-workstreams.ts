@@ -86,7 +86,8 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     liveFile: { label: "Designer’s Illustrator comps on the buses 1 & 2 template" },
     specs: ["Windows only — no body graphics."],
     direction: ["Waves truly interpreted and continued from the logo, symmetrical each side, never stretched or repeated; TRANSPERFECT ribbon over SAN JUAN BOWL, kept modest in size."],
-    open: ["Render all bus variations.", "Photoreal city-scene renders."],
+    links: [{ label: "Next-year bus wrap references", url: "#bus-wrap-references" }],
+    open: ["Render all bus variations.", "Photoreal city-scene renders.", "Four supplied bus-wrap examples added for possible use next year; separate future references, not a replacement for the windows-only live brief. Full-body wraps, alternate colours and restyled marks need designer review; vehicle templates, production claims and future event details remain unconfirmed."],
   },
   {
     id: "flag-football-jerseys", name: "Flag football jerseys", tier: 2, status: "in progress", updated: "2026-11",

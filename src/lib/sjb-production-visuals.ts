@@ -2,6 +2,10 @@ import { SJB_CREDENTIAL_BADGES, SJB_CREDENTIAL_CANVA_URL } from "./sjb-credentia
 import { SJB_LANYARD_FILES } from "./sjb-lanyards";
 import { SJB_RECENT_CANVA } from "./sjb-recent-canva";
 import { SJB_WORKSTREAMS } from "./sjb-workstreams";
+import coachWaves from "@/assets/sjb-bus-wrap-references/coach-wave-layouts.png.asset.json";
+import coachBoard from "@/assets/sjb-bus-wrap-references/coach-wrap-concept-board.png.asset.json";
+import coachTemplate from "@/assets/sjb-bus-wrap-references/coach-template-layout.png.asset.json";
+import cityBoard from "@/assets/sjb-bus-wrap-references/city-bus-concept-board.png.asset.json";
 
 export interface SjbProductionVisual {
   label: string;
@@ -10,6 +14,14 @@ export interface SjbProductionVisual {
   sourceUrl?: string;
   download?: string;
 }
+
+/** Supplied future studies only; never substitute these for the windows-only live brief. */
+export const SJB_BUS_WRAP_REFERENCES: readonly SjbProductionVisual[] = [
+  { label: "Coach · Wave layout studies", image: coachWaves.url, download: "san-juan-bowl-coach-wave-layouts-reference.png", source: "Supplied layout screenshot · 672 × 537 px · Future reference, not a print master" },
+  { label: "Coach · Full-wrap concept board", image: coachBoard.url, download: "san-juan-bowl-coach-wrap-concept-reference.png", source: "Supplied concept board · 1672 × 941 px · Illustration, not an installation photo or approved production artwork" },
+  { label: "Coach · Template layout study", image: coachTemplate.url, download: "san-juan-bowl-coach-template-reference.png", source: "Supplied layout screenshot · 1920 × 544 px · Template measurements are unverified, not vendor specifications" },
+  { label: "City bus · Red-accent concept board", image: cityBoard.url, download: "san-juan-bowl-city-bus-concept-reference.png", source: "Supplied concept board · 1920 × 640 px · Illustration; alternate colours and restyled marks are not approved brand additions" },
+];
 
 /** Saved pixels only; absence must never turn a concept into a live-file preview. */
 function canvaVisuals(ids: readonly string[]): SjbProductionVisual[] {
