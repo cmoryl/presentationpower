@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SJB_EL_GRAN_COMBO, SJB_EL_GRAN_COMBO_POLICY, SJB_EL_GRAN_COMBO_PHOTOS, SJB_EL_GRAN_COMBO_LOGO, SJB_EL_GRAN_COMBO_ILLUSTRATION, SJB_EL_GRAN_COMBO_FONTS } from "../sjb-el-gran-combo";
+import { SJB_EL_GRAN_COMBO, SJB_EL_GRAN_COMBO_POLICY, SJB_EL_GRAN_COMBO_PHOTOS, SJB_EL_GRAN_COMBO_LOGO, SJB_EL_GRAN_COMBO_ILLUSTRATION, SJB_EL_GRAN_COMBO_FONTS, SJB_EL_GRAN_COMBO_CANVA } from "../sjb-el-gran-combo";
 import { sjbEventAreas } from "../event-registry";
 import { SJB_WORKSTREAMS } from "../sjb-workstreams";
 
@@ -35,5 +35,12 @@ describe("El Gran Combo supplied artist handoff", () => {
     expect(sjbEventAreas(false).flatMap((area) => area.tools).some((tool) => tool.link.hash === "el-gran-combo")).toBe(false);
     expect(SJB_WORKSTREAMS.find((work) => work.id === "main-stage")?.links).toContainEqual({ label: "El Gran Combo · Pre-game tailgate performance materials", url: "#el-gran-combo" });
     expect(SJB_WORKSTREAMS).toHaveLength(12);
+  });
+  it("records the five verified Canva documents in the existing stage register without granting approval", () => {
+    expect(SJB_EL_GRAN_COMBO_CANVA.map((design) => design.id)).toEqual(["DAHcrvCO2xU", "DAHcyktT4bA", "DAHcyt-6Qy4", "DAHctmHxKwc", "DAHct7mfcRU"]);
+    for (const { label, url } of SJB_EL_GRAN_COMBO_CANVA) {
+      expect(SJB_WORKSTREAMS.find((work) => work.id === "main-stage")?.links).toContainEqual({ label, url });
+    }
+    expect(SJB_EL_GRAN_COMBO_POLICY.promotionApproval).toBe("not-recorded");
   });
 });

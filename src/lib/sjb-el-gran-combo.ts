@@ -92,3 +92,12 @@ export const SJB_EL_GRAN_COMBO_FONTS = [
   { label: "Phosphate Fixed Solid", url: phosphate.url, download: "Phosphate_Fixed_Solid.ttf", format: "TTF" },
   { label: "ITC Avant Garde Gothic Medium", url: avantGarde.url, download: "ITC Avant Garde Gothic Medium.otf", format: "OTF" },
 ] as const;
+
+/** Live saved Canva documents checked December 4; links do not establish artist approval. */
+export const SJB_EL_GRAN_COMBO_CANVA = [
+  { id: "DAHcrvCO2xU", label: "El Gran Combo · Social post", detail: "English and Spanish · 2 pages", url: "https://www.canva.com/d/675jGVYBeae2YT8" },
+  { id: "DAHcyktT4bA", label: "El Gran Combo · 840 × 720 px", detail: "English and Spanish · 2 pages", url: "https://www.canva.com/d/e4DdDlVqyZJnmcP" },
+  { id: "DAHcyt-6Qy4", label: "El Gran Combo · 1472 × 1280 px", detail: "English and Spanish · 2 pages", url: "https://www.canva.com/d/q4egkhtlWAH1Pc5" },
+  { id: "DAHctmHxKwc", label: "El Gran Combo · Date strip", detail: "Pre-game artwork on page 2 · Game artwork on page 1", url: "https://www.canva.com/d/tCW5rLpRZ6_dSKx" },
+  { id: "DAHct7mfcRU", label: "El Gran Combo · Large-screen animation", detail: "Spanish pre-game artwork · 1 page", url: "https://www.canva.com/d/OL2dtDbOrBpktNU" },
+] as const;

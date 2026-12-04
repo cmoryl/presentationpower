@@ -3,13 +3,11 @@ import { Button } from "@/design-system/element";
 import {
   SJB_EL_GRAN_COMBO, SJB_EL_GRAN_COMBO_CONTACTS, SJB_EL_GRAN_COMBO_FONTS,
   SJB_EL_GRAN_COMBO_ILLUSTRATION, SJB_EL_GRAN_COMBO_LOGO, SJB_EL_GRAN_COMBO_PHOTOS,
-  SJB_EL_GRAN_COMBO_POLICY, SJB_EL_GRAN_COMBO_RULES,
+  SJB_EL_GRAN_COMBO_POLICY, SJB_EL_GRAN_COMBO_RULES, SJB_EL_GRAN_COMBO_CANVA,
 } from "@/lib/sjb-el-gran-combo";
-import { SJB_RECENT_CANVA } from "@/lib/sjb-recent-canva";
 import { ProductionVisuals } from "./ProductionVisuals";
 
 export function ElGranComboMaterials() {
-  const existingPromotion = SJB_RECENT_CANVA.filter((design) => ["DAHcrvCO2xU", "DAHctmHxKwc"].includes(design.id));
   return (
     <section id="el-gran-combo" aria-labelledby="el-gran-combo-heading" className="scroll-mt-48 border-t border-border pt-6 text-foreground" data-export-ignore="true">
       <p className="text-sm font-medium text-muted-foreground">Pre-game performance · Tailgate stage area</p>
@@ -54,9 +52,12 @@ export function ElGranComboMaterials() {
         <a href={`mailto:${contact.email}`} className="mt-1 inline-flex max-w-full items-center gap-2 break-all text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring"><Mail className="size-4 shrink-0" aria-hidden />{contact.email}</a>
       </div>)}</div>
 
-      <h3 className="mt-8 text-lg font-semibold">Existing Bowl promotion files</h3>
-      <p className="mt-2 text-sm text-muted-foreground">Previously saved Canva files, not artwork included in this artist archive. Their presence does not establish artist approval; check them against the supplied instructions.</p>
-      <div className="mt-3 flex flex-wrap gap-2">{existingPromotion.map((design) => <Button key={design.id} asChild variant="outline" size="sm"><a href={design.canvaUrl} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />{design.title}</a></Button>)}</div>
+      <h3 className="mt-8 text-lg font-semibold">Live Canva designs</h3>
+      <p className="mt-2 text-sm text-muted-foreground">Five existing Bowl promotion files, checked in Canva on December 4, 2026. These are separate from the artist archive; their presence does not establish artist approval.</p>
+      <div className="mt-3 divide-y divide-border">{SJB_EL_GRAN_COMBO_CANVA.map((design) => <div key={design.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+        <div className="min-w-0"><p className="text-sm font-medium">{design.label}</p><p className="mt-1 text-xs text-muted-foreground">{design.detail}</p></div>
+        <Button asChild variant="outline" size="sm"><a href={design.url} target="_blank" rel="noreferrer" aria-label={`Open in Canva · ${design.label}`}><ExternalLink aria-hidden />Open in Canva</a></Button>
+      </div>)}</div>
     </section>
   );
 }
