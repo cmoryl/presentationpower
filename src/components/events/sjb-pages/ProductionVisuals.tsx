@@ -7,9 +7,10 @@ import type { SjbProductionVisual } from "@/lib/sjb-production-visuals";
 export interface ProductionVisualsProps {
   visuals: readonly SjbProductionVisual[];
   missing?: string | null;
+  layout?: "standard" | "wide";
 }
 
-export function ProductionVisuals({ visuals, missing }: ProductionVisualsProps) {
+export function ProductionVisuals({ visuals, missing, layout = "standard" }: ProductionVisualsProps) {
   const [selected, setSelected] = useState<SjbProductionVisual | null>(null);
   if (!visuals.length) return (
     <div className="mt-4 flex min-h-36 items-center justify-center gap-3 border border-dashed border-border bg-muted/40 px-5 text-sm text-muted-foreground">
@@ -19,10 +20,10 @@ export function ProductionVisuals({ visuals, missing }: ProductionVisualsProps) 
   );
   return (
     <>
-      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className={`mt-4 grid gap-4 sm:grid-cols-2 ${layout === "standard" ? "lg:grid-cols-3" : ""}`}>
         {visuals.map((visual) => (
           <figure key={visual.image} className="min-w-0">
-            <Button variant="ghost" className="group relative aspect-[4/3] h-auto w-full overflow-hidden rounded-md border border-border bg-muted p-3" onClick={() => setSelected(visual)} aria-label={`Enlarge ${visual.label}`} title={`Enlarge ${visual.label}`}>
+            <Button variant="ghost" className={`group relative ${layout === "wide" ? "aspect-[5/2]" : "aspect-[4/3]"} h-auto w-full overflow-hidden rounded-md border border-border bg-muted p-3`} onClick={() => setSelected(visual)} aria-label={`Enlarge ${visual.label}`} title={`Enlarge ${visual.label}`}>
               <img src={visual.image} alt={visual.label} loading="lazy" className="h-full w-full object-contain" />
               <Maximize2 className="absolute right-2 top-2 size-6 rounded bg-background p-1 text-foreground" aria-hidden />
             </Button>

@@ -8,6 +8,7 @@ import { SJB_WORKSTREAMS } from "@/lib/sjb-workstreams";
 import { useSessionUser } from "@/hooks/use-session-user";
 import { SJB_PRODUCTION_PRINT_MATERIALS, SJB_PRODUCTION_VISUALS } from "@/lib/sjb-production-visuals";
 import { ProductionVisuals } from "./ProductionVisuals";
+import { SJB_CREATOR_ZONE_DEMOS } from "@/lib/sjb-creator-zone-demos";
 
 export function ProductionPage() {
   const userId = useSessionUser();
@@ -27,6 +28,7 @@ export function ProductionPage() {
         <nav aria-label="Production sections" className="mt-6 flex flex-wrap gap-2">
           {SJB_EXPRESSION_TIERS.map((tier) => <Button key={tier.tier} asChild variant="outline" size="sm"><a href={`#production-tier-${tier.tier}`}>Tier {tier.tier} · {tier.name}</a></Button>)}
           <Button asChild variant="outline" size="sm"><a href="#print-materials">Print Materials</a></Button>
+          <Button asChild variant="outline" size="sm"><a href="#creator-zone-demos">Creator Zone demos</a></Button>
         </nav>
         {SJB_EXPRESSION_TIERS.map((tier) => (
           <section key={tier.tier} aria-labelledby={`production-tier-${tier.tier}`} className="mt-10">
@@ -42,6 +44,11 @@ export function ProductionPage() {
                   {work.liveFile.url && <Button asChild variant="outline" size="sm" className="mt-2"><a href={work.liveFile.url} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Open live file</a></Button>}
                   {work.links?.length ? <div className="mt-3 flex flex-wrap gap-2">{work.links.map((link) => <Button key={link.url} asChild variant="outline" size="sm"><a href={link.url} {...(link.url.startsWith("https://") ? { target: "_blank", rel: "noreferrer" } : {})}><ExternalLink aria-hidden />{link.label}</a></Button>)}</div> : null}
                   <ProductionVisuals visuals={SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === work.id)?.visuals ?? []} missing={SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === work.id)?.missing ?? null} />
+                  {work.id === "creator-zone" && <section id="creator-zone-demos" aria-labelledby="creator-zone-demos-heading" className="mt-8 scroll-mt-48 border-t border-border pt-6">
+                    <h4 id="creator-zone-demos-heading" className="text-xl font-semibold">Creator Zone · Demo references</h4>
+                    <p className="mt-2 text-sm text-muted-foreground">Existing Canva concepts for future reference, captured December 4, 2026. These are artwork demos, not photographs of a built area; vendor sizes and designer sign-off remain pending.</p>
+                    {SJB_CREATOR_ZONE_DEMOS.map((group) => <div key={group.id} className="mt-6"><h5 className="text-lg font-semibold">{group.title}</h5><ProductionVisuals visuals={group.visuals} layout="wide" /></div>)}
+                  </section>}
                   <div className="mt-4 grid gap-5 md:grid-cols-3">
                     <WorkItems title="Specifications" items={work.specs} />
                     <WorkItems title="Designer direction" items={work.direction} />

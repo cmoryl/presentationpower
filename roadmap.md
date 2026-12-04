@@ -1,4 +1,7 @@
 # Roadmap
+## Creator Zone demo references
+- [x] Retrieved eleven existing Canva pages: six interactive walls plus stadium/backdrop/scene references; metadata stripped with identical pixels, saved separately from the two baseline previews. No generated artwork or approval claims.
+- [x] Verified all eleven 2000 × 800 images, desktop/phone gallery, enlargement, byte-identical PNG download and signed-out redirect; fifteen focused tests and automatic build pass. Demo artwork is not installation photography.
 ## Bowl material-area navigation
 - [x] Separate Print, Signage, Event Materials and Marketing in the Bowl home and pinned menu; both derive from the same area registry with specific existing material/workstream destinations.
 - [x] Verified seventeen navigation/data tests, all four submenus, exact poster and stage jumps, phone menu/no-overflow and signed-out/share exclusion of production links; automatic build OK. No NEXT, artwork, event facts or PDF changes.

@@ -65,7 +65,7 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     ],
     specs: ["Interactive walls, 20 × 8 ft: Make the Catch, Measure Up, It's Good, Player of the Game, Wepa Bubble.", "12 booth kits: side banners 33.5 × 80 in, 48 in floor decal, hand props, selfie frame."],
     direction: ["Bad-ass, fast-action football; professional, modern, cinematic; interactive (the guest has a job and a place to stand); bowl marketing included; built from the most recent billboard designs."],
-    open: ["Sizes are stock sizes, not a vendor spec.", "Prop phrases are placeholder copy.", "Photo plates are concept resolution."],
+    open: ["Sizes are stock sizes, not a vendor spec.", "Prop phrases are placeholder copy.", "Photo plates are concept resolution.", "Eleven existing Canva pages are saved separately as demo references (December 4 snapshot); no installation photography or production approval is implied."],
   },
   {
     id: "screen-loops", name: "Screen loops", tier: 3, status: "live", updated: "2026-12-03",
