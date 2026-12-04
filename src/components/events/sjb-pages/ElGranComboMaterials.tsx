@@ -54,10 +54,14 @@ export function ElGranComboMaterials() {
 
       <h3 className="mt-8 text-lg font-semibold">Live Canva designs</h3>
       <p className="mt-2 text-sm text-muted-foreground">Five existing Bowl promotion files, checked in Canva on December 4, 2026. These are separate from the artist archive; their presence does not establish artist approval.</p>
-      <div className="mt-3 divide-y divide-border">{SJB_EL_GRAN_COMBO_CANVA.map((design) => <div key={design.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
-        <div className="min-w-0"><p className="text-sm font-medium">{design.label}</p><p className="mt-1 text-xs text-muted-foreground">{design.detail}</p></div>
-        <Button asChild variant="outline" size="sm"><a href={design.url} target="_blank" rel="noreferrer" aria-label={`Open in Canva · ${design.label}`}><ExternalLink aria-hidden />Open in Canva</a></Button>
-      </div>)}</div>
+      <p className="mt-2 text-sm text-muted-foreground">Artwork snapshots preserve the saved Canva designs, with hidden export metadata removed. The large-screen example is a static reference; open Canva for the animation.</p>
+      <div id="el-gran-combo-canva" className="mt-3 divide-y divide-border">{SJB_EL_GRAN_COMBO_CANVA.map((design) => <section key={design.id} aria-label={design.label} className="py-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0"><h4 className="text-base font-semibold">{design.label}</h4><p className="mt-1 text-xs text-muted-foreground">{design.detail}</p></div>
+          <Button asChild variant="outline" size="sm"><a href={design.url} target="_blank" rel="noreferrer" aria-label={`Open in Canva · ${design.label}`}><ExternalLink aria-hidden />Open in Canva</a></Button>
+        </div>
+        <div className={design.previews.length > 1 ? "[&>div.grid]:lg:grid-cols-2" : ""}><ProductionVisuals visuals={design.previews} layout={design.layout} /></div>
+      </section>)}</div>
     </section>
   );
 }

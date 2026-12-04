@@ -43,4 +43,16 @@ describe("El Gran Combo supplied artist handoff", () => {
     }
     expect(SJB_EL_GRAN_COMBO_POLICY.promotionApproval).toBe("not-recorded");
   });
+  it("provides saved previews for every listed design without substituting the game-only date-strip page", () => {
+    expect(SJB_EL_GRAN_COMBO_CANVA.map((design) => design.previews.map((preview) => [preview.page, preview.width, preview.height]))).toEqual([
+      [[1, 1080, 1080], [2, 1080, 1080]],
+      [[1, 840, 720], [2, 840, 720]],
+      [[1, 1472, 1280], [2, 1472, 1280]],
+      [[2, 1280, 200]], [[1, 3840, 960]],
+    ]);
+    const images = SJB_EL_GRAN_COMBO_CANVA.flatMap((design) => design.previews.map((preview) => preview.image));
+    expect(new Set(images).size).toBe(8);
+    expect(images.every((image) => image.startsWith("/__l5e/assets-v1/"))).toBe(true);
+    expect(SJB_EL_GRAN_COMBO_POLICY.promotionApproval).toBe("not-recorded");
+  });
 });
