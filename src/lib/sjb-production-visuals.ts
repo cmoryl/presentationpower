@@ -15,14 +15,15 @@ export interface SjbProductionVisual {
   source: string;
   sourceUrl?: string;
   download?: string;
+  downloadLabel?: string;
 }
 
 /** Supplied future studies only; never substitute these for the windows-only live brief. */
 export const SJB_BUS_WRAP_REFERENCES: readonly SjbProductionVisual[] = [
-  { label: "Coach · Wave layout studies", image: coachWaves.url, download: "san-juan-bowl-coach-wave-layouts-reference.png", source: "Supplied layout screenshot · 672 × 537 px · Future reference, not a print master" },
-  { label: "Coach · Full-wrap concept board", image: coachBoard.url, download: "san-juan-bowl-coach-wrap-concept-reference.png", source: "Supplied concept board · 1672 × 941 px · Illustration, not an installation photo or approved production artwork" },
-  { label: "Coach · Template layout study", image: coachTemplate.url, download: "san-juan-bowl-coach-template-reference.png", source: "Supplied layout screenshot · 1920 × 544 px · Template measurements are unverified, not vendor specifications" },
-  { label: "City bus · Red-accent concept board", image: cityBoard.url, download: "san-juan-bowl-city-bus-concept-reference.png", source: "Supplied concept board · 1920 × 640 px · Illustration; alternate colours and restyled marks are not approved brand additions" },
+  { label: "Coach · Wave layout studies", image: coachWaves.url, download: "san-juan-bowl-coach-wave-layouts-reference.png", downloadLabel: "Download reference PNG", source: "Supplied layout screenshot · 672 × 537 px · Future reference, not a print master" },
+  { label: "Coach · Full-wrap concept board", image: coachBoard.url, download: "san-juan-bowl-coach-wrap-concept-reference.png", downloadLabel: "Download reference PNG", source: "Supplied concept board · 1672 × 941 px · Illustration, not an installation photo or approved production artwork" },
+  { label: "Coach · Template layout study", image: coachTemplate.url, download: "san-juan-bowl-coach-template-reference.png", downloadLabel: "Download reference PNG", source: "Supplied layout screenshot · 1920 × 544 px · Template measurements are unverified, not vendor specifications" },
+  { label: "City bus · Red-accent concept board", image: cityBoard.url, download: "san-juan-bowl-city-bus-concept-reference.png", downloadLabel: "Download reference PNG", source: "Supplied concept board · 1920 × 640 px · Illustration; alternate colours and restyled marks are not approved brand additions" },
 ];
 
 /** Saved pixels only; absence must never turn a concept into a live-file preview. */

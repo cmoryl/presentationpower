@@ -32,7 +32,7 @@ export function ProductionVisuals({ visuals, missing, layout = "standard" }: Pro
               <p className="text-xs text-muted-foreground">{visual.source}</p>
               <div className="flex flex-wrap gap-2 pt-1">
                 {visual.sourceUrl && <Button asChild variant="outline" size="sm"><a href={visual.sourceUrl} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Source file</a></Button>}
-                {visual.download && <Button asChild variant="outline" size="sm"><a href={visual.image} download={visual.download}><Download aria-hidden />{ /\.jpe?g$/i.test(visual.download) ? "JPG" : "PNG" }</a></Button>}
+                {visual.download && <Button asChild variant="outline" size="sm"><a href={visual.image} download={visual.download}><Download aria-hidden />{visual.downloadLabel ?? (/\.jpe?g$/i.test(visual.download) ? "JPG" : "PNG")}</a></Button>}
               </div>
             </figcaption>
           </figure>
@@ -41,7 +41,7 @@ export function ProductionVisuals({ visuals, missing, layout = "standard" }: Pro
       <Dialog open={selected !== null} onOpenChange={(open) => { if (!open) setSelected(null); }}>
         <DialogContent className="max-h-[94dvh] w-[96vw] max-w-6xl overflow-auto sm:max-w-6xl" aria-describedby={undefined}>
           <DialogTitle className="pr-8">{selected?.label}</DialogTitle>
-          {selected && <><img src={selected.image} alt={selected.label} className="h-[70dvh] w-full object-contain" /><p className="text-xs text-muted-foreground">{selected.source}</p></>}
+          {selected && <><img src={selected.image} alt={selected.label} className="h-[70dvh] w-full object-contain" /><p className="text-xs text-muted-foreground">{selected.source}</p>{selected.download && <Button asChild variant="outline" size="sm" className="self-start"><a href={selected.image} download={selected.download}><Download aria-hidden />{selected.downloadLabel ?? (/\.jpe?g$/i.test(selected.download) ? "JPG" : "PNG")}</a></Button>}</>}
         </DialogContent>
       </Dialog>
     </>

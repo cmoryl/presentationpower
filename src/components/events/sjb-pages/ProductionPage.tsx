@@ -80,6 +80,7 @@ export function ProductionPage() {
                     <h4 id="bus-wrap-references-heading" className="text-2xl font-semibold">Next-year references · Bus-wrap studies</h4>
                     <p className="mt-2 text-sm text-muted-foreground">Four supplied examples for possible use next year, not selected or approved production designs. The existing windows-only brief and designer’s live file remain unchanged.</p>
                     <p className="mt-2 text-sm text-muted-foreground">Dates, colours, measurements and claims such as “official” or “production-ready” inside these images belong to the supplied studies; they do not confirm next year’s event details, brand approval or print readiness. Designer sign-off and vehicle-specific vendor templates are still required.</p>
+                    <p className="mt-2 text-sm font-medium">Download the unchanged reference images individually below or from each enlarged preview.</p>
                     <ProductionVisuals visuals={SJB_BUS_WRAP_REFERENCES} layout="wide" />
                   </section>}
                   {work.id === "creator-zone" && <section id="creator-zone-demos" aria-labelledby="creator-zone-demos-heading" className="mt-8 scroll-mt-48 border-t border-border pt-6">

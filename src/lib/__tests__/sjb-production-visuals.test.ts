@@ -7,6 +7,7 @@ describe("Bowl production artwork references", () => {
     expect(SJB_BUS_WRAP_REFERENCES).toHaveLength(4);
     expect(new Set(SJB_BUS_WRAP_REFERENCES.map((visual) => visual.image)).size).toBe(4);
     expect(SJB_BUS_WRAP_REFERENCES.every((visual) => visual.image.startsWith("/__l5e/assets-v1/") && visual.download?.endsWith(".png"))).toBe(true);
+    expect(SJB_BUS_WRAP_REFERENCES.every((visual) => visual.downloadLabel === "Download reference PNG")).toBe(true);
     const current = SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === "bus-wraps")?.visuals ?? [];
     expect(current).toHaveLength(3);
     expect(current.some((visual) => SJB_BUS_WRAP_REFERENCES.some((reference) => reference.image === visual.image))).toBe(false);

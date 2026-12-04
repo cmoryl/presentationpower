@@ -1,4 +1,7 @@
 # Roadmap
+## Next-year reference downloads
+- [x] Add clearly labelled individual downloads to all four next-year bus-wrap references and their enlarged previews; preserve unchanged images and future-reference warnings.
+- [x] Signed-in browser verification downloaded all four valid PNGs plus the enlarged-preview copy; phone layout fits with no page errors, four focused data tests pass and automatic build is OK.
 ## Clearer Creator Zone and next-year reference navigation
 - [x] Add a prominent illustrated reference directory, dedicated Bowl menu area and clear demo/test/future labels; retain original artwork, source links and approval limits.
 - [x] Fifteen focused tests and automatic build pass; phone-browser sign-in redirect and public-share exclusion verified.
