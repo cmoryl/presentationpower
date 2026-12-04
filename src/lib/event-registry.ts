@@ -560,6 +560,7 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
       { label: "Matchup tee", detail: "Designer live-file baseline; artwork preview to follow.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "matchup-tee" } },
       { label: "Flag football jerseys", detail: "Sublimated proof direction and open logo confirmation.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "flag-football-jerseys" } },
       { label: "Creator Zone", detail: "Interactive walls, backdrops and booth-kit working files.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "creator-zone" } },
+      { label: "El Gran Combo · Pre-game performance", detail: "Tailgate stage artist originals, mandatory promotional rules and approval contacts.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "el-gran-combo" } },
     ],
   },
   {

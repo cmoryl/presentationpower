@@ -11,6 +11,7 @@ import { ProductionVisuals } from "./ProductionVisuals";
 import { SJB_CREATOR_ZONE_DEMOS } from "@/lib/sjb-creator-zone-demos";
 import { MarketingImages } from "./MarketingImages";
 import { CreatorZoneKits } from "./CreatorZoneKits";
+import { ElGranComboMaterials } from "./ElGranComboMaterials";
 
 export function ProductionPage() {
   const userId = useSessionUser();
@@ -34,8 +35,10 @@ export function ProductionPage() {
           <Button asChild variant="outline" size="sm"><a href="#creator-zone-kits">Creator Zone editable kits</a></Button>
           <Button asChild variant="outline" size="sm"><a href="#bus-wrap-references">Bus wrap references</a></Button>
           <Button asChild variant="outline" size="sm"><a href="#bowl-marketing-images">Marketing images</a></Button>
+          <Button asChild variant="outline" size="sm"><a href="#el-gran-combo">El Gran Combo · Pre-game</a></Button>
         </nav>
         <div className="mt-10"><MarketingImages /></div>
+        <div className="mt-10"><ElGranComboMaterials /></div>
         {SJB_EXPRESSION_TIERS.map((tier) => (
           <section key={tier.tier} aria-labelledby={`production-tier-${tier.tier}`} className="mt-10">
             <h2 id={`production-tier-${tier.tier}`} className="scroll-mt-48 border-b border-border pb-3 text-xl font-semibold">Tier {tier.tier} · {tier.name}</h2>

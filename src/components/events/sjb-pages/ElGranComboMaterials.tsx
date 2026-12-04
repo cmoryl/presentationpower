@@ -1,0 +1,62 @@
+import { Download, ExternalLink, Mail } from "lucide-react";
+import { Button } from "@/design-system/element";
+import {
+  SJB_EL_GRAN_COMBO, SJB_EL_GRAN_COMBO_CONTACTS, SJB_EL_GRAN_COMBO_FONTS,
+  SJB_EL_GRAN_COMBO_ILLUSTRATION, SJB_EL_GRAN_COMBO_LOGO, SJB_EL_GRAN_COMBO_PHOTOS,
+  SJB_EL_GRAN_COMBO_POLICY, SJB_EL_GRAN_COMBO_RULES,
+} from "@/lib/sjb-el-gran-combo";
+import { SJB_RECENT_CANVA } from "@/lib/sjb-recent-canva";
+import { ProductionVisuals } from "./ProductionVisuals";
+
+export function ElGranComboMaterials() {
+  const existingPromotion = SJB_RECENT_CANVA.filter((design) => ["DAHcrvCO2xU", "DAHctmHxKwc"].includes(design.id));
+  return (
+    <section id="el-gran-combo" aria-labelledby="el-gran-combo-heading" className="scroll-mt-48 border-t border-border pt-6 text-foreground" data-export-ignore="true">
+      <p className="text-sm font-medium text-muted-foreground">Pre-game performance · Tailgate stage area</p>
+      <h2 id="el-gran-combo-heading" className="mt-2 text-2xl font-semibold">{SJB_EL_GRAN_COMBO.artist}</h2>
+      <p className="mt-2 text-sm text-muted-foreground">Performance context supplied by the Bowl team. Start time, duration, stage plan and technical requirements have not been supplied.</p>
+      <p className="mt-2 text-sm text-muted-foreground">Official 2026 artist materials · Seven unchanged source files. This is an internal artist handoff, not a new promotion or an approved stage design.</p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <Button asChild variant="outline" size="sm"><a href={SJB_EL_GRAN_COMBO.originalsUrl} download={SJB_EL_GRAN_COMBO.originalsDownload}><Download aria-hidden />All originals · ZIP</a></Button>
+        <Button asChild variant="outline" size="sm"><a href={SJB_EL_GRAN_COMBO.instructionsUrl} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Official instructions · Spanish PDF</a></Button>
+      </div>
+      <div className="mt-6 border-l-4 border-primary bg-muted px-4 py-3">
+        <h3 className="text-sm font-semibold">Artist approval required</h3>
+        <p className="mt-1 text-sm text-muted-foreground">Every promotion must pass {SJB_EL_GRAN_COMBO_POLICY.approvalAuthority} approval, in addition to Bowl designer sign-off. No promotion approval is recorded here.</p>
+        <p className="mt-2 text-sm text-muted-foreground">Missing from the archive: {SJB_EL_GRAN_COMBO.missingFiles.join(" and ")}. The instructions refer to these files, but neither was supplied; request them from the artist team.</p>
+      </div>
+
+      <h3 className="mt-8 text-lg font-semibold">Official photographs</h3>
+      <ProductionVisuals visuals={SJB_EL_GRAN_COMBO_PHOTOS} />
+      <h3 className="mt-8 text-lg font-semibold">Logo & illustration originals</h3>
+      <p className="mt-2 text-sm text-muted-foreground">Individual source-file previews only. In promotional artwork, the illustration must retain its original placement to the right of the artist logo, facing the logo. No new layout has been assembled here.</p>
+      <div className="grid gap-6 sm:grid-cols-2">
+        <div className="min-w-0 [&_button.group]:bg-primary"><ProductionVisuals visuals={[SJB_EL_GRAN_COMBO_LOGO]} /></div>
+        <div className="min-w-0"><ProductionVisuals visuals={[SJB_EL_GRAN_COMBO_ILLUSTRATION]} /></div>
+      </div>
+
+      <h3 className="mt-8 text-lg font-semibold">Mandatory 2026 usage rules</h3>
+      <p className="mt-2 text-sm text-muted-foreground">English extraction of the supplied Spanish instructions. The original PDF remains available above.</p>
+      <div className="mt-4 grid gap-x-8 gap-y-6 md:grid-cols-2">
+        {SJB_EL_GRAN_COMBO_RULES.map((rule) => <div key={rule.id}>
+          <h4 className="text-sm font-semibold">{rule.title}</h4>
+          <p className="mt-1 text-xs text-muted-foreground">Official instructions · {rule.sourcePages.length > 1 ? "pages" : "page"} {rule.sourcePages.join(", ")}</p>
+          <ul className="mt-2 list-disc space-y-2 pl-4 text-sm text-muted-foreground">{rule.items.map((item) => <li key={item}>{item}</li>)}</ul>
+        </div>)}
+      </div>
+
+      <h3 className="mt-8 text-lg font-semibold">Supplied artist fonts</h3>
+      <div className="mt-3 flex flex-wrap gap-2">{SJB_EL_GRAN_COMBO_FONTS.map((font) => <Button key={font.url} asChild variant="outline" size="sm"><a href={font.url} download={font.download}><Download aria-hidden />{font.label} · {font.format}</a></Button>)}</div>
+
+      <h3 className="mt-8 text-lg font-semibold">Artist approval contacts</h3>
+      <div className="mt-3 flex flex-wrap gap-4">{SJB_EL_GRAN_COMBO_CONTACTS.map((contact) => <div key={contact.email} className="min-w-0">
+        <p className="text-sm font-medium">{contact.label}</p>
+        <a href={`mailto:${contact.email}`} className="mt-1 inline-flex max-w-full items-center gap-2 break-all text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring"><Mail className="size-4 shrink-0" aria-hidden />{contact.email}</a>
+      </div>)}</div>
+
+      <h3 className="mt-8 text-lg font-semibold">Existing Bowl promotion files</h3>
+      <p className="mt-2 text-sm text-muted-foreground">Previously saved Canva files, not artwork included in this artist archive. Their presence does not establish artist approval; check them against the supplied instructions.</p>
+      <div className="mt-3 flex flex-wrap gap-2">{existingPromotion.map((design) => <Button key={design.id} asChild variant="outline" size="sm"><a href={design.canvaUrl} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />{design.title}</a></Button>)}</div>
+    </section>
+  );
+}

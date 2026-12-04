@@ -1,0 +1,39 @@
+import { describe, expect, it } from "vitest";
+import { SJB_EL_GRAN_COMBO, SJB_EL_GRAN_COMBO_POLICY, SJB_EL_GRAN_COMBO_PHOTOS, SJB_EL_GRAN_COMBO_LOGO, SJB_EL_GRAN_COMBO_ILLUSTRATION, SJB_EL_GRAN_COMBO_FONTS } from "../sjb-el-gran-combo";
+import { sjbEventAreas } from "../event-registry";
+import { SJB_WORKSTREAMS } from "../sjb-workstreams";
+
+describe("El Gran Combo supplied artist handoff", () => {
+  it("records only the supplied pre-game tailgate context, with no invented timing", () => {
+    expect(SJB_EL_GRAN_COMBO).toMatchObject({ artist: "El Gran Combo de Puerto Rico", phase: "Pre-game", area: "Tailgate stage area", startTime: null, duration: null });
+  });
+  it("disallows altering original artist assets", () => {
+    expect(SJB_EL_GRAN_COMBO_POLICY.modificationsAllowed).toBe(false);
+  });
+  it("disallows overlays on official photos", () => {
+    expect(SJB_EL_GRAN_COMBO_POLICY.photoOverlaysAllowed).toBe(false);
+  });
+  it("keeps the illustration to the right facing the logo", () => {
+    expect(SJB_EL_GRAN_COMBO_POLICY.illustrationPosition).toBe("right-of-logo");
+    expect(SJB_EL_GRAN_COMBO_POLICY.illustrationFacing).toBe("towards-logo");
+  });
+  it("disallows substituting the supplied artist fonts", () => {
+    expect(SJB_EL_GRAN_COMBO_POLICY.fontSubstitutionAllowed).toBe(false);
+    expect(SJB_EL_GRAN_COMBO_FONTS.map((font) => font.download)).toEqual(["Phosphate_Fixed_Solid.ttf", "ITC Avant Garde Gothic Medium.otf"]);
+  });
+  it("requires EGC approval without inventing an approval", () => {
+    expect(SJB_EL_GRAN_COMBO_POLICY).toMatchObject({ approvalRequired: true, approvalAuthority: "EGC, Corp.", promotionApproval: "not-recorded" });
+  });
+  it("records both missing PSD versions rather than claiming editable masters exist", () => {
+    expect(SJB_EL_GRAN_COMBO.missingFiles).toEqual(["Red editable PSD", "Green editable PSD"]);
+  });
+  it("preserves the four supplied visual dimensions", () => {
+    expect([...SJB_EL_GRAN_COMBO_PHOTOS, SJB_EL_GRAN_COMBO_LOGO, SJB_EL_GRAN_COMBO_ILLUSTRATION].map((asset) => [asset.width, asset.height])).toEqual([[4240, 2832], [4240, 2832], [1023, 839], [1254, 1254]]);
+  });
+  it("keeps the performance handoff internal and links from the existing stage register", () => {
+    expect(sjbEventAreas(true).flatMap((area) => area.tools).some((tool) => tool.link.hash === "el-gran-combo")).toBe(true);
+    expect(sjbEventAreas(false).flatMap((area) => area.tools).some((tool) => tool.link.hash === "el-gran-combo")).toBe(false);
+    expect(SJB_WORKSTREAMS.find((work) => work.id === "main-stage")?.links).toContainEqual({ label: "El Gran Combo · Pre-game tailgate performance materials", url: "#el-gran-combo" });
+    expect(SJB_WORKSTREAMS).toHaveLength(12);
+  });
+});

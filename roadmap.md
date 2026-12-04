@@ -247,3 +247,9 @@
 - [x] Twelve typed workstreams and signed-in register/navigation added. Public guide, mobile layout and signed-out redirect verified.
 - [x] Signed-in production-register verified on December 4 with the requesting preview user's real session; all twelve workstreams render, artwork enlargement and phone layout pass.
 - [x] Standing rules and public-safe matchup baseline note added; no saved brand-kit JSON export script found, so both JSON copies remain unchanged. Full run: 2861 passed, 7 failed; corrected the outdated built-badge availability test and focused rerun passed, leaving six previously recorded unrelated failures. Automatic preview build checks pass; manual tsgo not run under platform instructions.
+
+## El Gran Combo pre-game materials
+- [x] Extracted official four-page artist instructions; preserved seven original files and a metadata-free seven-entry source ZIP, all verified byte-identical.
+- [x] Added internal tailgate performance section, asset downloads, artist approval contacts and Bowl event-menu link; existing stage register linked without inventing timing, stage identity or PSD files.
+- [x] All 23 focused tests and automatic build checks passed; served images decode at original dimensions, downloads match originals, signed-out production gate and public-share exclusion verified.
+- [ ] Signed-in gallery/enlargement and mobile viewing check blocked: requester has no matching auth account; temporary test-user creation returns auth HTTP 500. Performance time/duration, technical stage requirements and red/green PSDs were not supplied and remain explicit missing items.

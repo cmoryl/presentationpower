@@ -1,0 +1,94 @@
+import photo1 from "@/assets/sjb-el-gran-combo/photo-1.jpg.asset.json";
+import photo2 from "@/assets/sjb-el-gran-combo/photo-2.jpg.asset.json";
+import logo from "@/assets/sjb-el-gran-combo/official-logo.png.asset.json";
+import illustration from "@/assets/sjb-el-gran-combo/rafael-ithier.png.asset.json";
+import instructions from "@/assets/sjb-el-gran-combo/official-instructions.pdf.asset.json";
+import phosphate from "@/assets/sjb-el-gran-combo/phosphate-fixed-solid.ttf.asset.json";
+import avantGarde from "@/assets/sjb-el-gran-combo/avant-garde-medium.otf.asset.json";
+import originals from "@/assets/sjb-el-gran-combo/originals.zip.asset.json";
+import type { SjbProductionVisual } from "./sjb-production-visuals";
+
+/** User-confirmed context only; the artist package contains no show schedule or stage plan. */
+export const SJB_EL_GRAN_COMBO = {
+  artist: "El Gran Combo de Puerto Rico",
+  phase: "Pre-game",
+  area: "Tailgate stage area",
+  contextSource: "User-provided performance context",
+  startTime: null,
+  duration: null,
+  sourceArchive: "1ADMATS_2026_EGC.zip",
+  instructionsUrl: instructions.url,
+  originalsUrl: originals.url,
+  originalsDownload: "el-gran-combo-2026-originals.zip",
+  missingFiles: ["Red editable PSD", "Green editable PSD"],
+} as const;
+
+export interface SjbArtistUsageRule {
+  id: string;
+  title: string;
+  sourcePages: readonly number[];
+  items: readonly string[];
+}
+
+/** English extraction of the supplied Spanish PDF. Artist restrictions add to Bowl governance. */
+export const SJB_EL_GRAN_COMBO_POLICY = {
+  modificationsAllowed: false,
+  photoOverlaysAllowed: false,
+  illustrationPosition: "right-of-logo",
+  illustrationFacing: "towards-logo",
+  fontSubstitutionAllowed: false,
+  approvalAuthority: "EGC, Corp.",
+  approvalRequired: true,
+  promotionApproval: "not-recorded",
+} as const;
+
+export const SJB_EL_GRAN_COMBO_RULES: readonly SjbArtistUsageRule[] = [
+  { id: "originals", title: "Preserve every supplied original", sourcePages: [1], items: [
+    "Images, logos and artwork must not be altered under any circumstances.",
+    "Use materials exactly as supplied: no changes to colours, composition, proportions or graphic elements.",
+  ] },
+  { id: "illustration", title: "Don Rafael Ithier illustration", sourcePages: [1, 2], items: [
+    "Keep its original position, to the right of the El Gran Combo logo and facing towards that logo.",
+    "Do not crop the image, relocate elements, or apply effects, filters or visual changes.",
+  ] },
+  { id: "photos", title: "Official photographs", sourcePages: [2], items: [
+    "Use photographs in their original form without editing or alteration.",
+    "No filters, colour changes, retouching or overlays.",
+  ] },
+  { id: "fonts", title: "Artist promotion typography", sourcePages: [2], items: [
+    "Use only the included fonts for the artist’s promotional artwork; keep them unchanged, without substitution or modification.",
+    "This requirement applies to artist promotion, not the supporting typography of this internal reference page.",
+  ] },
+  { id: "versions", title: "Editable artwork versions", sourcePages: [2, 3], items: [
+    "The instructions describe official red and green editable PSD versions; select a supplied version without modifications.",
+    "Neither PSD nor the ADMATs folder is present in this archive. Obtain the original versions from the artist team; do not recreate them.",
+  ] },
+  { id: "approval", title: "Mandatory artist approval", sourcePages: [3, 4], items: [
+    "Every promotion must be approved by EGC, Corp. These are mandatory 2026 artist guidelines; non-compliance may affect approval.",
+    "No approval of a Bowl promotion is recorded in this package. Artist approval is additional to Chris’s Bowl design authorship or sign-off.",
+  ] },
+];
+
+export const SJB_EL_GRAN_COMBO_CONTACTS = [
+  { label: "Artist team", email: "correograncombo@gmail.com" },
+  { label: "Graphic artist · Lexter", email: "lexter@nivelesproductions.com" },
+  { label: "Graphic artist · Christian", email: "christian@nivelesproductions.com" },
+] as const;
+
+export interface SjbArtistVisual extends SjbProductionVisual {
+  width: number;
+  height: number;
+}
+
+export const SJB_EL_GRAN_COMBO_PHOTOS: readonly SjbArtistVisual[] = [
+  { label: "Official group photo · 1", image: photo1.url, download: "EGC 2026 1.jpg", width: 4240, height: 2832, source: "Supplied artist original · 4240 × 2832 px · Unchanged JPG" },
+  { label: "Official group photo · 2", image: photo2.url, download: "EGC 2026 2.jpg", width: 4240, height: 2832, source: "Supplied artist original · 4240 × 2832 px · Unchanged JPG" },
+];
+
+export const SJB_EL_GRAN_COMBO_LOGO: SjbArtistVisual = { label: "Official El Gran Combo logo", image: logo.url, download: "LOGO EGC.png", width: 1023, height: 839, source: "Supplied artist original · 1023 × 839 px · Unchanged PNG; dark viewing ground is not part of the file" };
+export const SJB_EL_GRAN_COMBO_ILLUSTRATION: SjbArtistVisual = { label: "Don Rafael Ithier · Official illustration", image: illustration.url, download: "Ilustracion Rafael Ithier.PNG", width: 1254, height: 1254, source: "Supplied artist original · 1254 × 1254 px · Unchanged PNG; separate file preview, not an assembled promotion" };
+
+export const SJB_EL_GRAN_COMBO_FONTS = [
+  { label: "Phosphate Fixed Solid", url: phosphate.url, download: "Phosphate_Fixed_Solid.ttf", format: "TTF" },
+  { label: "ITC Avant Garde Gothic Medium", url: avantGarde.url, download: "ITC Avant Garde Gothic Medium.otf", format: "OTF" },
+] as const;
