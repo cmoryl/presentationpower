@@ -62,10 +62,11 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
       { label: "Player of the Game · 20 × 8 ft", url: "https://www.canva.com/d/I6x3z920uMSniJp" },
       { label: "Wepa Bubble · 20 × 8 ft", url: "https://www.canva.com/d/IzyPDCw8g9UI4jP" },
       { label: "Billboard source artwork", url: "/events/san-juan-bowl/billboards" },
+      { label: "Marketing image originals", url: "#bowl-marketing-images" },
     ],
     specs: ["Interactive walls, 20 × 8 ft: Make the Catch, Measure Up, It's Good, Player of the Game, Wepa Bubble.", "12 booth kits: side banners 33.5 × 80 in, 48 in floor decal, hand props, selfie frame."],
     direction: ["Bad-ass, fast-action football; professional, modern, cinematic; interactive (the guest has a job and a place to stand); bowl marketing included; built from the most recent billboard designs."],
-    open: ["Sizes are stock sizes, not a vendor spec.", "Prop phrases are placeholder copy.", "Photo plates are concept resolution.", "Eleven existing Canva pages are saved separately as demo references (December 4 snapshot); no installation photography or production approval is implied."],
+    open: ["Sizes are stock sizes, not a vendor spec.", "Prop phrases are placeholder copy.", "Photo plates are concept resolution.", "Eleven existing Canva pages are saved separately as demo references (December 4 snapshot); no installation photography or production approval is implied.", "Six supplied Shutterstock marketing originals added to the designer image area; user confirmed marketing licensing. These source images do not replace live Creator Zone artwork or imply approval of a finished design."],
   },
   {
     id: "screen-loops", name: "Screen loops", tier: 3, status: "live", updated: "2026-12-03",

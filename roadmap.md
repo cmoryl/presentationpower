@@ -1,4 +1,9 @@
 # Roadmap
+## Bowl licensed marketing image originals
+- [x] User confirmed all six supplied Shutterstock images are licensed for Bowl marketing; preserve original JPGs and distinguish source images from finished campaign approvals.
+- [x] Add designer gallery to signed-in production and merged designer/brand-kit area, with Marketing navigation, enlargement and original downloads; update existing workstream without replacing live art.
+- [x] Verified all six served JPGs byte-identical to uploads, signed-out production gate, public-share exclusion, twelve focused tests and automatic build.
+- [ ] Signed-in gallery/enlargement/download-click and phone checks blocked: requester has no matching auth account and temporary test-user creation returns HTTP 500. Original file delivery verified separately.
 ## Bowl future bus-wrap references
 - [x] Save all four supplied images unchanged and add a separate next-year reference gallery under Bus wraps, retaining the windows-only live brief and production status.
 - [x] Verified all four images at original dimensions, signed-in gallery/enlargement, byte-identical PNG download, phone no-overflow and signed-out redirect; six focused tests and automatic build pass.

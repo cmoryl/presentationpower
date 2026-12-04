@@ -32,7 +32,7 @@ export function ProductionVisuals({ visuals, missing, layout = "standard" }: Pro
               <p className="text-xs text-muted-foreground">{visual.source}</p>
               <div className="flex flex-wrap gap-2 pt-1">
                 {visual.sourceUrl && <Button asChild variant="outline" size="sm"><a href={visual.sourceUrl} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Source file</a></Button>}
-                {visual.download && <Button asChild variant="outline" size="sm"><a href={visual.image} download={visual.download}><Download aria-hidden />PNG</a></Button>}
+                {visual.download && <Button asChild variant="outline" size="sm"><a href={visual.image} download={visual.download}><Download aria-hidden />{ /\.jpe?g$/i.test(visual.download) ? "JPG" : "PNG" }</a></Button>}
               </div>
             </figcaption>
           </figure>

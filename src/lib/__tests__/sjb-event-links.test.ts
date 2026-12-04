@@ -33,6 +33,6 @@ describe("Bowl event isolation", () => {
   });
   it("omits every internal production destination for signed-out visitors", () => {
     expect(sjbEventAreas(false).flatMap((area) => area.tools).filter((tool) => tool.link.to === "/events/san-juan-bowl/production")).toEqual([]);
-    expect(sjbEventAreas(true).flatMap((area) => area.tools).filter((tool) => tool.link.to === "/events/san-juan-bowl/production").length).toBe(16);
+    expect(sjbEventAreas(true).flatMap((area) => area.tools).filter((tool) => tool.link.to === "/events/san-juan-bowl/production").length).toBe(17);
   });
 });

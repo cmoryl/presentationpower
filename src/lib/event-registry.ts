@@ -525,6 +525,7 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
       { label: "Social posts", detail: "Every campaign set, with picture and Illustrator downloads.", link: { to: "/events/san-juan-bowl/social" } },
       { label: "Social calendar", detail: "Every planned post by date, with dark and light Canva and Illustrator files.", link: { to: "/events/san-juan-bowl/social-calendar" } },
       { label: "Email banners", detail: "Twelve banners in Canva, with English and Spanish artwork and PNG downloads.", link: { to: "/events/san-juan-bowl/email-banners" } },
+      { label: "Marketing images", detail: "Six licensed Shutterstock originals for designers, with JPG downloads.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "bowl-marketing-images" } },
       { label: "Tagline treatments", detail: "Designer direction and pending artwork preview.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "tagline" } },
     ],
   },
