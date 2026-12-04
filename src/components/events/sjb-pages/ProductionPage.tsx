@@ -10,6 +10,7 @@ import { SJB_BUS_WRAP_REFERENCES, SJB_PRODUCTION_PRINT_MATERIALS, SJB_PRODUCTION
 import { ProductionVisuals } from "./ProductionVisuals";
 import { SJB_CREATOR_ZONE_DEMOS } from "@/lib/sjb-creator-zone-demos";
 import { MarketingImages } from "./MarketingImages";
+import { CreatorZoneKits } from "./CreatorZoneKits";
 
 export function ProductionPage() {
   const userId = useSessionUser();
@@ -30,6 +31,7 @@ export function ProductionPage() {
           {SJB_EXPRESSION_TIERS.map((tier) => <Button key={tier.tier} asChild variant="outline" size="sm"><a href={`#production-tier-${tier.tier}`}>Tier {tier.tier} · {tier.name}</a></Button>)}
           <Button asChild variant="outline" size="sm"><a href="#print-materials">Print Materials</a></Button>
           <Button asChild variant="outline" size="sm"><a href="#creator-zone-demos">Creator Zone demos</a></Button>
+          <Button asChild variant="outline" size="sm"><a href="#creator-zone-kits">Creator Zone editable kits</a></Button>
           <Button asChild variant="outline" size="sm"><a href="#bus-wrap-references">Bus wrap references</a></Button>
           <Button asChild variant="outline" size="sm"><a href="#bowl-marketing-images">Marketing images</a></Button>
         </nav>
@@ -48,6 +50,7 @@ export function ProductionPage() {
                   {work.liveFile.url && <Button asChild variant="outline" size="sm" className="mt-2"><a href={work.liveFile.url} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Open live file</a></Button>}
                   {work.links?.length ? <div className="mt-3 flex flex-wrap gap-2">{work.links.map((link) => <Button key={link.url} asChild variant="outline" size="sm"><a href={link.url} {...(link.url.startsWith("https://") ? { target: "_blank", rel: "noreferrer" } : {})}><ExternalLink aria-hidden />{link.label}</a></Button>)}</div> : null}
                   <ProductionVisuals visuals={SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === work.id)?.visuals ?? []} missing={SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === work.id)?.missing ?? null} />
+                  {work.id === "creator-zone" && <CreatorZoneKits />}
                   {work.id === "bus-wraps" && <section id="bus-wrap-references" aria-labelledby="bus-wrap-references-heading" className="mt-8 scroll-mt-48 border-t border-border pt-6">
                     <h4 id="bus-wrap-references-heading" className="text-xl font-semibold">Bus wraps · Next-year references</h4>
                     <p className="mt-2 text-sm text-muted-foreground">Four supplied examples for possible use next year, not selected or approved production designs. The existing windows-only brief and designer’s live file remain unchanged.</p>

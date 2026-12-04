@@ -1,4 +1,9 @@
 # Roadmap
+## Supplied Creator Zone test comps and sources
+- [x] Inspected two overview boards and archive: twelve kits with 72 JPGs, 60 PDF-compatible AI files and 60 SVG files; macOS metadata excluded.
+- [x] Add supplied test-comp gallery with sixty individual preview downloads and twelve AI/SVG source packs, preserving originals and current live artwork.
+- [x] Verified all 86 served files, twelve byte-identical source packs with 192 original entries, sixty parseable SVGs, sixty PDF-compatible AI headers, signed-out protection, eight focused tests and automatic build; previews retain supplied pixels.
+- [ ] Signed-in gallery/enlargement/download-click and phone checks blocked by no matching requester account and test-user creation HTTP 500. Illustrator fidelity and vendor print approval remain unverified; no live Canva connection claimed.
 ## Bowl licensed marketing image originals
 - [x] User confirmed all six supplied Shutterstock images are licensed for Bowl marketing; preserve original JPGs and distinguish source images from finished campaign approvals.
 - [x] Add designer gallery to signed-in production and merged designer/brand-kit area, with Marketing navigation, enlargement and original downloads; update existing workstream without replacing live art.

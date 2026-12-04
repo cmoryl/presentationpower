@@ -20,7 +20,7 @@ export function ProductionVisuals({ visuals, missing, layout = "standard" }: Pro
   );
   return (
     <>
-      <div className={`mt-4 grid gap-4 sm:grid-cols-2 ${layout === "standard" ? "lg:grid-cols-3" : ""}`}>
+      <div className={`mt-4 grid gap-4 ${visuals.length > 1 ? `sm:grid-cols-2 ${layout === "standard" ? "lg:grid-cols-3" : ""}` : ""}`}>
         {visuals.map((visual) => (
           <figure key={visual.image} className="min-w-0">
             <Button variant="ghost" className={`group relative ${layout === "wide" ? "aspect-[5/2]" : "aspect-[4/3]"} h-auto w-full overflow-hidden rounded-md border border-border bg-muted p-3`} onClick={() => setSelected(visual)} aria-label={`Enlarge ${visual.label}`} title={`Enlarge ${visual.label}`}>
