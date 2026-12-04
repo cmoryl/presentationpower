@@ -203,6 +203,7 @@ import { Route as EventsSanJuanBowlBadgesRouteImport } from './routes/events.san
 import { Route as EventsSanJuanBowlBillboardsRouteImport } from './routes/events.san-juan-bowl_.billboards'
 import { Route as EventsSanJuanBowlBrandKitRouteImport } from './routes/events.san-juan-bowl_.brand-kit'
 import { Route as EventsSanJuanBowlEmailBannersRouteImport } from './routes/events.san-juan-bowl_.email-banners'
+import { Route as EventsSanJuanBowlProductionRouteImport } from './routes/events.san-juan-bowl_.production'
 import { Route as EventsSanJuanBowlSocialRouteImport } from './routes/events.san-juan-bowl_.social'
 import { Route as EventsSanJuanBowlSocialCalendarRouteImport } from './routes/events.san-juan-bowl_.social-calendar'
 import { Route as EventsSanJuanBowlStadiumRouteImport } from './routes/events.san-juan-bowl_.stadium'
@@ -1246,6 +1247,12 @@ const EventsSanJuanBowlEmailBannersRoute =
     path: '/san-juan-bowl/email-banners',
     getParentRoute: () => EventsRoute,
   } as any)
+const EventsSanJuanBowlProductionRoute =
+  EventsSanJuanBowlProductionRouteImport.update({
+    id: '/san-juan-bowl_/production',
+    path: '/san-juan-bowl/production',
+    getParentRoute: () => EventsRoute,
+  } as any)
 const EventsSanJuanBowlSocialRoute = EventsSanJuanBowlSocialRouteImport.update({
   id: '/san-juan-bowl_/social',
   path: '/san-juan-bowl/social',
@@ -1782,6 +1789,7 @@ export interface FileRoutesByFullPath {
   '/events/san-juan-bowl/billboards': typeof EventsSanJuanBowlBillboardsRoute
   '/events/san-juan-bowl/brand-kit': typeof EventsSanJuanBowlBrandKitRoute
   '/events/san-juan-bowl/email-banners': typeof EventsSanJuanBowlEmailBannersRoute
+  '/events/san-juan-bowl/production': typeof EventsSanJuanBowlProductionRoute
   '/events/san-juan-bowl/social': typeof EventsSanJuanBowlSocialRoute
   '/events/san-juan-bowl/social-calendar': typeof EventsSanJuanBowlSocialCalendarRoute
   '/events/san-juan-bowl/stadium': typeof EventsSanJuanBowlStadiumRoute
@@ -2036,6 +2044,7 @@ export interface FileRoutesByTo {
   '/events/san-juan-bowl/billboards': typeof EventsSanJuanBowlBillboardsRoute
   '/events/san-juan-bowl/brand-kit': typeof EventsSanJuanBowlBrandKitRoute
   '/events/san-juan-bowl/email-banners': typeof EventsSanJuanBowlEmailBannersRoute
+  '/events/san-juan-bowl/production': typeof EventsSanJuanBowlProductionRoute
   '/events/san-juan-bowl/social': typeof EventsSanJuanBowlSocialRoute
   '/events/san-juan-bowl/social-calendar': typeof EventsSanJuanBowlSocialCalendarRoute
   '/events/san-juan-bowl/stadium': typeof EventsSanJuanBowlStadiumRoute
@@ -2295,6 +2304,7 @@ export interface FileRoutesById {
   '/events/san-juan-bowl_/billboards': typeof EventsSanJuanBowlBillboardsRoute
   '/events/san-juan-bowl_/brand-kit': typeof EventsSanJuanBowlBrandKitRoute
   '/events/san-juan-bowl_/email-banners': typeof EventsSanJuanBowlEmailBannersRoute
+  '/events/san-juan-bowl_/production': typeof EventsSanJuanBowlProductionRoute
   '/events/san-juan-bowl_/social': typeof EventsSanJuanBowlSocialRoute
   '/events/san-juan-bowl_/social-calendar': typeof EventsSanJuanBowlSocialCalendarRoute
   '/events/san-juan-bowl_/stadium': typeof EventsSanJuanBowlStadiumRoute
@@ -2555,6 +2565,7 @@ export interface FileRouteTypes {
     | '/events/san-juan-bowl/billboards'
     | '/events/san-juan-bowl/brand-kit'
     | '/events/san-juan-bowl/email-banners'
+    | '/events/san-juan-bowl/production'
     | '/events/san-juan-bowl/social'
     | '/events/san-juan-bowl/social-calendar'
     | '/events/san-juan-bowl/stadium'
@@ -2809,6 +2820,7 @@ export interface FileRouteTypes {
     | '/events/san-juan-bowl/billboards'
     | '/events/san-juan-bowl/brand-kit'
     | '/events/san-juan-bowl/email-banners'
+    | '/events/san-juan-bowl/production'
     | '/events/san-juan-bowl/social'
     | '/events/san-juan-bowl/social-calendar'
     | '/events/san-juan-bowl/stadium'
@@ -3067,6 +3079,7 @@ export interface FileRouteTypes {
     | '/events/san-juan-bowl_/billboards'
     | '/events/san-juan-bowl_/brand-kit'
     | '/events/san-juan-bowl_/email-banners'
+    | '/events/san-juan-bowl_/production'
     | '/events/san-juan-bowl_/social'
     | '/events/san-juan-bowl_/social-calendar'
     | '/events/san-juan-bowl_/stadium'
@@ -4622,6 +4635,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventsSanJuanBowlEmailBannersRouteImport
       parentRoute: typeof EventsRoute
     }
+    '/events/san-juan-bowl_/production': {
+      id: '/events/san-juan-bowl_/production'
+      path: '/san-juan-bowl/production'
+      fullPath: '/events/san-juan-bowl/production'
+      preLoaderRoute: typeof EventsSanJuanBowlProductionRouteImport
+      parentRoute: typeof EventsRoute
+    }
     '/events/san-juan-bowl_/social': {
       id: '/events/san-juan-bowl_/social'
       path: '/san-juan-bowl/social'
@@ -5182,6 +5202,7 @@ interface EventsRouteChildren {
   EventsSanJuanBowlBillboardsRoute: typeof EventsSanJuanBowlBillboardsRoute
   EventsSanJuanBowlBrandKitRoute: typeof EventsSanJuanBowlBrandKitRoute
   EventsSanJuanBowlEmailBannersRoute: typeof EventsSanJuanBowlEmailBannersRoute
+  EventsSanJuanBowlProductionRoute: typeof EventsSanJuanBowlProductionRoute
   EventsSanJuanBowlSocialRoute: typeof EventsSanJuanBowlSocialRoute
   EventsSanJuanBowlSocialCalendarRoute: typeof EventsSanJuanBowlSocialCalendarRoute
   EventsSanJuanBowlStadiumRoute: typeof EventsSanJuanBowlStadiumRoute
@@ -5252,6 +5273,7 @@ const EventsRouteChildren: EventsRouteChildren = {
   EventsSanJuanBowlBillboardsRoute: EventsSanJuanBowlBillboardsRoute,
   EventsSanJuanBowlBrandKitRoute: EventsSanJuanBowlBrandKitRoute,
   EventsSanJuanBowlEmailBannersRoute: EventsSanJuanBowlEmailBannersRoute,
+  EventsSanJuanBowlProductionRoute: EventsSanJuanBowlProductionRoute,
   EventsSanJuanBowlSocialRoute: EventsSanJuanBowlSocialRoute,
   EventsSanJuanBowlSocialCalendarRoute: EventsSanJuanBowlSocialCalendarRoute,
   EventsSanJuanBowlStadiumRoute: EventsSanJuanBowlStadiumRoute,
