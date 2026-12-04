@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { toast } from 'sonner';
+import { fetchCleanSjbSocialImage } from '@/lib/sjb-clean-social-image';
 import { ArrowLeft, Check, Download, ExternalLink, FolderOpen, Layers, Maximize2, Search, X } from 'lucide-react';
 import { sjbIllustratorMaster, sjbIllustratorFileName } from '@/lib/sjb-illustrator-masters';
 import { Button, Input } from '@/design-system/element';
@@ -31,13 +33,13 @@ function PostSequences({ design }: { design: SjbSocialStudioDesign }) {
 async function saveSocialImage(d: SjbSocialStudioDesign) {
   const name = `san-juan-bowl-${d.collectionId}-${d.name}-${sjbCanvaSize(d)}`.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '');
   try {
-    const blob = await (await fetch(d.previewUrl)).blob();
+    const blob = await fetchCleanSjbSocialImage(d.previewUrl);
     const ext = blob.type.includes('jpeg') ? 'jpg' : blob.type.includes('webp') ? 'webp' : 'png';
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a'); a.href = url; a.download = `${name}.${ext}`; a.click();
     setTimeout(() => URL.revokeObjectURL(url), 2000);
-  } catch {
-    window.open(d.previewUrl, '_blank', 'noopener');
+  } catch (error) {
+    toast.error(error instanceof Error ? error.message : 'Image download failed.');
   }
 }
 

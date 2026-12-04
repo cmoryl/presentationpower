@@ -2,21 +2,23 @@
 // site shows (newest Canva sync, or the bundled original), so packs never lag
 // behind the live pictures.
 export type SjbPackPage = { url: string; name: string };
+import { fetchCleanSjbSocialImage } from "./sjb-clean-social-image";
 
 function isPng(b: Uint8Array) { return b[0] === 0x89 && b[1] === 0x50; }
 
 export async function buildSjbSequencePack(kind: "zip" | "pdf", pages: SjbPackPage[], width: number, height: number): Promise<Blob> {
   const bytes = await Promise.all(pages.map(async (p) => {
-    const r = await fetch(p.url, { cache: "no-store" });
-    if (!r.ok) throw new Error("A picture could not be downloaded.");
-    return new Uint8Array(await r.arrayBuffer());
+    const image = await fetchCleanSjbSocialImage(p.url);
+    return new Uint8Array(await image.arrayBuffer());
   }));
   if (kind === "zip") {
     const { default: JSZip } = await import("jszip");
     const zip = new JSZip();
     bytes.forEach((d, i) => {
-      const base = pages[i]!.name.replace(/\.(jpe?g|png)$/i, "");
-      zip.file(`${base}.${isPng(d) ? "png" : "jpg"}`, d);
+      const page = pages[i];
+      if (!page) throw new Error("Missing sequence page.");
+      const base = page.name.replace(/\.(jpe?g|png|webp)$/i, "");
+      zip.file(`${base}.${isPng(d) ? "png" : d[0] === 0xff ? "jpg" : "webp"}`, d);
     });
     return zip.generateAsync({ type: "blob", compression: "STORE" });
   }

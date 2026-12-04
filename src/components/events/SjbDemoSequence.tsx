@@ -7,6 +7,7 @@
 // badge, so a download can never be mistaken for approved artwork.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
+import { fetchCleanSjbSocialImage } from "@/lib/sjb-clean-social-image";
 import { Button } from "@/design-system/element";
 import {
   assetFileSlug,
@@ -454,9 +455,7 @@ export function SjbDemoSequence({ post, mode, format }: SjbDemoSequenceProps) {
     try {
       const cover = sjbCalendarCover(post.n, mode, format);
       if (kind === "page" && active === 0 && cover) {
-        const response = await fetch(cover.downloadUrl);
-        if (!response.ok) throw new Error("Saved cover could not be downloaded.");
-        downloadAssetBlob(await response.blob(), cover.downloadName);
+        downloadAssetBlob(await fetchCleanSjbSocialImage(cover.downloadUrl), cover.downloadName);
         return;
       }
       if (kind === "pdf") downloadAssetBlob(await exportAssetsPdf(t, { background: look.base }), `${slug}.pdf`);

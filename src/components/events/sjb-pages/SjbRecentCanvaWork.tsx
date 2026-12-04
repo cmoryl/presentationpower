@@ -2,6 +2,7 @@
 import { Download, ExternalLink } from "lucide-react";
 import { Button } from "@/design-system/element";
 import { SJB_RECENT_CANVA, type SjbRecentArea } from "@/lib/sjb-recent-canva";
+import { downloadCleanSjbSocial } from "@/lib/sjb-social-download";
 
 export function SjbRecentCanvaWork({ area, title, id }: { area: SjbRecentArea; title: string; id: string }) {
   const designs = SJB_RECENT_CANVA.filter((d) => d.area === area);
@@ -28,7 +29,7 @@ export function SjbRecentCanvaWork({ area, title, id }: { area: SjbRecentArea; t
                 </a>
                 <div className="flex items-center justify-between gap-2 p-2">
                   <span className="text-xs font-medium text-foreground">{p.label}</span>
-                  <a href={p.image} download={p.download} aria-label={`Download ${d.title} ${p.label}`} className="inline-flex items-center gap-1 text-xs font-semibold text-primary underline"><Download className="size-3.5" aria-hidden />PNG</a>
+                  <Button asChild variant="link" size="sm"><a href={p.image} download={p.download} onClick={event => downloadCleanSjbSocial(event, p.image, p.download)} aria-label={`Download ${d.title} ${p.label}`}><Download className="size-3.5" aria-hidden />PNG</a></Button>
                 </div>
               </li>
             ))}

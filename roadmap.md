@@ -1,4 +1,7 @@
 # Roadmap
+## Bowl social download metadata cleanup
+- [x] Audited 1,123 stored social/export files and ZIP contents; six empty legacy placeholders skipped. Cleaned 11 local and 46 hosted legacy images with identical pixels, preserving original hosted sources; all 46 new served copies byte-verified. Receipt: docs/sjb-social-metadata-audit-2026-12-04.json.
+- [x] Added final JPEG/PNG/WebP cleanup to social image, saved-cover, recent-social/email and sequence ZIP/PDF downloads; unchecked fallback blocked. Twenty-two focused tests and automatic build pass; actual 1080-square social PNG downloaded with no metadata/AI markers or page errors. Additional calendar-single/ZIP browser checks timed out; pack behavior tested separately.
 ## Next-year reference downloads
 - [x] Add clearly labelled individual downloads to all four next-year bus-wrap references and their enlarged previews; preserve unchanged images and future-reference warnings.
 - [x] Signed-in browser verification downloaded all four valid PNGs plus the enlarged-preview copy; phone layout fits with no page errors, four focused data tests pass and automatic build is OK.

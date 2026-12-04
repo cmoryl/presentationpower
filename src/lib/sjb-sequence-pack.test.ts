@@ -2,8 +2,8 @@ import { describe, expect, it, vi } from "vitest";
 import JSZip from "jszip";
 import { buildSjbSequencePack } from "./sjb-sequence-pack";
 
-const jpg = new Uint8Array([0xff, 0xd8, 0xff, 1]);
-const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47]);
+const jpg = new Uint8Array([0xff, 0xd8, 0xff, 0xda, 0, 2, 1, 0xff, 0xd9]);
+const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 13, 10, 26, 10, 0, 0, 0, 0, 73, 69, 78, 68, 174, 66, 96, 130]);
 
 describe("buildSjbSequencePack", () => {
   it("packs the exact bytes fetched from the shown picture URLs", async () => {
@@ -13,7 +13,9 @@ describe("buildSjbSequencePack", () => {
     const zip = await JSZip.loadAsync(await blob.arrayBuffer());
     expect(seen).toEqual(["/a.jpg", "/api/public/canva-sync/D1?v=2"]);
     expect(Object.keys(zip.files).sort()).toEqual(["p1.jpg", "p2.png"]);
-    expect(new Uint8Array(await zip.file("p2.png")!.async("uint8array"))).toEqual(png);
+    const picture = zip.file("p2.png");
+    if (!picture) throw new Error("Missing PNG entry");
+    expect(new Uint8Array(await picture.async("uint8array"))).toEqual(png);
   });
   it("fails loudly when a picture is missing", async () => {
     vi.stubGlobal("fetch", async () => new Response("", { status: 404 }));

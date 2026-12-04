@@ -9,6 +9,7 @@ import {
   SJB_EMAIL_BANNER_SIZE,
 } from "@/lib/sjb-email-banners";
 import { SJB_EVENT } from "@/lib/san-juan-bowl";
+import { downloadCleanSjbSocial } from "@/lib/sjb-social-download";
 
 export function EmailBannersPage() {
   return (
@@ -66,6 +67,7 @@ export function EmailBannersPage() {
                   <a
                     href={b.image}
                     download={b.download}
+                    onClick={event => downloadCleanSjbSocial(event, b.image, b.download)}
                     className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#03002C]/25 px-3 py-1.5 text-[12px] font-semibold hover:bg-[#F2F2F2]"
                   >
                     <Download className="h-3.5 w-3.5" aria-hidden /> PNG
