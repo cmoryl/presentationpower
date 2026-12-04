@@ -1,4 +1,4 @@
-import { Download, ExternalLink } from "lucide-react";
+import { ArrowDown, Download, ExternalLink } from "lucide-react";
 import { useEffect } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { Button } from "@/design-system/element";
@@ -14,6 +14,7 @@ import { CreatorZoneKits } from "./CreatorZoneKits";
 import { ElGranComboMaterials } from "./ElGranComboMaterials";
 import { SJB_BUS_WINDOW_PACKAGE } from "@/lib/sjb-bus-windows";
 import { ScreenLoopAnimations } from "./ScreenLoopAnimations";
+import { SJB_CREATOR_ZONE_KIT_OVERVIEWS } from "@/lib/sjb-creator-zone-kits";
 
 export function ProductionPage() {
   const userId = useSessionUser();
@@ -34,12 +35,28 @@ export function ProductionPage() {
           {SJB_EXPRESSION_TIERS.map((tier) => <Button key={tier.tier} asChild variant="outline" size="sm"><a href={`#production-tier-${tier.tier}`}>Tier {tier.tier} · {tier.name}</a></Button>)}
           <Button asChild variant="outline" size="sm"><a href="#print-materials">Print Materials</a></Button>
           <Button asChild variant="outline" size="sm"><a href="#screen-loops">Screen-loop animations</a></Button>
-          <Button asChild variant="outline" size="sm"><a href="#creator-zone-demos">Creator Zone demos</a></Button>
-          <Button asChild variant="outline" size="sm"><a href="#creator-zone-kits">Creator Zone editable kits</a></Button>
-          <Button asChild variant="outline" size="sm"><a href="#bus-wrap-references">Bus wrap references</a></Button>
+          <Button asChild variant="outline" size="sm"><a href="#creator-zone-references">Creator Zone &amp; next-year references</a></Button>
           <Button asChild variant="outline" size="sm"><a href="#bowl-marketing-images">Marketing images</a></Button>
           <Button asChild variant="outline" size="sm"><a href="#el-gran-combo">El Gran Combo · Pre-game</a></Button>
         </nav>
+        <section id="creator-zone-references" aria-labelledby="creator-zone-references-heading" className="mt-8 scroll-mt-48 border-y border-border py-6">
+          <h2 id="creator-zone-references-heading" className="text-2xl font-semibold">Creator Zone &amp; next-year references</h2>
+          <p className="mt-2 text-sm text-muted-foreground">Concepts and reusable source files — separate from this year’s production artwork. Creator Zone concepts are not assigned to a future year; bus-wrap studies are next-year references only.</p>
+          <div className="mt-5 grid gap-6 md:grid-cols-3">
+            {[
+              { hash: "creator-zone-demos", title: "Creator Zone · Walls & backdrops", status: "DEMO REFERENCES", detail: "Six interactive wall demos and five backdrop / scene references, with Canva links.", image: SJB_CREATOR_ZONE_DEMOS[0]?.visuals[0]?.image },
+              { hash: "creator-zone-kits", title: "Creator Zone · Editable booth kits", status: "TEST COMPS · NOT APPROVED", detail: "Twelve Football and Fun kits, sixty piece previews and original AI / SVG source packs.", image: SJB_CREATOR_ZONE_KIT_OVERVIEWS[0]?.image },
+              { hash: "bus-wrap-references", title: "Next year · Bus-wrap studies", status: "FUTURE REFERENCE ONLY", detail: "Four supplied examples. Not this year’s bus-window print package or approved future artwork.", image: SJB_BUS_WRAP_REFERENCES[0]?.image },
+            ].map((reference) => <article key={reference.hash} className="min-w-0">
+              <p className="mb-2 border-l-4 border-primary pl-3 text-xs font-semibold text-foreground">{reference.status}</p>
+              <Button asChild variant="ghost" className="aspect-[5/3] h-auto w-full overflow-hidden rounded-md border border-border bg-muted p-2"><a href={`#${reference.hash}`} aria-label={`View ${reference.title}`}>{reference.image && <img src={reference.image} alt={reference.title} className="h-full w-full object-contain" />}</a></Button>
+              <h3 className="mt-3 text-lg font-semibold">{reference.title}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{reference.detail}</p>
+              <Button asChild variant="outline" size="sm" className="mt-3"><a href={`#${reference.hash}`}><ArrowDown aria-hidden />View examples &amp; files</a></Button>
+            </article>)}
+          </div>
+          <Button asChild variant="outline" size="sm" className="mt-5"><a href="#creator-zone">Creator Zone · Designer direction &amp; live sources<ArrowDown aria-hidden /></a></Button>
+        </section>
         <div className="mt-10"><MarketingImages /></div>
         <div className="mt-10"><ElGranComboMaterials /></div>
         {SJB_EXPRESSION_TIERS.map((tier) => (
@@ -59,13 +76,15 @@ export function ProductionPage() {
                   {work.id === "screen-loops" ? <ScreenLoopAnimations /> : <ProductionVisuals layout={work.id === "feather-flags" ? "portrait" : work.id === "bus-wraps" ? "wide" : "standard"} visuals={SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === work.id)?.visuals ?? []} missing={SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === work.id)?.missing ?? null} />}
                   {work.id === "creator-zone" && <CreatorZoneKits />}
                   {work.id === "bus-wraps" && <section id="bus-wrap-references" aria-labelledby="bus-wrap-references-heading" className="mt-8 scroll-mt-48 border-t border-border pt-6">
-                    <h4 id="bus-wrap-references-heading" className="text-xl font-semibold">Bus wraps · Next-year references</h4>
+                    <p className="mb-3 border-l-4 border-primary pl-3 text-sm font-semibold">FUTURE REFERENCE ONLY · NOT THIS YEAR’S PRINT PACKAGE</p>
+                    <h4 id="bus-wrap-references-heading" className="text-2xl font-semibold">Next-year references · Bus-wrap studies</h4>
                     <p className="mt-2 text-sm text-muted-foreground">Four supplied examples for possible use next year, not selected or approved production designs. The existing windows-only brief and designer’s live file remain unchanged.</p>
                     <p className="mt-2 text-sm text-muted-foreground">Dates, colours, measurements and claims such as “official” or “production-ready” inside these images belong to the supplied studies; they do not confirm next year’s event details, brand approval or print readiness. Designer sign-off and vehicle-specific vendor templates are still required.</p>
                     <ProductionVisuals visuals={SJB_BUS_WRAP_REFERENCES} layout="wide" />
                   </section>}
                   {work.id === "creator-zone" && <section id="creator-zone-demos" aria-labelledby="creator-zone-demos-heading" className="mt-8 scroll-mt-48 border-t border-border pt-6">
-                    <h4 id="creator-zone-demos-heading" className="text-xl font-semibold">Creator Zone · Demo references</h4>
+                    <p className="mb-3 border-l-4 border-primary pl-3 text-sm font-semibold">DEMO REFERENCES · NOT INSTALLATION PHOTOS OR APPROVED MASTERS</p>
+                    <h4 id="creator-zone-demos-heading" className="text-2xl font-semibold">Creator Zone · Wall, backdrop &amp; scene demos</h4>
                     <p className="mt-2 text-sm text-muted-foreground">Existing Canva concepts for future reference, captured December 4, 2026. These are artwork demos, not photographs of a built area; vendor sizes and designer sign-off remain pending.</p>
                     {SJB_CREATOR_ZONE_DEMOS.map((group) => <div key={group.id} className="mt-6"><h5 className="text-lg font-semibold">{group.title}</h5><ProductionVisuals visuals={group.visuals} layout="wide" /></div>)}
                   </section>}

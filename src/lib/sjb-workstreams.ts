@@ -69,6 +69,8 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
       { label: "Billboard source artwork", url: "/events/san-juan-bowl/billboards" },
       { label: "Marketing image originals", url: "#bowl-marketing-images" },
       { label: "Supplied test comps and editable booth kits", url: "#creator-zone-kits" },
+      { label: "Creator Zone demos · Walls, backdrops and scene references", url: "#creator-zone-demos" },
+      { label: "Creator Zone and future-reference directory", url: "#creator-zone-references" },
     ],
     specs: ["Interactive walls, 20 × 8 ft: Make the Catch, Measure Up, It's Good, Player of the Game, Wepa Bubble.", "12 booth kits: side banners 33.5 × 80 in, 48 in floor decal, hand props, selfie frame."],
     direction: ["Bad-ass, fast-action football; professional, modern, cinematic; interactive (the guest has a job and a place to stand); bowl marketing included; built from the most recent billboard designs."],

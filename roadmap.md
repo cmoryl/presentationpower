@@ -1,4 +1,8 @@
 # Roadmap
+## Clearer Creator Zone and next-year reference navigation
+- [x] Add a prominent illustrated reference directory, dedicated Bowl menu area and clear demo/test/future labels; retain original artwork, source links and approval limits.
+- [x] Fifteen focused tests and automatic build pass; phone-browser sign-in redirect and public-share exclusion verified.
+- [ ] Signed-in directory appearance and section jumps remain unverified: requester has no matching account and temporary test-user creation returns HTTP 500.
 ## Bowl screen-loop animations
 - [x] Add three saved Canva animations with muted playback, full-screen controls, original-resolution metadata-clean downloads and live source links; approval/synchronization limits retained.
 - [x] Verified all nine served files byte-identical, original video/audio packets preserved, three playback copies play/pause with measured dimensions, sixteen focused tests, signed-out redirect, public-share exclusion and automatic build.

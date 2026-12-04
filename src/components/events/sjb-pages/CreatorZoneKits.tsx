@@ -6,7 +6,8 @@ import { ProductionVisuals } from "./ProductionVisuals";
 export function CreatorZoneKits() {
   return (
     <section id="creator-zone-kits" aria-labelledby="creator-zone-kits-heading" className="mt-8 scroll-mt-48 border-t border-border pt-6">
-      <h4 id="creator-zone-kits-heading" className="text-xl font-semibold">Creator Zone · Supplied test comps &amp; editable kits</h4>
+      <p className="mb-3 border-l-4 border-primary pl-3 text-sm font-semibold">TEST COMPS · EDITABLE SOURCES · NOT APPROVED PRINT MASTERS</p>
+      <h4 id="creator-zone-kits-heading" className="text-2xl font-semibold">Creator Zone · Supplied test comps &amp; editable kits</h4>
       <p className="mt-2 text-sm text-muted-foreground">Twelve supplied concepts in Football and Fun sets. Each source pack contains the original kit board, five JPG previews, five PDF-compatible Illustrator files and five SVGs. These are supplied editable files, not a verified live Canva connection or approved print masters.</p>
       <p className="mt-2 text-sm text-muted-foreground">Tier 3 · Chris’s authorship or sign-off, vendor templates, image resolution and final copy still need confirmation. Source filenames state 33 × 80 in banners; the earlier written brief states 33.5 × 80 in. Confirm the required size before production.</p>
       <ProductionVisuals visuals={SJB_CREATOR_ZONE_KIT_OVERVIEWS} layout="wide" />

@@ -559,8 +559,17 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
       { label: "T-shirts", detail: "Existing front/back artwork and retained comps.", link: { to: "/events/san-juan-bowl/tshirts" } },
       { label: "Matchup tee", detail: "Designer live-file baseline; artwork preview to follow.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "matchup-tee" } },
       { label: "Flag football jerseys", detail: "Sublimated proof direction and open logo confirmation.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "flag-football-jerseys" } },
-      { label: "Creator Zone", detail: "Interactive walls, backdrops and booth-kit working files.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "creator-zone" } },
       { label: "El Gran Combo · Pre-game performance", detail: "Tailgate stage artist originals, mandatory promotional rules and approval contacts.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "el-gran-combo" } },
+    ],
+  },
+  {
+    id: "creator-references", title: "Creator Zone & next-year references", summary: "Demo walls, editable booth kits and separate future bus-wrap studies — not approved production artwork.",
+    tools: [
+      { label: "All Creator Zone & future references", detail: "Visual directory of demos, supplied test comps and next-year studies.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "creator-zone-references" } },
+      { label: "Creator Zone · Live sources & direction", detail: "Designer baseline, interactive walls and open requirements.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "creator-zone" } },
+      { label: "Creator Zone · Wall & backdrop demos", detail: "Eleven saved demo references with previews and Canva sources.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "creator-zone-demos" } },
+      { label: "Creator Zone · Editable test kits", detail: "Twelve supplied Football / Fun test comps with AI and SVG source packs.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "creator-zone-kits" } },
+      { label: "Next-year references · Bus wraps", detail: "Four future studies, separate from this year’s bus-window artwork.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "bus-wrap-references" } },
     ],
   },
   {
