@@ -15,6 +15,8 @@ export const SjbSectionIcon = forwardRef<SVGSVGElement, SjbSectionIconProps>(
       billboards: <><rect x="2" y="3" width="20" height="13" rx="1" /><path d="M7 16v6m10-6v6M5 7h14M5 11h9" /></>,
       badges: <><path d="m8 3 4 5 4-5M12 8v3" /><rect x="5" y="10" width="14" height="12" rx="2" /><circle cx="12" cy="14" r="1.5" /><path d="M9 19h6" /></>,
       production: <><rect x="4" y="4" width="16" height="18" rx="2" /><path d="M9 2h6v4H9Zm-2 9 1 1 2-2m2 1h5m-10 5 1 1 2-2m2 1h5" /></>,
+      print: <><path d="M6 8V2h12v6M6 17H3V8h18v9h-3" /><path d="M6 14h12v8H6Zm11-3h1" /></>,
+      share: <><circle cx="5" cy="12" r="3" /><circle cx="19" cy="5" r="3" /><circle cx="19" cy="19" r="3" /><path d="m8 10 8-4M8 14l8 4" /></>,
       tshirts: <><path d="m8 3-6 4 3 5 3-2v12h8V10l3 2 3-5-6-4c0 4-8 4-8 0Z" /><path d="M10 12h4m-4 3h4" /></>,
       stadium: <><ellipse cx="12" cy="12" rx="10" ry="5" /><path d="M2 12v6c3 6 17 6 20 0v-6M6 9V3m12 6V3M4 3h4m8 0h4M7 14v-4h10v4M6 17v4m6-3v5m6-6v4" /></>,
       "stadium-policies": <><path d="m12 2 9 4v6c0 5-9 10-9 10S3 17 3 12V6Z" /><path d="m8 12 3 3 5-6" /></>,

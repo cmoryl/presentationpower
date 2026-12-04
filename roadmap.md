@@ -1,4 +1,7 @@
 # Roadmap
+## Bowl material-area navigation
+- [x] Separate Print, Signage, Event Materials and Marketing in the Bowl home and pinned menu; both derive from the same area registry with specific existing material/workstream destinations.
+- [x] Verified seventeen navigation/data tests, all four submenus, exact poster and stage jumps, phone menu/no-overflow and signed-out/share exclusion of production links; automatic build OK. No NEXT, artwork, event facts or PDF changes.
 ## Bowl production visuals and print materials
 - [x] Add source-labelled artwork previews and enlargement to the production register, retaining nine Preview to follow states for unhosted work.
 - [x] Add Print Materials from the existing poster, flyer, tabletop and napkin files; signed-in desktop/phone, all 30 images, enlargement and no-overflow verified without page errors.

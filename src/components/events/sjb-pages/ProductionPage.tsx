@@ -1,4 +1,6 @@
 import { ExternalLink } from "lucide-react";
+import { useEffect } from "react";
+import { useRouterState } from "@tanstack/react-router";
 import { Button } from "@/design-system/element";
 import { SjbShell } from "@/components/events/SjbShare";
 import { SJB_EXPRESSION_TIERS } from "@/lib/san-juan-bowl";
@@ -9,6 +11,13 @@ import { ProductionVisuals } from "./ProductionVisuals";
 
 export function ProductionPage() {
   const userId = useSessionUser();
+  const hash = useRouterState({ select: (state) => state.location.hash });
+  // Cross-page menu links can arrive before the confirmed session renders the target.
+  useEffect(() => {
+    if (!userId || !hash) return;
+    const frame = requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView({ block: "start" }));
+    return () => cancelAnimationFrame(frame);
+  }, [userId, hash]);
   if (!userId) return null;
   return (
     <SjbShell>
@@ -47,7 +56,7 @@ export function ProductionPage() {
           <h2 id="print-materials" className="scroll-mt-48 text-2xl font-semibold">Print Materials</h2>
           <p className="mt-2 text-sm text-muted-foreground">Saved posters, flyers, tabletop pieces and napkins. These PNGs are artwork previews, not press-ready masters; confirm the printer’s specifications in the live source file.</p>
           {SJB_PRODUCTION_PRINT_MATERIALS.map((material) => (
-            <article key={material.id} className="mt-6 border-b border-border pb-6">
+            <article key={material.id} id={`print-${material.id}`} className="mt-6 scroll-mt-48 border-b border-border pb-6">
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div><h3 className="text-lg font-semibold">{material.title}</h3><p className="mt-1 text-sm text-muted-foreground">{material.size}</p></div>
                 <Button asChild variant="outline" size="sm"><a href={material.canvaUrl} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Open in Canva</a></Button>

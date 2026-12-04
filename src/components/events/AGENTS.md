@@ -1,5 +1,7 @@
 # San Juan Bowl event pages and assets
 
+- Bowl home areas and grouped masthead menus derive from `SJB_EVENT_AREAS` through `sjbEventAreas`; production hashes target the existing signed-in register and late session rendering scrolls to the destination — why: specific material links and internal visibility must not drift across menus.
+
 - Bowl script rules (brand guide PDF, digital billboards, Illustrator masters) live in `scripts/AGENTS.md`.
 - Bowl lettering, logo, guide, colour-separation, micro/major-piece and stadium-page rules live in `src/components/events/sjb-pages/AGENTS.md`; Bowl merch and social-sequence/calendar rules live in `src/components/events/sjb-merch/AGENTS.md`.
 - Bowl game-day timelines share `sjb-game-day` and read kickoff from `SJB_EVENT`; `SjbScheduleDemos` draws Feed/Story/Flyer game and fan views from those same entries and approved dark logo, separately from unsaved/unapproved Canva candidates — why: visible draft artwork must not invent times or imply saved Canva files or production approval.

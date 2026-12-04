@@ -4,6 +4,10 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useSessionUser } from "@/hooks/use-session-user";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
+import { ChevronDown } from "lucide-react";
+import { Button } from "@/design-system/element";
+import { sjbEventAreas } from "@/lib/event-registry";
 import "@fontsource/barlow-condensed/500.css";
 import "@fontsource/barlow-condensed/700.css";
 import "@fontsource/barlow-condensed/700-italic.css";
@@ -19,25 +23,21 @@ export const SJB_GRIT = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 const hex = (id: string) => SJB_COLORS.find((c) => c.id === id)?.hex ?? "#000";
 const PLATE = SJB_STADIUM_RENDERS.find((r) => r.ratio === "2:1") ?? SJB_STADIUM_RENDERS[0];
 
-/** In-app Bowl sections, in site order. */
-export const SJB_SITE_NAV: { to: string; label: string; seg: string }[] = [
-  { to: "/events/san-juan-bowl", label: "Overview", seg: "" },
-  { to: "/events/san-juan-bowl/brand-kit", label: "Brand kit", seg: "brand-kit" },
-  { to: "/events/san-juan-bowl/social", label: "Social", seg: "social" },
-  { to: "/events/san-juan-bowl/social-calendar", label: "Calendar", seg: "social-calendar" },
-  { to: "/events/san-juan-bowl/billboards", label: "Billboards", seg: "billboards" },
-  { to: "/events/san-juan-bowl/badges", label: "Badges", seg: "badges" },
-  { to: "/events/san-juan-bowl/production", label: "Production", seg: "production" },
-  { to: "/events/san-juan-bowl/tshirts", label: "T-shirts", seg: "tshirts" },
-  { to: "/events/san-juan-bowl/stadium", label: "Stadium", seg: "stadium" },
-  { to: "/events/san-juan-bowl/stadium-policies", label: "Policies", seg: "stadium-policies" },
-];
+const AREA_LABELS: Record<string, string> = {
+  brand: "Brand", marketing: "Marketing", print: "Print", signage: "Signage",
+  "event-materials": "Event materials", venue: "Game day", production: "Production", share: "Share",
+};
+const AREA_ICONS: Record<string, string> = {
+  brand: "brand-kit", marketing: "social", print: "print", signage: "billboards",
+  "event-materials": "badges", venue: "stadium", production: "production", share: "share",
+};
 
 const SECTION: Record<string, string> = {
   "brand-kit": "Brand kit", designers: "Designer files", guide: "Brand guide", lettering: "Lettering spec",
   "single-colour": "Single-colour logos", billboards: "Digital billboards",
   social: "Social posts", "social-calendar": "Social calendar", "stadium-policies": "Stadium policies",
   stadium: "Stadium", badges: "Attendee badges", tshirts: "T-shirts", production: "Production register",
+  "email-banners": "Email banners",
 };
 
 function useBowlPath() {
@@ -56,6 +56,7 @@ export function SjbSiteNav({ className = "" }: { className?: string }) {
   const userId = useSessionUser();
   const { share, parts } = useBowlPath();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const hash = useRouterState({ select: (s) => s.location.hash });
   const sentinelRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const stuckRef = useRef(false);
@@ -124,16 +125,37 @@ export function SjbSiteNav({ className = "" }: { className?: string }) {
         className={`sjb-site-nav relative overflow-x-auto border-t border-white/15 ${stuck ? "sjb-site-nav--stuck" : ""} ${className}`}
         style={style}>
         <ul className="mx-auto flex w-max min-w-full justify-center gap-1 px-4 sm:px-8">
-          {SJB_SITE_NAV.filter((n) => n.seg !== "production" || Boolean(userId)).map((n) => {
-            const active = n.seg === top;
+          <li>
+            <Button asChild variant="ghost" className="sjb-site-nav-link h-auto min-w-20 flex-col gap-2 rounded-none border-b-[3px] px-3 py-4 text-[15px] font-bold italic uppercase text-white/75 hover:bg-white/5 hover:text-white" style={{ borderColor: top === "" ? gold : "transparent", color: top === "" ? gold : undefined }}>
+              <Link to="/events/$eventId" params={{ eventId: "san-juan-bowl" }} aria-current={top === "" ? "page" : undefined}><SjbSectionIcon section="" className="size-6 shrink-0" />Overview</Link>
+            </Button>
+          </li>
+          {sjbEventAreas(Boolean(userId)).map((area) => {
+            const active = area.tools.some((tool) => tool.link.to === pathname && (tool.link.hash ? tool.link.hash === hash : !hash));
             return (
-              <li key={n.to}>
-                <Link to={n.to as string} aria-current={active ? "page" : undefined}
-                  className="sjb-site-nav-link flex min-w-20 flex-col items-center gap-2 border-b-[3px] px-3 py-4 text-[15px] font-bold italic uppercase tracking-normal text-white/75 hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:outline-white"
-                  style={{ borderColor: active ? gold : "transparent", color: active ? gold : undefined }}>
-                  <SjbSectionIcon section={n.seg} className="size-6 shrink-0" />
-                  {n.label}
-                </Link>
+              <li key={area.id}>
+                <DropdownMenu.Root>
+                  <DropdownMenu.Trigger asChild>
+                    <Button variant="ghost" aria-label={AREA_LABELS[area.id] ?? area.title}
+                      className="sjb-site-nav-link h-auto min-w-20 flex-col gap-2 rounded-none border-b-[3px] px-3 py-4 text-[15px] font-bold italic uppercase text-white/75 hover:bg-white/5 hover:text-white focus-visible:outline-white"
+                      style={{ borderColor: active ? gold : "transparent", color: active ? gold : undefined }}>
+                      <SjbSectionIcon section={AREA_ICONS[area.id] ?? "brand-kit"} className="size-6 shrink-0" />
+                      <span className="flex items-center gap-1 whitespace-nowrap">{AREA_LABELS[area.id] ?? area.title}<ChevronDown className="size-3" aria-hidden /></span>
+                    </Button>
+                  </DropdownMenu.Trigger>
+                  <DropdownMenu.Portal>
+                    <DropdownMenu.Content align="start" sideOffset={6} collisionPadding={12} className="z-50 max-h-[70dvh] w-80 max-w-[calc(100vw-24px)] overflow-y-auto rounded-md border border-border bg-popover p-2 text-popover-foreground shadow-lg">
+                      <DropdownMenu.Label className="px-3 py-2 text-sm font-semibold">{area.title}</DropdownMenu.Label>
+                      <DropdownMenu.Separator className="mb-1 h-px bg-border" />
+                      {area.tools.map((tool) => <DropdownMenu.Item key={tool.label} asChild>
+                        <Link {...tool.link} className="block rounded px-3 py-2.5 outline-none data-highlighted:bg-muted focus-visible:ring-2 focus-visible:ring-ring">
+                          <span className="block text-sm font-semibold">{tool.label}</span>
+                          <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{tool.detail}</span>
+                        </Link>
+                      </DropdownMenu.Item>)}
+                    </DropdownMenu.Content>
+                  </DropdownMenu.Portal>
+                </DropdownMenu.Root>
               </li>
             );
           })}

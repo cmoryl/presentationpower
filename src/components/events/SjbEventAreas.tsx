@@ -1,14 +1,16 @@
 // San Juan Bowl event home: grouped area map so every page is one click away.
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Palette, Megaphone, Landmark, Signpost, Share2 } from "lucide-react";
-import { SJB_EVENT_AREAS } from "@/lib/event-registry";
+import { ArrowRight, Palette, Megaphone, Landmark, Signpost, Share2, Printer, BadgeCheck, ClipboardList } from "lucide-react";
+import { sjbEventAreas } from "@/lib/event-registry";
 import { SJB_COLORS } from "@/lib/san-juan-bowl";
+import { useSessionUser } from "@/hooks/use-session-user";
 
-const ICONS = { brand: Palette, marketing: Megaphone, venue: Landmark, production: Signpost, share: Share2 } as const;
+const ICONS = { brand: Palette, marketing: Megaphone, print: Printer, signage: Signpost, "event-materials": BadgeCheck, venue: Landmark, production: ClipboardList, share: Share2 } as const;
 const navy = SJB_COLORS.find((c) => c.id === "navy")?.hex;
 const gold = SJB_COLORS.find((c) => c.id === "gold")?.hex;
 
 export function SjbEventAreas() {
+  const userId = useSessionUser();
   return (
     <section aria-labelledby="bowl-areas" className="mt-10">
       <h2 id="bowl-areas" className="flex items-center gap-3 text-lg font-semibold text-foreground">
@@ -17,13 +19,12 @@ export function SjbEventAreas() {
       </h2>
       <p className="text-sm text-muted-foreground">Pick an area to find everything for it.</p>
       <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {SJB_EVENT_AREAS.map((g, gi) => {
+        {sjbEventAreas(Boolean(userId)).map((g) => {
           const Icon = ICONS[g.id as keyof typeof ICONS] ?? Palette;
           return (
             <div
               key={g.id}
-              className="sjb-rise rounded-xl border border-border bg-card p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-              style={{ animationDelay: `${gi * 90}ms` }}
+              className="min-w-0 border-t border-border py-5"
             >
               <div className="flex items-center gap-3">
                 <span
