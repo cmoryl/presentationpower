@@ -2,6 +2,7 @@
 // plate, grit, Light-social lettering) plus the Bowl section nav, so every Bowl
 // page reads as one site inside Element. Facts only from SJB_EVENT.
 import { Link, useRouterState } from "@tanstack/react-router";
+import { useSessionUser } from "@/hooks/use-session-user";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import "@fontsource/barlow-condensed/500.css";
 import "@fontsource/barlow-condensed/700.css";
@@ -26,6 +27,7 @@ export const SJB_SITE_NAV: { to: string; label: string; seg: string }[] = [
   { to: "/events/san-juan-bowl/social-calendar", label: "Calendar", seg: "social-calendar" },
   { to: "/events/san-juan-bowl/billboards", label: "Billboards", seg: "billboards" },
   { to: "/events/san-juan-bowl/badges", label: "Badges", seg: "badges" },
+  { to: "/events/san-juan-bowl/production", label: "Production", seg: "production" },
   { to: "/events/san-juan-bowl/tshirts", label: "T-shirts", seg: "tshirts" },
   { to: "/events/san-juan-bowl/stadium", label: "Stadium", seg: "stadium" },
   { to: "/events/san-juan-bowl/stadium-policies", label: "Policies", seg: "stadium-policies" },
@@ -35,7 +37,7 @@ const SECTION: Record<string, string> = {
   "brand-kit": "Brand kit", designers: "Designer files", guide: "Brand guide", lettering: "Lettering spec",
   "single-colour": "Single-colour logos", billboards: "Digital billboards",
   social: "Social posts", "social-calendar": "Social calendar", "stadium-policies": "Stadium policies",
-  stadium: "Stadium", badges: "Attendee badges", tshirts: "T-shirts",
+  stadium: "Stadium", badges: "Attendee badges", tshirts: "T-shirts", production: "Production register",
 };
 
 function useBowlPath() {
@@ -51,6 +53,7 @@ function useBowlPath() {
  *  It pins under the Element header where one is rendered, and to the very top
  *  on the shell-less Bowl pages (badges, T-shirts, calendar, policies). */
 export function SjbSiteNav({ className = "" }: { className?: string }) {
+  const userId = useSessionUser();
   const { share, parts } = useBowlPath();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const sentinelRef = useRef<HTMLDivElement>(null);
@@ -121,7 +124,7 @@ export function SjbSiteNav({ className = "" }: { className?: string }) {
         className={`sjb-site-nav relative overflow-x-auto border-t border-white/15 ${stuck ? "sjb-site-nav--stuck" : ""} ${className}`}
         style={style}>
         <ul className="mx-auto flex w-max min-w-full justify-center gap-1 px-4 sm:px-8">
-          {SJB_SITE_NAV.map((n) => {
+          {SJB_SITE_NAV.filter((n) => n.seg !== "production" || Boolean(userId)).map((n) => {
             const active = n.seg === top;
             return (
               <li key={n.to}>

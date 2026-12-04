@@ -218,3 +218,9 @@
 
 ## Current Bowl badges refresh
 - [x] Refreshed final badge PNG/JPG and all twelve credential pages (eleven badges plus terms), preserving cleaned Canva pixels. Desktop/mobile gallery, all fourteen served-file byte comparisons and three actual downloads verified; ten focused tests passed. Lanyards retained.
+
+## SJB design-session sync
+- [x] Expression tiers and scoped guide rules updated; both venue-date SVGs retain DATE TBC (visible text and desc). No saved SVG generator found; original downloads, packs and PDF unchanged.
+- [x] Twelve typed workstreams and signed-in register/navigation added. Public guide, mobile layout and signed-out redirect verified.
+- [ ] Signed-in production-register verification: blocked because test-account creation returned auth HTTP 500; no substitute or simulated session used.
+- [x] Standing rules and public-safe matchup baseline note added; no saved brand-kit JSON export script found, so both JSON copies remain unchanged. Full run: 2861 passed, 7 failed; corrected the outdated built-badge availability test and focused rerun passed, leaving six previously recorded unrelated failures. Automatic preview build checks pass; manual tsgo not run under platform instructions.

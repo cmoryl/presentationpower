@@ -1,0 +1,99 @@
+import { SJB_COLORS } from "./san-juan-bowl";
+
+export interface SjbWorkstream {
+  id: string;
+  name: string;
+  tier: 1 | 2 | 3;
+  status: "live" | "in progress" | "concept" | "exploratory";
+  /** ISO date, retaining month precision when the design session supplied no day. */
+  updated: string;
+  liveFile: { label: string; url?: string };
+  specs: string[];
+  direction: string[];
+  open: string[];
+}
+
+// Non-master colours below are reported proposal/access-zone values, never palette additions.
+const masterColours = ["navy", "gold", "sky"].map((id) => SJB_COLORS.find((colour) => colour.id === id)?.hex).join(" / ");
+
+export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
+  {
+    id: "credentials", name: "Credentials", tier: 2, status: "live", updated: "2026-12-02",
+    liveFile: { label: "SJB-Credential-Cards", url: "https://canva.link/tr0kxesukzrcnoa" },
+    specs: ["13 pages, each 4 × 6 in: 10 proposal fronts, Creator/Influencer front, back with mandatory terms, F&B wristbands.", "Zone colours: Field #1B7A3E, Team Area #C8102E, Clubhouse #C2410C, Press Box #6A2C91, Broadcast #1257A8, VIP #FFD500, Service #4B5563."],
+    direction: ["One card per page, vector shapes and live editable type, no top holes.", "The Credential Guidelines text is mandatory on the back; wristband terms sit on the back with the access key."],
+    open: ["Creator/Influencer pass name, band colour (#0A9396) and zones are proposed, not signed off.", `The credential proposal's navy/yellow/cyan (#0C0F22 / #FFD500 / #00ADE8) differ slightly from the brand master (${masterColours}) — align to master.`],
+  },
+  {
+    id: "matchup-tee", name: "Matchup tee", tier: 3, status: "live", updated: "2026-12-04",
+    liveFile: { label: "Dropbox · SJB/Matchup Tees/CM_V1/SJB-Matchup-Tee-LIVE.ai (designer's file; baseline)" },
+    specs: ["Three artboards, 12 × 10.8 in: white, navy, and a white alternate with palms."],
+    direction: ["For print at every stage; full crest as centrepiece with restyled SAN JUAN BOWL lettering, helmets either side, curved PUERTO RICO in the logo lettering style, date/venue line, yellow matchup ribbon; sun, where used, in the logo's sun style."],
+    open: ["Helmets and team names are stand-ins until the matchup is announced."],
+  },
+  {
+    id: "main-stage", name: "Main stage", tier: 2, status: "in progress", updated: "2026-12-03",
+    liveFile: { label: "Dropbox · Design Team Folder/SJB/Main Stage - Master Live Project/ (master SVG, 15 per-area files, links, proofs)" },
+    specs: [],
+    direction: ["Artwork follows the logo's flat illustration style, not 3D; nothing stretched.", "Outer LED panels mirror about the centre panel's sun and waves; hanging side banners are the pennant banner set; designer adds logos himself."],
+    open: ["Pennant variation not chosen.", "Vendor sizes needed.", "Files are sRGB with no PMS/CMYK yet.", "Header, wings and barricade art still follow the concept render's shaded look."],
+  },
+  {
+    id: "pennant-banners", name: "Pennant banners", tier: 2, status: "in progress", updated: "2026-12-02",
+    liveFile: { label: "Long navy pennant working files" },
+    specs: ["Crest and wordmark on a gable-top header, logo waves and sun in the point; six variations.", "Beach-event edition in 3 lengths (6, 10, 15 ft) × 3 widths (36, 24, 18 in)."],
+    direction: ["Narrow proportions; tops integrated with the design; waves drawn as breakers in the logo's own language with real attention to detail."],
+    open: ["Beach set not yet in Dropbox.", "Wording is placeholder.", "Beach edition uses sand and tint colours outside the brand palette.", "No bleed, pole pocket or grommets drawn."],
+  },
+  {
+    id: "creator-zone", name: "Creator Zone (influencer area)", tier: 3, status: "concept", updated: "2026-12-03",
+    liveFile: { label: "Canva interactive walls and booth kits" },
+    specs: ["Interactive walls, 20 × 8 ft: Make the Catch, Measure Up, It's Good, Player of the Game, Wepa Bubble.", "12 booth kits: side banners 33.5 × 80 in, 48 in floor decal, hand props, selfie frame."],
+    direction: ["Bad-ass, fast-action football; professional, modern, cinematic; interactive (the guest has a job and a place to stand); bowl marketing included; built from the most recent billboard designs."],
+    open: ["Sizes are stock sizes, not a vendor spec.", "Prop phrases are placeholder copy.", "Photo plates are concept resolution."],
+  },
+  {
+    id: "screen-loops", name: "Screen loops", tier: 3, status: "live", updated: "2026-12-03",
+    liveFile: { label: 'Canva · "large screen anamate" and "Side anamated banners"' },
+    specs: ["Large screen 3840 × 960 and side strip 1920 × 70; 12 s seamless at 30 fps, built to run in sync from the Canva designs."],
+    direction: [], open: ["Stadium background photo is low resolution and stays soft."],
+  },
+  {
+    id: "tagline", name: "Tagline", tier: 3, status: "in progress", updated: "2026-12-02",
+    liveFile: { label: "Version A layered SVG for Canva; ribbon and footer-style treatments" },
+    specs: ["The first-ever American college football game in Puerto Rico.", "Slanted stacked type with cyan extruded shadow (version A, layered SVG for Canva); single-line ribbon styled after the logo's yellow ribbon with star ends, in colour variations; footer-style version."],
+    direction: ["On the ribbon the line reads as one continuous line, no separators; ribbon angles and flow taken from the logo ribbon, not squared off."],
+    open: ["Spanish version."],
+  },
+  {
+    id: "bus-wraps", name: "Bus wraps", tier: 2, status: "in progress", updated: "2026-12-02",
+    liveFile: { label: "Designer’s Illustrator comps on the buses 1 & 2 template" },
+    specs: ["Windows only — no body graphics."],
+    direction: ["Waves truly interpreted and continued from the logo, symmetrical each side, never stretched or repeated; TRANSPERFECT ribbon over SAN JUAN BOWL, kept modest in size."],
+    open: ["Render all bus variations.", "Photoreal city-scene renders."],
+  },
+  {
+    id: "flag-football-jerseys", name: "Flag football jerseys", tier: 2, status: "in progress", updated: "2026-11",
+    liveFile: { label: "Champro sublimated proof" },
+    specs: ["Built off the Champro sublimated proof's shapes."],
+    direction: ["Red/white/blue versions only; flat, no shading; no shoulder numbers; focus on sleeve designs; league logos on left/right chest in white (colour on white jerseys)."],
+    open: ["Confirm which league logos."],
+  },
+  {
+    id: "feather-flags", name: "Feather flags", tier: 2, status: "concept", updated: "2026-11-25",
+    liveFile: { label: "Live generic feather-flag template" },
+    specs: ["30 × 132 in generic, with bleed, safe zone and pole sleeve."], direction: [],
+    open: ["Printer's exact size and die line.", "Logo not yet placed."],
+  },
+  {
+    id: "lanyards", name: "Lanyards", tier: 2, status: "in progress", updated: "2026-11",
+    liveFile: { label: "PMS lanyard working files" },
+    specs: ["Colours specified in PMS using the brand guide's Pantone references."], direction: [], open: [],
+  },
+  {
+    id: "bowl-icon", name: "Bowl icon", tier: 1, status: "exploratory", updated: "2026-10-26",
+    liveFile: { label: "Bowl icon concepts" },
+    specs: ["SJB monogram + waves, fortress football, garita ball, star shield, plus six mixed concepts."], direction: [],
+    open: ["Palette was sampled from the concept art (#0e1d39, #19294c, #428eca, #f7cd49), not the brand palette — recolour decision pending."],
+  },
+];

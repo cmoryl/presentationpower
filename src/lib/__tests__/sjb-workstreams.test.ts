@@ -1,0 +1,38 @@
+import { describe, expect, it } from "vitest";
+import { SJB_WORKSTREAMS } from "../sjb-workstreams";
+import { SJB_EXPRESSION_TIERS, SJB_LOCKUPS, SJB_EVENT, SJB_MIN_SIZES, SJB_COLORS } from "../san-juan-bowl";
+import { isPublicNoLoginPath, requiresSignInPath } from "../sign-out";
+
+describe("Bowl design-session governance", () => {
+  it("keeps exactly the twelve supplied workstreams and their tier/status assignments", () => {
+    expect(SJB_WORKSTREAMS.map((w) => [w.id, w.tier, w.status])).toEqual([
+      ["credentials", 2, "live"], ["matchup-tee", 3, "live"], ["main-stage", 2, "in progress"],
+      ["pennant-banners", 2, "in progress"], ["creator-zone", 3, "concept"], ["screen-loops", 3, "live"],
+      ["tagline", 3, "in progress"], ["bus-wraps", 2, "in progress"], ["flag-football-jerseys", 2, "in progress"],
+      ["feather-flags", 2, "concept"], ["lanyards", 2, "in progress"], ["bowl-icon", 1, "exploratory"],
+    ]);
+  });
+  it("retains supplied date precision instead of inventing days", () => {
+    expect(SJB_WORKSTREAMS.map((w) => w.updated)).toEqual([
+      "2026-12-02", "2026-12-04", "2026-12-03", "2026-12-02", "2026-12-03", "2026-12-03",
+      "2026-12-02", "2026-12-02", "2026-11", "2026-11-25", "2026-11", "2026-10-26",
+    ]);
+    expect(SJB_WORKSTREAMS.filter((w) => w.liveFile.url).map((w) => w.liveFile.url)).toEqual(["https://canva.link/tr0kxesukzrcnoa"]);
+  });
+  it("requires sign-in for the internal register without closing the public Bowl guide", () => {
+    expect(requiresSignInPath("/events/san-juan-bowl/production")).toBe(true);
+    expect(isPublicNoLoginPath("/events/san-juan-bowl/production/")).toBe(false);
+    expect(isPublicNoLoginPath("/events/san-juan-bowl/production/anything")).toBe(false);
+    expect(isPublicNoLoginPath("/events/san-juan-bowl/brand-kit/guide")).toBe(true);
+  });
+  it("retains three expression tiers, the core reproduction minimums and the master palette", () => {
+    expect(SJB_EXPRESSION_TIERS.map((t) => t.tier)).toEqual([1, 2, 3]);
+    expect(SJB_MIN_SIZES.find((s) => s.context === "Print")?.minimum).toBe("40 mm wide");
+    expect(SJB_MIN_SIZES.find((s) => s.context === "Screen")?.minimum).toBe("160 px wide");
+    expect(SJB_COLORS.map((c) => c.hex)).toEqual(["#0D0E21", "#00AAE7", "#FFD600", "#FFFFFF"]);
+  });
+  it("derives the venue lockup date from confirmed event facts", () => {
+    const venue = SJB_LOCKUPS.items.find((l) => l.id === "venue-date");
+    expect(venue?.rules.includes(SJB_EVENT.datesLabel)).toBe(true);
+  });
+});

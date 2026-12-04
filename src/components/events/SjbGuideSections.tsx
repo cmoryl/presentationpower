@@ -17,6 +17,7 @@ import {
   SJB_COLORS,
   SJB_COLOR_NOTES,
   SJB_EVENT,
+  SJB_EXPRESSION_TIERS,
   SJB_LOGOS,
   SJB_LOGO_ANATOMY,
   SJB_LOGO_RULES,
@@ -166,7 +167,18 @@ export function SjbGuideSections({ withSingleColour = true, withLayers = true }:
         </Button>
       </Section>
 
-      <Section n="07" title="Logo don’ts">
+      <Section n="07" title="Expression tiers">
+        <div className="space-y-6">
+          {SJB_EXPRESSION_TIERS.map((tier) => (
+            <div key={tier.tier}>
+              <h3 className="text-lg font-semibold text-foreground">Tier {tier.tier} · {tier.name}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{tier.applications.join(" · ")}</p>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted-foreground">{tier.rules.map((rule) => <li key={rule}>{rule}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </Section>
+      <Section n="08" title="Logo don’ts">
         <ul className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {SJB_MISUSE.map((d) => {
             const s = DONT[d.id] ?? {};

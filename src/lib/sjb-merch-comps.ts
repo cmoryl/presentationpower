@@ -42,7 +42,7 @@ export const SJB_SHIRT_COMPS: SjbShirtComp[] = [
   { id: "staff", name: "Staff crew tee", audience: "Staff", shirt: "navy", front: "chest-shield", back: "crew", word: "STAFF", idea: "Easy to spot in a crowd: small shield on the chest, big STAFF across the back." },
   { id: "volunteer", name: "Volunteer tee", audience: "Volunteers", shirt: "sky", front: "chest-shield", back: "crew", word: "VOLUNTEER", idea: "Bright sky colour so fans can find help fast." },
   { id: "fan", name: "Fan giveaway tee", audience: "Fans", shirt: "white", front: "big-shield", back: "site", idea: "Full-colour shield as the hero; website across the shoulders." },
-  { id: "matchup", name: "Matchup tee", audience: "Fans", shirt: "navy", front: "matchup", back: "date-stack", idea: "ACC vs. Sun Belt on the front, game date and venue stacked on the back." },
+  { id: "matchup", name: "Matchup tee", audience: "Fans", shirt: "navy", front: "matchup", back: "date-stack", idea: "Superseded by the designer’s live Matchup tee baseline (production register: matchup-tee). Earlier comp retained as source material." },
   { id: "lettering", name: "San Juan lettering tee", audience: "Fans / retail", shirt: "gold", front: "lettering", back: "site", idea: "The custom San Juan lettering as a bold chest print on gold." },
   { id: "vip", name: "VIP premium tee", audience: "VIP guests", shirt: "navy", front: "chest-shield", back: "big-shield", idea: "Quiet front, oversized white-outline shield on the back." },
   { id: "media", name: "Media tee", audience: "Media", shirt: "white", front: "type-word", back: "site", word: "MEDIA", idea: "Clear role word on the chest for sideline access." },

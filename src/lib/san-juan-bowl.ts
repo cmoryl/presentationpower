@@ -127,7 +127,7 @@ export const SJB_LOGOS = [
 
 /** What the badge is made of — for briefs and vendor conversations. */
 export const SJB_LOGO_ANATOMY = [
-  { part: "Diamond badge", detail: "The outer navy diamond frame that holds every element; never separated from them." },
+  { part: "Diamond badge", detail: "The outer navy diamond frame that holds every element; never separated from them. Working files also call it the crest or shield — same thing." },
   { part: "El Morro fortress", detail: "The San Juan landmark at the heart of the badge, flanked by palm trees." },
   { part: "Football", detail: "Centred below the fortress — the Bowl itself." },
   { part: "Yellow banner", detail: "Carries TRANSPERFECT across the middle; also the clear-space measuring unit." },
@@ -269,7 +269,7 @@ export const SJB_LOCKUPS = {
       id: "venue-date",
       name: "Badge + venue / date",
       use: "Save-the-dates, posters, invitations and email headers.",
-      rules: "Gold rule 240 × 9 at 0.5x under the badge, then HIRAM BITHORN STADIUM (Geist Bold) and the city/date line (Geist Regular). DATE TBC stays until the organisers confirm the date.",
+      rules: `Gold rule 240 × 9 at 0.5x under the badge, then ${SJB_EVENT.venue.toUpperCase()} (Geist Bold) and the city/date line (Geist Regular). Use the confirmed date: ${SJB_EVENT.datesLabel}; keep the rule and spacing.`,
     },
   ],
 } as const;
@@ -301,13 +301,13 @@ export type SjbMisuseDemo =
 /** The don'ts, each with a live demo of the mistake. */
 export const SJB_MISUSE: ReadonlyArray<{ id: SjbMisuseDemo; title: string; detail: string }> = [
   { id: "stretch", title: "Don't stretch or squash", detail: "The badge always keeps its supplied proportions." },
-  { id: "recolour", title: "Don't recolour", detail: "No tints, gradients or new colours. One-colour use only as shown on the Single colour page: the supplied Navy, Black and White files, or an event-colour ink signed off by the designer." },
+  { id: "recolour", title: "Don't recolour", detail: "No tints, gradients or new colours. One-colour use only as shown on the Single colour page: the supplied Navy, Black and White files, or an event-colour ink signed off by the designer. (Tier 1 — resting badge. Designer-led Tier 3 work is the exception; see Expression tiers.)" },
   { id: "crop", title: "Don't crop", detail: "The whole diamond stays visible, banner to waves." },
   { id: "rotate", title: "Don't rotate", detail: "The badge sits upright on its point, never tilted." },
-  { id: "busy", title: "Don't use busy backgrounds", detail: "No photography or patterns that fight the artwork." },
+  { id: "busy", title: "Don't use busy backgrounds", detail: "No photography or patterns that fight the artwork. (Tier 1 — resting badge. Designer-led Tier 3 work is the exception; see Expression tiers.)" },
   { id: "lowContrast", title: "Don't lose contrast", detail: "Full colour never sits on Caribbean Sky or similar mid-tones." },
-  { id: "shadow", title: "Don't add effects", detail: "No drop shadows, glows, bevels or outlines on the resting logo. Motion graphics may use light and shadow for depth while the badge moves." },
-  { id: "retype", title: "Don't retype the lettering", detail: "The words inside the badge are artwork, not live text." },
+  { id: "shadow", title: "Don't add effects", detail: "No drop shadows, glows, bevels or outlines on the resting logo. Motion graphics may use light and shadow for depth while the badge moves. (Tier 1 — resting badge. Designer-led Tier 3 work is the exception; see Expression tiers.)" },
+  { id: "retype", title: "Don't retype the lettering", detail: "The words inside the badge are artwork, not live text. (Tier 1 — resting badge. Designer-led Tier 3 work is the exception; see Expression tiers.)" },
 ];
 
 export const SJB_LOGO_RULES = [
@@ -320,8 +320,10 @@ export const SJB_LOGO_RULES = [
   "Don't place the badge over busy photography or patterns that fight the artwork.",
 ];
 
+export const SJB_DISPLAY_TYPE_NOTE = "Large-format and campaign work (Tiers 2–3) may use a condensed display face chosen by the designer; current working files use Anton — pending designer sign-off as the official display face.";
+
 export const SJB_TYPE_NOTE =
-  "Supporting type is Geist, the TransPerfect house face — Geist Bold for headlines, Geist Regular for body. The lettering inside the badge is part of the artwork and is never retyped.";
+  "Supporting type for documents, web and Tier 1 is Geist, the TransPerfect house face — Geist Bold for headlines, Geist Regular for body. The lettering inside the badge is part of the artwork and is never retyped. " + SJB_DISPLAY_TYPE_NOTE;
 
 /** Supporting type scale (Geist). Sizes are starting points per surface. */
 export const SJB_TYPE_SCALE = [
@@ -333,10 +335,11 @@ export const SJB_TYPE_SCALE = [
 ] as const;
 
 export const SJB_TYPE_RULES = [
-  "Geist only — no script, slab or novelty faces, even for a sports or island feel.",
+  "For documents, web and Tier 1: Geist only — no script, slab or novelty faces, even for a sports or island feel.",
   "Headlines in Geist Bold, sentence case. Labels may be uppercase with open tracking.",
   "Never set type inside the badge or on its banner; the badge lettering is artwork.",
   "Keep type outside the logo's clear space (1x on every side).",
+  SJB_DISPLAY_TYPE_NOTE,
 ];
 
 /** Suggested share of colour in a layout — guidance, not a measured rule. */
@@ -374,7 +377,7 @@ export function sjbContrast(a: string, b: string) {
 export const SJB_NAMING = [
   { label: "First mention", value: "TransPerfect San Juan Bowl" },
   { label: "After first mention", value: "San Juan Bowl" },
-  { label: "Never", value: "SJB, the TP Bowl, San Juan Classic" },
+  { label: "Never", value: "Never in public-facing copy: SJB, the TP Bowl, San Juan Classic. 'SJB' is fine in internal file names." },
 ];
 
 
@@ -390,3 +393,16 @@ export function sjbKitTokens() {
   const hex = (id: string) => SJB_COLORS.find((c) => c.id === id)!.hex;
   return { primary: hex("navy"), accent: hex("sky"), surface: "#E6F7FD", ink: hex("navy") };
 }
+
+export interface SjbExpressionTier {
+  tier: 1 | 2 | 3;
+  name: string;
+  applications: string[];
+  rules: string[];
+}
+
+export const SJB_EXPRESSION_TIERS: readonly SjbExpressionTier[] = [
+  { tier: 1, name: "Core identity", applications: ["The badge as supplied"], rules: ["Every existing core rule stays exactly as written: clear space, minimum sizes, misuse and single colour."] },
+  { tier: 2, name: "Brand system applications", applications: ["Signage", "Stage", "Pennants", "Flags", "Credentials", "Bus windows", "Lanyards"], rules: ["Logo elements (waves, sun, yellow ribbon with star ends, palms, fort, birds) may be extended and interpreted in the logo's own illustration style: flat fills, thick navy outlines, two-tone shading, hard white highlights.", "No gradients, glow or 3D.", "Waves are interpreted and continued from the logo's waves, never stretched, copied, tiled or placed; compositions are symmetric about the centre line.", "Nothing is ever non-proportionally scaled."] },
+  { tier: 3, name: "Campaign and merch expression", applications: ["Matchup tees", "Creator Zone", "Tagline treatments", "Billboards", "Screen loops"], rules: ["Designer-led stylisation is allowed: restyled/metallic SAN JUAN BOWL lettering, extruded tagline type, photoreal helmets, players and stadium photography, light effects.", "Tier 3 work is authored or signed off by the designer (Chris); nobody else restyles the badge."] },
+];
