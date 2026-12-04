@@ -2,6 +2,7 @@
 
 - Bowl home areas and grouped masthead menus derive from `SJB_EVENT_AREAS` through `sjbEventAreas`; production hashes target the existing signed-in register and late session rendering scrolls to the destination — why: specific material links and internal visibility must not drift across menus.
 - Creator Zone demo references use `sjb-creator-zone-demos` separately from live-file previews, preserving cleaned existing Canva pixels and source/page IDs — why: future-reference concepts and scene plates must not imply installation photography, new artwork or production approval.
+- Bowl screen loops use `sjb-screen-loops` for saved Canva videos, separate lightweight playback and measured export downloads — why: web playback must not imply vendor sizing, synchronized output or artist approval.
 
 - Bowl script rules (brand guide PDF, digital billboards, Illustrator masters) live in `scripts/AGENTS.md`.
 - Bowl lettering, logo, guide, colour-separation, micro/major-piece and stadium-page rules live in `src/components/events/sjb-pages/AGENTS.md`; Bowl merch and social-sequence/calendar rules live in `src/components/events/sjb-merch/AGENTS.md`.

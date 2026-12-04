@@ -5,6 +5,7 @@ import { SJB_LANYARD_FILES } from "./sjb-lanyards";
 import { SJB_EL_GRAN_COMBO_CANVA } from "./sjb-el-gran-combo";
 import { SJB_FEATHER_FLAGS, SJB_FEATHER_FLAG_ILLUSTRATOR } from "./sjb-feather-flags";
 import { SJB_BUS_WINDOW_SETS, SJB_BUS_WINDOW_PACKAGE } from "./sjb-bus-windows";
+import { SJB_SCREEN_LOOPS } from "./sjb-screen-loops";
 
 export interface SjbWorkstream {
   id: string;
@@ -75,10 +76,10 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
   },
   {
     id: "screen-loops", name: "Screen loops", tier: 3, status: "live", updated: "2026-12-04",
-    liveFile: { label: 'Canva · "large screen anamate" and "Side anamated banners" (TransPerfect Canva account; no share link recorded)' },
-    links: [{ label: "Billboard source artwork", url: "/events/san-juan-bowl/billboards" }, { label: "Supplied stadium background · Marketing images", url: "#bowl-marketing-images" }],
+    liveFile: { label: 'Canva · "large screen anamate" and "Side anamated banners"; saved December 4 animation exports added below', url: SJB_SCREEN_LOOPS[0]?.canvaUrl ?? "" },
+    links: [...SJB_SCREEN_LOOPS.map(({ label, canvaUrl }) => ({ label, url: canvaUrl })), { label: "Billboard source artwork", url: "/events/san-juan-bowl/billboards" }, { label: "Supplied stadium background · Marketing images", url: "#bowl-marketing-images" }],
     specs: ["Large screen 3840 × 960 and side strip 1920 × 70; 12 s seamless at 30 fps, built to run in sync from the Canva designs."],
-    direction: [], open: ["Supplied stadium campaign background added to Marketing images: 1440 × 1920 px, unchanged original plus an identical-pixel 300 DPI PNG (4.8 × 6.4 in at 300 DPI). DPI metadata does not increase detail; screen-loop placements remain resolution-limited. Existing live screen artwork is unchanged."],
+    direction: ["Saved Canva animations remain unchanged; lightweight muted playback copies are separate from original-resolution downloads."], open: ["December 4 exports measured: football screen 5760 × 1440, side strip 15082 × 548 (both 12.01 s at 30 fps); El Gran Combo 5760 × 1440 (5 s at 30 fps). Export dimensions differ from the screen brief. Confirm vendor sizing, seamlessness and hardware synchronization; independent web players do not establish synchronized output. EGC, Corp. promotional approval remains not recorded.", "Supplied stadium campaign background added to Marketing images: 1440 × 1920 px, unchanged original plus an identical-pixel 300 DPI PNG (4.8 × 6.4 in at 300 DPI). DPI metadata does not increase detail; screen-loop placements remain resolution-limited. Existing live screen artwork is unchanged."],
   },
   {
     id: "tagline", name: "Tagline", tier: 3, status: "in progress", updated: "2026-12-02",

@@ -1,4 +1,8 @@
 # Roadmap
+## Bowl screen-loop animations
+- [x] Add three saved Canva animations with muted playback, full-screen controls, original-resolution metadata-clean downloads and live source links; approval/synchronization limits retained.
+- [x] Verified all nine served files byte-identical, original video/audio packets preserved, three playback copies play/pause with measured dimensions, sixteen focused tests, signed-out redirect, public-share exclusion and automatic build.
+- [ ] Signed-in gallery/download-click and phone layout checks blocked: requester has no matching account and temporary test-user creation returns HTTP 500. Vendor synchronization and artist approval remain unverified.
 ## Current-year Bowl bus-window package
 - [x] Add three supplied layout previews, unchanged complete ZIP, layout PDFs, cut list and README; keep next-year references separate and preserve release warnings.
 - [x] Verified all nine served files byte-identical, 49 panel PDF trim/bleed dimensions and 98 pieces, sixteen focused tests, sign-in redirect, public-share exclusion and automatic build; inspected all three supplied proof images without alteration.
