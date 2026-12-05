@@ -28,12 +28,12 @@ describe("Bowl event isolation", () => {
   });
   it("provides separate print, signage, event-material and marketing areas with specific destinations", () => {
     expect(sjbEventAreas(true).map((area) => area.id)).toEqual(["brand", "marketing", "print", "signage", "event-materials", "creator-references", "venue", "production", "share"]);
-    expect(SJB_EVENT_AREAS.find((area) => area.id === "print")?.tools.map((tool) => tool.link.hash)).toEqual(["print-materials", "print-DAHbYLnqkFo", "print-DAHcsOLENOk", "print-DAHctm9EcLg", "print-DAHcl41dccs"]);
+    expect(SJB_EVENT_AREAS.find((area) => area.id === "print")?.tools.map((tool) => tool.link.hash)).toEqual(["print-materials", "print-DAHbYLnqkFo", "print-DAHcsOLENOk", "print-DAHctm9EcLg", "print-DAHcl41dccs", "gift-certificate-files"]);
     expect(SJB_EVENT_AREAS.find((area) => area.id === "signage")?.tools.map((tool) => tool.link.hash).filter(Boolean)).toEqual(["main-stage", "pennant-banners", "feather-flags", "bus-wraps", "screen-loops"]);
   });
   it("omits every internal production destination for signed-out visitors", () => {
     expect(sjbEventAreas(false).flatMap((area) => area.tools).filter((tool) => tool.link.to === "/events/san-juan-bowl/production")).toEqual([]);
-    expect(sjbEventAreas(true).flatMap((area) => area.tools).filter((tool) => tool.link.to === "/events/san-juan-bowl/production").length).toBe(22);
+    expect(sjbEventAreas(true).flatMap((area) => area.tools).filter((tool) => tool.link.to === "/events/san-juan-bowl/production").length).toBe(23);
   });
   it("provides direct internal destinations for all Creator Zone and next-year reference subareas", () => {
     expect(sjbEventAreas(true).find((area) => area.id === "creator-references")?.tools.map((tool) => tool.link.hash)).toEqual(["creator-zone-references", "creator-zone", "creator-zone-demos", "creator-zone-kits", "bus-wrap-references"]);
