@@ -1,0 +1,32 @@
+import { Download, ExternalLink } from "lucide-react";
+import { Button } from "@/design-system/element";
+import { useSessionUser } from "@/hooks/use-session-user";
+import { SJB_VARSITY_CANVA_MASTER, SJB_VARSITY_TEMPLATES } from "@/lib/sjb-social-varsity";
+
+/** Signed-in internal section; never rendered on /share routes (Canva edit link). */
+export function VarsityPrintFrames() {
+  const userId = useSessionUser();
+  if (!userId || (typeof window !== "undefined" && window.location.pathname.startsWith("/share"))) return null;
+  return <section id="varsity-print" className="mt-10 border-b border-border pb-10" aria-labelledby="varsity-print-title">
+    <h2 id="varsity-print-title" className="text-2xl font-bold">Social frames · Varsity Print</h2>
+    <div className="mt-4">
+      <Button asChild><a href={SJB_VARSITY_CANVA_MASTER} target="_blank" rel="noreferrer"><ExternalLink />Open live Canva master</a></Button>
+      <p className="mt-2 text-sm text-muted-foreground">10 pages; headline, supporting line and team names are editable text. Frame, date lockup and partner footer are fixed.</p>
+    </div>
+    <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {SJB_VARSITY_TEMPLATES.map((t) => <li key={t.file} className="border border-border bg-card">
+        <div className="relative flex aspect-[4/3] items-center justify-center bg-muted p-3">
+          <img src={t.url} alt={`${t.name} template preview`} loading="lazy" className="max-h-full max-w-full object-contain" />
+          <span className="absolute left-2 top-2 bg-background px-2 py-0.5 text-xs font-semibold">Example content</span>
+        </div>
+        <div className="flex items-center justify-between gap-2 p-4">
+          <div><h3 className="font-semibold">{t.name}</h3><p className="text-sm text-muted-foreground">{t.width}×{t.height} px</p></div>
+          <Button asChild variant="outline" size="sm"><a href={t.url} download={t.file}><Download />Download</a></Button>
+        </div>
+      </li>)}
+    </ul>
+    <details className="mt-6"><summary className="cursor-pointer text-sm font-semibold">Download all (10 files)</summary>
+      <ul className="mt-2 space-y-1 text-sm">{SJB_VARSITY_TEMPLATES.map((t) => <li key={t.file}><a className="underline" href={t.url} download={t.file}>{t.file}</a></li>)}</ul>
+    </details>
+  </section>;
+}

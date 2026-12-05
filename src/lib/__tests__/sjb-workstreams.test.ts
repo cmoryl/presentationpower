@@ -9,13 +9,13 @@ describe("Bowl design-session governance", () => {
       ["credentials", 2, "live"], ["matchup-tee", 3, "live"], ["main-stage", 2, "in progress"],
       ["pennant-banners", 2, "in progress"], ["creator-zone", 3, "concept"], ["screen-loops", 3, "live"],
       ["tagline", 3, "in progress"], ["bus-wraps", 2, "in progress"], ["flag-football-jerseys", 2, "in progress"],
-      ["feather-flags", 2, "in progress"], ["lanyards", 2, "in progress"], ["bowl-icon", 1, "exploratory"], ["gift-certificate", 3, "live"],
+      ["feather-flags", 2, "in progress"], ["lanyards", 2, "in progress"], ["bowl-icon", 1, "exploratory"], ["gift-certificate", 3, "live"], ["social-varsity-print", 3, "templates ready"],
     ]);
   });
   it("retains supplied date precision instead of inventing days", () => {
     expect(SJB_WORKSTREAMS.map((w) => w.updated)).toEqual([
       "2026-12-02", "2026-12-04", "2026-12-03", "2026-12-02", "2026-12-03", "2026-12-04",
-      "2026-12-02", "2026-12-04", "2026-11", "2026-12-04", "2026-11", "2026-10-26", "2026-12-05",
+      "2026-12-02", "2026-12-04", "2026-11", "2026-12-04", "2026-11", "2026-10-26", "2026-12-05", "2026-12-05",
     ]);
     expect(SJB_WORKSTREAMS.find((w) => w.id === "credentials")?.liveFile.url).toBe("https://canva.link/tr0kxesukzrcnoa");
     expect(SJB_WORKSTREAMS.find((w) => w.id === "feather-flags")?.liveFile.url).toMatch(/^\/__l5e\/assets-v1\//);

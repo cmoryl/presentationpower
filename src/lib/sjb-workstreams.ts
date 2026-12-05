@@ -6,6 +6,7 @@ import { SJB_EL_GRAN_COMBO_CANVA } from "./sjb-el-gran-combo";
 import { SJB_FEATHER_FLAGS, SJB_FEATHER_FLAG_ILLUSTRATOR } from "./sjb-feather-flags";
 import { SJB_BUS_WINDOW_SETS, SJB_BUS_WINDOW_PACKAGE } from "./sjb-bus-windows";
 import { SJB_SCREEN_LOOPS } from "./sjb-screen-loops";
+import { SJB_VARSITY_CANVA_MASTER, SJB_VARSITY_TEMPLATES } from "./sjb-social-varsity";
 import giftPrintEn from "@/assets/sjb-gift-certificate/SJB-Gift-Certificate-EN-Print-2up.pdf.asset.json";
 import giftPrintEs from "@/assets/sjb-gift-certificate/SJB-Gift-Certificate-ES-Print-2up.pdf.asset.json";
 import giftPrintEn50 from "@/assets/sjb-gift-certificate/SJB-Gift-Certificate-EN-50-Print-2up.pdf.asset.json";
@@ -17,7 +18,7 @@ export interface SjbWorkstream {
   id: string;
   name: string;
   tier: 1 | 2 | 3;
-  status: "live" | "in progress" | "concept" | "exploratory";
+  status: "live" | "in progress" | "concept" | "exploratory" | "templates ready";
   /** ISO date, retaining month precision when the design session supplied no day. */
   updated: string;
   liveFile: { label: string; url?: string };
@@ -158,5 +159,18 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
       "Illustrator layer script untested in Illustrator.",
       "Uses Anton + Inter (Anton still pending designer sign-off in the guide).",
     ],
+  },
+  {
+    id: "social-varsity-print", name: "Social frames · Varsity Print", tier: 3, status: "templates ready", updated: "2026-12-05",
+    liveFile: { label: "Canva master · Varsity Print (10 pages)", url: SJB_VARSITY_CANVA_MASTER },
+    previews: SJB_VARSITY_TEMPLATES.map((t) => ({ label: `${t.name} · ${t.width}×${t.height} (example content)`, url: t.url })),
+    specs: ["Chris approved 2026-12-05. 10 pages; headline, supporting line and team names are editable text. Frame, date lockup and partner footer are fixed."],
+    direction: [
+      "Cream halftone + palm fronds; weathered navy frame with gold/cyan racing-stripe corners; Anton italic headline.",
+      "DECEMBER 16 /// lockup with Hiram Bithorn Stadium · San Juan, Puerto Rico · 2026 · Kickoff 8:30 PM AST.",
+      "Partner sub-footer: CBS Sports Network | WWW.SANJUANBOWL.COM | ticketera, white single-colour.",
+      "Teams Announced VS template with logo over the top-left corner.",
+    ],
+    open: ["Corner style final pick (Wedge vs Wrap).", "More VS sizes.", "Anton sign-off."],
   },
 ];

@@ -1,13 +1,13 @@
 import { forwardRef, type HTMLAttributes } from "react";
 
 export interface SjbArtworkStatusProps extends HTMLAttributes<HTMLSpanElement> {
-  status: "saved" | "draft" | "live" | "in progress" | "concept" | "exploratory" | "demo" | "future";
+  status: "saved" | "draft" | "live" | "in progress" | "concept" | "exploratory" | "demo" | "future" | "templates ready";
 }
 
 const labels: Record<SjbArtworkStatusProps["status"], string> = {
   saved: "Saved artwork", draft: "Unsaved draft", live: "Live file",
   "in progress": "In progress", concept: "Concept · Not approved",
-  exploratory: "Exploratory", demo: "Demo reference", future: "Future reference",
+  exploratory: "Exploratory", demo: "Demo reference", future: "Future reference", "templates ready": "Templates ready",
 };
 
 export const SjbArtworkStatus = forwardRef<HTMLSpanElement, SjbArtworkStatusProps>(
