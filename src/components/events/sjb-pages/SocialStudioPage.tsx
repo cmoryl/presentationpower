@@ -16,6 +16,7 @@ import shieldDark from '@/assets/san-juan-bowl/sjb-logo-dark.svg.asset.json';
 import shieldLight from '@/assets/san-juan-bowl/sjb-logo-color.svg.asset.json';
 import { SjbSavedSequence } from '../SjbSavedSequence';
 import { SJB_CALENDAR_FORMATS, sjbCalendarSequence, type SjbCalendarFormat } from '@/lib/sjb-calendar-formats';
+import { SjbArtworkStatus } from './SjbArtworkStatus';
 
 function PostSequences({ design }: { design: SjbSocialStudioDesign }) {
   const [format, setFormat] = useState<SjbCalendarFormat | null>(null);
@@ -49,7 +50,8 @@ const SET_COVERS: Record<string, string> = {
 
 export function SjbSocialStudio() {
   const [collectionId, setCollectionId] = useState('all');
-  const [size, setSize] = useState('all');
+  const [size, setSize] = useState('1080×1350');
+  const [expandedCollections, setExpandedCollections] = useState<Set<string>>(new Set());
   const [adType, setAdType] = useState('all');
   const [search, setSearch] = useState('');
   const [assetsOpen, setAssetsOpen] = useState<string | null>(null);
@@ -99,28 +101,31 @@ export function SjbSocialStudio() {
         <label className="grid min-w-0 max-w-full gap-1.5 text-sm font-medium" htmlFor="sjb-type">Ad type<select id="sjb-type" value={adType} onChange={e => setAdType(e.target.value)} className="h-10 max-w-full rounded-md border border-input bg-background px-3 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><option value="all">All ad types</option>{types.map(t => <option key={t}>{t}</option>)}</select></label>
         <div className="grid w-full min-w-0 gap-1.5 sm:w-auto sm:min-w-64 sm:flex-1"><label htmlFor="sjb-search" className="text-sm font-medium">Search</label><div className="relative"><Search aria-hidden className="pointer-events-none absolute left-3 top-3 size-4 text-muted-foreground" /><Input id="sjb-search" type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Search designs…" className="h-10 pl-9 pr-10" />{search && <Button variant="ghost" size="icon" aria-label="Clear search" className="absolute right-0 top-0 size-10" onClick={() => setSearch('')}><X /></Button>}</div></div>
       </div>
-      <p className="mt-5 border-l-2 border-border pl-3 text-sm text-muted-foreground">Draft labels identify unsaved Canva revisions. Saved labels identify Canva snapshots, not campaign approval. Preview images are not full-resolution downloads.</p>
+      <div className="mt-5 flex flex-wrap items-center gap-3"><SjbArtworkStatus status="saved" /><SjbArtworkStatus status="draft" /><span className="text-xs text-muted-foreground">File status is not campaign approval.</span><span className="ml-auto text-sm text-muted-foreground" role="status">{visible.length} designs</span></div>
+      <p className="mt-3 border-l-2 border-border pl-3 text-sm text-muted-foreground">Saved labels identify Canva snapshots, not campaign approval. Preview images are not full-resolution downloads.</p>
       <p className="mt-2 border-l-2 border-border pl-3 text-sm text-muted-foreground">Illustrator files open in Adobe Illustrator with every Canva object on its own layer, live editable text and the vector Bowl shield. Photos and backgrounds stay embedded pictures at Canva's export size, and the named fonts must be installed (listed in each file's README). Rebuilt from the saved Canva designs; refresh manually after Canva edits.</p>
       {visible.length === 0 && <div className="py-20 text-center"><p>No designs in this selection.</p><Button variant="link" onClick={() => { setSize('all'); setAdType('all'); setSearch(''); setCollectionId('all'); }}>Reset filters</Button></div>}
       {SJB_SOCIAL_STUDIO_COLLECTIONS.map(collection => {
         const designs = visible.filter(d => d.collectionId === collection.id);
         if (!designs.length) return null;
+        const shown = expandedCollections.has(collection.id) ? designs : designs.slice(0, 12);
         return <section key={collection.id} aria-labelledby={`collection-${collection.id}`} className="mt-10">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3"><h2 id={`collection-${collection.id}`} className="scroll-mt-24 text-xl font-bold">{collection.name}</h2><div className="flex flex-wrap items-center gap-2">{collection.id === 'light' ? null : <Button variant="outline" size="sm" aria-expanded={assetsOpen === collection.id} onClick={() => setAssetsOpen(o => o === collection.id ? null : collection.id)}><FolderOpen />{assetsOpen === collection.id ? 'Hide design assets' : 'View design assets'}</Button>}<Button asChild variant="link" size="sm"><a href="https://www.canva.com/folder/FAHapVESyK8" target="_blank" rel="noreferrer">Open campaign folder<ExternalLink /></a></Button></div></div>
           {assetsOpen === collection.id && collection.id !== 'light' && <SjbCampaignAssets mode={collection.id as 'set2' | 'set3' | 'set4'} label={collection.name} />}
           <p className="mb-5 text-sm text-muted-foreground">Calendar artwork and reusable advertising sizes. New Canva adaptations await layout review and cleaned exports; originals remain unchanged.</p>
           {designs.some(d => d.format) && <p className="mb-5 text-sm text-muted-foreground">Heroes 1200×600 · Headers 1200×300 · Signature banners 1200×200. Intended display width: 600 px. Email artwork is saved in Canva; email sending and ticket links are not configured.</p>}
           <div className="grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {designs.map(d => <article key={d.id} className="min-w-0 overflow-hidden rounded-lg border border-border bg-background" data-canva-design={d.id}>
+            {shown.map(d => <article key={d.id} className="min-w-0 overflow-hidden rounded-lg border border-border bg-background" data-canva-design={d.id}>
               <Button variant="ghost" className="relative block h-[360px] w-full rounded-none bg-muted p-3" aria-label={`Enlarge ${collection.name} ${d.name} ${sjbCanvaSize(d)}`} onClick={() => setSelected(d)}>
                 {d.previewUrl ? <img src={d.previewUrl} alt={`${collection.name} — ${d.name}, ${sjbCanvaSize(d)}`} loading="lazy" className="h-full w-full object-contain" /> : <span className="grid gap-2 text-center"><Layers className="mx-auto size-8 text-muted-foreground" /><span className="font-semibold">{d.name}</span><span className="text-sm text-muted-foreground">{sjbCanvaSize(d)} px · Canva file ready</span><span className="text-xs text-muted-foreground">Picture awaiting cleaned export</span></span>}<Maximize2 className="absolute bottom-3 right-3 rounded bg-background text-foreground" aria-hidden />
               </Button>
-              <div className="p-4"><div className="flex flex-wrap items-start justify-between gap-2"><h3 className="font-semibold">{d.name}</h3><span className="text-xs text-muted-foreground">{d.status === 'draft' ? 'Draft · unsaved' : 'Saved in Canva'}</span></div><p className="mt-1 text-sm text-muted-foreground">{sjbCanvaSize(d)} px</p><div className="mt-4 flex flex-wrap gap-2"><Button variant="outline" size="sm" disabled={!d.previewUrl} onClick={() => saveSocialImage(d)} aria-label={`Save image: ${collection.name} ${d.name} ${sjbCanvaSize(d)}`}><Download />Save image</Button>{sjbIllustratorMaster(d.id) && <Button asChild variant="outline" size="sm"><a href={sjbIllustratorMaster(d.id) ?? undefined} download={sjbIllustratorFileName([collection.name, d.name, sjbCanvaSize(d)])} aria-label={`Download editable Illustrator file: ${collection.name} ${d.name} ${sjbCanvaSize(d)}`}><Layers />Illustrator file</a></Button>}<Button asChild variant="outline" size="sm"><a href={d.canvaUrl} target="_blank" rel="noreferrer"><ExternalLink />{d.status === 'draft' ? 'Open Canva original' : 'Edit in Canva'}</a></Button></div></div>
+              <div className="p-4"><div className="flex flex-wrap items-start justify-between gap-2"><h3 className="font-semibold">{d.name}</h3><SjbArtworkStatus status={d.status === 'draft' ? 'draft' : 'saved'} /></div><p className="mt-1 text-sm text-muted-foreground">{sjbCanvaSize(d)} px</p><div className="mt-4 flex flex-wrap gap-2"><Button variant="outline" size="sm" disabled={!d.previewUrl} onClick={() => saveSocialImage(d)} aria-label={`Save image: ${collection.name} ${d.name} ${sjbCanvaSize(d)}`}><Download />Save image</Button>{sjbIllustratorMaster(d.id) && <Button asChild variant="outline" size="sm"><a href={sjbIllustratorMaster(d.id) ?? undefined} download={sjbIllustratorFileName([collection.name, d.name, sjbCanvaSize(d)])} aria-label={`Download editable Illustrator file: ${collection.name} ${d.name} ${sjbCanvaSize(d)}`}><Layers />Illustrator file</a></Button>}<Button asChild variant="outline" size="sm"><a href={d.canvaUrl} target="_blank" rel="noreferrer"><ExternalLink />{d.status === 'draft' ? 'Open Canva original' : 'Edit in Canva'}</a></Button></div></div>
               {d.waitingOn && <p className="px-4 pb-4 text-xs text-muted-foreground">Awaiting: {d.waitingOn}</p>}
               {d.post && d.height === 1350 && <PostSequences design={d} />}
               {d.post && d.height === 1350 && d.mode !== 'set2' && d.mode !== 'set4' && sjbSocialStudioSequences(d).length > 0 && <div className="border-t border-border px-4 py-3"><h4 className="mb-2 text-xs font-semibold">Multi-page Canva files</h4><div className="flex flex-wrap gap-2">{sjbSocialStudioSequences(d).map(sequence => <Button asChild variant="outline" size="sm" key={sequence.label}><a href={sequence.url} target="_blank" rel="noreferrer"><Layers />{sequence.label}</a></Button>)}</div></div>}
             </article>)}
           </div>
+          {designs.length > 12 && <Button variant="outline" className="mt-5" aria-expanded={expandedCollections.has(collection.id)} onClick={() => setExpandedCollections(current => { const next = new Set(current); if (next.has(collection.id)) next.delete(collection.id); else next.add(collection.id); return next; })}>{expandedCollections.has(collection.id) ? 'Show fewer' : `Show all ${designs.length} designs`} · {collection.name}</Button>}
         </section>;
       })}
       <dialog ref={dialog} onClose={() => setSelected(null)} onCancel={() => setSelected(null)} aria-labelledby="sjb-preview-title" className="fixed inset-0 m-auto max-h-[92dvh] w-[min(1100px,94vw)] overflow-auto rounded-lg border border-border bg-background p-5 text-foreground shadow-xl backdrop:bg-foreground/60">

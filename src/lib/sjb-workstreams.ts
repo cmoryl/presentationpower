@@ -88,7 +88,7 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     liveFile: { label: "Version A layered SVG for Canva; ribbon and footer-style treatments" },
     specs: ["The first-ever American college football game in Puerto Rico.", "Slanted stacked type with cyan extruded shadow (version A, layered SVG for Canva); single-line ribbon styled after the logo's yellow ribbon with star ends, in colour variations; footer-style version."],
     direction: ["On the ribbon the line reads as one continuous line, no separators; ribbon angles and flow taken from the logo ribbon, not squared off."],
-    open: ["Spanish version."],
+    open: ["Spanish version.", "Website presentation: social galleries open with feed-size artwork and expandable sets; Bowl content controls use master-derived colour tokens and shared file-status labels. Saved/live status does not establish campaign, designer or vendor approval; source artwork and calendar registries remain unchanged."],
   },
   {
     id: "bus-wraps", name: "Bus window graphics", tier: 2, status: "in progress", updated: "2026-12-04",

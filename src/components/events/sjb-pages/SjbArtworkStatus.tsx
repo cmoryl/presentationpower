@@ -1,0 +1,19 @@
+import { forwardRef, type HTMLAttributes } from "react";
+
+export interface SjbArtworkStatusProps extends HTMLAttributes<HTMLSpanElement> {
+  status: "saved" | "draft" | "live" | "in progress" | "concept" | "exploratory" | "demo" | "future";
+}
+
+const labels: Record<SjbArtworkStatusProps["status"], string> = {
+  saved: "Saved artwork", draft: "Unsaved draft", live: "Live file",
+  "in progress": "In progress", concept: "Concept · Not approved",
+  exploratory: "Exploratory", demo: "Demo reference", future: "Future reference",
+};
+
+export const SjbArtworkStatus = forwardRef<HTMLSpanElement, SjbArtworkStatusProps>(
+  function SjbArtworkStatus({ status, className = "", ...props }, ref) {
+    return <span ref={ref} {...props} className={`inline-flex items-center gap-2 border-l-2 border-primary bg-muted px-2 py-1 text-xs font-semibold text-foreground ${className}`}>
+      <span className="size-1.5 shrink-0 bg-primary" aria-hidden />{labels[status]}
+    </span>;
+  },
+);

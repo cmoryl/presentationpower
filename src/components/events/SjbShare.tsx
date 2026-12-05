@@ -2,13 +2,17 @@
 // The same page bodies render inside the app (AppShell) and on the public
 // share link (/share/san-juan-bowl/*), where the only navigation is between
 // the guide pages themselves — no menu, no links into the rest of Element.
-import { createContext, forwardRef, useContext, useState, type AnchorHTMLAttributes, type ReactNode } from "react";
+import { createContext, forwardRef, useContext, useState, type AnchorHTMLAttributes, type CSSProperties, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { AppShell } from "@/components/AppShell";
 import { SjbMasthead } from "./SjbMasthead";
 import { Check, Link2 } from "lucide-react";
 import { NEXT_APP_ORIGIN } from "@/lib/next-event";
 import logoColor from "@/assets/san-juan-bowl/sjb-logo-color.svg.asset.json";
+import { SJB_COLORS } from "@/lib/san-juan-bowl";
+
+// Local tokens only: the outer Element navigation keeps its own theme.
+const bowlTokens = Object.fromEntries(SJB_COLORS.map(colour => [`--sjb-${colour.id}`, colour.hex])) as CSSProperties;
 
 const SjbShareCtx = createContext(false);
 export const useSjbShare = () => useContext(SjbShareCtx);
@@ -96,7 +100,7 @@ function ShareShell({ children }: { children: ReactNode }) {
 
 /** AppShell inside Element; the menu-free share frame on the share link. */
 export function SjbShell({ children }: { children: ReactNode }) {
-  const body = <><div data-sjb-shell-masthead><SjbMasthead /></div>{children}</>;
+  const body = <div className="sjb-content-theme" style={bowlTokens}><div data-sjb-shell-masthead><SjbMasthead /></div>{children}</div>;
   return useSjbShare() ? <ShareShell>{body}</ShareShell> : <AppShell>{body}</AppShell>;
 }
 

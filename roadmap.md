@@ -1,4 +1,8 @@
 # Roadmap
+## Remaining Bowl visual-audit improvements
+- [x] Keep all current calendar artwork accessible with feed-size defaults and expandable gallery sets; recent socials show two sets first.
+- [x] Use master-derived Bowl control colours inside Bowl pages only and shared saved/live/draft/concept file-status labels without implying approval.
+- [x] Signed-in gallery expansion (50 to 67 mounted cards), combined search/size filtering, enlargement and actual image download verified; production status legend and public phone fit inspected with no page errors. Twelve focused tests pass; automatic build OK. No artwork, approval, PDF or calendar data changes.
 ## Bowl social download metadata cleanup
 - [x] Audited 1,123 stored social/export files and ZIP contents; six empty legacy placeholders skipped. Cleaned 11 local and 46 hosted legacy images with identical pixels, preserving original hosted sources; all 46 new served copies byte-verified. Receipt: docs/sjb-social-metadata-audit-2026-12-04.json.
 - [x] Added final JPEG/PNG/WebP cleanup to social image, saved-cover, recent-social/email and sequence ZIP/PDF downloads; unchecked fallback blocked. Twenty-two focused tests and automatic build pass; actual 1080-square social PNG downloaded with no metadata/AI markers or page errors. Additional calendar-single/ZIP browser checks timed out; pack behavior tested separately.

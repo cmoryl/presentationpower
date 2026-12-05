@@ -15,6 +15,7 @@ import { ElGranComboMaterials } from "./ElGranComboMaterials";
 import { SJB_BUS_WINDOW_PACKAGE } from "@/lib/sjb-bus-windows";
 import { BarTakeoverVideos, ScreenLoopAnimations } from "./ScreenLoopAnimations";
 import { SJB_CREATOR_ZONE_KIT_OVERVIEWS } from "@/lib/sjb-creator-zone-kits";
+import { SjbArtworkStatus } from "./SjbArtworkStatus";
 
 export function ProductionPage() {
   const userId = useSessionUser();
@@ -31,6 +32,7 @@ export function ProductionPage() {
       <main className="mx-auto max-w-6xl px-6 py-10 text-foreground">
         <h1 className="text-3xl font-semibold">Production register</h1>
         <p className="mt-2 text-sm text-muted-foreground">Internal · Designer live files, standing direction and open production items.</p>
+        <div className="mt-4 flex flex-wrap items-center gap-3"><SjbArtworkStatus status="live" /><SjbArtworkStatus status="in progress" /><SjbArtworkStatus status="concept" /><span className="text-xs text-muted-foreground">File status is not designer or vendor approval.</span></div>
         <nav aria-label="Production sections" className="mt-6 flex flex-wrap gap-2">
           {SJB_EXPRESSION_TIERS.map((tier) => <Button key={tier.tier} asChild variant="outline" size="sm"><a href={`#production-tier-${tier.tier}`}>Tier {tier.tier} · {tier.name}</a></Button>)}
           <Button asChild variant="outline" size="sm"><a href="#print-materials">Print Materials</a></Button>
@@ -68,7 +70,7 @@ export function ProductionPage() {
                 <article key={work.id} id={work.id} className="scroll-mt-48 py-6">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h3 className="text-lg font-semibold">{work.name}</h3>
-                    <p className="text-sm text-muted-foreground"><span className="font-medium text-foreground">{work.status}</span> · <time dateTime={work.updated}>{work.updated}</time></p>
+                    <div className="flex flex-wrap items-center gap-2"><SjbArtworkStatus status={work.status} /><time className="text-sm text-muted-foreground" dateTime={work.updated}>{work.updated}</time></div>
                   </div>
                   <p className="mt-2 break-words text-sm text-muted-foreground">{work.liveFile.label}</p>
                   {work.liveFile.url && <Button asChild variant="outline" size="sm" className="mt-2"><a href={work.liveFile.url} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Open live file</a></Button>}

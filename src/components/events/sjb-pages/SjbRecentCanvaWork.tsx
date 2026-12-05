@@ -3,20 +3,25 @@ import { Download, ExternalLink } from "lucide-react";
 import { Button } from "@/design-system/element";
 import { SJB_RECENT_CANVA, type SjbRecentArea } from "@/lib/sjb-recent-canva";
 import { downloadCleanSjbSocial } from "@/lib/sjb-social-download";
+import { useState } from "react";
+import { SjbArtworkStatus } from "./SjbArtworkStatus";
 
 export function SjbRecentCanvaWork({ area, title, id }: { area: SjbRecentArea; title: string; id: string }) {
   const designs = SJB_RECENT_CANVA.filter((d) => d.area === area);
+  const [expanded, setExpanded] = useState(false);
+  const shown = area === "social" && !expanded ? designs.slice(0, 2) : designs;
   return (
     <section id={id} className="mt-10 scroll-mt-48 space-y-5 border-t border-border pt-6" aria-labelledby={`${id}-heading`}>
       <div>
         <h2 id={`${id}-heading`} className="text-2xl font-semibold text-foreground">{title}</h2>
         <p className="mt-1 text-sm text-muted-foreground">Exports of the live Canva files with AI tags removed. Edit the artwork in Canva; these pictures are previews, not print-ready files.</p>
       </div>
-      {designs.map((d) => (
+      {shown.map((d) => (
         <article key={d.id} className="space-y-3" data-canva-design={d.id}>
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
               <h3 className="text-lg font-semibold text-foreground">{d.title}</h3>
+              <SjbArtworkStatus status="saved" className="mt-1" />
               <p className="text-xs text-muted-foreground">{d.kind} · {d.size} · {d.pages.length} {d.pages.length === 1 ? "page" : "pages"}</p>
             </div>
             <Button asChild variant="outline" size="sm"><a href={d.canvaUrl} target="_blank" rel="noreferrer"><ExternalLink />Open in Canva</a></Button>
@@ -36,6 +41,7 @@ export function SjbRecentCanvaWork({ area, title, id }: { area: SjbRecentArea; t
           </ul>
         </article>
       ))}
+      {area === "social" && designs.length > 2 && <Button variant="outline" aria-expanded={expanded} onClick={() => setExpanded(value => !value)}>{expanded ? "Show fewer recent sets" : `View all ${designs.length} recent sets`}</Button>}
     </section>
   );
 }

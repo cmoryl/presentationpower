@@ -1662,3 +1662,13 @@ body:has([data-sjb-shell-masthead]) [data-sjb-trail-masthead] { display: none; }
    keep their own rules. */
 [data-preview-role="module-preview"] svg[width] { width: revert; }
 [data-preview-role="module-preview"] svg[height] { height: revert; }
+
+/* Bowl content controls use master-derived colours; Element chrome is outside. */
+.sjb-content-theme {
+  --primary: var(--sjb-gold);
+  --primary-foreground: var(--sjb-navy);
+  --accent: color-mix(in srgb, var(--sjb-sky) 14%, var(--sjb-white));
+  --accent-foreground: var(--sjb-navy);
+  --ring: var(--sjb-navy);
+}
+.sjb-content-theme .text-primary { color: var(--sjb-navy); }
