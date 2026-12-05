@@ -63,7 +63,6 @@ export function ProductionPage() {
         </section>
         <div className="mt-10"><MarketingImages /></div>
         <div className="mt-10"><ElGranComboMaterials /></div>
-        <div className="mt-10"><GiftCertificate /></div>
         {SJB_EXPRESSION_TIERS.map((tier) => (
           <section key={tier.tier} aria-labelledby={`production-tier-${tier.tier}`} className="mt-10">
             <h2 id={`production-tier-${tier.tier}`} className="scroll-mt-48 border-b border-border pb-3 text-xl font-semibold">Tier {tier.tier} · {tier.name}</h2>
@@ -106,7 +105,7 @@ export function ProductionPage() {
         ))}
         <section aria-labelledby="print-materials" className="mt-12 border-t border-border pt-6">
           <h2 id="print-materials" className="scroll-mt-48 text-2xl font-semibold">Print Materials</h2>
-          <p className="mt-2 text-sm text-muted-foreground">Saved posters, flyers, tabletop pieces and napkins. These PNGs are artwork previews, not press-ready masters; confirm the printer’s specifications in the live source file.</p>
+          <p className="mt-2 text-sm text-muted-foreground">Saved posters, flyers, tabletop pieces, napkins and gift certificates. These PNGs are artwork previews, not press-ready masters; confirm the printer’s specifications in the live source file.</p>
           {SJB_PRODUCTION_PRINT_MATERIALS.map((material) => (
             <article key={material.id} id={`print-${material.id}`} className="mt-6 scroll-mt-48 border-b border-border pb-6">
               <div className="flex flex-wrap items-end justify-between gap-3">
@@ -116,6 +115,7 @@ export function ProductionPage() {
               <ProductionVisuals visuals={material.visuals} />
             </article>
           ))}
+          <div className="mt-8"><GiftCertificate /></div>
         </section>
       </main>
     </SjbShell>
