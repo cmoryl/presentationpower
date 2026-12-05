@@ -1,7 +1,7 @@
 import { Download, ExternalLink, Layers } from "lucide-react";
 import { Button } from "@/design-system/element";
 import { useSessionUser } from "@/hooks/use-session-user";
-import { SJB_VARSITY_CANVA_MASTER, SJB_VARSITY_MASTER_LAYERS, SJB_VARSITY_TEMPLATES } from "@/lib/sjb-social-varsity";
+import { SJB_VARSITY_ALL_PSD, SJB_VARSITY_ALL_PSD_URL, SJB_VARSITY_CANVA_MASTER, SJB_VARSITY_MASTER_LAYERS, SJB_VARSITY_TEMPLATES } from "@/lib/sjb-social-varsity";
 
 /** Signed-in internal section; never rendered on /share routes (Canva edit link). */
 export function VarsityPrintFrames() {
@@ -10,7 +10,10 @@ export function VarsityPrintFrames() {
   return <section id="varsity-print" className="mt-10 border-b border-border pb-10" aria-labelledby="varsity-print-title">
     <h2 id="varsity-print-title" className="text-2xl font-bold">Social frames · Varsity Print</h2>
     <div className="mt-4">
-      <Button asChild><a href={SJB_VARSITY_CANVA_MASTER} target="_blank" rel="noreferrer"><ExternalLink />Open live Canva master</a></Button>
+      <div className="flex flex-wrap items-center gap-2">
+        <Button asChild><a href={SJB_VARSITY_CANVA_MASTER} target="_blank" rel="noreferrer"><ExternalLink />Open live Canva master</a></Button>
+        <Button asChild variant="outline"><a href={SJB_VARSITY_ALL_PSD_URL} download={SJB_VARSITY_ALL_PSD}><Download />Download all layered PSDs (zip)</a></Button>
+      </div>
       <p className="mt-2 text-sm text-muted-foreground">{SJB_VARSITY_MASTER_LAYERS}</p>
       <p className="mt-2 text-sm text-muted-foreground">10 pages; headline, supporting line and team names are editable text. Frame, date lockup and partner footer are fixed.</p>
     </div>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { existsSync, readdirSync } from "node:fs";
 import { SJB_WORKSTREAMS } from "../sjb-workstreams";
-import { SJB_VARSITY_TEMPLATES } from "../sjb-social-varsity";
+import { SJB_VARSITY_ALL_PSD, SJB_VARSITY_ALL_PSD_URL, SJB_VARSITY_TEMPLATES } from "../sjb-social-varsity";
 import { SJB_EXPRESSION_TIERS, SJB_LOCKUPS, SJB_EVENT, SJB_MIN_SIZES, SJB_COLORS } from "../san-juan-bowl";
 import { isPublicNoLoginPath, requiresSignInPath } from "../sign-out";
 
@@ -30,6 +30,10 @@ describe("Bowl design-session governance", () => {
       expect(existsSync(new URL(t.psd, dir)), t.psd).toBe(true);
       expect(t.psd).toContain(`${t.width}x${t.height}`);
     }
+    // The all-in-one zip is over the repository's 10 MB per-file limit, so it is served from app file storage.
+    expect(SJB_VARSITY_ALL_PSD).toBe("SJB-Varsity-ALL-layered-PSD.zip");
+    expect(SJB_VARSITY_ALL_PSD_URL).toContain(SJB_VARSITY_ALL_PSD);
+    expect(existsSync(new URL("../../assets/sjb-varsity-all-layered-psd.zip.asset.json", import.meta.url))).toBe(true);
   });
   it("requires sign-in for the internal register without closing the public Bowl guide", () => {
     expect(requiresSignInPath("/events/san-juan-bowl/production")).toBe(true);

@@ -1,8 +1,14 @@
 /** Varsity Print social frames (Chris approved 2026-12-05). JPGs carry placeholder example content. */
+import allPsd from "@/assets/sjb-varsity-all-layered-psd.zip.asset.json";
+
 export const SJB_VARSITY_CANVA_MASTER = "https://www.canva.com/d/BmC1NGhwDv8E5EO";
 const dir = "/downloads/sjb-social-varsity";
 /** Layered PSD sources: one zip per template, saved unchanged from the designer. */
 export const SJB_VARSITY_PSD_DIR = `${dir}/psd`;
+/** All ten layered PSDs in one zip, saved unchanged from the designer. */
+export const SJB_VARSITY_ALL_PSD = "SJB-Varsity-ALL-layered-PSD.zip";
+/** Hosted copy: the repository refuses files over 10 MB, so the all-in-one zip is served from app file storage. */
+export const SJB_VARSITY_ALL_PSD_URL = allPsd.url;
 /** Layer structure of the Canva master, as recorded by the designer. */
 export const SJB_VARSITY_MASTER_LAYERS = "Canva master is fully layered — background, halftone, palms, bowl logo, date lockup, footer bar, partner logos, URL and frame are separate layers; headline, supporting line and team names are live text.";
 export const SJB_VARSITY_TEMPLATES = [

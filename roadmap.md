@@ -284,4 +284,5 @@
 - [x] All 23 focused tests and automatic build checks passed; served images decode at original dimensions, downloads match originals, signed-out production gate and public-share exclusion verified.
 - [x] Added five verified live Canva designs (social post, 840 × 720, 1472 × 1280, date strip and large-screen animation) to the artist area and existing stage register. All 24 focused tests pass; signed-in desktop/mobile link rendering and opening a Canva tab verified. Earlier source-image enlargement check remains unverified; timing, stage requirements and red/green PSDs remain unsupplied.
 ## Varsity Print layered PSD sources
-- [ ] Part 2 pending from the designer: one all-in-one zip for the ten layered PSDs.
+- [x] Part 2 received: all ten layered PSDs in one zip, saved unchanged and served byte-identical from app file storage (the repository refuses files over 10 MB), with a "Download all layered PSDs (zip)" button beside the Canva master.
+- [ ] Signed-in appearance of the new button unverified: the project has no account for the requester and temporary test-user creation returns HTTP 500. The saved file was checked byte-identical to the upload and served by the app with matching bytes; register tests pass.

@@ -164,7 +164,7 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     id: "social-varsity-print", name: "Social frames · Varsity Print", tier: 3, status: "templates ready · layered", updated: "2026-12-05",
     liveFile: { label: "Canva master · Varsity Print (10 pages)", url: SJB_VARSITY_CANVA_MASTER },
     previews: SJB_VARSITY_TEMPLATES.map((t) => ({ label: `${t.name} · ${t.width}×${t.height} (example content)`, url: t.url })),
-    specs: ["Chris approved 2026-12-05. 10 pages; headline, supporting line and team names are editable text. Frame, date lockup and partner footer are fixed.", "Layered PSD sources: public/downloads/sjb-social-varsity/psd/ (10 zips, one layered PSD per template; downloads sit beside each template's example JPG)."],
+    specs: ["Chris approved 2026-12-05. 10 pages; headline, supporting line and team names are editable text. Frame, date lockup and partner footer are fixed.", "Layered PSD sources: public/downloads/sjb-social-varsity/psd/ (10 zips, one layered PSD per template; downloads sit beside each template's example JPG).", "All ten layered PSDs in one zip: SJB-Varsity-ALL-layered-PSD.zip, served from app file storage (the repository refuses files over 10 MB); download button beside the Canva master."],
     direction: [
       "Cream halftone + palm fronds; weathered navy frame with gold/cyan racing-stripe corners; Anton italic headline.",
       "DECEMBER 16 /// lockup with Hiram Bithorn Stadium · San Juan, Puerto Rico · 2026 · Kickoff 8:30 PM AST.",
