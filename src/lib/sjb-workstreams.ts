@@ -8,6 +8,8 @@ import { SJB_BUS_WINDOW_SETS, SJB_BUS_WINDOW_PACKAGE } from "./sjb-bus-windows";
 import { SJB_SCREEN_LOOPS } from "./sjb-screen-loops";
 import giftPrintEn from "@/assets/sjb-gift-certificate/SJB-Gift-Certificate-EN-Print-2up.pdf.asset.json";
 import giftPrintEs from "@/assets/sjb-gift-certificate/SJB-Gift-Certificate-ES-Print-2up.pdf.asset.json";
+import giftPrintEn50 from "@/assets/sjb-gift-certificate/SJB-Gift-Certificate-EN-50-Print-2up.pdf.asset.json";
+import giftPrintEs50 from "@/assets/sjb-gift-certificate/SJB-Gift-Certificate-ES-50-Print-2up.pdf.asset.json";
 
 export interface SjbWorkstream {
   id: string;
@@ -133,13 +135,14 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
   {
     id: "gift-certificate", name: "Gift certificate (bar giveaway)", tier: 3, status: "live", updated: "2026-12-05",
     liveFile: { label: "SJB-Gift-Cert-Illustrator.zip (layered SVGs EN/ES + Illustrator script that builds the .ai with named layers; fonts Anton + Inter)" },
-    previews: [{ label: "English · SJB-0001", url: "/downloads/sjb-gift-certificate/SJB-Gift-Certificate-EN-Preview.png" }, { label: "Español · SJB-0061", url: "/downloads/sjb-gift-certificate/SJB-Gift-Certificate-ES-Preview.png" }],
-    links: [{ label: "Print · English, 2 per sheet", url: giftPrintEn.url }, { label: "Imprimir · Español, 2 por hoja", url: giftPrintEs.url }, { label: "Layered SVG · English", url: "/downloads/sjb-gift-certificate/SJB-Gift-Certificate-EN-Layered.svg" }, { label: "SVG por capas · Español", url: "/downloads/sjb-gift-certificate/SJB-Gift-Certificate-ES-Layered.svg" }],
+    previews: [{ label: "English · SJB-0001", url: "/downloads/sjb-gift-certificate/SJB-Gift-Certificate-EN-Preview.png" }, { label: "Español · SJB-0061", url: "/downloads/sjb-gift-certificate/SJB-Gift-Certificate-ES-Preview.png" }, { label: "$50 English · SJB-50-001", url: "/downloads/sjb-gift-certificate/SJB-Gift-Certificate-EN-50-Preview.png" }, { label: "$50 Español · SJB-50-101", url: "/downloads/sjb-gift-certificate/SJB-Gift-Certificate-ES-50-Preview.png" }],
+    links: [{ label: "Print · English, 2 per sheet", url: giftPrintEn.url }, { label: "Imprimir · Español, 2 por hoja", url: giftPrintEs.url }, { label: "Layered SVG · English", url: "/downloads/sjb-gift-certificate/SJB-Gift-Certificate-EN-Layered.svg" }, { label: "SVG por capas · Español", url: "/downloads/sjb-gift-certificate/SJB-Gift-Certificate-ES-Layered.svg" }, { label: "$50 Print · English, 2 per sheet", url: giftPrintEn50.url }, { label: "$50 Imprimir · Español, 2 por hoja", url: giftPrintEs50.url }, { label: "$50 Layered SVG · English", url: "/downloads/sjb-gift-certificate/SJB-Gift-Certificate-EN-50-Layered.svg" }, { label: "$50 SVG por capas · Español", url: "/downloads/sjb-gift-certificate/SJB-Gift-Certificate-ES-50-Layered.svg" }],
     specs: [
       "Paper certificate redeemable at the TransPerfect booth for 1 official San Juan Bowl giveaway item; Rosanna prints on heavy stock, signs each one in blue ink and gives them to bars instead of tees or hats.",
       "Trim 9 × 3.877 in (with issuer stub) — fits a #10 envelope (4⅛ × 9½ in) flat, no folding. Print files: 2 per landscape US-letter sheet with crop marks, print at 100% / actual size, 30 pages per language.",
       "Numbered: English SJB-0001 to SJB-0060, Spanish SJB-0061 to SJB-0120; each number carries a 4-letter check code. Booth checks number + code against the internal log, confirms the blue-ink signature, keeps the certificate; each number redeems once.",
-      "Layout: vertical IT'S ON US. / ¡INVITAMOS!; offer copy; SJB in the brand slab-serif lettering (from the lettering spec), dimensional yellow with navy extrusion and cyan rim; ribbon above (TRANSPERFECT · SAN JUAN BOWL) and below (DEC 16 2026 · HIRAM BITHORN STADIUM · SAN JUAN, PR); signing band; info box; issuer stub with the full-colour logo filling the top.",
+      "Layout: vertical IT'S ON US. / ¡FELICIDADES!; offer copy; SJB in the brand slab-serif lettering (from the lettering spec), dimensional yellow with navy extrusion and cyan rim; ribbon above (TRANSPERFECT · SAN JUAN BOWL) and below (DEC 16 2026 · HIRAM BITHORN STADIUM · SAN JUAN, PR); signing band; info box; issuer stub with the full-colour logo filling the top.",
+      "Three versions: 1 official item (EN 60 / ES 60), $50 (one per bar for 3 bars + spares: EN 6 / ES 6) and $25 (EN 30 / ES 30). $25/$50 headline: \"$50 IN OFFICIAL SAN JUAN BOWL GEAR.\" (ES \"$50 EN ARTÍCULOS OFICIALES DEL BOWL.\") with a large dimensional yellow value and GIFT VALUE / VALOR DE REGALO; fine print: merchandise only, no cash value or change given. Numbers never repeat across sets.",
     ],
     direction: [
       "Built on the round-8 dimensional style Chris chose; brand navy #0D0E21, cyan #00AAE7, yellow #FFD600 on cream #F7F4EC.",
@@ -147,7 +150,8 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
       "Every template shows the date and location (standing Bowl rule).",
     ],
     open: [
-      "Spanish wording (incl. ¡INVITAMOS! for It's on us) should be checked by a native speaker before printing.",
+      "Spanish wording (incl. ¡FELICIDADES!) should be checked by a native speaker before printing.",
+      "$25 quantity (30 per language) was chosen without a count from Chris — confirm.",
       "Booth redemption logs (EN and ES) hold the check codes — keep them internal; do not publish them on any page or /share route.",
       "Illustrator layer script untested in Illustrator.",
       "Uses Anton + Inter (Anton still pending designer sign-off in the guide).",
