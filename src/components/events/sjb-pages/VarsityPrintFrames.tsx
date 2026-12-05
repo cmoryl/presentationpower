@@ -1,7 +1,7 @@
-import { Download, ExternalLink } from "lucide-react";
+import { Download, ExternalLink, Layers } from "lucide-react";
 import { Button } from "@/design-system/element";
 import { useSessionUser } from "@/hooks/use-session-user";
-import { SJB_VARSITY_CANVA_MASTER, SJB_VARSITY_TEMPLATES } from "@/lib/sjb-social-varsity";
+import { SJB_VARSITY_CANVA_MASTER, SJB_VARSITY_MASTER_LAYERS, SJB_VARSITY_TEMPLATES } from "@/lib/sjb-social-varsity";
 
 /** Signed-in internal section; never rendered on /share routes (Canva edit link). */
 export function VarsityPrintFrames() {
@@ -11,6 +11,7 @@ export function VarsityPrintFrames() {
     <h2 id="varsity-print-title" className="text-2xl font-bold">Social frames · Varsity Print</h2>
     <div className="mt-4">
       <Button asChild><a href={SJB_VARSITY_CANVA_MASTER} target="_blank" rel="noreferrer"><ExternalLink />Open live Canva master</a></Button>
+      <p className="mt-2 text-sm text-muted-foreground">{SJB_VARSITY_MASTER_LAYERS}</p>
       <p className="mt-2 text-sm text-muted-foreground">10 pages; headline, supporting line and team names are editable text. Frame, date lockup and partner footer are fixed.</p>
     </div>
     <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -21,7 +22,10 @@ export function VarsityPrintFrames() {
         </div>
         <div className="flex items-center justify-between gap-2 p-4">
           <div><h3 className="font-semibold">{t.name}</h3><p className="text-sm text-muted-foreground">{t.width}×{t.height} px</p></div>
-          <Button asChild variant="outline" size="sm"><a href={t.url} download={t.file}><Download />Download</a></Button>
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            <Button asChild variant="outline" size="sm"><a href={t.url} download={t.file}><Download />Download</a></Button>
+            <Button asChild variant="outline" size="sm"><a href={t.psdUrl} download={t.psd}><Layers />Layered PSD</a></Button>
+          </div>
         </div>
       </li>)}
     </ul>

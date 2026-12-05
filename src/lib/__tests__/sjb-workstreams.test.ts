@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { existsSync, readdirSync } from "node:fs";
 import { SJB_WORKSTREAMS } from "../sjb-workstreams";
+import { SJB_VARSITY_TEMPLATES } from "../sjb-social-varsity";
 import { SJB_EXPRESSION_TIERS, SJB_LOCKUPS, SJB_EVENT, SJB_MIN_SIZES, SJB_COLORS } from "../san-juan-bowl";
 import { isPublicNoLoginPath, requiresSignInPath } from "../sign-out";
 
@@ -9,7 +11,7 @@ describe("Bowl design-session governance", () => {
       ["credentials", 2, "live"], ["matchup-tee", 3, "live"], ["main-stage", 2, "in progress"],
       ["pennant-banners", 2, "in progress"], ["creator-zone", 3, "concept"], ["screen-loops", 3, "live"],
       ["tagline", 3, "in progress"], ["bus-wraps", 2, "in progress"], ["flag-football-jerseys", 2, "in progress"],
-      ["feather-flags", 2, "in progress"], ["lanyards", 2, "in progress"], ["bowl-icon", 1, "exploratory"], ["gift-certificate", 3, "live"], ["social-varsity-print", 3, "templates ready"],
+      ["feather-flags", 2, "in progress"], ["lanyards", 2, "in progress"], ["bowl-icon", 1, "exploratory"], ["gift-certificate", 3, "live"], ["social-varsity-print", 3, "templates ready · layered"],
     ]);
   });
   it("retains supplied date precision instead of inventing days", () => {
@@ -19,6 +21,15 @@ describe("Bowl design-session governance", () => {
     ]);
     expect(SJB_WORKSTREAMS.find((w) => w.id === "credentials")?.liveFile.url).toBe("https://canva.link/tr0kxesukzrcnoa");
     expect(SJB_WORKSTREAMS.find((w) => w.id === "feather-flags")?.liveFile.url).toMatch(/^\/__l5e\/assets-v1\//);
+  });
+  it("gives every Varsity Print template a layered PSD source on disk", () => {
+    const dir = new URL("../../../public/downloads/sjb-social-varsity/psd/", import.meta.url);
+    const psds = readdirSync(dir).filter((f) => f.endsWith(".zip")).sort();
+    expect(psds).toEqual(SJB_VARSITY_TEMPLATES.map((t) => t.psd).sort());
+    for (const t of SJB_VARSITY_TEMPLATES) {
+      expect(existsSync(new URL(t.psd, dir)), t.psd).toBe(true);
+      expect(t.psd).toContain(`${t.width}x${t.height}`);
+    }
   });
   it("requires sign-in for the internal register without closing the public Bowl guide", () => {
     expect(requiresSignInPath("/events/san-juan-bowl/production")).toBe(true);
