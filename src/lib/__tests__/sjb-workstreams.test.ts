@@ -35,6 +35,15 @@ describe("Bowl design-session governance", () => {
     expect(SJB_VARSITY_ALL_PSD_URL).toContain(SJB_VARSITY_ALL_PSD);
     expect(existsSync(new URL("../../assets/sjb-varsity-all-layered-psd.zip.asset.json", import.meta.url))).toBe(true);
   });
+  it("gives every Varsity Print template its own Canva master, listed in the register", () => {
+    const urls = SJB_VARSITY_TEMPLATES.map((t) => t.canvaUrl);
+    expect(urls).toHaveLength(10);
+    expect(new Set(urls).size).toBe(10);
+    for (const url of urls) expect(url).toMatch(/^https:\/\/www\.canva\.com\/d\/[\w-]+$/);
+    const entry = SJB_WORKSTREAMS.find((w) => w.id === "social-varsity-print");
+    expect(entry?.links?.map((l) => l.url)).toEqual(urls);
+    expect(entry?.liveFile.url).toBe("https://www.canva.com/d/BmC1NGhwDv8E5EO");
+  });
   it("requires sign-in for the internal register without closing the public Bowl guide", () => {
     expect(requiresSignInPath("/events/san-juan-bowl/production")).toBe(true);
     expect(isPublicNoLoginPath("/events/san-juan-bowl/production/")).toBe(false);

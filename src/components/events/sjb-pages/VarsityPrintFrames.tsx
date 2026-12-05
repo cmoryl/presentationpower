@@ -11,7 +11,7 @@ export function VarsityPrintFrames() {
     <h2 id="varsity-print-title" className="text-2xl font-bold">Social frames · Varsity Print</h2>
     <div className="mt-4">
       <div className="flex flex-wrap items-center gap-2">
-        <Button asChild><a href={SJB_VARSITY_CANVA_MASTER} target="_blank" rel="noreferrer"><ExternalLink />Open live Canva master</a></Button>
+        <Button asChild><a href={SJB_VARSITY_CANVA_MASTER} target="_blank" rel="noreferrer"><ExternalLink />Open all-in-one Canva master (10 pages)</a></Button>
         <Button asChild variant="outline"><a href={SJB_VARSITY_ALL_PSD_URL} download={SJB_VARSITY_ALL_PSD}><Download />Download all layered PSDs (zip)</a></Button>
       </div>
       <p className="mt-2 text-sm text-muted-foreground">{SJB_VARSITY_MASTER_LAYERS}</p>
@@ -28,6 +28,7 @@ export function VarsityPrintFrames() {
           <div className="flex flex-wrap items-center justify-end gap-2">
             <Button asChild variant="outline" size="sm"><a href={t.url} download={t.file}><Download />Download</a></Button>
             <Button asChild variant="outline" size="sm"><a href={t.psdUrl} download={t.psd}><Layers />Layered PSD</a></Button>
+            <Button asChild variant="outline" size="sm"><a href={t.canvaUrl} target="_blank" rel="noreferrer"><ExternalLink />Open in Canva</a></Button>
           </div>
         </div>
       </li>)}
