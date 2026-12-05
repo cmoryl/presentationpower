@@ -13,3 +13,4 @@
 - Basic studio model sheets pair `studio-<set filename>` asset pointers with existing flat sets; `scripts/sjb-shirt-studio.py` uses exact supplied art on measured reusable blanks — why: every set retains its identity across man/woman/child front/back views without reviving paused game-day photos.
 
 - Bowl credentials resolve exact Canva page exports through `sjb-credential-badges`; the supplied terms page stays separate from badge roles — why: previews and downloads must share artwork without inventing access permissions.
+- T-shirt comps whose filenames carry the internal `sjb` monogram are filtered out of `SjbShirtPhotos` (pointers kept) — why: public copy must not use SJB.

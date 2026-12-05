@@ -563,7 +563,7 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
     ],
   },
   {
-    id: "creator-references", title: "Creator Zone & next-year references", summary: "Demo walls, editable booth kits and separate future bus-wrap studies — not approved production artwork.",
+    id: "creator-references", title: "References", summary: "Demo walls, editable booth kits and separate future bus-wrap studies — not approved production artwork.",
     tools: [
       { label: "All Creator Zone & future references", detail: "Visual directory of demos, supplied test comps and next-year studies.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "creator-zone-references" } },
       { label: "Creator Zone · Live sources & direction", detail: "Designer baseline, interactive walls and open requirements.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "creator-zone" } },

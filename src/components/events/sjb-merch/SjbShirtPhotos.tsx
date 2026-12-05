@@ -1,6 +1,8 @@
 type Ptr = { url: string };
 const all = import.meta.glob<Ptr>("@/assets/sjb-shirts/*.asset.json", { eager: true, import: "default" });
-const items = Object.entries(all).map(([p, v]) => ({ name: (p.split("/").pop() ?? p).replace(/\.jpg\.asset\.json$/, ""), url: v.url })).sort((a, b) => a.name.localeCompare(b.name));
+const items = Object.entries(all).map(([p, v]) => ({ name: (p.split("/").pop() ?? p).replace(/\.jpg\.asset\.json$/, ""), url: v.url })).sort((a, b) => a.name.localeCompare(b.name))
+  // Comps carrying the internal "SJB" monogram stay archived in the repo but are not shown — public copy never uses SJB.
+  .filter((item) => !/(^|-)sjb(-|$)/.test(item.name));
 const studioAssets = import.meta.glob<Ptr>("@/assets/sjb-shirt-studio/studio-*.asset.json", { eager: true, import: "default" });
 const studioBySet = new Map(Object.entries(studioAssets).map(([path, value]) => [
   (path.split("/").pop() ?? path).replace(/^studio-/, "").replace(/\.jpg\.asset\.json$/, ""), value.url,

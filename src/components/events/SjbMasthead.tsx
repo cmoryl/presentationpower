@@ -122,7 +122,7 @@ export function SjbSiteNav({ className = "" }: { className?: string }) {
       <div ref={sentinelRef} aria-hidden className="h-px" />
       {stuck && <div aria-hidden style={{ height: flowH }} />}
       <nav ref={navRef} aria-label="San Juan Bowl sections"
-        className={`sjb-site-nav relative overflow-x-auto border-t border-white/15 ${stuck ? "sjb-site-nav--stuck" : ""} ${className}`}
+        className={`sjb-site-nav relative overflow-x-auto [mask-image:linear-gradient(to_right,black_82%,transparent)] sm:[mask-image:none] border-t border-white/15 ${stuck ? "sjb-site-nav--stuck" : ""} ${className}`}
         style={style}>
         <ul className="mx-auto flex w-max min-w-full justify-center gap-1 px-4 sm:px-8">
           <li>
@@ -186,18 +186,18 @@ export function SjbMasthead() {
       <div aria-hidden className="absolute inset-0" style={{ background: `linear-gradient(100deg, ${navy} 20%, ${navy}cc 50%, transparent 95%)` }} />
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.08] mix-blend-overlay" style={{ backgroundImage: SJB_GRIT }} />
       <div aria-hidden className="pointer-events-none absolute inset-0" style={{ boxShadow: "inset 0 0 120px 20px rgb(0 0 0 / 0.5)" }} />
-      <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-10 sm:px-8 sm:py-14">
+      <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-5 sm:px-8 sm:py-7">
         <div className="min-w-0 flex-1">
           <SjbHeroLettering face={colours.face} shadow={colours.shadow}
-            role="img" aria-label={SJB_EVENT.shortName} className="block h-auto w-full max-w-[440px]" />
-          <p className="mt-4 text-5xl font-bold italic uppercase leading-[0.95] sm:text-7xl">
+            role="img" aria-label={SJB_EVENT.shortName} className="block h-auto w-full max-w-[260px] sm:max-w-[320px]" />
+          <p className="mt-2 text-4xl font-bold italic uppercase leading-[0.95] sm:text-5xl">
             {title}
           </p>
-          <p className="mt-2 text-base font-medium uppercase tracking-wide text-white/85">
+          <p className="mt-1 text-sm font-medium uppercase tracking-wide text-white/85">
             {SJB_EVENT.datesLabel} · {SJB_EVENT.venue} · {SJB_EVENT.city}
           </p>
         </div>
-        {logo && <img src={logo.svg} alt="San Juan Bowl logo" className="h-20 w-20 shrink-0 object-contain sm:h-40 sm:w-40" />}
+        {logo && <img src={logo.svg} alt="San Juan Bowl logo" className="h-16 w-16 shrink-0 object-contain sm:h-28 sm:w-28" />}
       </div>
       <SjbSiteNav />
     </header>

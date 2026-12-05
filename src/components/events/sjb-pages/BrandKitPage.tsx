@@ -52,7 +52,7 @@ import {
 
 
 const card = "border-t border-border bg-background py-5";
-const BRAND_SECTIONS = [["animations", "Animations"], ["applications", "Applications"], ["bowl-logos", "Logos"], ["bowl-colours", "Colours"], ["bowl-pairings", "Colour balance"], ["bowl-lanyards", "Lanyards"], ["bowl-typography", "Typography"], ["bowl-naming", "Naming"], ["bowl-construction", "Construction"], ["bowl-production", "Production"]] as const;
+const BRAND_SECTIONS = [["bowl-logos", "Logos"], ["bowl-colours", "Colours"], ["bowl-pairings", "Colour balance"], ["bowl-typography", "Typography"], ["bowl-naming", "Naming"], ["applications", "Applications"], ["bowl-lanyards", "Lanyards"], ["bowl-construction", "Construction"], ["bowl-production", "Production"], ["animations", "Animations"]] as const;
 
 /** Backgrounds offered in the per-variant preview switcher. */
 const PREVIEW_BGS = [
@@ -377,15 +377,15 @@ export function SjbBrandKit() {
           <div className="mt-3"><BrandKitPdfExport kitId="san-juan-bowl" /></div>
         </header>
 
+        <SjbBrandKitBody />
+        {/* Designer content (construction + production) lives on this one page. */}
+        <section id="bowl-construction"><ConstructionSection /></section>
+        <section id="bowl-production"><LargeFormatSection /></section>
         <section id="animations" className="scroll-mt-48 space-y-4 border-t border-border pt-6" aria-labelledby="sjb-animations-heading" data-export-ignore="true">
           <h2 id="sjb-animations-heading" className="text-2xl font-semibold text-foreground">Animations</h2>
           <SjbLogoAnimation />
         </section>
         <div data-export-ignore="true"><SjbRecentCanvaWork area="print" id="bowl-recent-print" title="New posters, print & event files" /></div>
-        <SjbBrandKitBody />
-        {/* Designer content (construction + production) lives on this one page. */}
-        <section id="bowl-construction"><ConstructionSection /></section>
-        <section id="bowl-production"><LargeFormatSection /></section>
         {showMarketingImages && <MarketingImages />}
         {!share && <KitSignList kit="san-juan-bowl" />}
 
@@ -399,7 +399,6 @@ export function SjbBrandKit() {
 export function SjbBrandKitBody({ embedded = false }: { embedded?: boolean }) {
   return (
     <>
-        <SjbApplicationGallery />
         <section id="bowl-logos" className="space-y-4">
           <div>
             <h2 className="text-[20px] font-bold">Logo</h2>
@@ -623,7 +622,6 @@ export function SjbBrandKitBody({ embedded = false }: { embedded?: boolean }) {
           </div>
         </section>
 
-        <SjbLanyards />
 
         <section id="bowl-typography" className="space-y-3">
           <h2 className="text-[17px] font-bold">Typography</h2>
@@ -671,6 +669,8 @@ export function SjbBrandKitBody({ embedded = false }: { embedded?: boolean }) {
           </dl>
         </section>
 
+        <SjbApplicationGallery />
+        <SjbLanyards />
     </>
   );
 }
