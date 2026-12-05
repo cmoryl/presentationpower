@@ -32,7 +32,7 @@ describe("San Juan Bowl official announcement", () => {
     const facts = items.find((item) => item.label === "Venue and dates");
     expect(facts?.state).toBe("ready");
     expect(facts?.blockedOn).toBeUndefined();
-    expect(facts?.source?.url).toBe("https://sunbeltsports.org/news/2026/10/22/football-sun-belt-conference-announces-historic-primary-agreement-with-transperfect-san-juan-bowl.aspx");
+    expect(facts?.source?.url).toBe(SJB_EVENT.websiteUrl);
     expect(readinessProgress(items)).toEqual({ ready: 2, total: 4 });
   });
 });
