@@ -286,3 +286,6 @@
 ## Varsity Print layered PSD sources
 - [x] Part 2 received: all ten layered PSDs in one zip, saved unchanged and served byte-identical from app file storage (the repository refuses files over 10 MB), with a "Download all layered PSDs (zip)" button beside the Canva master.
 - [ ] Signed-in appearance of the new button unverified: the project has no account for the requester and temporary test-user creation returns HTTP 500. The saved file was checked byte-identical to the upload and served by the app with matching bytes; register tests pass.
+## Varsity Print per-template Canva masters
+- [x] Ten per-template Canva edit links stored in src/lib/sjb-social-varsity.ts, an "Open in Canva" button on each card, the all-in-one master button relabelled, and the links listed in the social-varsity-print register entry; eleven focused tests pass, typecheck clean, automatic build OK.
+- [ ] Signed-in card appearance unverified: requester has no matching account and temporary test-user creation returns HTTP 500. Public app and share social pages confirmed free of every edit link.
