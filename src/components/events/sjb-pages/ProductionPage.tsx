@@ -16,6 +16,7 @@ import { SJB_BUS_WINDOW_PACKAGE } from "@/lib/sjb-bus-windows";
 import { BarTakeoverVideos, ScreenLoopAnimations } from "./ScreenLoopAnimations";
 import { SJB_CREATOR_ZONE_KIT_OVERVIEWS } from "@/lib/sjb-creator-zone-kits";
 import { SjbArtworkStatus } from "./SjbArtworkStatus";
+import { GiftCertificate } from "./GiftCertificate";
 
 export function ProductionPage() {
   const userId = useSessionUser();
@@ -62,6 +63,7 @@ export function ProductionPage() {
         </section>
         <div className="mt-10"><MarketingImages /></div>
         <div className="mt-10"><ElGranComboMaterials /></div>
+        <div className="mt-10"><GiftCertificate /></div>
         {SJB_EXPRESSION_TIERS.map((tier) => (
           <section key={tier.tier} aria-labelledby={`production-tier-${tier.tier}`} className="mt-10">
             <h2 id={`production-tier-${tier.tier}`} className="scroll-mt-48 border-b border-border pb-3 text-xl font-semibold">Tier {tier.tier} · {tier.name}</h2>

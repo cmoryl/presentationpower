@@ -34,7 +34,7 @@ describe("El Gran Combo supplied artist handoff", () => {
     expect(sjbEventAreas(true).flatMap((area) => area.tools).some((tool) => tool.link.hash === "el-gran-combo")).toBe(true);
     expect(sjbEventAreas(false).flatMap((area) => area.tools).some((tool) => tool.link.hash === "el-gran-combo")).toBe(false);
     expect(SJB_WORKSTREAMS.find((work) => work.id === "main-stage")?.links).toContainEqual({ label: "El Gran Combo · Pre-game tailgate performance materials", url: "#el-gran-combo" });
-    expect(SJB_WORKSTREAMS).toHaveLength(12);
+    expect(SJB_WORKSTREAMS).toHaveLength(13);
   });
   it("records the five verified Canva documents in the existing stage register without granting approval", () => {
     expect(SJB_EL_GRAN_COMBO_CANVA.map((design) => design.id)).toEqual(["DAHcrvCO2xU", "DAHcyktT4bA", "DAHcyt-6Qy4", "DAHctmHxKwc", "DAHct7mfcRU"]);
