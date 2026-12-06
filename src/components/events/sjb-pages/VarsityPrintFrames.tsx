@@ -12,18 +12,17 @@ export function VarsityPrintFrames() {
   const [style, setStyle] = useState<"cream" | "white">("cream");
   const white = style === "white";
   const es = lang === "es";
-  return <section id="varsity-print" className="mt-10 border-b border-border pb-10" aria-labelledby="varsity-print-title">
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <h2 id="varsity-print-title" className="text-2xl font-bold">Social frames · Varsity Print</h2>
-      <div className="flex flex-wrap items-center gap-3">
-      <div role="group" aria-label="Template language" className="inline-flex border border-border">
-        {(["en", "es"] as const).map((l) => <Button key={l} size="sm" variant={lang === l ? "default" : "ghost"} aria-pressed={lang === l} onClick={() => setLang(l)}>{l.toUpperCase()}</Button>)}
-      </div>
-      <div className="flex items-center gap-2"><span className="text-sm font-semibold">Style:</span><div role="group" aria-label="Template style" className="inline-flex border border-border">
+  return <section id="varsity-print" className="mt-6 border-b border-border pb-10" aria-labelledby="varsity-print-title">
+    <h2 id="varsity-print-title" className="text-2xl font-bold">Jersey templates · Varsity Print</h2>
+    <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 border border-border bg-muted/40 p-3">
+      <div className="flex items-center gap-2"><span className="text-sm font-semibold">Style</span><div role="group" aria-label="Template style" className="inline-flex border border-border bg-background">
         {(["cream", "white"] as const).map((value) => <Button key={value} size="sm" variant={style === value ? "default" : "ghost"} aria-pressed={style === value} onClick={() => setStyle(value)}>{value === "cream" ? "Cream" : "White"}</Button>)}
       </div></div>
-      </div>
+      <div className="flex items-center gap-2"><span className="text-sm font-semibold">Language</span><div role="group" aria-label="Template language" className="inline-flex border border-border bg-background">
+        {(["en", "es"] as const).map((l) => <Button key={l} size="sm" variant={lang === l ? "default" : "ghost"} aria-pressed={lang === l} onClick={() => setLang(l)}>{l.toUpperCase()}</Button>)}
+      </div></div>
     </div>
+    <p className="mt-2 text-sm text-muted-foreground">Same layouts in two jersey styles. White = light ground + white frame.</p>
     <div className="mt-4">
       <div className="flex flex-wrap items-center gap-2">
         <Button asChild><a href={white ? SJB_VARSITY_CANVA_MASTER_WHITE : SJB_VARSITY_CANVA_MASTER} {...ext}><ExternalLink />Open all-in-one Canva master (10 pages)</a></Button>

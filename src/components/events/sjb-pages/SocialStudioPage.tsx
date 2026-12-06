@@ -20,6 +20,8 @@ import { SjbArtworkStatus } from './SjbArtworkStatus';
 import { VarsityPrintFrames } from './VarsityPrintFrames';
 import { TeamRevealSocials } from './TeamRevealSocials';
 import { GiftCertificateExamples } from './GiftCertificateExamples';
+import { SocialFrameOverlays } from './SocialFrameOverlays';
+import { SocialJumpNav, SocialSection } from './SocialSectionNav';
 
 function PostSequences({ design }: { design: SjbSocialStudioDesign }) {
   const [format, setFormat] = useState<SjbCalendarFormat | null>(null);
@@ -81,10 +83,12 @@ export function SjbSocialStudio() {
         <div><p className="text-sm text-muted-foreground">{SJB_EVENT.name}</p><h1 className="mt-1 text-3xl font-bold">Social designs</h1><p className="mt-2 text-sm text-muted-foreground">Calendar artwork · Live Canva files</p></div>
         <Button asChild variant="outline"><a href="https://www.canva.com/folder/FAHapVESyK8" target="_blank" rel="noreferrer"><ExternalLink />Canva folder</a></Button>
       </header>
-      <TeamRevealSocials />
-      <VarsityPrintFrames />
-      <GiftCertificateExamples />
-      <SjbRecentCanvaWork area="social" id="bowl-new-ads" title="New social ads" />
+      <SocialJumpNav />
+      <SocialSection id="team-reveals" n={1} label="Team reveals"><TeamRevealSocials /></SocialSection>
+      <SocialSection n={2} label="Jersey templates · Varsity Print"><VarsityPrintFrames /></SocialSection>
+      <SocialSection id="frame-overlays" n={3} label="Frame overlays"><SocialFrameOverlays /></SocialSection>
+      <SocialSection id="new-ads" n={4} label="New social ads"><SjbRecentCanvaWork area="social" id="bowl-new-ads" title="New social ads" /></SocialSection>
+      <SocialSection id="calendar" n={5} label="Calendar campaigns">
       <nav aria-label="Design campaigns" className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
         {[{ id: 'all', name: 'All campaigns', blurb: 'All active social designs' }, ...SJB_SOCIAL_STUDIO_COLLECTIONS].map(c => {
           const active = collectionId === c.id;
@@ -108,8 +112,8 @@ export function SjbSocialStudio() {
         <div className="grid w-full min-w-0 gap-1.5 sm:w-auto sm:min-w-64 sm:flex-1"><label htmlFor="sjb-search" className="text-sm font-medium">Search</label><div className="relative"><Search aria-hidden className="pointer-events-none absolute left-3 top-3 size-4 text-muted-foreground" /><Input id="sjb-search" type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Search designs…" className="h-10 pl-9 pr-10" />{search && <Button variant="ghost" size="icon" aria-label="Clear search" className="absolute right-0 top-0 size-10" onClick={() => setSearch('')}><X /></Button>}</div></div>
       </div>
       <div className="mt-5 flex flex-wrap items-center gap-3"><SjbArtworkStatus status="saved" /><SjbArtworkStatus status="draft" /><span className="text-xs text-muted-foreground">File status is not campaign approval.</span><span className="ml-auto text-sm text-muted-foreground" role="status">{visible.length} designs</span></div>
-      <p className="mt-3 border-l-2 border-border pl-3 text-sm text-muted-foreground">Saved labels identify Canva snapshots, not campaign approval. Preview images are not full-resolution downloads.</p>
-      <p className="mt-2 border-l-2 border-border pl-3 text-sm text-muted-foreground">Illustrator files open in Adobe Illustrator with every Canva object on its own layer, live editable text and the vector Bowl shield. Photos and backgrounds stay embedded pictures at Canva's export size, and the named fonts must be installed (listed in each file's README). Rebuilt from the saved Canva designs; refresh manually after Canva edits.</p>
+      <details className="mt-3"><summary className="cursor-pointer text-sm font-semibold">About these files</summary><p className="mt-2 border-l-2 border-border pl-3 text-sm text-muted-foreground">Saved labels identify Canva snapshots, not campaign approval. Preview images are not full-resolution downloads.</p>
+      <p className="mt-2 border-l-2 border-border pl-3 text-sm text-muted-foreground">Illustrator files open in Adobe Illustrator with every Canva object on its own layer, live editable text and the vector Bowl shield. Photos and backgrounds stay embedded pictures at Canva's export size, and the named fonts must be installed (listed in each file's README). Rebuilt from the saved Canva designs; refresh manually after Canva edits.</p></details>
       {visible.length === 0 && <div className="py-20 text-center"><p>No designs in this selection.</p><Button variant="link" onClick={() => { setSize('all'); setAdType('all'); setSearch(''); setCollectionId('all'); }}>Reset filters</Button></div>}
       {SJB_SOCIAL_STUDIO_COLLECTIONS.map(collection => {
         const designs = visible.filter(d => d.collectionId === collection.id);
@@ -134,6 +138,8 @@ export function SjbSocialStudio() {
           {designs.length > 12 && <Button variant="outline" className="mt-5" aria-expanded={expandedCollections.has(collection.id)} onClick={() => setExpandedCollections(current => { const next = new Set(current); if (next.has(collection.id)) next.delete(collection.id); else next.add(collection.id); return next; })}>{expandedCollections.has(collection.id) ? 'Show fewer' : `Show all ${designs.length} designs`} · {collection.name}</Button>}
         </section>;
       })}
+      </SocialSection>
+      <SocialSection id="gift-certificates" n={6} label="Gift certificates"><GiftCertificateExamples /></SocialSection>
       <dialog ref={dialog} onClose={() => setSelected(null)} onCancel={() => setSelected(null)} aria-labelledby="sjb-preview-title" className="fixed inset-0 m-auto max-h-[92dvh] w-[min(1100px,94vw)] overflow-auto rounded-lg border border-border bg-background p-5 text-foreground shadow-xl backdrop:bg-foreground/60">
         {selected && <><div className="mb-4 flex items-start justify-between gap-3"><div><h2 id="sjb-preview-title" className="text-lg font-semibold">{SJB_SOCIAL_STUDIO_COLLECTIONS.find(c => c.id === selected.collectionId)?.name} · {selected.name}</h2><p className="text-sm text-muted-foreground">{sjbCanvaSize(selected)} px · {selected.status === 'draft' ? 'Unsaved draft' : 'Saved Canva snapshot'}</p></div><Button variant="ghost" size="icon" aria-label="Close preview" onClick={() => setSelected(null)}><X /></Button></div>{selected.previewUrl ? <img src={selected.previewUrl} alt={selected.name} className="mx-auto max-h-[68dvh] max-w-full object-contain" /> : <p className="py-16 text-center text-muted-foreground">Picture awaiting Canva export</p>}<Button variant="outline" className="mr-2 mt-4" disabled={!selected.previewUrl} onClick={() => saveSocialImage(selected)}><Download />Save image</Button>{sjbIllustratorMaster(selected.id) && <Button asChild variant="outline" className="mr-2 mt-4"><a href={sjbIllustratorMaster(selected.id) ?? undefined} download={sjbIllustratorFileName([SJB_SOCIAL_STUDIO_COLLECTIONS.find(c => c.id === selected.collectionId)?.name ?? "", selected.name, sjbCanvaSize(selected)])}><Layers />Illustrator file</a></Button>}<Button asChild variant="outline" className="mt-4"><a href={selected.canvaUrl} target="_blank" rel="noreferrer"><ExternalLink />Open in Canva</a></Button></>}
       </dialog>
