@@ -1,4 +1,10 @@
 # Roadmap
+## Bowl calendar · Varsity Print and future-day sets
+- [x] Reuse the existing signed-in Varsity Print gallery on the social calendar, preserving example labels, JPG/PSD downloads and internal Canva masters.
+- [x] User selected existing scheduled posts; prepare upcoming set plans using their exact dates, topics and missing-content warnings, with matching format masters and a VS frame only for matchup reveal.
+- [ ] Save and publish new dated artwork: Canva returned no draft thumbnail after two reads, so preview approval cannot be obtained. Unsaved edits cancelled; original masters untouched. Independent working copy: https://www.canva.com/d/UZhC7bUnc308zLf (10 unchanged pages).
+- [x] Nine focused calendar/register tests pass and automatic build is clean.
+- [ ] Signed-in calendar appearance remains unverified: no matching requester account, temporary test-user creation HTTP 500; anonymous calendar navigation also timed out.
 ## Remaining Bowl visual-audit improvements
 - [x] Keep all current calendar artwork accessible with feed-size defaults and expandable gallery sets; recent socials show two sets first.
 - [x] Use master-derived Bowl control colours inside Bowl pages only and shared saved/live/draft/concept file-status labels without implying approval.

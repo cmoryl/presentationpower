@@ -172,6 +172,6 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
       "Partner sub-footer: CBS Sports Network | WWW.SANJUANBOWL.COM | ticketera, white single-colour.",
       "Teams Announced VS template with logo over the top-left corner.",
     ],
-    open: ["Corner style final pick (Wedge vs Wrap).", "More VS sizes.", "Anton sign-off."],
+    open: ["Corner style final pick (Wedge vs Wrap).", "More VS sizes.", "Anton sign-off.", "Varsity Print templates and upcoming set plans are available in the signed-in social calendar, following existing scheduled posts only. Dated artwork has not been saved: Canva returned no updated draft preview. The independent ten-page working copy remains unmodified; the original masters are untouched."],
   },
 ];

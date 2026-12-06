@@ -13,6 +13,8 @@ import { useCanvaSynced } from "@/lib/use-canva-sync";
 import { SjbInteractiveCalendar } from "@/components/events/SjbInteractiveCalendar";
 import { SjbProjections } from "@/components/events/SjbProjections";
 import { SjbCalendarLookCards } from "@/components/events/SjbCalendarLookCards";
+import { VarsityPrintFrames } from "@/components/events/sjb-pages/VarsityPrintFrames";
+import { SjbVarsityCalendarSets } from "@/components/events/SjbVarsityCalendarSets";
 import { SjbDemoChip, SjbDemoSequence } from "@/components/events/SjbDemoSequence";
 import { SjbSequenceViewer } from "@/components/events/SjbSequenceViewer";
 import { SjbSavedSequence } from "@/components/events/SjbSavedSequence";
@@ -129,6 +131,7 @@ function CalendarPage() {
         })}
       </div>
 
+      <SjbVarsityCalendarSets />
       {view === "calendar" ? (
         <SjbInteractiveCalendar mode={mode} format={format} onOpen={openPost} undated={groups.undated} />
       ) : (
@@ -146,6 +149,7 @@ function CalendarPage() {
       </ol>
       )}
       <SjbProjections look={PROJECTION_LOOK[mode]} lookLabel={SJB_CALENDAR_MODES.find((m) => m.id === mode)?.label} />
+      <VarsityPrintFrames />
     </main>
   );
 }
