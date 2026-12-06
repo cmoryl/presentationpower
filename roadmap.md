@@ -1,4 +1,9 @@
 # Roadmap
+## Visual Bowl calendar and artwork review
+- [x] Added artwork-first upcoming view, date/phase/search/saved-artwork/missing-input filters, compact campaign chooser and phone-sized month grid; preserve original dates and artwork.
+- [x] Post reviews open without losing the calendar, with previous/next post, size previews, caption copying, existing Canva edit links and picture downloads; unfinished animated links remain hidden. Existing Canva sync panel stays available under picture updates.
+- [x] Twelve focused tests and automatic build pass. Browser verified real saved artwork, search, missing-input filters, opening month-grid reviews, next-post navigation, caption copy and JPG download; desktop/phone fit without page-level overflow.
+- [ ] Signed-in Canva update/sync controls remain unverified: no matching requester account and temporary test-account creation returns HTTP 500. No Canva artwork changed. Two existing demo-cover tests fail against the pre-existing sequence-cover behavior; left unchanged because this request changes presentation only.
 ## Varsity Print animated downloads
 - [x] Hide unfinished GIF/MP4 card buttons, download-all entries and animation note until final content is ready; retain all original files and mappings.
 - [x] Add ten unchanged MP4 files and per-template MP4/GIF links, animation note, grouped download list and production-register specs; preserve signed-in-only visibility.

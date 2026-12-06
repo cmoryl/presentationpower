@@ -4,7 +4,10 @@ import { withSjbTrail } from "@/components/events/SjbBreadcrumbs";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { SJB_EVENT } from "@/lib/san-juan-bowl";
-import { Button } from "@/design-system/element";
+import { Button, Input } from "@/design-system/element";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { SjbCalendarArtworkBoard } from "@/components/events/SjbCalendarArtworkBoard";
+import { sjbFilterCalendarPosts, type SjbCalendarFilters } from "@/lib/sjb-calendar-view";
 import { SjbCanvaSyncPanel } from "@/components/events/SjbCanvaSyncPanel";
 import { SjbPictureStamp } from "@/components/events/SjbPictureStamp";
 import { getCanvaSyncStamp } from "@/lib/canva-sync.functions";
@@ -22,10 +25,11 @@ import { SjbPackButton } from "@/components/events/SjbPackButton";
 import { sjbCampaignMasterFor, SJB_SEQUENCE_PAGE_ORDER } from "@/lib/sjb-campaign-sequence-masters";
 import { sjbCalendarCover } from "@/lib/sjb-calendar-demo";
 import { SJB_SOCIAL_STUDIO_DESIGNS } from "@/lib/sjb-social-studio";
-import { CalendarDays, List as ListIcon } from "lucide-react";
+import { CalendarDays, List as ListIcon, LayoutGrid, Search, ChevronLeft, ChevronRight } from "lucide-react";
 import { SJB_CALENDAR_FORMATS, sjbCalendarSequence, sjbCalendarSequenceCanvaUrl, type SjbCalendarFormat } from "@/lib/sjb-calendar-formats";
 import {
   SJB_CALENDAR_POSTS,
+  SJB_CALENDAR_PHASES,
   SJB_CALENDAR_SIZES,
   sjbCalendarBuilt,
   sjbCalendarDesign,
@@ -70,84 +74,81 @@ const PROJECTION_LOOK: Record<SjbCalendarMode, "dark" | "blue" | "night" | "ligh
 function CalendarPage() {
   const { pictureStamp } = Route.useLoaderData();
   const [mode, setMode] = useState<SjbCalendarMode>("light");
-  const [view, setView] = useState<"list" | "calendar">("calendar");
+  const [view, setView] = useState<"list" | "calendar" | "artwork">("artwork");
   const format: SjbCalendarFormat = "single";
-  const [flash, setFlash] = useState<{ itemId: string; dayId: string } | null>(null);
-
-  // Arriving from a month-grid cell: that day's area stays framed until the
-  // reader moves on, so the jump lands somewhere recognisable.
+  const [search, setSearch] = useState("");
+  const [phase, setPhase] = useState("all");
+  const [availability, setAvailability] = useState<SjbCalendarFilters["availability"]>("all");
+  const [period, setPeriod] = useState<SjbCalendarFilters["period"]>("upcoming");
+  const [today, setToday] = useState<string | null>(null);
+  const [reviewId, setReviewId] = useState<string | null>(null);
   useEffect(() => {
-    if (!flash) return;
-    const t = window.setTimeout(() => setFlash(null), 6000);
-    return () => window.clearTimeout(t);
-  }, [flash]);
-
-  const openPost = (itemId: string) => {
-    const post = SJB_CALENDAR_POSTS.find((p) => p.itemId === itemId);
-    const dayId = post?.date ? `day-${post.date}` : "day-undated";
-    setFlash({ itemId, dayId });
-    setView("list");
-    requestAnimationFrame(() => {
-      const card = document.getElementById(`post-${itemId}`);
-      const day = document.getElementById(dayId);
-      // Show the whole day when it fits on screen, otherwise the post itself.
-      const fits = !!day && day.getBoundingClientRect().height <= window.innerHeight - 96;
-      (fits ? day : (card ?? day))?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  };
+    setToday(new Intl.DateTimeFormat("en-CA", { timeZone: "America/Puerto_Rico", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()));
+  }, []);
+  const visiblePosts = useMemo(() => sjbFilterCalendarPosts(SJB_CALENDAR_POSTS, { search, phase, availability, period, today, mode }), [search, phase, availability, period, today, mode]);
+  const reviewedPost = SJB_CALENDAR_POSTS.find((post) => post.itemId === reviewId);
+  const reviewIndex = visiblePosts.findIndex((post) => post.itemId === reviewId);
+  const openPost = (itemId: string) => setReviewId(itemId);
   const groups = useMemo(() => {
     const dated = new Map<string, SjbCalendarPost[]>();
     const undated: SjbCalendarPost[] = [];
-    for (const p of SJB_CALENDAR_POSTS) {
+    for (const p of visiblePosts) {
       if (!p.date) undated.push(p);
       else dated.set(p.date, [...(dated.get(p.date) ?? []), p]);
     }
     return { dated: [...dated.entries()].sort(([a], [b]) => a.localeCompare(b)), undated };
-  }, []);
+  }, [visiblePosts]);
 
   return (
     <main className="mx-auto max-w-[1600px] px-4 py-8 sm:px-6">
       <h1 className="sr-only">San Juan Bowl social calendar</h1>
-      <SjbCalendarLookCards mode={mode} onChange={setMode} />
-      <SjbPictureStamp stamp={pictureStamp} />
-      <SjbCanvaSyncPanel designIds={canvaSyncTargets().map((t) => t.id)} label="Bowl calendar, billboard and carousel" />
-      <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:max-w-3xl" role="group" aria-label="View">
-        {([
-          { v: "calendar", title: "Calendar", sub: "Month grid with every post on its day", Icon: CalendarDays },
-          { v: "list", title: "Day-by-day list", sub: "Every day's single posts, carousels and stories", Icon: ListIcon },
-        ] as const).map(({ v, title, sub, Icon }) => {
-          const on = view === v;
-          return (
-            <button key={v} type="button" aria-pressed={on} onClick={() => setView(v)}
-              className={`group flex items-center gap-4 rounded-lg border-2 p-4 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-safe:hover:-translate-y-0.5 ${on ? "border-[#FFD600] bg-[#0D0E21] text-white shadow-lg" : "border-border bg-card text-foreground hover:border-primary/60 hover:shadow-sm"}`}>
-              <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-md ${on ? "bg-white/10 text-[#FFD600]" : "bg-muted text-primary"}`}><Icon className="h-6 w-6" aria-hidden /></span>
-              <span className="min-w-0">
-                <span className="block text-base font-semibold">{title}</span>
-                <span className={`block text-sm ${on ? "text-white/75" : "text-muted-foreground"}`}>{sub}</span>
-              </span>
-              {on && <span className="ml-auto rounded bg-[#FFD600] text-[#0D0E21] px-2 py-0.5 text-xs font-medium">Showing</span>}
-            </button>
-          );
-        })}
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <h2 className="text-2xl font-bold">Social calendar</h2>
+        <span className="text-sm text-muted-foreground">{visiblePosts.length} posts</span>
       </div>
-
-      <SjbVarsityCalendarSets />
-      {view === "calendar" ? (
-        <SjbInteractiveCalendar mode={mode} format={format} onOpen={openPost} undated={groups.undated} />
+      <details className="mt-4"><summary className="cursor-pointer text-sm font-semibold">Campaign look · {SJB_CALENDAR_MODES.find((m) => m.id === mode)?.label}</summary><SjbCalendarLookCards mode={mode} onChange={setMode} /></details>
+      <div className="mt-5 flex flex-wrap items-center gap-2" role="group" aria-label="Calendar view">
+        {([{ v: "artwork", title: "Artwork", Icon: LayoutGrid }, { v: "calendar", title: "Month", Icon: CalendarDays }, { v: "list", title: "Day-by-day", Icon: ListIcon }] as const).map(({ v, title, Icon }) => <Button key={v} variant={view === v ? "default" : "outline"} size="sm" aria-pressed={view === v} onClick={() => setView(v)}><Icon size={16} />{title}</Button>)}
+        <div className="ml-auto flex flex-wrap gap-2" role="group" aria-label="Date range">
+          <Button size="sm" variant={period === "upcoming" ? "default" : "outline"} aria-pressed={period === "upcoming"} onClick={() => setPeriod("upcoming")}>Upcoming</Button>
+          <Button size="sm" variant={period === "all" ? "default" : "outline"} aria-pressed={period === "all"} onClick={() => setPeriod("all")}>All dates</Button>
+        </div>
+      </div>
+      <div className="mt-4 grid grid-cols-2 gap-3 border-y border-border py-4 md:grid-cols-[1fr_auto_auto]">
+        <label className="relative col-span-2 min-w-0 md:col-span-1"><span className="sr-only">Search calendar posts</span><Search size={16} className="absolute left-3 top-3 text-muted-foreground" /><Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search posts, dates or missing content" className="pl-9" /></label>
+        <label className="flex min-w-0 flex-col gap-1 text-sm md:flex-row md:items-center"><span>Phase</span><select aria-label="Phase" value={phase} onChange={(e) => setPhase(e.target.value)} className="h-10 max-w-full rounded-md border border-input bg-background px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><option value="all">All phases</option>{SJB_CALENDAR_PHASES.map((p) => <option key={p}>{p}</option>)}</select></label>
+        <label className="flex min-w-0 flex-col gap-1 text-sm md:flex-row md:items-center"><span>Artwork</span><select aria-label="Artwork filter" value={availability} onChange={(e) => setAvailability(e.target.value as SjbCalendarFilters["availability"])} className="h-10 max-w-full rounded-md border border-input bg-background px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><option value="all">All posts</option><option value="saved">Saved artwork</option><option value="waiting">Missing inputs</option></select></label>
+      </div>
+      {view === "artwork" ? <SjbCalendarArtworkBoard posts={visiblePosts} mode={mode} onOpen={openPost} /> :
+      view === "calendar" ? (
+        <SjbInteractiveCalendar mode={mode} format={format} onOpen={openPost} undated={groups.undated} posts={visiblePosts} />
       ) : (
       <ol className="mt-8 space-y-8">
         {groups.dated.map(([date, posts]) => (
-          <li key={date} id={`day-${date}`} className={`grid scroll-mt-24 gap-4 rounded-xl p-3 md:grid-cols-[9rem_1fr] ${flash?.dayId === `day-${date}` ? "sjb-day-flash" : ""}`}>
+          <li key={date} id={`day-${date}`} className={`grid scroll-mt-24 gap-4 rounded-xl p-3 md:grid-cols-[9rem_1fr] `}>
             <h2 className="sjb-list-date pt-1 text-sm font-bold uppercase italic text-foreground">{fmt(date)}</h2>
-            <div className="space-y-4">{posts.map((p) => <div key={p.itemId} id={`post-${p.itemId}`} className={`scroll-mt-24 rounded-md ${flash?.itemId === p.itemId ? "ring-2 ring-primary ring-offset-4 ring-offset-background" : ""}`}><PostRow post={p} mode={mode} format={format} /></div>)}</div>
+            <div className="space-y-4">{posts.map((p) => <div key={p.itemId} id={`post-${p.itemId}`} className={`scroll-mt-24 rounded-md `}><PostRow post={p} mode={mode} format={format} /></div>)}</div>
           </li>
         ))}
-        <li id="day-undated" className={`grid scroll-mt-24 gap-4 rounded-xl p-3 md:grid-cols-[9rem_1fr] ${flash?.dayId === "day-undated" ? "sjb-day-flash" : ""}`}>
+        <li id="day-undated" className={`grid scroll-mt-24 gap-4 rounded-xl p-3 md:grid-cols-[9rem_1fr] `}>
           <h2 className="sjb-list-date pt-1 text-sm font-bold uppercase italic text-foreground">No date yet</h2>
-          <div className="space-y-4">{groups.undated.map((p) => <div key={p.itemId} id={`post-${p.itemId}`} className={`scroll-mt-24 rounded-md ${flash?.itemId === p.itemId ? "ring-2 ring-primary ring-offset-4 ring-offset-background" : ""}`}><PostRow post={p} mode={mode} format={format} /></div>)}</div>
+          <div className="space-y-4">{groups.undated.map((p) => <div key={p.itemId} id={`post-${p.itemId}`} className={`scroll-mt-24 rounded-md `}><PostRow post={p} mode={mode} format={format} /></div>)}</div>
         </li>
       </ol>
       )}
+      <Dialog open={Boolean(reviewedPost)} onOpenChange={(open) => { if (!open) setReviewId(null); }}>
+        <DialogContent className="z-[100] max-h-[90dvh] w-[calc(100%-2rem)] max-w-5xl overflow-y-auto">
+          <DialogTitle className="pr-8">{reviewedPost?.title}</DialogTitle>
+          <DialogDescription>{reviewedPost?.date ? fmt(reviewedPost.date) : "No date yet"} · Artwork review</DialogDescription>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="outline" size="sm" disabled={reviewIndex <= 0} onClick={() => setReviewId(visiblePosts[reviewIndex - 1]?.itemId ?? null)}><ChevronLeft size={16} />Previous post</Button>
+            <Button variant="outline" size="sm" disabled={reviewIndex < 0 || reviewIndex >= visiblePosts.length - 1} onClick={() => setReviewId(visiblePosts[reviewIndex + 1]?.itemId ?? null)}>Next post<ChevronRight size={16} /></Button>
+          </div>
+          {reviewedPost && <PostRow key={`${reviewedPost.itemId}-${mode}`} post={reviewedPost} mode={mode} format={format} />}
+        </DialogContent>
+      </Dialog>
+      <details className="mt-8 border-t border-border pt-4"><summary className="cursor-pointer text-sm font-semibold">Canva picture updates</summary><SjbPictureStamp stamp={pictureStamp} /><SjbCanvaSyncPanel designIds={canvaSyncTargets().map((t) => t.id)} label="Bowl calendar, billboard and carousel" /></details>
+      <details className="mt-6"><summary className="cursor-pointer text-sm font-semibold">Varsity Print · upcoming set plans</summary><SjbVarsityCalendarSets /></details>
       <SjbProjections look={PROJECTION_LOOK[mode]} lookLabel={SJB_CALENDAR_MODES.find((m) => m.id === mode)?.label} />
       <VarsityPrintFrames />
     </main>
@@ -156,6 +157,7 @@ function CalendarPage() {
 
 function PostRow({ post, mode, format }: { post: SjbCalendarPost; mode: SjbCalendarMode; format: SjbCalendarFormat }) {
   const [showCaption, setShowCaption] = useState(Boolean(post.caption));
+  const [copied, setCopied] = useState(false);
   const synced = useCanvaSynced();
   const sizes = SJB_CALENDAR_SIZES.map((s) => {
     const d = sjbCalendarDesign(post.n, mode, s.id);
@@ -172,16 +174,17 @@ function PostRow({ post, mode, format }: { post: SjbCalendarPost; mode: SjbCalen
         </div>
       </header>
       <p className="mt-1 max-w-3xl text-sm text-muted-foreground">{post.brief}</p>
+      <p className="mt-2 text-xs text-muted-foreground">Schedule status from the supplied calendar; saved pictures do not establish final approval.</p>
       {post.waitingOn && <p className="mt-1 text-sm text-amber-800">Waiting on: {post.waitingOn}</p>}
 
       {anyBuilt ? (
-        <ul className="mt-4 flex flex-wrap items-end gap-6">
+        <ul className="mt-4 grid gap-4 sm:grid-cols-3">
           {sizes.map(({ s, d }) => (
             <li key={s.id} className="flex flex-col gap-2">
-              <div className="flex h-56 items-end">
+              <div className="flex h-64 items-center justify-center bg-muted">
                 {d?.previewUrl ? (
                   <a href={d.previewUrl} target="_blank" rel="noreferrer" aria-label={`View ${post.title} ${s.label.toLowerCase()} picture`}>
-                    <img src={d.previewUrl} alt={`${post.title}, ${s.label.toLowerCase()} post`} className="h-56 w-auto rounded border border-border object-cover shadow-sm" style={{ aspectRatio: `${s.w} / ${s.h}` }} loading="lazy" />
+                    <img src={d.previewUrl} alt={`${post.title}, ${s.label.toLowerCase()} post`} className="max-h-64 max-w-full rounded border border-border object-contain shadow-sm" style={{ aspectRatio: `${s.w} / ${s.h}` }} loading="eager" />
                   </a>
                 ) : (
                   <div className="overflow-hidden rounded border border-dashed border-border shadow-sm" title="Demo layout until the Canva picture is exported">
@@ -192,7 +195,7 @@ function PostRow({ post, mode, format }: { post: SjbCalendarPost; mode: SjbCalen
               <p className="text-xs font-medium text-foreground">{s.label} <span className="text-muted-foreground">{s.w}×{s.h}</span></p>
               {d && (
                 <div className="flex flex-wrap gap-1.5">
-                  <Button size="sm" variant="outline" asChild><a href={d.canvaUrl} target="_blank" rel="noreferrer">Canva</a></Button>
+                  <Button size="sm" variant="outline" asChild><a href={d.canvaUrl} target="_blank" rel="noreferrer">Update in Canva</a></Button>
                   {d.downloadUrl && <Button size="sm" variant="outline" asChild><a href={d.downloadUrl} download={d.downloadName}>Picture</a></Button>}
                   {d.illustratorUrl && <Button size="sm" variant="outline" asChild><a href={d.illustratorUrl} download>Illustrator</a></Button>}
                 </div>
@@ -216,7 +219,7 @@ function PostRow({ post, mode, format }: { post: SjbCalendarPost; mode: SjbCalen
           {showCaption && (
             <div className="mt-2 rounded border border-border bg-muted/40 p-3">
               <pre className="whitespace-pre-wrap font-sans text-sm text-foreground">{post.caption}</pre>
-              <Button size="sm" variant="outline" className="mt-2" onClick={() => { if (post.caption) void navigator.clipboard.writeText(post.caption); }}>Copy caption</Button>
+              <Button size="sm" variant="outline" className="mt-2" onClick={async () => { if (post.caption) { try { await navigator.clipboard.writeText(post.caption); setCopied(true); } catch { setCopied(false); } } }}>{copied ? "Caption copied" : "Copy caption"}</Button>
             </div>
           )}
         </div>
@@ -264,7 +267,7 @@ function MoreSizes({ mode }: { mode: SjbCalendarMode }) {
 }
 
 function MultiPageFormats({ post, mode }: { post: SjbCalendarPost; mode: SjbCalendarMode }) {
-  const [open, setOpen] = useState<SjbCalendarFormat | null>("linkedin-portrait");
+  const [open, setOpen] = useState<SjbCalendarFormat | null>(null);
   const formats = SJB_CALENDAR_FORMATS.filter((f) => f.id !== "single");
   return (
     <div className="mt-4 border-t border-border pt-3">
@@ -288,7 +291,7 @@ function SequenceArtwork({ post, mode, format }: { post: SjbCalendarPost; mode: 
   const synced = useCanvaSynced();
   const rawSequence = sjbCalendarSequence(post.n, mode, format);
   const sequence = rawSequence && rawSequence.syncSources ? { ...rawSequence, pages: rawSequence.pages.map((p, i) => {
-    const [id, page] = rawSequence.syncSources![i] ?? [null, 1];
+    const [id, page] = rawSequence.syncSources?.[i] ?? [null, 1];
     return { ...p, previewUrl: synced(id, p.previewUrl, page), downloadUrl: synced(id, p.downloadUrl, page) };
   }) } : rawSequence;
   const spec = SJB_CALENDAR_FORMATS.find((f) => f.id === format);
