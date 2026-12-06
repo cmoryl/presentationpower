@@ -324,4 +324,5 @@
 - [x] Matchup facts in SJB_EVENT (home left / away right), old ACC/Sun Belt placeholders replaced
 - [x] Updated VS template previews saved unchanged (Cream/White, EN/ES)
 - [x] Team reveal shows the VS template; Georgia Southern set archived, not shown
+- [x] South Alabama 2026 branding guide: supplied original hosted unchanged and SHA-256 verified; public app/share toolkit panel in English and Spanish, derived colours, football-safe typography, production guidance and official asset links; desktop/phone browser checks passed without implying standalone logo approval
 - [ ] Full reveal set with official logos — blocked on approved logo files from both schools

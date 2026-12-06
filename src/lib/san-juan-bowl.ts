@@ -10,6 +10,7 @@ import logoColorSvg from "@/assets/san-juan-bowl/sjb-logo-color.svg.asset.json";
 import logoColorPng from "@/assets/san-juan-bowl/sjb-logo-color.png.asset.json";
 import logoDarkSvg from "@/assets/san-juan-bowl/sjb-logo-dark.svg.asset.json";
 import logoDarkPng from "@/assets/san-juan-bowl/sjb-logo-dark.png.asset.json";
+import southAlabamaBrandGuide from "@/assets/sjb-team-brand/south-alabama-2026-branding-guide.pdf.asset.json";
 
 export const SJB_EVENT = {
   id: "san-juan-bowl",
@@ -31,7 +32,28 @@ export const SJB_EVENT = {
   sponsorshipUrl: "https://www.sanjuanbowl.com/#sponsors",
   /** Teams announced by Chris 2026-12-06. Home is always LEFT, away always RIGHT in every layout. */
   home: { name: "Fresno State", mascot: "Bulldogs", conference: "Pac-12", colors: [{ name: "Cardinal", pms: "PMS 186", hex: "#B1102B" }, { name: "Navy", pms: "PMS 2767", hex: null }], logoStatus: "Official logo pending approval (University Marketing & Communications). The Bulldog must always face left." },
-  away: { name: "South Alabama", mascot: "Jaguars", conference: "Sun Belt", colors: [{ name: "USA Blue", pms: "PMS 281", hex: "#00205B" }, { name: "USA Red", pms: "PMS 193", hex: "#BF0D3E" }], logoStatus: "Official logo pending approval (USA Athletics)." },
+  away: {
+    name: "South Alabama",
+    mascot: "Jaguars",
+    conference: "Sun Belt",
+    colors: [
+      { name: "USA Blue", pms: "PMS 281", hex: "#00205B", cmyk: "100/90/31/35" },
+      { name: "USA Red", pms: "PMS 193", hex: "#BF0D3E", cmyk: "18/100/73/7" },
+    ],
+    logoStatus: "Official logo pending approval (USA Athletics).",
+    brandGuide: {
+      title: "2026 Branding Guide and Tool Kit",
+      filename: "South-Alabama-2026-Branding-Guide.pdf",
+      url: southAlabamaBrandGuide.url,
+      coverUrl: "/downloads/sjb-team-brand/south-alabama/guide-cover.jpg",
+      pages: 17,
+      bytes: 707258047,
+      sha256: "911c9837952540f79ca15b88cb1876435d3b2e6aa07ce5b7cff61562423e716e",
+      supplied: "2026-12-06",
+      assetsUrl: "https://usajags.co/26brand",
+      adobeAssetsUrl: "https://usajags.co/creativeassets26",
+    },
+  },
   matchupLabel: "Fresno State vs. South Alabama",
   matchupLabelEs: "Fresno State vs. South Alabama",
   conferenceLabel: "Pac-12 vs. Sun Belt",

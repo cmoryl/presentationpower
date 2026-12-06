@@ -32,6 +32,13 @@ const bowlKitDate = new Date(`${bowlKit.released}T00:00:00Z`).toLocaleDateString
 
 export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
   {
+    title: "South Alabama · 2026 team brand toolkit",
+    detail: "The supplied 17-page guide is now public with its original PDF, official asset libraries, confirmed colours and football-specific usage guidance.",
+    date: "Dec 6, 2026",
+    image: "/downloads/sjb-team-brand/south-alabama/guide-cover.jpg",
+    link: { to: "/events/san-juan-bowl/social", hash: "team-reveal" },
+  },
+  {
     title: "Teams announced · Fresno State vs South Alabama",
     detail: "Updated Teams Announced VS template in Cream and White, English and Spanish, with live Canva files. Full reveal set waits on official team logos.",
     date: "Dec 6, 2026",

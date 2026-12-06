@@ -3,6 +3,7 @@ import { Download, ExternalLink } from "lucide-react";
 import { Button } from "@/design-system/element";
 import { SJB_EVENT } from "@/lib/san-juan-bowl";
 import { SJB_REVEAL_MATCHUP, SJB_REVEAL_STATUS, SJB_REVEAL_STATUS_ES } from "@/lib/sjb-social-reveal";
+import { SouthAlabamaBrandGuide } from "./SouthAlabamaBrandGuide";
 
 type Lang = "en" | "es";
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -23,6 +24,7 @@ export function TeamRevealSocials() {
       </div>
     </div>
     <p role="status" className="mt-4 border-l-4 border-primary bg-muted px-4 py-3 text-sm font-medium">{es ? SJB_REVEAL_STATUS_ES : SJB_REVEAL_STATUS}</p>
+    <SouthAlabamaBrandGuide es={es} />
     <ul className="mt-6 grid gap-4 sm:grid-cols-2">
       {SJB_REVEAL_MATCHUP.map((p) => {
         const cur = es ? p.es : p.en, other = es ? p.en : p.es, name = es ? p.nameEs : p.nameEn;
