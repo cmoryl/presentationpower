@@ -24,8 +24,14 @@ describe("San Juan Bowl official announcement", () => {
   it("preserves the announcement's kickoff time zones", () => {
     expect(SJB_EVENT.kickoffLabel).toBe("7:30 p.m. ET / 6:30 p.m. CT");
   });
-  it("names conferences rather than inventing participating teams", () => {
-    expect(SJB_EVENT.matchupLabel).toBe("ACC vs. Sun Belt Conference");
+  it("names the announced teams with home on the left", () => {
+    expect(SJB_EVENT.matchupLabel).toBe("Fresno State vs. South Alabama");
+    expect(SJB_EVENT.matchupLabelEs).toBe("Fresno State vs. South Alabama");
+    expect(SJB_EVENT.conferenceLabel).toBe("Pac-12 vs. Sun Belt");
+    expect(SJB_EVENT.home.name).toBe("Fresno State");
+    expect(SJB_EVENT.away.name).toBe("South Alabama");
+    expect(SJB_EVENT.home.colors[0]?.hex).toBe("#B1102B");
+    expect(SJB_EVENT.away.colors.map((c) => c.hex)).toEqual(["#00205B", "#BF0D3E"]);
   });
   it("marks venue and dates ready with the supplied official source", () => {
     const items = builtInEvent("san-juan-bowl")?.readiness ?? [];

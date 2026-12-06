@@ -319,3 +319,9 @@
 - [x] Receive ten Spanish White JPGs in part 2; saved unchanged and SHA-256 checked beside the EN bytes.
 
 - [x] Social designs: add White frame overlay (PNG + @2x, public Canva) and reorganise page into six numbered sections with a sticky jump bar.
+
+## Teams announced · Fresno State vs South Alabama (2026-12-06)
+- [x] Matchup facts in SJB_EVENT (home left / away right), old ACC/Sun Belt placeholders replaced
+- [x] Updated VS template previews saved unchanged (Cream/White, EN/ES)
+- [x] Team reveal shows the VS template; Georgia Southern set archived, not shown
+- [ ] Full reveal set with official logos — blocked on approved logo files from both schools

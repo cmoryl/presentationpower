@@ -98,11 +98,11 @@ describe("Bowl calendar demo sequences", () => {
     ]);
   });
 
-  it("flags bracketed team names instead of presenting them as real", () => {
-    const placeholder = SJB_CALENDAR_POSTS.find((p) => p.n === "15")!;
+  it("uses the announced teams, home first, with no bracketed placeholders", () => {
+    const matchup = SJB_CALENDAR_POSTS.find((p) => p.n === "15")!;
     const real = SJB_CALENDAR_POSTS.find((p) => p.n === "04")!;
-    expect(placeholder.headline.join(" ")).toContain("[ACC TEAM]");
-    expect(sjbCalendarDemo(placeholder, "dark", "story-sequence")!.placeholderCopy).toBe(true);
+    expect(matchup.headline).toEqual(["FRESNO STATE VS", "SOUTH ALABAMA"]);
+    expect(sjbCalendarDemo(matchup, "dark", "story-sequence")!.placeholderCopy).toBe(false);
     expect(sjbCalendarDemo(real, "dark", "story-sequence")!.placeholderCopy).toBe(false);
   });
 

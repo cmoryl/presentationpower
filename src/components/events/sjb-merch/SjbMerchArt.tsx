@@ -93,9 +93,9 @@ export function SjbShirt({ comp, side }: { comp: SjbShirtComp; side: "front" | "
       case "lettering": return <image href={letters} x={150} y={120} width={180} height={110} preserveAspectRatio="xMidYMid meet" />;
       case "matchup": return <>
         <image href={logo} x={190} y={90} width={100} height={100} />
-        <text x={240} y={230} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={26} fill={ink}>ACC</text>
+        <text x={240} y={230} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={26} fill={ink}>FRESNO STATE</text>
         <text x={240} y={256} textAnchor="middle" fontFamily={FONT} fontStyle="italic" fontSize={16} fill={accent}>vs.</text>
-        <text x={240} y={284} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={26} fill={ink}>SUN BELT</text>
+        <text x={240} y={284} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={26} fill={ink}>SOUTH ALABAMA</text>
       </>;
       case "type-word": return <>
         <image href={logo} x={275} y={95} width={50} height={50} />

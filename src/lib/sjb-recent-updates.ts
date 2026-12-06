@@ -32,10 +32,10 @@ const bowlKitDate = new Date(`${bowlKit.released}T00:00:00Z`).toLocaleDateString
 
 export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
   {
-    title: "Team reveal · Georgia Southern",
-    detail: "Seven approved 1080 × 1080 reveal posts in English and Spanish, each with a JPG download and its live Canva file.",
+    title: "Teams announced · Fresno State vs South Alabama",
+    detail: "Updated Teams Announced VS template in Cream and White, English and Spanish, with live Canva files. Full reveal set waits on official team logos.",
     date: "Dec 6, 2026",
-    image: "/downloads/sjb-social-reveal/reveal-action-EN.jpg",
+    image: "/downloads/sjb-social-varsity/template-VS-Teams.jpg",
     link: { to: "/events/san-juan-bowl/social", hash: "team-reveal" },
   },
   {

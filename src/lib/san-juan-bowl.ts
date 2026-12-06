@@ -29,7 +29,13 @@ export const SJB_EVENT = {
   calendarUrl: "https://www.sanjuanbowl.com/wp-content/uploads/2026/10/sanjuanbowl-2026-en-1.ics",
   mediaUrl: "https://www.sanjuanbowl.com/#media",
   sponsorshipUrl: "https://www.sanjuanbowl.com/#sponsors",
-  matchupLabel: "ACC vs. Sun Belt Conference",
+  /** Teams announced by Chris 2026-12-06. Home is always LEFT, away always RIGHT in every layout. */
+  home: { name: "Fresno State", mascot: "Bulldogs", conference: "Pac-12", colors: [{ name: "Cardinal", pms: "PMS 186", hex: "#B1102B" }, { name: "Navy", pms: "PMS 2767", hex: null }], logoStatus: "Official logo pending approval (University Marketing & Communications). The Bulldog must always face left." },
+  away: { name: "South Alabama", mascot: "Jaguars", conference: "Sun Belt", colors: [{ name: "USA Blue", pms: "PMS 281", hex: "#00205B" }, { name: "USA Red", pms: "PMS 193", hex: "#BF0D3E" }], logoStatus: "Official logo pending approval (USA Athletics)." },
+  matchupLabel: "Fresno State vs. South Alabama",
+  matchupLabelEs: "Fresno State vs. South Alabama",
+  conferenceLabel: "Pac-12 vs. Sun Belt",
+  teamLogoPlaceholder: "Official logo pending approval",
   announcementUrl: "https://sunbeltsports.org/news/2026/10/22/football-sun-belt-conference-announces-historic-primary-agreement-with-transperfect-san-juan-bowl.aspx",
 } as const;
 

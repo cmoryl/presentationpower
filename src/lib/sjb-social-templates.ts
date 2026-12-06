@@ -73,15 +73,15 @@ export const SJB_SOCIAL_TEMPLATES: readonly SjbSocialTemplate[] = [
   {
     id: "matchup",
     name: "Matchup",
-    blurb: "The conference matchup either side of the badge.",
+    blurb: "The matchup either side of the badge — home team on the left.",
     fields: [
       { key: "teamA", label: "Side A" },
       { key: "teamB", label: "Side B" },
       { key: "detail", label: "Detail line" },
     ],
     defaults: {
-      teamA: "ACC",
-      teamB: "Sun Belt",
+      teamA: SJB_EVENT.home.name,
+      teamB: SJB_EVENT.away.name,
       detail: `${SJB_EVENT.datesLabel} · ${SJB_EVENT.kickoffLabel}`,
     },
     canvaUrl: "https://canva.link/truvqclpdn2pyni",
@@ -113,7 +113,7 @@ export const SJB_SOCIAL_TEMPLATES: readonly SjbSocialTemplate[] = [
       { key: "scoreB", label: "Score B", placeholder: "0" },
       { key: "label", label: "Label" },
     ],
-    defaults: { teamA: "ACC", scoreA: "0", teamB: "Sun Belt", scoreB: "0", label: "Final" },
+    defaults: { teamA: SJB_EVENT.home.name, scoreA: "0", teamB: SJB_EVENT.away.name, scoreB: "0", label: "Final" },
     canvaUrl: "https://canva.link/xofw710sxe4y9f0",
   },
   {

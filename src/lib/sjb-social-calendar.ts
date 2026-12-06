@@ -45,7 +45,7 @@ const C3 = `From the World Baseball Classic and MLB games to major concerts, Hir
 
 And this December, it's adding something new to the lineup: college football! 🏈
 
-For the first time, the iconic San Juan venue will be transformed into a football stadium as teams from the ACC and the Sun Belt Conference take the field for the inaugural TransPerfect San Juan Bowl.
+For the first time, the iconic San Juan venue will be transformed into a football stadium as Fresno State and South Alabama take the field for the inaugural TransPerfect San Juan Bowl.
 
 A new sport. A new chapter. And another big moment for San Juan.
 
@@ -89,7 +89,7 @@ Just wait until December 16! 🇵🇷
 
 We're officially 32 days away from the inaugural TransPerfect San Juan Bowl, when postseason action makes its Puerto Rico debut!
 
-Teams from the ACC and the Sun Belt Conference will face off under the lights at Hiram Bithorn Stadium in San Juan.
+Fresno State and South Alabama will face off under the lights at Hiram Bithorn Stadium in San Juan.
 
 Who's ready for bowl season? 🙌
 
@@ -113,14 +113,14 @@ export const SJB_CALENDAR_POSTS: SjbCalendarPost[] = [
   P("03", "13455938266", "Hiram Bithorn: from WBC to college football", "Carousel: 2026 World Baseball Classic, MLB, concerts, now football (first time football).", "Approved/Ready", "2026-11-09", "Launch", JK, ["FROM WBC TO", "COLLEGE FOOTBALL"], { caption: C3 }),
   P("04", "13455938267", "Meet the title partner", "TransPerfect's San Juan roots and 2020–24 Music City Bowl history.", "Approved/Ready", "2026-11-12", "Launch", JK, ["SAN JUAN ROOTS.", "NEW TRADITION."], { caption: C4 }),
   P("29", "13509753293", "Countdown post", "Days until game, based on Saturday Nov 14 (posted during the games).", "Approved/Ready", "2026-11-12", "Unscheduled phase", JK, ["32 DAYS", "TO GO"], { caption: CCD }),
-  P("05", "13455938286", "Bowl eligibility watch", "Carousel of ACC and Sun Belt teams near eligibility. Reusable weekly template.", "Not Started", "2026-11-15", "Launch", "", ["BOWL ELIGIBILITY", "WATCH · WEEK 1"], { waitingOn: "Team list and logos for the carousel slides" }),
+  P("05", "13455938286", "Bowl eligibility watch", "Carousel of bowl-eligible teams near eligibility. Reusable weekly template.", "Not Started", "2026-11-15", "Launch", "", ["BOWL ELIGIBILITY", "WATCH · WEEK 1"], { waitingOn: "Team list and logos for the carousel slides" }),
   P("06", "13455938287", "30 days to kickoff", "Countdown graphic. Weekly Stories countdown to Dec 16, then daily.", "Not Started", "2026-11-16", "Build", "", ["30 DAYS", "TO KICKOFF"]),
   P("08", "13455938289", "Bowl eligibility watch", "Weekly template update.", "Not Started", "2026-11-22", "Build", "", ["BOWL ELIGIBILITY", "WATCH · WEEK 2"], { waitingOn: "Updated team list" }),
   P("09", "13455938290", "Give the game for the holidays", "Gift angle: bowl tickets as a holiday gift. Link to Ticketera.", "Ready For Content", "2026-11-23", "Sell", HS, ["GIVE THE GAME", "THIS HOLIDAY"]),
   P("10", "13455938291", "Thanksgiving", "Bilingual thank-you, Stories only.", "Ready For Content", "2026-11-26", "Sell", HS, ["HAPPY THANKSGIVING", "¡FELIZ ACCIÓN DE GRACIAS!"]),
-  P("12", "13455938293", "Who could come to San Juan", "Every eligible ACC and Sun Belt team. Ask fans to tag their school.", "Not Started", "2026-11-29", "Sell", "", ["WHO'S COMING", "TO SAN JUAN?"], { waitingOn: "Eligible team list and logos" }),
+  P("12", "13455938293", "Who could come to San Juan", "Every eligible team. Ask fans to tag their school.", "Not Started", "2026-11-29", "Sell", "", ["WHO'S COMING", "TO SAN JUAN?"], { waitingOn: "Eligible team list and logos" }),
   P("14", "13455938358", "Sunday we find out", "Explainer: how teams are picked and when the matchup drops.", "Ready For Content", "2026-12-02", "Sell", HS, ["SUNDAY", "WE FIND OUT"]),
-  P("15", "13455938359", "Matchup reveal", "Biggest post. Pre-built template for every possible team; post within minutes of the official announcement.", "Not Started", "2026-12-06", "Matchup", "", ["[ACC TEAM] VS", "[SUN BELT TEAM]"], { waitingOn: "Official matchup — team names are placeholders" }),
+  P("15", "13455938359", "Matchup reveal", "Biggest post. Teams announced 2026-12-06: Fresno State (home, left) vs. South Alabama (away, right).", "Not Started", "2026-12-06", "Matchup", "", ["FRESNO STATE VS", "SOUTH ALABAMA"], { waitingOn: "Official team logos from Fresno State and South Alabama" }),
   P("16", "13455938360", "Matchup preview", "Records, key players, history.", "Not Started", "2026-12-07", "Matchup", "", ["MATCHUP", "PREVIEW"], { waitingOn: "Matchup, records and key players" }),
   P("17", "13455938361", "Traveling fan guide", "Flights (no passport needed for US citizens), hotels, where to eat, tickets. Tag both fan bases.", "Ready For Content", "2026-12-08", "Matchup", HS, ["TRAVELING", "FAN GUIDE"]),
   P("18", "13455938362", "Welcome videos", "Coach/player 'see you in San Juan' clips from school SIDs.", "Not Started", "2026-12-09", "Matchup", "", ["SEE YOU IN", "SAN JUAN"], { waitingOn: "Video clips from the schools" }),

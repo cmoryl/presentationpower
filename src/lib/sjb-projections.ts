@@ -1,7 +1,7 @@
 // Bowl projections templates (weekly "who's coming to San Juan" round-up from
 // media outlets). Live Canva masters + cleaned full-size downloads. Team slots
-// read "ACC TEAM" / "SUN BELT TEAM" until teams are announced; swap in team
-// logos in Canva each week.
+// read Fresno State (home, left) / South Alabama (away, right); official team
+// logos stay placeholders until each school approves them.
 const ptr = import.meta.glob<{ url: string }>("../assets/sjb-projections/*.asset.json", { eager: true, import: "default" });
 const url = (name: string) => ptr[`../assets/sjb-projections/${name}.asset.json`]?.url ?? null;
 
