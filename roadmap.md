@@ -1,4 +1,9 @@
 # Roadmap
+## Bowl designer live-file handoff
+- [x] Add a signed-in visual source directory in the merged designer/brand-kit area, projected from existing Canva, PSD, AI, SVG, print and test-kit registries; preserve originals and withhold unfinished Varsity animations.
+- [x] Point Designer files navigation to the directory and update the production register.
+- [x] Fifteen focused checks pass: signed-in/share exclusion, search, ten Varsity layered masters, six gift SVGs, twelve Creator Zone packs and withheld animations; automatic build OK.
+- [ ] Signed-in display/download flow and public visual check remain unverified: test-account creation HTTP 500 and localhost navigation timed out twice. Public external-download choice awaits the user's answer; current live-file directory stays signed-in only.
 ## Visual Bowl calendar and artwork review
 - [x] Added artwork-first upcoming view, date/phase/search/saved-artwork/missing-input filters, compact campaign chooser and phone-sized month grid; preserve original dates and artwork.
 - [x] Post reviews open without losing the calendar, with previous/next post, size previews, caption copying, existing Canva edit links and picture downloads; unfinished animated links remain hidden. Existing Canva sync panel stays available under picture updates.

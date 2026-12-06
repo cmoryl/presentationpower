@@ -514,7 +514,7 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
       { label: "Brand guide", detail: "How to use the logo, colours and type.", link: { to: "/events/san-juan-bowl/brand-kit/guide" } },
       { label: "Single-colour logos", detail: "Navy, black and white versions.", link: { to: "/events/san-juan-bowl/brand-kit/single-colour" } },
       // Lettering spec is withheld (SJB_LETTERING_SPEC_VISIBLE); re-add its entry when it is re-enabled.
-      { label: "Designer files", detail: "Production files for designers and vendors.", link: { to: "/events/san-juan-bowl/brand-kit/designers" } },
+      { label: "Designer live files", detail: "Layered PSD, Illustrator, SVG and live Canva sources for authorised designers.", signedInOnly: true, link: { to: "/events/san-juan-bowl/brand-kit", hash: "bowl-designer-live-files" } },
     ],
   },
   {

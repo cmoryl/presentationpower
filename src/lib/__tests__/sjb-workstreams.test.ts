@@ -41,7 +41,8 @@ describe("Bowl design-session governance", () => {
     expect(new Set(urls).size).toBe(10);
     for (const url of urls) expect(url).toMatch(/^https:\/\/www\.canva\.com\/d\/[\w-]+$/);
     const entry = SJB_WORKSTREAMS.find((w) => w.id === "social-varsity-print");
-    expect(entry?.links?.map((l) => l.url)).toEqual(urls);
+    expect(entry?.links?.filter((l) => l.url.startsWith("https://www.canva.com/")).map((l) => l.url)).toEqual(urls);
+    expect(entry?.links?.find((l) => l.url === "/events/san-juan-bowl/brand-kit#bowl-designer-live-files")).toBeDefined();
     expect(entry?.liveFile.url).toBe("https://www.canva.com/d/BmC1NGhwDv8E5EO");
   });
   it("requires sign-in for the internal register without closing the public Bowl guide", () => {

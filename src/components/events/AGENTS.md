@@ -1,5 +1,7 @@
 # San Juan Bowl event pages and assets
 
+- Bowl designer handoffs project existing source registries through `sjb-designer-files` in the merged brand kit, with confirmed-session/share exclusion and no fresh-export claims — why: new sources stay discoverable without duplicating masters or exposing internal edit links.
+
 - Calendar artwork, month and day views share `sjb-calendar-view` filters and the existing post registry; reviews open the same post sizes/captions and synced Canva artwork without changing dates or approval state — why: browsing and inspection must agree while updates stay in the existing Canva workflow.
 
 - Bowl home areas and grouped masthead menus derive from `SJB_EVENT_AREAS` through `sjbEventAreas`; production hashes target the existing signed-in register and late session rendering scrolls to the destination — why: specific material links and internal visibility must not drift across menus.

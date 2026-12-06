@@ -17,6 +17,7 @@ import { BrandKitSectionNav } from "@/components/brand/BrandKitSectionNav";
 import { SJB_LETTERING_SPEC_VISIBLE } from "@/components/events/SjbShare";
 import { useSessionUser } from "@/hooks/use-session-user";
 import { MarketingImages } from "./MarketingImages";
+import { SjbDesignerLiveFiles } from "@/components/events/SjbDesignerLiveFiles";
 
 import { useState } from "react";
 import { ArrowLeft, Ban, Check, Copy, Download } from "lucide-react";
@@ -337,7 +338,7 @@ export function SjbBrandKit() {
   const showMarketingImages = !share && Boolean(userId);
   return (
     <SjbShell>
-      <BrandKitSectionNav sections={showMarketingImages ? [...BRAND_SECTIONS, ["bowl-marketing-images", "Marketing images"] as const] : BRAND_SECTIONS} variant="strip" aria-label="Bowl brand kit sections" />
+      <BrandKitSectionNav sections={showMarketingImages ? [...BRAND_SECTIONS, ["bowl-designer-live-files", "Designer live files"] as const, ["bowl-marketing-images", "Marketing images"] as const] : BRAND_SECTIONS} variant="strip" aria-label="Bowl brand kit sections" />
       <div className="mx-auto max-w-5xl space-y-10 px-6 py-8 text-[#03002C]">
         <SjbLink page="event"
           className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#03002C]/70 hover:text-[#03002C]"
@@ -377,6 +378,7 @@ export function SjbBrandKit() {
           <div className="mt-3"><BrandKitPdfExport kitId="san-juan-bowl" /></div>
         </header>
 
+        {showMarketingImages && <SjbDesignerLiveFiles />}
         <SjbBrandKitBody />
         {/* Designer content (construction + production) lives on this one page. */}
         <section id="bowl-construction"><ConstructionSection /></section>
