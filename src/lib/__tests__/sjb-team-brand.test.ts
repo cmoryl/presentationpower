@@ -33,7 +33,8 @@ describe("South Alabama 2026 team brand toolkit", () => {
   });
 
   it("does not treat the supplied guide as standalone team-logo approval", () => {
-    expect(SJB_EVENT.away.logoStatus).toContain("Official logo pending approval");
+    expect(SJB_EVENT.away.logo.schoolApprovalRecorded).toBe(false);
+    expect(SJB_EVENT.away.logo.suppliedBy).toBe("Chris");
     expect(SJB_SOUTH_ALABAMA_BRAND.logoNote.en).toContain("not standalone logo approval");
     expect(SJB_SOUTH_ALABAMA_BRAND.rules[0]?.detailEn).toContain("approved logo assets");
   });

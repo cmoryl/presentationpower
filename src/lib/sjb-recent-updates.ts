@@ -40,7 +40,7 @@ export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
   },
   {
     title: "Teams announced · Fresno State vs South Alabama",
-    detail: "Updated Teams Announced VS template in Cream and White, English and Spanish, with live Canva files. Full reveal set waits on official team logos.",
+    detail: "Updated Teams Announced VS template in Cream and White, English and Spanish, with live Canva files. Chris’s supplied team logos are now available; full reveal artwork remains in production.",
     date: "Dec 6, 2026",
     image: "/downloads/sjb-social-varsity/template-VS-Teams.jpg",
     link: { to: "/events/san-juan-bowl/social", hash: "team-reveal" },

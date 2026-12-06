@@ -12,6 +12,9 @@ import logoDarkSvg from "@/assets/san-juan-bowl/sjb-logo-dark.svg.asset.json";
 import logoDarkPng from "@/assets/san-juan-bowl/sjb-logo-dark.png.asset.json";
 import southAlabamaBrandGuide from "@/assets/sjb-team-brand/south-alabama-2026-branding-guide.pdf.asset.json";
 
+import fresnoStateLogo from "@/assets/sjb-team-brand/fresno-state-bulldogs.png.asset.json";
+import southAlabamaLogo from "@/assets/sjb-team-brand/south-alabama-jaguars.png.asset.json";
+
 export const SJB_EVENT = {
   id: "san-juan-bowl",
   name: "TransPerfect San Juan Bowl",
@@ -31,7 +34,7 @@ export const SJB_EVENT = {
   mediaUrl: "https://www.sanjuanbowl.com/#media",
   sponsorshipUrl: "https://www.sanjuanbowl.com/#sponsors",
   /** Teams announced by Chris 2026-12-06. Home is always LEFT, away always RIGHT in every layout. */
-  home: { name: "Fresno State", mascot: "Bulldogs", conference: "Pac-12", colors: [{ name: "Cardinal", pms: "PMS 186", hex: "#B1102B" }, { name: "Navy", pms: "PMS 2767", hex: null }], logoStatus: "Official logo pending approval (University Marketing & Communications). The Bulldog must always face left." },
+  home: { name: "Fresno State", mascot: "Bulldogs", conference: "Pac-12", colors: [{ name: "Cardinal", pms: "PMS 186", hex: "#B1102B" }, { name: "Navy", pms: "PMS 2767", hex: null }], logo: { url: fresnoStateLogo.url, filename: "fs.png", sha256: "f894c93818d0b48b94adcb60a623195176e5bb1e2eef43bf426bb614294f347a", suppliedBy: "Chris", supplied: "2026-12-06", schoolApprovalRecorded: false }, logoStatus: "Supplied by Chris for use going forward. The Bulldog must always face left." },
   away: {
     name: "South Alabama",
     mascot: "Jaguars",
@@ -40,7 +43,7 @@ export const SJB_EVENT = {
       { name: "USA Blue", pms: "PMS 281", hex: "#00205B", cmyk: "100/90/31/35" },
       { name: "USA Red", pms: "PMS 193", hex: "#BF0D3E", cmyk: "18/100/73/7" },
     ],
-    logoStatus: "Official logo pending approval (USA Athletics).",
+    logo: { url: southAlabamaLogo.url, filename: "ja.png", sha256: "d973c59312fac23c9bf93adc86f2afc7817efe72a32d2133fb53ca29fbc26e77", suppliedBy: "Chris", supplied: "2026-12-06", schoolApprovalRecorded: false }, logoStatus: "Supplied by Chris for use going forward.",
     brandGuide: {
       title: "2026 Branding Guide and Tool Kit",
       filename: "South-Alabama-2026-Branding-Guide.pdf",

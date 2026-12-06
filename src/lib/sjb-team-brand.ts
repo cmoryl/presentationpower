@@ -31,8 +31,8 @@ export const SJB_SOUTH_ALABAMA_BRAND = {
     es: "Usa este kit para adaptaciones específicas de South Alabama. No cambia la paleta, el escudo, el lettering ni las piezas guardadas del Bowl.",
   },
   logoNote: {
-    en: "The guide is a brand reference, not standalone logo approval. Official Jaguar and partner-mark assets remain pending; do not extract substitutes from its pages.",
-    es: "La guía es una referencia de marca, no una aprobación de logos independientes. Los archivos oficiales del Jaguar y de los partners siguen pendientes; no extraigas sustitutos de sus páginas.",
+    en: "The guide is a brand reference, not standalone logo approval. Use Chris’s separately supplied Jaguar PNG; other partner-mark assets remain pending. Do not extract substitutes from the guide.",
+    es: "La guía es una referencia de marca, no una aprobación de logos independientes. Usa el PNG del Jaguar suministrado por Chris; los demás logos de partners siguen pendientes. No extraigas sustitutos de la guía.",
   },
   rules: [
     {

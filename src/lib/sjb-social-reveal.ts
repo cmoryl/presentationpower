@@ -25,8 +25,8 @@ export const SJB_REVEAL_ARCHIVED_GEORGIA_SOUTHERN: readonly SjbRevealPost[] = [
 ];
 
 /** Current matchup (home LEFT, away RIGHT): Teams Announced VS template until logo-approved artwork is ready. */
-export const SJB_REVEAL_STATUS = "Full reveal set in production — waiting on official team logos from Fresno State and South Alabama.";
-export const SJB_REVEAL_STATUS_ES = "Set completo en producción — esperando los logos oficiales de Fresno State y South Alabama.";
+export const SJB_REVEAL_STATUS = "Full reveal set in production — supplied team logos are ready for use; saved template previews remain unchanged.";
+export const SJB_REVEAL_STATUS_ES = "Set completo en producción — los logos suministrados están listos para usar; las vistas previas guardadas siguen sin cambios.";
 export interface SjbRevealMatchupStyle { key: "cream" | "white"; nameEn: string; nameEs: string; en: SjbRevealFile; es: SjbRevealFile }
 const V = "/downloads/sjb-social-varsity";
 const v = (file: string, canvaUrl: string): SjbRevealFile => ({ file, url: `${V}/${file}`, canvaUrl });

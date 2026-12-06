@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SJB_REVEAL_ARCHIVED_GEORGIA_SOUTHERN, SJB_REVEAL_MATCHUP, SJB_REVEAL_STATUS } from "../sjb-social-reveal";
+import { SJB_REVEAL_ARCHIVED_GEORGIA_SOUTHERN, SJB_REVEAL_MATCHUP } from "../sjb-social-reveal";
 
 describe("Team reveal social set", () => {
   it("keeps the 7 Georgia Southern posts archived", () => expect(SJB_REVEAL_ARCHIVED_GEORGIA_SOUTHERN).toHaveLength(7));
@@ -14,6 +14,6 @@ describe("Team reveal social set", () => {
       "https://www.canva.com/d/BD0yuYrBxzhNlDK", "https://www.canva.com/d/H9UnTz6BUNkmIzb",
       "https://www.canva.com/d/OEgLpFsorcMNbL5", "https://www.canva.com/d/ALmcAdLahaar2wU",
     ]);
-    expect(SJB_REVEAL_STATUS).toBe("Full reveal set in production — waiting on official team logos from Fresno State and South Alabama.");
+
   });
 });

@@ -24,6 +24,14 @@ export function TeamRevealSocials() {
       </div>
     </div>
     <p role="status" className="mt-4 border-l-4 border-primary bg-muted px-4 py-3 text-sm font-medium">{es ? SJB_REVEAL_STATUS_ES : SJB_REVEAL_STATUS}</p>
+    <ul aria-label={es ? "Logos de los equipos" : "Team logos"} className="mt-6 grid grid-cols-2 gap-4">
+      {[SJB_EVENT.home, SJB_EVENT.away].map((team) => <li key={team.name} className="min-w-0 border border-border bg-card p-4">
+        <img src={team.logo.url} alt={`${team.name} ${team.mascot}`} className="mx-auto aspect-square w-full max-w-48 object-contain" />
+        <h3 className="mt-3 font-semibold">{team.name}</h3>
+        <p className="text-sm text-muted-foreground">{team.conference} · {team === SJB_EVENT.home ? (es ? "Local · Izquierda" : "Home · Left") : (es ? "Visitante · Derecha" : "Away · Right")}</p>
+        <Button asChild variant="outline" size="sm" className="mt-3"><a href={team.logo.url} download={team.logo.filename}><Download />{es ? "Descargar logo PNG" : "Download logo PNG"}</a></Button>
+      </li>)}
+    </ul>
     <SouthAlabamaBrandGuide es={es} />
     <ul className="mt-6 grid gap-4 sm:grid-cols-2">
       {SJB_REVEAL_MATCHUP.map((p) => {

@@ -11,7 +11,7 @@ export function SjbProjections({ look: only, lookLabel }: { look?: SjbProjection
           <h2 id="sjb-projections" className="text-2xl font-semibold text-foreground">Bowl projections{lookLabel ? ` · ${lookLabel}` : ""}</h2>
           <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
             Weekly round-up of where outlets project teams for the Bowl. Edit the week number, outlets and team slots in
-            Canva, and drop in team logos when projections come in. Team slots read Fresno State (left) and South Alabama (right); official logos are pending approval.
+            Canva, using the supplied team logos. Team slots read Fresno State (left) and South Alabama (right). Saved previews remain unchanged until the designer updates the live artwork.
           </p>
         </div>
         {SJB_PROJECTIONS_ZIP && (

@@ -1,3 +1,7 @@
+## Supplied Bowl team logos
+- [x] Preserve Chris’s Fresno State and South Alabama PNGs unchanged, register in event facts and show public EN/ES logo previews/downloads, home left.
+- [x] Replace missing-logo notes while preserving saved designer artwork and separate school-approval status.
+- [x] Nineteen focused checks passed; hosted files match supplied SHA-256 hashes; event/share EN/ES desktop/phone previews show home left without overflow.
 # Roadmap
 ## Bowl designer live-file handoff
 - [x] Add a visual source directory in the merged designer/brand-kit area, projected from existing Canva, PSD, AI, SVG, print and test-kit registries; preserve originals and withhold unfinished Varsity animations.
