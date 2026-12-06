@@ -336,9 +336,10 @@ export function SjbBrandKit() {
   const share = useSjbShare();
   const userId = useSessionUser();
   const showMarketingImages = !share && Boolean(userId);
+  const designerSections = [...BRAND_SECTIONS, ["bowl-designer-live-files", showMarketingImages ? "Designer live files" : "Designer source downloads"] as const];
   return (
     <SjbShell>
-      <BrandKitSectionNav sections={showMarketingImages ? [...BRAND_SECTIONS, ["bowl-designer-live-files", "Designer live files"] as const, ["bowl-marketing-images", "Marketing images"] as const] : BRAND_SECTIONS} variant="strip" aria-label="Bowl brand kit sections" />
+      <BrandKitSectionNav sections={showMarketingImages ? [...designerSections, ["bowl-marketing-images", "Marketing images"] as const] : designerSections} variant="strip" aria-label="Bowl brand kit sections" />
       <div className="mx-auto max-w-5xl space-y-10 px-6 py-8 text-[#03002C]">
         <SjbLink page="event"
           className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#03002C]/70 hover:text-[#03002C]"
@@ -378,7 +379,7 @@ export function SjbBrandKit() {
           <div className="mt-3"><BrandKitPdfExport kitId="san-juan-bowl" /></div>
         </header>
 
-        {showMarketingImages && <SjbDesignerLiveFiles />}
+        <SjbDesignerLiveFiles />
         <SjbBrandKitBody />
         {/* Designer content (construction + production) lives on this one page. */}
         <section id="bowl-construction"><ConstructionSection /></section>

@@ -1,15 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { SJB_DESIGNER_FILES, filterSjbDesignerFiles, sjbDesignerFilesForAccess } from '../sjb-designer-files';
+import { SJB_DESIGNER_FILES, SJB_PUBLIC_DESIGNER_FILES, filterSjbDesignerFiles, sjbDesignerFilesForAccess } from '../sjb-designer-files';
 import { SJB_VARSITY_TEMPLATES } from '../sjb-social-varsity';
 
 describe('Bowl designer live-source handoff', () => {
-  it('excludes live files on share pages even with a signed-in session', () => {
-    expect(sjbDesignerFilesForAccess(true, 'designer')).toEqual([]);
+  it('provides the same curated public downloads on share, signed-out and resolving sessions', () => {
+    expect(sjbDesignerFilesForAccess(true, 'designer')).toBe(SJB_PUBLIC_DESIGNER_FILES);
+    expect(sjbDesignerFilesForAccess(false, undefined)).toBe(SJB_PUBLIC_DESIGNER_FILES);
+    expect(sjbDesignerFilesForAccess(false, null)).toBe(SJB_PUBLIC_DESIGNER_FILES);
+    expect(SJB_PUBLIC_DESIGNER_FILES).toHaveLength(27);
+    expect(SJB_PUBLIC_DESIGNER_FILES.flatMap(file => file.files).every(link => link.kind !== 'canva' && link.url.startsWith('/'))).toBe(true);
+    expect(SJB_PUBLIC_DESIGNER_FILES.some(file => file.id.startsWith('artist-') || file.id.startsWith('stock-'))).toBe(false);
   });
-  it('waits for a confirmed sign-in', () => {
-    expect(sjbDesignerFilesForAccess(false, undefined)).toEqual([]);
-    expect(sjbDesignerFilesForAccess(false, null)).toEqual([]);
+  it('adds live Canva masters only for a confirmed signed-in app session', () => {
     expect(sjbDesignerFilesForAccess(false, 'designer')).toBe(SJB_DESIGNER_FILES);
+    expect(SJB_DESIGNER_FILES.flatMap(file => file.files).some(link => link.kind === 'canva')).toBe(true);
+    expect(SJB_PUBLIC_DESIGNER_FILES.flatMap(file => file.files).some(link => link.kind === 'canva')).toBe(false);
   });
   it('includes each of the ten supplied layered masters without unfinished animation downloads', () => {
     for (const template of SJB_VARSITY_TEMPLATES) {

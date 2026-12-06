@@ -12,16 +12,19 @@ export function SjbDesignerLiveFiles() {
   const [search, setSearch] = useState('');
   const [limit, setLimit] = useState(12);
   const files = sjbDesignerFilesForAccess(share, userId);
+  const internal = !share && Boolean(userId);
   if (!files.length) return null;
   const visible = filterSjbDesignerFiles(files, area, search);
   const areas = ['All files', ...new Set(files.map(file => file.area))];
   return (
     <section id="bowl-designer-live-files" className="scroll-mt-48 space-y-5 border-t border-border pt-6 text-foreground" aria-labelledby="designer-live-files-heading" data-export-ignore="true">
       <header>
-        <p className="flex items-center gap-2 text-sm text-muted-foreground"><FolderOpen className="size-4" /> Designer handoff · Signed-in access</p>
-        <h2 id="designer-live-files-heading" className="mt-2 text-2xl font-semibold">Designer files · live sources</h2>
-        <p className="mt-2 text-sm text-muted-foreground">Latest registered sources, original layered files and live Canva masters. Saved previews are snapshots, not a new Canva check. Duplicate the live master before adapting; preserve the original.</p>
-        <p className="mt-2 text-sm text-muted-foreground">Chris authors or signs off campaign expression. Supplied badge artwork stays unchanged; printer and artist approval remain separate. Outside designers need authorised signed-in access for these live links.</p>
+        <p className="flex items-center gap-2 text-sm text-muted-foreground"><FolderOpen className="size-4" /> Designer handoff · {internal ? 'Live sources & public downloads' : 'Public source downloads'}</p>
+        <h2 id="designer-live-files-heading" className="mt-2 text-2xl font-semibold">Designer files · {internal ? 'live sources' : 'source downloads'}</h2>
+        <p className="mt-2 text-sm text-muted-foreground">{internal
+          ? 'Latest registered sources, original layered files and live Canva masters. Saved previews are snapshots, not a new Canva check. Duplicate the live master before adapting; preserve the original.'
+          : 'Curated layered and original files for outside designers. Saved previews are snapshots; confirm current artwork, vendor specifications and approvals before use. Canva edit links remain available only to authorised signed-in designers.'}</p>
+        <p className="mt-2 text-sm text-muted-foreground">Chris authors or signs off campaign expression. Supplied badge artwork stays unchanged; printer and artist approval remain separate. Always work from a copy and preserve the original.</p>
       </header>
       <div className="relative max-w-md">
         <Search className="pointer-events-none absolute left-3 top-3 size-4 text-muted-foreground" />

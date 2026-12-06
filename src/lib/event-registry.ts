@@ -597,6 +597,7 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
     summary: "Links that open without signing in.",
     tools: [
       { label: "Public brand kit", detail: "Brand kit for partners and vendors.", link: { to: "/share/san-juan-bowl" } },
+      { label: "Designer source downloads", detail: "Curated layered and original files for outside designers; Canva edit links stay private.", link: { to: "/share/san-juan-bowl", hash: "bowl-designer-live-files" } },
       { label: "Public social posts", detail: "Social posts anyone can download.", link: { to: "/share/san-juan-bowl/social" } },
       { label: "Public billboards", detail: "Billboard examples for the team.", link: { to: "/share/san-juan-bowl/billboards" } },
     ],

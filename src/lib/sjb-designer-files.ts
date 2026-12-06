@@ -41,9 +41,24 @@ export const SJB_DESIGNER_FILES: readonly SjbDesignerFile[] = [
   ...SJB_MARKETING_IMAGES.map(image => ({ id: `stock-${image.stockId}`, title: image.label, area: 'Artist & image originals' as const, state: 'Licensed source image · not layered', image: image.image, note: image.source, files: [{ label: 'Original JPG', url: image.image, kind: 'source' as const }] })),
 ];
 
-/** Share and unresolved/signed-out sessions must not expose this internal catalogue. */
+const PUBLIC_SOURCE_IDS = new Set([
+  'varsity-all',
+  ...SJB_VARSITY_TEMPLATES.map(template => `varsity-${template.file}`),
+  'gift-certificate',
+  'feather-flags',
+  'lanyards',
+  'bus-windows',
+  ...SJB_CREATOR_ZONE_KITS.map(kit => `kit-${kit.id}`),
+]);
+
+/** Curated source handoff: no edit links, restricted artist originals or standalone stock images. */
+export const SJB_PUBLIC_DESIGNER_FILES: readonly SjbDesignerFile[] = SJB_DESIGNER_FILES
+  .filter(file => PUBLIC_SOURCE_IDS.has(file.id))
+  .map(file => ({ ...file, files: file.files.filter(link => link.kind !== 'canva') }))
+  .filter(file => file.files.length > 0);
+
 export function sjbDesignerFilesForAccess(share: boolean, userId: string | null | undefined) {
-  return !share && Boolean(userId) ? SJB_DESIGNER_FILES : [];
+  return !share && Boolean(userId) ? SJB_DESIGNER_FILES : SJB_PUBLIC_DESIGNER_FILES;
 }
 export function filterSjbDesignerFiles(files: readonly SjbDesignerFile[], area: string, search: string) {
   const terms = search.toLowerCase().trim().split(/\s+/).filter(Boolean);

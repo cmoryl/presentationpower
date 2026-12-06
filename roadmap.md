@@ -1,9 +1,9 @@
 # Roadmap
 ## Bowl designer live-file handoff
-- [x] Add a signed-in visual source directory in the merged designer/brand-kit area, projected from existing Canva, PSD, AI, SVG, print and test-kit registries; preserve originals and withhold unfinished Varsity animations.
-- [x] Point Designer files navigation to the directory and update the production register.
-- [x] Fifteen focused checks pass: signed-in/share exclusion, search, ten Varsity layered masters, six gift SVGs, twelve Creator Zone packs and withheld animations; automatic build OK.
-- [ ] Signed-in display/download flow and public visual check remain unverified: test-account creation HTTP 500 and localhost navigation timed out twice. Public external-download choice awaits the user's answer; current live-file directory stays signed-in only.
+- [x] Add a visual source directory in the merged designer/brand-kit area, projected from existing Canva, PSD, AI, SVG, print and test-kit registries; preserve originals and withhold unfinished Varsity animations.
+- [x] User selected public source downloads: expose 27 curated source sets on app visitors and `/share`, with no Canva edit links, restricted artist originals or standalone stock images; signed-in staff retain the full live-source directory.
+- [x] Point Designer files and public-share navigation to the directory and update the production register and standing Bowl sharing rule.
+- [x] Eighteen focused access/register/navigation checks and automatic build pass. Public browser verified 27 source sets, category/search filtering, zero Canva or unfinished-animation links, a valid 2,998,560-byte layered PSD ZIP download and phone fit without overflow. Signed-in live-source display remains unverified because test-account creation returns HTTP 500; existing preview instrumentation reports caret-style hydration warnings and an unrelated 401 resource response, with no failed download requests.
 ## Visual Bowl calendar and artwork review
 - [x] Added artwork-first upcoming view, date/phase/search/saved-artwork/missing-input filters, compact campaign chooser and phone-sized month grid; preserve original dates and artwork.
 - [x] Post reviews open without losing the calendar, with previous/next post, size previews, caption copying, existing Canva edit links and picture downloads; unfinished animated links remain hidden. Existing Canva sync panel stays available under picture updates.
