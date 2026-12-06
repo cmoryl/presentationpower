@@ -312,3 +312,8 @@
 ## Varsity Print per-template Canva masters
 - [x] Ten per-template Canva edit links stored in src/lib/sjb-social-varsity.ts, an "Open in Canva" button on each card, the all-in-one master button relabelled, and the links listed in the social-varsity-print register entry; eleven focused tests pass, typecheck clean, automatic build OK.
 - [ ] Signed-in card appearance unverified: requester has no matching account and temporary test-user creation returns HTTP 500. Public app and share social pages confirmed free of every edit link.
+
+## Varsity Print White style
+- [x] Save ten unchanged EN White JPGs and wire EN/ES White previews and public Canva masters into the existing ten templates; add Cream/White selection with Cream-only PSDs.
+- [x] Verify targeted tests and public browser preview/downloads: all ten White EN previews, matching public EN/ES Canva links, byte-identical JPG downloads and Cream-only PSDs checked on shared and signed-out Social pages; phone fits without overflow or page errors.
+- [ ] Receive ten Spanish White JPGs in part 2; paths already prepared.

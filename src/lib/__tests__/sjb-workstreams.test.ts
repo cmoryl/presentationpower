@@ -17,7 +17,7 @@ describe("Bowl design-session governance", () => {
   it("retains supplied date precision instead of inventing days", () => {
     expect(SJB_WORKSTREAMS.map((w) => w.updated)).toEqual([
       "2026-12-02", "2026-12-04", "2026-12-03", "2026-12-02", "2026-12-03", "2026-12-04",
-      "2026-12-02", "2026-12-04", "2026-11", "2026-12-04", "2026-11", "2026-10-26", "2026-12-05", "2026-12-05",
+      "2026-12-02", "2026-12-04", "2026-11", "2026-12-04", "2026-11", "2026-10-26", "2026-12-05", "2026-12-06",
     ]);
     expect(SJB_WORKSTREAMS.find((w) => w.id === "credentials")?.liveFile.url).toBe("https://canva.link/tr0kxesukzrcnoa");
     expect(SJB_WORKSTREAMS.find((w) => w.id === "feather-flags")?.liveFile.url).toMatch(/^\/__l5e\/assets-v1\//);
@@ -41,7 +41,12 @@ describe("Bowl design-session governance", () => {
     expect(new Set(urls).size).toBe(10);
     for (const url of urls) expect(url).toMatch(/^https:\/\/www\.canva\.com\/d\/[\w-]+$/);
     const entry = SJB_WORKSTREAMS.find((w) => w.id === "social-varsity-print");
-    expect(entry?.links?.filter((l) => l.url.startsWith("https://www.canva.com/")).map((l) => l.url)).toEqual(urls);
+    expect(entry?.links?.filter((l) => l.url.startsWith("https://www.canva.com/")).map((l) => l.url)).toEqual([
+      ...urls,
+      "https://www.canva.com/d/2EF6GecWiyHi0lq",
+      "https://www.canva.com/d/7Snd79OrZE_nb_f",
+      ...SJB_VARSITY_TEMPLATES.flatMap((t) => [t.whiteCanvaUrl, t.whiteEsCanvaUrl]),
+    ]);
     expect(entry?.links?.find((l) => l.url === "/events/san-juan-bowl/brand-kit#bowl-designer-live-files")).toBeDefined();
     expect(entry?.liveFile.url).toBe("https://www.canva.com/d/BmC1NGhwDv8E5EO");
   });

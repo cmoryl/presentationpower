@@ -6,7 +6,7 @@ import { SJB_EL_GRAN_COMBO_CANVA } from "./sjb-el-gran-combo";
 import { SJB_FEATHER_FLAGS, SJB_FEATHER_FLAG_ILLUSTRATOR } from "./sjb-feather-flags";
 import { SJB_BUS_WINDOW_SETS, SJB_BUS_WINDOW_PACKAGE } from "./sjb-bus-windows";
 import { SJB_SCREEN_LOOPS } from "./sjb-screen-loops";
-import { SJB_VARSITY_ANIM_NOTE, SJB_VARSITY_CANVA_MASTER, SJB_VARSITY_TEMPLATES } from "./sjb-social-varsity";
+import { SJB_VARSITY_ANIM_NOTE, SJB_VARSITY_CANVA_MASTER_WHITE, SJB_VARSITY_CANVA_MASTER_WHITE_ES, SJB_VARSITY_CANVA_MASTER, SJB_VARSITY_TEMPLATES } from "./sjb-social-varsity";
 import giftPrintEn from "@/assets/sjb-gift-certificate/SJB-Gift-Certificate-EN-Print-2up.pdf.asset.json";
 import giftPrintEs from "@/assets/sjb-gift-certificate/SJB-Gift-Certificate-ES-Print-2up.pdf.asset.json";
 import giftPrintEn50 from "@/assets/sjb-gift-certificate/SJB-Gift-Certificate-EN-50-Print-2up.pdf.asset.json";
@@ -161,18 +161,19 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     ],
   },
   {
-    id: "social-varsity-print", name: "Social frames · Varsity Print", tier: 3, status: "templates ready · layered", updated: "2026-12-05",
+    id: "social-varsity-print", name: "Social frames · Varsity Print", tier: 3, status: "templates ready · layered", updated: "2026-12-06",
     liveFile: { label: "Canva master · Varsity Print (10 pages) + one layered Canva master per template (links below)", url: SJB_VARSITY_CANVA_MASTER },
-    links: [{ label: "Designer live-file directory · public sources + signed-in Canva", url: "/events/san-juan-bowl/brand-kit#bowl-designer-live-files" }, ...SJB_VARSITY_TEMPLATES.map((t) => ({ label: `Canva · ${t.name} (${t.width}×${t.height})`, url: t.canvaUrl }))],
+    links: [{ label: "Designer live-file directory · public sources + signed-in Canva", url: "/events/san-juan-bowl/brand-kit#bowl-designer-live-files" }, ...SJB_VARSITY_TEMPLATES.map((t) => ({ label: `Canva · ${t.name} (${t.width}×${t.height})`, url: t.canvaUrl })), { label: "White Canva master · EN (10 pages)", url: SJB_VARSITY_CANVA_MASTER_WHITE }, { label: "White Canva master · ES (10 pages)", url: SJB_VARSITY_CANVA_MASTER_WHITE_ES }, ...SJB_VARSITY_TEMPLATES.flatMap((t) => [{ label: `White Canva · ${t.name} · EN`, url: t.whiteCanvaUrl }, { label: `White Canva · ${t.name} · ES`, url: t.whiteEsCanvaUrl }])],
     previews: SJB_VARSITY_TEMPLATES.map((t) => ({ label: `${t.name} · ${t.width}×${t.height} (example content)`, url: t.url })),
-    specs: ["Chris approved 2026-12-05. 10 pages; headline, supporting line and team names are editable text. Frame, date lockup and partner footer are fixed.", "Layered PSD sources: public/downloads/sjb-social-varsity/psd/ (10 zips, one layered PSD per template; downloads sit beside each template's example JPG).", "All ten layered PSDs in one zip: SJB-Varsity-ALL-layered-PSD.zip, served from app file storage (the repository refuses files over 10 MB); download button beside the Canva master.", "Each template has its own layered Canva master; the per-template edit links are internal only and stay off every /share page.", "All 20 animated files (10 MP4 + 10 GIF) are saved unchanged in public/downloads/sjb-social-varsity/animated/.", SJB_VARSITY_ANIM_NOTE],
+    specs: ["Chris approved 2026-12-05. 10 pages; headline, supporting line and team names are editable text. Frame, date lockup and partner footer are fixed.", "Layered PSD sources: public/downloads/sjb-social-varsity/psd/ (10 zips, one layered PSD per template; downloads sit beside each template's example JPG).", "All ten layered PSDs in one zip: SJB-Varsity-ALL-layered-PSD.zip, served from app file storage (the repository refuses files over 10 MB); download button beside the Canva master.", "Cream and White Varsity Print Canva masters and per-template EN/ES links are public for every user (Chris 2026-12-06). White EN: ten supplied JPGs saved unchanged; White ES paths prepared for part 2. PSD and animated files remain Cream-only; unfinished animations stay withheld.", "All 20 animated files (10 MP4 + 10 GIF) are saved unchanged in public/downloads/sjb-social-varsity/animated/.", SJB_VARSITY_ANIM_NOTE],
     direction: [
+      "White style requested by Chris 2026-12-06: same layout/layers as Cream, with white + faint navy grain background and white frame layer swapped in.",
       "Cream halftone + palm fronds; weathered navy frame with gold/cyan racing-stripe corners; Anton italic headline.",
       "DECEMBER 16 /// lockup with Hiram Bithorn Stadium · San Juan, Puerto Rico · 2026 · Kickoff 8:30 PM AST.",
       "Partner sub-footer: CBS Sports Network | WWW.SANJUANBOWL.COM | ticketera, white single-colour.",
       "Teams Announced VS template with logo over the top-left corner.",
       "Designer handoffs list existing layered PSD/AI/SVG originals and live Canva masters alongside newer print, signage, Creator Zone and artist sources. The public brand-kit share carries curated source downloads only; Canva edit links, restricted artist originals and standalone stock images stay signed-in only. Duplicate masters before adapting, keep test comps separate from print approval, and keep unfinished Varsity animations withheld.",
     ],
-    open: ["Corner style final pick (Wedge vs Wrap).", "More VS sizes.", "Anton sign-off.", "Varsity Print templates and upcoming set plans are available in the signed-in social calendar, following existing scheduled posts only. Dated artwork has not been saved: Canva returned no updated draft preview. The independent ten-page working copy remains unmodified; the original masters are untouched."],
+    open: ["White ES previews pending part 2 (ten JPGs).", "Corner style final pick (Wedge vs Wrap).", "More VS sizes.", "Anton sign-off.", "Varsity Print templates and upcoming set plans are available in the signed-in social calendar, following existing scheduled posts only. Dated artwork has not been saved: Canva returned no updated draft preview. The independent ten-page working copy remains unmodified; the original masters are untouched."],
   },
 ];
