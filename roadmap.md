@@ -1,5 +1,6 @@
 # Roadmap
 ## Varsity Print animated downloads
+- [x] Hide unfinished GIF/MP4 card buttons, download-all entries and animation note until final content is ready; retain all original files and mappings.
 - [x] Add ten unchanged MP4 files and per-template MP4/GIF links, animation note, grouped download list and production-register specs; preserve signed-in-only visibility.
 - [x] All ten saved and browser-downloaded MP4s match supplied bytes; eleven focused tests pass, anonymous social/share pages exclude animated controls, and automatic build is clean.
 - [ ] Signed-in card appearance remains unverified: temporary test-account creation returns HTTP 500. Download delivery verified with equivalent same-origin download links, not the internal cards.
