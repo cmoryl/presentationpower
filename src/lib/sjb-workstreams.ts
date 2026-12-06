@@ -52,8 +52,8 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
   {
     id: "main-stage", name: "Main stage", tier: 2, status: "in progress", updated: "2026-12-03",
     liveFile: { label: "Dropbox · Design Team Folder/SJB/Main Stage - Master Live Project/ (master SVG, 15 per-area files, links, proofs; preview: SJB-Main-Stage-MASTER-Preview.png)" },
-    links: [{ label: "El Gran Combo · Pre-game tailgate performance materials", url: "#el-gran-combo" }, ...SJB_EL_GRAN_COMBO_CANVA.map(({ label, url }) => ({ label, url }))],
-    specs: [],
+    links: [{ label: "El Gran Combo · Pre-game tailgate performance materials", url: "#el-gran-combo" }, { label: "El Gran Combo · Digital billboard group banners", url: "/events/san-juan-bowl/billboards#el-gran-combo-billboards" }, ...SJB_EL_GRAN_COMBO_CANVA.map(({ label, url }) => ({ label, url }))],
+    specs: ["Existing El Gran Combo display artwork is also listed in Digital Billboards: English/Spanish 840 × 720 and 1472 × 1280, Spanish 1280 × 200 date strip and 3840 × 960 static screen reference. Saved previews, PNG downloads and live Canva links remain internal; artist approval is not recorded."],
     direction: ["Artwork follows the logo's flat illustration style, not 3D; nothing stretched.", "Outer LED panels mirror about the centre panel's sun and waves; hanging side banners are the pennant banner set; designer adds logos himself."],
     open: ["Pennant variation not chosen.", "Vendor sizes needed.", "Files are sRGB with no PMS/CMYK yet.", "Header, wings and barricade art still follow the concept render's shaded look.", "December 4: El Gran Combo pre-game materials recorded separately for the tailgate stage area. This does not confirm that the existing main-stage master is that stage. Performance time, duration, stage/technical requirements and red/green PSD originals remain missing; every promotion needs EGC, Corp. approval in addition to Bowl designer sign-off.", "December 4: All five El Gran Combo Canva listings include saved artwork snapshots (eight pages); large-screen animation shown as a static reference. Previews preserve saved pixels and do not establish artist approval."],
   },

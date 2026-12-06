@@ -131,3 +131,8 @@ export const SJB_EL_GRAN_COMBO_CANVA: readonly SjbArtistCanvaDesign[] = [
     { page: 1, label: "Large-screen animation · Static Spanish reference", image: screen.url, download: "el-gran-combo-large-screen-static-es.png", width: 3840, height: 960, source: "Saved Canva artwork · Static PNG, not animation playback · 3840 × 960 px · December 4 snapshot" },
   ] },
 ];
+
+/** Display-format artwork only; reuse saved artist previews without adding the social square. */
+export const SJB_EL_GRAN_COMBO_BILLBOARDS = SJB_EL_GRAN_COMBO_CANVA.filter((design) =>
+  ["DAHcyktT4bA", "DAHcyt-6Qy4", "DAHctmHxKwc", "DAHct7mfcRU"].includes(design.id),
+);

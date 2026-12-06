@@ -1,9 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { SJB_EL_GRAN_COMBO, SJB_EL_GRAN_COMBO_POLICY, SJB_EL_GRAN_COMBO_PHOTOS, SJB_EL_GRAN_COMBO_LOGO, SJB_EL_GRAN_COMBO_ILLUSTRATION, SJB_EL_GRAN_COMBO_FONTS, SJB_EL_GRAN_COMBO_CANVA } from "../sjb-el-gran-combo";
+import { SJB_EL_GRAN_COMBO, SJB_EL_GRAN_COMBO_POLICY, SJB_EL_GRAN_COMBO_PHOTOS, SJB_EL_GRAN_COMBO_LOGO, SJB_EL_GRAN_COMBO_ILLUSTRATION, SJB_EL_GRAN_COMBO_FONTS, SJB_EL_GRAN_COMBO_CANVA, SJB_EL_GRAN_COMBO_BILLBOARDS } from "../sjb-el-gran-combo";
 import { sjbEventAreas } from "../event-registry";
 import { SJB_WORKSTREAMS } from "../sjb-workstreams";
 
 describe("El Gran Combo supplied artist handoff", () => {
+  it("reuses the four existing display masters and six previews in the billboard area", () => {
+    expect(SJB_EL_GRAN_COMBO_BILLBOARDS.map((design) => design.id)).toEqual(["DAHcyktT4bA", "DAHcyt-6Qy4", "DAHctmHxKwc", "DAHct7mfcRU"]);
+    expect(SJB_EL_GRAN_COMBO_BILLBOARDS.flatMap((design) => design.previews)).toHaveLength(6);
+    for (const design of SJB_EL_GRAN_COMBO_BILLBOARDS) expect(SJB_EL_GRAN_COMBO_CANVA).toContain(design);
+    expect(SJB_WORKSTREAMS.find((work) => work.id === "main-stage")?.links).toContainEqual({ label: "El Gran Combo · Digital billboard group banners", url: "/events/san-juan-bowl/billboards#el-gran-combo-billboards" });
+  });
   it("records only the supplied pre-game tailgate context, with no invented timing", () => {
     expect(SJB_EL_GRAN_COMBO).toMatchObject({ artist: "El Gran Combo de Puerto Rico", phase: "Pre-game", area: "Tailgate stage area", startTime: null, duration: null });
   });
