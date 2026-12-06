@@ -39,6 +39,13 @@ export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
     link: { to: "/events/san-juan-bowl/social", hash: "team-reveal" },
   },
   {
+    title: "Gift certificate examples",
+    detail: "1-item, $50 and $25 bar-giveaway certificates in English and Spanish, shown as VOID-stamped examples.",
+    date: "Dec 6, 2026",
+    image: "/downloads/sjb-gift-certificate/examples/SJB-Gift-Certificate-EN-50-VOID-Example.jpg",
+    link: { to: "/events/san-juan-bowl/social", hash: "gift-certificate-examples" },
+  },
+  {
     title: "Varsity Print social frames",
     detail: "Ten frame templates now in English and Spanish, with layered PSDs and live Canva files for every size.",
     date: "Dec 6, 2026",

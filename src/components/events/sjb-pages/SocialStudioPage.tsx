@@ -19,6 +19,7 @@ import { SJB_CALENDAR_FORMATS, sjbCalendarSequence, type SjbCalendarFormat } fro
 import { SjbArtworkStatus } from './SjbArtworkStatus';
 import { VarsityPrintFrames } from './VarsityPrintFrames';
 import { TeamRevealSocials } from './TeamRevealSocials';
+import { GiftCertificateExamples } from './GiftCertificateExamples';
 
 function PostSequences({ design }: { design: SjbSocialStudioDesign }) {
   const [format, setFormat] = useState<SjbCalendarFormat | null>(null);
@@ -82,6 +83,7 @@ export function SjbSocialStudio() {
       </header>
       <TeamRevealSocials />
       <VarsityPrintFrames />
+      <GiftCertificateExamples />
       <SjbRecentCanvaWork area="social" id="bowl-new-ads" title="New social ads" />
       <nav aria-label="Design campaigns" className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
         {[{ id: 'all', name: 'All campaigns', blurb: 'All active social designs' }, ...SJB_SOCIAL_STUDIO_COLLECTIONS].map(c => {
