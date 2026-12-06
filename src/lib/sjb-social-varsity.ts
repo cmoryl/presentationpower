@@ -2,6 +2,8 @@
 import allPsd from "@/assets/sjb-varsity-all-layered-psd.zip.asset.json";
 
 export const SJB_VARSITY_CANVA_MASTER = "https://www.canva.com/d/BmC1NGhwDv8E5EO";
+/** Spanish all-in-one Canva master (10 pages). */
+export const SJB_VARSITY_CANVA_MASTER_ES = "https://www.canva.com/d/BvEMKDoyPZsTGTu";
 const dir = "/downloads/sjb-social-varsity";
 /** Layered PSD sources: one zip per template, saved unchanged from the designer. */
 export const SJB_VARSITY_PSD_DIR = `${dir}/psd`;
@@ -14,18 +16,19 @@ export const SJB_VARSITY_ALL_PSD_URL = allPsd.url;
 /** Layer structure of the Canva master, as recorded by the designer. */
 export const SJB_VARSITY_MASTER_LAYERS = "Canva master is fully layered — background, halftone, palms, bowl logo, date lockup, footer bar, partner logos, URL and frame are separate layers; headline, supporting line and team names are live text.";
 export const SJB_VARSITY_TEMPLATES = [
-  ["Square 1:1 · Stack", 1080, 1080, "template-Main.jpg", "SJB-Varsity-Main-1080x1080-layered.zip", "https://www.canva.com/d/eBkjdTYEJisoUGC"],
-  ["Portrait 4:5 · Left", 1080, 1350, "template-Portrait.jpg", "SJB-Varsity-Portrait-1080x1350-layered.zip", "https://www.canva.com/d/6NuQWW7_OqaeO-k"],
-  ["3:4 · Headline First", 1080, 1440, "template-Tall.jpg", "SJB-Varsity-Tall-1080x1440-layered.zip", "https://www.canva.com/d/zkx9XfKPi00JRj1"],
-  ["Story 9:16 · Big Type", 1080, 1920, "template-Story.jpg", "SJB-Varsity-Story-1080x1920-layered.zip", "https://www.canva.com/d/SDDtIpWgyCIOFxt"],
-  ["Link 1.91:1 · Logo Left", 1200, 628, "template-Link.jpg", "SJB-Varsity-Link-1200x628-layered.zip", "https://www.canva.com/d/EaZu18XMlh7XypO"],
-  ["16:9 · Centered", 1920, 1080, "template-Video.jpg", "SJB-Varsity-Video-1920x1080-layered.zip", "https://www.canva.com/d/D6OSi40D1Bo9gY4"],
-  ["X Header 3:1 · Logo Right", 1500, 500, "template-Header.jpg", "SJB-Varsity-Header-1500x500-layered.zip", "https://www.canva.com/d/0V0GxqPxNAvRCSb"],
-  ["Web Hero · Logo Right", 1920, 600, "template-Hero.jpg", "SJB-Varsity-Hero-1920x600-layered.zip", "https://www.canva.com/d/v8DtOp_eJ9_xQIX"],
-  ["Leaderboard", 728, 90, "template-Leaderboard.jpg", "SJB-Varsity-Leaderboard-728x90-layered.zip", "https://www.canva.com/d/mKMd7KFVzyuFw6d"],
-  ["Teams Announced · VS", 1080, 1080, "template-VS-Teams.jpg", "SJB-Varsity-VS-Teams-1080x1080-layered.zip", "https://www.canva.com/d/BD0yuYrBxzhNlDK"],
-].map(([name, width, height, file, psd, canvaUrl]) => {
+  ["Square 1:1 · Stack", 1080, 1080, "template-Main.jpg", "https://www.canva.com/d/j_R6oy1u6xrgkGQ", "SJB-Varsity-Main-1080x1080-layered.zip", "https://www.canva.com/d/eBkjdTYEJisoUGC"],
+  ["Portrait 4:5 · Left", 1080, 1350, "template-Portrait.jpg", "https://www.canva.com/d/9wiw2y9eU4w5Zil", "SJB-Varsity-Portrait-1080x1350-layered.zip", "https://www.canva.com/d/6NuQWW7_OqaeO-k"],
+  ["3:4 · Headline First", 1080, 1440, "template-Tall.jpg", "https://www.canva.com/d/BSoR8xGaBtvnX9M", "SJB-Varsity-Tall-1080x1440-layered.zip", "https://www.canva.com/d/zkx9XfKPi00JRj1"],
+  ["Story 9:16 · Big Type", 1080, 1920, "template-Story.jpg", "https://www.canva.com/d/fgbh_ZDakk9hSSc", "SJB-Varsity-Story-1080x1920-layered.zip", "https://www.canva.com/d/SDDtIpWgyCIOFxt"],
+  ["Link 1.91:1 · Logo Left", 1200, 628, "template-Link.jpg", "https://www.canva.com/d/ip0zO_ZCLUvRYJ6", "SJB-Varsity-Link-1200x628-layered.zip", "https://www.canva.com/d/EaZu18XMlh7XypO"],
+  ["16:9 · Centered", 1920, 1080, "template-Video.jpg", "https://www.canva.com/d/ko3aZlvN-bFPG_K", "SJB-Varsity-Video-1920x1080-layered.zip", "https://www.canva.com/d/D6OSi40D1Bo9gY4"],
+  ["X Header 3:1 · Logo Right", 1500, 500, "template-Header.jpg", "https://www.canva.com/d/U2aLX9pg4wxBba9", "SJB-Varsity-Header-1500x500-layered.zip", "https://www.canva.com/d/0V0GxqPxNAvRCSb"],
+  ["Web Hero · Logo Right", 1920, 600, "template-Hero.jpg", "https://www.canva.com/d/_J9WElzU5rA6NIr", "SJB-Varsity-Hero-1920x600-layered.zip", "https://www.canva.com/d/v8DtOp_eJ9_xQIX"],
+  ["Leaderboard", 728, 90, "template-Leaderboard.jpg", "https://www.canva.com/d/vczw2PzQbdR-j73", "SJB-Varsity-Leaderboard-728x90-layered.zip", "https://www.canva.com/d/mKMd7KFVzyuFw6d"],
+  ["Teams Announced · VS", 1080, 1080, "template-VS-Teams.jpg", "https://www.canva.com/d/H9UnTz6BUNkmIzb", "SJB-Varsity-VS-Teams-1080x1080-layered.zip", "https://www.canva.com/d/BD0yuYrBxzhNlDK"],
+].map(([name, width, height, file, esCanvaUrl, psd, canvaUrl]) => {
   const mp4 = (psd as string).replace("-layered.zip", "-animated.mp4");
+  const esFile = (file as string).replace(".jpg", "-ES.jpg");
   const gif = (psd as string).replace("-layered.zip", "-animated.gif");
   return {
   name: name as string,
@@ -39,7 +42,10 @@ export const SJB_VARSITY_TEMPLATES = [
   mp4Url: `${SJB_VARSITY_ANIM_DIR}/${mp4}`,
   gif,
   gifUrl: `${SJB_VARSITY_ANIM_DIR}/${gif}`,
-  /** Per-template layered Canva master; an edit link, so it stays off every /share page. */
+  /** Per-template layered Canva masters (EN + ES). PUBLIC for all users, /share included (Chris 2026-12-06). */
   canvaUrl: canvaUrl as string,
+  esFile,
+  esUrl: `${dir}/${esFile}`,
+  esCanvaUrl: esCanvaUrl as string,
   };
 });
