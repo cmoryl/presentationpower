@@ -316,4 +316,4 @@
 ## Varsity Print White style
 - [x] Save ten unchanged EN White JPGs and wire EN/ES White previews and public Canva masters into the existing ten templates; add Cream/White selection with Cream-only PSDs.
 - [x] Verify targeted tests and public browser preview/downloads: all ten White EN previews, matching public EN/ES Canva links, byte-identical JPG downloads and Cream-only PSDs checked on shared and signed-out Social pages; phone fits without overflow or page errors.
-- [ ] Receive ten Spanish White JPGs in part 2; paths already prepared.
+- [x] Receive ten Spanish White JPGs in part 2; saved unchanged and SHA-256 checked beside the EN bytes.
