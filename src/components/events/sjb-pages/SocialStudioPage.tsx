@@ -18,6 +18,7 @@ import { SjbSavedSequence } from '../SjbSavedSequence';
 import { SJB_CALENDAR_FORMATS, sjbCalendarSequence, type SjbCalendarFormat } from '@/lib/sjb-calendar-formats';
 import { SjbArtworkStatus } from './SjbArtworkStatus';
 import { VarsityPrintFrames } from './VarsityPrintFrames';
+import { TeamRevealSocials } from './TeamRevealSocials';
 
 function PostSequences({ design }: { design: SjbSocialStudioDesign }) {
   const [format, setFormat] = useState<SjbCalendarFormat | null>(null);
@@ -79,6 +80,7 @@ export function SjbSocialStudio() {
         <div><p className="text-sm text-muted-foreground">{SJB_EVENT.name}</p><h1 className="mt-1 text-3xl font-bold">Social designs</h1><p className="mt-2 text-sm text-muted-foreground">Calendar artwork · Live Canva files</p></div>
         <Button asChild variant="outline"><a href="https://www.canva.com/folder/FAHapVESyK8" target="_blank" rel="noreferrer"><ExternalLink />Canva folder</a></Button>
       </header>
+      <TeamRevealSocials />
       <VarsityPrintFrames />
       <SjbRecentCanvaWork area="social" id="bowl-new-ads" title="New social ads" />
       <nav aria-label="Design campaigns" className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
