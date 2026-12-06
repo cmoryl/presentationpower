@@ -5,6 +5,8 @@ export const SJB_VARSITY_CANVA_MASTER = "https://www.canva.com/d/BmC1NGhwDv8E5EO
 const dir = "/downloads/sjb-social-varsity";
 /** Layered PSD sources: one zip per template, saved unchanged from the designer. */
 export const SJB_VARSITY_PSD_DIR = `${dir}/psd`;
+export const SJB_VARSITY_ANIM_DIR = `${dir}/animated`;
+export const SJB_VARSITY_ANIM_NOTE = "Animated loops · 10 s, seamless loop. MP4: native size, 30 fps, H.264 (social upload). GIF: 12 fps preview size (720 px long side; leaderboard at 728×90). Headline/date are baked in — for custom copy, open the Canva template (each now has a 10 s Rise animation on enter & exit) and export MP4 from Canva.";
 /** All ten layered PSDs in one zip, saved unchanged from the designer. */
 export const SJB_VARSITY_ALL_PSD = "SJB-Varsity-ALL-layered-PSD.zip";
 /** Hosted copy: the repository refuses files over 10 MB, so the all-in-one zip is served from app file storage. */
@@ -22,7 +24,10 @@ export const SJB_VARSITY_TEMPLATES = [
   ["Web Hero · Logo Right", 1920, 600, "template-Hero.jpg", "SJB-Varsity-Hero-1920x600-layered.zip", "https://www.canva.com/d/v8DtOp_eJ9_xQIX"],
   ["Leaderboard", 728, 90, "template-Leaderboard.jpg", "SJB-Varsity-Leaderboard-728x90-layered.zip", "https://www.canva.com/d/mKMd7KFVzyuFw6d"],
   ["Teams Announced · VS", 1080, 1080, "template-VS-Teams.jpg", "SJB-Varsity-VS-Teams-1080x1080-layered.zip", "https://www.canva.com/d/BD0yuYrBxzhNlDK"],
-].map(([name, width, height, file, psd, canvaUrl]) => ({
+].map(([name, width, height, file, psd, canvaUrl]) => {
+  const mp4 = (psd as string).replace("-layered.zip", "-animated.mp4");
+  const gif = (psd as string).replace("-layered.zip", "-animated.gif");
+  return {
   name: name as string,
   width: width as number,
   height: height as number,
@@ -30,6 +35,11 @@ export const SJB_VARSITY_TEMPLATES = [
   url: `${dir}/${file as string}`,
   psd: psd as string,
   psdUrl: `${SJB_VARSITY_PSD_DIR}/${psd as string}`,
+  mp4,
+  mp4Url: `${SJB_VARSITY_ANIM_DIR}/${mp4}`,
+  gif,
+  gifUrl: `${SJB_VARSITY_ANIM_DIR}/${gif}`,
   /** Per-template layered Canva master; an edit link, so it stays off every /share page. */
   canvaUrl: canvaUrl as string,
-}));
+  };
+});

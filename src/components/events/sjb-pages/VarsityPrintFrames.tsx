@@ -1,7 +1,7 @@
 import { Download, ExternalLink, Layers } from "lucide-react";
 import { Button } from "@/design-system/element";
 import { useSessionUser } from "@/hooks/use-session-user";
-import { SJB_VARSITY_ALL_PSD, SJB_VARSITY_ALL_PSD_URL, SJB_VARSITY_CANVA_MASTER, SJB_VARSITY_MASTER_LAYERS, SJB_VARSITY_TEMPLATES } from "@/lib/sjb-social-varsity";
+import { SJB_VARSITY_ALL_PSD, SJB_VARSITY_ALL_PSD_URL, SJB_VARSITY_ANIM_NOTE, SJB_VARSITY_CANVA_MASTER, SJB_VARSITY_MASTER_LAYERS, SJB_VARSITY_TEMPLATES } from "@/lib/sjb-social-varsity";
 
 /** Signed-in internal section; never rendered on /share routes (Canva edit link). */
 export function VarsityPrintFrames() {
@@ -15,6 +15,7 @@ export function VarsityPrintFrames() {
         <Button asChild variant="outline"><a href={SJB_VARSITY_ALL_PSD_URL} download={SJB_VARSITY_ALL_PSD}><Download />Download all layered PSDs (zip)</a></Button>
       </div>
       <p className="mt-2 text-sm text-muted-foreground">{SJB_VARSITY_MASTER_LAYERS}</p>
+      <p className="mt-2 text-sm text-muted-foreground">{SJB_VARSITY_ANIM_NOTE}</p>
       <p className="mt-2 text-sm text-muted-foreground">10 pages; headline, supporting line and team names are editable text. Frame, date lockup and partner footer are fixed.</p>
     </div>
     <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -29,12 +30,19 @@ export function VarsityPrintFrames() {
             <Button asChild variant="outline" size="sm"><a href={t.url} download={t.file}><Download />Download</a></Button>
             <Button asChild variant="outline" size="sm"><a href={t.psdUrl} download={t.psd}><Layers />Layered PSD</a></Button>
             <Button asChild variant="outline" size="sm"><a href={t.canvaUrl} target="_blank" rel="noreferrer"><ExternalLink />Open in Canva</a></Button>
+            <Button asChild variant="outline" size="sm"><a href={t.mp4Url} download={t.mp4}><Download />Animated MP4</a></Button>
+            <Button asChild variant="outline" size="sm"><a href={t.gifUrl} download={t.gif}><Download />Animated GIF</a></Button>
           </div>
         </div>
       </li>)}
     </ul>
-    <details className="mt-6"><summary className="cursor-pointer text-sm font-semibold">Download all (10 files)</summary>
+    <details className="mt-6"><summary className="cursor-pointer text-sm font-semibold">Download all</summary>
       <ul className="mt-2 space-y-1 text-sm">{SJB_VARSITY_TEMPLATES.map((t) => <li key={t.file}><a className="underline" href={t.url} download={t.file}>{t.file}</a></li>)}</ul>
+      <h3 className="mt-4 text-sm font-semibold">Animated (MP4 + GIF)</h3>
+      <ul className="mt-2 space-y-1 break-words text-sm">{SJB_VARSITY_TEMPLATES.flatMap((t) => [
+        <li key={t.mp4}><a className="underline" href={t.mp4Url} download={t.mp4}>{t.mp4}</a></li>,
+        <li key={t.gif}><a className="underline" href={t.gifUrl} download={t.gif}>{t.gif}</a></li>,
+      ])}</ul>
     </details>
   </section>;
 }
