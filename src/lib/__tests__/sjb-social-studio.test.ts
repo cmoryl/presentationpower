@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { SJB_SOCIAL_STUDIO_COLLECTIONS, SJB_SOCIAL_STUDIO_DESIGNS, sjbSocialStudioSequences, filterSjbSocialStudio } from '../sjb-social-studio';
 import { SJB_CALENDAR_MODES, SJB_CALENDAR_POSTS, SJB_CALENDAR_SIZES, sjbCalendarDesign } from '../sjb-social-calendar';
-import { sjbProjection } from '../sjb-projections';
+import { sjbAnnouncementArtworkRetired } from '../sjb-retired-announcements';
 import { SJB_ADVERTISING_FORMATS } from '../sjb-advertising-designs';
 
 describe('Bowl social page selection', () => {
@@ -12,8 +12,8 @@ describe('Bowl social page selection', () => {
     expect(filterSjbSocialStudio('set2', '1080×1350', 'TV announcement', 'tickets')).toHaveLength(0);
   });
   it('searches style names and restores all designs when cleared', () => {
-    expect(filterSjbSocialStudio('all', 'all', 'all', 'spotlight')).toHaveLength(103);
-    expect(filterSjbSocialStudio('all', 'all', 'all', '')).toHaveLength(421);
+    expect(filterSjbSocialStudio('all', 'all', 'all', 'spotlight')).toHaveLength(88);
+    expect(filterSjbSocialStudio('all', 'all', 'all', '')).toHaveLength(352);
     expect(filterSjbSocialStudio('all', 'all', 'all', 'no-matching-post')).toHaveLength(0);
   });
   it('provides both requested custom dimensions in every active style with distinct real Canva links', () => {
@@ -35,20 +35,16 @@ describe('Bowl social page selection', () => {
     for (const { id: mode } of SJB_CALENDAR_MODES) {
       const collection = mode;
       const singles = SJB_SOCIAL_STUDIO_DESIGNS.filter(d => d.collectionId === collection && d.post);
-      expect(singles).toHaveLength(84);
+      expect(singles).toHaveLength(69);
       for (const post of SJB_CALENDAR_POSTS) for (const size of SJB_CALENDAR_SIZES) {
+        if (sjbAnnouncementArtworkRetired(post.n)) continue;
         const saved = sjbCalendarDesign(post.n, mode, size.id);
         expect(singles.find(d => d.id === saved?.id)).toMatchObject({ canvaUrl: saved?.canvaUrl, previewUrl: saved?.previewUrl ?? '', width: 1080, height: size.h });
       }
     }
   });
-  it('keeps extra portrait projection sizes inside their actual matching calendar look', () => {
-    const projections = SJB_SOCIAL_STUDIO_DESIGNS.filter(d => d.name === 'Bowl projections');
-    expect(projections.filter(d => d.collectionId === 'set2').map(d => d.id)).toEqual(['1350', '1440', '1920'].map(size => sjbProjection('night', size).id));
-    expect(projections.filter(d => d.collectionId === 'set4').map(d => d.id)).toEqual(['1350', '1440', '1920'].map(size => sjbProjection('blue', size).id));
-    expect(projections.filter(d => d.collectionId === 'light').map(d => d.id)).toEqual(['DAHbGphpmdo', 'DAHbHAPFncM', 'DAHbHH46WSc']);
-    expect(projections.filter(d => d.height === 1440)).toHaveLength(3);
-    expect(projections.some(d => d.collectionId === 'dark')).toBe(false);
+  it('omits speculative projection templates now that teams are announced', () => {
+    expect(SJB_SOCIAL_STUDIO_DESIGNS.filter(d => d.name === 'Bowl projections')).toHaveLength(0);
   });
   it('includes saved multipage files from the same calendar post', () => {
     const design = SJB_SOCIAL_STUDIO_DESIGNS.find(d => d.post === '04' && d.mode === 'light');

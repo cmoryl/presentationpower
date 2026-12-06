@@ -14,7 +14,6 @@ import { getCanvaSyncStamp } from "@/lib/canva-sync.functions";
 import { canvaSyncTargets } from "@/lib/canva-sync-targets";
 import { useCanvaSynced } from "@/lib/use-canva-sync";
 import { SjbInteractiveCalendar } from "@/components/events/SjbInteractiveCalendar";
-import { SjbProjections } from "@/components/events/SjbProjections";
 import { SjbCalendarLookCards } from "@/components/events/SjbCalendarLookCards";
 import { VarsityPrintFrames } from "@/components/events/sjb-pages/VarsityPrintFrames";
 import { SjbVarsityCalendarSets } from "@/components/events/SjbVarsityCalendarSets";
@@ -67,9 +66,6 @@ const STATUS_TONE: Record<string, string> = {
   Pending: "bg-amber-100 text-amber-900",
   "Not Started": "bg-muted text-muted-foreground",
 };
-
-// Which projections template matches each calendar look (null = not built in that look yet).
-const PROJECTION_LOOK: Record<SjbCalendarMode, "dark" | "blue" | "night" | "light" | null> = { dark: "dark", light: "light", set2: "night", set3: "dark", set4: "blue" };
 
 function CalendarPage() {
   const { pictureStamp } = Route.useLoaderData();
@@ -149,7 +145,6 @@ function CalendarPage() {
       </Dialog>
       <details className="mt-8 border-t border-border pt-4"><summary className="cursor-pointer text-sm font-semibold">Canva picture updates</summary><SjbPictureStamp stamp={pictureStamp} /><SjbCanvaSyncPanel designIds={canvaSyncTargets().map((t) => t.id)} label="Bowl calendar, billboard and carousel" /></details>
       <details className="mt-6"><summary className="cursor-pointer text-sm font-semibold">Varsity Print · upcoming set plans</summary><SjbVarsityCalendarSets /></details>
-      <SjbProjections look={PROJECTION_LOOK[mode]} lookLabel={SJB_CALENDAR_MODES.find((m) => m.id === mode)?.label} />
       <VarsityPrintFrames />
     </main>
   );

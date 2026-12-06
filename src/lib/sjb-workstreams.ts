@@ -172,6 +172,7 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
       "DECEMBER 16 /// lockup with Hiram Bithorn Stadium · San Juan, Puerto Rico · 2026 · Kickoff 8:30 PM AST.",
       "Partner sub-footer: CBS Sports Network | WWW.SANJUANBOWL.COM | ticketera, white single-colour.",
       "Teams Announced VS template with logo over the top-left corner.",
+      "Obsolete eligibility/coming-soon/ACC matchup artwork (calendar posts 05, 08, 12, 14, 15), generic team-vs-team Feed options pages 2–6 and speculative projections are retired from active social listings. Current Fresno State vs South Alabama Varsity previews remain; original files and dated planning rows are preserved.",
       "Designer handoffs list existing layered PSD/AI/SVG originals and live Canva masters alongside newer print, signage, Creator Zone and artist sources. The public brand-kit share carries curated source downloads only; Canva edit links, restricted artist originals and standalone stock images stay signed-in only. Duplicate masters before adapting, keep test comps separate from print approval, and keep unfinished Varsity animations withheld.",
       "South Alabama-specific adaptations use the supplied 2026 toolkit: confirmed USA Blue/Red builds, approved font roles, one background-art option at a time and the supplied social brander set. Point Guard is baseball/softball-only, never Bowl football. The guide does not change Bowl master artwork or approve extracting standalone Jaguar, Sun Belt or Adidas marks.",
     ],

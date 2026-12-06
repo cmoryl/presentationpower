@@ -1,3 +1,6 @@
+## Outdated Bowl team-announcement ads
+- [x] Retire 60 outdated calendar singles and their sequence links, five unnamed-team Feed options and nine speculative projections; preserve original files and dated planning records.
+- [x] Thirty-six related checks pass; desktop/phone event and share galleries retain current matchup styles, four relevant Feed options and all twelve ticket-reminder variants, with retired artwork absent and no overflow.
 ## Supplied Bowl team logos
 - [x] Preserve Chris’s Fresno State and South Alabama PNGs unchanged, register in event facts and show public EN/ES logo previews/downloads, home left.
 - [x] Replace missing-logo notes while preserving saved designer artwork and separate school-approval status.

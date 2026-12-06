@@ -1,3 +1,4 @@
+import { SJB_RETIRED_FEED_OPTION_PAGES } from "./sjb-retired-announcements";
 // Recent San Juan Bowl Canva work (Dec 2026): social ads, print posters,
 // flyers, napkins, backdrops and stadium screens. Pictures are page exports of
 // the live Canva designs with AI-generation metadata stripped; edit in Canva.
@@ -20,7 +21,7 @@ function pages(slug: string, labels: string[]) {
   return labels.map((label, i) => ({ label, image: pic(`${slug}-${i + 1}`), download: `san-juan-bowl-${slug}-${i + 1}.png` }));
 }
 
-export const SJB_RECENT_CANVA: SjbRecentCanvaDesign[] = [
+export const SJB_RECENT_CANVA_ORIGINALS: SjbRecentCanvaDesign[] = [
   { id: "DAHch0uZhy0", area: "social", title: "Feed ad options", kind: "Social ads", size: "1080 × 1080 px", canvaUrl: "https://www.canva.com/d/HIqhmqMOJ0W6-tW",
     pages: pages("social-options", ["Player · date", "Team vs team", "Buy tickets · vs", "Buy tickets · player", "Big VS", "Gold VS", "Buy tickets", "Player light · date", "Football · black & white"]) },
   { id: "DAHcrvCO2xU", area: "social", title: "El Gran Combo post", kind: "Social ads", size: "1080 × 1080 px", canvaUrl: "https://www.canva.com/design/DAHcrvCO2xU/edit",
@@ -44,3 +45,10 @@ export const SJB_RECENT_CANVA: SjbRecentCanvaDesign[] = [
   { id: "DAHctmHxKwc", area: "print", title: "Date strip banners", kind: "Stadium screens", size: "1280 × 200 px", canvaUrl: "https://www.canva.com/d/5c667dvode8X5-_",
     pages: pages("date-strip", ["Game", "El Gran Combo pre-game"]) },
 ];
+
+/** Active views omit unnamed-team ads; originals stay archived above. */
+export const SJB_RECENT_CANVA: SjbRecentCanvaDesign[] = SJB_RECENT_CANVA_ORIGINALS.map(design =>
+  design.id === "DAHch0uZhy0"
+    ? { ...design, pages: design.pages.filter((_, index) => !SJB_RETIRED_FEED_OPTION_PAGES.some(page => page === index + 1)) }
+    : design,
+);

@@ -3,6 +3,7 @@
 // designs in five looks (dark, light, Set 2, Set 3, Set 4), in
 // three sizes. Design IDs live in sjb-social-calendar-designs.json; posts without
 // an entry there have not been built in Canva yet.
+import { sjbAnnouncementArtworkRetired } from "./sjb-retired-announcements";
 import designs from "./sjb-social-calendar-designs.json";
 import { sjbIllustratorMaster } from "./sjb-illustrator-masters";
 
@@ -153,6 +154,7 @@ type DesignMap = Record<string, Partial<Record<SjbCalendarMode, Partial<Record<S
 const DESIGNS = designs as DesignMap;
 
 export function sjbCalendarDesign(n: string, mode: SjbCalendarMode, size: SjbCalendarSize) {
+  if (sjbAnnouncementArtworkRetired(n)) return null;
   const id = DESIGNS[n]?.[mode]?.[size];
   if (!id) return null;
   return { id, canvaUrl: `https://www.canva.com/design/${id}/edit`, illustratorUrl: sjbIllustratorMaster(id),
@@ -161,14 +163,17 @@ export function sjbCalendarDesign(n: string, mode: SjbCalendarMode, size: SjbCal
     downloadName: `san-juan-bowl-calendar-${n}-${mode}-${size}.jpg` };
 }
 export function sjbCalendarBuilt(n: string) {
+  if (sjbAnnouncementArtworkRetired(n)) return false;
   return Boolean(DESIGNS[n] && Object.keys(DESIGNS[n]).length);
 }
 
 /** Every Canva design behind the active calendar looks (dark is retired from listings). */
 export function sjbCalendarActiveDesignIds(): string[] {
   const ids = new Set<string>();
-  for (const byMode of Object.values(DESIGNS))
+  for (const [post, byMode] of Object.entries(DESIGNS)) {
+    if (sjbAnnouncementArtworkRetired(post)) continue;
     for (const m of SJB_CALENDAR_MODES) for (const id of Object.values(byMode[m.id] ?? {})) if (id) ids.add(id);
+  }
   return [...ids];
 }
 

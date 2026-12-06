@@ -1,12 +1,10 @@
 import { sjbCanvaSize, type SjbCanvaGalleryDesign } from './sjb-canva-gallery';
 import { SJB_CALENDAR_MODES, SJB_CALENDAR_POSTS, SJB_CALENDAR_SIZES, SJB_CALENDAR_PREVIEWS, sjbCalendarDesign, type SjbCalendarMode } from './sjb-social-calendar';
-import { SJB_PROJECTION_SIZES, sjbProjection, type SjbProjectionLook } from './sjb-projections';
 import { SJB_CALENDAR_FORMATS, sjbCalendarSequenceCanvaUrl } from './sjb-calendar-formats';
 import { SJB_ADVERTISING_FORMATS } from './sjb-advertising-designs';
 
 /** Social-page selection only; issued registries and calendar looks stay intact. */
 export const SJB_SOCIAL_STUDIO_COLLECTIONS = SJB_CALENDAR_MODES.map(mode => ({ id: mode.id, name: mode.label, blurb: 'Social · Carousels · Web banners' }));
-const PROJECTION_LOOKS: Partial<Record<SjbCalendarMode, SjbProjectionLook>> = { light: 'light', set2: 'night', set4: 'blue' };
 
 export interface SjbSocialStudioDesign extends Omit<SjbCanvaGalleryDesign, 'collectionId'> {
   collectionId: SjbCalendarMode;
@@ -25,15 +23,6 @@ export const SJB_SOCIAL_STUDIO_DESIGNS: readonly SjbSocialStudioDesign[] = SJB_S
       previewUrl: saved.previewUrl ?? '', canvaUrl: saved.canvaUrl, status: 'saved' as const,
       provenance: 'artistic-render' as const, post: post.n, mode, waitingOn: post.waitingOn }];
   }));
-  const projectionLook = PROJECTION_LOOKS[mode];
-  if (projectionLook) {
-    for (const size of SJB_PROJECTION_SIZES) {
-      const saved = sjbProjection(projectionLook, size.id);
-      singles.push({ id: saved.id, collectionId: collection.id, name: 'Bowl projections', width: 1080,
-        height: Number(size.id), previewUrl: saved.jpg ?? saved.png ?? '', canvaUrl: saved.canvaUrl,
-        status: 'saved', provenance: 'artistic-render', waitingOn: 'Projected teams are placeholders, not an announced matchup' });
-    }
-  }
   const styleIndex = ['light', 'set2', 'set3', 'set4'].indexOf(mode);
   const banners: SjbSocialStudioDesign[] = SJB_ADVERTISING_FORMATS.map(format => {
     const id = format.ids[styleIndex];

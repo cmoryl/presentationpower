@@ -2,11 +2,13 @@ import { describe, expect, it } from 'vitest';
 import designs from './sjb-social-calendar-designs.json';
 import { sjbCalendarSequence } from './sjb-calendar-formats';
 import { sjbCalendarDesign, type SjbCalendarSize } from './sjb-social-calendar';
+import { sjbAnnouncementArtworkRetired } from './sjb-retired-announcements';
 
 describe('Set 2 and Set 4 full post sequences', () => {
   for (const mode of ['set2', 'set4'] as const) {
     it(`${mode} has four real pages for every post in all carousel/story formats`, () => {
       for (const post of Object.keys(designs)) {
+        if (sjbAnnouncementArtworkRetired(post)) continue;
         for (const format of ['linkedin-portrait', 'linkedin-square', 'instagram-carousel', 'story-sequence'] as const) {
           const size: SjbCalendarSize = format === 'story-sequence' ? '1920' : format === 'linkedin-square' ? '1080' : '1350';
           const sequence = sjbCalendarSequence(post, mode, format);

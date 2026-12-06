@@ -1,5 +1,7 @@
 # Events, kiosks, signage, venue maps
 
+- Bowl saved announcement retirement uses `sjb-retired-announcements` in calendar singles, sequences and recent gallery projections; original bytes and dated planning rows stay intact — why: obsolete team placeholders must disappear together without losing source work.
+
 - NEXT location masthead photos resolve city-specific private references for signed-in staff and the existing approved-and-marketing-cleared guide feed for visitors; shared pages retain issued artwork — why: human event headers must not expose uncleared attendees or mix cities.
 
 - NEXT opens with main event information, then a Locations chooser; shared specialist tools stay under Resources and venue editing is opt-in — why: the event hierarchy must precede production settings without changing access enforcement.

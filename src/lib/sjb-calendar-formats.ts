@@ -1,3 +1,4 @@
+import { sjbAnnouncementArtworkRetired } from "./sjb-retired-announcements";
 export type SjbCalendarFormat = "single" | "linkedin-portrait" | "linkedin-square" | "instagram-carousel" | "story-sequence";
 
 export interface SjbCalendarFormatSpec {
@@ -34,6 +35,7 @@ const SEQUENCES: Record<string, SjbCalendarSequence> = {};
 import { sjbAssembledPostSequence } from './sjb-post-sequences';
 
 export function sjbCalendarSequence(post: string, mode: string, format: SjbCalendarFormat): SjbCalendarSequence | null {
+  if (sjbAnnouncementArtworkRetired(post)) return null;
   return SEQUENCES[`${post}:${mode}:${format}`] ?? sjbAssembledPostSequence(post, mode, format);
 }
 // Live multi-page Canva files (page 1 = the post's saved single ad, then the
@@ -43,6 +45,7 @@ const FORMAT_SIZE: Record<SjbCalendarFormat, string> = {
   single: "1350", "linkedin-portrait": "1350", "instagram-carousel": "1350", "linkedin-square": "1080", "story-sequence": "1920",
 };
 export function sjbCalendarSequenceCanvaUrl(post: string, mode: string, format: SjbCalendarFormat): string | null {
+  if (sjbAnnouncementArtworkRetired(post)) return null;
   if (format === "single") return null;
   const id = (CANVA_SEQUENCES as Record<string, Record<string, Record<string, string>>>)[mode]?.[post]?.[FORMAT_SIZE[format]];
   return id ? `https://www.canva.com/design/${id}/edit` : null;
