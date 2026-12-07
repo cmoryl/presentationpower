@@ -146,7 +146,17 @@ export function SjbHero() {
             </div>
           </div>
         </div>
-        {logo && <img src={logo.svg} alt="San Juan Bowl logo" className="h-32 w-32 object-contain justify-self-start sm:h-56 sm:w-56 md:justify-self-end" />}
+        {/* The dark-ground mark: full colour with its supplied white outline,
+            kept small and in one corner. Padding holds the brand's 1x clear
+            space at every size — x is the ribbon height, 14.47% of the badge
+            width, so 10px around a 64px mark, 12px around 80px, 20px around
+            128px. It leads the stack on phone and sits top-right on desktop. */}
+        {logo && (
+          <div className="order-first flex justify-end p-2.5 sm:p-3 md:order-last md:p-5">
+            <img src={logo.svg} alt="TransPerfect San Juan Bowl logo — white-outline mark for dark backgrounds"
+              className="h-16 w-16 object-contain sm:h-20 sm:w-20 md:h-32 md:w-32" />
+          </div>
+        )}
       </div>
       <div className="relative flex gap-1.5 px-6 pb-4 sm:px-10">
         {PLATES.map((p, n) => (

@@ -1,3 +1,6 @@
+## Bowl hero logo presentation
+- [x] Keep the white-outline dark-ground mark in the hero, small and in one corner, with the brand's 1x clear space at every size; desktop and phone checked.
+- [ ] The section mastheads (SjbMasthead) still place the same mark with no clear space; offered but not changed.
 ## Credential printer handoff
 - [x] Export current 12-page Canva credential master without redesign, organize eleven role folders with individual fronts/common-back pairs and viewing proofs, and supply printer notes, manifest and checksums in a ZIP.
 - [x] Inspect all twelve pages and confirm metadata-clean master renders pixel-identically to Canva. Register now reports the actual twelve saved pages rather than the earlier thirteen-page proposal.
