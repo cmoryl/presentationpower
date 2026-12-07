@@ -29,7 +29,7 @@ export function EventSigns() {
           <article key={s.slug} className="border-b border-border pb-6">
             <div className="flex items-center justify-center rounded-md bg-muted p-4"><img src={s.png} alt={s.title} loading="lazy" className="max-h-72 w-auto" /></div>
             <h3 className="mt-3 text-lg font-semibold">{s.title}</h3>
-            <p className="text-sm text-muted-foreground">{s.wIn} × {s.hIn} in{s.workingSize ? " · estimated size" : ""} — {s.note}</p>
+            <p className="text-sm text-muted-foreground">{s.wIn} × {s.hIn} in{s.workingSize ? " · estimated size" : ""} — {"supplied" in s && s.supplied ? "Chris’s supplied file, unchanged. Same for every look option." : s.note}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {s.pdf && <Button asChild size="sm"><a href={s.pdf} download={`${s.file}.pdf`}><Download aria-hidden />Illustrator PDF</a></Button>}
               {s.canvaUrl && <Button asChild size="sm" variant="outline"><a href={s.canvaUrl} target="_blank" rel="noopener noreferrer"><ExternalLink aria-hidden />Open in Canva</a></Button>}

@@ -14,7 +14,7 @@ export const SJB_EVENT_SIGN_TITLES: Record<string, string> = {
   "vip-entrance-arch": "VIP entrance arch · VIP Entrance / Entrada VIP",
   "vip-exit-arch": "VIP exit arch · Exit / Salida",
   "table-wrap-main-front": "Table wrap · Main table front · Welcome / Bienvenidos",
-  "table-wrap-side-cube": "Table wrap · Side table face · Welcome / Bienvenidos",
+  "table-wrap-side-cube": "Table wrap · Side table face · Welcome (Chris’s updated file)",
   "wayfinding-arrow-vip-entrance": "Wayfinding arrow · VIP Entrance / Entrada VIP",
   "wayfinding-arrow-exit": "Wayfinding arrow · Exit / Salida",
 };
@@ -37,6 +37,11 @@ export const SJB_EVENT_SIGNS = manifest.map((p) => ({
   svg: url(p.slug, "svg"),
   /** Dark/light ground, with or without the footer frame (gold keyline, CBS mark, SANJUANBOWL.COM). */
   look: (ground: SjbSignGround, footer: boolean) => {
+    // Chris supplied the final side-table face (2026-12-07); it replaces every generated look.
+    if (p.slug === "table-wrap-side-cube") {
+      const v = "table-wrap-side-cube-supplied";
+      return { file: v, png: url(v, "png"), pdf: url(v, "pdf"), svg: "", supplied: true };
+    }
     const v = `${p.slug}--${ground}${footer ? "-footer" : ""}`;
     return { file: v, png: url(v, "png"), pdf: url(v, "pdf"), svg: url(v, "svg") };
   },
