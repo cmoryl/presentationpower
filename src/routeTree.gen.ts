@@ -228,6 +228,7 @@ import { Route as ShareSanJuanBowlIndexRouteImport } from './routes/share.san-ju
 import { Route as ShareSanJuanBowlBillboardsRouteImport } from './routes/share.san-juan-bowl.billboards'
 import { Route as ShareSanJuanBowlDesignersRouteImport } from './routes/share.san-juan-bowl.designers'
 import { Route as ShareSanJuanBowlLetteringRouteImport } from './routes/share.san-juan-bowl.lettering'
+import { Route as ShareSanJuanBowlLogoBasicsRouteImport } from './routes/share.san-juan-bowl.logo-basics'
 import { Route as ShareSanJuanBowlSingleColourRouteImport } from './routes/share.san-juan-bowl.single-colour'
 import { Route as ShareSanJuanBowlSocialRouteImport } from './routes/share.san-juan-bowl.social'
 import { Route as ShareSanJuanBowlStadiumRouteImport } from './routes/share.san-juan-bowl.stadium'
@@ -264,6 +265,7 @@ import { Route as EventsNextSignsEventIdRouteImport } from './routes/events.next
 import { Route as EventsSanJuanBowlBrandKitDesignersRouteImport } from './routes/events.san-juan-bowl_.brand-kit_.designers'
 import { Route as EventsSanJuanBowlBrandKitGuideRouteImport } from './routes/events.san-juan-bowl_.brand-kit_.guide'
 import { Route as EventsSanJuanBowlBrandKitLetteringRouteImport } from './routes/events.san-juan-bowl_.brand-kit_.lettering'
+import { Route as EventsSanJuanBowlBrandKitLogoBasicsRouteImport } from './routes/events.san-juan-bowl_.brand-kit_.logo-basics'
 import { Route as EventsSanJuanBowlBrandKitSingleColourRouteImport } from './routes/events.san-juan-bowl_.brand-kit_.single-colour'
 import { Route as KnowledgeBrandGuidesSlugEditRouteImport } from './routes/knowledge.brand-guides.$slug_.edit'
 
@@ -1386,6 +1388,12 @@ const ShareSanJuanBowlLetteringRoute =
     path: '/share/san-juan-bowl/lettering',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ShareSanJuanBowlLogoBasicsRoute =
+  ShareSanJuanBowlLogoBasicsRouteImport.update({
+    id: '/share/san-juan-bowl/logo-basics',
+    path: '/share/san-juan-bowl/logo-basics',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ShareSanJuanBowlSingleColourRoute =
   ShareSanJuanBowlSingleColourRouteImport.update({
     id: '/share/san-juan-bowl/single-colour',
@@ -1580,6 +1588,12 @@ const EventsSanJuanBowlBrandKitLetteringRoute =
   EventsSanJuanBowlBrandKitLetteringRouteImport.update({
     id: '/san-juan-bowl_/brand-kit_/lettering',
     path: '/san-juan-bowl/brand-kit/lettering',
+    getParentRoute: () => EventsRoute,
+  } as any)
+const EventsSanJuanBowlBrandKitLogoBasicsRoute =
+  EventsSanJuanBowlBrandKitLogoBasicsRouteImport.update({
+    id: '/san-juan-bowl_/brand-kit_/logo-basics',
+    path: '/san-juan-bowl/brand-kit/logo-basics',
     getParentRoute: () => EventsRoute,
   } as any)
 const EventsSanJuanBowlBrandKitSingleColourRoute =
@@ -1811,6 +1825,7 @@ export interface FileRoutesByFullPath {
   '/share/san-juan-bowl/billboards': typeof ShareSanJuanBowlBillboardsRoute
   '/share/san-juan-bowl/designers': typeof ShareSanJuanBowlDesignersRoute
   '/share/san-juan-bowl/lettering': typeof ShareSanJuanBowlLetteringRoute
+  '/share/san-juan-bowl/logo-basics': typeof ShareSanJuanBowlLogoBasicsRoute
   '/share/san-juan-bowl/single-colour': typeof ShareSanJuanBowlSingleColourRoute
   '/share/san-juan-bowl/social': typeof ShareSanJuanBowlSocialRoute
   '/share/san-juan-bowl/stadium': typeof ShareSanJuanBowlStadiumRoute
@@ -1850,6 +1865,7 @@ export interface FileRoutesByFullPath {
   '/events/san-juan-bowl/brand-kit/designers': typeof EventsSanJuanBowlBrandKitDesignersRoute
   '/events/san-juan-bowl/brand-kit/guide': typeof EventsSanJuanBowlBrandKitGuideRoute
   '/events/san-juan-bowl/brand-kit/lettering': typeof EventsSanJuanBowlBrandKitLetteringRoute
+  '/events/san-juan-bowl/brand-kit/logo-basics': typeof EventsSanJuanBowlBrandKitLogoBasicsRoute
   '/events/san-juan-bowl/brand-kit/single-colour': typeof EventsSanJuanBowlBrandKitSingleColourRoute
   '/knowledge/brand-guides/$slug/edit': typeof KnowledgeBrandGuidesSlugEditRoute
   '/events/next/divisions/': typeof EventsNextDivisionsIndexRoute
@@ -2066,6 +2082,7 @@ export interface FileRoutesByTo {
   '/share/san-juan-bowl/billboards': typeof ShareSanJuanBowlBillboardsRoute
   '/share/san-juan-bowl/designers': typeof ShareSanJuanBowlDesignersRoute
   '/share/san-juan-bowl/lettering': typeof ShareSanJuanBowlLetteringRoute
+  '/share/san-juan-bowl/logo-basics': typeof ShareSanJuanBowlLogoBasicsRoute
   '/share/san-juan-bowl/single-colour': typeof ShareSanJuanBowlSingleColourRoute
   '/share/san-juan-bowl/social': typeof ShareSanJuanBowlSocialRoute
   '/share/san-juan-bowl/stadium': typeof ShareSanJuanBowlStadiumRoute
@@ -2105,6 +2122,7 @@ export interface FileRoutesByTo {
   '/events/san-juan-bowl/brand-kit/designers': typeof EventsSanJuanBowlBrandKitDesignersRoute
   '/events/san-juan-bowl/brand-kit/guide': typeof EventsSanJuanBowlBrandKitGuideRoute
   '/events/san-juan-bowl/brand-kit/lettering': typeof EventsSanJuanBowlBrandKitLetteringRoute
+  '/events/san-juan-bowl/brand-kit/logo-basics': typeof EventsSanJuanBowlBrandKitLogoBasicsRoute
   '/events/san-juan-bowl/brand-kit/single-colour': typeof EventsSanJuanBowlBrandKitSingleColourRoute
   '/knowledge/brand-guides/$slug/edit': typeof KnowledgeBrandGuidesSlugEditRoute
   '/events/next/divisions': typeof EventsNextDivisionsIndexRoute
@@ -2326,6 +2344,7 @@ export interface FileRoutesById {
   '/share/san-juan-bowl/billboards': typeof ShareSanJuanBowlBillboardsRoute
   '/share/san-juan-bowl/designers': typeof ShareSanJuanBowlDesignersRoute
   '/share/san-juan-bowl/lettering': typeof ShareSanJuanBowlLetteringRoute
+  '/share/san-juan-bowl/logo-basics': typeof ShareSanJuanBowlLogoBasicsRoute
   '/share/san-juan-bowl/single-colour': typeof ShareSanJuanBowlSingleColourRoute
   '/share/san-juan-bowl/social': typeof ShareSanJuanBowlSocialRoute
   '/share/san-juan-bowl/stadium': typeof ShareSanJuanBowlStadiumRoute
@@ -2365,6 +2384,7 @@ export interface FileRoutesById {
   '/events/san-juan-bowl_/brand-kit_/designers': typeof EventsSanJuanBowlBrandKitDesignersRoute
   '/events/san-juan-bowl_/brand-kit_/guide': typeof EventsSanJuanBowlBrandKitGuideRoute
   '/events/san-juan-bowl_/brand-kit_/lettering': typeof EventsSanJuanBowlBrandKitLetteringRoute
+  '/events/san-juan-bowl_/brand-kit_/logo-basics': typeof EventsSanJuanBowlBrandKitLogoBasicsRoute
   '/events/san-juan-bowl_/brand-kit_/single-colour': typeof EventsSanJuanBowlBrandKitSingleColourRoute
   '/knowledge/brand-guides/$slug_/edit': typeof KnowledgeBrandGuidesSlugEditRoute
   '/events/next_/divisions/': typeof EventsNextDivisionsIndexRoute
@@ -2587,6 +2607,7 @@ export interface FileRouteTypes {
     | '/share/san-juan-bowl/billboards'
     | '/share/san-juan-bowl/designers'
     | '/share/san-juan-bowl/lettering'
+    | '/share/san-juan-bowl/logo-basics'
     | '/share/san-juan-bowl/single-colour'
     | '/share/san-juan-bowl/social'
     | '/share/san-juan-bowl/stadium'
@@ -2626,6 +2647,7 @@ export interface FileRouteTypes {
     | '/events/san-juan-bowl/brand-kit/designers'
     | '/events/san-juan-bowl/brand-kit/guide'
     | '/events/san-juan-bowl/brand-kit/lettering'
+    | '/events/san-juan-bowl/brand-kit/logo-basics'
     | '/events/san-juan-bowl/brand-kit/single-colour'
     | '/knowledge/brand-guides/$slug/edit'
     | '/events/next/divisions/'
@@ -2842,6 +2864,7 @@ export interface FileRouteTypes {
     | '/share/san-juan-bowl/billboards'
     | '/share/san-juan-bowl/designers'
     | '/share/san-juan-bowl/lettering'
+    | '/share/san-juan-bowl/logo-basics'
     | '/share/san-juan-bowl/single-colour'
     | '/share/san-juan-bowl/social'
     | '/share/san-juan-bowl/stadium'
@@ -2881,6 +2904,7 @@ export interface FileRouteTypes {
     | '/events/san-juan-bowl/brand-kit/designers'
     | '/events/san-juan-bowl/brand-kit/guide'
     | '/events/san-juan-bowl/brand-kit/lettering'
+    | '/events/san-juan-bowl/brand-kit/logo-basics'
     | '/events/san-juan-bowl/brand-kit/single-colour'
     | '/knowledge/brand-guides/$slug/edit'
     | '/events/next/divisions'
@@ -3101,6 +3125,7 @@ export interface FileRouteTypes {
     | '/share/san-juan-bowl/billboards'
     | '/share/san-juan-bowl/designers'
     | '/share/san-juan-bowl/lettering'
+    | '/share/san-juan-bowl/logo-basics'
     | '/share/san-juan-bowl/single-colour'
     | '/share/san-juan-bowl/social'
     | '/share/san-juan-bowl/stadium'
@@ -3140,6 +3165,7 @@ export interface FileRouteTypes {
     | '/events/san-juan-bowl_/brand-kit_/designers'
     | '/events/san-juan-bowl_/brand-kit_/guide'
     | '/events/san-juan-bowl_/brand-kit_/lettering'
+    | '/events/san-juan-bowl_/brand-kit_/logo-basics'
     | '/events/san-juan-bowl_/brand-kit_/single-colour'
     | '/knowledge/brand-guides/$slug_/edit'
     | '/events/next_/divisions/'
@@ -3262,6 +3288,7 @@ export interface RootRouteChildren {
   ShareSanJuanBowlBillboardsRoute: typeof ShareSanJuanBowlBillboardsRoute
   ShareSanJuanBowlDesignersRoute: typeof ShareSanJuanBowlDesignersRoute
   ShareSanJuanBowlLetteringRoute: typeof ShareSanJuanBowlLetteringRoute
+  ShareSanJuanBowlLogoBasicsRoute: typeof ShareSanJuanBowlLogoBasicsRoute
   ShareSanJuanBowlSingleColourRoute: typeof ShareSanJuanBowlSingleColourRoute
   ShareSanJuanBowlSocialRoute: typeof ShareSanJuanBowlSocialRoute
   ShareSanJuanBowlStadiumRoute: typeof ShareSanJuanBowlStadiumRoute
@@ -4810,6 +4837,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShareSanJuanBowlLetteringRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/share/san-juan-bowl/logo-basics': {
+      id: '/share/san-juan-bowl/logo-basics'
+      path: '/share/san-juan-bowl/logo-basics'
+      fullPath: '/share/san-juan-bowl/logo-basics'
+      preLoaderRoute: typeof ShareSanJuanBowlLogoBasicsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/share/san-juan-bowl/single-colour': {
       id: '/share/san-juan-bowl/single-colour'
       path: '/share/san-juan-bowl/single-colour'
@@ -5062,6 +5096,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventsSanJuanBowlBrandKitLetteringRouteImport
       parentRoute: typeof EventsRoute
     }
+    '/events/san-juan-bowl_/brand-kit_/logo-basics': {
+      id: '/events/san-juan-bowl_/brand-kit_/logo-basics'
+      path: '/san-juan-bowl/brand-kit/logo-basics'
+      fullPath: '/events/san-juan-bowl/brand-kit/logo-basics'
+      preLoaderRoute: typeof EventsSanJuanBowlBrandKitLogoBasicsRouteImport
+      parentRoute: typeof EventsRoute
+    }
     '/events/san-juan-bowl_/brand-kit_/single-colour': {
       id: '/events/san-juan-bowl_/brand-kit_/single-colour'
       path: '/san-juan-bowl/brand-kit/single-colour'
@@ -5234,6 +5275,7 @@ interface EventsRouteChildren {
   EventsSanJuanBowlBrandKitDesignersRoute: typeof EventsSanJuanBowlBrandKitDesignersRoute
   EventsSanJuanBowlBrandKitGuideRoute: typeof EventsSanJuanBowlBrandKitGuideRoute
   EventsSanJuanBowlBrandKitLetteringRoute: typeof EventsSanJuanBowlBrandKitLetteringRoute
+  EventsSanJuanBowlBrandKitLogoBasicsRoute: typeof EventsSanJuanBowlBrandKitLogoBasicsRoute
   EventsSanJuanBowlBrandKitSingleColourRoute: typeof EventsSanJuanBowlBrandKitSingleColourRoute
   EventsNextDivisionsIndexRoute: typeof EventsNextDivisionsIndexRoute
 }
@@ -5307,6 +5349,8 @@ const EventsRouteChildren: EventsRouteChildren = {
   EventsSanJuanBowlBrandKitGuideRoute: EventsSanJuanBowlBrandKitGuideRoute,
   EventsSanJuanBowlBrandKitLetteringRoute:
     EventsSanJuanBowlBrandKitLetteringRoute,
+  EventsSanJuanBowlBrandKitLogoBasicsRoute:
+    EventsSanJuanBowlBrandKitLogoBasicsRoute,
   EventsSanJuanBowlBrandKitSingleColourRoute:
     EventsSanJuanBowlBrandKitSingleColourRoute,
   EventsNextDivisionsIndexRoute: EventsNextDivisionsIndexRoute,
@@ -5497,6 +5541,7 @@ const rootRouteChildren: RootRouteChildren = {
   ShareSanJuanBowlBillboardsRoute: ShareSanJuanBowlBillboardsRoute,
   ShareSanJuanBowlDesignersRoute: ShareSanJuanBowlDesignersRoute,
   ShareSanJuanBowlLetteringRoute: ShareSanJuanBowlLetteringRoute,
+  ShareSanJuanBowlLogoBasicsRoute: ShareSanJuanBowlLogoBasicsRoute,
   ShareSanJuanBowlSingleColourRoute: ShareSanJuanBowlSingleColourRoute,
   ShareSanJuanBowlSocialRoute: ShareSanJuanBowlSocialRoute,
   ShareSanJuanBowlStadiumRoute: ShareSanJuanBowlStadiumRoute,

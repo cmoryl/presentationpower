@@ -78,6 +78,7 @@ export function SjbSingleColour({ className }: SjbSingleColourProps) {
         <Button size="sm" variant={framed ? "outline" : "default"} aria-pressed={!framed} onClick={() => setFramed(false)}>Unframed</Button>
         <Button size="sm" variant={framed ? "default" : "outline"} aria-pressed={framed} onClick={() => setFramed(true)}>Framed</Button>
         <Button asChild size="sm" variant="outline"><SjbLink page="single">Usage by process</SjbLink></Button>
+        <Button asChild size="sm" variant="outline"><SjbLink page="logo-basics">Logo one-sheet</SjbLink></Button>
         <Button asChild size="sm" variant="outline"><a href={pack.url} download><Download />Full pack (SVG, PDF, EPS, AI, PNG)</a></Button>
       </div>
     </div>

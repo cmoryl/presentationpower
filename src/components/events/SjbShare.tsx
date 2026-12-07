@@ -17,12 +17,13 @@ const bowlTokens = Object.fromEntries(SJB_COLORS.map(colour => [`--sjb-${colour.
 const SjbShareCtx = createContext(false);
 export const useSjbShare = () => useContext(SjbShareCtx);
 
-export type SjbPage = "event" | "kit" | "designers" | "single" | "lettering" | "stadium" | "social" | "billboards";
+export type SjbPage = "event" | "kit" | "designers" | "single" | "logo-basics" | "lettering" | "stadium" | "social" | "billboards";
 
 const APP_PATHS = {
   kit: "/events/san-juan-bowl/brand-kit",
   designers: "/events/san-juan-bowl/brand-kit/designers",
   single: "/events/san-juan-bowl/brand-kit/single-colour",
+  "logo-basics": "/events/san-juan-bowl/brand-kit/logo-basics",
   lettering: "/events/san-juan-bowl/brand-kit/lettering",
   stadium: "/events/san-juan-bowl/stadium",
   social: "/events/san-juan-bowl/social",
@@ -32,6 +33,7 @@ const SHARE_PATHS = {
   kit: "/share/san-juan-bowl",
   designers: "/share/san-juan-bowl/designers",
   single: "/share/san-juan-bowl/single-colour",
+  "logo-basics": "/share/san-juan-bowl/logo-basics",
   lettering: "/share/san-juan-bowl/lettering",
   stadium: "/share/san-juan-bowl/stadium",
   social: "/share/san-juan-bowl/social",
@@ -65,6 +67,7 @@ const TABS: { page: Exclude<SjbPage, "event">; label: string }[] = [
   { page: "social", label: "Social templates" },
   { page: "billboards", label: "Billboards" },
   { page: "single", label: "Single colour" },
+  { page: "logo-basics", label: "Logo one-sheet" },
   ...(SJB_LETTERING_SPEC_VISIBLE ? [{ page: "lettering" as const, label: "Lettering spec" }] : []),
   ...(SJB_SHARE_STADIUM_VISIBLE ? [{ page: "stadium" as const, label: "Stadium 3D" }] : []),
 ];

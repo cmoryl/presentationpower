@@ -418,6 +418,19 @@ export function SjbBrandKitBody({ embedded = false }: { embedded?: boolean }) {
             ))}
           </div>
 
+          <div className={`${card} flex flex-wrap items-center justify-between gap-3`}>
+            <div>
+              <h3 className="text-[15px] font-bold">Which logo, in one sheet</h3>
+              <p className="mt-1 text-[13px] text-[#03002C]/80">
+                Regular logo on a light ground, white outlined on a dark one, and the one-colour rules for
+                single-ink print. One page, with every file.
+              </p>
+            </div>
+            <SjbLink page="logo-basics" className="text-[13px] font-semibold text-[#003FC7] hover:underline">
+              Open the logo one-sheet →
+            </SjbLink>
+          </div>
+
           <div className="grid gap-4 lg:grid-cols-2">
             <ClearSpaceDiagram />
             <MinSizeCard />

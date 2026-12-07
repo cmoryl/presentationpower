@@ -362,3 +362,7 @@
 - [x] Table wraps: Chris's supplied files replace the generated looks — side face first, then the main front (2026-12-07); both saved unchanged with previews, same for every ground/footer option
 - [ ] Signed-in card appearance unverified: the requester has no matching account and temporary test-user creation returns HTTP 500. The registry serves Chris's file for all four look options (4 tests pass) and both files are served byte-identical to the upload.
 - [ ] LED on-field screen holding slides + sponsor recognition (waiting on LED size + run of show)
+
+## Logo one-sheet (2026-12-07)
+- [x] Save Chris's supplied logo set unchanged, build a one-page guide for the four rules (regular on light, white outlined on dark, dark one-colour on light, light one-colour on dark), and link it from the brand kit and single-colour sections.
+- [ ] Signed-in appearance of the new page and its brand-kit link unverified: the requester has no matching account and temporary test-user creation returns HTTP 500. The page's own PDF/ZIP downloads and the four rules are checked by tests and a rendered PDF inspection.

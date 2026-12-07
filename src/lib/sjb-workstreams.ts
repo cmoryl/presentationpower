@@ -6,6 +6,7 @@ import { SJB_EL_GRAN_COMBO_CANVA } from "./sjb-el-gran-combo";
 import { SJB_FEATHER_FLAGS, SJB_FEATHER_FLAG_ILLUSTRATOR } from "./sjb-feather-flags";
 import { SJB_BUS_WINDOW_SETS, SJB_BUS_WINDOW_PACKAGE } from "./sjb-bus-windows";
 import { SJB_SCREEN_LOOPS } from "./sjb-screen-loops";
+import { SJB_LOGO_RULES, SJB_LOGO_EXTRA } from "./sjb-logo-basics";
 import { SJB_MATCHUP_SHIRT_EXAMPLES, SJB_SHIRT_REFRESH_DATE } from "./sjb-shirt-refresh";
 import vintageShirtComp from "@/assets/sjb-shirt-vintage/supplied-vintage.png.asset.json";
 import { SJB_VARSITY_ANIM_NOTE, SJB_VARSITY_CANVA_MASTER_WHITE, SJB_VARSITY_CANVA_MASTER_WHITE_ES, SJB_VARSITY_CANVA_MASTER, SJB_VARSITY_TEMPLATES } from "./sjb-social-varsity";
@@ -35,6 +36,15 @@ export interface SjbWorkstream {
 const masterColours = ["navy", "gold", "sky"].map((id) => SJB_COLORS.find((colour) => colour.id === id)?.hex).join(" / ");
 
 export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
+  {
+    id: "logo-one-sheet", name: "Logo one-sheet", tier: 1, status: "live", updated: "2026-12-07",
+    liveFile: { label: "For_Team_SJB_Logo_Set.zip (Chris's supplied logo set, December 7)" },
+    previews: SJB_LOGO_RULES.map((rule) => ({ label: rule.rule, url: rule.file.url })),
+    links: [{ label: "Logo one-sheet", url: "/events/san-juan-bowl/brand-kit/logo-basics" }],
+    specs: ["Four rules, one page: regular logo on a light ground, white outlined logo on a dark ground, dark one-colour for single-ink print on light, light one-colour for single-ink print on dark.", "Every file served exactly as supplied: PNG, SVG, EPS and AI for the regular and dark-background logos; PNG, SVG and EPS for the black, white and navy one-colour marks.", "The navy one-colour mark ships with the set but is not one of the four rules; it is the preferred ink when a single colour can be chosen."],
+    direction: ["Choose by what is behind the logo first, then by whether the job prints in colour (Chris, December 7).", "Never recolour or flatten the full-colour logo to make a one-colour version; use the supplied one-colour drawing."],
+    open: ["The supplied set carries no clear-space or minimum-size statement; those remain on the brand kit's clear-space and minimum-size cards.", "Navy is supplied as a one-colour ink but is not one of the four rules — confirm whether it should be promoted to a rule of its own."],
+  },
   {
     id: "credentials", name: "Credentials", tier: 2, status: "live", updated: "2026-12-07",
     liveFile: { label: "SJB-Credential-Cards", url: "https://canva.link/tr0kxesukzrcnoa" },
