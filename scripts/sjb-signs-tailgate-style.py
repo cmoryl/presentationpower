@@ -44,9 +44,17 @@ def arrow(L, cx, cy, w, left):
     o = w*0.03; p = lambda dx, f: f"<path fill='{f}' transform='translate({cx-w/2+dx},{cy-h/2+dx}) scale({w/100})' d='{d}'/>"
     return p(o, L["shadow"]) + p(0, L["ink"])
 
+def flag_t(W, H):
+    """Stripe unit tied to the short side so arches, wraps and posts carry the same band weight."""
+    return min(W, H)*(0.075 if W <= H else 0.09)
+
+def flag_clear(W, H):
+    """Usable height above the white stripe at its highest (right) point, with breathing room."""
+    return H - flag_t(W, H)*4.0
+
 def stripes(W, H):
     """Flag base: diagonal white + gold bands over a navy corner, rising left to right, symmetric weight."""
-    t = H*0.07 if W <= H else H*0.1; a, b = H - t*0.2, H - t*2.2   # baseline left / right
+    t = flag_t(W, H); a, b = H - t*0.2, H - t*2.2   # baseline left / right
     band = lambda o, h, f: f"<path fill='{f}' d='M0,{a-o} L{W},{b-o} L{W},{b-o+h} L0,{a-o+h} Z'/>"
     return (band(0, H, NAVY) + band(t*0.75, t*0.38, GOLD) + band(t*1.35, t*0.38, WHITE)
             + f"<rect y='{H}' width='{W}' height='{t}' fill='{NAVY}'/>")
@@ -62,21 +70,21 @@ def footer(L, W, H, fh):
 
 def banner(text):
     def f(L, W, H):
-        S = min(H*0.85, W*0.2); gap = W*0.02; area = W - 2*(S + gap)
+        S = min(H*(0.95 if L.get("stripes") else 0.85), W*0.2); gap = W*0.02; area = W - 2*(S + gap)
         _, w = words(text); k_one = area / w * CAP
-        if k_one >= H*0.26: t = line(L, W/2, H/2, text, min(H*0.34, k_one), area)
+        if k_one >= H*0.26 and not L.get("stripes"): t = line(L, W/2, H/2, text, min(H*0.34, k_one), area)
         else:
-            en, es = text.split("/"); c = H*0.22
+            en, es = text.split("/"); c = H*(0.3 if L.get("stripes") else 0.22)
             t = line(L, W/2, H/2 - c*0.85, en, c, area) + line(L, W/2, H/2 + c*0.85, es, c, area)
         return logo(L["shield"], gap, (H-S)/2, S) + logo(L["shield"], W - S - gap, (H-S)/2, S) + t
     return f
 
 def portrait(top, bottom, arrow_left=None):
     def f(L, W, H):
-        S = min(W*0.62, H*0.45); out = logo(L["shield"], (W-S)/2, H*0.04, S); y = H*0.04 + S*0.98
+        S = min(W*0.62, H*(0.36 if arrow_left is not None else 0.45)); out = logo(L["shield"], (W-S)/2, H*0.04, S); y = H*0.04 + S*0.98
         if top: out += line(L, W/2, y + W*0.09, top, W*0.13, W*0.86); y += W*0.20
         if bottom: out += line(L, W/2, y + W*0.07, bottom, W*0.10, W*0.86); y += W*0.16
-        if arrow_left is not None: aw = min(W*0.45, (H - y - W*0.06)/0.6*0.85); out += arrow(L, W/2, y + W*0.03 + (H - y)/2, aw, arrow_left)
+        if arrow_left is not None: aw = max(W*0.34, min(W*0.5, (H - y - W*0.06)/0.6*0.85)); out += arrow(L, W/2, y + W*0.03 + (H - y)/2, aw, arrow_left)
         return out
     return f
 
@@ -89,7 +97,7 @@ def emit(slug, w_in, h_in, inner, working, note):
             fh = min(fh, H*0.16) if framed else 0
             doc = (f"<svg xmlns='http://www.w3.org/2000/svg' width='{W}pt' height='{H}pt' viewBox='0 0 {W} {H}'>"
                    f"<rect width='{W}' height='{H}' fill='{L['ground']}'/>"
-                   + (stripes(W, H - fh) + inner(L, W, (H - fh)*(0.8 if W <= H else 0.8)) if L.get("stripes") else inner(L, W, H - fh))
+                   + (stripes(W, H - fh) + inner(L, W, flag_clear(W, H - fh)) if L.get("stripes") else inner(L, W, H - fh))
                    + (footer(L, W, H, fh) if framed else "") + "</svg>")
             s = f"{slug}--{look}{'-footer' if framed else ''}"
             (OUT/f"{s}.svg").write_text(doc)
