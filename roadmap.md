@@ -1,3 +1,6 @@
+## Cohesive shirt team integration
+- [x] Replaced detached team blocks with smaller flanking marks aligned to each original piece’s lower-third composition and a unified matchup line; retained original marks, clear space and wearer sizing.
+- [x] Reviewed representative dark/light/wordmark/playbook artwork; 18 focused checks and four print-fit checks pass. Recovered a stalled preview; desktop/phone show 124 images, working fit switching/enlargement, no broken pictures, overflow or page errors. Production register updated; physical print sign-off remains pending.
 ## Wearer-specific shirt refinement
 - [x] Refined 38 current pictures, with 37 tee versions and three matchup colourways offering distinct men/women/kids close-ups; matching clean-plate studio sheets and artwork details preserve originals.
 - [x] Verified 266 metadata-clean assets, 18 focused checks and four print-fit checks; desktop/phone fit switches, enlargement and 124 displayed images pass without broken pictures, overflow or page errors. Physical sizing, fabric/ink compatibility and printer sign-off remain explicitly unverified.

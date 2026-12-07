@@ -10,7 +10,7 @@ export function SjbMatchupShirts({ className, fit = "original" }: SjbMatchupShir
   return (
     <section id="sjb-matchup-shirts" aria-labelledby="sjb-matchup-shirts-title" className={className}>
       <h2 id="sjb-matchup-shirts-title" className="text-xl font-semibold text-foreground">Matchup shirts · {SJB_EVENT.matchupLabel}</h2>
-      <p className="mt-2 text-sm text-muted-foreground">Updated review comps · {SJB_EVENT.home.name} on the left, {SJB_EVENT.away.name} on the right, using Chris’s supplied logos. Original logos are not mirrored or redrawn. No conference sleeve marks.</p>
+      <p className="mt-2 text-sm text-muted-foreground">Bowl-led matchup review comps · {SJB_EVENT.home.name} on the left, {SJB_EVENT.away.name} on the right, using Chris’s original supplied logos. No conference sleeve marks.</p>
       <p className="mt-1 text-sm text-muted-foreground">Illustrative studio models, not photographed samples or print masters. The designer’s live shirt file remains the production baseline; final artwork and school approval are not recorded.</p>
       <div className="mt-6 space-y-8">
         {SJB_MATCHUP_SHIRT_EXAMPLES.map((example) => (

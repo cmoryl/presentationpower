@@ -18,23 +18,31 @@ def put(a,b,cx,top,mw,mh):
  b=trim(b);s=min(mw/b.width,mh/b.height);b=b.resize((round(b.width*s),round(b.height*s)),Image.Resampling.LANCZOS);a.alpha_composite(b,(round(cx-b.width/2),top))
 def text(a,s,x,y,size,color):
  d=ImageDraw.Draw(a);d.text((x,y),s,font=ImageFont.truetype(FONT,size),fill=color,anchor='mt')
-def teams(light):
- a=Image.new('RGBA',(1000,420));c=ink['navy' if light else 'white']
- put(a,artfile('fresno-state-bulldogs',light),230,0,330,235);put(a,artfile('south-alabama-jaguars',light),770,0,330,235)
- text(a,'VS',500,88,58,ink['gold'] if not light else ink['navy'])
- text(a,facts['home'].upper(),230,255,46,c);text(a,facts['away'].upper(),770,255,46,c)
- text(a,facts['site'],500,355,40,c);return trim(a)
 def composite(key,light,with_teams=True):
- original=trim(artfile(key,light));a=Image.new('RGBA',(1000,1200));put(a,original,500,0,820,650)
- if with_teams:put(a,teams(light),500,710,970,410)
- else:text(a,facts['site'],500,880,45,ink['navy' if light else 'white'])
+ original=trim(artfile(key,light));a=Image.new('RGBA',(1200,1080));c=ink['navy' if light else 'white']
+ scale=min(700/original.width,760/original.height)
+ height=round(original.height*scale)
+ put(a,original,600,0,700,760)
+ # Smaller flanking marks nest beside the lower third of the original piece.
+ # Clear space stays outside its bounds; no mark is recoloured, masked or mirrored.
+ if with_teams:
+  top=max(0,round(height*.68)-90)
+  put(a,artfile('fresno-state-bulldogs',light),125,top,180,150)
+  put(a,artfile('south-alabama-jaguars',light),1075,top,180,150)
+  baseline=height+36
+  d=ImageDraw.Draw(a)
+  d.line((170,baseline,1030,baseline),fill=c,width=3)
+  text(a,facts['home'].upper()+'  vs.  '+facts['away'].upper(),600,baseline+24,43,c)
+  text(a,facts['site'],600,baseline+91,34,c)
+ else:text(a,facts['site'],600,height+48,34,c)
  return trim(a)
 def crest_front(light):
- a=Image.new('RGBA',(1000,1040));put(a,artfile('colour-shield',light),500,0,720,560);put(a,teams(light),500,610,970,410);return trim(a)
+ return composite('colour-shield',light)
 def matchback(light):
- a=Image.new('RGBA',(1000,1400));c=ink['navy' if light else 'white'];text(a,'GAME DAY',500,0,118,c)
- put(a,artfile('colour-shield',light),500,170,520,420);put(a,teams(light),500,640,970,410)
- text(a,facts['date'].upper(),500,1130,55,c);text(a,facts['venue'].upper(),500,1230,44,c);return trim(a)
+ original=composite('colour-shield',light)
+ a=Image.new('RGBA',(original.width,original.height+100));a.alpha_composite(original,(0,0))
+ text(a,facts['date'].upper(),a.width//2,original.height+24,34,ink['navy' if light else 'white'])
+ return trim(a)
 # Every crop and studio sheet comes from the SAME clean fabric plate.
 # Pixel envelopes are illustrative fits, not a vendor size chart or press dimensions.
 AUDIENCES=['men','women','kids']
@@ -95,7 +103,7 @@ def pair(sheet,audience,back=True):
 manifest={'pictures':{},'studios':{},'details':{},'retired':retired,'matchup':[],'wearers':{},'placement':{'front':FRONT,'back':BACK,'leftChest':LEFT}}; uploads=[]
 def save(a,name):
  p=OUT/name;a.save(p,quality=95) if name.endswith('.jpg') else a.save(p)
- pointer='src/assets/sjb-shirt-audit/'+name+'.asset.json';uploads.append({'file':str(p),'pointer':pointer});return pointer
+ pointer='src/assets/sjb-shirt-integrated/'+name+'.asset.json';uploads.append({'file':str(p),'pointer':pointer});return pointer
 for colour in ['navy','white','charcoal']:
  light=colour=='white';fa=crest_front(light);ba=matchback(light)
  plate=render(colour,fa,ba)

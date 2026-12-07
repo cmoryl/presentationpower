@@ -87,7 +87,7 @@ export function SjbShirtPhotos() {
       )}
       <section aria-labelledby="sjb-front-back">
         <h2 id="sjb-front-back" className="text-xl font-semibold text-foreground">Front and back sets — men, women and kids</h2>
-        <p className="text-sm text-muted-foreground">Current fan comps pair the supplied front artwork with the announced teams on the back. Chest prints and larger upper-back prints are scaled separately; studio views show the same current artwork.</p>
+        <p className="text-sm text-muted-foreground">Bowl-led fan review comps with subtle matchup details. Supplied front artwork remains intact; chest and upper-back prints are scaled separately for each garment fit.</p>
         <div className="mt-4 space-y-8">
           {sets.map((set) => {
             const studio = sjbCurrentShirtStudio(set.name);
