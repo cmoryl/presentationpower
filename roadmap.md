@@ -1,3 +1,7 @@
+## Credential printer handoff
+- [x] Export current 12-page Canva credential master without redesign, organize eleven role folders with individual fronts/common-back pairs and viewing proofs, and supply printer notes, manifest and checksums in a ZIP.
+- [x] Inspect all twelve pages and confirm metadata-clean master renders pixel-identically to Canva. Register now reports the actual twelve saved pages rather than the earlier thirteen-page proposal.
+- [ ] Printer release waits on quantities, substrate/finishing, colour, bleed boxes, duplex alignment and physical proof; export is not certified press-ready.
 ## Supplied vintage football comp
 - [x] Preserve supplied transparent PNG unchanged and add an enlarged reference on T-shirts and the matchup production entry; flag reversed teams, missing website line and pending print sign-off without replacing the live design.
 - [x] Served PNG matches the supplied bytes; desktop/phone image loading, enlargement and no overflow/errors verified. Thirteen related tests pass; team-order correction remains for the designer’s next revision.
