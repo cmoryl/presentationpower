@@ -13,7 +13,12 @@ import logoDarkPng from "@/assets/san-juan-bowl/sjb-logo-dark.png.asset.json";
 import southAlabamaBrandGuide from "@/assets/sjb-team-brand/south-alabama-2026-branding-guide.pdf.asset.json";
 
 import fresnoStateLogo from "@/assets/sjb-team-brand/fresno-state-bulldogs.png.asset.json";
+import fresnoStateDogLogo from "@/assets/sjb-team-brand/fresno-state-bulldogs-dog.png.asset.json";
+import fresnoStateDogLogoAi from "@/assets/sjb-team-brand/fresno-state-bulldogs.ai.asset.json";
 import southAlabamaLogo from "@/assets/sjb-team-brand/south-alabama-jaguars.png.asset.json";
+
+/** Alternate designer artwork supplied by Chris on 2026-12-07; never replaces the primary fs.png mark. */
+export const SJB_FRESNO_DOG_LOGO = { id: "dog", url: fresnoStateDogLogo.url, filename: "DOG.png", sha256: "4c3bfe8b8539951e2fa3c899e530c09f7e7ba3a0e6e5d152cef5c5a07b9b2016", suppliedOriginalSha256: "248f4f3670e16402c4fee5d7ae585f55110103e4954e2599e3088bf0f08c1841", width: 1920, height: 1327, vectorUrl: fresnoStateDogLogoAi.url, vectorFilename: "DOG.ai", vectorSha256: "55d236f8ca0976b99c4087bb1f434b11d392e2fd6140b7f2b10045b37843a615", suppliedBy: "Chris", supplied: "2026-12-07", schoolApprovalRecorded: false } as const;
 
 export const SJB_EVENT = {
   id: "san-juan-bowl",
@@ -34,7 +39,7 @@ export const SJB_EVENT = {
   mediaUrl: "https://www.sanjuanbowl.com/#media",
   sponsorshipUrl: "https://www.sanjuanbowl.com/#sponsors",
   /** Teams announced by Chris 2026-12-06. Home is always LEFT, away always RIGHT in every layout. */
-  home: { name: "Fresno State", mascot: "Bulldogs", conference: "Pac-12", colors: [{ name: "Cardinal", pms: "PMS 186", hex: "#B1102B" }, { name: "Navy", pms: "PMS 2767", hex: null }], logo: { url: fresnoStateLogo.url, filename: "fs.png", sha256: "f894c93818d0b48b94adcb60a623195176e5bb1e2eef43bf426bb614294f347a", suppliedBy: "Chris", supplied: "2026-12-06", schoolApprovalRecorded: false }, logoStatus: "Supplied by Chris for use going forward. The Bulldog must always face left." },
+  home: { name: "Fresno State", mascot: "Bulldogs", conference: "Pac-12", colors: [{ name: "Cardinal", pms: "PMS 186", hex: "#B1102B" }, { name: "Navy", pms: "PMS 2767", hex: null }], logo: { url: fresnoStateLogo.url, filename: "fs.png", sha256: "f894c93818d0b48b94adcb60a623195176e5bb1e2eef43bf426bb614294f347a", suppliedBy: "Chris", supplied: "2026-12-06", schoolApprovalRecorded: false }, alternateLogos: [SJB_FRESNO_DOG_LOGO], logoStatus: "Chris's original fs.png remains the primary supplied mark. DOG.png and DOG.ai are alternate designer artwork supplied on 2026-12-07, not a replacement. The Bulldog must always face left. The alternate PNG is a lossless, pixel-identical conversion of the supplied WebP-encoded upload." },
   away: {
     name: "South Alabama",
     mascot: "Jaguars",

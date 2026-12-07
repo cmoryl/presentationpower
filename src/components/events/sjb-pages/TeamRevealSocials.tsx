@@ -30,7 +30,9 @@ export function TeamRevealSocials() {
         <img src={team.logo.url} alt={`${team.name} ${team.mascot}`} className="mx-auto aspect-square w-full max-w-48 object-contain" />
         <h3 className="mt-3 font-semibold">{team.name}</h3>
         <p className="text-sm text-muted-foreground">{team.conference} · {team === SJB_EVENT.home ? (es ? "Local · Izquierda" : "Home · Left") : (es ? "Visitante · Derecha" : "Away · Right")}</p>
-        <Button asChild variant="outline" size="sm" className="mt-3"><a href={team.logo.url} download={team.logo.filename}><Download />{es ? "Descargar logo PNG" : "Download logo PNG"}</a></Button>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Button asChild variant="outline" size="sm"><a href={team.logo.url} download={team.logo.filename} aria-label={es ? "Descargar logo PNG" : "Download logo PNG"}><Download /><span className="hidden sm:inline">{es ? "Descargar logo PNG" : "Download logo PNG"}</span><span className="sm:hidden">PNG</span></a></Button>
+        </div>
         <p className="mt-4 text-xs font-semibold">{es ? "Versiones a una tinta" : "Single-colour versions"}</p>
         <ul className="mt-2 grid grid-cols-3 gap-2">
           {(["navy", "white", "black"] as const).map((ink) => { const l = SJB_TEAM_LOGOS_1C[team === SJB_EVENT.home ? "home" : "away"][ink]; return <li key={ink} className="min-w-0">
@@ -40,6 +42,17 @@ export function TeamRevealSocials() {
         </ul>
       </li>)}
     </ul>
+    {SJB_EVENT.home.alternateLogos.map((logo) => <article key={logo.id} className="mt-4 flex flex-col gap-4 border border-border bg-card p-4 sm:flex-row sm:items-center" aria-labelledby="fresno-alternate-title">
+      <img src={logo.url} alt="Fresno State Bulldogs alternate DOG artwork" className="h-32 w-full max-w-56 object-contain" loading="lazy" />
+      <div className="min-w-0 flex-1">
+        <h3 id="fresno-alternate-title" className="font-semibold">{es ? "Fresno State · arte alternativo suministrado" : "Fresno State · alternate supplied artwork"}</h3>
+        <p className="mt-1 text-sm text-muted-foreground">{es ? `El logo principal permanece sin cambios · Uso de diseño · ${logo.width}×${logo.height}` : `Primary logo above remains unchanged · Designer use · ${logo.width}×${logo.height}`}</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Button asChild variant="outline" size="sm"><a href={logo.url} download={logo.filename} aria-label={es ? "Descargar PNG alternativo DOG" : "Download alternate DOG PNG"}><Download />{es ? "PNG DOG de alta resolución" : "High-resolution DOG PNG"}</a></Button>
+          <Button asChild variant="outline" size="sm"><a href={logo.vectorUrl} download={logo.vectorFilename} aria-label={es ? "Descargar Illustrator AI alternativo DOG" : "Download alternate DOG Illustrator AI"}><Download />{es ? "Illustrator AI" : "Illustrator AI"}</a></Button>
+        </div>
+      </div>
+    </article>)}
     <p className="mt-2 text-xs text-muted-foreground">{SJB_ONE_INK_NOTE}</p>
     <SouthAlabamaBrandGuide es={es} />
     <ul className="mt-6 grid gap-4 sm:grid-cols-2">

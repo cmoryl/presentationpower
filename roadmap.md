@@ -369,3 +369,7 @@
 ## Logo one-sheet (2026-12-07)
 - [x] Save Chris's supplied logo set unchanged, build a one-page guide for the four rules (regular on light, white outlined on dark, dark one-colour on light, light one-colour on dark), and link it from the brand kit and single-colour sections.
 - [ ] Signed-in appearance of the new page and its brand-kit link unverified: the requester has no matching account and temporary test-user creation returns HTTP 500. The page's own PDF/ZIP downloads and the four rules are checked by tests and a rendered PDF inspection.
+
+## Fresno State source logos (2026-12-07)
+- [x] Keep Chris's original fs.png as the primary Fresno State logo and list the 1920 × 1327 DOG.png plus DOG.ai vector master separately as alternate designer artwork; preserve pixels and left-facing orientation, with no separate school-approval claim.
+- [x] Re-verified primary and alternate previews and all three downloads on app and /share, including phone layout; all downloaded hashes match the registered originals and 17 focused tests pass.
