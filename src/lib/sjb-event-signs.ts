@@ -14,10 +14,21 @@ export const SJB_EVENT_SIGN_TITLES: Record<string, string> = {
   "table-wrap-side-cube": "Table wrap · Side table face",
 };
 
+/** Live Canva files imported from each Illustrator PDF master (2026-12-07). */
+export const SJB_EVENT_SIGN_CANVA: Record<string, string> = {
+  "football-wayfinding-sky": "https://www.canva.com/d/GIvz2gh22OdQw2i",
+  "football-wayfinding-gold": "https://www.canva.com/d/14UFYKC7o4iV4wl",
+  "vip-entrance-arch": "https://www.canva.com/d/0dqQDcjddfEf0pl",
+  "vip-exit-arch": "https://www.canva.com/d/VnxJow1UnzQcN5Y",
+  "table-wrap-main-front": "https://www.canva.com/d/3D9Yp7N0edyBPhn",
+  "table-wrap-side-cube": "https://www.canva.com/d/ZgMQnTsQ6KTfwwP",
+};
+
 export const SJB_EVENT_SIGNS = manifest.map((p) => ({
   ...p,
   title: SJB_EVENT_SIGN_TITLES[p.slug] ?? p.slug,
   png: url(p.slug, "png"),
   pdf: url(p.slug, "pdf"),
   svg: url(p.slug, "svg"),
+  canvaUrl: SJB_EVENT_SIGN_CANVA[p.slug] ?? "",
 }));
