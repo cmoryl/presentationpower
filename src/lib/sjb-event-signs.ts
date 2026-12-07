@@ -1,5 +1,5 @@
 // San Juan Bowl event signs. Current look = Chris's Tailgate/Portón live file (2026-12-07):
-// flat navy, supplied dark-ground shield unchanged, white Squada One caps, English/Spanish.
+// flat navy, supplied dark-ground shield unchanged, Barlow Condensed Bold Italic caps (Bowl heading face), English/Spanish.
 // Built by scripts/sjb-signs-tailgate-style.py. Earlier Varsity/Canva versions stay in
 // src/assets/sjb-event-signs*/ and in Canva but are no longer shown.
 import manifest from "./sjb-event-signs-tailgate.json";

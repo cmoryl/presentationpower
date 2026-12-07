@@ -1,5 +1,5 @@
 """Bowl event signs in the Tailgate/Portón live-file look (Chris, 2026-12-07):
-supplied Bowl shield placed unchanged, Squada One caps (the face embedded in
+supplied Bowl shield placed unchanged, Barlow Condensed Bold Italic caps (the Bowl heading face; earlier Squada One from
 tailgate_start2.ai), English/Spanish, lettering outlined. Four looks per sign:
 dark / light ground, each with or without the footer frame (gold keyline + rule,
 official CBS mark, SANJUANBOWL.COM). Ticketera is not in the build, so it is omitted.
@@ -34,7 +34,7 @@ def line(L, cx, cy, s, cap_h, max_w):
     body, w = words(s); k = cap_h / CAP
     if w*k > max_w: k = max_w / w
     x, y, o = cx - w*k/2, cy + CAP*k/2, CAP*k*0.07
-    g = lambda dx, f: f"<g fill='{f}' transform='translate({x+dx},{y+dx}) skewX(-8) scale({k},{-k})'>{body}</g>"
+    g = lambda dx, f: f"<g fill='{f}' transform='translate({x+dx},{y+dx}) scale({k},{-k})'>{body}</g>"
     return g(o, L["shadow"]) + g(0, L["ink"])
 
 def arrow(L, cx, cy, w, left):

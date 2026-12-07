@@ -12,7 +12,7 @@ export function EventSigns() {
   return (
     <section id="event-signs" aria-labelledby="event-signs-heading" className="mt-12 scroll-mt-48 border-t border-border pt-6">
       <h2 id="event-signs-heading" className="text-2xl font-semibold">Event signs · Tailgate look · arches, wayfinding &amp; table wraps</h2>
-      <p className="mt-2 text-sm text-muted-foreground">All event signs now follow Chris’s Tailgate / Portón live file, in dark or light grounds, the official shield placed unchanged, white Squada One capitals, English and Spanish. Made in Element; lettering is outlined so it prints exactly. Not approved press masters; sizes marked “estimated” must be confirmed with the vendor.</p>
+      <p className="mt-2 text-sm text-muted-foreground">All event signs now follow Chris’s Tailgate / Portón live file, in dark or light grounds, the official shield placed unchanged, Bowl heading lettering (Barlow Condensed Bold Italic), English and Spanish. Made in Element; lettering is outlined so it prints exactly. Not approved press masters; sizes marked “estimated” must be confirmed with the vendor.</p>
       <article className="mt-6 border-b border-border pb-6">
         <div className="rounded-md bg-muted p-4"><img src={LIVE.png} alt={LIVE.title} loading="lazy" className="w-full" /></div>
         <h3 className="mt-3 text-lg font-semibold">{LIVE.title}</h3>
