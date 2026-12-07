@@ -354,4 +354,6 @@
 
 - [x] Bowl event signs: VIP entrance/Salida arches (est. 10×3 ft), 3×4 ft football wayfinding (sky/gold), table wraps
 - [ ] Table wrap exact dimensions (waiting on Chris)
+- [x] Table wraps: Chris's supplied files replace the generated looks — side face first, then the main front (2026-12-07); both saved unchanged with previews, same for every ground/footer option
+- [ ] Signed-in card appearance unverified: the requester has no matching account and temporary test-user creation returns HTTP 500. The registry serves Chris's file for all four look options (4 tests pass) and both files are served byte-identical to the upload.
 - [ ] LED on-field screen holding slides + sponsor recognition (waiting on LED size + run of show)

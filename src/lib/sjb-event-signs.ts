@@ -13,7 +13,7 @@ export const SJB_EVENT_SIGN_TITLES: Record<string, string> = {
   "football-wayfinding-sky": "Wayfinding sign · 3 × 4 ft · Logo only",
   "vip-entrance-arch": "VIP entrance arch · VIP Entrance / Entrada VIP",
   "vip-exit-arch": "VIP exit arch · Exit / Salida",
-  "table-wrap-main-front": "Table wrap · Main table front · Welcome / Bienvenidos",
+  "table-wrap-main-front": "Table wrap · Main table front (Chris’s updated file)",
   "table-wrap-side-cube": "Table wrap · Side table face · Welcome (Chris’s updated file)",
   "wayfinding-arrow-vip-entrance": "Wayfinding arrow · VIP Entrance / Entrada VIP",
   "wayfinding-arrow-exit": "Wayfinding arrow · Exit / Salida",
@@ -29,6 +29,9 @@ export const SJB_TAILGATE_LIVE_FILE = {
 
 export type SjbSignGround = "dark" | "light";
 
+/** Slugs where Chris's own supplied file replaces every generated look (2026-12-07). */
+const SUPPLIED_SIGNS = new Set(["table-wrap-main-front", "table-wrap-side-cube"]);
+
 export const SJB_EVENT_SIGNS = manifest.map((p) => ({
   ...p,
   title: SJB_EVENT_SIGN_TITLES[p.slug] ?? p.slug,
@@ -37,9 +40,9 @@ export const SJB_EVENT_SIGNS = manifest.map((p) => ({
   svg: url(p.slug, "svg"),
   /** Dark/light ground, with or without the footer frame (gold keyline, CBS mark, SANJUANBOWL.COM). */
   look: (ground: SjbSignGround, footer: boolean) => {
-    // Chris supplied the final side-table face (2026-12-07); it replaces every generated look.
-    if (p.slug === "table-wrap-side-cube") {
-      const v = "table-wrap-side-cube-supplied";
+    // Chris supplied the final table-wrap faces (2026-12-07); they replace every generated look.
+    if (SUPPLIED_SIGNS.has(p.slug)) {
+      const v = `${p.slug}-supplied`;
       return { file: v, png: url(v, "png"), pdf: url(v, "pdf"), svg: "", supplied: true };
     }
     const v = `${p.slug}--${ground}${footer ? "-footer" : ""}`;

@@ -1,0 +1,46 @@
+import { describe, expect, it } from "vitest";
+import { SJB_EVENT_SIGNS } from "./sjb-event-signs";
+
+const sign = (slug: string) => SJB_EVENT_SIGNS.find((s) => s.slug === slug);
+const LOOKS = [["dark", false], ["dark", true], ["light", false], ["light", true]] as const;
+
+describe("Chris's supplied table-wrap files", () => {
+  for (const slug of ["table-wrap-main-front", "table-wrap-side-cube"]) {
+    it(`${slug} serves Chris's file for every ground and footer option`, () => {
+      const s = sign(slug);
+      expect(s).toBeDefined();
+      const pdfs = new Set<string>();
+      const pngs = new Set<string>();
+      for (const [ground, footer] of LOOKS) {
+        const look = s!.look(ground, footer);
+        expect("supplied" in look && look.supplied).toBe(true);
+        expect(look.file).toBe(`${slug}-supplied`);
+        expect(look.pdf).toContain(`${slug}-supplied.pdf`);
+        expect(look.png).toContain(`${slug}-supplied.png`);
+        expect(look.svg).toBe("");
+        pdfs.add(look.pdf);
+        pngs.add(look.png);
+      }
+      // One file for all four looks: the ground/footer switches must not swap Chris's artwork.
+      expect(pdfs.size).toBe(1);
+      expect(pngs.size).toBe(1);
+    });
+  }
+
+  it("the main front wrap keeps the 72 × 30 in size of the file Chris supplied", () => {
+    const s = sign("table-wrap-main-front");
+    expect(s?.wIn).toBe(72);
+    expect(s?.hIn).toBe(30);
+    expect(s?.title).toBe("Table wrap · Main table front (Chris’s updated file)");
+  });
+
+  it("generated signs still change with the ground and footer options", () => {
+    const s = sign("vip-entrance-arch");
+    expect(s).toBeDefined();
+    const dark = s!.look("dark", false);
+    const lightFooter = s!.look("light", true);
+    expect("supplied" in dark && dark.supplied).toBe(false);
+    expect(dark.pdf).toContain("vip-entrance-arch--dark.pdf");
+    expect(lightFooter.pdf).toContain("vip-entrance-arch--light-footer.pdf");
+  });
+});
