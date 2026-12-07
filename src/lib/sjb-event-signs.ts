@@ -28,6 +28,15 @@ export const SJB_EVENT_SIGN_CANVA: Record<string, string> = {
 const canvaPngs = import.meta.glob<{ url: string }>("../assets/sjb-event-signs-canva/*.asset.json", { eager: true, import: "default" });
 const canvaPng = (slug: string) => canvaPngs[`../assets/sjb-event-signs-canva/${slug}.png.asset.json`]?.url;
 
+/** Bilingual arrow wayfinding signs, built in Canva only (2026-12-07); no Illustrator master yet.
+ *  Arrow direction is a placeholder — flip it in Canva for each placement. */
+const SJB_ARROW_SIGNS = [
+  { slug: "wayfinding-arrow-vip-entrance", wIn: 36, hIn: 48, workingSize: false, title: "Wayfinding arrow · Entrada VIP / VIP Entrance",
+    note: "Bowl logo, bilingual title and arrow; flip the arrow in Canva for each spot. Base not included.", canvaUrl: "https://www.canva.com/d/lKBewCT5DX4DkfX" },
+  { slug: "wayfinding-arrow-exit", wIn: 36, hIn: 48, workingSize: false, title: "Wayfinding arrow · Salida / Exit",
+    note: "Bowl logo, bilingual title and arrow; flip the arrow in Canva for each spot. Base not included.", canvaUrl: "https://www.canva.com/d/HDQXfub_E15xhRm" },
+];
+
 export const SJB_EVENT_SIGNS = manifest.filter((p) => p.slug !== "football-wayfinding-gold").map((p) => ({
   ...p,
   title: SJB_EVENT_SIGN_TITLES[p.slug] ?? p.slug,
@@ -35,4 +44,4 @@ export const SJB_EVENT_SIGNS = manifest.filter((p) => p.slug !== "football-wayfi
   pdf: url(p.slug, "pdf"),
   svg: url(p.slug, "svg"),
   canvaUrl: SJB_EVENT_SIGN_CANVA[p.slug] ?? "",
-}));
+})).concat(SJB_ARROW_SIGNS.map((a) => ({ ...a, png: canvaPng(a.slug) ?? "", pdf: "", svg: "" })));

@@ -14,9 +14,9 @@ export function EventSigns() {
             <h3 className="mt-3 text-lg font-semibold">{s.title}</h3>
             <p className="text-sm text-muted-foreground">{s.wIn} × {s.hIn} in{s.workingSize ? " · estimated size" : ""} — {s.note}</p>
             <div className="mt-3 flex flex-wrap gap-2">
-              <Button asChild size="sm"><a href={s.pdf} download={`${s.slug}.pdf`}><Download aria-hidden />Illustrator PDF</a></Button>
+              {s.pdf && <Button asChild size="sm"><a href={s.pdf} download={`${s.slug}.pdf`}><Download aria-hidden />Illustrator PDF</a></Button>}
               {s.canvaUrl && <Button asChild size="sm" variant="outline"><a href={s.canvaUrl} target="_blank" rel="noopener noreferrer"><ExternalLink aria-hidden />Open in Canva</a></Button>}
-              <Button asChild size="sm" variant="outline"><a href={s.svg} download={`${s.slug}.svg`}><Download aria-hidden />SVG</a></Button>
+              {s.svg && <Button asChild size="sm" variant="outline"><a href={s.svg} download={`${s.slug}.svg`}><Download aria-hidden />SVG</a></Button>}
               <Button asChild size="sm" variant="outline"><a href={s.png} download={`${s.slug}.png`}><Download aria-hidden />PNG preview</a></Button>
             </div>
           </article>
