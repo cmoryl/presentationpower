@@ -20,7 +20,7 @@ import {
   SJB_LOGO_EXTRA,
   type SjbLogoRule,
 } from "@/lib/sjb-logo-basics";
-import sheetPdf from "@/assets/sjb-logo-basics/sjb-logo-one-sheet.pdf.asset.json";
+import sheetPdf from "@/assets/sjb-logo-basics/sjb-logo-one-sheet-v2.pdf.asset.json";
 
 function Panel({ logo, index }: { logo: SjbLogoRule; index: number }) {
   const ground = SJB_LOGO_GROUNDS[logo.ground];
