@@ -28,9 +28,6 @@ export const SJB_EVENT_SIGN_CANVA: Record<string, string> = {
 const canvaPngs = import.meta.glob<{ url: string }>("../assets/sjb-event-signs-canva/*.asset.json", { eager: true, import: "default" });
 const canvaPng = (slug: string) => canvaPngs[`../assets/sjb-event-signs-canva/${slug}.png.asset.json`]?.url;
 
-/** LED on-field screen holding slides: working 1920×1080 until screen size is confirmed. */
-export const SJB_LED_HOLDING_CANVA = "https://www.canva.com/d/bqhHUKBS9T-YJhW";
-
 export const SJB_EVENT_SIGNS = manifest.map((p) => ({
   ...p,
   title: SJB_EVENT_SIGN_TITLES[p.slug] ?? p.slug,

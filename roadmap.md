@@ -354,4 +354,4 @@
 
 - [x] Bowl event signs: VIP entrance/Salida arches (est. 10×3 ft), 3×4 ft football wayfinding (sky/gold), table wraps
 - [ ] Table wrap exact dimensions (waiting on Chris)
-- [ ] LED on-field screen holding slides + sponsor recognition (working 1920×1080 Canva started; waiting on LED size + run of show)
+- [ ] LED on-field screen holding slides + sponsor recognition (waiting on LED size + run of show)
