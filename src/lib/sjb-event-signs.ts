@@ -18,8 +18,8 @@ export const SJB_EVENT_SIGN_TITLES: Record<string, string> = {
 export const SJB_EVENT_SIGN_CANVA: Record<string, string> = {
   "football-wayfinding-sky": "https://www.canva.com/d/GIvz2gh22OdQw2i",
   "football-wayfinding-gold": "https://www.canva.com/d/14UFYKC7o4iV4wl",
-  "vip-entrance-arch": "https://www.canva.com/d/0dqQDcjddfEf0pl",
-  "vip-exit-arch": "https://www.canva.com/d/VnxJow1UnzQcN5Y",
+  "vip-entrance-arch": "https://www.canva.com/d/CNgFJZvNw8RwEMx", // live Varsity header copy, centred,
+  "vip-exit-arch": "https://www.canva.com/d/z7IhAASoWHoCYmV", // live Varsity header copy, centred,
   "table-wrap-main-front": "https://www.canva.com/d/3D9Yp7N0edyBPhn",
   "table-wrap-side-cube": "https://www.canva.com/d/ZgMQnTsQ6KTfwwP",
 };
