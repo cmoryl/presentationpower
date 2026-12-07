@@ -27,11 +27,18 @@ export const SJB_TAILGATE_LIVE_FILE = {
   png: livePreview.url,
 };
 
+export type SjbSignGround = "dark" | "light";
+
 export const SJB_EVENT_SIGNS = manifest.map((p) => ({
   ...p,
   title: SJB_EVENT_SIGN_TITLES[p.slug] ?? p.slug,
   png: url(p.slug, "png"),
   pdf: url(p.slug, "pdf"),
   svg: url(p.slug, "svg"),
+  /** Dark/light ground, with or without the footer frame (gold keyline, CBS mark, SANJUANBOWL.COM). */
+  look: (ground: SjbSignGround, footer: boolean) => {
+    const v = `${p.slug}--${ground}${footer ? "-footer" : ""}`;
+    return { file: v, png: url(v, "png"), pdf: url(v, "pdf"), svg: url(v, "svg") };
+  },
   canvaUrl: "",
 }));
