@@ -24,10 +24,17 @@ export const SJB_EVENT_SIGN_CANVA: Record<string, string> = {
   "table-wrap-side-cube": "https://www.canva.com/d/ZgMQnTsQ6KTfwwP",
 };
 
+/** Approved Canva Varsity versions (Chris liked, 2026-12-07); metadata-stripped PNG exports. */
+const canvaPngs = import.meta.glob<{ url: string }>("../assets/sjb-event-signs-canva/*.asset.json", { eager: true, import: "default" });
+const canvaPng = (slug: string) => canvaPngs[`../assets/sjb-event-signs-canva/${slug}.png.asset.json`]?.url;
+
+/** LED on-field screen holding slides: working 1920×1080 until screen size is confirmed. */
+export const SJB_LED_HOLDING_CANVA = "https://www.canva.com/d/bqhHUKBS9T-YJhW";
+
 export const SJB_EVENT_SIGNS = manifest.map((p) => ({
   ...p,
   title: SJB_EVENT_SIGN_TITLES[p.slug] ?? p.slug,
-  png: url(p.slug, "png"),
+  png: canvaPng(p.slug) ?? url(p.slug, "png"),
   pdf: url(p.slug, "pdf"),
   svg: url(p.slug, "svg"),
   canvaUrl: SJB_EVENT_SIGN_CANVA[p.slug] ?? "",
