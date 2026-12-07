@@ -1,4 +1,4 @@
-// Exact current Canva credential pages; page 12 is the supplied terms sheet.
+// Exact current Canva credential pages; page 12 is the shared terms and access-key back.
 import page1 from "@/assets/sjb-badges/credential-dec07-clean-01.png.asset.json";
 import page2 from "@/assets/sjb-badges/credential-dec07-clean-02.png.asset.json";
 import page3 from "@/assets/sjb-badges/credential-dec07-clean-03.png.asset.json";
@@ -10,7 +10,7 @@ import page8 from "@/assets/sjb-badges/credential-dec07-clean-08.png.asset.json"
 import page9 from "@/assets/sjb-badges/credential-dec07-clean-09.png.asset.json";
 import page10 from "@/assets/sjb-badges/credential-dec07-clean-10.png.asset.json";
 import page11 from "@/assets/sjb-badges/credential-dec07-clean-11.png.asset.json";
-import page12 from "@/assets/sjb-badges/credential-dec04-12.png.asset.json";
+import page12 from "@/assets/sjb-badges/credential-dec07-clean-12.png.asset.json";
 
 export interface SjbCredentialBadge {
   page: number;
@@ -25,6 +25,8 @@ export interface SjbCredentialBadge {
 export const SJB_CREDENTIAL_CANVA_URL = "https://www.canva.com/design/DAHcmYsFK70/edit";
 export const SJB_CREDENTIAL_ACCESS_ZONE_IDS = ["F", "T", "C", "P", "B", "V", "S", "I"] as const;
 export const SJB_CREDENTIAL_INFLUENCER_ZONE = { id: "I", label: "Influencers", colour: "#0A9396" } as const;
+export const SJB_CREDENTIAL_SOCIAL_FILLED_ZONES = ["I"] as const;
+export const SJB_CREDENTIAL_INFLUENCER_FIELD_ACCESS = "field access - pre-game, post-game, halftime only" as const;
 
 export const SJB_CREDENTIAL_BADGES: SjbCredentialBadge[] = [
   { page: 1, label: "Staff", image: page1.url, download: "san-juan-bowl-credential-01.png", width: 1536, height: 2304, influencerZoneHighlighted: false },

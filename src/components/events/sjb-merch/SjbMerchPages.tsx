@@ -1,6 +1,6 @@
 import { Download, ExternalLink } from "lucide-react";
 import { Button } from "@/design-system/element";
-import { SJB_CREDENTIAL_BADGES, SJB_CREDENTIAL_CANVA_URL, SJB_CREDENTIAL_INFLUENCER_ZONE } from "@/lib/sjb-credential-badges";
+import { SJB_CREDENTIAL_BADGES, SJB_CREDENTIAL_CANVA_URL, SJB_CREDENTIAL_INFLUENCER_FIELD_ACCESS, SJB_CREDENTIAL_INFLUENCER_ZONE } from "@/lib/sjb-credential-badges";
 import { SjbShirtPhotos } from "./SjbShirtPhotos";
 import liveFront from "@/assets/sjb-badges/final-dec04.png.asset.json";
 import dlPng from "@/assets/sjb-badges/final-dec04.png.asset.json";
@@ -30,8 +30,8 @@ export function SjbBadgesPage() {
       </section>
       <section aria-labelledby="bowl-credentials" className="mt-12">
         <h2 id="bowl-credentials" className="text-xl font-semibold text-foreground">Credential badges</h2>
-        <p className="mt-2 text-sm text-muted-foreground">Eleven credential designs and the supplied credential terms sheet, exported directly from Canva. PNG downloads are artwork proofs, not vector print masters.</p>
-        <p className="mt-2 max-w-3xl text-sm text-muted-foreground"><strong>{SJB_CREDENTIAL_INFLUENCER_ZONE.id} = {SJB_CREDENTIAL_INFLUENCER_ZONE.label}.</strong> This zone appears on every credential and is highlighted in teal only on Social; it remains unhighlighted on every other role.</p>
+        <p className="mt-2 text-sm text-muted-foreground">Eleven credential designs and the shared credential terms back, exported directly from Canva. PNG downloads are artwork proofs, not vector print masters.</p>
+        <p className="mt-2 max-w-3xl text-sm text-muted-foreground"><strong>{SJB_CREDENTIAL_INFLUENCER_ZONE.id} = {SJB_CREDENTIAL_INFLUENCER_ZONE.label}.</strong> This zone appears on every credential. On Social, I is the only filled access-zone letter; on every other role it remains unhighlighted. The shared back says “{SJB_CREDENTIAL_INFLUENCER_FIELD_ACCESS}”.</p>
         <Button asChild variant="outline" size="sm" className="mt-3"><a href={SJB_CREDENTIAL_CANVA_URL} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Open credentials in Canva</a></Button>
         <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {SJB_CREDENTIAL_BADGES.map((badge) => (

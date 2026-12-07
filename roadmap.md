@@ -373,3 +373,8 @@
 ## Fresno State source logos (2026-12-07)
 - [x] Keep Chris's original fs.png as the primary Fresno State logo and list the 1920 × 1327 DOG.png plus DOG.ai vector master separately as alternate designer artwork; preserve pixels and left-facing orientation, with no separate school-approval claim.
 - [x] Re-verified primary and alternate previews and all three downloads on app and /share, including phone layout; all downloaded hashes match the registered originals and 17 focused tests pass.
+
+## Credential access correction (2026-12-07)
+- [x] Made I the only filled access-zone letter on Social; F and V are unfilled, and every other front remains unchanged.
+- [x] Updated the shared back's existing I key to exactly “field access - pre-game, post-game, halftime only”; refreshed metadata-clean previews/downloads and printer package v2 without changing the mandatory terms or other ten fronts.
+- [ ] Signed-in badge-gallery appearance remains unverified: the requester has no matching app account and temporary test-user creation returned HTTP 500. Canva thumbnails, full exports, all 12 printer pages, served bytes and focused tests were verified.

@@ -409,3 +409,6 @@ Source: `next-london-2026-design-audit-in-depth_v4.pdf`. Grades and blocking fig
 ## 2026-11-12 — Bowl carousel shields cropped inside their Canva frames
 - Shield image frames had been zoom-cropped, cutting the sun/base and crowding the top edge. Fix: `update_fill` with the same asset resets the crop; never use `resize_element` on images (it crops). Keep ≥44px top clearance on 1080-wide pages.
 - Canva caps daily exports; Set 4 story master DAHap9Nqgk8 is fixed in Canva but its downloaded pictures still need refreshing.
+
+## 2026-12-07 — Retry failed Canva export signatures before lowering quality
+- Two corrected credential PNG exports returned `SignatureDoesNotMatch`; a fresh combined export produced valid full-resolution URLs. Keep the master edit, retry the export, and never substitute a small thumbnail for the 1536 × 2304 proof.

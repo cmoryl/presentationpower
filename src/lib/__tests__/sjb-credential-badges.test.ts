@@ -4,6 +4,8 @@ import {
   SJB_CREDENTIAL_BADGES,
   SJB_CREDENTIAL_CANVA_URL,
   SJB_CREDENTIAL_INFLUENCER_ZONE,
+  SJB_CREDENTIAL_SOCIAL_FILLED_ZONES,
+  SJB_CREDENTIAL_INFLUENCER_FIELD_ACCESS,
 } from "../sjb-credential-badges";
 
 describe("Bowl credential artwork", () => {
@@ -31,8 +33,14 @@ describe("Bowl credential artwork", () => {
     expect(SJB_CREDENTIAL_BADGES.slice(0, 11)).toHaveLength(11);
   });
 
-  it("highlights the influencer zone only on the Social credential", () => {
+  it("makes I the only filled access-zone letter on Social", () => {
     expect(SJB_CREDENTIAL_BADGES.filter((badge) => badge.influencerZoneHighlighted).map((badge) => badge.label)).toEqual(["Social"]);
     expect(SJB_CREDENTIAL_BADGES.find((badge) => badge.label === "Social")?.page).toBe(11);
+    expect(SJB_CREDENTIAL_SOCIAL_FILLED_ZONES).toEqual(["I"]);
+  });
+
+  it("puts the exact Influencer field-access rule on the shared back", () => {
+    expect(SJB_CREDENTIAL_INFLUENCER_FIELD_ACCESS).toBe("field access - pre-game, post-game, halftime only");
+    expect(SJB_CREDENTIAL_BADGES[11]?.label).toBe("Credential terms");
   });
 });
