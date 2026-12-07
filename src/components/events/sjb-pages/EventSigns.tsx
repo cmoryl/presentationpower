@@ -20,10 +20,10 @@ export function EventSigns() {
         <div className="mt-3 flex flex-wrap gap-2"><Button asChild size="sm"><a href={LIVE.ai} download="tailgate_start2.ai"><Download aria-hidden />Illustrator live file (.ai)</a></Button></div>
       </article>
       <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2" role="group" aria-label="Sign look">
-        <div className="flex gap-2"><span className="self-center text-sm font-medium">Ground</span>{opt(ground === "dark", "Dark", () => setGround("dark"))}{opt(ground === "light", "Light", () => setGround("light"))}</div>
+        <div className="flex gap-2"><span className="self-center text-sm font-medium">Ground</span>{opt(ground === "dark", "Dark", () => setGround("dark"))}{opt(ground === "light", "Light", () => setGround("light"))}{opt(ground === "flag", "Feather flag", () => setGround("flag"))}</div>
         <div className="flex gap-2"><span className="self-center text-sm font-medium">Footer frame</span>{opt(!footer, "None", () => setFooter(false))}{opt(footer, "Gold frame + footer", () => setFooter(true))}</div>
       </div>
-      <p className="mt-2 text-sm text-muted-foreground">Lettering is slanted with a sky-blue drop shadow. The footer frame adds a gold keyline, the official CBS Sports Network mark and SANJUANBOWL.COM (Ticketera is not in the build yet). Dark ground uses the white-outline shield; light ground uses the full-colour shield.</p>
+      <p className="mt-2 text-sm text-muted-foreground">Lettering is slanted with a sky-blue drop shadow. The footer frame adds a gold keyline, the official CBS Sports Network mark and SANJUANBOWL.COM (Ticketera is not in the build yet). Dark ground uses the white-outline shield; light ground uses the full-colour shield. Feather flag carries the look of Chris’s feather flags (flag sky blue, white lettering, white and gold diagonal stripes over a navy corner) across the tailgate and VIP signs, with the full-colour shield.</p>
       <div className="mt-6 grid gap-6 sm:grid-cols-2">
         {SJB_EVENT_SIGNS.map((sign) => ({ ...sign, ...sign.look(ground, footer) })).map((s) => (
           <article key={s.slug} className="border-b border-border pb-6">

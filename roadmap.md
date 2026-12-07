@@ -378,3 +378,7 @@
 - [x] Made I the only filled access-zone letter on Social; F and V are unfilled, and every other front remains unchanged.
 - [x] Updated the shared back's existing I key to exactly “field access - pre-game, post-game, halftime only”; refreshed metadata-clean previews/downloads and printer package v2 without changing the mandatory terms or other ten fronts.
 - [ ] Signed-in badge-gallery appearance remains unverified: the requester has no matching app account and temporary test-user creation returned HTTP 500. Canva thumbnails, full exports, all 12 printer pages, served bytes and focused tests were verified.
+
+## Bowl signs · feather-flag look (2026-12-07)
+- [x] Feather flag ground option on tailgate/VIP arches and wayfinding (with and without footer); Chris's supplied table wraps unchanged.
+- [ ] Chris sign-off on the flag look for signs; signed-in page not browser-checked.

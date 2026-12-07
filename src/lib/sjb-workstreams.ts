@@ -134,7 +134,7 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     links: SJB_FEATHER_FLAGS.map((flag, index) => ({ label: `Flag ${index + 1} · Original PDF`, url: flag.pdf })),
     specs: ["Three supplied designs: gold/full badge, white/wave lettering, navy/wave lettering.", "Each supplied PDF page and Illustrator artboard measures 24.5 × 105.5 in (1764 × 7596 pt); this replaces the earlier generic 30 × 132 in template description."],
     direction: ["Latest supplied designer files are the baseline; original Illustrator and PDFs remain unchanged. Previews are raster renderings for inspection only."],
-    open: ["Confirm printer's exact die line, finished size, bleed, safe zone and pole sleeve; PDF page dimensions alone do not establish these.", "Designer sign-off and vendor print approval are not recorded; no live Canva link was supplied."],
+    open: ["Confirm printer's exact die line, finished size, bleed, safe zone and pole sleeve; PDF page dimensions alone do not establish these.", "Designer sign-off and vendor print approval are not recorded; no live Canva link was supplied.", "December 7: the flags' look (flag sky ground, white lettering, white + gold diagonal stripes over a navy corner) now carries into the tailgate and VIP event signs as the \"Feather flag\" option in Production → Event signs. Made in Element from flat colour blocks; the flags' wave/sun art is not copied. Chris's sign-off on that look is not recorded."],
   },
   {
     id: "lanyards", name: "Lanyards", tier: 2, status: "in progress", updated: "2026-11",

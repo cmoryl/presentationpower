@@ -27,7 +27,8 @@ export const SJB_TAILGATE_LIVE_FILE = {
   png: livePreview.url,
 };
 
-export type SjbSignGround = "dark" | "light";
+/** "flag" = the feather-flag look (Chris's Dec 4 flags): flag sky ground, full-colour shield, white lettering, white + gold diagonal stripes over a navy corner. */
+export type SjbSignGround = "dark" | "light" | "flag";
 
 /** Slugs where Chris's own supplied file replaces every generated look (2026-12-07). */
 const SUPPLIED_SIGNS = new Set(["table-wrap-main-front", "table-wrap-side-cube"]);

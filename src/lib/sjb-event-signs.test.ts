@@ -44,3 +44,20 @@ describe("Chris's supplied table-wrap files", () => {
     expect(lightFooter.pdf).toContain("vip-entrance-arch--light-footer.pdf");
   });
 });
+
+describe("Feather-flag look on tailgate and VIP signs", () => {
+  const generated = ["vip-entrance-arch", "vip-exit-arch", "football-wayfinding-sky", "wayfinding-arrow-vip-entrance", "wayfinding-arrow-exit"];
+  for (const slug of generated) {
+    it(`${slug} has flag files with and without the footer`, () => {
+      for (const footer of [false, true]) {
+        const look = sign(slug)!.look("flag", footer);
+        const v = `${slug}--flag${footer ? "-footer" : ""}`;
+        expect(look.png).toContain(`${v}.png`);
+        expect(look.pdf).toContain(`${v}.pdf`);
+      }
+    });
+  }
+  it("Chris's supplied table wraps stay unchanged under the flag look", () => {
+    expect(sign("table-wrap-main-front")!.look("flag", false).file).toBe("table-wrap-main-front-supplied");
+  });
+});
