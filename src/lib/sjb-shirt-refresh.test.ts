@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SJB_EVENT } from "./san-juan-bowl";
-import { SJB_MATCHUP_SHIRT_EXAMPLES, SJB_SHIRT_MATCHUP_ORDER, sjbCurrentShirtPicture, SJB_AUDITED_SHIRT_NAMES, sjbCurrentShirtStudio, sjbShirtIsCurrent } from "./sjb-shirt-refresh";
+import { SJB_MATCHUP_SHIRT_EXAMPLES, SJB_SHIRT_MATCHUP_ORDER, sjbCurrentShirtPicture, SJB_AUDITED_SHIRT_NAMES, sjbCurrentShirtStudio, sjbShirtIsCurrent, sjbShirtFitPicture } from "./sjb-shirt-refresh";
 
 describe("announced-team shirt examples", () => {
   it("keeps the supplied Fresno State logo on the left and South Alabama on the right", () => {
@@ -37,5 +37,16 @@ describe("announced-team shirt examples", () => {
     for (const example of SJB_MATCHUP_SHIRT_EXAMPLES) {
       expect(new Set([example.pair, example.studio, example.artwork]).size).toBe(3);
     }
+  });
+  it("provides distinct men, women and kids views for every tee version", () => {
+    for (const name of SJB_AUDITED_SHIRT_NAMES.filter((name) => !name.startsWith("distressed-jersey"))) {
+      const views = (["men", "women", "kids"] as const).map((fit) => sjbShirtFitPicture(name, "missing", fit));
+      expect(new Set(views).size).toBe(3);
+      expect(views.every((url) => url !== "missing")).toBe(true);
+      expect(sjbShirtFitPicture(name, "missing", "original")).toBe(sjbCurrentShirtPicture(name, "missing"));
+    }
+  });
+  it("keeps the replica jersey separate from unmeasured wearer adaptations", () => {
+    expect(sjbShirtFitPicture("distressed-jersey-navy-gold", "old", "kids")).toBe(sjbCurrentShirtPicture("distressed-jersey-navy-gold", "old"));
   });
 });

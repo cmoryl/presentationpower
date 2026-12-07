@@ -1,6 +1,9 @@
+## Wearer-specific shirt refinement
+- [x] Refined 38 current pictures, with 37 tee versions and three matchup colourways offering distinct men/women/kids close-ups; matching clean-plate studio sheets and artwork details preserve originals.
+- [x] Verified 266 metadata-clean assets, 18 focused checks and four print-fit checks; desktop/phone fit switches, enlargement and 124 displayed images pass without broken pictures, overflow or page errors. Physical sizing, fabric/ink compatibility and printer sign-off remain explicitly unverified.
 ## Complete Bowl shirt visual audit
-- [ ] Audit and replace every displayed shirt picture and studio companion with consistent current artwork/placement; remove stale monogram and conference examples, preserve originals.
-- [ ] Verify full gallery coverage, source-logo integrity, desktop/phone rendering and focused tests.
+- [x] Audited every displayed shirt group and replaced current pictures/studio companions with consistent artwork and wearer-scaled placement; stale monogram/conference examples remain retired, originals preserved.
+- [x] Full current gallery coverage, source-logo order, desktop/phone rendering and focused tests verified; supplied logo source files unchanged.
 ## Bowl announced-team shirt refresh
 - [x] Added three colourway matchup review comps with supplied home-left logos; removed pre-announcement jersey conference marks while preserving originals and live designer baseline.
 - [x] Corrected sixteen front/back sets and three distressed tee examples using measured wearer-specific studio placement. Twenty focused checks plus three Python fit tests pass; desktop/phone verified 103 loaded images, enlargement, no overflow or page errors. New pictures are metadata-clean; print approval remains unverified.

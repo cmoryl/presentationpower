@@ -5,8 +5,8 @@ from PIL import Image,ImageDraw,ImageFont
 ROOT=Path(__file__).resolve().parents[1];SRC=Path(sys.argv[1]);OUT=Path(sys.argv[2]);OUT.mkdir(parents=True,exist_ok=True)
 spec=importlib.util.spec_from_file_location('studio',ROOT/'scripts/sjb-shirt-studio.py');studio=importlib.util.module_from_spec(spec);spec.loader.exec_module(studio)
 facts=json.loads((SRC/'facts.json').read_text());FONT=str(ROOT/'public/fonts/Geist-Bold.ttf');ink=facts['ink']
-FRONT=[(320,255,155,155),(960,267,132,134),(1600,305,105,108)]
-BACK=[(320,840,215,218),(960,858,180,190),(1600,908,145,153)]
+FRONT=[(320,252,180,200),(960,269,148,173),(1600,303,126,143)]
+BACK=[(320,838,225,258),(960,858,182,220),(1600,903,154,187)]
 LEFT=studio.LEFT_CHEST
 retired=['design-05-black','design-08-charcoal','design-09-charcoal','design-10-charcoal']
 
@@ -25,47 +25,82 @@ def teams(light):
  text(a,facts['home'].upper(),230,255,46,c);text(a,facts['away'].upper(),770,255,46,c)
  text(a,facts['site'],500,355,40,c);return trim(a)
 def composite(key,light,with_teams=True):
- original=trim(artfile(key,light));a=Image.new('RGBA',(1000,1300));put(a,original,500,0,820,735)
- if with_teams:put(a,teams(light),500,810,970,410)
+ original=trim(artfile(key,light));a=Image.new('RGBA',(1000,1200));put(a,original,500,0,820,650)
+ if with_teams:put(a,teams(light),500,710,970,410)
  else:text(a,facts['site'],500,880,45,ink['navy' if light else 'white'])
  return trim(a)
 def crest_front(light):
- a=Image.new('RGBA',(1000,1160));put(a,artfile('colour-shield',light),500,0,720,600);put(a,teams(light),500,670,970,410);return trim(a)
+ a=Image.new('RGBA',(1000,1040));put(a,artfile('colour-shield',light),500,0,720,560);put(a,teams(light),500,610,970,410);return trim(a)
 def matchback(light):
  a=Image.new('RGBA',(1000,1400));c=ink['navy' if light else 'white'];text(a,'GAME DAY',500,0,118,c)
  put(a,artfile('colour-shield',light),500,170,520,420);put(a,teams(light),500,640,970,410)
  text(a,facts['date'].upper(),500,1130,55,c);text(a,facts['venue'].upper(),500,1230,44,c);return trim(a)
-def blank_flat(path,sidecount=2):
- im=cv2.imread(str(path));h,w=im.shape[:2];mask=np.zeros((h,w),np.uint8)
- if sidecount==2:
-  for x1,y1,x2,y2 in [(245,120,555,430),(1030,85,1360,460)]:mask[round(y1*h/800):round(y2*h/800),round(x1*w/1600):round(x2*w/1600)]=255
- else:mask[round(.15*h):round(.65*h),round(.28*w):round(.72*w)]=255
- for y in range(h):
-  xs=np.where(mask[y]>0)[0]
-  if not len(xs):continue
-  # Interpolate intact fabric across the erased print, never background pixels.
-  groups=np.split(xs,np.where(np.diff(xs)>1)[0]+1)
-  for g in groups:
-   l,r=int(g[0]),int(g[-1]);v0=np.median(im[y,max(0,l-12):l],axis=0);v1=np.median(im[y,r+1:min(w,r+13)],axis=0)
-   im[y,l:r+1]=np.linspace(v0,v1,r-l+1).astype('uint8')
- return Image.fromarray(cv2.cvtColor(im,cv2.COLOR_BGR2RGB))
+# Every crop and studio sheet comes from the SAME clean fabric plate.
+# Pixel envelopes are illustrative fits, not a vendor size chart or press dimensions.
+AUDIENCES=['men','women','kids']
+CROPS=[(170,185,470,620),(825,210,1095,620),(1480,265,1720,620)]
+BACK_CROPS=[(170,795,470,1230),(825,820,1095,1230),(1480,870,1720,1230)]
 def print_to(base,a,box):studio.print_ink(base,a,*studio.fit_print(a.width,a.height,box))
-def flat(source,fa,ba,left=False):
- b=blank_flat(source);w,h=b.size;sx=w/1600;sy=h/800
- for a,box in [(fa,(460 if left else 400,165 if left else 140,110 if left else 255,110 if left else 260)),(ba,(1200,120,330,370))]:
-  print_to(b,a,(round(box[0]*sx),round(box[1]*sy),round(box[2]*sx),round(box[3]*sy)))
- return b
-manifest={'pictures':{},'studios':{},'details':{},'retired':retired,'matchup':[]}; uploads=[]
+def clean_plate(colour,source=None):
+ basecolour=colour if colour in ['white','charcoal','black','navy'] else 'white'
+ sheet=Image.open(SRC/f'{basecolour}-models.jpg').convert('RGB')
+ if colour!=basecolour:
+  if source is None:raise ValueError('Colour sample source required')
+  original=np.asarray(Image.open(source).convert('RGB'))
+  h,w=original.shape[:2]
+  target=np.median(original[round(h*.64):round(h*.75),round(w*.19):round(w*.28)].reshape(-1,3),axis=0)
+  raw=np.asarray(sheet).astype(float)
+  brightness=raw.mean(axis=2)
+  # Hand-measured garment silhouettes, including shaded side panels and sleeves.
+  polygons=[[(270,187),(370,187),(448,218),(496,334),(454,356),(438,338),(445,564),(195,564),(202,338),(180,356),(138,334),(195,218)],
+   [(909,208),(1008,208),(1078,240),(1118,320),(1080,342),(1054,325),(1070,530),(850,530),(866,325),(840,342),(802,320),(840,240)],
+   [(1560,257),(1640,257),(1704,287),(1738,367),(1702,384),(1690,368),(1698,575),(1502,575),(1510,368),(1497,384),(1460,367),(1496,287)]]
+  backs=[[(267,796),(369,796),(445,830),(493,949),(454,968),(438,951),(445,1183),(195,1183),(202,951),(180,968),(138,949),(195,830)],
+   [(907,813),(1010,813),(1081,848),(1121,943),(1080,968),(1057,949),(1071,1186),(849,1186),(863,949),(838,968),(798,943),(839,848)],
+   [(1560,861),(1640,861),(1708,891),(1740,973),(1704,997),(1690,979),(1698,1190),(1502,1190),(1510,979),(1497,997),(1460,973),(1495,891)]]
+  mask=np.zeros(brightness.shape,dtype='uint8')
+  raw8=raw.astype('uint8')
+  for poly in polygons+backs:
+   seed=np.zeros(brightness.shape,dtype='uint8');cv2.fillPoly(seed,[np.array(poly,dtype='int32')],255)
+   broad=cv2.dilate(seed,np.ones((55,55),np.uint8))>0
+   core=cv2.erode(seed,np.ones((35,35),np.uint8))>0
+   neutral=raw.max(axis=2)-raw.min(axis=2)<48
+   gc=np.full(brightness.shape,cv2.GC_BGD,dtype='uint8')
+   gc[broad]=cv2.GC_PR_BGD
+   gc[broad&neutral&(brightness>145)]=cv2.GC_PR_FGD
+   gc[core&neutral&(brightness>180)]=cv2.GC_FGD
+   cv2.grabCut(raw8,gc,None,np.zeros((1,65)),np.zeros((1,65)),3,cv2.GC_INIT_WITH_MASK)
+   mask[(gc==cv2.GC_FGD)|(gc==cv2.GC_PR_FGD)]=255
+  alpha=cv2.GaussianBlur(mask,(3,3),0).astype(float)[:,:,None]/255
+  tinted=np.clip((brightness[:,:,None]/225)*target,0,255)
+  raw=raw*(1-alpha)+tinted*alpha
+  sheet=Image.fromarray(raw.astype('uint8'))
+ return sheet
+
+def render(colour,fa,ba,left=False,source=None):
+ sheet=clean_plate(colour,source)
+ for a,boxes in [(fa,LEFT if left else FRONT),(ba,BACK)]:
+  if a is not None:
+   for box in boxes:print_to(sheet,a,box)
+ return sheet
+
+def pair(sheet,audience,back=True):
+ i=AUDIENCES.index(audience);f=sheet.crop(CROPS[i]);b=sheet.crop(BACK_CROPS[i])
+ # Preserve native pixels, consistent crop width and garment-relative framing.
+ h=max(f.height,b.height);out=Image.new('RGB',(f.width+(b.width if back else 0),h),sheet.getpixel((0,0)))
+ out.paste(f,(0,0))
+ if back:out.paste(b,(f.width,0))
+ return out
+
+manifest={'pictures':{},'studios':{},'details':{},'retired':retired,'matchup':[],'wearers':{},'placement':{'front':FRONT,'back':BACK,'leftChest':LEFT}}; uploads=[]
 def save(a,name):
  p=OUT/name;a.save(p,quality=95) if name.endswith('.jpg') else a.save(p)
  pointer='src/assets/sjb-shirt-audit/'+name+'.asset.json';uploads.append({'file':str(p),'pointer':pointer});return pointer
 for colour in ['navy','white','charcoal']:
- light=colour=='white';fa=crest_front(light);ba=matchback(light);plate=Image.open(SRC/f'{colour}-models.jpg').convert('RGB')
- for a,boxes in [(fa,FRONT),(ba,BACK)]:
-  for box in boxes:print_to(plate,a,box)
- # Front/back flat on original true flat shirt blanks, not cropped model torsos.
- source=SRC/('set-men-white-colour-shield-front-blue-helmet-back.jpg' if light else 'set-men-navy-colour-shield-front-white-playbook-back.jpg' if colour=='navy' else 'set-men-charcoal-white-shield-front-stacked-flag-back.jpg')
- manifest['matchup'].append({'id':colour,'label':colour.title(),'pair':save(flat(source,fa,ba),f'matchup-{colour}-pair.jpg'),'studio':save(plate,f'matchup-{colour}-studio.jpg'),'artwork':save(ba,f'matchup-{colour}-art.png')})
+ light=colour=='white';fa=crest_front(light);ba=matchback(light)
+ plate=render(colour,fa,ba)
+ fits={audience:save(pair(plate,audience),f'matchup-{colour}-{audience}.jpg') for audience in AUDIENCES}
+ manifest['matchup'].append({'id':colour,'label':colour.title(),'pair':fits['men'],'wearers':fits,'studio':save(plate,f'matchup-{colour}-studio.jpg'),'artwork':save(ba,f'matchup-{colour}-art.png')})
 for p in sorted((ROOT/'src/assets/sjb-shirts').glob('*.asset.json')):
  name=p.name.removesuffix('.jpg.asset.json')
  if '-sjb-' in name or name in retired or not name.startswith(('set-','colour-','role-','design-','distressed-')):continue
@@ -86,13 +121,12 @@ for p in sorted((ROOT/'src/assets/sjb-shirts').glob('*.asset.json')):
   if role=='vip':fa=trim(artfile('colour-shield',False));ba=composite('distressed-colour',False,False);left=True
  elif name.startswith('design-'):
   parts=name.split('-');key={'01':'wordmark','02':'white-shield','03':'aqua-helmet','04':'blue-helmet','06':'white-playbook','07':'black-playbook','11':'distressed-colour','color':'colour-shield','dark':'colour-shield'}[parts[1]]
-  light=name.endswith('white');fa=composite(key,light);source=SRC/(name+'.jpg');b=blank_flat(source,1);w,h=b.size;print_to(b,fa,(w//2,round(h*.17),round(w*.42),round(h*.5)));manifest['pictures'][name]=save(b,name+'.jpg');manifest['details'][name]=[save(fa,name+'-front.png')];continue
- source=SRC/(name+'.jpg');b=flat(source,fa,ba,left);manifest['pictures'][name]=save(b,name+'.jpg');manifest['details'][name]=[save(fa,name+'-front.png'),save(ba,name+'-back.png')]
- if name.startswith('set-'):
-  plate=Image.open(SRC/f'{colour}-models.jpg').convert('RGB')
-  for box in LEFT if left else FRONT:print_to(plate,fa,box)
-  for box in BACK:print_to(plate,ba,box)
-  manifest['studios'][name]=save(plate,'studio-'+name+'.jpg')
+  light=name.endswith('white');colour=name.split('-')[-1];fa=composite(key,light);ba=None
+ source=SRC/(name+'.jpg');plate=render(colour,fa,ba,left,source)
+ manifest['pictures'][name]=save(pair(plate,audience,ba is not None),name+'.jpg')
+ manifest['wearers'][name]={who:save(pair(plate,who,ba is not None),name+'-'+who+'.jpg') for who in AUDIENCES}
+ manifest['details'][name]=[save(fa,name+'-front.png')]+([save(ba,name+'-back.png')] if ba is not None else [])
+ manifest['studios'][name]=save(plate,'studio-'+name+'.jpg')
 # Preserve cleaned jersey separate from all school identity marks.
 manifest['pictures']['distressed-jersey-navy-gold']=save(Image.open(SRC/'refreshed/jersey-no-conference-marks.jpg'),'jersey-no-conference-marks.jpg')
 (OUT/'manifest.json').write_text(json.dumps(manifest,indent=2));(OUT/'uploads.json').write_text(json.dumps(uploads));print('pictures',len(manifest['pictures']),'studios',len(manifest['studios']),'retired',len(manifest['retired']),'assets',len(uploads))

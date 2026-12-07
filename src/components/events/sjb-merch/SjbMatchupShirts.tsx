@@ -1,11 +1,12 @@
 import { SJB_EVENT } from "@/lib/san-juan-bowl";
-import { SJB_MATCHUP_SHIRT_EXAMPLES } from "@/lib/sjb-shirt-refresh";
+import { SJB_MATCHUP_SHIRT_EXAMPLES, type SjbShirtFit } from "@/lib/sjb-shirt-refresh";
 
 export interface SjbMatchupShirtsProps {
   className?: string;
+  fit?: SjbShirtFit;
 }
 
-export function SjbMatchupShirts({ className }: SjbMatchupShirtsProps) {
+export function SjbMatchupShirts({ className, fit = "original" }: SjbMatchupShirtsProps) {
   return (
     <section id="sjb-matchup-shirts" aria-labelledby="sjb-matchup-shirts-title" className={className}>
       <h2 id="sjb-matchup-shirts-title" className="text-xl font-semibold text-foreground">Matchup shirts · {SJB_EVENT.matchupLabel}</h2>
@@ -17,8 +18,8 @@ export function SjbMatchupShirts({ className }: SjbMatchupShirtsProps) {
             <h3 className="mb-3 text-sm font-medium text-foreground">{example.label} · Front and back</h3>
             <div className="grid items-start gap-4 lg:grid-cols-2">
               <figure>
-                <a href={example.pair} target="_blank" rel="noopener noreferrer" aria-label={`Enlarge ${example.label.toLowerCase()} matchup front and back`}>
-                  <img src={example.pair} alt={`${example.label} matchup shirt, front and back; Fresno State left, South Alabama right on each print`} width={900} height={460} className="w-full rounded-md bg-muted" />
+                <a href={fit === "original" ? example.pair : example.wearers[fit]} target="_blank" rel="noopener noreferrer" aria-label={`Enlarge ${example.label.toLowerCase()} matchup front and back`}>
+                  <img src={fit === "original" ? example.pair : example.wearers[fit]} alt={`${example.label} matchup shirt, ${fit === "original" ? "men" : fit} fit, front and back; Fresno State left, South Alabama right on each print`} className="aspect-[4/3] w-full rounded-md bg-muted object-contain" />
                 </a>
                 <figcaption className="mt-1 text-xs text-muted-foreground">Chest and upper-back placement · Review comp</figcaption>
               </figure>

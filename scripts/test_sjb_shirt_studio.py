@@ -1,4 +1,5 @@
 """Regression checks for wearer-scaled print fit, not visual certification."""
+import ast
 import importlib.util
 from pathlib import Path
 import unittest
@@ -8,6 +9,18 @@ studio = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(studio)
 
 class PrintFitTests(unittest.TestCase):
+    def test_refined_envelopes_scale_by_wearer_and_stay_above_hem(self):
+        tree=ast.parse(Path(__file__).with_name('sjb-shirt-audit.py').read_text())
+        boxes={n.targets[0].id:ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and isinstance(n.targets[0],ast.Name) and n.targets[0].id in ('FRONT','BACK')}
+        for name in ('FRONT','BACK'):
+            fits=[studio.fit_print(1000,1200,b) for b in boxes[name]]
+            self.assertGreater(fits[0][2],fits[1][2])
+            self.assertGreater(fits[1][2],fits[2][2])
+            for fit,box in zip(fits,boxes[name]):
+                self.assertLessEqual(fit[2],box[2])
+                self.assertLessEqual(fit[3],box[3])
+                self.assertLess(fit[1]+fit[3],610 if name=='FRONT' else 1200)
+
     def test_tall_back_art_stays_above_lower_torso(self):
         for box, lower_limit in zip(studio.BACKS, (1070, 1070, 1092)):
             cx, top, width, height = studio.fit_print(722, 749, box)
