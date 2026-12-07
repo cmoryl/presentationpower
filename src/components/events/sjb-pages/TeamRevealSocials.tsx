@@ -4,6 +4,7 @@ import { Button } from "@/design-system/element";
 import { SJB_EVENT } from "@/lib/san-juan-bowl";
 import { SJB_REVEAL_MATCHUP, SJB_REVEAL_STATUS, SJB_REVEAL_STATUS_ES } from "@/lib/sjb-social-reveal";
 import { SouthAlabamaBrandGuide } from "./SouthAlabamaBrandGuide";
+import { SJB_ONE_INK_NOTE, SJB_TEAM_LOGOS_1C } from "@/lib/sjb-team-logos-1c";
 
 type Lang = "en" | "es";
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -30,8 +31,16 @@ export function TeamRevealSocials() {
         <h3 className="mt-3 font-semibold">{team.name}</h3>
         <p className="text-sm text-muted-foreground">{team.conference} · {team === SJB_EVENT.home ? (es ? "Local · Izquierda" : "Home · Left") : (es ? "Visitante · Derecha" : "Away · Right")}</p>
         <Button asChild variant="outline" size="sm" className="mt-3"><a href={team.logo.url} download={team.logo.filename}><Download />{es ? "Descargar logo PNG" : "Download logo PNG"}</a></Button>
+        <p className="mt-4 text-xs font-semibold">{es ? "Versiones a una tinta" : "Single-colour versions"}</p>
+        <ul className="mt-2 grid grid-cols-3 gap-2">
+          {(["navy", "white", "black"] as const).map((ink) => { const l = SJB_TEAM_LOGOS_1C[team === SJB_EVENT.home ? "home" : "away"][ink]; return <li key={ink} className="min-w-0">
+            <a href={l.url} download={l.filename} className="block border border-border p-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring" style={{ background: ink === "white" ? "var(--color-foreground)" : "var(--color-muted)" }} aria-label={`${es ? "Descargar" : "Download"} ${team.name} ${ink} PNG`}>
+              <img src={l.url} alt="" loading="lazy" className="mx-auto aspect-square w-full object-contain" />
+            </a><span className="mt-1 block text-center text-xs capitalize">{ink}</span></li>; })}
+        </ul>
       </li>)}
     </ul>
+    <p className="mt-2 text-xs text-muted-foreground">{SJB_ONE_INK_NOTE}</p>
     <SouthAlabamaBrandGuide es={es} />
     <ul className="mt-6 grid gap-4 sm:grid-cols-2">
       {SJB_REVEAL_MATCHUP.map((p) => {
