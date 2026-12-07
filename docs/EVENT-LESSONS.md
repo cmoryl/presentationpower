@@ -1,5 +1,11 @@
 # Event lessons log
 
+### 2026-12-07 — Temporary Bowl exports need an explicit metadata-cleaning path
+**Context:** Eleven refreshed Bowl credential PNG exports staged outside `src/assets`.
+**What happened:** calling `sjb-strip-ai-metadata.py` with temporary file arguments did not clean them; its command-line loop only scans Bowl folders under `src/assets`. Export verification caught the remaining XMP/EXIF before the app switched to the new files.
+**Rule now:** for temporary exports, call the script's `any_file()` directly or place files in its scanned source tree; verify pixel identity, remaining metadata fields and served bytes before replacing live pointers.
+**Enforced by:** the December 7 credential export check: all eleven cleaned files retained identical pixels, only DPI metadata, and byte-identical hosted downloads.
+
 ### 2026-11-15 — A current event homepage can display another year's photographs
 **Context:** NeXus/Hackathon London and LegalNEXT 2026 web reference search.
 **What happened:** the Hackathon 2026 site uses stage photos visibly labelled Barcelona '25; NeXus uses an Athens-named photograph. Legalweek recap media are video covers rather than full photographs.

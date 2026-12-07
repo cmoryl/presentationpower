@@ -1,4 +1,13 @@
 # Event design decisions
+
+### 2026-12-07 — Bowl credentials retain full-size access-zone boxes
+**Area:** All eleven Bowl credential fronts with the added Influencers I zone.
+**Options tested:** shrink every 40 px zone box to 34 px and refit its image crop, or retain the original 40 px boxes and reduce the gaps to 2 px.
+**Chosen:** retain the original box size and centre the eight boxes at 25 + 42n px; reuse the existing editable lettering, with I unhighlighted everywhere except Social's teal #0A9396 box.
+**Why:** the shrunk-box draft cropped its border art and reduced letter clarity; narrower gaps fit all eight zones without changing the established zone artwork or type size.
+**Would change if:** another zone is added or the print vendor requires greater separation at the final physical badge size.
+**Applies to:** Bowl credential fronts only; the supplied terms page is unchanged.
+
 ### 2026-11-14 — Source-based stadium concept remains separate from BoothHUB
 **Area:** Interactive Bowl stadium/football preview.
 **Options considered:** replace the existing external model, use a generic football-stadium asset, or reconstruct the illustrated map with unchanged supplied field pixels.

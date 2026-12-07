@@ -44,7 +44,7 @@ const available: Record<string, SjbProductionVisual[]> = {
   "feather-flags": [...SJB_FEATHER_FLAGS],
   credentials: SJB_CREDENTIAL_BADGES.map((badge) => ({
     label: badge.label, image: badge.image, download: badge.download,
-    source: "Saved credential artwork · December 4 export", sourceUrl: SJB_CREDENTIAL_CANVA_URL,
+    source: "Saved credential artwork · December 7 export", sourceUrl: SJB_CREDENTIAL_CANVA_URL,
   })),
   "creator-zone": canvaVisuals(["DAHcnBwf_mM", "DAHcnGeNFN4"]),
   lanyards: SJB_LANYARD_FILES.preview ? [{

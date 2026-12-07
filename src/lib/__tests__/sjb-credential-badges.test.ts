@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { SJB_CREDENTIAL_BADGES, SJB_CREDENTIAL_CANVA_URL } from "../sjb-credential-badges";
+import {
+  SJB_CREDENTIAL_ACCESS_ZONE_IDS,
+  SJB_CREDENTIAL_BADGES,
+  SJB_CREDENTIAL_CANVA_URL,
+  SJB_CREDENTIAL_INFLUENCER_ZONE,
+} from "../sjb-credential-badges";
 
 describe("Bowl credential artwork", () => {
   it("preserves all eleven credential pages and the separate terms page in Canva order", () => {
@@ -18,5 +23,16 @@ describe("Bowl credential artwork", () => {
       expect(badge.download).toBe(`san-juan-bowl-credential-${String(badge.page).padStart(2, "0")}.png`);
     }
     expect(SJB_CREDENTIAL_CANVA_URL).toBe("https://www.canva.com/design/DAHcmYsFK70/edit");
+  });
+
+  it("adds the influencer I zone after the existing seven zones on every credential", () => {
+    expect(SJB_CREDENTIAL_ACCESS_ZONE_IDS).toEqual(["F", "T", "C", "P", "B", "V", "S", "I"]);
+    expect(SJB_CREDENTIAL_INFLUENCER_ZONE).toEqual({ id: "I", label: "Influencers", colour: "#0A9396" });
+    expect(SJB_CREDENTIAL_BADGES.slice(0, 11)).toHaveLength(11);
+  });
+
+  it("highlights the influencer zone only on the Social credential", () => {
+    expect(SJB_CREDENTIAL_BADGES.filter((badge) => badge.influencerZoneHighlighted).map((badge) => badge.label)).toEqual(["Social"]);
+    expect(SJB_CREDENTIAL_BADGES.find((badge) => badge.label === "Social")?.page).toBe(11);
   });
 });

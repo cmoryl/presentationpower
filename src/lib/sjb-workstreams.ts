@@ -36,13 +36,13 @@ const masterColours = ["navy", "gold", "sky"].map((id) => SJB_COLORS.find((colou
 
 export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
   {
-    id: "credentials", name: "Credentials", tier: 2, status: "live", updated: "2026-12-02",
+    id: "credentials", name: "Credentials", tier: 2, status: "live", updated: "2026-12-07",
     liveFile: { label: "SJB-Credential-Cards", url: "https://canva.link/tr0kxesukzrcnoa" },
     previews: SJB_CREDENTIAL_BADGES.map((badge) => ({ label: badge.label, url: badge.image })),
     links: [{ label: "Badges and credentials", url: "/events/san-juan-bowl/badges" }],
-    specs: ["13 pages, each 4 × 6 in: 10 proposal fronts, Creator/Influencer front, back with mandatory terms, F&B wristbands.", "Zone colours: Field #1B7A3E, Team Area #C8102E, Clubhouse #C2410C, Press Box #6A2C91, Broadcast #1257A8, VIP #FFD500, Service #4B5563."],
-    direction: ["One card per page, vector shapes and live editable type, no top holes.", "The Credential Guidelines text is mandatory on the back; wristband terms sit on the back with the access key."],
-    open: ["Creator/Influencer pass name, band colour (#0A9396) and zones are proposed, not signed off.", `The credential proposal's navy/yellow/cyan (#0C0F22 / #FFD500 / #00ADE8) differ slightly from the brand master (${masterColours}) — align to master.`],
+    specs: ["13 pages, each 4 × 6 in: 10 proposal fronts, Creator/Influencer front, back with mandatory terms, F&B wristbands.", "Zone colours: Field #1B7A3E, Team Area #C8102E, Clubhouse #C2410C, Press Box #6A2C91, Broadcast #1257A8, VIP #FFD500, Service #4B5563, Influencers #0A9396."],
+    direction: ["One card per page, vector shapes and live editable type, no top holes.", "Every credential front shows F/T/C/P/B/V/S/I; I means Influencers and is highlighted teal only on Social, remaining unhighlighted on every other role (Chris, December 7).", "The Credential Guidelines text is mandatory on the back; wristband terms sit on the back with the access key."],
+    open: ["Creator/Influencer pass name and band colour (#0A9396) remain proposed; the I zone and Social-only highlight follow Chris's December 7 direction.", `The credential proposal's navy/yellow/cyan (#0C0F22 / #FFD500 / #00ADE8) differ slightly from the brand master (${masterColours}) — align to master.`],
   },
   {
     id: "matchup-tee", name: "Matchup tee", tier: 3, status: "in progress", updated: SJB_SHIRT_REFRESH_DATE,

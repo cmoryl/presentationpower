@@ -318,6 +318,7 @@
 
 ## Current Bowl badges refresh
 - [x] Refreshed final badge PNG/JPG and all twelve credential pages (eleven badges plus terms), preserving cleaned Canva pixels. Desktop/mobile gallery, all fourteen served-file byte comparisons and three actual downloads verified; ten focused tests passed. Lanyards retained.
+- [x] Added the Influencers I zone to all eleven live Canva credential fronts, retaining the original zone size and highlighting I in teal #0A9396 only on Social; refreshed cleaned app previews/downloads while leaving the supplied terms page unchanged.
 
 ## SJB design-session sync
 - [x] Expression tiers and scoped guide rules updated; both venue-date SVGs retain DATE TBC (visible text and desc). No saved SVG generator found; original downloads, packs and PDF unchanged.
