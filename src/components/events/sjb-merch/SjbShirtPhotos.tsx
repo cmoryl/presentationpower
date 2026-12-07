@@ -1,4 +1,4 @@
-import { sjbCurrentShirtPicture } from "@/lib/sjb-shirt-refresh";
+import { sjbCurrentShirtPicture, sjbCurrentShirtStudio, sjbCurrentShirtDetails, sjbShirtIsCurrent } from "@/lib/sjb-shirt-refresh";
 import { SjbMatchupShirts } from "./SjbMatchupShirts";
 
 type Ptr = { url: string };
@@ -8,39 +8,23 @@ const items = Object.entries(all).map(([p, v]) => {
   return { name, url: sjbCurrentShirtPicture(name, v.url) };
 }).sort((a, b) => a.name.localeCompare(b.name))
   // Comps carrying the internal "SJB" monogram stay archived in the repo but are not shown — public copy never uses SJB.
-  .filter((item) => !/(^|-)sjb(-|$)/.test(item.name));
-const studioAssets = import.meta.glob<Ptr>("@/assets/sjb-shirt-studio/studio-*.asset.json", { eager: true, import: "default" });
-const studioBySet = new Map(Object.entries(studioAssets).map(([path, value]) => [
-  (path.split("/").pop() ?? path).replace(/^studio-/, "").replace(/\.jpg\.asset\.json$/, ""), value.url,
-]));
-const artworkAssets = import.meta.glob<Ptr>("@/assets/sjb-shirt-artwork/*.asset.json", { eager: true, import: "default" });
-const artworkByName = new Map(Object.entries(artworkAssets).map(([path, value]) => [
-  (path.split("/").pop() ?? path).replace(/\.png\.asset\.json$/, ""), value.url,
-]));
-
+  .filter((item) => sjbShirtIsCurrent(item.name));
 function ArtworkDetails({ name }: { name: string }) {
-  const [, , colour, ...parts] = name.split("-");
-  const [front, back] = parts.join("-").split("-front-");
-  const designs = [front?.replace(/-left-chest$/, ""), back?.replace(/-back$/, "")];
+  const designs = sjbCurrentShirtDetails(name);
   return (
-    <div className="mt-4 grid gap-4 sm:grid-cols-2">
-      {designs.map((design, index) => {
-        if (!design) return null;
-        const key = design === "colour-shield" ? `colour-shield-${colour === "white" ? "light" : "dark"}` : design;
-        const url = artworkByName.get(key);
-        if (!url) return null;
-        const light = ["black-playbook", "navy-shield", "colour-shield-light"].includes(key);
-        const side = index === 0 ? "Front" : "Back";
-        return (
-          <figure key={side}>
-            <a href={url} target="_blank" rel="noreferrer" aria-label={`Open ${side.toLowerCase()} design detail — ${design.replace(/-/g, " ")}`} className={`flex h-80 items-center justify-center rounded-md p-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${light ? "bg-muted" : "bg-foreground"}`}>
-              <img src={url} alt={`${side} design detail — ${design.replace(/-/g, " ")}`} loading="lazy" className="h-full w-full object-contain" />
+    <details className="mt-4">
+      <summary className="cursor-pointer text-sm font-medium text-foreground">Current front and back artwork</summary>
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        {designs.map((url, index) => (
+          <figure key={url}>
+            <a href={url} target="_blank" rel="noopener noreferrer" className="flex h-80 items-center justify-center rounded-md bg-muted p-6">
+              <img src={url} alt={`${index === 0 ? "Front" : "Back"} current review artwork`} loading="lazy" className="h-full w-full object-contain" />
             </a>
-            <figcaption className="mt-1 text-xs text-muted-foreground">{side} design · Original artwork</figcaption>
+            <figcaption className="mt-1 text-xs text-muted-foreground">{index === 0 ? "Front" : "Back"} · Current review artwork, not print master</figcaption>
           </figure>
-        );
-      })}
-    </div>
+        ))}
+      </div>
+    </details>
   );
 }
 const label = (n: string) =>
@@ -88,17 +72,17 @@ export function SjbShirtPhotos() {
       )}
       <section aria-labelledby="sjb-front-back">
         <h2 id="sjb-front-back" className="text-xl font-semibold text-foreground">Front and back sets — men, women and kids</h2>
-        <p className="text-sm text-muted-foreground">Fronts mix the full-colour shield, the distressed colour shield, the white shield and the wordmark, at centre chest or left chest; the larger designs go on the back.</p>
+        <p className="text-sm text-muted-foreground">Current fan comps pair the supplied front artwork with the announced teams on the back. Chest prints and larger upper-back prints are scaled separately; studio views show the same current artwork.</p>
         <div className="mt-4 space-y-8">
           {sets.map((set) => {
-            const studio = studioBySet.get(set.name);
+            const studio = sjbCurrentShirtStudio(set.name);
             return (
               <section key={set.name} aria-label={label(set.name)} className="border-b border-border pb-8">
                 <h3 className="mb-3 text-sm font-medium capitalize text-foreground">{label(set.name)}</h3>
                 <div className="grid items-start gap-4 lg:grid-cols-2">
                   <figure>
                     <a href={set.url} target="_blank" rel="noreferrer"><img src={set.url} alt={`${label(set.name)} — flat front and back`} loading="lazy" className="w-full rounded-md bg-muted" /></a>
-                    <figcaption className="mt-1 text-xs text-muted-foreground">Front and back · Corrected placement comp</figcaption>
+                    <figcaption className="mt-1 text-xs text-muted-foreground">Front and back · Updated matchup review comp</figcaption>
                   </figure>
                   {studio && <figure>
                     <a href={studio} target="_blank" rel="noreferrer"><img src={studio} alt={`${label(set.name)} — man, woman and child; fronts above, backs below`} loading="lazy" width={1920} height={1280} className="w-full rounded-md bg-muted" /></a>
@@ -113,7 +97,7 @@ export function SjbShirtPhotos() {
       </section>
       <section aria-labelledby="sjb-colours">
         <h2 id="sjb-colours" className="text-xl font-semibold text-foreground">More shirt colours — royal blue, gold, heather grey, sky blue</h2>
-        <p className="text-sm text-muted-foreground">Light shirts carry the full-colour or one-colour navy shield; dark shirts carry the white-outline colour shield.</p>
+        <p className="text-sm text-muted-foreground">All eight colour examples now carry the current matchup on the back. Light shirts use dark supporting lettering; dark shirts use white supporting lettering.</p>
         <Grid list={colours} cols="md:grid-cols-2" />
       </section>
       <section aria-labelledby="sjb-distressed">
@@ -123,11 +107,11 @@ export function SjbShirtPhotos() {
       </section>
       <section aria-labelledby="sjb-role-tees">
         <h2 id="sjb-role-tees" className="text-xl font-semibold text-foreground">Basic team shirts — staff, volunteer, crew, media, VIP</h2>
-        <p className="text-sm text-muted-foreground">Small one-colour shield on the left chest; role word and SANJUANBOWL.COM on the back; Media carries MEDIA on the chest, and VIP carries the colour shield front with the distressed shield on the back.</p>
+        <p className="text-sm text-muted-foreground">Updated staff, volunteer, crew, media and VIP placement. Operational shirts retain clear role lettering rather than fan matchup artwork.</p>
         <Grid list={roles} cols="md:grid-cols-2" />
       </section>
       <section aria-labelledby="sjb-flat-fronts">
-        <h2 id="sjb-flat-fronts" className="text-xl font-semibold text-foreground">Every design on a shirt front</h2>
+        <h2 id="sjb-flat-fronts" className="text-xl font-semibold text-foreground">Current fan artwork · Shirt fronts</h2>
         <Grid list={flats} cols="sm:grid-cols-3 lg:grid-cols-5" />
       </section>
     </div>

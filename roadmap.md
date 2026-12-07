@@ -1,3 +1,6 @@
+## Complete Bowl shirt visual audit
+- [ ] Audit and replace every displayed shirt picture and studio companion with consistent current artwork/placement; remove stale monogram and conference examples, preserve originals.
+- [ ] Verify full gallery coverage, source-logo integrity, desktop/phone rendering and focused tests.
 ## Bowl announced-team shirt refresh
 - [x] Added three colourway matchup review comps with supplied home-left logos; removed pre-announcement jersey conference marks while preserving originals and live designer baseline.
 - [x] Corrected sixteen front/back sets and three distressed tee examples using measured wearer-specific studio placement. Twenty focused checks plus three Python fit tests pass; desktop/phone verified 103 loaded images, enlargement, no overflow or page errors. New pictures are metadata-clean; print approval remains unverified.

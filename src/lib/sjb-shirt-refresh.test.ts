@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SJB_EVENT } from "./san-juan-bowl";
-import { SJB_MATCHUP_SHIRT_EXAMPLES, SJB_SHIRT_MATCHUP_ORDER, sjbCurrentShirtPicture } from "./sjb-shirt-refresh";
+import { SJB_MATCHUP_SHIRT_EXAMPLES, SJB_SHIRT_MATCHUP_ORDER, sjbCurrentShirtPicture, SJB_AUDITED_SHIRT_NAMES, sjbCurrentShirtStudio, sjbShirtIsCurrent } from "./sjb-shirt-refresh";
 
 describe("announced-team shirt examples", () => {
   it("keeps the supplied Fresno State logo on the left and South Alabama on the right", () => {
@@ -18,8 +18,18 @@ describe("announced-team shirt examples", () => {
   });
 
   it("uses placement-corrected front/back sets while leaving unrelated originals alone", () => {
-    expect(sjbCurrentShirtPicture("set-men-white-navy-shield-left-chest-front-black-playbook-back", "old-flat")).toContain("placement-set-men-white");
-    expect(sjbCurrentShirtPicture("role-staff-navy", "unchanged-staff")).toBe("unchanged-staff");
+    expect(sjbCurrentShirtPicture("set-men-white-navy-shield-left-chest-front-black-playbook-back", "old-flat")).toContain("set-men-white");
+    expect(sjbCurrentShirtPicture("role-staff-navy", "unchanged-staff")).not.toBe("unchanged-staff");
+  });
+
+  it("covers every current group and retires stale monogram artwork", () => {
+    expect(SJB_AUDITED_SHIRT_NAMES).toHaveLength(38);
+    for (const name of SJB_AUDITED_SHIRT_NAMES) {
+      expect(sjbCurrentShirtPicture(name, "old")).not.toBe("old");
+      if (name.startsWith("set-")) expect(sjbCurrentShirtStudio(name)).toContain("studio-set-");
+    }
+    expect(sjbShirtIsCurrent("design-09-charcoal")).toBe(false);
+    expect(sjbShirtIsCurrent("set-kids-black-wordmark-front-stacked-flag-back")).toBe(false);
   });
 
   it("keeps all three colourways separate from the production master", () => {
