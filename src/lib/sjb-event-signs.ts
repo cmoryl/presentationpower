@@ -18,7 +18,7 @@ export const SJB_EVENT_SIGN_TITLES: Record<string, string> = {
 export const SJB_EVENT_SIGN_CANVA: Record<string, string> = {
   "football-wayfinding-sky": "https://www.canva.com/d/DTeRRHxDgWz4eBt",
   "football-wayfinding-gold": "https://www.canva.com/d/DTeRRHxDgWz4eBt",
-  "vip-entrance-arch": "https://www.canva.com/d/qnmCtSJHN_x6Ne1", // live Varsity header copy, centred,
+  "vip-entrance-arch": "https://www.canva.com/d/qnmCtSJHN_x6Ne1", // varsity lettering, no dates
   "vip-exit-arch": "https://www.canva.com/d/z7IhAASoWHoCYmV", // live Varsity header copy, centred,
   "table-wrap-main-front": "https://www.canva.com/d/QR5pu1RpZHLOs-z",
   "table-wrap-side-cube": "https://www.canva.com/d/q_iSDgbzgSQTLag",
