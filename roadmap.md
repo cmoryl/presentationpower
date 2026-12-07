@@ -1,3 +1,6 @@
+## Bowl announced-team shirt refresh
+- [x] Added three colourway matchup review comps with supplied home-left logos; removed pre-announcement jersey conference marks while preserving originals and live designer baseline.
+- [x] Corrected sixteen front/back sets and three distressed tee examples using measured wearer-specific studio placement. Twenty focused checks plus three Python fit tests pass; desktop/phone verified 103 loaded images, enlargement, no overflow or page errors. New pictures are metadata-clean; print approval remains unverified.
 ## Outdated Bowl team-announcement ads
 - [x] Retire 60 outdated calendar singles and their sequence links, five unnamed-team Feed options and nine speculative projections; preserve original files and dated planning records.
 - [x] Thirty-six related checks pass; desktop/phone event and share galleries retain current matchup styles, four relevant Feed options and all twelve ticket-reminder variants, with retired artwork absent and no overflow.

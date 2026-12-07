@@ -1,6 +1,12 @@
+import { sjbCurrentShirtPicture } from "@/lib/sjb-shirt-refresh";
+import { SjbMatchupShirts } from "./SjbMatchupShirts";
+
 type Ptr = { url: string };
 const all = import.meta.glob<Ptr>("@/assets/sjb-shirts/*.asset.json", { eager: true, import: "default" });
-const items = Object.entries(all).map(([p, v]) => ({ name: (p.split("/").pop() ?? p).replace(/\.jpg\.asset\.json$/, ""), url: v.url })).sort((a, b) => a.name.localeCompare(b.name))
+const items = Object.entries(all).map(([p, v]) => {
+  const name = (p.split("/").pop() ?? p).replace(/\.jpg\.asset\.json$/, "");
+  return { name, url: sjbCurrentShirtPicture(name, v.url) };
+}).sort((a, b) => a.name.localeCompare(b.name))
   // Comps carrying the internal "SJB" monogram stay archived in the repo but are not shown — public copy never uses SJB.
   .filter((item) => !/(^|-)sjb(-|$)/.test(item.name));
 const studioAssets = import.meta.glob<Ptr>("@/assets/sjb-shirt-studio/studio-*.asset.json", { eager: true, import: "default" });
@@ -72,6 +78,7 @@ export function SjbShirtPhotos() {
   const flats = items.filter((i) => i.name.startsWith("design-"));
   return (
     <div className="mt-8 space-y-12">
+      <SjbMatchupShirts />
       {SHOW_PEOPLE && (
         <section aria-labelledby="sjb-on-people">
           <h2 id="sjb-on-people" className="text-xl font-semibold text-foreground">Worn at the game</h2>
@@ -91,7 +98,7 @@ export function SjbShirtPhotos() {
                 <div className="grid items-start gap-4 lg:grid-cols-2">
                   <figure>
                     <a href={set.url} target="_blank" rel="noreferrer"><img src={set.url} alt={`${label(set.name)} — flat front and back`} loading="lazy" className="w-full rounded-md bg-muted" /></a>
-                    <figcaption className="mt-1 text-xs text-muted-foreground">Front and back artwork</figcaption>
+                    <figcaption className="mt-1 text-xs text-muted-foreground">Front and back · Corrected placement comp</figcaption>
                   </figure>
                   {studio && <figure>
                     <a href={studio} target="_blank" rel="noreferrer"><img src={studio} alt={`${label(set.name)} — man, woman and child; fronts above, backs below`} loading="lazy" width={1920} height={1280} className="w-full rounded-md bg-muted" /></a>
@@ -111,7 +118,7 @@ export function SjbShirtPhotos() {
       </section>
       <section aria-labelledby="sjb-distressed">
         <h2 id="sjb-distressed" className="text-xl font-semibold text-foreground">Distressed full-colour logo — football jersey and tees</h2>
-        <p className="text-sm text-muted-foreground">Page 11 of the Canva shirt file, unchanged. Puerto Rico–style replica game jersey in Bowl Navy, Banner Gold and Caribbean Sky (striped sleeves, gold collar, lone-star sleeve flag) with the Bowl patch on the chest, large raised number 26, SAN JUAN nameplate and conference sleeve marks from the pre-announcement file (the matchup is now Fresno State vs. South Alabama) (example number and name, not an issued jersey), plus men's, women's and kids' tees.</p>
+        <p className="text-sm text-muted-foreground">Review examples using the supplied distressed artwork. The replica jersey’s old conference sleeve marks have been removed; number 26 and SAN JUAN are examples, not an issued jersey. Men’s, women’s and kids’ tees use centred chest and upper-back placement. Original Canva artwork remains unchanged.</p>
         <Grid list={distressed} cols="md:grid-cols-2" />
       </section>
       <section aria-labelledby="sjb-role-tees">

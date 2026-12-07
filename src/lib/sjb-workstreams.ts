@@ -6,6 +6,7 @@ import { SJB_EL_GRAN_COMBO_CANVA } from "./sjb-el-gran-combo";
 import { SJB_FEATHER_FLAGS, SJB_FEATHER_FLAG_ILLUSTRATOR } from "./sjb-feather-flags";
 import { SJB_BUS_WINDOW_SETS, SJB_BUS_WINDOW_PACKAGE } from "./sjb-bus-windows";
 import { SJB_SCREEN_LOOPS } from "./sjb-screen-loops";
+import { SJB_MATCHUP_SHIRT_EXAMPLES, SJB_SHIRT_REFRESH_DATE } from "./sjb-shirt-refresh";
 import { SJB_VARSITY_ANIM_NOTE, SJB_VARSITY_CANVA_MASTER_WHITE, SJB_VARSITY_CANVA_MASTER_WHITE_ES, SJB_VARSITY_CANVA_MASTER, SJB_VARSITY_TEMPLATES } from "./sjb-social-varsity";
 import giftPrintEn from "@/assets/sjb-gift-certificate/SJB-Gift-Certificate-EN-Print-2up.pdf.asset.json";
 import giftPrintEs from "@/assets/sjb-gift-certificate/SJB-Gift-Certificate-ES-Print-2up.pdf.asset.json";
@@ -43,11 +44,12 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     open: ["Creator/Influencer pass name, band colour (#0A9396) and zones are proposed, not signed off.", `The credential proposal's navy/yellow/cyan (#0C0F22 / #FFD500 / #00ADE8) differ slightly from the brand master (${masterColours}) — align to master.`],
   },
   {
-    id: "matchup-tee", name: "Matchup tee", tier: 3, status: "live", updated: "2026-12-04",
+    id: "matchup-tee", name: "Matchup tee", tier: 3, status: "in progress", updated: SJB_SHIRT_REFRESH_DATE,
     liveFile: { label: "Dropbox · SJB/Matchup Tees/CM_V1/SJB-Matchup-Tee-LIVE.ai (designer's file; baseline)" },
-    specs: ["Three artboards, 12 × 10.8 in: white, navy, and a white alternate with palms."],
-    direction: ["For print at every stage; full crest as centrepiece with restyled SAN JUAN BOWL lettering, helmets either side, curved PUERTO RICO in the logo lettering style, date/venue line, yellow matchup ribbon; sun, where used, in the logo's sun style."],
-    open: ["Helmets and team names are stand-ins until the matchup is announced."],
+    links: [{ label: "Updated matchup shirt review comps", url: "/events/san-juan-bowl/tshirts#sjb-matchup-shirts" }],
+    specs: ["Designer baseline: three artboards, 12 × 10.8 in: white, navy, and a white alternate with palms.", "Separate review comps: navy, white and charcoal; supplied team logos placed unchanged, home left; sixteen front/back placement examples and three distressed tee examples refreshed; replica jersey conference sleeve marks removed. Not print masters."],
+    direction: ["For print at every stage; full crest as centrepiece with restyled SAN JUAN BOWL lettering, helmets either side, curved PUERTO RICO in the logo lettering style, date/venue line, yellow matchup ribbon; sun, where used, in the logo's sun style.", `${SJB_EVENT.home.name} is always left and ${SJB_EVENT.away.name} right. Review comps use only Chris’s supplied logos and wearer-scaled chest/upper-back positions; they do not replace the live designer baseline.`],
+    open: ["Designer live file and its helmet stand-ins still need the announced matchup update and final sign-off. School approval is not separately recorded.", `Review examples are on the T-shirts page (${SJB_MATCHUP_SHIRT_EXAMPLES.length} colourways); production-master preview to follow.`],
   },
   {
     id: "main-stage", name: "Main stage", tier: 2, status: "in progress", updated: "2026-12-03",
