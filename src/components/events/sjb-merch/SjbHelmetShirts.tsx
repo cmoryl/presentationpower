@@ -1,6 +1,7 @@
 import { SJB_EVENT } from "@/lib/san-juan-bowl";
 import { SJB_HELMET_SHIRT_REVIEWS } from "@/lib/sjb-shirt-helmet-reviews";
 import type { SjbShirtFit } from "@/lib/sjb-shirt-refresh";
+import vintageComp from "@/assets/sjb-shirt-vintage/supplied-vintage.png.asset.json";
 
 export interface SjbHelmetShirtsProps { fit: SjbShirtFit; }
 
@@ -10,6 +11,14 @@ export function SjbHelmetShirts({ fit }: SjbHelmetShirtsProps) {
       <h2 id="sjb-helmet-shirts-title" className="text-xl font-semibold text-foreground">Helmet campaign · More in this style</h2>
       <p className="mt-2 max-w-3xl text-sm text-muted-foreground">Four review treatments using Chris’s supplied campaign lettering, fortress and palms, with {SJB_EVENT.home.name} left and {SJB_EVENT.away.name} right. Original supplied team marks are integrated into illustrative helmet shells.</p>
       <p className="mt-1 max-w-3xl text-xs text-muted-foreground">Tier 3 · Review studies, not approved helmet specifications, photographed garments or print masters. Designer and printer sign-off remain pending; the live designer file is unchanged.</p>
+      <figure id="sjb-vintage-shirt-comp" className="mt-6 border-b border-border pb-6">
+        <h3 className="mb-3 text-lg font-semibold text-foreground">Vintage football · Supplied comp</h3>
+        <p className="mb-4 max-w-3xl text-sm text-muted-foreground">Reference only · Original artwork preserved unchanged. This comp has the teams reversed: the next designer revision must put {SJB_EVENT.home.name} on the left and {SJB_EVENT.away.name} on the right. The distressed helmet logos are part of the supplied picture, not substitutes for the approved source PNGs.</p>
+        <a href={vintageComp.url} target="_blank" rel="noopener noreferrer" aria-label="Enlarge supplied vintage football comp" className="flex max-w-2xl items-center justify-center rounded-md bg-foreground p-5">
+          <img src={vintageComp.url} alt="Supplied distressed vintage football shirt comp, preserved with its original reversed team order" width={1199} height={1312} className="max-h-[640px] w-full object-contain" />
+        </a>
+        <figcaption className="mt-3 text-xs text-muted-foreground">Tier 3 · Supplied design reference, not a print master. Website line, team order, garment placement and printer sign-off remain pending.</figcaption>
+      </figure>
       <div className="mt-6 grid gap-8 lg:grid-cols-2">
         {SJB_HELMET_SHIRT_REVIEWS.map((example) => {
           const picture = example.wearers[fit === "original" ? "men" : fit];

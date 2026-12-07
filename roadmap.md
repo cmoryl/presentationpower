@@ -1,3 +1,6 @@
+## Supplied vintage football comp
+- [x] Preserve supplied transparent PNG unchanged and add an enlarged reference on T-shirts and the matchup production entry; flag reversed teams, missing website line and pending print sign-off without replacing the live design.
+- [x] Served PNG matches the supplied bytes; desktop/phone image loading, enlargement and no overflow/errors verified. Thirteen related tests pass; team-order correction remains for the designer’s next revision.
 ## Helmet campaign shirt review studies
 - [x] Add four reference-led helmet campaign treatments, preserve supplied campaign lettering and exact team marks, and provide men/women/kids fit views without replacing current shirts or the designer baseline.
 - [x] Twenty focused shirt/register checks and four print-fit checks pass; desktop/phone fit switching, artwork enlargement, all four reviews and no overflow verified. Twenty uploaded images are metadata-clean; designer and physical print sign-off remain pending.
