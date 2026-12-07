@@ -1,0 +1,51 @@
+[
+  {
+    "slug": "vip-entrance-arch",
+    "wIn": 120,
+    "hIn": 36,
+    "workingSize": true,
+    "note": "Tailgate look. Estimated 10 \u00d7 3 ft (common truss-arch banner); confirm with the rental vendor."
+  },
+  {
+    "slug": "vip-exit-arch",
+    "wIn": 120,
+    "hIn": 36,
+    "workingSize": true,
+    "note": "Tailgate look. Estimated 10 \u00d7 3 ft; confirm with the rental vendor."
+  },
+  {
+    "slug": "table-wrap-main-front",
+    "wIn": 72,
+    "hIn": 30,
+    "workingSize": true,
+    "note": "Tailgate look. Working size until table measurements arrive."
+  },
+  {
+    "slug": "table-wrap-side-cube",
+    "wIn": 30,
+    "hIn": 30,
+    "workingSize": true,
+    "note": "Tailgate look. Working size until table measurements arrive."
+  },
+  {
+    "slug": "football-wayfinding-sky",
+    "wIn": 36,
+    "hIn": 48,
+    "workingSize": false,
+    "note": "Tailgate look, logo only. Base not included."
+  },
+  {
+    "slug": "wayfinding-arrow-vip-entrance",
+    "wIn": 36,
+    "hIn": 48,
+    "workingSize": false,
+    "note": "Tailgate look; mirror the arrow per placement. Base not included."
+  },
+  {
+    "slug": "wayfinding-arrow-exit",
+    "wIn": 36,
+    "hIn": 48,
+    "workingSize": false,
+    "note": "Tailgate look; mirror the arrow per placement. Base not included."
+  }
+]
