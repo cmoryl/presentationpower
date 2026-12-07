@@ -1,3 +1,6 @@
+## Helmet campaign shirt review studies
+- [x] Add four reference-led helmet campaign treatments, preserve supplied campaign lettering and exact team marks, and provide men/women/kids fit views without replacing current shirts or the designer baseline.
+- [x] Twenty focused shirt/register checks and four print-fit checks pass; desktop/phone fit switching, artwork enlargement, all four reviews and no overflow verified. Twenty uploaded images are metadata-clean; designer and physical print sign-off remain pending.
 ## Cohesive shirt team integration
 - [x] Replaced detached team blocks with smaller flanking marks aligned to each original piece’s lower-third composition and a unified matchup line; retained original marks, clear space and wearer sizing.
 - [x] Reviewed representative dark/light/wordmark/playbook artwork; 18 focused checks and four print-fit checks pass. Recovered a stalled preview; desktop/phone show 124 images, working fit switching/enlargement, no broken pictures, overflow or page errors. Production register updated; physical print sign-off remains pending.

@@ -1,0 +1,54 @@
+[
+  {
+    "id": "navy-front",
+    "label": "Navy \u00b7 Full chest",
+    "pair": "/__l5e/assets-v1/f5ee77f9-8871-4537-939e-a8f4ee2b6648/navy-front-men.jpg",
+    "wearers": {
+      "men": "/__l5e/assets-v1/f5ee77f9-8871-4537-939e-a8f4ee2b6648/navy-front-men.jpg",
+      "women": "/__l5e/assets-v1/42a2fba9-7b15-4561-a6a9-46adbf9e7277/navy-front-women.jpg",
+      "kids": "/__l5e/assets-v1/325e47ff-204a-4389-9f43-7efb76d5d3c2/navy-front-kids.jpg"
+    },
+    "studio": "/__l5e/assets-v1/36414d13-91d6-487c-add1-81cb4fa6a466/navy-front-studio.jpg",
+    "artwork": "/__l5e/assets-v1/0a0f2239-05e1-4599-a95c-afc252384f62/navy-front-art.png",
+    "placement": "front"
+  },
+  {
+    "id": "black-back",
+    "label": "Black \u00b7 Pocket front / statement back",
+    "pair": "/__l5e/assets-v1/1d34e49a-118f-43e9-91e2-98b348bd5dad/black-back-men.jpg",
+    "wearers": {
+      "men": "/__l5e/assets-v1/1d34e49a-118f-43e9-91e2-98b348bd5dad/black-back-men.jpg",
+      "women": "/__l5e/assets-v1/33672d17-d72b-4e90-9c42-291b847fe442/black-back-women.jpg",
+      "kids": "/__l5e/assets-v1/2f2e5824-df47-41b9-abe3-a33df3f3a1c6/black-back-kids.jpg"
+    },
+    "studio": "/__l5e/assets-v1/d85d8ace-d8e8-49d7-beeb-a04a926cbbeb/black-back-studio.jpg",
+    "artwork": "/__l5e/assets-v1/847f721b-1eb1-4639-9c04-2bfb73d3b8a5/black-back-art.png",
+    "placement": "back"
+  },
+  {
+    "id": "white-front",
+    "label": "White \u00b7 Full chest",
+    "pair": "/__l5e/assets-v1/4d8ee14f-fd00-4d80-9dd4-e57b067e36af/white-front-men.jpg",
+    "wearers": {
+      "men": "/__l5e/assets-v1/4d8ee14f-fd00-4d80-9dd4-e57b067e36af/white-front-men.jpg",
+      "women": "/__l5e/assets-v1/b265841d-8c25-457c-8117-8836261741dc/white-front-women.jpg",
+      "kids": "/__l5e/assets-v1/512eca8d-3609-42d7-a871-12b10a5d85c0/white-front-kids.jpg"
+    },
+    "studio": "/__l5e/assets-v1/d54b5256-e0ec-43b7-9d09-a89953e2b73f/white-front-studio.jpg",
+    "artwork": "/__l5e/assets-v1/a1114744-7e92-44bf-9844-d800805e16b9/white-front-art.png",
+    "placement": "front"
+  },
+  {
+    "id": "charcoal-back",
+    "label": "Charcoal \u00b7 Pocket front / statement back",
+    "pair": "/__l5e/assets-v1/30d862fb-ba30-4bac-b3ac-9cfd8a7611f6/charcoal-back-men.jpg",
+    "wearers": {
+      "men": "/__l5e/assets-v1/30d862fb-ba30-4bac-b3ac-9cfd8a7611f6/charcoal-back-men.jpg",
+      "women": "/__l5e/assets-v1/38687015-2c5d-4845-9b30-464ac71719f6/charcoal-back-women.jpg",
+      "kids": "/__l5e/assets-v1/153d5401-3e2c-426e-81d1-4dad7f0d88c9/charcoal-back-kids.jpg"
+    },
+    "studio": "/__l5e/assets-v1/db4db128-2666-44ae-b8ec-8b850ca41d78/charcoal-back-studio.jpg",
+    "artwork": "/__l5e/assets-v1/0fe8b0a3-fc15-4adc-b309-b6ba3d746c69/charcoal-back-art.png",
+    "placement": "back"
+  }
+]

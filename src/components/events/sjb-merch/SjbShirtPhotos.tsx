@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button } from "@/design-system/element";
 import { sjbCurrentShirtPicture, sjbCurrentShirtStudio, sjbCurrentShirtDetails, sjbShirtIsCurrent, sjbShirtFitPicture, type SjbShirtFit } from "@/lib/sjb-shirt-refresh";
 import { SjbMatchupShirts } from "./SjbMatchupShirts";
+import { SjbHelmetShirts } from "./SjbHelmetShirts";
 
 type Ptr = { url: string };
 const all = import.meta.glob<Ptr>("@/assets/sjb-shirts/*.asset.json", { eager: true, import: "default" });
@@ -77,6 +78,7 @@ export function SjbShirtPhotos() {
         </div>
         <p className="mt-3 max-w-3xl text-xs text-muted-foreground">Adult regular, fitted adult and youth review samples. Print widths and collar offsets vary with the garment; these are not measured garment sizes. Screen-print separations, fabric compatibility, minimum line widths and actual print dimensions require the printer’s sample and final artwork sign-off.</p>
       </div>
+      <SjbHelmetShirts fit={fit} />
       <SjbMatchupShirts fit={fit} />
       {SHOW_PEOPLE && (
         <section aria-labelledby="sjb-on-people">
