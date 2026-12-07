@@ -1,5 +1,7 @@
 # Supplied-file splitter scripts
 
+- White Tailgate review banners are built by `sjb-tailgate-white.py` from the complete supplied wrap SVG, proportionally placed with outlined lettering; originals remain separate — why: adapting the white look must not redraw or stretch designer artwork.
+
 - GlobalLink NEXT SF pillars (`divsign-globallink-pillar-*`) are split from the supplied Canva PDF by `scripts/globallink-pillars-extract.py`: image fills form the ground (stretched past trim via `bgBox`), vectors are pieces, and the headline stays live text turned by a layout-level `rot`, anchored at the middle of its baseline (`align: center`) and set at the designer's type size — why: a retyped name then stays centred where the designer centred it.
 - A type size read from a supplied PDF by advance widths is divided by a font build whose widths match the file's embedded font (`public/fonts/Geist-Bold.ttf`, 1.800, for Canva files), never the `fonts-live` 1.3.1 build — why: the two differ on T, X, Y, W, A and V, which skewed every headline by up to 1.85%.
 - Supplied multi-line copy is stored as wrapping paragraphs (`LiveText.wrap` box width + `lead`/`align`, joined by `scripts/text-paragraphs.py`; Enter keeps the designer's deliberate breaks) and wrapped by `wrapParagraph` with Geist advances from `geist-advances.json` — why: the editor, print checks and every export must break lines identically.

@@ -1,3 +1,6 @@
+## Tailgate banner · white table-wrap style
+- [x] Restyle the top Tailgate / Portón banner using the supplied white table-wrap visual language; retain the original Illustrator file separately and verify the new preview and vector download.
+- [ ] Signed-in Production page visual check blocked by test sign-in HTTP 500; vendor finishing and designer print approval remain unconfirmed.
 ## Bowl hero logo presentation
 - [x] Keep the white-outline dark-ground mark in the hero, small and in one corner, with the brand's 1x clear space at every size; desktop and phone checked.
 - [ ] The section mastheads (SjbMasthead) still place the same mark with no clear space; offered but not changed.

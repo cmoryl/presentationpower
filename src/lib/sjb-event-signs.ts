@@ -5,6 +5,9 @@
 import manifest from "./sjb-event-signs-tailgate.json";
 import liveAi from "@/assets/sjb-event-signs-tailgate/tailgate-live-file.ai.asset.json";
 import livePreview from "@/assets/sjb-event-signs-tailgate/tailgate-live-file-preview.png.asset.json";
+import whitePreview from "@/assets/sjb-event-signs-tailgate/tailgate-banner-white-wrap-review.png.asset.json";
+import whitePdf from "@/assets/sjb-event-signs-tailgate/tailgate-banner-white-wrap-review.pdf.asset.json";
+import whiteSvg from "@/assets/sjb-event-signs-tailgate/tailgate-banner-white-wrap-review.svg.asset.json";
 
 const files = import.meta.glob<{ url: string }>("../assets/sjb-event-signs-tailgate/*.asset.json", { eager: true, import: "default" });
 const url = (slug: string, ext: string) => files[`../assets/sjb-event-signs-tailgate/${slug}.${ext}.asset.json`]?.url ?? "";
@@ -25,6 +28,17 @@ export const SJB_TAILGATE_LIVE_FILE = {
   wIn: 72, hIn: 12.25,
   ai: liveAi.url,
   png: livePreview.url,
+};
+
+/** Separate review adaptation; never replaces Chris's supplied Illustrator source. */
+export const SJB_TAILGATE_WHITE_BANNER = {
+  title: "Tailgate / Portón banner · White table-wrap look",
+  wIn: SJB_TAILGATE_LIVE_FILE.wIn,
+  hIn: SJB_TAILGATE_LIVE_FILE.hIn,
+  png: whitePreview.url,
+  pdf: whitePdf.url,
+  svg: whiteSvg.url,
+  file: "tailgate-banner-white-wrap-review",
 };
 
 /** "flag" = the feather-flag look (Chris's Dec 4 flags): flag sky ground, full-colour shield, white lettering, white + gold diagonal stripes over a navy corner. */

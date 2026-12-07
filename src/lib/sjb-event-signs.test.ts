@@ -1,8 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { SJB_EVENT_SIGNS } from "./sjb-event-signs";
+import { SJB_EVENT_SIGNS, SJB_TAILGATE_LIVE_FILE, SJB_TAILGATE_WHITE_BANNER } from "./sjb-event-signs";
 
 const sign = (slug: string) => SJB_EVENT_SIGNS.find((s) => s.slug === slug);
 const LOOKS = [["dark", false], ["dark", true], ["light", false], ["light", true]] as const;
+
+describe("White Tailgate banner source preservation", () => {
+  it("keeps the original 72 × 12.25 in artboard and separate original file", () => {
+    expect(SJB_TAILGATE_WHITE_BANNER.wIn).toBe(72);
+    expect(SJB_TAILGATE_WHITE_BANNER.hIn).toBe(12.25);
+    expect(SJB_TAILGATE_WHITE_BANNER.pdf).toContain("tailgate-banner-white-wrap-review.pdf");
+    expect(SJB_TAILGATE_LIVE_FILE.ai).toContain("tailgate_start2.ai");
+    expect(SJB_TAILGATE_WHITE_BANNER.png).not.toBe(SJB_TAILGATE_LIVE_FILE.png);
+  });
+});
 
 describe("Chris's supplied table-wrap files", () => {
   for (const slug of ["table-wrap-main-front", "table-wrap-side-cube"]) {
