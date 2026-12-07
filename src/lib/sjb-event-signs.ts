@@ -35,6 +35,11 @@ const SJB_ARROW_SIGNS = [
     note: "Bowl logo, bilingual title and arrow; flip the arrow in Canva for each spot. Base not included.", canvaUrl: "https://www.canva.com/d/lKBewCT5DX4DkfX" },
   { slug: "wayfinding-arrow-exit", wIn: 36, hIn: 48, workingSize: false, title: "Wayfinding arrow · Salida / Exit",
     note: "Bowl logo, bilingual title and arrow; flip the arrow in Canva for each spot. Base not included.", canvaUrl: "https://www.canva.com/d/HDQXfub_E15xhRm" },
+  // Alternate: outlined "It's on us" lettering (from Chris's screenshot), set horizontal, navy arrow.
+  { slug: "wayfinding-arrow-vip-entrance-outline", wIn: 36, hIn: 48, workingSize: false, title: "Wayfinding arrow · Entrada VIP / VIP Entrance · Outline lettering",
+    note: "Alternate title style: outlined lettering, navy arrow. Flip the arrow in Canva for each spot. Base not included.", canvaUrl: "https://www.canva.com/d/DAqEH0xw9LF8hq2" },
+  { slug: "wayfinding-arrow-exit-outline", wIn: 36, hIn: 48, workingSize: false, title: "Wayfinding arrow · Salida / Exit · Outline lettering",
+    note: "Alternate title style: outlined lettering, navy arrow. Flip the arrow in Canva for each spot. Base not included.", canvaUrl: "https://www.canva.com/d/sVVFsh_KqJYbKhw" },
 ];
 
 export const SJB_EVENT_SIGNS = manifest.filter((p) => p.slug !== "football-wayfinding-gold").map((p) => ({
