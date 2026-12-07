@@ -351,3 +351,6 @@
 - [x] Team reveal shows the VS template; Georgia Southern set archived, not shown
 - [x] South Alabama 2026 branding guide: supplied original hosted unchanged and SHA-256 verified; public app/share toolkit panel in English and Spanish, derived colours, football-safe typography, production guidance and official asset links; desktop/phone browser checks passed without implying standalone logo approval
 - [ ] Full reveal set with official logos — blocked on approved logo files from both schools
+
+- [x] Bowl event signs: VIP entrance/Salida arches (est. 10×3 ft), 3×4 ft football wayfinding (sky/gold), table wraps
+- [ ] Table wrap exact dimensions (waiting on Chris)

@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "football-wayfinding-sky",
+    "wIn": 36,
+    "hIn": 48,
+    "workingSize": false,
+    "note": "Die-cut football, Caribbean Sky; logo only. Base not included."
+  },
+  {
+    "slug": "football-wayfinding-gold",
+    "wIn": 36,
+    "hIn": 48,
+    "workingSize": false,
+    "note": "Die-cut football, Bowl Gold; logo only. Base not included."
+  },
+  {
+    "slug": "vip-entrance-arch",
+    "wIn": 120,
+    "hIn": 36,
+    "workingSize": true,
+    "note": "Estimated 10 \u00d7 3 ft (common truss-arch banner); confirm with the rental vendor."
+  },
+  {
+    "slug": "vip-exit-arch",
+    "wIn": 120,
+    "hIn": 36,
+    "workingSize": true,
+    "note": "Estimated 10 \u00d7 3 ft (common truss-arch banner); confirm with the rental vendor."
+  },
+  {
+    "slug": "table-wrap-main-front",
+    "wIn": 72,
+    "hIn": 30,
+    "workingSize": true,
+    "note": "Working size 6 ft \u00d7 30 in front \u2014 exact table dimensions pending."
+  },
+  {
+    "slug": "table-wrap-side-cube",
+    "wIn": 30,
+    "hIn": 30,
+    "workingSize": true,
+    "note": "Working size 30 \u00d7 30 in face \u2014 exact side-table dimensions pending."
+  }
+]

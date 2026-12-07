@@ -17,6 +17,7 @@ import { BarTakeoverVideos, ScreenLoopAnimations } from "./ScreenLoopAnimations"
 import { SJB_CREATOR_ZONE_KIT_OVERVIEWS } from "@/lib/sjb-creator-zone-kits";
 import { SjbArtworkStatus } from "./SjbArtworkStatus";
 import { GiftCertificate } from "./GiftCertificate";
+import { EventSigns } from "./EventSigns";
 
 export function ProductionPage() {
   const userId = useSessionUser();
@@ -103,6 +104,7 @@ export function ProductionPage() {
             </div>
           </section>
         ))}
+        <EventSigns />
         <section aria-labelledby="print-materials" className="mt-12 border-t border-border pt-6">
           <h2 id="print-materials" className="scroll-mt-48 text-2xl font-semibold">Print Materials</h2>
           <p className="mt-2 text-sm text-muted-foreground">Saved posters, flyers, tabletop pieces, napkins and gift certificates. These PNGs are artwork previews, not press-ready masters; confirm the printer’s specifications in the live source file.</p>
