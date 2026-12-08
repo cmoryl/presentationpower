@@ -56,7 +56,7 @@ describe("Chris's supplied table-wrap files", () => {
 });
 
 describe("Feather-flag look on tailgate and VIP signs", () => {
-  const generated = ["vip-entrance-arch", "vip-exit-arch", "football-wayfinding-sky", "wayfinding-arrow-vip-entrance", "wayfinding-arrow-exit"];
+  const generated = ["vip-entrance-arch", "vip-exit-arch", "wayfinding-arrow-vip-entrance", "wayfinding-arrow-exit"];
   for (const slug of generated) {
     it(`${slug} has flag files with and without the footer`, () => {
       for (const footer of [false, true]) {
@@ -74,5 +74,14 @@ describe("Feather-flag look on tailgate and VIP signs", () => {
     const { SJB_VIP_WHITE_ARCHES } = await import("./sjb-event-signs");
     expect(SJB_VIP_WHITE_ARCHES.map((a) => a.file)).toEqual(["vip-entrance-arch-white-wrap-review", "vip-exit-arch-white-wrap-review"]);
     for (const a of SJB_VIP_WHITE_ARCHES) { expect(a.pdf).toContain(`${a.file}.pdf`); expect(a.svg).toContain(`${a.file}.svg`); }
+  });
+});
+
+describe("Chris's football wayfinding signs", () => {
+  it("replace the generated sign with three supplied 36 x 48 in colourways", async () => {
+    const { SJB_FOOTBALL_WAYFINDING } = await import("./sjb-event-signs");
+    expect(sign("football-wayfinding-sky")).toBeUndefined();
+    expect(SJB_FOOTBALL_WAYFINDING.map((w) => w.colour)).toEqual(["sky", "dark", "gold"]);
+    for (const w of SJB_FOOTBALL_WAYFINDING) { expect([w.wIn, w.hIn]).toEqual([36, 48]); expect(w.pdf).toContain(`${w.file}.pdf`); expect(w.png).toContain(`${w.file}.png`); }
   });
 });

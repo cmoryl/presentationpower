@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Download, ExternalLink } from "lucide-react";
 import { Button } from "@/design-system/element";
-import { type SjbSignGround, SJB_EVENT_SIGNS, SJB_TAILGATE_LIVE_FILE as LIVE, SJB_TAILGATE_WHITE_BANNER as WHITE, SJB_VIP_WHITE_ARCHES } from "@/lib/sjb-event-signs";
+import { type SjbSignGround, SJB_EVENT_SIGNS, SJB_TAILGATE_LIVE_FILE as LIVE, SJB_TAILGATE_WHITE_BANNER as WHITE, SJB_VIP_WHITE_ARCHES, SJB_FOOTBALL_WAYFINDING } from "@/lib/sjb-event-signs";
 
 export function EventSigns() {
   const [ground, setGround] = useState<SjbSignGround>("dark");
@@ -40,6 +40,22 @@ export function EventSigns() {
           <p className="mt-2 text-muted-foreground">Supplied original, unchanged; separate from the white review above.</p>
           <Button asChild size="sm" variant="outline" className="mt-3"><a href={LIVE.ai} download="tailgate_start2.ai"><Download aria-hidden />Original Illustrator file (.ai)</a></Button>
         </details>
+      </article>
+      <article className="mt-6 border-b border-border pb-6" aria-labelledby="football-wayfinding-heading">
+        <h3 id="football-wayfinding-heading" className="text-lg font-semibold">Football wayfinding signs · Chris’s supplied files</h3>
+        <p className="text-sm text-muted-foreground">36 × 48 in finished cut, three colourways. Files are unchanged: colour runs 0.5 in past the cut, 1.5 in safe area, optional base slots and spare arrows are included; turn off the guide, cut and slot layers for art-only output.</p>
+        <div className="mt-4 grid gap-6 sm:grid-cols-3">
+          {SJB_FOOTBALL_WAYFINDING.map((w) => (
+            <div key={w.file}>
+              <div className="flex items-center justify-center rounded-md bg-muted p-4"><img src={w.png} alt={w.title} loading="lazy" className="max-h-80 w-auto" /></div>
+              <h4 className="mt-3 font-semibold">{w.title}</h4>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <Button asChild size="sm"><a href={w.pdf} download={`${w.file}.pdf`}><Download aria-hidden />Illustrator PDF</a></Button>
+                <Button asChild size="sm" variant="outline"><a href={w.png} download={`${w.file}.png`}><Download aria-hidden />PNG preview</a></Button>
+              </div>
+            </div>
+          ))}
+        </div>
       </article>
       <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2" role="group" aria-label="Sign look">
         <div className="flex gap-2"><span className="self-center text-sm font-medium">Ground</span>{opt(ground === "dark", "Dark", () => setGround("dark"))}{opt(ground === "light", "Light", () => setGround("light"))}{opt(ground === "flag", "Feather flag", () => setGround("flag"))}</div>
