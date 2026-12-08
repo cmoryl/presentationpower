@@ -561,6 +561,7 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
       { label: "T-shirts", detail: "Approved matchup shirt artwork and original Illustrator download.", link: { to: "/events/san-juan-bowl/tshirts" } },
       { label: "Flag football jerseys", detail: "Sublimated proof direction and open logo confirmation.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "flag-football-jerseys" } },
       { label: "El Gran Combo · Pre-game performance", detail: "Tailgate stage artist originals, mandatory promotional rules and approval contacts.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "el-gran-combo" } },
+      { label: "Myke Towers · Halftime performance", detail: "Halftime design assets, live Canva files and examples in six sizes.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "myke-towers" } },
     ],
   },
   {
