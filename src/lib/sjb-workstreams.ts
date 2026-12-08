@@ -81,6 +81,13 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     open: ["Separate school approval and vendor print certification are not recorded. Garment sizes, fabric, inks, underbase, separations, finishing and physical samples remain unconfirmed."],
   },
   {
+    id: "team-trifold", name: "Team tri-fold · Rosters + stats", tier: 2, status: "in progress", updated: "2026-12-08",
+    liveFile: { label: "Canva · SJB Tri-Fold · Rosters + Stats · 11x8.5 · LIVE MASTER", url: "https://www.canva.com/d/YKFk0h1REyThkc6" },
+    specs: ["Two pages (outside and inside), 11 × 8.5 in letter landscape, tri-fold.", "Preview to follow."],
+    direction: ["December 8: Chris shared the live Canva master; listed in Production only, not on public event pages or Master Assets."],
+    open: ["Roster and stat accuracy, team approvals, fold/panel measurements, bleed and printer specs are not recorded."],
+  },
+  {
     id: "main-stage", name: "Main stage", tier: 2, status: "in progress", updated: "2026-12-08",
     liveFile: { label: "Dropbox · Design Team Folder/SJB/Main Stage - Master Live Project/ (master SVG, 15 per-area files, links, proofs; preview: SJB-Main-Stage-MASTER-Preview.png)" },
     previews: [...SJB_MYKE_TOWERS_BILLBOARDS.map((board) => ({ label: `Myke Towers · ${board.label} · ${board.lang === "en" ? "English" : "Español"}`, url: board.image })), { label: "Myke Towers · Supplied halftime source photograph", url: SJB_MYKE_TOWERS_IMAGE.image }],
