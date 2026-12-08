@@ -9,6 +9,7 @@ import { useCanvaSynced } from "@/lib/use-canva-sync";
 import { SJB_SELECTED_BILLBOARDS, selectedBillboardArtwork, selectedBillboardScene } from "@/lib/sjb-selected-billboards";
 import { ElGranComboBillboards } from "./ElGranComboBillboards";
 import { MykeTowersBillboards } from "./MykeTowersBillboards";
+import { TeamBillboards } from "./TeamBillboards";
 
 export function BillboardsPage() {
   const [lang, setLang] = useState("all");
@@ -28,6 +29,7 @@ export function BillboardsPage() {
         <h2 id="bb-controls" className="sr-only">View options</h2>
         <Toggle label="Language" value={lang} onChange={setLang} options={[["all", "All"], ["en", "English"], ["es", "Español"]]} />
       </section>
+      <TeamBillboards language={lang} />
       <MykeTowersBillboards language={lang} />
       <section aria-labelledby="bb-boards" className="space-y-6">
         <h2 id="bb-boards" className="text-xl font-semibold">Selected billboards</h2>

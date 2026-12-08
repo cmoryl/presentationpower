@@ -445,3 +445,4 @@
 - [x] Registration table faces (3 versions) added to Event signs, public share included
 - [x] Myke Towers halftime set rebuilt from Chris's template look (6 sizes × EN/ES, Canva files)
 - [x] Myke Towers halftime area in Production + Event materials menu
+- [x] Teams announcement billboards on Billboards page
