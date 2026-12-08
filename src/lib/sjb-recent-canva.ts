@@ -46,7 +46,7 @@ export const SJB_RECENT_CANVA_ORIGINALS: SjbRecentCanvaDesign[] = [
     pages: pages("date-strip", ["Game", "El Gran Combo pre-game"]) },
 ];
 
-/** Active views omit unnamed-team ads; originals stay archived above. */
+/** Active views omit retired feed options; originals stay archived above. */
 /** Creator Zone backdrops are admin-only comps (private storage); use SJB_RECENT_CANVA_ADMIN_BACKDROPS. */
 export const SJB_RECENT_CANVA_ADMIN_BACKDROPS = SJB_RECENT_CANVA_ORIGINALS.filter(d => d.kind === "Backdrops");
 export const SJB_RECENT_CANVA: SjbRecentCanvaDesign[] = SJB_RECENT_CANVA_ORIGINALS.filter(d => d.kind !== "Backdrops").map(design =>

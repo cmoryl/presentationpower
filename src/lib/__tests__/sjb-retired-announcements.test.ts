@@ -25,10 +25,17 @@ describe('obsolete Bowl announcement artwork', () => {
       }
     });
   }
-  it('retains Feed option pages 1, 7, 8 and 9 while preserving all nine originals', () => {
+  it('retains Feed option pages 1, 7 and 8 while preserving all nine originals', () => {
     const original = SJB_RECENT_CANVA_ORIGINALS.find(d => d.id === 'DAHch0uZhy0');
     expect(original?.pages).toHaveLength(9);
-    expect(SJB_RECENT_CANVA.find(d => d.id === 'DAHch0uZhy0')?.pages).toEqual(original?.pages.filter((_, i) => [0, 6, 7, 8].includes(i)));
+    expect(SJB_RECENT_CANVA.find(d => d.id === 'DAHch0uZhy0')?.pages).toEqual(original?.pages.filter((_, i) => [0, 6, 7].includes(i)));
+  });
+  it('removes football feed option 9 from active listings but keeps its original source', () => {
+    const original = SJB_RECENT_CANVA_ORIGINALS.find(d => d.id === 'DAHch0uZhy0')?.pages[8];
+    if (!original) throw new Error('Missing archived football feed option 9');
+    expect(original.download).toBe('san-juan-bowl-social-options-9.png');
+    expect(SJB_RECENT_CANVA.flatMap(d => d.pages).some(page => page.image === original.image)).toBe(false);
+    expect(SJB_SELECTABLE_ASSETS.some(asset => asset.url === original.image)).toBe(false);
   });
   it('retires only the old VS placeholder and keeps nine frames plus the five current announcement posts', () => {
     expect(SJB_VARSITY_TEMPLATES).toHaveLength(9);
