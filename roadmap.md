@@ -1,3 +1,7 @@
+## Condensed Bowl master-assets gallery
+- [x] Group identical previews and verified matching artwork into one card while preserving every source, format, resolution, selection and ZIP download; use distinct collection-cover artwork where available.
+- [x] App/share desktop and phone checks pass with no overflow or page errors; a real white-frame group downloads both resolutions in one selected ZIP. The current availability-filtered view shows 296 artwork cards containing 369 files.
+
 ## Bowl master assets link on the event page
 - [x] Add the master-assets gallery to the Bowl Event areas (Brand & logos) and the public Share group so it is reachable from the event home, not only the share tab strip; one test covers both.
 - [x] Added all public marketing sets: six public unstamped giveaway SVGs (explicitly approved by Chris), eleven Varsity PSD packages, active recent Canva page exports, seven selected billboards, twelve current email banners and availability-filtered Set 5 artwork. App/share browsing, byte-identical SVG downloads, a real two-source ZIP, poster/Set 5 collections and phone layout verified without page errors or overflow; 37 focused tests pass.

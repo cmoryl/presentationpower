@@ -152,6 +152,79 @@ export function sjbMasterAssets(removedSet5: readonly string[] = []): readonly S
 
 export const SJB_SELECTABLE_ASSETS: readonly SjbSelectableAsset[] = sjbMasterAssets();
 
+/**
+ * Pixel-identical preview audit, 2026-12-08. These aliases only condense the
+ * gallery; every source file, download and ZIP selection remains distinct.
+ */
+export const SJB_ARTWORK_ALIASES: Readonly<Record<string, string>> = {
+  'flag-2-object-0-v2': 'flag-1-object-0-v2',
+  'flag-3-object-0-v2': 'flag-1-object-0-v2',
+  'varsity-white/varsity-white-sky-gradient.png': 'varsity-cream/varsity-cream-header-1500x500-02-halftone.png',
+  'varsity-white/varsity-white-palm-fronds.png': 'varsity-cream/varsity-cream-header-1500x500-03-palm-fronds.png',
+  'varsity-cream/varsity-cream-vs-teams-1080x1080-01-background-cream.png': 'varsity-cream/varsity-cream-main-1080x1080-01-background-cream.png',
+  'varsity-cream/varsity-cream-vs-teams-1080x1080-02-halftone.png': 'varsity-cream/varsity-cream-main-1080x1080-02-halftone.png',
+  'varsity-cream/varsity-cream-vs-teams-1080x1080-03-palm-fronds.png': 'varsity-cream/varsity-cream-main-1080x1080-03-palm-fronds.png',
+  'varsity-cream/varsity-cream-vs-teams-1080x1080-04-texture.png': 'varsity-cream/varsity-cream-main-1080x1080-04-texture.png',
+  'varsity-cream/varsity-cream-portrait-1080x1350-30-footer-bar.png': 'varsity-cream/varsity-cream-main-1080x1080-30-footer-bar.png',
+  'varsity-cream/varsity-cream-story-1080x1920-30-footer-bar.png': 'varsity-cream/varsity-cream-main-1080x1080-30-footer-bar.png',
+  'varsity-cream/varsity-cream-tall-1080x1440-30-footer-bar.png': 'varsity-cream/varsity-cream-main-1080x1080-30-footer-bar.png',
+  'varsity-cream/varsity-cream-vs-teams-1080x1080-30-footer-bar.png': 'varsity-cream/varsity-cream-main-1080x1080-30-footer-bar.png',
+  'varsity-cream/varsity-cream-vs-teams-1080x1080-31-partner-cbs-sports-network.png': 'varsity-cream/varsity-cream-main-1080x1080-31-partner-cbs-sports-network.png',
+  'varsity-cream/varsity-cream-story-1080x1920-32-partner-ticketera.png': 'varsity-cream/varsity-cream-main-1080x1080-32-partner-ticketera.png',
+  'varsity-cream/varsity-cream-tall-1080x1440-32-partner-ticketera.png': 'varsity-cream/varsity-cream-main-1080x1080-32-partner-ticketera.png',
+  'varsity-cream/varsity-cream-vs-teams-1080x1080-32-partner-ticketera.png': 'varsity-cream/varsity-cream-main-1080x1080-32-partner-ticketera.png',
+  'varsity-cream/varsity-cream-vs-teams-1080x1080-40-frame.png': 'varsity-cream/varsity-cream-main-1080x1080-40-frame.png',
+  'varsity-cream/varsity-cream-story-1080x1920-31-partner-cbs-sports-network.png': 'varsity-cream/varsity-cream-portrait-1080x1350-31-partner-cbs-sports-network.png',
+  'varsity-cream/varsity-cream-tall-1080x1440-31-partner-cbs-sports-network.png': 'varsity-cream/varsity-cream-portrait-1080x1350-31-partner-cbs-sports-network.png',
+  'set3/set3-bowl-shield.png': 'set2/set2-bowl-shield.png',
+  'set4/set4-bowl-shield.png': 'set2/set2-bowl-shield.png',
+  'email/email-bowl-shield.png': 'feed/feed-bowl-shield.png',
+  'email/email-ribbon.png': 'feed/feed-cbs-sports-network.png',
+  'email/email-ticketera.png': 'feed/feed-cbs-alternate.png',
+  'email/email-night-stadium.png': 'feed/feed-light-stadium-ground.png',
+  'set5-base-rebuilt-backgrounds-email-6000px-composite.png': 'set5-base-layered-compositions-email-layered.svg',
+  'set5-base-rebuilt-backgrounds-portrait-6000px-composite.png': 'set5-base-layered-compositions-portrait-layered.svg',
+  'set5-base-rebuilt-backgrounds-tall-6000px-composite.png': 'set5-base-layered-compositions-tall-layered.svg',
+  'set5-base-rebuilt-backgrounds-wide-6000px-composite.png': 'set5-base-layered-compositions-wide-layered.svg',
+  'set5-motion-layered-leather-hero.svg': 'set5-motion-composites-leather-hero-3000px.png',
+  'set5-motion-layered-leather-restrained.svg': 'set5-motion-composites-leather-restrained-3000px.png',
+  'set5-motion-layered-leather-velocity.svg': 'set5-motion-composites-leather-velocity-3000px.png',
+  'set5-motion-layered-navy-hero.svg': 'set5-motion-composites-navy-hero-3000px.png',
+  'set5-motion-layered-navy-restrained.svg': 'set5-motion-composites-navy-restrained-3000px.png',
+  'set5-motion-layered-navy-velocity.svg': 'set5-motion-composites-navy-velocity-3000px.png',
+  'set5-motion-effects-leather-hero-front-wrap.png-vector': 'set5-motion-effects-leather-hero-front-wrap.png',
+  'set5-motion-effects-navy-hero-front-wrap.png': 'set5-motion-effects-leather-hero-front-wrap.png',
+  'set5-motion-effects-navy-hero-front-wrap.png-vector': 'set5-motion-effects-leather-hero-front-wrap.png',
+  'set5-motion-effects-leather-restrained-front-wrap.png-vector': 'set5-motion-effects-leather-restrained-front-wrap.png',
+  'set5-motion-effects-navy-restrained-front-wrap.png': 'set5-motion-effects-leather-restrained-front-wrap.png',
+  'set5-motion-effects-navy-restrained-front-wrap.png-vector': 'set5-motion-effects-leather-restrained-front-wrap.png',
+  'set5-motion-effects-leather-velocity-front-wrap.png-vector': 'set5-motion-effects-leather-velocity-front-wrap.png',
+  'set5-motion-effects-navy-velocity-front-wrap.png': 'set5-motion-effects-leather-velocity-front-wrap.png',
+  'set5-motion-effects-navy-velocity-front-wrap.png-vector': 'set5-motion-effects-leather-velocity-front-wrap.png',
+  'frames/SJB-Frame-White-1080x1080@2x.png': 'frames/SJB-Frame-White-1080x1080.png',
+};
+
+const SJB_ARTWORK_CANONICAL_IDS = new Set(Object.values(SJB_ARTWORK_ALIASES));
+
+export interface SjbArtworkGroup {
+  key: string;
+  primary: SjbSelectableAsset;
+  assets: readonly SjbSelectableAsset[];
+}
+
+/** Group identical previews without discarding any downloadable file. */
+export function groupSjbArtwork(assets: readonly SjbSelectableAsset[]): SjbArtworkGroup[] {
+  const grouped = new Map<string, SjbSelectableAsset[]>();
+  for (const asset of assets) {
+    const key = SJB_ARTWORK_ALIASES[asset.id] ?? (SJB_ARTWORK_CANONICAL_IDS.has(asset.id) ? asset.id : asset.preview);
+    grouped.set(key, [...(grouped.get(key) ?? []), asset]);
+  }
+  return [...grouped].flatMap(([key, matches]) => {
+    const primary = matches[0];
+    return primary ? [{ key, primary, assets: matches }] : [];
+  });
+}
+
 /** Only registered public assets enter a custom pack; selection order cannot change filenames. */
 export function selectedBowlAssets(ids: readonly string[], catalogue: readonly SjbSelectableAsset[] = SJB_SELECTABLE_ASSETS): SjbSelectableAsset[] {
   const selected = new Set(ids);

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { Download, ArrowLeft, Search, Maximize2, X, ArrowRight } from 'lucide-react';
+import { Download, ArrowLeft, Search, Maximize2, X, ArrowRight, Files } from 'lucide-react';
 import { Button, Input } from '@/design-system/element';
 import { SjbShell, SjbLink } from '../SjbShare';
 import { SJB_MASTER_ASSET_ZIP, SJB_ILLUSTRATOR_PIECE_ZIP } from '@/lib/sjb-master-assets';
@@ -11,7 +11,7 @@ import { SJB_SET5_PACKS } from '@/lib/sjb-set5-assets';
 import { set5RemovalsOptions } from '@/lib/sjb-set5-availability';
 import { SJB_VARSITY_ALL_PSD_URL } from '@/lib/sjb-social-varsity';
 import { AssetSelectionProvider, AssetSelect, AssetGroupSelect } from './AssetSelection';
-import { sjbMasterAssets, type SjbSelectableAsset } from '@/lib/sjb-asset-selection';
+import { groupSjbArtwork, sjbMasterAssets, type SjbArtworkGroup } from '@/lib/sjb-asset-selection';
 
 const groups = [
   { id: 'Illustrator-originals', name: 'Illustrator originals', note: 'The supplied live files', zip: '' },
@@ -26,48 +26,65 @@ const groups = [
   ...SJB_DEVELOPMENT_SETS.map(set => ({ id: `Social-${set.id}`, name: set.title, note: set.note, zip: set.zip })),
 ];
 const FORMAT_LABELS: Record<string, string> = { ai: 'Illustrator AI', jpg: 'JPG images', png: 'PNG images', svg: 'SVG vectors', webp: 'WebP images', zip: 'Source ZIPs' };
+const extension = (file: string) => file.split('.').pop()?.toUpperCase() ?? 'FILE';
 
 export function MasterAssetsPage() {
   const { data: removedSet5 } = useSuspenseQuery(set5RemovalsOptions);
   const assets = useMemo(() => sjbMasterAssets(removedSet5), [removedSet5]);
-  const previews = useMemo(() => new Map(assets.map(asset => [asset.id, asset.preview])), [assets]);
+  const artwork = useMemo(() => groupSjbArtwork(assets), [assets]);
   const availableGroups = useMemo(() => groups.filter(group => assets.some(asset => asset.group === group.id)), [assets]);
   const [group, setGroup] = useState('all');
   const [search, setSearch] = useState('');
   const [format, setFormat] = useState('all');
   const [limit, setLimit] = useState(60);
-  const [selected, setSelected] = useState<SjbSelectableAsset | null>(null);
+  const [selected, setSelected] = useState<SjbArtworkGroup | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const results = useRef<HTMLElement>(null);
   useEffect(() => { if (selected) dialog.current?.showModal(); else dialog.current?.close(); }, [selected]);
-  const visible = assets.filter(asset => (group === 'all' || asset.group === group) && (format === 'all' || asset.file.toLowerCase().endsWith(`.${format}`)) && `${asset.label} ${asset.source} ${availableGroups.find(item => item.id === asset.group)?.name}`.toLowerCase().includes(search.toLowerCase().trim()));
+  const visible = artwork.filter(item => group === 'all' || item.assets.some(asset => asset.group === group)).filter(item => {
+    const text = item.assets.flatMap(asset => [asset.label, asset.source, availableGroups.find(entry => entry.id === asset.group)?.name ?? '']).join(' ').toLowerCase();
+    return text.includes(search.toLowerCase().trim());
+  }).flatMap(item => {
+    const matches = format === 'all' ? item.assets : item.assets.filter(asset => asset.file.toLowerCase().endsWith(`.${format}`));
+    const primary = matches[0];
+    return primary ? [{ ...item, primary, assets: matches }] : [];
+  });
+  const visibleFiles = visible.flatMap(item => item.assets);
   const current = availableGroups.find(item => item.id === group);
   const formats = [...new Set(assets.map(asset => asset.file.split('.').pop()?.toLowerCase() ?? ''))].filter(Boolean).sort();
   const shown = visible.slice(0, limit);
+  const usedCovers = new Set<string>();
+  const collectionCards = availableGroups.map(item => {
+    const collection = assets.filter(asset => asset.group === item.id);
+    const preferred = collection.find(asset => /complete artboard|badge and scene|frame/i.test(asset.label)) ?? collection[0];
+    const cover = collection.find(asset => !usedCovers.has(asset.preview)) ?? preferred;
+    if (cover) usedCovers.add(cover.preview);
+    return { item, collection, cover, uniqueArtwork: groupSjbArtwork(collection).length };
+  });
   function choose(id: string) { setGroup(id); setFormat('all'); setLimit(60); results.current?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); }
   return <SjbShell><main className="mx-auto max-w-7xl px-5 py-6 text-foreground sm:px-8">
     <SjbLink page="kit" className="inline-flex items-center gap-2 text-sm"><ArrowLeft className="size-4" />Brand kit</SjbLink>
-    <header className="my-6 flex flex-wrap items-end justify-between gap-4"><div><h1 className="text-3xl font-bold sm:text-4xl">San Juan Bowl · Master assets</h1><p className="mt-2 text-sm text-muted-foreground">Live sources, marketing designs and reusable artwork. One visual collection.</p></div><Button asChild><a href={SJB_MASTER_ASSET_ZIP} download="san-juan-bowl-master-assets.zip"><Download />Core asset ZIP</a></Button></header>
+    <header className="my-6 flex flex-wrap items-end justify-between gap-4"><div><h1 className="text-3xl font-bold sm:text-4xl">San Juan Bowl · Master assets</h1><p className="mt-2 text-sm text-muted-foreground">Matching pictures are grouped; every source, format and resolution stays available.</p></div><Button asChild><a href={SJB_MASTER_ASSET_ZIP} download="san-juan-bowl-master-assets.zip"><Download />Core asset ZIP</a></Button></header>
     <nav aria-label="Visual asset collections" className="mb-8 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
-      {availableGroups.map(item => { const collection = assets.filter(asset => asset.group === item.id); const cover = collection.find(asset => /bowl logo|bowl shield|frame|complete artboard|badge and scene/i.test(asset.label)) ?? collection.find(asset => /badge-scene/i.test(asset.id)) ?? collection[0]; return <Button key={item.id} variant="outline" onClick={() => choose(item.id)} aria-pressed={group === item.id} className={`group block h-auto min-w-0 overflow-hidden rounded-md p-0 text-left whitespace-normal ${group === item.id ? 'ring-2 ring-primary' : ''}`}>
-        <span className="relative flex h-36 items-center justify-center overflow-hidden bg-muted p-3 sm:h-44">{cover && <img src={previews.get(cover.id)} alt={item.name} className="h-full max-w-full object-contain transition-transform group-hover:scale-105 motion-reduce:transition-none" loading="lazy" />}</span>
-        <span className="flex items-center justify-between gap-2 p-3"><span className="min-w-0"><span className="block text-sm font-bold">{item.name}</span><span className="mt-1 block text-xs font-normal text-muted-foreground">{collection.length} assets</span></span><ArrowRight className="size-4 shrink-0" /></span>
-      </Button>; })}
+      {collectionCards.map(({ item, collection, cover, uniqueArtwork }) => <Button key={item.id} variant="outline" onClick={() => choose(item.id)} aria-pressed={group === item.id} className={`group block h-auto min-w-0 overflow-hidden rounded-md p-0 text-left whitespace-normal ${group === item.id ? 'ring-2 ring-primary' : ''}`}>
+        <span className="relative flex h-36 items-center justify-center overflow-hidden bg-muted p-3 sm:h-44">{cover && <img src={cover.preview} alt={item.name} className="h-full max-w-full object-contain transition-transform group-hover:scale-105 motion-reduce:transition-none" loading="lazy" />}</span>
+        <span className="flex items-center justify-between gap-2 p-3"><span className="min-w-0"><span className="block text-sm font-bold">{item.name}</span><span className="mt-1 block text-xs font-normal text-muted-foreground">{uniqueArtwork} artwork · {collection.length} files</span></span><ArrowRight className="size-4 shrink-0" /></span>
+      </Button>)}
     </nav>
     <AssetSelectionProvider assets={assets}>
       <section ref={results} id="asset-gallery" className="scroll-mt-44" aria-labelledby="gallery-title">
-        <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 id="gallery-title" className="text-2xl font-bold">{current?.name ?? 'All assets'}</h2><p className="mt-1 text-xs text-muted-foreground">{visible.length} results · Original files, not print approval</p></div><div className="flex flex-wrap gap-2">{group !== 'all' && <Button variant="ghost" size="sm" onClick={() => setGroup('all')}>All collections</Button>}<AssetGroupSelect ids={visible.map(asset => asset.id)} label="visible assets" />{current?.zip && <Button asChild variant="outline" size="sm"><a href={current.zip} download={`${current.id}.zip`}><Download />Collection ZIP</a></Button>}</div></div>
-        <div className="my-5 flex flex-wrap items-end gap-3"><div className="relative min-w-0 flex-1"><label htmlFor="asset-search" className="mb-1 block text-sm font-medium">Search artwork</label><Search className="absolute bottom-3 left-3 size-4 text-muted-foreground" /><Input id="asset-search" value={search} onChange={event => { setSearch(event.target.value); setLimit(60); }} placeholder="Giveaway, posters, palms, frames…" className="pl-9" /></div><label className="grid gap-1 text-sm font-medium" htmlFor="asset-format">File type<select id="asset-format" value={format} onChange={event => { setFormat(event.target.value); setLimit(60); }} className="h-10 rounded-md border border-input bg-background px-3"><option value="all">All files</option>{formats.map(extension => <option key={extension} value={extension}>{FORMAT_LABELS[extension] ?? `${extension.toUpperCase()} files`}</option>)}</select></label></div>
+        <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 id="gallery-title" className="text-2xl font-bold">{current?.name ?? 'All assets'}</h2><p className="mt-1 text-xs text-muted-foreground">{visible.length} artwork · {visibleFiles.length} files · Original files, not print approval</p></div><div className="flex flex-wrap gap-2">{group !== 'all' && <Button variant="ghost" size="sm" onClick={() => setGroup('all')}>All collections</Button>}<AssetGroupSelect ids={visibleFiles.map(asset => asset.id)} label="visible files" />{current?.zip && <Button asChild variant="outline" size="sm"><a href={current.zip} download={`${current.id}.zip`}><Download />Collection ZIP</a></Button>}</div></div>
+        <div className="my-5 flex flex-wrap items-end gap-3"><div className="relative min-w-0 flex-1"><label htmlFor="asset-search" className="mb-1 block text-sm font-medium">Search artwork</label><Search className="absolute bottom-3 left-3 size-4 text-muted-foreground" /><Input id="asset-search" value={search} onChange={event => { setSearch(event.target.value); setLimit(60); }} placeholder="Giveaway, posters, palms, frames…" className="pl-9" /></div><label className="grid gap-1 text-sm font-medium" htmlFor="asset-format">File type<select id="asset-format" value={format} onChange={event => { setFormat(event.target.value); setLimit(60); }} className="h-10 rounded-md border border-input bg-background px-3"><option value="all">All files</option>{formats.map(extensionName => <option key={extensionName} value={extensionName}>{FORMAT_LABELS[extensionName] ?? `${extensionName.toUpperCase()} files`}</option>)}</select></label></div>
         {current && <details className="mb-5 text-sm text-muted-foreground"><summary className="cursor-pointer font-medium">Source & usage notes</summary><p className="mt-2">{current.note}</p></details>}
         {!visible.length && <div className="py-16 text-center"><p>No artwork matches this selection.</p><Button variant="link" onClick={() => { setSearch(''); setFormat('all'); setGroup('all'); setLimit(60); }}>Reset filters</Button></div>}
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{shown.map(asset => <article key={asset.id} className="min-w-0 overflow-hidden rounded-md border border-border bg-background">
-          <Button variant="ghost" onClick={() => setSelected(asset)} aria-label={`Preview ${asset.label}`} className="relative flex h-56 w-full items-center justify-center rounded-none bg-muted p-4"><img src={previews.get(asset.id)} alt={asset.label} loading="lazy" className="max-h-full max-w-full object-contain" /><Maximize2 className="absolute right-3 bottom-3 size-4 text-foreground" /></Button>
-          <div className="p-4"><AssetSelect id={asset.id} label={asset.label} /><h3 className="break-words text-sm font-bold">{asset.label}</h3><p className="mt-1 text-xs text-muted-foreground">{asset.file.split('.').pop()?.toUpperCase()} · {availableGroups.find(item => item.id === asset.group)?.name}</p><Button asChild variant="outline" size="sm" className="mt-3"><a href={asset.url} download={asset.file}><Download />Download file</a></Button></div>
-        </article>)}</div>
-        {shown.length < visible.length && <div className="mt-6 text-center"><Button variant="outline" onClick={() => setLimit(currentLimit => currentLimit + 60)}>Show 60 more · {visible.length - shown.length} remaining</Button></div>}
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{shown.map(item => { const asset = item.primary; return <article key={item.key} className="min-w-0 overflow-hidden rounded-md border border-border bg-background">
+          <Button variant="ghost" onClick={() => setSelected(item)} aria-label={`Preview ${asset.label}`} className="relative flex h-56 w-full items-center justify-center rounded-none bg-muted p-4"><img src={asset.preview} alt={asset.label} loading="lazy" className="max-h-full max-w-full object-contain" />{item.assets.length > 1 && <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-sm bg-background px-2 py-1 text-xs font-semibold text-foreground shadow-sm"><Files className="size-3" />{item.assets.length} files</span>}<Maximize2 className="absolute right-3 bottom-3 size-4 text-foreground" /></Button>
+          <div className="p-4">{item.assets.length === 1 ? <AssetSelect id={asset.id} label={asset.label} /> : <AssetGroupSelect ids={item.assets.map(file => file.id)} label={`${asset.label} files`} />}<h3 className="break-words text-sm font-bold">{asset.label}</h3><p className="mt-1 text-xs text-muted-foreground">{extension(asset.file)} · {availableGroups.find(entry => entry.id === asset.group)?.name}</p><div className="mt-3 flex flex-wrap gap-2"><Button asChild variant="outline" size="sm"><a href={asset.url} download={asset.file}><Download />Download {extension(asset.file)}</a></Button>{item.assets.length > 1 && <Button variant="ghost" size="sm" onClick={() => setSelected(item)}>All {item.assets.length} files</Button>}</div></div>
+        </article>; })}</div>
+        {shown.length < visible.length && <div className="mt-6 text-center"><Button variant="outline" onClick={() => setLimit(currentLimit => currentLimit + 60)}>Show 60 more · {visible.length - shown.length} artwork remaining</Button></div>}
       </section>
       <p className="my-8 border-t border-border pt-4 text-xs text-muted-foreground">Supplied originals remain unchanged. Fused artwork stays fused. Logo construction pieces are references, not permission to restyle logos. Restricted stock and artist originals, numbered certificate print PDFs, booth/redemption records and private Canva edit links are excluded. The core ZIP retains its issued contents; use Select all for a current custom pack.</p>
-      <dialog ref={dialog} onClose={() => setSelected(null)} onCancel={() => setSelected(null)} aria-labelledby="asset-preview-title" className="fixed inset-0 m-auto max-h-[92dvh] w-[min(1000px,94vw)] overflow-auto rounded-md border border-border bg-background p-5 text-foreground shadow-xl backdrop:bg-foreground/60">{selected && <><div className="mb-4 flex justify-between gap-3"><div><h2 id="asset-preview-title" className="text-xl font-bold">{selected.label}</h2><p className="mt-1 text-xs text-muted-foreground">{selected.source}</p></div><Button variant="ghost" size="icon" aria-label="Close artwork preview" onClick={() => setSelected(null)}><X /></Button></div><div className="flex h-[50dvh] items-center justify-center bg-muted p-4"><img src={selected.preview} alt={selected.label} className="max-h-full max-w-full object-contain" /></div><p className="my-4 text-sm text-muted-foreground">{selected.note}</p><AssetSelect id={selected.id} label={`preview · ${selected.label}`} /><Button asChild><a href={selected.url} download={selected.file}><Download />Download original file</a></Button></>}</dialog>
+      <dialog ref={dialog} onClose={() => setSelected(null)} onCancel={() => setSelected(null)} aria-labelledby="asset-preview-title" className="fixed inset-0 m-auto max-h-[92dvh] w-[min(1000px,94vw)] overflow-auto rounded-md border border-border bg-background p-5 text-foreground shadow-xl backdrop:bg-foreground/60">{selected && <><div className="mb-4 flex justify-between gap-3"><div><h2 id="asset-preview-title" className="text-xl font-bold">{selected.primary.label}</h2><p className="mt-1 text-xs text-muted-foreground">{selected.assets.length} downloadable {selected.assets.length === 1 ? 'file' : 'files'} · matching preview</p></div><Button variant="ghost" size="icon" aria-label="Close artwork preview" onClick={() => setSelected(null)}><X /></Button></div><div className="flex h-[50dvh] items-center justify-center bg-muted p-4"><img src={selected.primary.preview} alt={selected.primary.label} className="max-h-full max-w-full object-contain" /></div><div className="my-4 space-y-3">{selected.assets.map(asset => <section key={asset.id} className="rounded-md border border-border p-4"><h3 className="text-sm font-bold">{asset.label}</h3><p className="mt-1 text-xs text-muted-foreground">{asset.file} · {asset.source}</p><p className="my-3 text-sm text-muted-foreground">{asset.note}</p><div className="flex flex-wrap items-center justify-between gap-3"><AssetSelect id={asset.id} label={`preview · ${asset.label}`} /><Button asChild size="sm"><a href={asset.url} download={asset.file}><Download />Download {extension(asset.file)}</a></Button></div></section>)}</div></>}</dialog>
     </AssetSelectionProvider>
   </main></SjbShell>;
 }

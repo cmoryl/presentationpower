@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import JSZip from 'jszip';
-import { prepareBowlAssetZip, selectedBowlAssets, sjbMasterAssets, SJB_SELECTABLE_ASSETS } from '../sjb-asset-selection';
+import { groupSjbArtwork, prepareBowlAssetZip, selectedBowlAssets, sjbMasterAssets, SJB_SELECTABLE_ASSETS } from '../sjb-asset-selection';
 import { SJB_RECENT_CANVA } from '../sjb-recent-canva';
 import { SJB_SET5_ASSETS } from '../sjb-set5-assets';
 import { SJB_SELECTED_BILLBOARDS } from '../sjb-selected-billboards';
@@ -79,5 +79,30 @@ describe('Bowl selected asset ZIP', () => {
     expect(new Set(SJB_SELECTABLE_ASSETS.map(a => a.id)).size).toBe(SJB_SELECTABLE_ASSETS.length);
     expect(new Set(SJB_SELECTABLE_ASSETS.map(a => `${a.group}/${a.file}`)).size).toBe(SJB_SELECTABLE_ASSETS.length);
     expect(SJB_SELECTABLE_ASSETS.every(asset => Boolean(asset.url && asset.preview))).toBe(true);
+  });
+});
+
+describe('Bowl matching-artwork gallery groups', () => {
+  it('condenses all 75 repeated previews without losing a downloadable file', () => {
+    const grouped = groupSjbArtwork(SJB_SELECTABLE_ASSETS);
+    expect(grouped).toHaveLength(SJB_SELECTABLE_ASSETS.length - 75);
+    expect(grouped.flatMap(item => item.assets.map(asset => asset.id)).sort()).toEqual(SJB_SELECTABLE_ASSETS.map(asset => asset.id).sort());
+    expect(new Set(grouped.flatMap(item => item.assets.map(asset => asset.id))).size).toBe(SJB_SELECTABLE_ASSETS.length);
+  });
+  it('keeps native, enlarged and vector versions under their matching Set 5 preview', () => {
+    const match = groupSjbArtwork(SJB_SELECTABLE_ASSETS).find(item => item.primary.id === 'set5-motion-effects-leather-hero-front-wrap.png');
+    expect(match?.assets.map(asset => asset.file).sort()).toEqual([
+      'leather-hero-front-wrap.png', 'leather-hero-front-wrap.svg', 'navy-hero-front-wrap.png', 'navy-hero-front-wrap.svg',
+    ].sort());
+  });
+  it('combines both white-frame resolutions while retaining both PNG downloads', () => {
+    const match = groupSjbArtwork(SJB_SELECTABLE_ASSETS).find(item => item.primary.id === 'frames/SJB-Frame-White-1080x1080.png');
+    expect(match?.assets.map(asset => asset.file)).toEqual(['SJB-Frame-White-1080x1080.png', 'SJB-Frame-White-1080x1080@2x.png']);
+  });
+  it('keeps identical shields from different social sets in their own collections', () => {
+    const set2 = SJB_SELECTABLE_ASSETS.filter(asset => asset.group === 'Social-set2');
+    const set3 = SJB_SELECTABLE_ASSETS.filter(asset => asset.group === 'Social-set3');
+    expect(groupSjbArtwork(set2).find(item => item.primary.id === 'set2/set2-bowl-shield.png')?.assets).toHaveLength(1);
+    expect(groupSjbArtwork(set3).find(item => item.primary.id === 'set3/set3-bowl-shield.png')?.assets).toHaveLength(1);
   });
 });
