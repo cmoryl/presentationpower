@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Download, ExternalLink } from "lucide-react";
 import { Button } from "@/design-system/element";
-import { type SjbSignGround, SJB_EVENT_SIGNS, SJB_TAILGATE_LIVE_FILE as LIVE, SJB_TAILGATE_WHITE_BANNER as WHITE } from "@/lib/sjb-event-signs";
+import { type SjbSignGround, SJB_EVENT_SIGNS, SJB_TAILGATE_LIVE_FILE as LIVE, SJB_TAILGATE_WHITE_BANNER as WHITE, SJB_VIP_WHITE_ARCHES } from "@/lib/sjb-event-signs";
 
 export function EventSigns() {
   const [ground, setGround] = useState<SjbSignGround>("dark");
@@ -22,6 +22,18 @@ export function EventSigns() {
           <Button asChild size="sm" variant="outline"><a href={WHITE.svg} download={`${WHITE.file}.svg`}><Download aria-hidden />SVG</a></Button>
           <Button asChild size="sm" variant="outline"><a href={WHITE.png} download={`${WHITE.file}.png`}><Download aria-hidden />PNG preview</a></Button>
         </div>
+        {SJB_VIP_WHITE_ARCHES.map((v) => (
+          <div key={v.file} className="mt-6">
+            <div className="rounded-md bg-muted p-4"><img src={v.png} alt={v.title} loading="lazy" className="w-full" /></div>
+            <h3 className="mt-3 text-lg font-semibold">{v.title}</h3>
+            <p className="text-sm text-muted-foreground">{v.wIn / 12} × {v.hIn / 12} ft (estimated — confirm with vendor) · Same white look as the Tailgate banner, English and Spanish. Review artwork, not an approved press master.</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Button asChild size="sm"><a href={v.pdf} download={`${v.file}.pdf`}><Download aria-hidden />Illustrator PDF</a></Button>
+              <Button asChild size="sm" variant="outline"><a href={v.svg} download={`${v.file}.svg`}><Download aria-hidden />SVG</a></Button>
+              <Button asChild size="sm" variant="outline"><a href={v.png} download={`${v.file}.png`}><Download aria-hidden />PNG preview</a></Button>
+            </div>
+          </div>
+        ))}
         <details className="mt-4 text-sm">
           <summary className="cursor-pointer font-medium">Chris’s original dark Illustrator source</summary>
           <img src={LIVE.png} alt={LIVE.title} loading="lazy" className="mt-3 w-full" />

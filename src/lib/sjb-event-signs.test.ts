@@ -70,4 +70,9 @@ describe("Feather-flag look on tailgate and VIP signs", () => {
   it("Chris's supplied table wraps stay unchanged under the flag look", () => {
     expect(sign("table-wrap-main-front")!.look("flag", false).file).toBe("table-wrap-main-front-supplied");
   });
+  it("offers both VIP arches in the white table-wrap look with vector downloads", async () => {
+    const { SJB_VIP_WHITE_ARCHES } = await import("./sjb-event-signs");
+    expect(SJB_VIP_WHITE_ARCHES.map((a) => a.file)).toEqual(["vip-entrance-arch-white-wrap-review", "vip-exit-arch-white-wrap-review"]);
+    for (const a of SJB_VIP_WHITE_ARCHES) { expect(a.pdf).toContain(`${a.file}.pdf`); expect(a.svg).toContain(`${a.file}.svg`); }
+  });
 });

@@ -41,6 +41,12 @@ export const SJB_TAILGATE_WHITE_BANNER = {
   file: "tailgate-banner-white-wrap-review",
 };
 
+/** VIP arches in the same white table-wrap look (estimated 10 x 3 ft, vendor to confirm); built by scripts/sjb-tailgate-white.py. */
+export const SJB_VIP_WHITE_ARCHES = [
+  { file: "vip-entrance-arch-white-wrap-review", title: "VIP entrance arch · VIP Entrance / Entrada VIP · White table-wrap look" },
+  { file: "vip-exit-arch-white-wrap-review", title: "VIP exit arch · Exit / Salida · White table-wrap look" },
+].map((a) => ({ ...a, wIn: 120, hIn: 36, estimated: true, png: url(a.file, "png"), pdf: url(a.file, "pdf"), svg: url(a.file, "svg") }));
+
 /** "flag" = the feather-flag look (Chris's Dec 4 flags): flag sky ground, full-colour shield, white lettering, white + gold diagonal stripes over a navy corner. */
 export type SjbSignGround = "dark" | "light" | "flag";
 
