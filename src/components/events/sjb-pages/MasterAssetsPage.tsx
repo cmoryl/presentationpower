@@ -18,6 +18,7 @@ import { AssetSelectionProvider, AssetSelect, AssetGroupSelect } from './AssetSe
 import { groupSjbArtwork, sjbMasterAssets, type SjbArtworkGroup } from '@/lib/sjb-asset-selection';
 
 const groups = [
+  { id: 'Team-helmets', name: 'Team helmets · Cut-outs', note: 'Transparent Fresno State and South Alabama helmet PNGs supplied December 8, plus a two-helmet pair. Illustrative artwork; no separate school approval is recorded.', zip: '' },
   { id: 'Team-logo-sources', name: 'Team logos · Current & alternates', note: 'Chris’s December 8 primary Fresno State Bulldog and full South Alabama Jaguars lockup, editable vectors, supplied alternates and clearly labelled earlier originals. No separate school approval is recorded.', zip: '' },
   { id: 'Illustrator-originals', name: 'Illustrator originals', note: 'The supplied live files', zip: '' },
   { id: 'Marketing-gift-sources', name: 'Giveaway cards · Editable sources', note: 'Six layered English and Spanish SVGs from the existing curated public handoff. Print PDFs, booth records and redemption logs are excluded.', zip: '' },

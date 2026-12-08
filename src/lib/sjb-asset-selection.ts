@@ -1,3 +1,4 @@
+import { SJB_TEAM_HELMETS, SJB_TEAM_HELMET_NOTE } from "@/lib/sjb-team-helmets";
 import { SJB_ILLUSTRATOR_PIECES } from './sjb-master-assets';
 import { SJB_COMPONENTS } from './san-juan-logo-construction';
 import { SJB_DEVELOPMENT_SETS } from './sjb-development-imagery';
@@ -110,6 +111,12 @@ const MYKE_TOWERS_BILLBOARD_ASSETS: readonly SjbSelectableAsset[] = SJB_MYKE_TOW
   note: 'Flattened digital-display artwork, not an editable master or print file. The editable Canva link remains in the signed-in designer directory; promotional approval remains separate.',
 }));
 
+const TEAM_HELMET_ASSETS: readonly SjbSelectableAsset[] = SJB_TEAM_HELMETS.map(h => ({
+  id: h.id, label: h.nameEn, file: h.file, url: h.url, preview: h.url, group: 'Team-helmets',
+  source: `Supplied transparent PNG · ${h.w} × ${h.h} px · metadata-stripped, pixels unchanged`,
+  note: SJB_TEAM_HELMET_NOTE,
+}));
+
 const MYKE_TOWERS_SOURCE_ASSET: SjbSelectableAsset = {
   id: 'myke-towers-halftime-source',
   label: SJB_MYKE_TOWERS_IMAGE.label,
@@ -179,6 +186,7 @@ export const SJB_SELECTABLE_CORE_ASSETS: readonly SjbSelectableAsset[] = [
   ...RECENT_MARKETING_ASSETS,
   ...SELECTED_BILLBOARD_ASSETS,
   MYKE_TOWERS_SOURCE_ASSET,
+  ...TEAM_HELMET_ASSETS,
   ...MYKE_TOWERS_BILLBOARD_ASSETS,
   ...EMAIL_BANNER_ASSETS,
 ];

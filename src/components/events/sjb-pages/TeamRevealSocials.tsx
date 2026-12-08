@@ -5,6 +5,7 @@ import { SJB_EVENT } from "@/lib/san-juan-bowl";
 import { SJB_TEAM_ANNOUNCE_LIVE, SJB_TEAM_ANNOUNCE_POSTS, SJB_REVEAL_MATCHUP, SJB_REVEAL_STATUS, SJB_REVEAL_STATUS_ES } from "@/lib/sjb-social-reveal";
 import { SJB_TEAM_LOGO_LIBRARY } from "@/lib/sjb-team-logo-sources";
 import { SouthAlabamaBrandGuide } from "./SouthAlabamaBrandGuide";
+import { SJB_TEAM_HELMETS, SJB_TEAM_HELMET_NOTE } from "@/lib/sjb-team-helmets";
 import { useSjbShare } from "@/components/events/SjbShare";
 import { SJB_ONE_INK_NOTE, SJB_TEAM_LOGOS_1C } from "@/lib/sjb-team-logos-1c";
 
@@ -42,6 +43,19 @@ export function TeamRevealSocials() {
           <div className="flex flex-wrap items-center justify-between gap-2 p-3">
             <div><p className="font-semibold">{es ? p.nameEs : p.nameEn}</p><p className="text-xs text-muted-foreground">{es ? "Página" : "Page"} {p.page} · 1080×1080</p></div>
             <Button asChild variant="outline" size="sm"><a href={p.url} download={p.file} aria-label={`${es ? "Descargar" : "Download"} ${p.nameEn} PNG`}><Download />PNG</a></Button>
+          </div>
+        </li>)}
+      </ul>
+    </div>
+    <div className="mt-6" aria-labelledby="team-helmets-title">
+      <h3 id="team-helmets-title" className="text-lg font-semibold">{es ? "Cascos de los equipos" : "Team helmets"}</h3>
+      <p className="text-sm text-muted-foreground">{SJB_TEAM_HELMET_NOTE}</p>
+      <ul className="mt-4 grid gap-4 sm:grid-cols-3">
+        {SJB_TEAM_HELMETS.map(h => <li key={h.id} className="border border-border bg-card">
+          <div className="flex aspect-square items-center justify-center bg-muted p-4"><img src={h.url} alt={es ? h.nameEs : h.nameEn} loading="lazy" className="max-h-full max-w-full object-contain" /></div>
+          <div className="flex flex-wrap items-center justify-between gap-2 p-3">
+            <div><p className="font-semibold">{es ? h.nameEs : h.nameEn}</p><p className="text-xs text-muted-foreground">{h.w}×{h.h} · PNG</p></div>
+            <Button asChild variant="outline" size="sm"><a href={h.url} download={h.file} aria-label={`${es ? "Descargar" : "Download"} ${h.nameEn} PNG`}><Download />PNG</a></Button>
           </div>
         </li>)}
       </ul>
