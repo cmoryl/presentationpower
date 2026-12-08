@@ -67,6 +67,19 @@ describe('Bowl selected asset ZIP', () => {
     expect(emails).toHaveLength(SJB_EMAIL_BANNERS.length);
     expect(emails.map(asset => asset.file)).toEqual(SJB_EMAIL_BANNERS.map(banner => banner.download));
   });
+  it('includes the Chris-approved Myke Towers source as one public unchanged JPEG', () => {
+    const sources = SJB_SELECTABLE_ASSETS.filter(asset => asset.group === 'Marketing-myke-towers' && asset.id === 'myke-towers-halftime-source');
+    expect(sources).toHaveLength(1);
+    expect(sources[0]?.file).toBe('myke-towers-halftime-original.jpeg');
+    expect(sources[0]?.url).toBe(sources[0]?.preview);
+    expect(sources[0]?.note).toContain('explicitly approved public source downloads');
+  });
+  it('includes the unchanged performer source plus all four approved halftime billboard PNGs', () => {
+    const sources = SJB_SELECTABLE_ASSETS.filter(asset => asset.group === 'Marketing-myke-towers');
+    expect(sources).toHaveLength(5);
+    expect(sources.filter(asset => asset.id.startsWith('myke-towers-billboard-'))).toHaveLength(4);
+    expect(sources.every(asset => asset.url === asset.preview && asset.url.startsWith('/__l5e/'))).toBe(true);
+  });
   it('keeps Set 5 deletions out of both browsing and custom ZIP selection', () => {
     const removed = SJB_SET5_ASSETS[0];
     if (!removed) throw new Error('Expected Set 5 artwork.');

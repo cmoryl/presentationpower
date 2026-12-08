@@ -1,3 +1,8 @@
+## Myke Towers halftime campaign
+- [x] Preserve and register the supplied Myke Towers marketing photo, add it to the relevant Bowl marketing/designer/master-asset areas and update the production workstream; Chris explicitly approved the unchanged JPEG for public source downloads.
+- [x] Create, preview, obtain approval for and save four coordinated English/Spanish Canva halftime billboards at 840 × 400 and 1728 × 512; preserve every existing billboard source and the active seven-design football campaign.
+- [x] Pixel-verify four metadata-clean native PNGs, add live Canva links, Production previews, Designer files, public Master Assets and the event-home Recent update; forty-six focused tests pass. App/share desktop and phone checks, language filters, enlargement, real PNG downloads and the unchanged public JPEG pass with no overflow or page errors. Performance time, duration, set list and promotional approval remain unrecorded.
+
 ## Admin Bowl master-asset removal
 - [x] Add server-verified admin deletion for individual, grouped, filtered and bulk-selected files, synchronized across app/share; preserve originals and provide individual/all restore controls.
 - [x] Twenty-six focused permission/removal/gallery tests pass; both public routes retain Select all, expose no admin controls and load the shared removal list without overflow or page errors.

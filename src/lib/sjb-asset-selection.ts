@@ -8,6 +8,7 @@ import { SJB_SET5_ASSETS, type SjbSet5Asset } from './sjb-set5-assets';
 import { availableSet5Assets } from './sjb-set5-availability';
 import { SJB_VARSITY_ALL_PSD, SJB_VARSITY_ALL_PSD_URL, SJB_VARSITY_TEMPLATES } from './sjb-social-varsity';
 import { SJB_WORKSTREAMS } from './sjb-workstreams';
+import { SJB_MYKE_TOWERS_BILLBOARDS, SJB_MYKE_TOWERS_IMAGE } from './sjb-myke-towers';
 import flags from '@/assets/sjb-feather-flags/three-flags.ai.asset.json';
 import tailgate from '@/assets/sjb-event-signs-tailgate/tailgate-live-file.ai.asset.json';
 import lanyards from '@/assets/sjb-lanyards/SJB_lanyard_template.ai.asset.json';
@@ -97,6 +98,28 @@ const SELECTED_BILLBOARD_ASSETS: readonly SjbSelectableAsset[] = SJB_SELECTED_BI
   };
 });
 
+const MYKE_TOWERS_BILLBOARD_ASSETS: readonly SjbSelectableAsset[] = SJB_MYKE_TOWERS_BILLBOARDS.map(board => ({
+  id: `myke-towers-billboard-${board.id}`,
+  label: `Myke Towers · ${board.label} · ${board.lang === 'en' ? 'English' : 'Español'}`,
+  file: board.download,
+  url: board.image,
+  preview: board.image,
+  group: 'Marketing-myke-towers',
+  source: `User-approved live Canva halftime design · saved metadata-clean PNG · ${board.w} × ${board.h} px`,
+  note: 'Flattened digital-display artwork, not an editable master or print file. The editable Canva link remains in the signed-in designer directory; promotional approval remains separate.',
+}));
+
+const MYKE_TOWERS_SOURCE_ASSET: SjbSelectableAsset = {
+  id: 'myke-towers-halftime-source',
+  label: SJB_MYKE_TOWERS_IMAGE.label,
+  file: SJB_MYKE_TOWERS_IMAGE.download,
+  url: SJB_MYKE_TOWERS_IMAGE.image,
+  preview: SJB_MYKE_TOWERS_IMAGE.image,
+  group: 'Marketing-myke-towers',
+  source: SJB_MYKE_TOWERS_IMAGE.source,
+  note: 'Chris explicitly approved public source downloads on December 8, 2026. Unchanged 800 × 1128 JPEG; promotional approval and finished-design sign-off remain separate.',
+};
+
 const EMAIL_BANNER_ASSETS: readonly SjbSelectableAsset[] = SJB_EMAIL_BANNERS.map(banner => ({
   id: `email-banner-${banner.id}`,
   label: banner.label,
@@ -142,6 +165,8 @@ export const SJB_SELECTABLE_CORE_ASSETS: readonly SjbSelectableAsset[] = [
   ...SJB_DEVELOPMENT_SETS.flatMap(set => set.images.map(image => ({ id: `${set.id}/${image.file}`, label: image.label, file: image.file, url: image.url, preview: image.preview, group: `Social-${set.id}`, source: image.source, note: image.note }))),
   ...RECENT_MARKETING_ASSETS,
   ...SELECTED_BILLBOARD_ASSETS,
+  MYKE_TOWERS_SOURCE_ASSET,
+  ...MYKE_TOWERS_BILLBOARD_ASSETS,
   ...EMAIL_BANNER_ASSETS,
 ];
 

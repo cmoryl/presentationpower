@@ -7,7 +7,7 @@ export const Route = createFileRoute("/share/san-juan-bowl/billboards")({
   head: () => ({
     meta: [
       { title: "San Juan Bowl billboard examples" },
-      { name: "description", content: "Review the TransPerfect San Juan Bowl digital billboard direction in English and Spanish, shown in place around San Juan." },
+      { name: "description", content: "Review Myke Towers halftime artwork and the TransPerfect San Juan Bowl digital billboard direction in English and Spanish." },
       { property: "og:title", content: "San Juan Bowl billboard examples" },
       { property: "og:description", content: "Digital billboard direction for the TransPerfect San Juan Bowl, with in-scene mockups." },
       { property: "og:type", content: "website" },

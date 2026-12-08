@@ -3,6 +3,7 @@
 // Carousel/story frames and four-page masters: every page as JPEG.
 import { sjbCalendarActiveDesignIds, sjbCalendarDesignLabel } from "./sjb-social-calendar";
 import { SJB_SELECTED_BILLBOARDS } from "./sjb-selected-billboards";
+import { SJB_MYKE_TOWERS_BILLBOARDS } from "./sjb-myke-towers";
 import { SJB_CAMPAIGN_SEQUENCE_MASTERS } from "./sjb-campaign-sequence-masters";
 
 export type CanvaSyncTarget = { id: string; format: "jpg" | "png"; allPages: boolean; group: "calendar" | "billboard" | "sequence" };
@@ -11,7 +12,7 @@ export const SJB_SEQUENCE_FRAME_IDS = ["DAHapAooonM", "DAHapHBhr1A", "DAHapMc9w6
 
 export function canvaSyncTargets(): CanvaSyncTarget[] {
   const out: CanvaSyncTarget[] = sjbCalendarActiveDesignIds().map((id) => ({ id, format: "jpg", allPages: false, group: "calendar" }));
-  for (const b of SJB_SELECTED_BILLBOARDS) out.push({ id: b.id, format: "png", allPages: false, group: "billboard" });
+  for (const b of [...SJB_SELECTED_BILLBOARDS, ...SJB_MYKE_TOWERS_BILLBOARDS]) out.push({ id: b.id, format: "png", allPages: false, group: "billboard" });
   const seq = [...SJB_SEQUENCE_FRAME_IDS, ...Object.values(SJB_CAMPAIGN_SEQUENCE_MASTERS).flat().map((m) => m.id)];
   for (const id of seq) out.push({ id, format: "jpg", allPages: true, group: "sequence" });
   const seen = new Set<string>();
@@ -27,6 +28,8 @@ const FRAME_LABELS: Record<string, string> = {
 export function canvaSyncLabel(id: string): string {
   const b = SJB_SELECTED_BILLBOARDS.find((x) => x.id === id);
   if (b) return `Billboard · ${b.label} · ${b.lang === "en" ? "English" : "Español"} ${b.w}×${b.h}`;
+  const halftime = SJB_MYKE_TOWERS_BILLBOARDS.find((board) => board.id === id);
+  if (halftime) return `Myke Towers halftime · ${halftime.lang === "en" ? "English" : "Español"} ${halftime.w}×${halftime.h}`;
   if (FRAME_LABELS[id]) return FRAME_LABELS[id]!;
   for (const [set, ms] of Object.entries(SJB_CAMPAIGN_SEQUENCE_MASTERS))
     for (const m of ms) if (m.id === id) return `${set.replace("set", "Set ")} four-page master · ${m.size}`;

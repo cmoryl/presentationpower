@@ -1,6 +1,7 @@
 import { Download } from "lucide-react";
 import { Button } from "@/design-system/element";
 import { SJB_MARKETING_IMAGES, SJB_MARKETING_STADIUM } from "@/lib/sjb-marketing-images";
+import { SJB_MYKE_TOWERS_IMAGE } from "@/lib/sjb-myke-towers";
 import { ProductionVisuals } from "./ProductionVisuals";
 
 export function MarketingImages() {
@@ -10,6 +11,12 @@ export function MarketingImages() {
       <p className="mt-2 text-sm text-muted-foreground">Six supplied Shutterstock images, licensed for San Juan Bowl marketing use as confirmed by the user. Original JPGs are unchanged; these are stock images, not photographs of Bowl participants.</p>
       <p className="mt-2 text-sm text-muted-foreground">Tier 3 · Campaign imagery. Finished designs still require Chris’s authorship or sign-off; image licensing does not imply campaign approval.</p>
       <ProductionVisuals visuals={SJB_MARKETING_IMAGES} />
+      <div className="mt-6 border-t border-border pt-6">
+        <h3 className="text-xl font-semibold">Myke Towers · Halftime campaign</h3>
+        <p className="mt-2 text-sm text-muted-foreground">Chris supplied this performer photograph on December 8. The 800 × 1128 original is unchanged and retained for coordinated halftime billboards and new campaign artwork.</p>
+        <p className="mt-2 text-sm text-muted-foreground">Performance time, duration, set list and promotional approval are not recorded. This source photograph does not establish approval of a finished promotion.</p>
+        <ProductionVisuals visuals={[SJB_MYKE_TOWERS_IMAGE]} />
+      </div>
       <div className="mt-6 border-t border-border pt-6">
         <h3 className="text-xl font-semibold">Stadium background</h3>
         <p className="mt-2 text-sm text-muted-foreground">Supplied reusable campaign artwork. The 300 DPI PNG preserves all 1440 × 1920 pixels, giving a print size of 4.8 × 6.4 inches at 300 DPI. Larger placements reduce effective resolution; no extra detail has been generated.</p>

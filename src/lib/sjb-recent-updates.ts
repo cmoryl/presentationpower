@@ -8,6 +8,7 @@ import calendarGround from "@/assets/sjb-calendar-style/set2-ground.jpg.asset.js
 import stadiumHome from "@/assets/sjb-stadium/stadium-night-wide-16x9.jpg";
 import { KIT_RELEASES } from "./brand-kit-releases";
 import { selectedBillboardArtwork } from "./sjb-selected-billboards";
+import { SJB_MYKE_TOWERS_BILLBOARDS } from "./sjb-myke-towers";
 import animationPreview from "@/assets/san-juan-bowl/bowl-logo-animation-preview.jpg.asset.json";
 import emailBanner from "@/assets/sjb/email-dec04-page-01.png.asset.json";
 
@@ -31,6 +32,13 @@ const bowlKitDate = new Date(`${bowlKit.released}T00:00:00Z`).toLocaleDateString
 });
 
 export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
+  {
+    title: "Myke Towers · Halftime billboards",
+    detail: "Four new English and Spanish designs in two digital sizes, with the supplied performer photo, cleaned PNG downloads and live Canva files.",
+    date: "Dec 8, 2026",
+    image: SJB_MYKE_TOWERS_BILLBOARDS[2]?.image ?? "",
+    link: { to: "/events/san-juan-bowl/billboards", hash: "myke-towers-billboards" },
+  },
   {
     title: "South Alabama · 2026 team brand toolkit",
     detail: "The supplied 17-page guide is now public with its original PDF, official asset libraries, confirmed colours and football-specific usage guidance.",
