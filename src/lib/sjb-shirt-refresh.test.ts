@@ -3,10 +3,10 @@ import { SJB_EVENT } from "./san-juan-bowl";
 import { SJB_MATCHUP_SHIRT_EXAMPLES, SJB_SHIRT_MATCHUP_ORDER, sjbCurrentShirtPicture, SJB_AUDITED_SHIRT_NAMES, sjbCurrentShirtStudio, sjbShirtIsCurrent, sjbShirtFitPicture } from "./sjb-shirt-refresh";
 
 describe("announced-team shirt examples", () => {
-  it("keeps the supplied Fresno State logo on the left and South Alabama on the right", () => {
+  it("keeps the replacement Fresno State logo on the left and South Alabama on the right", () => {
     expect(SJB_SHIRT_MATCHUP_ORDER.map((team) => team.name)).toEqual(["Fresno State", "South Alabama"]);
-    expect(SJB_SHIRT_MATCHUP_ORDER[0].logo.filename).toBe("fs.png");
-    expect(SJB_SHIRT_MATCHUP_ORDER[1].logo.filename).toBe("ja.png");
+    expect(SJB_SHIRT_MATCHUP_ORDER[0].logo.filename).toBe("fresno-state-bulldogs.png");
+    expect(SJB_SHIRT_MATCHUP_ORDER[1].logo.filename).toBe("south-alabama-jaguars.png");
     expect(SJB_SHIRT_MATCHUP_ORDER[0].logo.url).toBe(SJB_EVENT.home.logo.url);
     expect(SJB_SHIRT_MATCHUP_ORDER[1].logo.url).toBe(SJB_EVENT.away.logo.url);
   });

@@ -12,13 +12,20 @@ import logoDarkSvg from "@/assets/san-juan-bowl/sjb-logo-dark.svg.asset.json";
 import logoDarkPng from "@/assets/san-juan-bowl/sjb-logo-dark.png.asset.json";
 import southAlabamaBrandGuide from "@/assets/sjb-team-brand/south-alabama-2026-branding-guide.pdf.asset.json";
 
-import fresnoStateLogo from "@/assets/sjb-team-brand/fresno-state-bulldogs.png.asset.json";
+import fresnoStateLogo from "@/assets/sjb-team-brand/2026-12-08/fresno-state-bulldogs-primary.png.asset.json";
+import fresnoStateLogoSvg from "@/assets/sjb-team-brand/2026-12-08/fresno-state-bulldogs-primary.svg.asset.json";
 import fresnoStateDogLogo from "@/assets/sjb-team-brand/fresno-state-bulldogs-dog.png.asset.json";
 import fresnoStateDogLogoAi from "@/assets/sjb-team-brand/fresno-state-bulldogs.ai.asset.json";
-import southAlabamaLogo from "@/assets/sjb-team-brand/south-alabama-jaguars.png.asset.json";
+import southAlabamaLogo from "@/assets/sjb-team-brand/2026-12-08/south-alabama-jaguars-primary.png.asset.json";
+import southAlabamaLogoSvg from "@/assets/sjb-team-brand/2026-12-08/south-alabama-jaguars-primary.svg.asset.json";
+import southAlabamaLogoAi from "@/assets/sjb-team-brand/2026-12-08/south-alabama-jaguars-primary.ai.asset.json";
+import southAlabamaLogoPdf from "@/assets/sjb-team-brand/2026-12-08/south-alabama-jaguars-primary.pdf.asset.json";
+import southAlabamaJaguarLogo from "@/assets/sjb-team-brand/2026-12-08/south-alabama-jaguar-head.png.asset.json";
+import southAlabamaJaguarLogoSvg from "@/assets/sjb-team-brand/2026-12-08/south-alabama-jaguar-head.svg.asset.json";
 
-/** Alternate designer artwork supplied by Chris on 2026-12-07; never replaces the primary fs.png mark. */
+/** Earlier alternate supplied by Chris on 2026-12-07; retained after the December 8 primary-logo replacement. */
 export const SJB_FRESNO_DOG_LOGO = { id: "dog", url: fresnoStateDogLogo.url, filename: "DOG.png", sha256: "4c3bfe8b8539951e2fa3c899e530c09f7e7ba3a0e6e5d152cef5c5a07b9b2016", suppliedOriginalSha256: "248f4f3670e16402c4fee5d7ae585f55110103e4954e2599e3088bf0f08c1841", width: 1920, height: 1327, vectorUrl: fresnoStateDogLogoAi.url, vectorFilename: "DOG.ai", vectorSha256: "55d236f8ca0976b99c4087bb1f434b11d392e2fd6140b7f2b10045b37843a615", suppliedBy: "Chris", supplied: "2026-12-07", schoolApprovalRecorded: false } as const;
+export const SJB_SOUTH_ALABAMA_JAGUAR_LOGO = { id: "jaguar-head", url: southAlabamaJaguarLogo.url, filename: "south-alabama-jaguars-only.png", sha256: "62ddf880e3956dc7107720a7fb02d63383826e1cf3f785bdfad46ae190fe215d", width: 2500, height: 1786, vectorUrl: southAlabamaJaguarLogoSvg.url, vectorFilename: "south-alabama-jaguars only.svg", vectorSha256: "f77d0cb81c3faac76e696cdbde46080b14022f0148cf45f7208a36532dc22b00", suppliedBy: "Chris", supplied: "2026-12-08", schoolApprovalRecorded: false } as const;
 
 export const SJB_EVENT = {
   id: "san-juan-bowl",
@@ -39,7 +46,7 @@ export const SJB_EVENT = {
   mediaUrl: "https://www.sanjuanbowl.com/#media",
   sponsorshipUrl: "https://www.sanjuanbowl.com/#sponsors",
   /** Teams announced by Chris 2026-12-06. Home is always LEFT, away always RIGHT in every layout. */
-  home: { name: "Fresno State", mascot: "Bulldogs", conference: "Pac-12", colors: [{ name: "Cardinal", pms: "PMS 186", hex: "#B1102B" }, { name: "Navy", pms: "PMS 2767", hex: null }], logo: { url: fresnoStateLogo.url, filename: "fs.png", sha256: "f894c93818d0b48b94adcb60a623195176e5bb1e2eef43bf426bb614294f347a", suppliedBy: "Chris", supplied: "2026-12-06", schoolApprovalRecorded: false }, alternateLogos: [SJB_FRESNO_DOG_LOGO], logoStatus: "Chris's original fs.png remains the primary supplied mark. DOG.png and DOG.ai are alternate designer artwork supplied on 2026-12-07, not a replacement. The Bulldog must always face left. The alternate PNG is a lossless, pixel-identical conversion of the supplied WebP-encoded upload." },
+  home: { name: "Fresno State", mascot: "Bulldogs", conference: "Pac-12", colors: [{ name: "Cardinal", pms: "PMS 186", hex: "#B1102B" }, { name: "Navy", pms: "PMS 2767", hex: null }], logo: { url: fresnoStateLogo.url, filename: "fresno-state-bulldogs.png", sha256: "e999c14ba465815b7ce55a957810e1faeb640b980bbebf8157af028eee101145", width: 2500, height: 1807, vectorUrl: fresnoStateLogoSvg.url, vectorFilename: "fresno-state-bulldogs.svg", vectorSha256: "95e6559eda3c6a366710469da88a5e294e671a72bf46277676cb5f03290061f5", suppliedBy: "Chris", supplied: "2026-12-08", schoolApprovalRecorded: false }, alternateLogos: [SJB_FRESNO_DOG_LOGO], logoStatus: "Chris's December 8 PNG and SVG replace the earlier primary mark across Bowl data. DOG.png and DOG.ai remain alternate designer artwork supplied on 2026-12-07. The Bulldog must always face left. Saved artwork stays unchanged until separately revised." },
   away: {
     name: "South Alabama",
     mascot: "Jaguars",
@@ -48,7 +55,7 @@ export const SJB_EVENT = {
       { name: "USA Blue", pms: "PMS 281", hex: "#00205B", cmyk: "100/90/31/35" },
       { name: "USA Red", pms: "PMS 193", hex: "#BF0D3E", cmyk: "18/100/73/7" },
     ],
-    logo: { url: southAlabamaLogo.url, filename: "ja.png", sha256: "d973c59312fac23c9bf93adc86f2afc7817efe72a32d2133fb53ca29fbc26e77", suppliedBy: "Chris", supplied: "2026-12-06", schoolApprovalRecorded: false }, logoStatus: "Supplied by Chris for use going forward.",
+    logo: { url: southAlabamaLogo.url, filename: "south-alabama-jaguars.png", sha256: "80fd3f22c0dbfc4068ac1a4fe2f7f10adb6e885059b2ae3a63d45fdf8f0c030a", width: 2000, height: 1584, vectorUrl: southAlabamaLogoSvg.url, vectorFilename: "south-alabama-jaguars.svg", vectorSha256: "aeb66afb5294850260f1244cfa2bd14bb577e1c0c11d1b7c9580fea3c0946079", illustratorUrl: southAlabamaLogoAi.url, illustratorFilename: "south-alabama-jaguars.ai", illustratorSha256: "445940d4b7bcbec23ce61a6751d174c7552ab0481f40c0e6fa71f78df2de71fe", pdfUrl: southAlabamaLogoPdf.url, pdfFilename: "south-alabama-jaguars.pdf", pdfSha256: "11f48cf22eb16b0a89202e892a1c904f448c0a3b7fdf8fe0fc6937b1bdf09357", suppliedBy: "Chris", supplied: "2026-12-08", schoolApprovalRecorded: false }, alternateLogos: [SJB_SOUTH_ALABAMA_JAGUAR_LOGO], logoStatus: "Chris's December 8 full Jaguars lockup replaces the earlier primary mark across Bowl data. The Jaguar-only PNG and SVG are supplied alternates. Saved artwork stays unchanged until separately revised; no separate school approval is recorded.",
     brandGuide: {
       title: "2026 Branding Guide and Tool Kit",
       filename: "South-Alabama-2026-Branding-Guide.pdf",

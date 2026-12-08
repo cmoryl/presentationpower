@@ -3,6 +3,7 @@ import { Download, ExternalLink } from "lucide-react";
 import { Button } from "@/design-system/element";
 import { SJB_EVENT } from "@/lib/san-juan-bowl";
 import { SJB_REVEAL_MATCHUP, SJB_REVEAL_STATUS, SJB_REVEAL_STATUS_ES } from "@/lib/sjb-social-reveal";
+import { SJB_TEAM_LOGO_LIBRARY } from "@/lib/sjb-team-logo-sources";
 import { SouthAlabamaBrandGuide } from "./SouthAlabamaBrandGuide";
 import { SJB_ONE_INK_NOTE, SJB_TEAM_LOGOS_1C } from "@/lib/sjb-team-logos-1c";
 
@@ -26,33 +27,39 @@ export function TeamRevealSocials() {
     </div>
     <p role="status" className="mt-4 border-l-4 border-primary bg-muted px-4 py-3 text-sm font-medium">{es ? SJB_REVEAL_STATUS_ES : SJB_REVEAL_STATUS}</p>
     <ul aria-label={es ? "Logos de los equipos" : "Team logos"} className="mt-6 grid grid-cols-2 gap-4">
-      {[SJB_EVENT.home, SJB_EVENT.away].map((team) => <li key={team.name} className="min-w-0 border border-border bg-card p-4">
-        <img src={team.logo.url} alt={`${team.name} ${team.mascot}`} className="mx-auto aspect-square w-full max-w-48 object-contain" />
-        <h3 className="mt-3 font-semibold">{team.name}</h3>
-        <p className="text-sm text-muted-foreground">{team.conference} · {team === SJB_EVENT.home ? (es ? "Local · Izquierda" : "Home · Left") : (es ? "Visitante · Derecha" : "Away · Right")}</p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <Button asChild variant="outline" size="sm"><a href={team.logo.url} download={team.logo.filename} aria-label={es ? "Descargar logo PNG" : "Download logo PNG"}><Download /><span className="hidden sm:inline">{es ? "Descargar logo PNG" : "Download logo PNG"}</span><span className="sm:hidden">PNG</span></a></Button>
-        </div>
-        <p className="mt-4 text-xs font-semibold">{es ? "Versiones a una tinta" : "Single-colour versions"}</p>
-        <ul className="mt-2 grid grid-cols-3 gap-2">
-          {(["navy", "white", "black"] as const).map((ink) => { const l = SJB_TEAM_LOGOS_1C[team === SJB_EVENT.home ? "home" : "away"][ink]; return <li key={ink} className="min-w-0">
-            <a href={l.url} download={l.filename} className="block border border-border p-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring" style={{ background: ink === "white" ? "var(--color-foreground)" : "var(--color-muted)" }} aria-label={`${es ? "Descargar" : "Download"} ${team.name} ${ink} PNG`}>
-              <img src={l.url} alt="" loading="lazy" className="mx-auto aspect-square w-full object-contain" />
-            </a><span className="mt-1 block text-center text-xs capitalize">{ink}</span></li>; })}
-        </ul>
-      </li>)}
+      {[SJB_EVENT.home, SJB_EVENT.away].map((team) => {
+        const side = team === SJB_EVENT.home ? "home" : "away";
+        const source = SJB_TEAM_LOGO_LIBRARY.find(entry => entry.primary && entry.team === side);
+        return <li key={team.name} className="min-w-0 border border-border bg-card p-4">
+          <img src={team.logo.url} alt={`${team.name} ${team.mascot}`} className="mx-auto aspect-square w-full max-w-56 object-contain" />
+          <h3 className="mt-3 font-semibold">{team.name}</h3>
+          <p className="text-sm text-muted-foreground">{team.conference} · {side === "home" ? (es ? "Local · Izquierda" : "Home · Left") : (es ? "Visitante · Derecha" : "Away · Right")}</p>
+          <p className="mt-2 text-xs font-medium text-muted-foreground">{es ? "Logo principal suministrado el 8 de diciembre" : "Primary logo supplied December 8"}</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {source?.files.map(file => <Button key={file.url} asChild variant="outline" size="sm"><a href={file.url} download={file.filename} aria-label={`${es ? "Descargar" : "Download"} ${team.name} ${file.format}`}><Download />{file.label}</a></Button>)}
+          </div>
+          <p className="mt-4 text-xs font-semibold">{es ? "Versiones a una tinta · arte suministrado anteriormente" : "Single-colour versions · earlier supplied artwork"}</p>
+          <ul className="mt-2 grid grid-cols-3 gap-2">
+            {(["navy", "white", "black"] as const).map((ink) => { const l = SJB_TEAM_LOGOS_1C[side][ink]; return <li key={ink} className="min-w-0">
+              <a href={l.url} download={l.filename} className="block border border-border p-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring" style={{ background: ink === "white" ? "var(--color-foreground)" : "var(--color-muted)" }} aria-label={`${es ? "Descargar" : "Download"} ${team.name} ${ink} PNG`}>
+                <img src={l.url} alt="" loading="lazy" className="mx-auto aspect-square w-full object-contain" />
+              </a><span className="mt-1 block text-center text-xs capitalize">{ink}</span></li>; })}
+          </ul>
+        </li>;
+      })}
     </ul>
-    {SJB_EVENT.home.alternateLogos.map((logo) => <article key={logo.id} className="mt-4 flex flex-col gap-4 border border-border bg-card p-4 sm:flex-row sm:items-center" aria-labelledby="fresno-alternate-title">
-      <img src={logo.url} alt="Fresno State Bulldogs alternate DOG artwork" className="h-32 w-full max-w-56 object-contain" loading="lazy" />
-      <div className="min-w-0 flex-1">
-        <h3 id="fresno-alternate-title" className="font-semibold">{es ? "Fresno State · arte alternativo suministrado" : "Fresno State · alternate supplied artwork"}</h3>
-        <p className="mt-1 text-sm text-muted-foreground">{es ? `El logo principal permanece sin cambios · Uso de diseño · ${logo.width}×${logo.height}` : `Primary logo above remains unchanged · Designer use · ${logo.width}×${logo.height}`}</p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <Button asChild variant="outline" size="sm"><a href={logo.url} download={logo.filename} aria-label={es ? "Descargar PNG alternativo DOG" : "Download alternate DOG PNG"}><Download />{es ? "PNG DOG de alta resolución" : "High-resolution DOG PNG"}</a></Button>
-          <Button asChild variant="outline" size="sm"><a href={logo.vectorUrl} download={logo.vectorFilename} aria-label={es ? "Descargar Illustrator AI alternativo DOG" : "Download alternate DOG Illustrator AI"}><Download />{es ? "Illustrator AI" : "Illustrator AI"}</a></Button>
+    <div className="mt-6 space-y-4" aria-label={es ? "Logos alternativos suministrados" : "Additional supplied team marks"}>
+      {SJB_TEAM_LOGO_LIBRARY.filter(entry => !entry.primary).map(entry => <article key={entry.id} className="flex flex-col gap-4 border border-border bg-card p-4 sm:flex-row sm:items-center" aria-labelledby={`${entry.id}-title`}>
+        <img src={entry.preview} alt={es ? entry.nameEs : entry.nameEn} className="h-36 w-full max-w-64 object-contain" loading="lazy" />
+        <div className="min-w-0 flex-1">
+          <h3 id={`${entry.id}-title`} className="font-semibold">{es ? entry.nameEs : entry.nameEn}</h3>
+          <p className="mt-1 text-sm text-muted-foreground">{es ? entry.noteEs : entry.noteEn} · {entry.width}×{entry.height}</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {entry.files.map(file => <Button key={file.url} asChild variant="outline" size="sm"><a href={file.url} download={file.filename} aria-label={`${es ? "Descargar" : "Download"} ${entry.nameEn} ${file.format}`}><Download />{file.label}</a></Button>)}
+          </div>
         </div>
-      </div>
-    </article>)}
+      </article>)}
+    </div>
     <p className="mt-2 text-xs text-muted-foreground">{SJB_ONE_INK_NOTE}</p>
     <SouthAlabamaBrandGuide es={es} />
     <ul className="mt-6 grid gap-4 sm:grid-cols-2">

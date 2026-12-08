@@ -1,3 +1,8 @@
+## Updated primary Bowl team logos
+- [x] Preserved Chris's December 8 team-logo package and 97-page South Alabama university guide; all nine hosted originals verified byte-identical to the uploads, including PNG, SVG, AI and PDF sources.
+- [x] New full Fresno State Bulldog and South Alabama Jaguars lockup are primary everywhere SJB_EVENT team data is consumed; Jaguar-only and DOG are alternates, fs.png/ja.png are labelled legacy, home-left/away-right is unchanged and saved Canva/shirt artwork is not implicitly rewritten.
+- [x] Public team reveal, Designer files, Master Assets and Production now carry the usable originals; the general university guide remains staff-only. Fifty-four focused tests pass. Real browser SVG/PDF hashes, English/Spanish switching, app/share galleries, four South formats, six grouped team artworks and desktop/phone no-overflow/page-error checks pass.
+
 ## Myke Towers halftime campaign
 - [x] Preserve and register the supplied Myke Towers marketing photo, add it to the relevant Bowl marketing/designer/master-asset areas and update the production workstream; Chris explicitly approved the unchanged JPEG for public source downloads.
 - [x] Create, preview, obtain approval for and save four coordinated English/Spanish Canva halftime billboards at 840 × 400 and 1728 × 512; preserve every existing billboard source and the active seven-design football campaign.

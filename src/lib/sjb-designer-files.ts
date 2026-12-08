@@ -11,12 +11,13 @@ import { SJB_SELECTED_BILLBOARDS, selectedBillboardArtwork } from './sjb-selecte
 import { SJB_EMAIL_BANNERS, SJB_EMAIL_BANNER_CANVA_URL } from './sjb-email-banners';
 import { SJB_MARKETING_IMAGES } from './sjb-marketing-images';
 import { SJB_MYKE_TOWERS_BILLBOARDS, SJB_MYKE_TOWERS_IMAGE } from './sjb-myke-towers';
+import { SJB_TEAM_LOGO_DOWNLOADS, SJB_TEAM_LOGO_LIBRARY, SJB_TEAM_UNIVERSITY_GUIDE } from './sjb-team-logo-sources';
 
 export interface SjbDesignerFileLink { label: string; url: string; kind: 'canva' | 'source' | 'print' }
 export interface SjbDesignerFile {
   id: string;
   title: string;
-  area: 'Social & digital' | 'Print & event materials' | 'Signage' | 'Creator Zone · test sources' | 'Artist & image originals';
+  area: 'Team brand sources' | 'Social & digital' | 'Print & event materials' | 'Signage' | 'Creator Zone · test sources' | 'Artist & image originals';
   state: string;
   image?: string | undefined;
   updated?: string | undefined;
@@ -24,7 +25,19 @@ export interface SjbDesignerFile {
   files: SjbDesignerFileLink[];
 }
 const gift = SJB_WORKSTREAMS.find(work => work.id === 'gift-certificate');
+const teamDesignerFile = (team: 'home' | 'away'): SjbDesignerFile => {
+  const primary = SJB_TEAM_LOGO_LIBRARY.find(entry => entry.primary && entry.team === team);
+  const title = team === 'home' ? 'Fresno State · Primary logo & supplied alternates' : 'South Alabama · Primary lockup & supplied alternates';
+  return {
+    id: `team-logos-${team}`, title, area: 'Team brand sources', state: 'Primary logo replaced December 8 · original sources', updated: '2026-12-08', image: primary?.preview,
+    note: 'Chris selected the new full team logo as primary across Bowl data. Editable vectors and earlier supplied artwork remain separate; no separate school approval is recorded, and saved campaign artwork is not rewritten implicitly.',
+    files: SJB_TEAM_LOGO_DOWNLOADS.filter(file => file.team === team).map(file => ({ label: `${file.entryLabel} · ${file.label}`, url: file.url, kind: 'source' })),
+  };
+};
 export const SJB_DESIGNER_FILES: readonly SjbDesignerFile[] = [
+  teamDesignerFile('home'),
+  teamDesignerFile('away'),
+  { id: 'south-alabama-university-guide', title: SJB_TEAM_UNIVERSITY_GUIDE.title, area: 'Team brand sources', state: 'Supplied institutional reference · staff only', updated: '2026-12-08', image: SJB_TEAM_LOGO_LIBRARY.find(entry => entry.id === 'south-primary')?.preview, note: SJB_TEAM_UNIVERSITY_GUIDE.note, files: [{ label: `Unchanged original PDF · ${SJB_TEAM_UNIVERSITY_GUIDE.pages} pages`, url: SJB_TEAM_UNIVERSITY_GUIDE.url, kind: 'source' }] },
   { id: 'varsity-all', title: 'Varsity Print · complete layered set', area: 'Social & digital', state: 'Template · example content', updated: SJB_WORKSTREAMS.find(work => work.id === 'social-varsity-print')?.updated, image: SJB_VARSITY_TEMPLATES[0]?.url,
     note: `${SJB_VARSITY_MASTER_LAYERS} Animated exports are withheld until final content is ready.`, files: [{ label: 'All ten layered PSDs · ZIP', url: SJB_VARSITY_ALL_PSD_URL, kind: 'source' }, { label: 'All-in-one Canva master · 10 pages', url: SJB_VARSITY_CANVA_MASTER, kind: 'canva' }] },
   ...SJB_VARSITY_TEMPLATES.map(t => ({ id: `varsity-${t.file}`, title: `Varsity Print · ${t.name}`, area: 'Social & digital' as const, state: 'Template · example content', image: t.url, note: `${t.width} × ${t.height} px. Preserve the frame, date lockup and partner footer; replace example copy before use.`, files: [{ label: 'Layered PSD · ZIP', url: t.psdUrl, kind: 'source' as const }, { label: 'Layered Canva master', url: t.canvaUrl, kind: 'canva' as const }] })),
@@ -45,6 +58,8 @@ export const SJB_DESIGNER_FILES: readonly SjbDesignerFile[] = [
 ];
 
 const PUBLIC_SOURCE_IDS = new Set([
+  'team-logos-home',
+  'team-logos-away',
   'varsity-all',
   ...SJB_VARSITY_TEMPLATES.map(template => `varsity-${template.file}`),
   'gift-certificate',

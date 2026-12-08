@@ -67,6 +67,13 @@ describe('Bowl selected asset ZIP', () => {
     expect(emails).toHaveLength(SJB_EMAIL_BANNERS.length);
     expect(emails.map(asset => asset.file)).toEqual(SJB_EMAIL_BANNERS.map(banner => banner.download));
   });
+  it('includes twelve team-logo originals as six grouped artworks with the general guide excluded', () => {
+    const sources = SJB_SELECTABLE_ASSETS.filter(asset => asset.group === 'Team-logo-sources');
+    expect(sources).toHaveLength(12);
+    expect(groupSjbArtwork(sources)).toHaveLength(6);
+    expect(sources.filter(asset => asset.id.startsWith('team-logo-legacy-')).map(asset => asset.file)).toEqual(['fs.png', 'ja.png']);
+    expect(sources.every(asset => !asset.file.includes('brand-guidelines'))).toBe(true);
+  });
   it('includes the Chris-approved Myke Towers source as one public unchanged JPEG', () => {
     const sources = SJB_SELECTABLE_ASSETS.filter(asset => asset.group === 'Marketing-myke-towers' && asset.id === 'myke-towers-halftime-source');
     expect(sources).toHaveLength(1);
@@ -96,9 +103,9 @@ describe('Bowl selected asset ZIP', () => {
 });
 
 describe('Bowl matching-artwork gallery groups', () => {
-  it('condenses all 75 repeated previews without losing a downloadable file', () => {
+  it('condenses all 83 repeated previews without losing a downloadable file', () => {
     const grouped = groupSjbArtwork(SJB_SELECTABLE_ASSETS);
-    expect(grouped).toHaveLength(SJB_SELECTABLE_ASSETS.length - 75);
+    expect(grouped).toHaveLength(SJB_SELECTABLE_ASSETS.length - 83);
     expect(grouped.flatMap(item => item.assets.map(asset => asset.id)).sort()).toEqual(SJB_SELECTABLE_ASSETS.map(asset => asset.id).sort());
     expect(new Set(grouped.flatMap(item => item.assets.map(asset => asset.id))).size).toBe(SJB_SELECTABLE_ASSETS.length);
   });

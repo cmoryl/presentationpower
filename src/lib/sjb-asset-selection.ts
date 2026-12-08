@@ -15,6 +15,7 @@ import lanyards from '@/assets/sjb-lanyards/SJB_lanyard_template.ai.asset.json';
 import lettering from '@/assets/sjb/curved-lettering.ai.asset.json';
 import { cleanSjbSocialImage } from './sjb-clean-social-image';
 import { hasAiLabel } from './strip-image-metadata';
+import { SJB_TEAM_LOGO_DOWNLOADS } from './sjb-team-logo-sources';
 
 export interface SjbSelectableAsset {
   id: string;
@@ -155,8 +156,20 @@ function set5SelectableAssets(removed: readonly string[] = []): SjbSelectableAss
   });
 }
 
+const TEAM_LOGO_SOURCE_ASSETS: readonly SjbSelectableAsset[] = SJB_TEAM_LOGO_DOWNLOADS.map(file => ({
+  id: file.id,
+  label: `${file.entryLabel} · ${file.label}`,
+  file: file.filename,
+  url: file.url,
+  preview: file.preview,
+  group: 'Team-logo-sources',
+  source: `Chris · supplied ${file.current === 'legacy' ? 'earlier' : 'December 8'} original · ${file.current}`,
+  note: `${file.note} Original bytes retained; no separate school approval is recorded.`,
+}));
+
 /** Everything except availability-dependent Set 5 artwork. */
 export const SJB_SELECTABLE_CORE_ASSETS: readonly SjbSelectableAsset[] = [
+  ...TEAM_LOGO_SOURCE_ASSETS,
   ...SJB_SELECTABLE_ORIGINALS,
   ...GIFT_SOURCE_ASSETS,
   ...VARSITY_SOURCE_ASSETS,
