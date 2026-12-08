@@ -1,3 +1,6 @@
+## Visual public asset browser
+- [x] Replace the long download listing with thirteen visual collection cards, search, file filters, enlarged previews and retained individual/set/selected ZIP downloads.
+- [x] Public desktop/phone collection switching, artwork preview, search reset and real selected ZIP verified; no overflow or page errors after hydration. Twelve focused tests pass.
 ## Bowl selected-asset handoff
 - [x] Add individual selection, group/all selection, selected-assets ZIP preparation/download and a copyable published public master link; four Illustrator originals also have individual downloads.
 - [x] App/share real selected vector/social ZIP downloads, selection invalidation, set selection and phone no-overflow verified; five selection tests cover exact contents, deduplication and failed-file rejection. Existing full-set and individual downloads retained.
