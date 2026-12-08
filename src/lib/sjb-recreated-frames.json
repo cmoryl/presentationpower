@@ -1,0 +1,198 @@
+[
+  {
+    "id": "recreated-full-native",
+    "style": "full",
+    "width": 1291,
+    "height": 918,
+    "file": "recreated-frame-full-1291x918",
+    "sourceDesignId": "DAHdKF6WVyg",
+    "sourcePage": 1,
+    "sourceGroups": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "recreated-full-square",
+    "style": "full",
+    "width": 1080,
+    "height": 1080,
+    "file": "recreated-frame-full-1080x1080",
+    "sourceDesignId": "DAHdKF6WVyg",
+    "sourcePage": 1,
+    "sourceGroups": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "recreated-full-portrait",
+    "style": "full",
+    "width": 1080,
+    "height": 1350,
+    "file": "recreated-frame-full-1080x1350",
+    "sourceDesignId": "DAHdKF6WVyg",
+    "sourcePage": 1,
+    "sourceGroups": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "recreated-full-tall",
+    "style": "full",
+    "width": 1080,
+    "height": 1440,
+    "file": "recreated-frame-full-1080x1440",
+    "sourceDesignId": "DAHdKF6WVyg",
+    "sourcePage": 1,
+    "sourceGroups": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "recreated-full-story",
+    "style": "full",
+    "width": 1080,
+    "height": 1920,
+    "file": "recreated-frame-full-1080x1920",
+    "sourceDesignId": "DAHdKF6WVyg",
+    "sourcePage": 1,
+    "sourceGroups": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "recreated-full-landscape",
+    "style": "full",
+    "width": 1920,
+    "height": 1080,
+    "file": "recreated-frame-full-1920x1080",
+    "sourceDesignId": "DAHdKF6WVyg",
+    "sourcePage": 1,
+    "sourceGroups": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "recreated-full-link",
+    "style": "full",
+    "width": 1200,
+    "height": 628,
+    "file": "recreated-frame-full-1200x628",
+    "sourceDesignId": "DAHdKF6WVyg",
+    "sourcePage": 1,
+    "sourceGroups": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "recreated-minimal-native",
+    "style": "minimal",
+    "width": 1291,
+    "height": 918,
+    "file": "recreated-frame-minimal-1291x918",
+    "sourceDesignId": "DAHdKF6WVyg",
+    "sourcePage": 1,
+    "sourceGroups": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "recreated-minimal-square",
+    "style": "minimal",
+    "width": 1080,
+    "height": 1080,
+    "file": "recreated-frame-minimal-1080x1080",
+    "sourceDesignId": "DAHdKF6WVyg",
+    "sourcePage": 1,
+    "sourceGroups": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "recreated-minimal-portrait",
+    "style": "minimal",
+    "width": 1080,
+    "height": 1350,
+    "file": "recreated-frame-minimal-1080x1350",
+    "sourceDesignId": "DAHdKF6WVyg",
+    "sourcePage": 1,
+    "sourceGroups": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "recreated-minimal-tall",
+    "style": "minimal",
+    "width": 1080,
+    "height": 1440,
+    "file": "recreated-frame-minimal-1080x1440",
+    "sourceDesignId": "DAHdKF6WVyg",
+    "sourcePage": 1,
+    "sourceGroups": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "recreated-minimal-story",
+    "style": "minimal",
+    "width": 1080,
+    "height": 1920,
+    "file": "recreated-frame-minimal-1080x1920",
+    "sourceDesignId": "DAHdKF6WVyg",
+    "sourcePage": 1,
+    "sourceGroups": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "recreated-minimal-landscape",
+    "style": "minimal",
+    "width": 1920,
+    "height": 1080,
+    "file": "recreated-frame-minimal-1920x1080",
+    "sourceDesignId": "DAHdKF6WVyg",
+    "sourcePage": 1,
+    "sourceGroups": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "recreated-minimal-link",
+    "style": "minimal",
+    "width": 1200,
+    "height": 628,
+    "file": "recreated-frame-minimal-1200x628",
+    "sourceDesignId": "DAHdKF6WVyg",
+    "sourcePage": 1,
+    "sourceGroups": [
+      1,
+      2
+    ]
+  }
+]

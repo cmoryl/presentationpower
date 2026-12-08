@@ -2,6 +2,7 @@
 import records from './sjb-development-imagery.json';
 import { SJB_SOCIAL_STUDIO_COLLECTIONS } from './sjb-social-studio';
 import { SJB_SOCIAL_FRAMES } from './sjb-social-frames';
+import { SJB_RECREATED_FRAMES } from './sjb-recreated-frames';
 import { SJB_EVENT } from './san-juan-bowl';
 import { sjbDevelopmentArtworkRetired } from './sjb-retired-announcements';
 
@@ -23,6 +24,11 @@ function extracted(id: string, title: string, note: string): SjbDevelopmentSet {
 }
 const sharedNote = 'Extracted Canva master imagery. Fused artwork remains one image; additional banner-specific layers are not certified complete. Obsolete conference marks excluded.';
 export const SJB_DEVELOPMENT_SETS: readonly SjbDevelopmentSet[] = [
+  { id: 'recreated-frames', title: 'Frame overlays · Recreated vectors', note: 'Frame-only Canva vector extracts and review size adaptations. Racing stripes and Clean keyline; no campaign content. Earlier supplied frames remain separate.', zip: '', images: SJB_RECREATED_FRAMES.flatMap(f => [
+    { label: f.name, file: `${f.file}.png`, url: f.url, preview: f.url, width: f.width, height: f.height, source: 'Canva frame vectors · Page 1', note: 'Transparent frame-only review variation' },
+    { label: `${f.name} · @2x`, file: `${f.file}-2x.png`, url: f.url2x, preview: f.url, width: f.width*2, height: f.height*2, source: 'Rendered from extracted vectors', note: 'Transparent doubled vector render' },
+    { label: `${f.name} · SVG`, file: `${f.file}.svg`, url: f.svg, preview: f.url, width: f.width, height: f.height, source: 'Canva frame vectors · Page 1', note: 'Vector frame-only review variation' },
+  ]) },
   extracted('varsity-cream', 'Varsity Print · Cream', '80 image layers from the nine active supplied PSD formats. Backgrounds, halftone, palms, texture, logo, footer, partners and frames; example text/date layers and the withdrawn square placeholder are omitted.'),
   extracted('varsity-white', 'Varsity Print · White', 'Eight embedded images from the White Canva master; other formats retain their original Canva sources. Not ten newly extracted White PSDs.'),
   ...SJB_SOCIAL_STUDIO_COLLECTIONS.map(c => extracted(c.id, c.name, sharedNote)),

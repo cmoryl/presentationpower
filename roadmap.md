@@ -1,3 +1,9 @@
+## Recreated Canva frame overlays
+- [x] Extracted only the recreated border and diagonal vectors; Canva design unchanged, logos/helmets/photography/copy excluded.
+- [x] Added Racing stripes and Clean keyline in six existing ratios plus native eblast size, with 28 transparent PNGs and 14 SVGs; earlier frames retained separately. Social gallery, reusable imagery and Production source link updated.
+- [x] Visual contact sheets inspected; corrected centre ticks stretching on wide sizes. All exports pass transparency/metadata/vector-only checks and thirteen focused tests pass; automatic build OK.
+- [ ] Gallery interaction and real download browser verification blocked: public Social page navigation timed out twice. Frame artwork is review variations, not newly saved Canva masters or production approval.
+
 ## Sonesta hotel elevator designs
 - [x] Added guides to all three live PDF/SVG/PNG files: panel boundary, confirmed vertical centre division and 1½-inch review safe zones on each door; clean artwork retained. All three PDFs visually inspected with no clipping/overlap defects; exact dimensions, unchanged source geometry and all nine served file hashes verified. Signed-in section remains blocked by test sign-in HTTP 500.
 - [x] Created coordinated bilingual welcome reviews at all three supplied exact sizes; Sonesta appears in Production without invented hotel logos or door splits.
