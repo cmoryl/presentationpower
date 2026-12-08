@@ -24,7 +24,7 @@ function extracted(id: string, title: string, note: string): SjbDevelopmentSet {
 }
 const sharedNote = 'Extracted Canva master imagery. Fused artwork remains one image; additional banner-specific layers are not certified complete. Obsolete conference marks excluded.';
 export const SJB_DEVELOPMENT_SETS: readonly SjbDevelopmentSet[] = [
-  { id: 'recreated-frames', title: 'Frame overlays · Recreated vectors', note: 'Frame-only Canva vector extracts and review size adaptations. Racing stripes and Clean keyline; no campaign content. Earlier supplied frames remain separate.', zip: '', images: SJB_RECREATED_FRAMES.flatMap(f => [
+  { id: 'recreated-frames', title: 'Frame overlays · Recreated vectors', note: 'Frame-only Canva vector extracts and review size adaptations. Light and Dark in Racing stripes and Clean keyline; no campaign content. Earlier supplied frames remain separate.', zip: '', images: SJB_RECREATED_FRAMES.flatMap(f => [
     { label: f.name, file: `${f.file}.png`, url: f.url, preview: f.url, width: f.width, height: f.height, source: 'Canva frame vectors · Page 1', note: 'Transparent frame-only review variation' },
     { label: `${f.name} · @2x`, file: `${f.file}-2x.png`, url: f.url2x, preview: f.url, width: f.width*2, height: f.height*2, source: 'Rendered from extracted vectors', note: 'Transparent doubled vector render' },
     { label: `${f.name} · SVG`, file: `${f.file}.svg`, url: f.svg, preview: f.url, width: f.width, height: f.height, source: 'Canva frame vectors · Page 1', note: 'Vector frame-only review variation' },

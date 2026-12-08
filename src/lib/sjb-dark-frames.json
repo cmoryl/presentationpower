@@ -1,0 +1,212 @@
+[
+  {
+    "id": "recreated-dark-full-native",
+    "style": "full",
+    "width": 1291,
+    "height": 918,
+    "file": "recreated-frame-dark-full-1291x918",
+    "sourceDesignId": "DAHdKF6WVyg",
+    "sourcePage": 1,
+    "sourceGroups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "tone": "dark"
+  },
+  {
+    "id": "recreated-dark-full-square",
+    "style": "full",
+    "width": 1080,
+    "height": 1080,
+    "file": "recreated-frame-dark-full-1080x1080",
+    "sourceDesignId": "DAHdKF6WVyg",
+    "sourcePage": 1,
+    "sourceGroups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "tone": "dark"
+  },
+  {
+    "id": "recreated-dark-full-portrait",
+    "style": "full",
+    "width": 1080,
+    "height": 1350,
+    "file": "recreated-frame-dark-full-1080x1350",
+    "sourceDesignId": "DAHdKF6WVyg",
+    "sourcePage": 1,
+    "sourceGroups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "tone": "dark"
+  },
+  {
+    "id": "recreated-dark-full-tall",
+    "style": "full",
+    "width": 1080,
+    "height": 1440,
+    "file": "recreated-frame-dark-full-1080x1440",
+    "sourceDesignId": "DAHdKF6WVyg",
+    "sourcePage": 1,
+    "sourceGroups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "tone": "dark"
+  },
+  {
+    "id": "recreated-dark-full-story",
+    "style": "full",
+    "width": 1080,
+    "height": 1920,
+    "file": "recreated-frame-dark-full-1080x1920",
+    "sourceDesignId": "DAHdKF6WVyg",
+    "sourcePage": 1,
+    "sourceGroups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "tone": "dark"
+  },
+  {
+    "id": "recreated-dark-full-landscape",
+    "style": "full",
+    "width": 1920,
+    "height": 1080,
+    "file": "recreated-frame-dark-full-1920x1080",
+    "sourceDesignId": "DAHdKF6WVyg",
+    "sourcePage": 1,
+    "sourceGroups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "tone": "dark"
+  },
+  {
+    "id": "recreated-dark-full-link",
+    "style": "full",
+    "width": 1200,
+    "height": 628,
+    "file": "recreated-frame-dark-full-1200x628",
+    "sourceDesignId": "DAHdKF6WVyg",
+    "sourcePage": 1,
+    "sourceGroups": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "tone": "dark"
+  },
+  {
+    "id": "recreated-dark-minimal-native",
+    "style": "minimal",
+    "width": 1291,
+    "height": 918,
+    "file": "recreated-frame-dark-minimal-1291x918",
+    "sourceDesignId": "DAHdKF6WVyg",
+    "sourcePage": 1,
+    "sourceGroups": [
+      1,
+      2
+    ],
+    "tone": "dark"
+  },
+  {
+    "id": "recreated-dark-minimal-square",
+    "style": "minimal",
+    "width": 1080,
+    "height": 1080,
+    "file": "recreated-frame-dark-minimal-1080x1080",
+    "sourceDesignId": "DAHdKF6WVyg",
+    "sourcePage": 1,
+    "sourceGroups": [
+      1,
+      2
+    ],
+    "tone": "dark"
+  },
+  {
+    "id": "recreated-dark-minimal-portrait",
+    "style": "minimal",
+    "width": 1080,
+    "height": 1350,
+    "file": "recreated-frame-dark-minimal-1080x1350",
+    "sourceDesignId": "DAHdKF6WVyg",
+    "sourcePage": 1,
+    "sourceGroups": [
+      1,
+      2
+    ],
+    "tone": "dark"
+  },
+  {
+    "id": "recreated-dark-minimal-tall",
+    "style": "minimal",
+    "width": 1080,
+    "height": 1440,
+    "file": "recreated-frame-dark-minimal-1080x1440",
+    "sourceDesignId": "DAHdKF6WVyg",
+    "sourcePage": 1,
+    "sourceGroups": [
+      1,
+      2
+    ],
+    "tone": "dark"
+  },
+  {
+    "id": "recreated-dark-minimal-story",
+    "style": "minimal",
+    "width": 1080,
+    "height": 1920,
+    "file": "recreated-frame-dark-minimal-1080x1920",
+    "sourceDesignId": "DAHdKF6WVyg",
+    "sourcePage": 1,
+    "sourceGroups": [
+      1,
+      2
+    ],
+    "tone": "dark"
+  },
+  {
+    "id": "recreated-dark-minimal-landscape",
+    "style": "minimal",
+    "width": 1920,
+    "height": 1080,
+    "file": "recreated-frame-dark-minimal-1920x1080",
+    "sourceDesignId": "DAHdKF6WVyg",
+    "sourcePage": 1,
+    "sourceGroups": [
+      1,
+      2
+    ],
+    "tone": "dark"
+  },
+  {
+    "id": "recreated-dark-minimal-link",
+    "style": "minimal",
+    "width": 1200,
+    "height": 628,
+    "file": "recreated-frame-dark-minimal-1200x628",
+    "sourceDesignId": "DAHdKF6WVyg",
+    "sourcePage": 1,
+    "sourceGroups": [
+      1,
+      2
+    ],
+    "tone": "dark"
+  }
+]
