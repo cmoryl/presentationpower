@@ -3,7 +3,7 @@ import { Button } from "@/design-system/element";
 import { useQuery } from "@tanstack/react-query";
 import { RequireAdmin } from "@/components/AdminShell";
 import { getSjbCredentialFiles } from "@/lib/sjb-credential-files.functions";
-import { SJB_ATTENDEE_BADGE_FILES, SJB_CREDENTIAL_BADGES, SJB_CREDENTIAL_CANVA_URL, SJB_CREDENTIAL_INFLUENCER_FIELD_ACCESS, SJB_CREDENTIAL_INFLUENCER_ZONE } from "@/lib/sjb-credential-badges";
+import { SJB_ATTENDEE_BADGE_FILES, SJB_CREDENTIAL_BADGES, SJB_CREDENTIAL_CANVA_URL, SJB_CREDENTIAL_INFLUENCER_FIELD_ACCESS, SJB_CREDENTIAL_INFLUENCER_ZONE, SJB_CREDENTIAL_PRINT_PACKAGE_KEY } from "@/lib/sjb-credential-badges";
 import { SjbShirtPhotos } from "./SjbShirtPhotos";
 import { SjbLanyards } from "@/components/events/SjbLanyards";
 import { SJB_BADGE_SIZE } from "@/lib/sjb-merch-comps";
@@ -44,6 +44,7 @@ function SjbBadgesAdminPage() {
         <p className="mt-2 text-sm text-muted-foreground">Eleven credential designs and the shared credential terms back, exported directly from Canva. PNG downloads are artwork proofs, not vector print masters.</p>
         <p className="mt-2 max-w-3xl text-sm text-muted-foreground"><strong>{SJB_CREDENTIAL_INFLUENCER_ZONE.id} = {SJB_CREDENTIAL_INFLUENCER_ZONE.label}.</strong> This zone appears on every credential. On Social, I is the only filled access-zone letter; on every other role it remains unhighlighted. The shared back says “{SJB_CREDENTIAL_INFLUENCER_FIELD_ACCESS}”.</p>
         <Button asChild variant="outline" size="sm" className="mt-3"><a href={SJB_CREDENTIAL_CANVA_URL} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Open credentials in Canva</a></Button>
+        <div className="mt-3"><Button asChild size="sm"><a href={u(SJB_CREDENTIAL_PRINT_PACKAGE_KEY)} download="SJB-Credentials-Print-Ready-dec08.zip"><Download aria-hidden />Download printer package (ZIP)</a></Button><p className="mt-1 text-sm text-muted-foreground">11 credentials, front + back PDFs, 0.125 in bleed, crop marks. Rebuilt Dec 8 from the live Canva file.</p></div>
         <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {SJB_CREDENTIAL_BADGES.map((badge) => (
             <li key={badge.page} className="rounded-md border border-border bg-background p-4">

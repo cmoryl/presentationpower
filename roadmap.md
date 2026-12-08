@@ -438,3 +438,6 @@
 - [x] Publish the unchanged approved original and clean preview on the event T-shirts page, Production entry and Master Assets; retain earlier comps as admin-only.
 - [x] Test approved status and public catalogue inclusion with private-comp exclusions.
 - [x] Verified signed-out shirt preview on desktop/phone, byte-identical Illustrator download, private-comp exclusion and public Master Assets entry.
+
+## Bowl credentials Dec 8 sync (2026-12-08)
+- [x] All 12 pages on Dec 8 exports, printer package ZIP as admin-only signed download, Production note updated, Dec 7 PNGs removed.
