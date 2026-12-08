@@ -32,8 +32,9 @@ describe("Bowl event isolation", () => {
     expect(SJB_EVENT_AREAS.find((area) => area.id === "signage")?.tools.map((tool) => tool.link.hash).filter(Boolean)).toEqual(["main-stage", "pennant-banners", "feather-flags", "bus-wraps", "screen-loops"]);
   });
   it("omits every internal production destination for signed-out visitors", () => {
-    expect(sjbEventAreas(false).flatMap((area) => area.tools).filter((tool) => tool.link.to === "/events/san-juan-bowl/production")).toEqual([]);
-    expect(sjbEventAreas(true).flatMap((area) => area.tools).filter((tool) => tool.link.to === "/events/san-juan-bowl/production").length).toBe(22);
+    const internal = (to: string) => to === "/events/san-juan-bowl/production" || to === "/events/san-juan-bowl/creator-zone";
+    expect(sjbEventAreas(false).flatMap((area) => area.tools).filter((tool) => internal(tool.link.to))).toEqual([]);
+    expect(sjbEventAreas(true).flatMap((area) => area.tools).filter((tool) => tool.link.to === "/events/san-juan-bowl/creator-zone").length).toBe(3);
   });
   it("links the master assets gallery from the event home areas for everyone", () => {
     expect(sjbEventAreas(true).find((area) => area.id === "brand")?.tools.map((t) => t.link.to)).toContain("/events/san-juan-bowl/assets");

@@ -446,3 +446,4 @@
 - [x] Myke Towers halftime set rebuilt from Chris's template look (6 sizes × EN/ES, Canva files)
 - [x] Myke Towers halftime area in Production + Event materials menu
 - [x] Teams announcement billboards on Billboards page
+- [x] Creator Zone influencer concepts moved to own signed-in page
