@@ -145,9 +145,10 @@ export const SJB_SELECTABLE_CORE_ASSETS: readonly SjbSelectableAsset[] = [
   ...EMAIL_BANNER_ASSETS,
 ];
 
-/** Public master catalogue with persisted Set 5 deletions applied before display or ZIP selection. */
-export function sjbMasterAssets(removedSet5: readonly string[] = []): readonly SjbSelectableAsset[] {
-  return [...SJB_SELECTABLE_CORE_ASSETS, ...set5SelectableAssets(removedSet5)];
+/** Public master catalogue with persisted Set 5 and admin gallery removals applied before display or ZIP selection. */
+export function sjbMasterAssets(removedSet5: readonly string[] = [], removedMaster: readonly string[] = []): readonly SjbSelectableAsset[] {
+  const removed = new Set(removedMaster);
+  return [...SJB_SELECTABLE_CORE_ASSETS, ...set5SelectableAssets(removedSet5)].filter(asset => !removed.has(asset.id));
 }
 
 export const SJB_SELECTABLE_ASSETS: readonly SjbSelectableAsset[] = sjbMasterAssets();

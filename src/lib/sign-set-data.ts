@@ -26,7 +26,7 @@ export async function saveSignTemplate(p: { name: string; kind: SignKind; layout
   if (!u.user) throw new Error("Sign in to save templates.");
   return must(await supabase.from("sign_templates").insert({
     name: p.name, kind: p.kind, layout_id: p.layoutId, source_label: p.sourceLabel, w_in: p.wIn, h_in: p.hIn,
-    edits: p.edits as unknown as Json, fields: p.fields as unknown as Json, created_by: u.user.id, status: "draft",
+    edits: p.edits as unknown as NonNullable<Json>, fields: p.fields as unknown as NonNullable<Json>, created_by: u.user.id, status: "draft",
   }).select("id").single()).id;
 }
 
@@ -86,13 +86,13 @@ export async function listSignSetEvents(): Promise<{ event_id: string; choices: 
 }
 
 export async function saveSignSetChoices(eventId: string, choices: Partial<Record<SignKind, string>>, copiedFrom?: string | null) {
-  must(await supabase.from("event_sign_sets").upsert({ event_id: eventId, choices: choices as unknown as Json, ...(copiedFrom !== undefined ? { copied_from: copiedFrom } : {}) }).select("event_id").single());
+  must(await supabase.from("event_sign_sets").upsert({ event_id: eventId, choices: choices as unknown as NonNullable<Json>, ...(copiedFrom !== undefined ? { copied_from: copiedFrom } : {}) }).select("event_id").single());
 }
 
 /** Upsert one built sign and write its filled edits where the editor reads them. */
 export async function saveEventSign(p: { eventId: string; spotId: string; templateId: string; fields: Record<string, string>; status: SignStatus; edits: KioskEdits; overwriteEdits: boolean }) {
   const row = must(await supabase.from("event_signs").upsert(
-    { event_id: p.eventId, spot_id: p.spotId, template_id: p.templateId, fields: p.fields as unknown as Json, status: p.status },
+    { event_id: p.eventId, spot_id: p.spotId, template_id: p.templateId, fields: p.fields as unknown as NonNullable<Json>, status: p.status },
     { onConflict: "event_id,spot_id" },
   ).select("id").single());
   const key = `signset:${row.id}`;
@@ -101,7 +101,7 @@ export async function saveEventSign(p: { eventId: string; spotId: string; templa
     if (have.data) return row.id;
   }
   const { data: u } = await supabase.auth.getUser();
-  const { error } = await supabase.from("kiosk_layer_edits").upsert({ booth_id: key, edits: p.edits as unknown as Json, updated_by: u.user?.id ?? null, updated_at: new Date().toISOString() });
+  const { error } = await supabase.from("kiosk_layer_edits").upsert({ booth_id: key, edits: p.edits as unknown as NonNullable<Json>, updated_by: u.user?.id ?? null, updated_at: new Date().toISOString() });
   if (error) throw new Error(error.message);
   return row.id;
 }

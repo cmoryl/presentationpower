@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useSuspenseQuery } from '@tanstack/react-query';
-import { Download, ArrowLeft, Search, Maximize2, X, ArrowRight, Files } from 'lucide-react';
+import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { Download, ArrowLeft, Search, Maximize2, X, ArrowRight, Files, RotateCcw } from 'lucide-react';
 import { Button, Input } from '@/design-system/element';
 import { SjbShell, SjbLink } from '../SjbShare';
 import { SJB_MASTER_ASSET_ZIP, SJB_ILLUSTRATOR_PIECE_ZIP } from '@/lib/sjb-master-assets';
@@ -9,6 +10,9 @@ import { SJB_DEVELOPMENT_SETS } from '@/lib/sjb-development-imagery';
 import { SJB_RECENT_CANVA } from '@/lib/sjb-recent-canva';
 import { SJB_SET5_PACKS } from '@/lib/sjb-set5-assets';
 import { set5RemovalsOptions } from '@/lib/sjb-set5-availability';
+import { masterAssetRemovalsOptions } from '@/lib/sjb-master-asset-availability';
+import { updateMasterAssetRemovals } from '@/lib/sjb-master-asset-removals.functions';
+import { useIsAdmin } from '@/hooks/use-is-admin';
 import { SJB_VARSITY_ALL_PSD_URL } from '@/lib/sjb-social-varsity';
 import { AssetSelectionProvider, AssetSelect, AssetGroupSelect } from './AssetSelection';
 import { groupSjbArtwork, sjbMasterAssets, type SjbArtworkGroup } from '@/lib/sjb-asset-selection';
@@ -30,7 +34,17 @@ const extension = (file: string) => file.split('.').pop()?.toUpperCase() ?? 'FIL
 
 export function MasterAssetsPage() {
   const { data: removedSet5 } = useSuspenseQuery(set5RemovalsOptions);
-  const assets = useMemo(() => sjbMasterAssets(removedSet5), [removedSet5]);
+  const { data: removedMaster } = useSuspenseQuery(masterAssetRemovalsOptions);
+  const isAdmin = useIsAdmin();
+  const queryClient = useQueryClient();
+  const updateRemovals = useServerFn(updateMasterAssetRemovals);
+  const [restoreBusy, setRestoreBusy] = useState(false);
+  const [restoreError, setRestoreError] = useState('');
+  const assets = useMemo(() => sjbMasterAssets(removedSet5, removedMaster), [removedSet5, removedMaster]);
+  const removedAssets = useMemo(() => {
+    const removed = new Set(removedMaster);
+    return sjbMasterAssets(removedSet5).filter(asset => removed.has(asset.id));
+  }, [removedSet5, removedMaster]);
   const artwork = useMemo(() => groupSjbArtwork(assets), [assets]);
   const availableGroups = useMemo(() => groups.filter(group => assets.some(asset => asset.group === group.id)), [assets]);
   const [group, setGroup] = useState('all');
@@ -61,6 +75,17 @@ export function MasterAssetsPage() {
     if (cover) usedCovers.add(cover.preview);
     return { item, collection, cover, uniqueArtwork: groupSjbArtwork(collection).length };
   });
+  async function changeRemovals(ids: readonly string[], action: 'remove' | 'restore') {
+    await updateRemovals({ data: { assetIds: [...ids], action } });
+    await queryClient.invalidateQueries({ queryKey: masterAssetRemovalsOptions.queryKey });
+    setSelected(null);
+  }
+  async function restore(ids: readonly string[]) {
+    setRestoreBusy(true); setRestoreError('');
+    try { await changeRemovals(ids, 'restore'); }
+    catch (error) { setRestoreError(error instanceof Error ? error.message : 'The assets could not be restored.'); }
+    finally { setRestoreBusy(false); }
+  }
   function choose(id: string) { setGroup(id); setFormat('all'); setLimit(60); results.current?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); }
   return <SjbShell><main className="mx-auto max-w-7xl px-5 py-6 text-foreground sm:px-8">
     <SjbLink page="kit" className="inline-flex items-center gap-2 text-sm"><ArrowLeft className="size-4" />Brand kit</SjbLink>
@@ -71,7 +96,7 @@ export function MasterAssetsPage() {
         <span className="flex items-center justify-between gap-2 p-3"><span className="min-w-0"><span className="block text-sm font-bold">{item.name}</span><span className="mt-1 block text-xs font-normal text-muted-foreground">{uniqueArtwork} artwork · {collection.length} files</span></span><ArrowRight className="size-4 shrink-0" /></span>
       </Button>)}
     </nav>
-    <AssetSelectionProvider assets={assets}>
+    <AssetSelectionProvider assets={assets} onRemove={isAdmin ? ids => changeRemovals(ids, 'remove') : undefined}>
       <section ref={results} id="asset-gallery" className="scroll-mt-44" aria-labelledby="gallery-title">
         <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 id="gallery-title" className="text-2xl font-bold">{current?.name ?? 'All assets'}</h2><p className="mt-1 text-xs text-muted-foreground">{visible.length} artwork · {visibleFiles.length} files · Original files, not print approval</p></div><div className="flex flex-wrap gap-2">{group !== 'all' && <Button variant="ghost" size="sm" onClick={() => setGroup('all')}>All collections</Button>}<AssetGroupSelect ids={visibleFiles.map(asset => asset.id)} label="visible files" />{current?.zip && <Button asChild variant="outline" size="sm"><a href={current.zip} download={`${current.id}.zip`}><Download />Collection ZIP</a></Button>}</div></div>
         <div className="my-5 flex flex-wrap items-end gap-3"><div className="relative min-w-0 flex-1"><label htmlFor="asset-search" className="mb-1 block text-sm font-medium">Search artwork</label><Search className="absolute bottom-3 left-3 size-4 text-muted-foreground" /><Input id="asset-search" value={search} onChange={event => { setSearch(event.target.value); setLimit(60); }} placeholder="Giveaway, posters, palms, frames…" className="pl-9" /></div><label className="grid gap-1 text-sm font-medium" htmlFor="asset-format">File type<select id="asset-format" value={format} onChange={event => { setFormat(event.target.value); setLimit(60); }} className="h-10 rounded-md border border-input bg-background px-3"><option value="all">All files</option>{formats.map(extensionName => <option key={extensionName} value={extensionName}>{FORMAT_LABELS[extensionName] ?? `${extensionName.toUpperCase()} files`}</option>)}</select></label></div>
@@ -86,5 +111,6 @@ export function MasterAssetsPage() {
       <p className="my-8 border-t border-border pt-4 text-xs text-muted-foreground">Supplied originals remain unchanged. Fused artwork stays fused. Logo construction pieces are references, not permission to restyle logos. Restricted stock and artist originals, numbered certificate print PDFs, booth/redemption records and private Canva edit links are excluded. The core ZIP retains its issued contents; use Select all for a current custom pack.</p>
       <dialog ref={dialog} onClose={() => setSelected(null)} onCancel={() => setSelected(null)} aria-labelledby="asset-preview-title" className="fixed inset-0 m-auto max-h-[92dvh] w-[min(1000px,94vw)] overflow-auto rounded-md border border-border bg-background p-5 text-foreground shadow-xl backdrop:bg-foreground/60">{selected && <><div className="mb-4 flex justify-between gap-3"><div><h2 id="asset-preview-title" className="text-xl font-bold">{selected.primary.label}</h2><p className="mt-1 text-xs text-muted-foreground">{selected.assets.length} downloadable {selected.assets.length === 1 ? 'file' : 'files'} · matching preview</p></div><Button variant="ghost" size="icon" aria-label="Close artwork preview" onClick={() => setSelected(null)}><X /></Button></div><div className="flex h-[50dvh] items-center justify-center bg-muted p-4"><img src={selected.primary.preview} alt={selected.primary.label} className="max-h-full max-w-full object-contain" /></div><div className="my-4 space-y-3">{selected.assets.map(asset => <section key={asset.id} className="rounded-md border border-border p-4"><h3 className="text-sm font-bold">{asset.label}</h3><p className="mt-1 text-xs text-muted-foreground">{asset.file} · {asset.source}</p><p className="my-3 text-sm text-muted-foreground">{asset.note}</p><div className="flex flex-wrap items-center justify-between gap-3"><AssetSelect id={asset.id} label={`preview · ${asset.label}`} /><Button asChild size="sm"><a href={asset.url} download={asset.file}><Download />Download {extension(asset.file)}</a></Button></div></section>)}</div></>}</dialog>
     </AssetSelectionProvider>
+    {isAdmin && <details className="mb-8 rounded-md border border-border bg-muted p-4"><summary className="cursor-pointer text-sm font-bold">Admin · Removed assets ({removedAssets.length})</summary><p className="mt-2 text-xs text-muted-foreground">Removed items are hidden on both gallery links. Their original files and source registrations are preserved.</p>{removedAssets.length > 0 && <><div className="my-3"><Button variant="outline" size="sm" disabled={restoreBusy} onClick={() => void restore(removedAssets.map(asset => asset.id))}><RotateCcw />Restore all removed</Button></div><ul className="space-y-2">{removedAssets.map(asset => <li key={asset.id} className="flex flex-wrap items-center justify-between gap-3 rounded-sm bg-background p-3 text-sm"><span className="min-w-0"><strong className="block break-words">{asset.label}</strong><span className="text-xs text-muted-foreground">{asset.file}</span></span><Button variant="outline" size="sm" disabled={restoreBusy} onClick={() => void restore([asset.id])}><RotateCcw />Restore</Button></li>)}</ul></>}{restoreError && <p className="mt-3 text-sm text-destructive" role="alert">{restoreError}</p>}</details>}
   </main></SjbShell>;
 }

@@ -1,3 +1,8 @@
+## Admin Bowl master-asset removal
+- [x] Add server-verified admin deletion for individual, grouped, filtered and bulk-selected files, synchronized across app/share; preserve originals and provide individual/all restore controls.
+- [x] Twenty-six focused permission/removal/gallery tests pass; both public routes retain Select all, expose no admin controls and load the shared removal list without overflow or page errors.
+- [ ] Live signed-in admin deletion was not browser-checked: the requester has no matching account and temporary test-account creation returns HTTP 500. Server-side admin checks, RLS and restore mutations are unit-tested.
+
 ## Condensed Bowl master-assets gallery
 - [x] Group identical previews and verified matching artwork into one card while preserving every source, format, resolution, selection and ZIP download; use distinct collection-cover artwork where available.
 - [x] App/share desktop and phone checks pass with no overflow or page errors; a real white-frame group downloads both resolutions in one selected ZIP. The current availability-filtered view shows 296 artwork cards containing 369 files.

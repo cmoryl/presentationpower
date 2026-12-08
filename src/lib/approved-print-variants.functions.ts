@@ -52,7 +52,7 @@ const CreateInput = z.object({
   title: z.string().min(1).max(200),
   description: z.string().max(1000).optional(),
   thumbnailUrl: z.string().url().optional(),
-  content: z.custom<Json>(),
+  content: z.custom<NonNullable<Json>>(),
   context: z.custom<Json>().optional(),
   sourceAssetId: z.string().uuid().nullable().optional(),
   status: StatusEnum.optional(),

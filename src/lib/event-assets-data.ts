@@ -54,7 +54,7 @@ export function useRefreshEventAssets(eventId: string) {
 type Save = { eventId: string; status: "draft" | "published"; sourceUrl?: string | null; sourceFile?: string | null; draftId?: string | null; nextVersion: number };
 
 export async function saveAgendaVersion(p: Save & { sessions: AssetSession[] }) {
-  const row = { status: p.status, sessions: p.sessions as unknown as Json, source_url: p.sourceUrl ?? null, source_file: p.sourceFile ?? null };
+  const row = { status: p.status, sessions: p.sessions as unknown as NonNullable<Json>, source_url: p.sourceUrl ?? null, source_file: p.sourceFile ?? null };
   const r = p.draftId
     ? await supabase.from("event_agendas").update(row).eq("id", p.draftId).select("id").single()
     : await supabase.from("event_agendas").insert({ ...row, event_id: p.eventId, version: p.nextVersion }).select("id").single();
@@ -63,7 +63,7 @@ export async function saveAgendaVersion(p: Save & { sessions: AssetSession[] }) 
 }
 
 export async function saveRoomsVersion(p: Save & { rooms: AssetRoom[] }) {
-  const row = { status: p.status, rooms: p.rooms as unknown as Json, source_url: p.sourceUrl ?? null, source_file: p.sourceFile ?? null };
+  const row = { status: p.status, rooms: p.rooms as unknown as NonNullable<Json>, source_url: p.sourceUrl ?? null, source_file: p.sourceFile ?? null };
   const r = p.draftId
     ? await supabase.from("event_rooms").update(row).eq("id", p.draftId).select("id").single()
     : await supabase.from("event_rooms").insert({ ...row, event_id: p.eventId, version: p.nextVersion }).select("id").single();

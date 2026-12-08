@@ -9,8 +9,8 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Json, Tables, TablesInsert } from "@/integrations/supabase/types";
 
-function toJson(v: unknown): Json {
-  return JSON.parse(JSON.stringify(v ?? null)) as Json;
+function toJson(v: unknown): NonNullable<Json> {
+  return JSON.parse(JSON.stringify(v ?? null)) as NonNullable<Json>;
 }
 
 type KitRow = Tables<"campaign_kits">;
