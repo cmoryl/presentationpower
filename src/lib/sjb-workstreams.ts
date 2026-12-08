@@ -44,6 +44,10 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
   {
     id: "hotel-elevators", name: "Sonesta · Hotel elevators", tier: 2, status: "in progress", updated: "2026-12-08",
     liveFile: { label: "Element-made bilingual welcome reviews · Three separate full-size vector PDF/SVG files; no supplied hotel master or Canva file." },
+    links: SJB_HOTEL_ELEVATORS.flatMap((panel) => [
+      { label: `${panel.label} · Live SVG with guides`, url: panel.guides.svg },
+      { label: `${panel.label} · Live PDF with guides`, url: panel.guides.pdf },
+    ]),
     specs: [...SJB_HOTEL_ELEVATORS.map((panel) => `${panel.label}: ${panel.sizeLabel} · user-supplied panel measurement.`), "Each review PDF/SVG is 1:1 at its own panel size, with outlined lettering and the unchanged approved white-outline shield. Guided PNGs are 1000 px-wide viewing previews, not print-resolution masters.", "Chris confirmed vertical centre divisions for all three doors and a 1½-inch review inset. Guided SVGs separate ARTWORK and REVIEW-GUIDES groups; clean originals remain available."],
     direction: ["Current Tailgate signage ground, Bowl condensed italic headings and WELCOME / BIENVENIDOS. Coordinated artwork reflows for each exact panel size; the supplied badge remains proportional and unchanged.", "Sonesta identified by Chris on December 8. No hotel logo, address or dates invented. Guide overlays expose existing artwork crossing the confirmed door seam without redesigning it."],
     open: ["Chris's design sign-off and Sonesta/vendor installation approval remain pending; these are review artwork, not issued production masters.", "Confirm whether supplied measurements describe finished full panels or individual door leaves; obtain seams, door gaps, safe areas, bleed, substrate and finishing before production."],

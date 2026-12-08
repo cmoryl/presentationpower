@@ -4,8 +4,17 @@ import { SJB_WORKSTREAMS } from "../sjb-workstreams";
 import { SJB_VARSITY_ALL_PSD, SJB_VARSITY_ALL_PSD_URL, SJB_VARSITY_TEMPLATES, SJB_VARSITY_TEMPLATE_SOURCES } from "../sjb-social-varsity";
 import { SJB_EXPRESSION_TIERS, SJB_LOCKUPS, SJB_EVENT, SJB_MIN_SIZES, SJB_COLORS } from "../san-juan-bowl";
 import { isPublicNoLoginPath, requiresSignInPath } from "../sign-out";
+import { SJB_HOTEL_ELEVATORS } from "../sjb-hotel-elevators";
 
 describe("Bowl design-session governance", () => {
+  it("links each elevator's current guided SVG and PDF from the production register", () => {
+    const links = SJB_WORKSTREAMS.find((w) => w.id === "hotel-elevators")?.links;
+    expect(links).toHaveLength(6);
+    expect(links?.map((link) => link.url)).toEqual(
+      SJB_HOTEL_ELEVATORS.flatMap((panel) => [panel.guides.svg, panel.guides.pdf]),
+    );
+    for (const link of links ?? []) expect(link.url).toMatch(/^\/__l5e\/assets-v1\//);
+  });
   it("keeps the registered workstreams and their tier/status assignments", () => {
     expect(SJB_WORKSTREAMS.map((w) => [w.id, w.tier, w.status])).toEqual([
       ["hotel-elevators", 2, "in progress"],
