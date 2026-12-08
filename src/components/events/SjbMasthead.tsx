@@ -25,11 +25,11 @@ const PLATE = SJB_STADIUM_RENDERS.find((r) => r.ratio === "2:1") ?? SJB_STADIUM_
 
 const AREA_LABELS: Record<string, string> = {
   brand: "Brand", marketing: "Marketing", print: "Print", signage: "Signage",
-  "event-materials": "Event materials", venue: "Game day", production: "Production", share: "Share",
+  "event-materials": "Event materials", "creator-zone": "Creator Zone", venue: "Game day", production: "Production", share: "Share",
 };
 const AREA_ICONS: Record<string, string> = {
   brand: "brand-kit", marketing: "social", print: "print", signage: "billboards",
-  "event-materials": "badges", venue: "stadium", production: "production", share: "share",
+  "event-materials": "badges", "creator-zone": "social", venue: "stadium", production: "production", share: "share",
 };
 
 const SECTION: Record<string, string> = {
