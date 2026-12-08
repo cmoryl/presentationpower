@@ -11,7 +11,7 @@ export const getSjbPrivateAssetUrls = createServerFn({ method: "GET" })
     if (error || isAdmin !== true) throw new Error("Only admins can view these comps.");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const bucket = supabaseAdmin.storage.from("sjb-comps");
-    const folders = ["sjb-shirts", "sjb-shirt-studio", "sjb-shirt-audit", "sjb-creator-zone", "sjb-creator-zone-kits", "sjb-recent"];
+    const folders = ["sjb-shirts", "sjb-shirt-studio", "sjb-shirt-audit", "sjb-creator-zone", "sjb-creator-zone-kits", "sjb-recent", "sjb-void"];
     const keys: string[] = [];
     for (const f of folders) {
       const { data } = await bucket.list(f, { limit: 1000 });

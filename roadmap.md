@@ -448,3 +448,4 @@
 - [x] Teams announcement billboards on Billboards page
 - [x] Creator Zone influencer concepts moved to own signed-in page
 - [x] Designer live sources updated with Dec 8 additions
+- [x] VOID review renders for credentials and team tri-fold in Production

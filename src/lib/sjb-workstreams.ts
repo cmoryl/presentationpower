@@ -66,6 +66,7 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
   {
     id: "credentials", name: "Credentials", tier: 2, status: "live", updated: "2026-12-08",
     liveFile: { label: "SJB-Credential-Cards", url: "https://canva.link/tr0kxesukzrcnoa" },
+    previews: Array.from({ length: 12 }, (_, i) => ({ label: `VOID render · Credential page ${i + 1}${i === 11 ? " · common back" : ""}`, url: `private:sjb-comps/sjb-void/void-cred-${String(i + 1).padStart(2, "0")}.jpg` })),
     links: [{ label: "Badges and credentials", url: "/events/san-juan-bowl/badges" }],
     specs: ["Current saved Canva master: 12 pages, each 4 × 6 in: 11 credential fronts and a common back with mandatory terms, access key and F&B wristband guidance.", "December 7 printer handoff v2: master PDF, separate role folders, front/common-back pairs, viewing proofs and checksums; Social and the common back corrected, with all other fronts retained. Package delivered separately in Files, not a public download.", "December 8 update: common back header (logo stacked above CREDENTIAL TERMS) centred to clear the lanyard punch holes and moved off the top bleed; access key enlarged (18 px squares, 12 pt letters, 9 pt names, 8 pt descriptions; F&B 10/7 pt; return line 10 pt); terms unchanged. Printer package rebuilt from the live Canva file: 11 role folders with front and back PDFs, 0.125 in bleed, crop marks, plus a combined 22-page PDF — admin-only signed download.", "Zone colours: Field #1B7A3E, Team Area #C8102E, Clubhouse #C2410C, Press Box #6A2C91, Broadcast #1257A8, VIP #FFD500, Service #4B5563, Influencers #0A9396."],
     direction: ["One card per page, vector shapes and live editable type, no top holes.", "Every credential front shows F/T/C/P/B/V/S/I; I means Influencers. On Social, I is the only filled access-zone letter; F and V were unhighlighted on December 7. Every other role keeps I visible but unhighlighted.", "The common back's I key says exactly: Field access - pre-game, post-game, halftime only. The Credential Guidelines text and F&B wristband terms remain unchanged."],
@@ -83,7 +84,8 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
   {
     id: "team-trifold", name: "Team tri-fold · Rosters + stats", tier: 2, status: "in progress", updated: "2026-12-08",
     liveFile: { label: "Canva · SJB Tri-Fold · Rosters + Stats · 11x8.5 · LIVE MASTER", url: "https://www.canva.com/d/YKFk0h1REyThkc6" },
-    specs: ["Two pages (outside and inside), 11 × 8.5 in letter landscape, tri-fold.", "Preview to follow."],
+    previews: [{ label: "VOID render · Tri-fold outside", url: "private:sjb-comps/sjb-void/void-trifold-1.jpg" }, { label: "VOID render · Tri-fold inside", url: "private:sjb-comps/sjb-void/void-trifold-2.jpg" }],
+    specs: ["Two pages (outside and inside), 11 × 8.5 in letter landscape, tri-fold.", "VOID-stamped review renders shown (admin only); not for print."],
     direction: ["December 8: Chris shared the live Canva master; listed in Production only, not on public event pages or Master Assets."],
     open: ["Roster and stat accuracy, team approvals, fold/panel measurements, bleed and printer specs are not recorded."],
   },
