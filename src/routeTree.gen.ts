@@ -199,6 +199,7 @@ import { Route as EventsNextStartRouteImport } from './routes/events.next_.start
 import { Route as EventsNextVendorHandoffsRouteImport } from './routes/events.next_.vendor-handoffs'
 import { Route as EventsNextVenueRouteImport } from './routes/events.next_.venue'
 import { Route as EventsNextVenuesRouteImport } from './routes/events.next_.venues'
+import { Route as EventsSanJuanBowlAssetsRouteImport } from './routes/events.san-juan-bowl_.assets'
 import { Route as EventsSanJuanBowlBadgesRouteImport } from './routes/events.san-juan-bowl_.badges'
 import { Route as EventsSanJuanBowlBillboardsRouteImport } from './routes/events.san-juan-bowl_.billboards'
 import { Route as EventsSanJuanBowlBrandKitRouteImport } from './routes/events.san-juan-bowl_.brand-kit'
@@ -225,6 +226,7 @@ import { Route as LibraryPrintModulesRouteImport } from './routes/library.print_
 import { Route as MastersGeneralSlidesLooksRouteImport } from './routes/masters.general-slides_.looks'
 import { Route as ShareNextBrandKitTokenRouteImport } from './routes/share.next-brand-kit.$token'
 import { Route as ShareSanJuanBowlIndexRouteImport } from './routes/share.san-juan-bowl.index'
+import { Route as ShareSanJuanBowlAssetsRouteImport } from './routes/share.san-juan-bowl.assets'
 import { Route as ShareSanJuanBowlBillboardsRouteImport } from './routes/share.san-juan-bowl.billboards'
 import { Route as ShareSanJuanBowlDesignersRouteImport } from './routes/share.san-juan-bowl.designers'
 import { Route as ShareSanJuanBowlLetteringRouteImport } from './routes/share.san-juan-bowl.lettering'
@@ -1226,6 +1228,11 @@ const EventsNextVenuesRoute = EventsNextVenuesRouteImport.update({
   path: '/next/venues',
   getParentRoute: () => EventsRoute,
 } as any)
+const EventsSanJuanBowlAssetsRoute = EventsSanJuanBowlAssetsRouteImport.update({
+  id: '/san-juan-bowl_/assets',
+  path: '/san-juan-bowl/assets',
+  getParentRoute: () => EventsRoute,
+} as any)
 const EventsSanJuanBowlBadgesRoute = EventsSanJuanBowlBadgesRouteImport.update({
   id: '/san-juan-bowl_/badges',
   path: '/san-juan-bowl/badges',
@@ -1368,6 +1375,11 @@ const ShareNextBrandKitTokenRoute = ShareNextBrandKitTokenRouteImport.update({
 const ShareSanJuanBowlIndexRoute = ShareSanJuanBowlIndexRouteImport.update({
   id: '/share/san-juan-bowl/',
   path: '/share/san-juan-bowl/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShareSanJuanBowlAssetsRoute = ShareSanJuanBowlAssetsRouteImport.update({
+  id: '/share/san-juan-bowl/assets',
+  path: '/share/san-juan-bowl/assets',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ShareSanJuanBowlBillboardsRoute =
@@ -1799,6 +1811,7 @@ export interface FileRoutesByFullPath {
   '/events/next/vendor-handoffs': typeof EventsNextVendorHandoffsRoute
   '/events/next/venue': typeof EventsNextVenueRoute
   '/events/next/venues': typeof EventsNextVenuesRoute
+  '/events/san-juan-bowl/assets': typeof EventsSanJuanBowlAssetsRoute
   '/events/san-juan-bowl/badges': typeof EventsSanJuanBowlBadgesRoute
   '/events/san-juan-bowl/billboards': typeof EventsSanJuanBowlBillboardsRoute
   '/events/san-juan-bowl/brand-kit': typeof EventsSanJuanBowlBrandKitRoute
@@ -1822,6 +1835,7 @@ export interface FileRoutesByFullPath {
   '/library/print/modules': typeof LibraryPrintModulesRoute
   '/masters/general-slides/looks': typeof MastersGeneralSlidesLooksRoute
   '/share/next-brand-kit/$token': typeof ShareNextBrandKitTokenRoute
+  '/share/san-juan-bowl/assets': typeof ShareSanJuanBowlAssetsRoute
   '/share/san-juan-bowl/billboards': typeof ShareSanJuanBowlBillboardsRoute
   '/share/san-juan-bowl/designers': typeof ShareSanJuanBowlDesignersRoute
   '/share/san-juan-bowl/lettering': typeof ShareSanJuanBowlLetteringRoute
@@ -2056,6 +2070,7 @@ export interface FileRoutesByTo {
   '/events/next/vendor-handoffs': typeof EventsNextVendorHandoffsRoute
   '/events/next/venue': typeof EventsNextVenueRoute
   '/events/next/venues': typeof EventsNextVenuesRoute
+  '/events/san-juan-bowl/assets': typeof EventsSanJuanBowlAssetsRoute
   '/events/san-juan-bowl/badges': typeof EventsSanJuanBowlBadgesRoute
   '/events/san-juan-bowl/billboards': typeof EventsSanJuanBowlBillboardsRoute
   '/events/san-juan-bowl/brand-kit': typeof EventsSanJuanBowlBrandKitRoute
@@ -2079,6 +2094,7 @@ export interface FileRoutesByTo {
   '/library/print/modules': typeof LibraryPrintModulesRoute
   '/masters/general-slides/looks': typeof MastersGeneralSlidesLooksRoute
   '/share/next-brand-kit/$token': typeof ShareNextBrandKitTokenRoute
+  '/share/san-juan-bowl/assets': typeof ShareSanJuanBowlAssetsRoute
   '/share/san-juan-bowl/billboards': typeof ShareSanJuanBowlBillboardsRoute
   '/share/san-juan-bowl/designers': typeof ShareSanJuanBowlDesignersRoute
   '/share/san-juan-bowl/lettering': typeof ShareSanJuanBowlLetteringRoute
@@ -2318,6 +2334,7 @@ export interface FileRoutesById {
   '/events/next_/vendor-handoffs': typeof EventsNextVendorHandoffsRoute
   '/events/next_/venue': typeof EventsNextVenueRoute
   '/events/next_/venues': typeof EventsNextVenuesRoute
+  '/events/san-juan-bowl_/assets': typeof EventsSanJuanBowlAssetsRoute
   '/events/san-juan-bowl_/badges': typeof EventsSanJuanBowlBadgesRoute
   '/events/san-juan-bowl_/billboards': typeof EventsSanJuanBowlBillboardsRoute
   '/events/san-juan-bowl_/brand-kit': typeof EventsSanJuanBowlBrandKitRoute
@@ -2341,6 +2358,7 @@ export interface FileRoutesById {
   '/library/print_/modules': typeof LibraryPrintModulesRoute
   '/masters/general-slides_/looks': typeof MastersGeneralSlidesLooksRoute
   '/share/next-brand-kit/$token': typeof ShareNextBrandKitTokenRoute
+  '/share/san-juan-bowl/assets': typeof ShareSanJuanBowlAssetsRoute
   '/share/san-juan-bowl/billboards': typeof ShareSanJuanBowlBillboardsRoute
   '/share/san-juan-bowl/designers': typeof ShareSanJuanBowlDesignersRoute
   '/share/san-juan-bowl/lettering': typeof ShareSanJuanBowlLetteringRoute
@@ -2581,6 +2599,7 @@ export interface FileRouteTypes {
     | '/events/next/vendor-handoffs'
     | '/events/next/venue'
     | '/events/next/venues'
+    | '/events/san-juan-bowl/assets'
     | '/events/san-juan-bowl/badges'
     | '/events/san-juan-bowl/billboards'
     | '/events/san-juan-bowl/brand-kit'
@@ -2604,6 +2623,7 @@ export interface FileRouteTypes {
     | '/library/print/modules'
     | '/masters/general-slides/looks'
     | '/share/next-brand-kit/$token'
+    | '/share/san-juan-bowl/assets'
     | '/share/san-juan-bowl/billboards'
     | '/share/san-juan-bowl/designers'
     | '/share/san-juan-bowl/lettering'
@@ -2838,6 +2858,7 @@ export interface FileRouteTypes {
     | '/events/next/vendor-handoffs'
     | '/events/next/venue'
     | '/events/next/venues'
+    | '/events/san-juan-bowl/assets'
     | '/events/san-juan-bowl/badges'
     | '/events/san-juan-bowl/billboards'
     | '/events/san-juan-bowl/brand-kit'
@@ -2861,6 +2882,7 @@ export interface FileRouteTypes {
     | '/library/print/modules'
     | '/masters/general-slides/looks'
     | '/share/next-brand-kit/$token'
+    | '/share/san-juan-bowl/assets'
     | '/share/san-juan-bowl/billboards'
     | '/share/san-juan-bowl/designers'
     | '/share/san-juan-bowl/lettering'
@@ -3099,6 +3121,7 @@ export interface FileRouteTypes {
     | '/events/next_/vendor-handoffs'
     | '/events/next_/venue'
     | '/events/next_/venues'
+    | '/events/san-juan-bowl_/assets'
     | '/events/san-juan-bowl_/badges'
     | '/events/san-juan-bowl_/billboards'
     | '/events/san-juan-bowl_/brand-kit'
@@ -3122,6 +3145,7 @@ export interface FileRouteTypes {
     | '/library/print_/modules'
     | '/masters/general-slides_/looks'
     | '/share/next-brand-kit/$token'
+    | '/share/san-juan-bowl/assets'
     | '/share/san-juan-bowl/billboards'
     | '/share/san-juan-bowl/designers'
     | '/share/san-juan-bowl/lettering'
@@ -3285,6 +3309,7 @@ export interface RootRouteChildren {
   LibraryPrintModulesRoute: typeof LibraryPrintModulesRoute
   MastersGeneralSlidesLooksRoute: typeof MastersGeneralSlidesLooksRoute
   ShareNextBrandKitTokenRoute: typeof ShareNextBrandKitTokenRoute
+  ShareSanJuanBowlAssetsRoute: typeof ShareSanJuanBowlAssetsRoute
   ShareSanJuanBowlBillboardsRoute: typeof ShareSanJuanBowlBillboardsRoute
   ShareSanJuanBowlDesignersRoute: typeof ShareSanJuanBowlDesignersRoute
   ShareSanJuanBowlLetteringRoute: typeof ShareSanJuanBowlLetteringRoute
@@ -4634,6 +4659,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventsNextVenuesRouteImport
       parentRoute: typeof EventsRoute
     }
+    '/events/san-juan-bowl_/assets': {
+      id: '/events/san-juan-bowl_/assets'
+      path: '/san-juan-bowl/assets'
+      fullPath: '/events/san-juan-bowl/assets'
+      preLoaderRoute: typeof EventsSanJuanBowlAssetsRouteImport
+      parentRoute: typeof EventsRoute
+    }
     '/events/san-juan-bowl_/badges': {
       id: '/events/san-juan-bowl_/badges'
       path: '/san-juan-bowl/badges'
@@ -4814,6 +4846,13 @@ declare module '@tanstack/react-router' {
       path: '/share/san-juan-bowl'
       fullPath: '/share/san-juan-bowl/'
       preLoaderRoute: typeof ShareSanJuanBowlIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/share/san-juan-bowl/assets': {
+      id: '/share/san-juan-bowl/assets'
+      path: '/share/san-juan-bowl/assets'
+      fullPath: '/share/san-juan-bowl/assets'
+      preLoaderRoute: typeof ShareSanJuanBowlAssetsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/share/san-juan-bowl/billboards': {
@@ -5239,6 +5278,7 @@ interface EventsRouteChildren {
   EventsNextVendorHandoffsRoute: typeof EventsNextVendorHandoffsRoute
   EventsNextVenueRoute: typeof EventsNextVenueRoute
   EventsNextVenuesRoute: typeof EventsNextVenuesRoute
+  EventsSanJuanBowlAssetsRoute: typeof EventsSanJuanBowlAssetsRoute
   EventsSanJuanBowlBadgesRoute: typeof EventsSanJuanBowlBadgesRoute
   EventsSanJuanBowlBillboardsRoute: typeof EventsSanJuanBowlBillboardsRoute
   EventsSanJuanBowlBrandKitRoute: typeof EventsSanJuanBowlBrandKitRoute
@@ -5311,6 +5351,7 @@ const EventsRouteChildren: EventsRouteChildren = {
   EventsNextVendorHandoffsRoute: EventsNextVendorHandoffsRoute,
   EventsNextVenueRoute: EventsNextVenueRoute,
   EventsNextVenuesRoute: EventsNextVenuesRoute,
+  EventsSanJuanBowlAssetsRoute: EventsSanJuanBowlAssetsRoute,
   EventsSanJuanBowlBadgesRoute: EventsSanJuanBowlBadgesRoute,
   EventsSanJuanBowlBillboardsRoute: EventsSanJuanBowlBillboardsRoute,
   EventsSanJuanBowlBrandKitRoute: EventsSanJuanBowlBrandKitRoute,
@@ -5538,6 +5579,7 @@ const rootRouteChildren: RootRouteChildren = {
   LibraryPrintModulesRoute: LibraryPrintModulesRoute,
   MastersGeneralSlidesLooksRoute: MastersGeneralSlidesLooksRoute,
   ShareNextBrandKitTokenRoute: ShareNextBrandKitTokenRoute,
+  ShareSanJuanBowlAssetsRoute: ShareSanJuanBowlAssetsRoute,
   ShareSanJuanBowlBillboardsRoute: ShareSanJuanBowlBillboardsRoute,
   ShareSanJuanBowlDesignersRoute: ShareSanJuanBowlDesignersRoute,
   ShareSanJuanBowlLetteringRoute: ShareSanJuanBowlLetteringRoute,
