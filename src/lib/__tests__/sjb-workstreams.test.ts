@@ -15,6 +15,12 @@ describe("Bowl design-session governance", () => {
       ["feather-flags", 2, "in progress"], ["lanyards", 2, "in progress"], ["bowl-icon", 1, "exploratory"], ["gift-certificate", 3, "live"], ["social-varsity-print", 3, "templates ready · layered"],
     ]);
   });
+  it("hides the matchup tee from the production page while it is still being worked on", () => {
+    const tee = SJB_WORKSTREAMS.find((w) => w.id === "matchup-tee");
+    expect(tee).toBeDefined();
+    expect(tee?.hidden).toBe(true);
+    expect(SJB_WORKSTREAMS.filter((w) => !w.hidden).map((w) => w.id)).not.toContain("matchup-tee");
+  });
   it("retains supplied date precision instead of inventing days", () => {
     expect(SJB_WORKSTREAMS.map((w) => w.updated)).toEqual([
       "2026-12-07", "2026-12-07", "2026-12-07", "2026-12-08", "2026-12-02", "2026-12-03", "2026-12-04",

@@ -29,6 +29,8 @@ export interface SjbWorkstream {
   liveFile: { label: string; url?: string };
   previews?: { label: string; url: string }[];
   links?: { label: string; url: string }[];
+  /** Keeps the record in the register while hiding the piece from the production page. */
+  hidden?: boolean;
   specs: string[];
   direction: string[];
   open: string[];
@@ -57,6 +59,7 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
   },
   {
     id: "matchup-tee", name: "Matchup tee", tier: 3, status: "in progress", updated: SJB_SHIRT_REFRESH_DATE,
+    hidden: true,
     liveFile: { label: "Dropbox · SJB/Matchup Tees/CM_V1/SJB-Matchup-Tee-LIVE.ai (designer's file; baseline)" },
     previews: [{ label: "Vintage football · Supplied reference, team order needs revision", url: vintageShirtComp.url }],
     links: [{ label: "Vintage football supplied comp", url: "/events/san-juan-bowl/tshirts#sjb-vintage-shirt-comp" }, { label: "Helmet campaign shirt review studies", url: "/events/san-juan-bowl/tshirts#sjb-helmet-shirts" }, { label: "Updated matchup shirt review comps", url: "/events/san-juan-bowl/tshirts#sjb-matchup-shirts" }],

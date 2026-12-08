@@ -70,7 +70,7 @@ export function ProductionPage() {
           <section key={tier.tier} aria-labelledby={`production-tier-${tier.tier}`} className="mt-10">
             <h2 id={`production-tier-${tier.tier}`} className="scroll-mt-48 border-b border-border pb-3 text-xl font-semibold">Tier {tier.tier} · {tier.name}</h2>
             <div className="divide-y divide-border">
-              {SJB_WORKSTREAMS.filter((work) => work.tier === tier.tier).map((work) => (
+              {SJB_WORKSTREAMS.filter((work) => work.tier === tier.tier && !work.hidden).map((work) => (
                 <article key={work.id} id={work.id} className="scroll-mt-48 py-6">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h3 className="text-lg font-semibold">{work.name}</h3>
