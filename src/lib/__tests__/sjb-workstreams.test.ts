@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { existsSync, readdirSync } from "node:fs";
-import { SJB_WORKSTREAMS, sjbProductionWorkstreams } from "../sjb-workstreams";
+import { SJB_WORKSTREAMS, SJB_PRODUCTION_GROUPS, sjbProductionWorkstreams } from "../sjb-workstreams";
 import { SJB_VARSITY_ALL_PSD, SJB_VARSITY_ALL_PSD_URL, SJB_VARSITY_TEMPLATES, SJB_VARSITY_TEMPLATE_SOURCES } from "../sjb-social-varsity";
 import { SJB_EXPRESSION_TIERS, SJB_LOCKUPS, SJB_EVENT, SJB_MIN_SIZES, SJB_COLORS } from "../san-juan-bowl";
 import { isPublicNoLoginPath, requiresSignInPath } from "../sign-out";
@@ -8,6 +8,13 @@ import { SJB_HOTEL_ELEVATORS } from "../sjb-hotel-elevators";
 import { SJB_APPROVED_SHIRT } from "../sjb-approved-shirt";
 
 describe("Bowl design-session governance", () => {
+  it("organizes every Production record once while leaving Creator Zone on its own page", () => {
+    const ids = SJB_PRODUCTION_GROUPS.flatMap((group) => [...group.workstreams]);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect([...ids].sort()).toEqual(SJB_WORKSTREAMS.filter((work) => work.id !== "creator-zone").map((work) => work.id).sort());
+    expect(SJB_PRODUCTION_GROUPS.find((group) => group.id === "print-materials")?.workstreams).toContain("team-trifold");
+    expect(SJB_PRODUCTION_GROUPS.find((group) => group.id === "production-access")?.workstreams).toEqual(["credentials", "lanyards"]);
+  });
   it("links each elevator's current guided SVG and PDF from the production register", () => {
     const links = SJB_WORKSTREAMS.find((w) => w.id === "hotel-elevators")?.links;
     expect(links).toHaveLength(7);

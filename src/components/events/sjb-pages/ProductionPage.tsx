@@ -4,18 +4,15 @@ import { useEffect } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { Button } from "@/design-system/element";
 import { SjbShell } from "@/components/events/SjbShare";
-import { SJB_EXPRESSION_TIERS } from "@/lib/san-juan-bowl";
-import { sjbProductionWorkstreams } from "@/lib/sjb-workstreams";
+import { SJB_PRODUCTION_GROUPS, sjbProductionWorkstreams } from "@/lib/sjb-workstreams";
 import { useSessionUser } from "@/hooks/use-session-user";
 import { SJB_BUS_WRAP_REFERENCES, SJB_PRODUCTION_PRINT_MATERIALS, SJB_PRODUCTION_VISUALS } from "@/lib/sjb-production-visuals";
 import { ProductionVisuals } from "./ProductionVisuals";
-import { SJB_CREATOR_ZONE_DEMOS } from "@/lib/sjb-creator-zone-demos";
 import { MarketingImages } from "./MarketingImages";
 import { ElGranComboMaterials } from "./ElGranComboMaterials";
 import { MykeTowersMaterials } from "./MykeTowersMaterials";
 import { SJB_BUS_WINDOW_PACKAGE } from "@/lib/sjb-bus-windows";
 import { BarTakeoverVideos, ScreenLoopAnimations } from "./ScreenLoopAnimations";
-import { SJB_CREATOR_ZONE_KIT_OVERVIEWS } from "@/lib/sjb-creator-zone-kits";
 import { SjbArtworkStatus } from "./SjbArtworkStatus";
 import { GiftCertificate } from "./GiftCertificate";
 import { EventSigns } from "./EventSigns";
@@ -39,8 +36,8 @@ export function ProductionPage() {
         <p className="mt-2 text-sm text-muted-foreground">Internal · Designer live files, standing direction and open production items.</p>
         <div className="mt-4 flex flex-wrap items-center gap-3"><SjbArtworkStatus status="live" /><SjbArtworkStatus status="in progress" /><SjbArtworkStatus status="concept" /><span className="text-xs text-muted-foreground">File status is not designer or vendor approval.</span></div>
         <nav aria-label="Production sections" className="mt-6 flex flex-wrap gap-2">
-          {SJB_EXPRESSION_TIERS.map((tier) => <Button key={tier.tier} asChild variant="outline" size="sm"><a href={`#production-tier-${tier.tier}`}>Tier {tier.tier} · {tier.name}</a></Button>)}
-          <Button asChild variant="outline" size="sm"><a href="#print-materials">Print Materials</a></Button>
+          {SJB_PRODUCTION_GROUPS.map((group) => <Button key={group.id} asChild variant="outline" size="sm"><a href={`#${group.id}`}>{group.title}</a></Button>)}
+          <Button asChild variant="outline" size="sm"><a href="#event-signs">Wayfinding &amp; registration tables</a></Button>
           <Button asChild variant="outline" size="sm"><a href="#hotel-elevators">Sonesta elevators</a></Button>
           <Button asChild variant="outline" size="sm"><a href="#screen-loops">Screen-loop animations</a></Button>
           <Button asChild variant="outline" size="sm"><a href="#bar-takeovers">Bar takeover videos</a></Button>
@@ -50,35 +47,14 @@ export function ProductionPage() {
           <Button asChild variant="outline" size="sm"><a href="#el-gran-combo">El Gran Combo · Pre-game</a></Button>
           <Button asChild variant="outline" size="sm"><a href="#myke-towers">Myke Towers · Halftime</a></Button>
         </nav>
-        <section id="creator-zone-references" aria-labelledby="creator-zone-references-heading" className="mt-8 scroll-mt-48 border-y border-border py-6">
-          <h2 id="creator-zone-references-heading" className="text-2xl font-semibold">Next-year references</h2>
-          <p className="mt-2 text-sm text-muted-foreground">Bus-wrap studies for next year only. Social media influencer (Creator Zone) concepts now have their own page.</p>
-          <div className="mt-5 grid gap-6 md:grid-cols-3">
-            {[
-              { hash: "creator-zone-demos", title: "Creator Zone · Walls & backdrops", status: "DEMO REFERENCES", detail: "Six interactive wall demos and five backdrop / scene references, with Canva links.", image: SJB_CREATOR_ZONE_DEMOS[0]?.visuals[0]?.image },
-              { hash: "creator-zone-kits", title: "Creator Zone · Editable booth kits", status: "TEST COMPS · NOT APPROVED", detail: "Twelve Football and Fun kits, sixty piece previews and original AI / SVG source packs.", image: SJB_CREATOR_ZONE_KIT_OVERVIEWS[0]?.image },
-              { hash: "bus-wrap-references", title: "Next year · Bus-wrap studies", status: "FUTURE REFERENCE ONLY", detail: "Four supplied examples. Not this year’s bus-window print package or approved future artwork.", image: SJB_BUS_WRAP_REFERENCES[0]?.image },
-            ].filter((reference) => !reference.hash.startsWith("creator-zone")).map((reference) => <article key={reference.hash} className="min-w-0">
-              <p className="mb-2 border-l-4 border-primary pl-3 text-xs font-semibold text-foreground">{reference.status}</p>
-              <Button asChild variant="ghost" className="aspect-[5/3] h-auto w-full overflow-hidden rounded-md border border-border bg-muted p-2"><a href={`#${reference.hash}`} aria-label={`View ${reference.title}`}>{reference.image && <img src={reference.image} alt={reference.title} className="h-full w-full object-contain" />}</a></Button>
-              <h3 className="mt-3 text-lg font-semibold">{reference.title}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{reference.detail}</p>
-              <Button asChild variant="outline" size="sm" className="mt-3"><a href={`#${reference.hash}`}><ArrowDown aria-hidden />View examples &amp; files</a></Button>
-            </article>)}
-          </div>
-          <Button asChild variant="outline" size="sm" className="mt-5"><a href="/events/san-juan-bowl/creator-zone">Creator Zone · Influencer concepts page<ExternalLink aria-hidden /></a></Button>
-        </section>
-        <div className="mt-10"><MarketingImages /></div>
-        <div className="mt-10"><ElGranComboMaterials /></div>
-        <div className="mt-10"><MykeTowersMaterials /></div>
-        {SJB_EXPRESSION_TIERS.map((tier) => (
-          <section key={tier.tier} aria-labelledby={`production-tier-${tier.tier}`} className="mt-10">
-            <h2 id={`production-tier-${tier.tier}`} className="scroll-mt-48 border-b border-border pb-3 text-xl font-semibold">Tier {tier.tier} · {tier.name}</h2>
+        {SJB_PRODUCTION_GROUPS.map((group) => (
+          <section key={group.id} aria-labelledby={`${group.id}-heading`} id={group.id} className="mt-10 scroll-mt-48">
+            <h2 id={`${group.id}-heading`} className="border-b border-border pb-3 text-2xl font-semibold">{group.title}</h2>
             <div className="divide-y divide-border">
-              {sjbProductionWorkstreams(isAdmin).filter((work) => work.tier === tier.tier && work.id !== "creator-zone").map((work) => (
+              {group.workstreams.flatMap((id) => sjbProductionWorkstreams(isAdmin).filter((work) => work.id === id)).map((work) => (
                 <article key={work.id} id={work.id} className="scroll-mt-48 py-6">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="text-lg font-semibold">{work.name}</h3>
+                    <div><p className="text-xs font-medium text-muted-foreground">Tier {work.tier}</p><h3 className="mt-1 text-lg font-semibold">{work.name}</h3></div>
                     <div className="flex flex-wrap items-center gap-2"><SjbArtworkStatus status={work.status} /><time className="text-sm text-muted-foreground" dateTime={work.updated}>{work.updated}</time></div>
                   </div>
                   <p className="mt-2 break-words text-sm text-muted-foreground">{work.liveFile.label}</p>
@@ -102,12 +78,9 @@ export function ProductionPage() {
                 </article>
               ))}
             </div>
-          </section>
-        ))}
-        <EventSigns />
-        <section aria-labelledby="print-materials" className="mt-12 border-t border-border pt-6">
-          <h2 id="print-materials" className="scroll-mt-48 text-2xl font-semibold">Print Materials</h2>
-          <p className="mt-2 text-sm text-muted-foreground">Saved posters, flyers, tabletop pieces, napkins and gift certificates. These PNGs are artwork previews, not press-ready masters; confirm the printer’s specifications in the live source file.</p>
+            {group.id === "production-signage" && <EventSigns />}
+            {group.id === "print-materials" && <>
+              <p className="mt-6 text-sm text-muted-foreground">Saved artwork previews are not press-ready masters; confirm the printer’s specifications in the live source file.</p>
           {SJB_PRODUCTION_PRINT_MATERIALS.map((material) => (
             <article key={material.id} id={`print-${material.id}`} className="mt-6 scroll-mt-48 border-b border-border pb-6">
               <div className="flex flex-wrap items-end justify-between gap-3">
@@ -118,7 +91,32 @@ export function ProductionPage() {
             </article>
           ))}
           <div className="mt-8"><GiftCertificate /></div>
+            </>}
+          </section>
+        ))}
+        <section id="performance-materials" aria-labelledby="performance-materials-heading" className="mt-12 scroll-mt-48">
+          <h2 id="performance-materials-heading" className="text-2xl font-semibold">Pre-game &amp; halftime performances</h2>
+          <div className="mt-6"><ElGranComboMaterials /></div>
+          <div className="mt-10"><MykeTowersMaterials /></div>
         </section>
+        <div className="mt-10"><MarketingImages /></div>
+        <section id="creator-zone-references" aria-labelledby="creator-zone-references-heading" className="mt-8 scroll-mt-48 border-y border-border py-6">
+          <h2 id="creator-zone-references-heading" className="text-2xl font-semibold">Next-year references</h2>
+          <p className="mt-2 text-sm text-muted-foreground">Bus-wrap studies for next year only. Social media influencer (Creator Zone) concepts now have their own page.</p>
+          <div className="mt-5 grid gap-6 md:grid-cols-3">
+            {[
+              { hash: "bus-wrap-references", title: "Next year · Bus-wrap studies", status: "FUTURE REFERENCE ONLY", detail: "Four supplied examples. Not this year’s bus-window print package or approved future artwork.", image: SJB_BUS_WRAP_REFERENCES[0]?.image },
+            ].map((reference) => <article key={reference.hash} className="min-w-0">
+              <p className="mb-2 border-l-4 border-primary pl-3 text-xs font-semibold text-foreground">{reference.status}</p>
+              <Button asChild variant="ghost" className="aspect-[5/3] h-auto w-full overflow-hidden rounded-md border border-border bg-muted p-2"><a href={`#${reference.hash}`} aria-label={`View ${reference.title}`}>{reference.image && <img src={reference.image} alt={reference.title} className="h-full w-full object-contain" />}</a></Button>
+              <h3 className="mt-3 text-lg font-semibold">{reference.title}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{reference.detail}</p>
+              <Button asChild variant="outline" size="sm" className="mt-3"><a href={`#${reference.hash}`}><ArrowDown aria-hidden />View examples &amp; files</a></Button>
+            </article>)}
+          </div>
+          <Button asChild variant="outline" size="sm" className="mt-5"><a href="/events/san-juan-bowl/creator-zone">Creator Zone · Influencer concepts page<ExternalLink aria-hidden /></a></Button>
+        </section>
+
       </main>
     </SjbShell>
   );

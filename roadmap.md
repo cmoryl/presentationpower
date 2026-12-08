@@ -1,3 +1,8 @@
+## Bowl Production section organization (December 8)
+- [x] Group existing records by material, retain tier/status/source/privacy rules, place print and signs with their records, and add tri-fold/elevator/table navigation. Creator Zone stays on its separate internal page.
+- [x] All 21 focused workstream/navigation/preview tests pass; automatic preview build OK.
+- [ ] Signed-in grouped sections and destination jumps remain unverified: test sign-in returned HTTP 500; no access rules changed.
+
 ## Recreated Canva frame overlays
 - [x] Extracted only the recreated border and diagonal vectors; Canva design unchanged, logos/helmets/photography/copy excluded.
 - [x] Added Racing stripes and Clean keyline in six existing ratios plus native eblast size, with 28 transparent PNGs and 14 SVGs; earlier frames retained separately. Social gallery, reusable imagery and Production source link updated.

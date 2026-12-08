@@ -534,6 +534,7 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
     id: "print", title: "Print materials", summary: "Posters, flyers, tabletop pieces and napkins.",
     tools: [
       { label: "All print materials", detail: "Saved artwork previews and source files; not press-ready masters.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "print-materials" } },
+      { label: "Team tri-fold · Rosters & stats", detail: "Live Canva master and VOID review previews; internal only.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "team-trifold" } },
       { label: "Posters", detail: "18 × 24 in artwork and Canva sources.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "print-DAHbYLnqkFo" } },
       { label: "Flyers", detail: "5 × 7 in artwork and Canva sources.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "print-DAHcsOLENOk" } },
       { label: "Tabletop pieces", detail: "4 × 6 in artwork and Canva sources.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "print-DAHctm9EcLg" } },
@@ -546,6 +547,8 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
     tools: [
       { label: "Digital billboards", detail: "English and Spanish artwork, downloads and examples.", link: { to: "/events/san-juan-bowl/billboards" } },
       { label: "Main stage", detail: "Designer live-file location, direction and open vendor requirements.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "main-stage" } },
+      { label: "Event signs & registration tables", detail: "Current supplied wayfinding and table-wrap files.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "event-signs" } },
+      { label: "Sonesta hotel elevators", detail: "Three measured panels, guided live files and two-door Illustrator-compatible ZIP.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "hotel-elevators" } },
       { label: "Pennant banners", detail: "Working variations and production requirements.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "pennant-banners" } },
       { label: "Feather flags", detail: "Three updated designs with previews, original PDFs and Illustrator source; vendor specifications pending.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "feather-flags" } },
       { label: "Bus window wraps", detail: "This year’s three bus-pair layouts, full-size panel package and printer release checks.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "bus-wraps" } },
@@ -553,7 +556,7 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
     ],
   },
   {
-    id: "event-materials", title: "Event materials", summary: "Access passes, lanyards, apparel and Creator Zone.",
+    id: "event-materials", title: "Event materials", summary: "Access passes, lanyards, apparel and performance materials.",
     tools: [
       { label: "Attendee badges", detail: "Working final badge and downloads.", link: { to: "/events/san-juan-bowl/badges", hash: "badge-live" } },
       { label: "Credentials", detail: "Eleven credential designs and the supplied terms sheet.", link: { to: "/events/san-juan-bowl/badges", hash: "bowl-credentials" } },
@@ -592,7 +595,7 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
     title: "Production register",
     summary: "Designer baselines, expression tiers and open production items.",
     tools: [
-      { label: "All production workstreams", detail: "Internal register of the twelve designer workstreams.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production" } },
+      { label: "All production workstreams", detail: "Internal live files, previews and open items grouped by material.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production" } },
       { label: "Core identity work", detail: "Exploratory Bowl icon direction; preview to follow.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "bowl-icon" } },
     ],
   },

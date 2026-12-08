@@ -227,3 +227,13 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
 export function sjbProductionWorkstreams(isAdmin: boolean): readonly SjbWorkstream[] {
   return SJB_WORKSTREAMS.filter((work) => !work.hidden && (!work.adminOnly || isAdmin));
 }
+
+/** Presentation groups only: source records, expression tiers and access remain unchanged. */
+export const SJB_PRODUCTION_GROUPS = [
+  { id: "production-access", title: "Badges, credentials & lanyards", workstreams: ["credentials", "lanyards"] },
+  { id: "production-apparel", title: "Apparel & jerseys", workstreams: ["matchup-tee", "flag-football-jerseys"] },
+  { id: "production-signage", title: "Signs, stage & transport", workstreams: ["main-stage", "pennant-banners", "feather-flags", "bus-wraps", "hotel-elevators"] },
+  { id: "print-materials", title: "Print materials & team tri-fold", workstreams: ["team-trifold", "gift-certificate"] },
+  { id: "production-campaigns", title: "Campaigns & screens", workstreams: ["social-varsity-print", "tagline", "screen-loops"] },
+  { id: "production-identity", title: "Core identity", workstreams: ["logo-one-sheet", "bowl-icon"] },
+] as const;
