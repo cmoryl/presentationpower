@@ -3,7 +3,6 @@
 import type { LinkOptions } from "@tanstack/react-router";
 import policiesEn from "@/assets/san-juan-bowl/policies/policies-en.png.asset.json";
 import studioShirt from "@/assets/sjb-shirt-studio/studio-set-men-black-wordmark-front-flag-sjb-back.jpg.asset.json";
-import badgeFront from "@/assets/sjb-badges/final-dec04.png.asset.json";
 import calendarGround from "@/assets/sjb-calendar-style/set2-ground.jpg.asset.json";
 import stadiumHome from "@/assets/sjb-stadium/stadium-night-wide-16x9.jpg";
 import { KIT_RELEASES } from "./brand-kit-releases";
@@ -66,13 +65,6 @@ export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
     date: "Dec 6, 2026",
     image: "/downloads/sjb-social-varsity/template-Main-ES.jpg",
     link: { to: "/events/san-juan-bowl/social", hash: "varsity-print" },
-  },
-  {
-    title: "Badges & credentials",
-    detail: "Updated working final badge plus eleven credential designs and the credential terms sheet, with downloads and live Canva links.",
-    date: "Dec 4, 2026",
-    image: badgeFront.url,
-    link: { to: "/events/san-juan-bowl/badges" },
   },
   {
     title: "Email banners",

@@ -1,6 +1,5 @@
 import { SJB_COLORS, SJB_EVENT } from "./san-juan-bowl";
 import { SJB_RECENT_CANVA } from "./sjb-recent-canva";
-import { SJB_CREDENTIAL_BADGES } from "./sjb-credential-badges";
 import { SJB_LANYARD_FILES } from "./sjb-lanyards";
 import { SJB_EL_GRAN_COMBO_CANVA } from "./sjb-el-gran-combo";
 import { SJB_FEATHER_FLAGS, SJB_FEATHER_FLAG_ILLUSTRATOR } from "./sjb-feather-flags";
@@ -51,7 +50,6 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
   {
     id: "credentials", name: "Credentials", tier: 2, status: "live", updated: "2026-12-07",
     liveFile: { label: "SJB-Credential-Cards", url: "https://canva.link/tr0kxesukzrcnoa" },
-    previews: SJB_CREDENTIAL_BADGES.map((badge) => ({ label: badge.label, url: badge.image })),
     links: [{ label: "Badges and credentials", url: "/events/san-juan-bowl/badges" }],
     specs: ["Current saved Canva master: 12 pages, each 4 × 6 in: 11 credential fronts and a common back with mandatory terms, access key and F&B wristband guidance.", "December 7 printer handoff v2: master PDF, separate role folders, front/common-back pairs, viewing proofs and checksums; Social and the common back corrected, with all other fronts retained. Package delivered separately in Files, not a public download.", "Zone colours: Field #1B7A3E, Team Area #C8102E, Clubhouse #C2410C, Press Box #6A2C91, Broadcast #1257A8, VIP #FFD500, Service #4B5563, Influencers #0A9396."],
     direction: ["One card per page, vector shapes and live editable type, no top holes.", "Every credential front shows F/T/C/P/B/V/S/I; I means Influencers. On Social, I is the only filled access-zone letter; F and V were unhighlighted on December 7. Every other role keeps I visible but unhighlighted.", "The common back's I key says exactly: field access - pre-game, post-game, halftime only. The Credential Guidelines text and F&B wristband terms remain unchanged."],

@@ -1,4 +1,3 @@
-import { SJB_CREDENTIAL_BADGES, SJB_CREDENTIAL_CANVA_URL } from "./sjb-credential-badges";
 import { SJB_LANYARD_FILES } from "./sjb-lanyards";
 import { SJB_RECENT_CANVA } from "./sjb-recent-canva";
 import { SJB_WORKSTREAMS } from "./sjb-workstreams";
@@ -42,10 +41,7 @@ function canvaVisuals(ids: readonly string[]): SjbProductionVisual[] {
 const available: Record<string, SjbProductionVisual[]> = {
   "bus-wraps": [...SJB_BUS_WINDOW_SETS],
   "feather-flags": [...SJB_FEATHER_FLAGS],
-  credentials: SJB_CREDENTIAL_BADGES.map((badge) => ({
-    label: badge.label, image: badge.image, download: badge.download,
-    source: "Saved credential artwork · December 7 export", sourceUrl: SJB_CREDENTIAL_CANVA_URL,
-  })),
+  // Credentials: admin-only on the badges page (private storage); never listed here.
   "creator-zone": canvaVisuals(["DAHcnBwf_mM", "DAHcnGeNFN4"]),
   lanyards: SJB_LANYARD_FILES.preview ? [{
     label: "Five lanyard colourways · Supplied template", image: SJB_LANYARD_FILES.preview,

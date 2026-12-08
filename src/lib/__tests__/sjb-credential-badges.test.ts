@@ -18,10 +18,10 @@ describe("Bowl credential artwork", () => {
   });
 
   it("uses the actual exported sizes and distinct saved artwork for every download", () => {
-    expect(new Set(SJB_CREDENTIAL_BADGES.map((badge) => badge.image)).size).toBe(12);
+    expect(new Set(SJB_CREDENTIAL_BADGES.map((badge) => badge.key)).size).toBe(12);
     for (const badge of SJB_CREDENTIAL_BADGES) {
       expect([badge.width, badge.height]).toEqual([1536, 2304]);
-      expect(badge.image).toMatch(/^\/__l5e\/assets-v1\//);
+      expect(badge.key).toMatch(/^credential-dec07-clean-\d{2}\.png$/);
       expect(badge.download).toBe(`san-juan-bowl-credential-${String(badge.page).padStart(2, "0")}.png`);
     }
     expect(SJB_CREDENTIAL_CANVA_URL).toBe("https://www.canva.com/design/DAHcmYsFK70/edit");
@@ -42,5 +42,13 @@ describe("Bowl credential artwork", () => {
   it("puts the exact Influencer field-access rule on the shared back", () => {
     expect(SJB_CREDENTIAL_INFLUENCER_FIELD_ACCESS).toBe("field access - pre-game, post-game, halftime only");
     expect(SJB_CREDENTIAL_BADGES[11]?.label).toBe("Credential terms");
+  });
+
+  it("keeps every badge and credential file in private storage, never a public link", async () => {
+    const mod = await import("@/lib/sjb-credential-badges");
+    expect(mod.SJB_CREDENTIAL_BUCKET).toBe("sjb-credentials");
+    for (const key of mod.SJB_CREDENTIAL_FILE_KEYS) expect(key).not.toMatch(/^(\/|https?:)/);
+    const fs = await import("node:fs");
+    expect(fs.existsSync("src/assets/sjb-badges")).toBe(false);
   });
 });

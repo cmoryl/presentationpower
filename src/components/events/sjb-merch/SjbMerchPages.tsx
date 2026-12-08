@@ -1,10 +1,10 @@
 import { Download, ExternalLink } from "lucide-react";
 import { Button } from "@/design-system/element";
-import { SJB_CREDENTIAL_BADGES, SJB_CREDENTIAL_CANVA_URL, SJB_CREDENTIAL_INFLUENCER_FIELD_ACCESS, SJB_CREDENTIAL_INFLUENCER_ZONE } from "@/lib/sjb-credential-badges";
+import { useQuery } from "@tanstack/react-query";
+import { RequireAdmin } from "@/components/AdminShell";
+import { getSjbCredentialFiles } from "@/lib/sjb-credential-files.functions";
+import { SJB_ATTENDEE_BADGE_FILES, SJB_CREDENTIAL_BADGES, SJB_CREDENTIAL_CANVA_URL, SJB_CREDENTIAL_INFLUENCER_FIELD_ACCESS, SJB_CREDENTIAL_INFLUENCER_ZONE } from "@/lib/sjb-credential-badges";
 import { SjbShirtPhotos } from "./SjbShirtPhotos";
-import liveFront from "@/assets/sjb-badges/final-dec04.png.asset.json";
-import dlPng from "@/assets/sjb-badges/final-dec04.png.asset.json";
-import dlJpg from "@/assets/sjb-badges/final-dec04.jpg.asset.json";
 import { SjbLanyards } from "@/components/events/SjbLanyards";
 import { SJB_BADGE_SIZE } from "@/lib/sjb-merch-comps";
 
@@ -13,19 +13,27 @@ function CompNote() {
 }
 
 export function SjbBadgesPage() {
+  return <RequireAdmin><SjbBadgesAdminPage /></RequireAdmin>;
+}
+
+function SjbBadgesAdminPage() {
+  const { data } = useQuery({ queryKey: ["sjb-credential-files"], queryFn: () => getSjbCredentialFiles(), staleTime: 20 * 60 * 1000 });
+  const u = (key: string) => data?.urls[key];
+  const front = u(SJB_ATTENDEE_BADGE_FILES.png), jpg = u(SJB_ATTENDEE_BADGE_FILES.jpg);
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
       <h1 className="text-3xl font-semibold text-foreground">San Juan Bowl badges & credentials</h1>
+      <p className="mt-2 text-sm font-medium text-foreground">Admin only. These files are kept in private storage and are never public downloads; links expire after 30 minutes.</p>
       <p className="mt-2 max-w-3xl text-sm text-muted-foreground">The badge in use is the <strong>working final</strong> in Canva: one design printed on both sides. The pictures and the PNG/JPG downloads are exports of that design — proofs, not a vector print master.</p>
       <p className="mt-1 text-sm text-muted-foreground">Size: {SJB_BADGE_SIZE.trimW} × {SJB_BADGE_SIZE.trimH} in plastic badge with dual hanging slots (same stock as NEXT), {SJB_BADGE_SIZE.bleed} in bleed. Printed double-sided with the same design.</p>
       <section aria-labelledby="badge-live" className="mt-8">
         <h2 id="badge-live" className="text-xl font-semibold text-foreground">Working final badge</h2>
         <p className="text-sm text-muted-foreground">The badge as it stands in Canva. One design printed on both sides. PNG/JPG files are 1536 × 2304 px; edit the design in Canva.</p>
         <div className="mt-4 grid max-w-xl grid-cols-2 gap-6">
-          <figure><img src={liveFront.url} alt="Bowl badge front: shield logo over a lit stadium, December 16, 2026 at Hiram Bithorn Stadium" className="w-full rounded-md shadow-sm" /><figcaption className="mt-2 text-sm text-muted-foreground">Front</figcaption></figure>
-          <figure><img src={liveFront.url} alt="Bowl badge back: same design as the front, printed on both sides" className="w-full rounded-md shadow-sm" /><figcaption className="mt-2 text-sm text-muted-foreground">Back (same design)</figcaption></figure>
+          <figure><img src={front} alt="Bowl badge front: shield logo over a lit stadium, December 16, 2026 at Hiram Bithorn Stadium" className="w-full rounded-md shadow-sm" /><figcaption className="mt-2 text-sm text-muted-foreground">Front</figcaption></figure>
+          <figure><img src={front} alt="Bowl badge back: same design as the front, printed on both sides" className="w-full rounded-md shadow-sm" /><figcaption className="mt-2 text-sm text-muted-foreground">Back (same design)</figcaption></figure>
         </div>
-        <div className="mt-3 flex flex-wrap gap-4 text-sm font-medium"><a href={dlPng.url} download="san-juan-bowl-badge.png" className="text-primary underline">Download PNG</a><a href={dlJpg.url} download="san-juan-bowl-badge.jpg" className="text-primary underline">Download JPG</a></div>
+        <div className="mt-3 flex flex-wrap gap-4 text-sm font-medium"><a href={front} download="san-juan-bowl-badge.png" className="text-primary underline">Download PNG</a><a href={jpg} download="san-juan-bowl-badge.jpg" className="text-primary underline">Download JPG</a></div>
         <a href="https://www.canva.com/design/DAHa0AG00r0/23QlIdva1RcuPop2ZHjfxA/edit" target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm font-medium text-primary underline">Open in Canva</a>
       </section>
       <section aria-labelledby="bowl-credentials" className="mt-12">
@@ -36,11 +44,11 @@ export function SjbBadgesPage() {
         <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {SJB_CREDENTIAL_BADGES.map((badge) => (
             <li key={badge.page} className="rounded-md border border-border bg-background p-4">
-              <img src={badge.image} alt={`San Juan Bowl ${badge.label.toLowerCase()} credential — Canva page ${badge.page}`} width={badge.width} height={badge.height} loading="lazy" className="aspect-[2/3] w-full rounded-md object-contain" />
+              <img src={u(badge.key)} alt={`San Juan Bowl ${badge.label.toLowerCase()} credential — Canva page ${badge.page}`} width={badge.width} height={badge.height} loading="lazy" className="aspect-[2/3] w-full rounded-md object-contain" />
               <h3 className="mt-3 text-base font-semibold text-foreground">{badge.label}</h3>
               <p className="mt-1 text-xs text-muted-foreground">Canva page {badge.page} · {badge.width} × {badge.height} px</p>
               <div className="mt-3 flex flex-wrap gap-2">
-                <Button asChild variant="outline" size="sm"><a href={badge.image} download={badge.download}><Download aria-hidden />PNG</a></Button>
+                <Button asChild variant="outline" size="sm"><a href={u(badge.key)} download={badge.download}><Download aria-hidden />PNG</a></Button>
                 <Button asChild variant="ghost" size="sm"><a href={SJB_CREDENTIAL_CANVA_URL} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Canva</a></Button>
               </div>
             </li>
