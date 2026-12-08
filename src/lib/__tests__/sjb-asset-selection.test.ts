@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import JSZip from 'jszip';
-import { prepareBowlAssetZip, selectedBowlAssets, SJB_SELECTABLE_ASSETS } from '../sjb-asset-selection';
+import { prepareBowlAssetZip, selectedBowlAssets, sjbMasterAssets, SJB_SELECTABLE_ASSETS } from '../sjb-asset-selection';
+import { SJB_RECENT_CANVA } from '../sjb-recent-canva';
+import { SJB_SET5_ASSETS } from '../sjb-set5-assets';
+import { SJB_SELECTED_BILLBOARDS } from '../sjb-selected-billboards';
+import { SJB_EMAIL_BANNERS } from '../sjb-email-banners';
+import { SJB_VARSITY_TEMPLATES } from '../sjb-social-varsity';
 
 describe('Bowl selected asset ZIP', () => {
   it('includes only the selected vector and social image, in separate folders', async () => {
@@ -31,8 +36,48 @@ describe('Bowl selected asset ZIP', () => {
     if (!asset) throw new Error('Missing original.');
     await expect(prepareBowlAssetZip([asset.id], { fetchFile: async () => { throw new Error('Unavailable'); } })).rejects.toThrow('Unavailable');
   });
-  it('catalogue identifiers and archive paths cannot overwrite another asset', () => {
+  it('includes the six public unstamped giveaway sources without print or redemption files', () => {
+    const sources = SJB_SELECTABLE_ASSETS.filter(asset => asset.group === 'Marketing-gift-sources');
+    expect(sources).toHaveLength(6);
+    expect(sources.every(asset => asset.file.endsWith('.svg') && asset.preview.endsWith('.png'))).toBe(true);
+    expect(sources.map(asset => asset.file).sort()).toEqual([
+      'SJB-Gift-Certificate-EN-25-Layered.svg', 'SJB-Gift-Certificate-EN-50-Layered.svg', 'SJB-Gift-Certificate-EN-Layered.svg',
+      'SJB-Gift-Certificate-ES-25-Layered.svg', 'SJB-Gift-Certificate-ES-50-Layered.svg', 'SJB-Gift-Certificate-ES-Layered.svg',
+    ].sort());
+    expect(sources.every(asset => !/print|redemption|booth.*log/i.test(asset.file))).toBe(true);
+  });
+  it('includes all ten individual Varsity PSD packages plus the complete set', () => {
+    const sources = SJB_SELECTABLE_ASSETS.filter(asset => asset.group === 'Marketing-varsity-sources');
+    expect(sources).toHaveLength(11);
+    for (const template of SJB_VARSITY_TEMPLATES) expect(sources.some(asset => asset.url === template.psdUrl && asset.preview === template.url)).toBe(true);
+  });
+  it('includes only active recent marketing pages as cleaned flattened downloads, never Canva edit links', () => {
+    const pages = SJB_RECENT_CANVA.flatMap(design => design.pages);
+    const assets = SJB_SELECTABLE_ASSETS.filter(asset => asset.group.startsWith('Marketing-DAH'));
+    expect(assets).toHaveLength(pages.length);
+    expect(assets.every(asset => asset.file.endsWith('.png') && asset.url === asset.preview && asset.url.startsWith('/__l5e/'))).toBe(true);
+    expect(assets.every(asset => !asset.url.includes('canva.'))).toBe(true);
+  });
+  it('includes exactly the seven selected billboards and twelve current email banners', () => {
+    const billboards = SJB_SELECTABLE_ASSETS.filter(asset => asset.group === 'Marketing-selected-billboards');
+    const emails = SJB_SELECTABLE_ASSETS.filter(asset => asset.group === 'Marketing-email-banners');
+    expect(billboards).toHaveLength(SJB_SELECTED_BILLBOARDS.length);
+    expect(billboards.map(asset => asset.id)).toEqual(SJB_SELECTED_BILLBOARDS.map(board => `selected-billboard-${board.id}`));
+    expect(billboards.every(asset => asset.file.endsWith('.png') && asset.url === asset.preview)).toBe(true);
+    expect(emails).toHaveLength(SJB_EMAIL_BANNERS.length);
+    expect(emails.map(asset => asset.file)).toEqual(SJB_EMAIL_BANNERS.map(banner => banner.download));
+  });
+  it('keeps Set 5 deletions out of both browsing and custom ZIP selection', () => {
+    const removed = SJB_SET5_ASSETS[0];
+    if (!removed) throw new Error('Expected Set 5 artwork.');
+    const assets = sjbMasterAssets([removed.id]);
+    expect(assets.some(asset => asset.id === `set5-${removed.id}`)).toBe(false);
+    expect(selectedBowlAssets([`set5-${removed.id}`], assets)).toEqual([]);
+    expect(assets.filter(asset => asset.group === 'Marketing-set5').length).toBeGreaterThan(SJB_SET5_ASSETS.length - 1);
+  });
+  it('catalogue identifiers, previews and archive paths are complete and unique', () => {
     expect(new Set(SJB_SELECTABLE_ASSETS.map(a => a.id)).size).toBe(SJB_SELECTABLE_ASSETS.length);
     expect(new Set(SJB_SELECTABLE_ASSETS.map(a => `${a.group}/${a.file}`)).size).toBe(SJB_SELECTABLE_ASSETS.length);
+    expect(SJB_SELECTABLE_ASSETS.every(asset => Boolean(asset.url && asset.preview))).toBe(true);
   });
 });

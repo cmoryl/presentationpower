@@ -1,5 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { MasterAssetsPage } from '@/components/events/sjb-pages/MasterAssetsPage';
+import { set5RemovalsOptions } from '@/lib/sjb-set5-availability';
 export const Route = createFileRoute('/events/san-juan-bowl_/assets')({
-  head: () => ({ meta: [{ title: 'San Juan Bowl master assets · TransPerfect Element' }, { name: 'description', content: 'Curated Bowl Illustrator vector extracts, unchanged originals and social development imagery.' }, { property: 'og:title', content: 'San Juan Bowl master assets' }, { property: 'og:description', content: 'Explore source-labelled Bowl artwork and curated master downloads.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }), component: MasterAssetsPage,
+  loader: ({ context }) => context.queryClient.ensureQueryData(set5RemovalsOptions),
+  head: () => ({ meta: [{ title: 'San Juan Bowl master assets · TransPerfect Element' }, { name: 'description', content: 'Download Bowl live sources, giveaway-card SVGs, marketing designs, reusable artwork and Illustrator extracts.' }, { property: 'og:title', content: 'San Juan Bowl master assets' }, { property: 'og:description', content: 'Explore editable sources, marketing designs and source-labelled Bowl artwork in one visual collection.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }), component: MasterAssetsPage,
 });

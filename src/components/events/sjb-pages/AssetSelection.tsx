@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 import { Check, Copy, Download, LoaderCircle, X, CheckSquare } from 'lucide-react';
 import { Button } from '@/design-system/element';
-import { prepareBowlAssetZip, SJB_SELECTABLE_ASSETS, SJB_PUBLIC_MASTER_ASSET_LINK } from '@/lib/sjb-asset-selection';
+import { prepareBowlAssetZip, SJB_SELECTABLE_ASSETS, SJB_PUBLIC_MASTER_ASSET_LINK, type SjbSelectableAsset } from '@/lib/sjb-asset-selection';
 
 interface AssetSelectionContext {
   selected: Set<string>; busy: boolean; toggle: (ids: readonly string[], checked: boolean) => void;
@@ -20,8 +20,8 @@ export function AssetGroupSelect({ ids, label }: AssetGroupSelectProps) {
   const all = ids.length > 0 && ids.every(id => context.selected.has(id));
   return <Button variant="outline" size="sm" disabled={context.busy || !ids.length} onClick={() => context.toggle(ids, !all)} aria-label={`${all ? 'Deselect' : 'Select'} ${label}`}><CheckSquare />{all ? 'Deselect set' : 'Select set'}</Button>;
 }
-export interface AssetSelectionProviderProps { children: ReactNode; }
-export function AssetSelectionProvider({ children }: AssetSelectionProviderProps) {
+export interface AssetSelectionProviderProps { children: ReactNode; assets?: readonly SjbSelectableAsset[]; }
+export function AssetSelectionProvider({ children, assets = SJB_SELECTABLE_ASSETS }: AssetSelectionProviderProps) {
   const [selected, setSelected] = useState(new Set<string>());
   const [busy, setBusy] = useState(false);
   const [ready, setReady] = useState<Blob | null>(null);
@@ -36,7 +36,7 @@ export function AssetSelectionProvider({ children }: AssetSelectionProviderProps
   }
   async function prepare() {
     setBusy(true); setReady(null); setError('');
-    try { setReady(await prepareBowlAssetZip([...selected], { onProgress: (done, total) => setProgress(`${done} / ${total}`) })); }
+    try { setReady(await prepareBowlAssetZip([...selected], { assets, onProgress: (done, total) => setProgress(`${done} / ${total}`) })); }
     catch (e) { setError(e instanceof Error ? e.message : 'The selected ZIP could not be prepared.'); }
     finally { setBusy(false); }
   }
@@ -57,7 +57,7 @@ export function AssetSelectionProvider({ children }: AssetSelectionProviderProps
   return <SelectionContext.Provider value={{ selected, busy, toggle }}>
     <div className="sticky top-[var(--app-header-h,0px)] z-30 mb-6 border-y border-border bg-background/95 px-3 py-3 backdrop-blur" aria-label="Selected asset downloads">
       <div className="flex flex-wrap items-center gap-2"><span className="mr-auto text-sm font-semibold" role="status">{selected.size} assets selected{busy ? ` · ${progress || 'Preparing…'}` : ''}</span>
-        <Button variant="outline" size="sm" disabled={busy} onClick={() => toggle(SJB_SELECTABLE_ASSETS.map(a => a.id), true)}><CheckSquare />Select all</Button>
+        <Button variant="outline" size="sm" disabled={busy} onClick={() => toggle(assets.map(asset => asset.id), true)}><CheckSquare />Select all</Button>
         <Button variant="ghost" size="sm" disabled={busy || !selected.size} onClick={() => toggle([...selected], false)}><X />Clear</Button>
         <Button size="sm" disabled={busy || !selected.size} onClick={() => ready ? void save() : void prepare()}>{busy ? <LoaderCircle className="animate-spin" /> : <Download />}{busy ? 'Preparing ZIP…' : ready ? `Download selected ZIP (${selected.size})` : 'Prepare selected ZIP'}</Button>
         <Button variant="outline" size="sm" onClick={() => void copyLink()}>{copied ? <Check /> : <Copy />}{copied ? 'Link copied' : 'Copy public link'}</Button>
