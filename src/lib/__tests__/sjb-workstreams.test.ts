@@ -6,8 +6,9 @@ import { SJB_EXPRESSION_TIERS, SJB_LOCKUPS, SJB_EVENT, SJB_MIN_SIZES, SJB_COLORS
 import { isPublicNoLoginPath, requiresSignInPath } from "../sign-out";
 
 describe("Bowl design-session governance", () => {
-  it("keeps exactly the twelve supplied workstreams and their tier/status assignments", () => {
+  it("keeps the registered workstreams and their tier/status assignments", () => {
     expect(SJB_WORKSTREAMS.map((w) => [w.id, w.tier, w.status])).toEqual([
+      ["hotel-elevators", 2, "in progress"],
       ["logo-one-sheet", 1, "live"],
       ["credentials", 2, "live"], ["matchup-tee", 3, "in progress"], ["main-stage", 2, "in progress"],
       ["pennant-banners", 2, "in progress"], ["creator-zone", 3, "concept"], ["screen-loops", 3, "live"],
@@ -23,6 +24,7 @@ describe("Bowl design-session governance", () => {
   });
   it("retains supplied date precision instead of inventing days", () => {
     expect(SJB_WORKSTREAMS.map((w) => w.updated)).toEqual([
+      "2026-12-08",
       "2026-12-07", "2026-12-07", "2026-12-07", "2026-12-08", "2026-12-02", "2026-12-03", "2026-12-04",
       "2026-12-02", "2026-12-04", "2026-11", "2026-12-04", "2026-11", "2026-10-26", "2026-12-05", "2026-12-08",
     ]);

@@ -1,0 +1,5 @@
+[
+  { "id": "hotel-elevator-1", "label": "Elevator #1", "wIn": 41.5, "hIn": 83.5, "sizeLabel": "41 ½ × 83 ½ in" },
+  { "id": "hotel-elevator-2", "label": "Elevator #2", "wIn": 41.25, "hIn": 83.5, "sizeLabel": "41 ¼ × 83 ½ in" },
+  { "id": "hotel-elevator-3", "label": "Elevator #3", "wIn": 41, "hIn": 83.75, "sizeLabel": "41 × 83 ¾ in" }
+]

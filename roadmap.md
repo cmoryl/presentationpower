@@ -1,3 +1,8 @@
+## Sonesta hotel elevator designs
+- [x] Created coordinated bilingual welcome reviews at all three supplied exact sizes; Sonesta appears in Production without invented hotel logos or door splits.
+- [x] Added three individual 1:1 vector PDFs, SVGs and viewing PNGs; verified every PDF measurement, unchanged shield geometry, outlined type and all nine byte-identical hosted downloads.
+- [ ] Signed-in Production appearance unverified: requester has no matching app account and temporary test-user creation returned HTTP 500. Review artwork is not approved for production; vendor door seams, bleed and finishing remain unconfirmed.
+
 ## Updated primary Bowl team logos
 - [x] Preserved Chris's December 8 team-logo package and 97-page South Alabama university guide; all nine hosted originals verified byte-identical to the uploads, including PNG, SVG, AI and PDF sources.
 - [x] New full Fresno State Bulldog and South Alabama Jaguars lockup are primary everywhere SJB_EVENT team data is consumed; Jaguar-only and DOG are alternates, fs.png/ja.png are labelled legacy, home-left/away-right is unchanged and saved Canva/shirt artwork is not implicitly rewritten.

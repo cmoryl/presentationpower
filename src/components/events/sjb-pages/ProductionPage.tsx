@@ -19,6 +19,7 @@ import { SJB_CREATOR_ZONE_KIT_OVERVIEWS } from "@/lib/sjb-creator-zone-kits";
 import { SjbArtworkStatus } from "./SjbArtworkStatus";
 import { GiftCertificate } from "./GiftCertificate";
 import { EventSigns } from "./EventSigns";
+import { HotelElevators } from "./HotelElevators";
 
 export function ProductionPage() {
   const isAdmin = useSjbIsAdmin();
@@ -40,6 +41,7 @@ export function ProductionPage() {
         <nav aria-label="Production sections" className="mt-6 flex flex-wrap gap-2">
           {SJB_EXPRESSION_TIERS.map((tier) => <Button key={tier.tier} asChild variant="outline" size="sm"><a href={`#production-tier-${tier.tier}`}>Tier {tier.tier} · {tier.name}</a></Button>)}
           <Button asChild variant="outline" size="sm"><a href="#print-materials">Print Materials</a></Button>
+          <Button asChild variant="outline" size="sm"><a href="#hotel-elevators">Sonesta elevators</a></Button>
           <Button asChild variant="outline" size="sm"><a href="#screen-loops">Screen-loop animations</a></Button>
           <Button asChild variant="outline" size="sm"><a href="#bar-takeovers">Bar takeover videos</a></Button>
           <Button asChild variant="outline" size="sm"><a href="#creator-zone-references">Creator Zone &amp; next-year references</a></Button>
@@ -80,7 +82,7 @@ export function ProductionPage() {
                   {work.liveFile.url && <Button asChild variant="outline" size="sm" className="mt-2"><a href={work.liveFile.url} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Open live file</a></Button>}
                   {work.links?.length ? <div className="mt-3 flex flex-wrap gap-2">{work.links.map((link) => <Button key={link.url} asChild variant="outline" size="sm"><a href={link.url} {...(link.url.startsWith("https://") ? { target: "_blank", rel: "noreferrer" } : {})}><ExternalLink aria-hidden />{link.label}</a></Button>)}</div> : null}
                   {work.id === "bus-wraps" && <div className="mt-4"><Button asChild variant="outline" size="sm"><a href={SJB_BUS_WINDOW_PACKAGE.url} download={SJB_BUS_WINDOW_PACKAGE.filename}><Download aria-hidden />Download current bus-window package · ZIP</a></Button><p className="mt-2 text-sm text-muted-foreground">This year’s supplied package: three bus-pair layouts, 49 full-size panel PDFs and printer instructions. Originals unchanged; review the open release checks below before printing.</p></div>}
-                  {work.id === "screen-loops" ? <><ScreenLoopAnimations /><BarTakeoverVideos /></> : <ProductionVisuals layout={work.id === "feather-flags" ? "portrait" : work.id === "bus-wraps" ? "wide" : "standard"} visuals={(SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === work.id)?.visuals ?? []).filter((v) => isAdmin || (work.id !== "creator-zone" && !isSjbPrivateUrl(v.image)))} missing={SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === work.id)?.missing ?? null} />}
+                  {work.id === "hotel-elevators" ? <HotelElevators /> : work.id === "screen-loops" ? <><ScreenLoopAnimations /><BarTakeoverVideos /></> : <ProductionVisuals layout={work.id === "feather-flags" ? "portrait" : work.id === "bus-wraps" ? "wide" : "standard"} visuals={(SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === work.id)?.visuals ?? []).filter((v) => isAdmin || (work.id !== "creator-zone" && !isSjbPrivateUrl(v.image)))} missing={SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === work.id)?.missing ?? null} />}
                   {work.id === "creator-zone" && isAdmin && <CreatorZoneKits />}
                   {work.id === "bus-wraps" && <section id="bus-wrap-references" aria-labelledby="bus-wrap-references-heading" className="mt-8 scroll-mt-48 border-t border-border pt-6">
                     <p className="mb-3 border-l-4 border-primary pl-3 text-sm font-semibold">FUTURE REFERENCE ONLY · NOT THIS YEAR’S PRINT PACKAGE</p>

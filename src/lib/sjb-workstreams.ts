@@ -9,6 +9,7 @@ import { SJB_LOGO_RULES, SJB_LOGO_EXTRA } from "./sjb-logo-basics";
 import { SJB_MYKE_TOWERS_BILLBOARDS, SJB_MYKE_TOWERS_IMAGE } from "./sjb-myke-towers";
 import { SJB_TEAM_LOGO_DOWNLOADS, SJB_TEAM_LOGO_LIBRARY, SJB_TEAM_UNIVERSITY_GUIDE } from "./sjb-team-logo-sources";
 import { SJB_TAILGATE_WHITE_BANNER } from "./sjb-event-signs";
+import { SJB_HOTEL_ELEVATORS } from "./sjb-hotel-elevators";
 import { SJB_MATCHUP_SHIRT_EXAMPLES, SJB_SHIRT_REFRESH_DATE } from "./sjb-shirt-refresh";
 import vintageShirtComp from "@/assets/sjb-shirt-vintage/supplied-vintage.png.asset.json";
 import { SJB_VARSITY_ANIM_NOTE, SJB_VARSITY_CANVA_MASTER_WHITE, SJB_VARSITY_CANVA_MASTER_WHITE_ES, SJB_VARSITY_CANVA_MASTER, SJB_VARSITY_TEMPLATES } from "./sjb-social-varsity";
@@ -40,6 +41,13 @@ export interface SjbWorkstream {
 const masterColours = ["navy", "gold", "sky"].map((id) => SJB_COLORS.find((colour) => colour.id === id)?.hex).join(" / ");
 
 export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
+  {
+    id: "hotel-elevators", name: "Sonesta · Hotel elevators", tier: 2, status: "in progress", updated: "2026-12-08",
+    liveFile: { label: "Element-made bilingual welcome reviews · Three separate full-size vector PDF/SVG files; no supplied hotel master or Canva file." },
+    specs: [...SJB_HOTEL_ELEVATORS.map((panel) => `${panel.label}: ${panel.sizeLabel} · user-supplied panel measurement.`), "Each review PDF/SVG is 1:1 at its own panel size, with outlined lettering and the unchanged approved white-outline shield. PNGs are 800 px-wide viewing previews, not print-resolution masters."],
+    direction: ["Current Tailgate signage ground, Bowl condensed italic headings and WELCOME / BIENVENIDOS. Coordinated artwork reflows for each exact panel size; the supplied badge remains proportional and unchanged.", "Sonesta identified by Chris on December 8. No hotel logo, address, dates or door-leaf division invented."],
+    open: ["Chris's design sign-off and Sonesta/vendor installation approval remain pending; these are review artwork, not issued production masters.", "Confirm whether supplied measurements describe finished full panels or individual door leaves; obtain seams, door gaps, safe areas, bleed, substrate and finishing before production."],
+  },
   {
     id: "logo-one-sheet", name: "Logo one-sheet", tier: 1, status: "live", updated: "2026-12-07",
     liveFile: { label: "For_Team_SJB_Logo_Set.zip (Chris's supplied logo set, December 7)" },
