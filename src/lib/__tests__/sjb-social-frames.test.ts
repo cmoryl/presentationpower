@@ -11,8 +11,20 @@ describe("SJB social frame overlays", () => {
   it("white square frame files are the supplied bytes", () => {
     const f = SJB_SOCIAL_FRAMES.find((x) => x.id === "white-square");
     expect(f?.canvaUrl).toBe("https://www.canva.com/d/y9p6u5ZR2HKZYtr");
-    for (const [file, url] of [[f!.file, f!.url], [f!.file2x, f!.url2x]] as const) {
+    if (!f) throw new Error('Missing supplied frame');
+    for (const [file, url] of [[f.file, f.url], [f.file2x, f.url2x]] as const) {
       expect(createHash("sha256").update(readFileSync(`public${url}`)).digest("hex")).toBe(SHA[file]);
+    }
+  });
+  it('provides all six social aspect ratios with separate standard and doubled PNGs', () => {
+    expect(SJB_SOCIAL_FRAMES.map(f => [f.width, f.height])).toEqual([
+      [1080, 1080], [1080, 1350], [1080, 1440], [1080, 1920], [1920, 1080], [1200, 628],
+    ]);
+    expect(new Set(SJB_SOCIAL_FRAMES.flatMap(f => [f.url, f.url2x])).size).toBe(12);
+    expect(SJB_SOCIAL_FRAMES.filter(f => f.adapted)).toHaveLength(5);
+    for (const f of SJB_SOCIAL_FRAMES) {
+      expect(f.file).toBe(`SJB-Frame-White-${f.width}x${f.height}.png`);
+      expect(f.file2x).toBe(`SJB-Frame-White-${f.width}x${f.height}@2x.png`);
     }
   });
 });

@@ -104,9 +104,9 @@ describe('Bowl selected asset ZIP', () => {
 });
 
 describe('Bowl matching-artwork gallery groups', () => {
-  it('condenses all 73 repeated previews without losing a downloadable file', () => {
+  it('condenses all 78 repeated previews without losing a downloadable file', () => {
     const grouped = groupSjbArtwork(SJB_SELECTABLE_ASSETS);
-    expect(grouped).toHaveLength(SJB_SELECTABLE_ASSETS.length - 73);
+    expect(grouped).toHaveLength(SJB_SELECTABLE_ASSETS.length - 78);
     expect(grouped.flatMap(item => item.assets.map(asset => asset.id)).sort()).toEqual(SJB_SELECTABLE_ASSETS.map(asset => asset.id).sort());
     expect(new Set(grouped.flatMap(item => item.assets.map(asset => asset.id))).size).toBe(SJB_SELECTABLE_ASSETS.length);
   });
