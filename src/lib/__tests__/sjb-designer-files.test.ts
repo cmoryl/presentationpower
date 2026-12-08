@@ -7,7 +7,7 @@ describe('Bowl designer live-source handoff', () => {
     expect(sjbDesignerFilesForAccess(true, 'designer')).toBe(SJB_PUBLIC_DESIGNER_FILES);
     expect(sjbDesignerFilesForAccess(false, undefined)).toBe(SJB_PUBLIC_DESIGNER_FILES);
     expect(sjbDesignerFilesForAccess(false, null)).toBe(SJB_PUBLIC_DESIGNER_FILES);
-    expect(SJB_PUBLIC_DESIGNER_FILES).toHaveLength(17);
+    expect(SJB_PUBLIC_DESIGNER_FILES).toHaveLength(21);
     expect(SJB_PUBLIC_DESIGNER_FILES.flatMap(file => file.files).every(link => link.kind !== 'canva' && link.url.startsWith('/'))).toBe(true);
     expect(SJB_PUBLIC_DESIGNER_FILES.some(file => file.id === 'artist-originals' || file.id.startsWith('artist-DAH') || file.id.startsWith('stock-'))).toBe(false);
     expect(SJB_PUBLIC_DESIGNER_FILES.some(file => file.id === 'artist-myke-towers-original')).toBe(true);
@@ -37,5 +37,15 @@ describe('Bowl designer live-source handoff', () => {
     const found = filterSjbDesignerFiles(SJB_DESIGNER_FILES, 'Signage', 'feather AI');
     expect(found.map(file => file.id)).toEqual(['feather-flags']);
     expect(filterSjbDesignerFiles(SJB_DESIGNER_FILES, 'Social & digital', 'feather AI')).toEqual([]);
+  });
+});
+
+describe("designer live sources stay current", () => {
+  it("lists the December 8 additions", () => {
+    const ids = SJB_DESIGNER_FILES.map((f) => f.id);
+    for (const id of ["frames-light", "frames-dark", "team-billboards", "approved-shirt", "football-wayfinding", "registration-table-wraps", "hotel-elevators", "team-trifold"]) expect(ids).toContain(id);
+  });
+  it("never puts Canva edit links on the public list", () => {
+    expect(SJB_PUBLIC_DESIGNER_FILES.flatMap((f) => f.files).some((l) => l.kind === "canva")).toBe(false);
   });
 });

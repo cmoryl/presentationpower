@@ -447,3 +447,4 @@
 - [x] Myke Towers halftime area in Production + Event materials menu
 - [x] Teams announcement billboards on Billboards page
 - [x] Creator Zone influencer concepts moved to own signed-in page
+- [x] Designer live sources updated with Dec 8 additions

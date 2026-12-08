@@ -10,6 +10,10 @@ import { SJB_SELECTED_BILLBOARDS, selectedBillboardArtwork } from './sjb-selecte
 import { SJB_EMAIL_BANNERS, SJB_EMAIL_BANNER_CANVA_URL } from './sjb-email-banners';
 import { SJB_MARKETING_IMAGES } from './sjb-marketing-images';
 import { SJB_MYKE_TOWERS_BILLBOARDS, SJB_MYKE_TOWERS_IMAGE } from './sjb-myke-towers';
+import { SJB_TEAM_BILLBOARDS } from './sjb-team-billboards';
+import { SJB_RECREATED_FRAMES, SJB_RECREATED_FRAME_SOURCE } from './sjb-recreated-frames';
+import { SJB_FOOTBALL_WAYFINDING, SJB_REGISTRATION_TABLE_WRAPS } from './sjb-event-signs';
+import { SJB_APPROVED_SHIRT } from './sjb-approved-shirt';
 import { SJB_TEAM_LOGO_DOWNLOADS, SJB_TEAM_LOGO_LIBRARY, SJB_TEAM_UNIVERSITY_GUIDE } from './sjb-team-logo-sources';
 
 export interface SjbDesignerFileLink { label: string; url: string; kind: 'canva' | 'source' | 'print' }
@@ -45,6 +49,20 @@ export const SJB_DESIGNER_FILES: readonly SjbDesignerFile[] = [
   { id: 'lanyards', title: 'Lanyards · five colourways', area: 'Print & event materials', state: 'Supplied vector template', image: SJB_LANYARD_FILES.preview, note: 'Supplied vectors stay unchanged. Confirm Pantone builds, repeating imprint and vendor proof.', files: [...(SJB_LANYARD_FILES.ai ? [{ label: 'Original Illustrator · AI', url: SJB_LANYARD_FILES.ai, kind: 'source' as const }] : []), ...(SJB_LANYARD_FILES.pdf ? [{ label: 'Original template · PDF', url: SJB_LANYARD_FILES.pdf, kind: 'print' as const }] : [])] },
   { id: 'bus-windows', title: 'Bus windows · current-year print package', area: 'Signage', state: 'Print package · not editable master', image: SJB_BUS_WINDOW_SETS[0]?.image, note: '49 panel PDFs / 98 pieces, layouts and cut list. Original Illustrator source was not supplied. Resolve low-resolution logos, QR and vendor checks before release.', files: [{ label: 'Complete print package · ZIP', url: SJB_BUS_WINDOW_PACKAGE.url, kind: 'print' }] },
   ...SJB_RECENT_CANVA.filter(d => d.id !== 'DAHcrvCO2xU' && d.kind !== 'Backdrops').map(d => ({ id: d.id, title: d.title, area: (d.kind === 'Backdrops' ? 'Creator Zone · test sources' : d.kind === 'Stadium screens' ? 'Signage' : d.area === 'print' ? 'Print & event materials' : 'Social & digital') as SjbDesignerFile['area'], state: 'Live Canva · saved preview', image: d.pages[0]?.image, note: `${d.size}. Preview is a saved snapshot, not a freshly checked Canva export or press approval.`, files: [{ label: 'Open live Canva design', url: d.canvaUrl, kind: 'canva' as const }] })),
+  ...(['light', 'dark'] as const).map(tone => ({ id: `frames-${tone}`, title: `Social frame overlays · ${tone === 'light' ? 'Light' : 'Dark'} · racing stripes & clean keyline`, area: 'Social & digital' as const, state: 'Rebuilt from live Canva frame · transparent centre', updated: '2026-12-08', image: SJB_RECREATED_FRAMES.find(f => f.tone === tone)?.url,
+    note: 'Seven sizes × two styles, geometry from the Canva frame source; SVG plus PNG and @2x PNG per size.',
+    files: [...SJB_RECREATED_FRAMES.filter(f => f.tone === tone).flatMap(f => [{ label: `${f.name} · SVG`, url: f.svg, kind: 'source' as const }, { label: `${f.name} · PNG @2x`, url: f.url2x, kind: 'source' as const }]), { label: 'Frame source · Canva', url: SJB_RECREATED_FRAME_SOURCE, kind: 'canva' as const }] })),
+  { id: 'team-billboards', title: 'Teams announcement billboards · four sizes · EN / ES', area: 'Social & digital', state: 'Live Canva · saved preview', updated: '2026-12-08', image: SJB_TEAM_BILLBOARDS[0]?.image,
+    note: 'Tickets-on-sale helmets billboards. Open items: team sides (home must be left) and the Spanish date spelling.',
+    files: [...SJB_TEAM_BILLBOARDS.map(b => ({ label: `${b.w} × ${b.h} · ${b.lang.toUpperCase()} · PNG`, url: b.image, kind: 'print' as const })), ...[...new Set(SJB_TEAM_BILLBOARDS.map(b => b.edit))].map(url => { const b = SJB_TEAM_BILLBOARDS.find(x => x.edit === url); return { label: `Canva · ${b?.w} × ${b?.h}`, url, kind: 'canva' as const }; })] },
+  { id: 'approved-shirt', title: SJB_APPROVED_SHIRT.title, area: 'Print & event materials', state: 'Approved December 8 · supplied original', updated: SJB_APPROVED_SHIRT.approved, image: SJB_APPROVED_SHIRT.preview, note: SJB_APPROVED_SHIRT.note,
+    files: [{ label: 'Original Illustrator file', url: SJB_APPROVED_SHIRT.original, kind: 'source' }] },
+  { id: 'football-wayfinding', title: 'Football wayfinding signs · three colourways', area: 'Signage', state: 'Supplied live file · third revision', updated: '2026-12-08', image: SJB_FOOTBALL_WAYFINDING[0]?.png,
+    note: 'Chris\'s supplied PDFs, unchanged.', files: SJB_FOOTBALL_WAYFINDING.map(w => ({ label: `${w.title} · PDF`, url: w.pdf, kind: 'print' as const })) },
+  { id: 'registration-table-wraps', title: 'Registration table faces · three colourways', area: 'Signage', state: 'Supplied live file', updated: '2026-12-08', image: SJB_REGISTRATION_TABLE_WRAPS[0]?.png,
+    note: '30 × 30 in. Chris\'s supplied PDFs, unchanged.', files: SJB_REGISTRATION_TABLE_WRAPS.map(w => ({ label: `${w.title} · PDF`, url: w.pdf, kind: 'print' as const })) },
+  ...SJB_WORKSTREAMS.filter(w => w.id === 'hotel-elevators' || w.id === 'team-trifold').map(w => ({ id: w.id, title: w.name, area: 'Print & event materials' as const, state: w.id === 'hotel-elevators' ? 'Element-made review files · print approval pending' : 'Live Canva · preview to follow', updated: w.updated, image: w.previews?.[0]?.url,
+    note: w.liveFile.label, files: [...(w.liveFile.url ? [{ label: 'Live file · Canva', url: w.liveFile.url, kind: 'canva' as const }] : []), ...(w.links ?? []).filter(l => l.url.startsWith('/__l5e/') || l.url.startsWith('https://')).map(l => ({ label: l.label, url: l.url, kind: (l.url.includes('canva.com') ? 'canva' : 'print') as 'canva' | 'print' }))] })),
   ...SJB_SELECTED_BILLBOARDS.map(d => ({ id: `billboard-${d.id}`, title: `Billboard · ${d.label} · ${d.lang.toUpperCase()}`, area: 'Social & digital' as const, state: 'Live Canva · saved preview', image: selectedBillboardArtwork(d.id), note: `${d.w} × ${d.h} px. Review the live file before export; preview is the saved artwork.`, files: [{ label: 'Open live Canva design', url: d.edit, kind: 'canva' as const }] })),
   ...SJB_MYKE_TOWERS_BILLBOARDS.map(board => ({ id: `myke-billboard-${board.id}`, title: `Myke Towers · Halftime · ${board.lang.toUpperCase()} · ${board.w} × ${board.h}`, area: 'Social & digital' as const, state: 'User-approved live Canva · cleaned saved preview', image: board.image, note: `${board.w} × ${board.h} px. Approved portrait-led halftime design; no conference or ticket-sales copy. Promotional approval remains separate.`, files: [{ label: 'Open live Canva design', url: board.edit, kind: 'canva' as const }] })),
   { id: 'email-banners', title: 'Email banners · twelve pages', area: 'Social & digital', state: 'Live Canva · saved preview', image: SJB_EMAIL_BANNERS[0]?.image, note: '800 × 350 px. Language and artwork follow the individual saved Canva pages.', files: [{ label: 'Open live Canva design', url: SJB_EMAIL_BANNER_CANVA_URL, kind: 'canva' }] },
@@ -65,6 +83,10 @@ const PUBLIC_SOURCE_IDS = new Set([
   'lanyards',
   'bus-windows',
   'artist-myke-towers-original',
+  'frames-light',
+  'frames-dark',
+  'approved-shirt',
+  'registration-table-wraps',
 ]);
 
 /** Curated source handoff: no edit links, restricted artist originals or standalone stock images. */
