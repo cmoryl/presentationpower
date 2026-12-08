@@ -1,5 +1,7 @@
 # San Juan Bowl guide pages
 
+- Master assets share one page body and `sjb-master-assets` snapshot registry for exact Illustrator extracts, curated ZIPs and existing logo/social projections; native originals remain distinct from converted artboards — why: one link must preserve provenance and restricted-source exclusions.
+
 - Social development imagery projects extracted source snapshots through `sjb-development-imagery`; preserve native dimensions, provenance and curated exclusions, and keep previews separate from download originals — why: imagery packs must not claim invented layers, press approval or unrestricted stock/artist rights.
 
 - `SjbStadiumViewer`/`SjbStadiumScene` is an archived illustrative study, not the main location-accurate model; `sjb-stadium-evidence` records public historic evidence with accuracy unverified, and BoothHUB remains unchanged/unverified — why: generated-map coordinates and public historic records cannot certify surveyed venue geometry or approved football placement.

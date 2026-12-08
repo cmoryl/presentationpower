@@ -17,9 +17,10 @@ const bowlTokens = Object.fromEntries(SJB_COLORS.map(colour => [`--sjb-${colour.
 const SjbShareCtx = createContext(false);
 export const useSjbShare = () => useContext(SjbShareCtx);
 
-export type SjbPage = "event" | "kit" | "designers" | "single" | "logo-basics" | "lettering" | "stadium" | "social" | "billboards";
+export type SjbPage = "event" | "kit" | "designers" | "single" | "logo-basics" | "lettering" | "stadium" | "social" | "billboards" | "assets";
 
 const APP_PATHS = {
+  assets: "/events/san-juan-bowl/assets",
   kit: "/events/san-juan-bowl/brand-kit",
   designers: "/events/san-juan-bowl/brand-kit/designers",
   single: "/events/san-juan-bowl/brand-kit/single-colour",
@@ -30,6 +31,7 @@ const APP_PATHS = {
   billboards: "/events/san-juan-bowl/billboards",
 } as const;
 const SHARE_PATHS = {
+  assets: "/share/san-juan-bowl/assets",
   kit: "/share/san-juan-bowl",
   designers: "/share/san-juan-bowl/designers",
   single: "/share/san-juan-bowl/single-colour",
@@ -65,6 +67,7 @@ export const SJB_SHARE_STADIUM_VISIBLE = false;
 const TABS: { page: Exclude<SjbPage, "event">; label: string }[] = [
   { page: "kit", label: "Brand kit" },
   { page: "social", label: "Social templates" },
+  { page: "assets", label: "Master assets" },
   { page: "billboards", label: "Billboards" },
   { page: "single", label: "Single colour" },
   { page: "logo-basics", label: "Logo one-sheet" },

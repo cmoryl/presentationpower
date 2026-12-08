@@ -1,0 +1,191 @@
+[
+  {
+    "id": "flags-artboard-1-v2",
+    "label": "Flags \u00b7 Complete artboard 1",
+    "source": "flags.ai",
+    "note": "PDF-compatible Illustrator artboard converted to SVG; source paths, drawing order and embedded images retained. Not a native Illustrator layer-tree export.",
+    "svg": "flags-artboard-1-v2.svg",
+    "preview": "flags-artboard-1-v2.png",
+    "sha256": "eea09a4d2868ff26ba52bee8b5cfaf8314dd6885194b3dc93c3006774012c9fc"
+  },
+  {
+    "id": "flag-1-object-0-v2",
+    "label": "Flag 1 \u00b7 Sky background",
+    "source": "flags.ai",
+    "note": "Unchanged source drawing object 1; full artboard coordinates and transparent surrounding area retained. Inspection/reuse source; do not distort.",
+    "svg": "flag-1-object-0-v2.svg",
+    "preview": "flag-1-object-0-v2.png",
+    "sha256": "f38e1ff7ad8f27f6a765bbe7c67a00577cc1ae1de6294768b583ea1808e8a134"
+  },
+  {
+    "id": "flag-1-object-1-v2",
+    "label": "Flag 1 \u00b7 Top colour panel",
+    "source": "flags.ai",
+    "note": "Unchanged source drawing object 2; full artboard coordinates and transparent surrounding area retained. Inspection/reuse source; do not distort.",
+    "svg": "flag-1-object-1-v2.svg",
+    "preview": "flag-1-object-1-v2.png",
+    "sha256": "53733ebbe2ad27b430b126cb5fd2dfcb939cb7ca3e2dee1c7ddc404f2077560b"
+  },
+  {
+    "id": "flag-1-object-3-v2",
+    "label": "Flag 1 \u00b7 White diagonal stripe",
+    "source": "flags.ai",
+    "note": "Unchanged source drawing object 4; full artboard coordinates and transparent surrounding area retained. Inspection/reuse source; do not distort.",
+    "svg": "flag-1-object-3-v2.svg",
+    "preview": "flag-1-object-3-v2.png",
+    "sha256": "748bc100232eeb7321eb3b425f1a9f49198a781ac9be86bbfb9c8ab6f53e26ec"
+  },
+  {
+    "id": "flag-1-object-4-v2",
+    "label": "Flag 1 \u00b7 Gold diagonal stripe",
+    "source": "flags.ai",
+    "note": "Unchanged source drawing object 5; full artboard coordinates and transparent surrounding area retained. Inspection/reuse source; do not distort.",
+    "svg": "flag-1-object-4-v2.svg",
+    "preview": "flag-1-object-4-v2.png",
+    "sha256": "ee82a15fb9ec3bc368fad90a6448fb33af63b4d3e1853a4d8f6682068826494c"
+  },
+  {
+    "id": "flag-1-object-5-v2",
+    "label": "Flag 1 \u00b7 Navy lower corner",
+    "source": "flags.ai",
+    "note": "Unchanged source drawing object 6; full artboard coordinates and transparent surrounding area retained. Inspection/reuse source; do not distort.",
+    "svg": "flag-1-object-5-v2.svg",
+    "preview": "flag-1-object-5-v2.png",
+    "sha256": "0b32e5b42383b9148a27a1b7948509dc024af6c838591ba18721b4f4ec66db00"
+  },
+  {
+    "id": "flags-artboard-2-v2",
+    "label": "Flags \u00b7 Complete artboard 2",
+    "source": "flags.ai",
+    "note": "PDF-compatible Illustrator artboard converted to SVG; source paths, drawing order and embedded images retained. Not a native Illustrator layer-tree export.",
+    "svg": "flags-artboard-2-v2.svg",
+    "preview": "flags-artboard-2-v2.png",
+    "sha256": "3fede4744365b20a3a52116f0070f114092060b25d4a7c9615195a273c67eb01"
+  },
+  {
+    "id": "flag-2-object-0-v2",
+    "label": "Flag 2 \u00b7 Sky background",
+    "source": "flags.ai",
+    "note": "Unchanged source drawing object 1; full artboard coordinates and transparent surrounding area retained. Inspection/reuse source; do not distort.",
+    "svg": "flag-2-object-0-v2.svg",
+    "preview": "flag-2-object-0-v2.png",
+    "sha256": "f38e1ff7ad8f27f6a765bbe7c67a00577cc1ae1de6294768b583ea1808e8a134"
+  },
+  {
+    "id": "flag-2-object-1-v2",
+    "label": "Flag 2 \u00b7 Top colour panel",
+    "source": "flags.ai",
+    "note": "Unchanged source drawing object 2; full artboard coordinates and transparent surrounding area retained. Inspection/reuse source; do not distort.",
+    "svg": "flag-2-object-1-v2.svg",
+    "preview": "flag-2-object-1-v2.png",
+    "sha256": "93ab32481b7ba6c5ea3cc7f805a54c2a1ca3fa2d61c216c5a7526c94e2669e66"
+  },
+  {
+    "id": "flag-2-object-2-v2",
+    "label": "Flag 2 \u00b7 White diagonal stripe",
+    "source": "flags.ai",
+    "note": "Unchanged source drawing object 3; full artboard coordinates and transparent surrounding area retained. Inspection/reuse source; do not distort.",
+    "svg": "flag-2-object-2-v2.svg",
+    "preview": "flag-2-object-2-v2.png",
+    "sha256": "86d429c0d17451be62efc87fc2e2198cea40dcc5ec13f80a374a35ce2d9dbca2"
+  },
+  {
+    "id": "flag-2-object-3-v2",
+    "label": "Flag 2 \u00b7 Sky diagonal stripe",
+    "source": "flags.ai",
+    "note": "Unchanged source drawing object 4; full artboard coordinates and transparent surrounding area retained. Inspection/reuse source; do not distort.",
+    "svg": "flag-2-object-3-v2.svg",
+    "preview": "flag-2-object-3-v2.png",
+    "sha256": "9c6cf39a55b0a42dded60e80abb7ac58b99f075351693068a7eab32c6887a633"
+  },
+  {
+    "id": "flag-2-object-4-v2",
+    "label": "Flag 2 \u00b7 White lower corner",
+    "source": "flags.ai",
+    "note": "Unchanged source drawing object 5; full artboard coordinates and transparent surrounding area retained. Inspection/reuse source; do not distort.",
+    "svg": "flag-2-object-4-v2.svg",
+    "preview": "flag-2-object-4-v2.png",
+    "sha256": "8dc5650a624ad503c55c04c718e5d1fffa0d17299a39c52a04e470b1f49e623a"
+  },
+  {
+    "id": "flags-artboard-3-v2",
+    "label": "Flags \u00b7 Complete artboard 3",
+    "source": "flags.ai",
+    "note": "PDF-compatible Illustrator artboard converted to SVG; source paths, drawing order and embedded images retained. Not a native Illustrator layer-tree export.",
+    "svg": "flags-artboard-3-v2.svg",
+    "preview": "flags-artboard-3-v2.png",
+    "sha256": "8518e3b4966ff31a097ca414c214b9dcd5e9dd979527e538922ca891a4c3689d"
+  },
+  {
+    "id": "flag-3-object-0-v2",
+    "label": "Flag 3 \u00b7 Sky background",
+    "source": "flags.ai",
+    "note": "Unchanged source drawing object 1; full artboard coordinates and transparent surrounding area retained. Inspection/reuse source; do not distort.",
+    "svg": "flag-3-object-0-v2.svg",
+    "preview": "flag-3-object-0-v2.png",
+    "sha256": "f38e1ff7ad8f27f6a765bbe7c67a00577cc1ae1de6294768b583ea1808e8a134"
+  },
+  {
+    "id": "flag-3-object-1-v2",
+    "label": "Flag 3 \u00b7 Top colour panel",
+    "source": "flags.ai",
+    "note": "Unchanged source drawing object 2; full artboard coordinates and transparent surrounding area retained. Inspection/reuse source; do not distort.",
+    "svg": "flag-3-object-1-v2.svg",
+    "preview": "flag-3-object-1-v2.png",
+    "sha256": "c045fe76745322b3acb452388e8483841183417367461085dcc4784c8b4ba0ce"
+  },
+  {
+    "id": "flag-3-object-2-v2",
+    "label": "Flag 3 \u00b7 White diagonal stripe",
+    "source": "flags.ai",
+    "note": "Unchanged source drawing object 3; full artboard coordinates and transparent surrounding area retained. Inspection/reuse source; do not distort.",
+    "svg": "flag-3-object-2-v2.svg",
+    "preview": "flag-3-object-2-v2.png",
+    "sha256": "cef79500a7555f2d05174bc0de456edd7e427f8ea81d8186d29f448e448d89e6"
+  },
+  {
+    "id": "flag-3-object-3-v2",
+    "label": "Flag 3 \u00b7 Gold diagonal stripe",
+    "source": "flags.ai",
+    "note": "Unchanged source drawing object 4; full artboard coordinates and transparent surrounding area retained. Inspection/reuse source; do not distort.",
+    "svg": "flag-3-object-3-v2.svg",
+    "preview": "flag-3-object-3-v2.png",
+    "sha256": "6439b50d2cd46f1567ea8b046a07863726bc3485b954577504fcc7f15d6d4cd4"
+  },
+  {
+    "id": "flag-3-object-4-v2",
+    "label": "Flag 3 \u00b7 Navy lower corner",
+    "source": "flags.ai",
+    "note": "Unchanged source drawing object 5; full artboard coordinates and transparent surrounding area retained. Inspection/reuse source; do not distort.",
+    "svg": "flag-3-object-4-v2.svg",
+    "preview": "flag-3-object-4-v2.png",
+    "sha256": "4e437e10e4be8dd7d3f7628a0fe6ec68a5cd625f45bd522c0bde2a5cf394340e"
+  },
+  {
+    "id": "tailgate-artboard-1-v2",
+    "label": "Tailgate \u00b7 Complete artboard 1",
+    "source": "tailgate.ai",
+    "note": "PDF-compatible Illustrator artboard converted to SVG; source paths, drawing order and embedded images retained. Not a native Illustrator layer-tree export.",
+    "svg": "tailgate-artboard-1-v2.svg",
+    "preview": "tailgate-artboard-1-v2.png",
+    "sha256": "756d11e0d05e68c86e39b352d5d33440294b152e1a227ef55c9e3462bbab869d"
+  },
+  {
+    "id": "lanyards-artboard-1-v2",
+    "label": "Lanyards \u00b7 Complete artboard 1",
+    "source": "lanyards.ai",
+    "note": "PDF-compatible Illustrator artboard converted to SVG; source paths, drawing order and embedded images retained. Not a native Illustrator layer-tree export.",
+    "svg": "lanyards-artboard-1-v2.svg",
+    "preview": "lanyards-artboard-1-v2.png",
+    "sha256": "d96f31f612f6a297dfe0a34b125ee6b9ef46e59880791ae102a2fd8c779c43ea"
+  },
+  {
+    "id": "lettering-artboard-1-v2",
+    "label": "Lettering \u00b7 Complete artboard 1",
+    "source": "lettering.ai",
+    "note": "PDF-compatible Illustrator artboard converted to SVG; source paths, drawing order and embedded images retained. Not a native Illustrator layer-tree export.",
+    "svg": "lettering-artboard-1-v2.svg",
+    "preview": "lettering-artboard-1-v2.png",
+    "sha256": "6338eb55dcc9f3f56e72b0c3384450c6d20b7e64867458cd5d961e6248adbbb3"
+  }
+]

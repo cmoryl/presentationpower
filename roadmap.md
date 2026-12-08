@@ -1,3 +1,6 @@
+## Bowl master asset link
+- [x] Extract 21 Illustrator vector artboards/objects without altering four originals; consolidate with social imagery and exact logo reference pieces under app/share master-assets links.
+- [x] Public desktop/phone page, master ZIP and vector download verified; 162 archive entries and all 21 SVGs validated, no overflow or page errors. Fused artwork, restricted exclusions and native layer-tree limits remain labelled.
 ## Bowl social development imagery
 - [x] Add ten separate social/banner imagery areas with individual originals and full-set downloads; extract 134 source pieces, preserve saved artwork and exclude restricted sources.
 - [x] Label fused artwork and incomplete banner-specific coverage explicitly; full matchup reveal source and restricted gift/artist/stock imagery are not included in public packs.

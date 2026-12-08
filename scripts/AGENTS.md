@@ -1,5 +1,7 @@
 # Supplied-file splitter scripts
 
+- `sjb-illustrator-pieces.py` converts supplied PDF-compatible AI artboards and clones verified flag source objects without tracing, recolouring or changing coordinates; complete artboards stay labelled separately from pieces — why: SVG extraction preserves drawing paths, not the native Illustrator layer tree.
+
 - `sjb-development-imagery.py` extracts supplied Varsity PSD layers and manually exported Canva PPTX raster media, retaining native bounds and stripping metadata; excluded text, old conference marks and restricted standalone originals stay out of public packs — why: reusable imagery must come from real source objects, not regenerated ads.
 
 - White Tailgate review banners and the white VIP entrance/exit arches are built by `sjb-tailgate-white.py` from the complete supplied wrap SVG, proportionally placed with outlined lettering; originals remain separate — why: adapting the white look must not redraw or stretch designer artwork.

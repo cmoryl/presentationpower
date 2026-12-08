@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { Button } from '@/design-system/element';
 import { SJB_DEVELOPMENT_SETS, type SjbDevelopmentSet } from '@/lib/sjb-development-imagery';
 import { fetchCleanSjbSocialImage } from '@/lib/sjb-clean-social-image';
+import { SjbLink } from '../SjbShare';
 
 function deliver(blob: Blob, file: string) {
   const url = URL.createObjectURL(blob); const a = document.createElement('a');
@@ -31,6 +32,7 @@ export const SocialDevelopmentImagery = forwardRef<HTMLElement, SocialDevelopmen
   return <section ref={ref} {...props} className={`min-w-0 ${className}`} aria-labelledby="development-imagery-title">
     <div className="flex flex-wrap items-center justify-between gap-3"><h2 id="development-imagery-title" className="text-2xl font-bold">{lang === 'en' ? 'Development imagery · By social set' : 'Imágenes de desarrollo · Por colección'}</h2><div className="flex gap-1" aria-label="Imagery language"><Button size="sm" variant={lang === 'en' ? 'default' : 'outline'} aria-pressed={lang === 'en'} onClick={() => setLang('en')}>EN</Button><Button size="sm" variant={lang === 'es' ? 'default' : 'outline'} aria-pressed={lang === 'es'} onClick={() => setLang('es')}>ES</Button></div></div>
     <p className="mt-2 text-sm text-muted-foreground">{lang === 'en' ? 'Native-size extracted imagery · Metadata-clean downloads · Source snapshots, not print approval' : 'Imágenes extraídas a tamaño original · Descargas sin metadatos · No implica aprobación de impresión'}</p>
+    <Button asChild variant="outline" className="mt-3"><SjbLink page="assets"><FolderOpen />{lang === 'en' ? 'Master assets · Illustrator and social sources' : 'Recursos maestros · Illustrator e imágenes sociales'}</SjbLink></Button>
     <nav aria-label="Imagery sets" className="my-5 flex flex-wrap gap-2">{SJB_DEVELOPMENT_SETS.map(set => <Button asChild key={set.id} size="sm" variant="outline" className="h-auto max-w-full whitespace-normal text-left"><a href={`#imagery-${set.id}`}><FolderOpen className="shrink-0" />{set.title}</a></Button>)}</nav>
     {SJB_DEVELOPMENT_SETS.map(set => <details id={`imagery-${set.id}`} key={set.id} className="scroll-mt-40 border-t border-border py-5">
       <summary className="cursor-pointer text-lg font-bold">{set.title} <span className="text-sm font-normal text-muted-foreground">· {set.images.length} {lang === 'en' ? 'pieces' : 'elementos'}</span></summary>
