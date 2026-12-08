@@ -1,6 +1,6 @@
 import { Download } from "lucide-react";
 import { Button } from "@/design-system/element";
-import { SJB_EVENT_SIGNS, SJB_TAILGATE_LIVE_FILE as LIVE, SJB_TAILGATE_WHITE_BANNER as WHITE, SJB_FOOTBALL_WAYFINDING } from "@/lib/sjb-event-signs";
+import { SJB_EVENT_SIGNS, SJB_TAILGATE_LIVE_FILE as LIVE, SJB_TAILGATE_WHITE_BANNER as WHITE, SJB_FOOTBALL_WAYFINDING, SJB_REGISTRATION_TABLE_WRAPS } from "@/lib/sjb-event-signs";
 
 export function EventSigns() {
   return (
@@ -30,6 +30,22 @@ export function EventSigns() {
           {SJB_FOOTBALL_WAYFINDING.map((w) => (
             <div key={w.file}>
               <div className="flex items-center justify-center rounded-md bg-muted p-4"><img src={w.png} alt={w.title} loading="lazy" className="max-h-80 w-auto" /></div>
+              <h4 className="mt-3 font-semibold">{w.title}</h4>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <Button asChild size="sm"><a href={w.pdf} download={`${w.file}.pdf`}><Download aria-hidden />Illustrator PDF</a></Button>
+                <Button asChild size="sm" variant="outline"><a href={w.png} download={`${w.file}.png`}><Download aria-hidden />PNG preview</a></Button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </article>
+      <article className="mt-6 border-b border-border pb-6" aria-labelledby="registration-wraps-heading">
+        <h3 id="registration-wraps-heading" className="text-lg font-semibold">Registration table faces · Chris’s supplied files</h3>
+        <p className="text-sm text-muted-foreground">30 × 30 in side-table faces, three versions. Files are unchanged.</p>
+        <div className="mt-4 grid gap-6 sm:grid-cols-3">
+          {SJB_REGISTRATION_TABLE_WRAPS.map((w) => (
+            <div key={w.file}>
+              <div className="flex items-center justify-center rounded-md bg-muted p-4"><img src={w.png} alt={w.title} loading="lazy" className="max-h-72 w-auto" /></div>
               <h4 className="mt-3 font-semibold">{w.title}</h4>
               <div className="mt-2 flex flex-wrap gap-2">
                 <Button asChild size="sm"><a href={w.pdf} download={`${w.file}.pdf`}><Download aria-hidden />Illustrator PDF</a></Button>

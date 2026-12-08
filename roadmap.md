@@ -442,3 +442,4 @@
 ## Bowl credentials Dec 8 sync (2026-12-08)
 - [x] All 12 pages on Dec 8 exports, printer package ZIP as admin-only signed download, Production note updated, Dec 7 PNGs removed.
 - [x] Team tri-fold (rosters + stats) Canva master listed in Production only
+- [x] Registration table faces (3 versions) added to Event signs, public share included

@@ -58,6 +58,16 @@ export const SJB_FOOTBALL_WAYFINDING = [
   return { ...w, file, wIn: 36, hIn: 48, png: url(file, "png"), pdf: url(file, "pdf") };
 });
 
+/** Chris's Registration side-table face versions (2026-12-08), 30 × 30 in, supplied PDFs unchanged. */
+export const SJB_REGISTRATION_TABLE_WRAPS = [
+  { colour: "white", title: "Registration table face · White with waves" },
+  { colour: "sky", title: "Registration table face · Sky blue" },
+  { colour: "gold", title: "Registration table face · Gold" },
+].map((w) => {
+  const file = `table-wrap-side-cube-registration-${w.colour}`;
+  return { ...w, file, wIn: 30, hIn: 30, png: url(file, "png"), pdf: url(file, "pdf") };
+});
+
 export const SJB_EVENT_SIGNS = manifest.filter((p) => p.slug !== "football-wayfinding-sky" && !sjbSignRetired(p.slug)).map((p) => ({
   ...p,
   title: SJB_EVENT_SIGN_TITLES[p.slug] ?? p.slug,

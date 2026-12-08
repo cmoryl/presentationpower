@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SJB_EVENT_SIGNS, SJB_TAILGATE_LIVE_FILE, SJB_TAILGATE_WHITE_BANNER } from "./sjb-event-signs";
+import { SJB_EVENT_SIGNS, SJB_REGISTRATION_TABLE_WRAPS, SJB_TAILGATE_LIVE_FILE, SJB_TAILGATE_WHITE_BANNER } from "./sjb-event-signs";
 import { SJB_RETIRED_SIGN_SLUGS, sjbSignRetired } from "./sjb-retired-announcements";
 
 const sign = (slug: string) => SJB_EVENT_SIGNS.find((s) => s.slug === slug);
@@ -90,5 +90,16 @@ describe("Chris's football wayfinding signs", () => {
     expect(sign("football-wayfinding-sky")).toBeUndefined();
     expect(SJB_FOOTBALL_WAYFINDING.map((w) => w.colour)).toEqual(["sky", "dark", "gold"]);
     for (const w of SJB_FOOTBALL_WAYFINDING) { expect([w.wIn, w.hIn]).toEqual([36, 48]); expect(w.pdf).toContain(`${w.file}.pdf`); expect(w.png).toContain(`${w.file}.png`); }
+  });
+});
+
+describe("Registration table faces", () => {
+  it("lists three supplied 30 × 30 in versions with PDF and PNG", () => {
+    expect(SJB_REGISTRATION_TABLE_WRAPS.map((w) => w.colour)).toEqual(["white", "sky", "gold"]);
+    for (const w of SJB_REGISTRATION_TABLE_WRAPS) {
+      expect([w.wIn, w.hIn]).toEqual([30, 30]);
+      expect(w.pdf).toContain("/__l5e/assets-v1/");
+      expect(w.png).toContain("/__l5e/assets-v1/");
+    }
   });
 });
