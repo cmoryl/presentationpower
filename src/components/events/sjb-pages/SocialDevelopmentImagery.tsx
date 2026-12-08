@@ -5,6 +5,7 @@ import { Button } from '@/design-system/element';
 import { SJB_DEVELOPMENT_SETS, type SjbDevelopmentSet } from '@/lib/sjb-development-imagery';
 import { fetchCleanSjbSocialImage } from '@/lib/sjb-clean-social-image';
 import { SjbLink } from '../SjbShare';
+import { AssetSelect, AssetGroupSelect } from './AssetSelection';
 
 function deliver(blob: Blob, file: string) {
   const url = URL.createObjectURL(blob); const a = document.createElement('a');
@@ -36,10 +37,10 @@ export const SocialDevelopmentImagery = forwardRef<HTMLElement, SocialDevelopmen
     <nav aria-label="Imagery sets" className="my-5 flex flex-wrap gap-2">{SJB_DEVELOPMENT_SETS.map(set => <Button asChild key={set.id} size="sm" variant="outline" className="h-auto max-w-full whitespace-normal text-left"><a href={`#imagery-${set.id}`}><FolderOpen className="shrink-0" />{set.title}</a></Button>)}</nav>
     {SJB_DEVELOPMENT_SETS.map(set => <details id={`imagery-${set.id}`} key={set.id} className="scroll-mt-40 border-t border-border py-5">
       <summary className="cursor-pointer text-lg font-bold">{set.title} <span className="text-sm font-normal text-muted-foreground">· {set.images.length} {lang === 'en' ? 'pieces' : 'elementos'}</span></summary>
-      <div className="mt-4 flex flex-wrap items-start justify-between gap-4"><p className="max-w-3xl text-sm text-muted-foreground">{set.note}</p><SetDownloads set={set} /></div>
+      <div className="mt-4 flex flex-wrap items-start justify-between gap-4"><p className="max-w-3xl text-sm text-muted-foreground">{set.note}</p><div className="flex flex-wrap gap-2"><AssetGroupSelect ids={set.images.map(image => `${set.id}/${image.file}`)} label={set.title} /><SetDownloads set={set} /></div></div>
       <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{set.images.map(image => <figure key={image.file} className="min-w-0 overflow-hidden rounded-md border border-border">
         <a href={image.url} target="_blank" rel="noopener noreferrer" aria-label={`Enlarge ${image.label}`} className="flex h-44 items-center justify-center bg-muted p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><img src={image.preview} alt={image.label} loading="lazy" className="max-h-full max-w-full object-contain" /></a>
-        <figcaption className="p-3"><h3 className="break-words text-sm font-semibold">{image.label}</h3><p className="mt-1 text-xs text-muted-foreground">{image.width && image.height ? `${image.width} × ${image.height} px` : 'Supplied original'}</p><p className="mt-1 break-words text-xs text-muted-foreground">{image.source}</p><Button asChild variant="outline" size="sm" className="mt-3"><a href={image.url} download={image.file}><Download />{lang === 'en' ? 'Download image' : 'Descargar imagen'}</a></Button></figcaption>
+        <figcaption className="p-3"><AssetSelect id={`${set.id}/${image.file}`} label={`${set.title} · ${image.label}`} /><h3 className="break-words text-sm font-semibold">{image.label}</h3><p className="mt-1 text-xs text-muted-foreground">{image.width && image.height ? `${image.width} × ${image.height} px` : 'Supplied original'}</p><p className="mt-1 break-words text-xs text-muted-foreground">{image.source}</p><Button asChild variant="outline" size="sm" className="mt-3"><a href={image.url} download={image.file}><Download />{lang === 'en' ? 'Download image' : 'Descargar imagen'}</a></Button></figcaption>
       </figure>)}</div>
     </details>)}
     <p className="border-t border-border pt-4 text-sm text-muted-foreground">{lang === 'en' ? 'Gift-certificate unstamped artwork and restricted artist/stock originals remain in the signed-in designer sources; they are not included in these public imagery packs. Fused details are not invented as separate layers.' : 'Los originales restringidos y certificados sin sello permanecen en las fuentes privadas. Los detalles fusionados no se recrean como capas originales.'}</p>

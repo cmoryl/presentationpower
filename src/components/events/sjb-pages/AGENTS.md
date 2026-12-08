@@ -1,5 +1,7 @@
 # San Juan Bowl guide pages
 
+- Master asset selection uses only the curated `sjb-asset-selection` catalogue; selected ZIPs retain group folders/provenance, invalidate prepared files on selection changes and fail without partial delivery — why: multi-downloads must not overwrite names, deliver stale choices or bypass public-source restrictions.
+
 - Master assets share one page body and `sjb-master-assets` snapshot registry for exact Illustrator extracts, curated ZIPs and existing logo/social projections; native originals remain distinct from converted artboards — why: one link must preserve provenance and restricted-source exclusions.
 
 - Social development imagery projects extracted source snapshots through `sjb-development-imagery`; preserve native dimensions, provenance and curated exclusions, and keep previews separate from download originals — why: imagery packs must not claim invented layers, press approval or unrestricted stock/artist rights.

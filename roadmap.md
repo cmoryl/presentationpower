@@ -1,3 +1,6 @@
+## Bowl selected-asset handoff
+- [x] Add individual selection, group/all selection, selected-assets ZIP preparation/download and a copyable published public master link; four Illustrator originals also have individual downloads.
+- [x] App/share real selected vector/social ZIP downloads, selection invalidation, set selection and phone no-overflow verified; five selection tests cover exact contents, deduplication and failed-file rejection. Existing full-set and individual downloads retained.
 ## Bowl master asset link
 - [x] Extract 21 Illustrator vector artboards/objects without altering four originals; consolidate with social imagery and exact logo reference pieces under app/share master-assets links.
 - [x] Public desktop/phone page, master ZIP and vector download verified; 162 archive entries and all 21 SVGs validated, no overflow or page errors. Fused artwork, restricted exclusions and native layer-tree limits remain labelled.
