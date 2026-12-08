@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "bae21dd0-b550-4ed4-b823-dea170a8a6de",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/bae21dd0-b550-4ed4-b823-dea170a8a6de/colour-sky-colour-shield-front-black-playbook-back.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/bae21dd0-b550-4ed4-b823-dea170a8a6de/colour-sky-colour-shield-front-black-playbook-back.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-audit/colour-sky-colour-shield-front-black-playbook-back.jpg",
+  "url": "private:sjb-comps/sjb-shirt-audit/colour-sky-colour-shield-front-black-playbook-back.jpg",
   "original_filename": "colour-sky-colour-shield-front-black-playbook-back.jpg",
   "size": 209267,
   "content_type": "image/jpeg",

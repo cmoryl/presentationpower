@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "a2f614b8-0436-4a34-840f-180332390d63",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/a2f614b8-0436-4a34-840f-180332390d63/set-men-white-colour-shield-front-blue-helmet-back-back.png",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/a2f614b8-0436-4a34-840f-180332390d63/set-men-white-colour-shield-front-blue-helmet-back-back.png",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-audit/set-men-white-colour-shield-front-blue-helmet-back-back.png",
+  "url": "private:sjb-comps/sjb-shirt-audit/set-men-white-colour-shield-front-blue-helmet-back-back.png",
   "original_filename": "set-men-white-colour-shield-front-blue-helmet-back-back.png",
   "size": 574869,
   "content_type": "image/png",

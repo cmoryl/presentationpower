@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "a88f5c64-12f7-417f-983e-d30ca63f2a86",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/a88f5c64-12f7-417f-983e-d30ca63f2a86/SJB-CreatorZone-Fun-06-BigGameEnergy-SelfieFrame-40x30in.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/a88f5c64-12f7-417f-983e-d30ca63f2a86/SJB-CreatorZone-Fun-06-BigGameEnergy-SelfieFrame-40x30in.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone-kits/SJB-CreatorZone-Fun-06-BigGameEnergy-SelfieFrame-40x30in.jpg",
+  "url": "private:sjb-comps/sjb-creator-zone-kits/SJB-CreatorZone-Fun-06-BigGameEnergy-SelfieFrame-40x30in.jpg",
   "original_filename": "SJB-CreatorZone-Fun-06-BigGameEnergy-SelfieFrame-40x30in.jpg",
   "size": 144215,
   "content_type": "image/jpeg",

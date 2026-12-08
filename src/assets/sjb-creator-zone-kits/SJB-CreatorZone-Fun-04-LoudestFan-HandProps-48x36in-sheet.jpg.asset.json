@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "a9379618-bf7b-4be3-9721-adf55e55d839",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/a9379618-bf7b-4be3-9721-adf55e55d839/SJB-CreatorZone-Fun-04-LoudestFan-HandProps-48x36in-sheet.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/a9379618-bf7b-4be3-9721-adf55e55d839/SJB-CreatorZone-Fun-04-LoudestFan-HandProps-48x36in-sheet.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone-kits/SJB-CreatorZone-Fun-04-LoudestFan-HandProps-48x36in-sheet.jpg",
+  "url": "private:sjb-comps/sjb-creator-zone-kits/SJB-CreatorZone-Fun-04-LoudestFan-HandProps-48x36in-sheet.jpg",
   "original_filename": "SJB-CreatorZone-Fun-04-LoudestFan-HandProps-48x36in-sheet.jpg",
   "size": 147343,
   "content_type": "image/jpeg",

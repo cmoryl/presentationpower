@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "697d9ed7-1ded-45b7-a8dc-c9292e59b950",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/697d9ed7-1ded-45b7-a8dc-c9292e59b950/matchup-charcoal-pair.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/697d9ed7-1ded-45b7-a8dc-c9292e59b950/matchup-charcoal-pair.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-audit/matchup-charcoal-pair.jpg",
+  "url": "private:sjb-comps/sjb-shirt-audit/matchup-charcoal-pair.jpg",
   "original_filename": "matchup-charcoal-pair.jpg",
   "size": 274106,
   "content_type": "image/jpeg",

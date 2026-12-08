@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "47670d6b-487e-4740-9fc0-a41620a8a651",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/47670d6b-487e-4740-9fc0-a41620a8a651/studio-set-women-navy-white-shield-front-distressed-colour-back-lower-v5.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/47670d6b-487e-4740-9fc0-a41620a8a651/studio-set-women-navy-white-shield-front-distressed-colour-back-lower-v5.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-studio/studio-set-women-navy-white-shield-front-distressed-colour-back.jpg",
+  "url": "private:sjb-comps/sjb-shirt-studio/studio-set-women-navy-white-shield-front-distressed-colour-back.jpg",
   "original_filename": "studio-set-women-navy-white-shield-front-distressed-colour-back-lower-v5.jpg",
   "size": 264793,
   "content_type": "image/jpeg",

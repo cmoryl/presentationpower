@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "0202fc35-f880-438b-bb34-e64a17eacd63",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/0202fc35-f880-438b-bb34-e64a17eacd63/set-men-black-colour-shield-front-aqua-helmet-back-back.png",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/0202fc35-f880-438b-bb34-e64a17eacd63/set-men-black-colour-shield-front-aqua-helmet-back-back.png",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-audit/set-men-black-colour-shield-front-aqua-helmet-back-back.png",
+  "url": "private:sjb-comps/sjb-shirt-audit/set-men-black-colour-shield-front-aqua-helmet-back-back.png",
   "original_filename": "set-men-black-colour-shield-front-aqua-helmet-back-back.png",
   "size": 578253,
   "content_type": "image/png",

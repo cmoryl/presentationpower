@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "c3bfc457-02ad-4327-aa0f-6cb42eb8b487",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/c3bfc457-02ad-4327-aa0f-6cb42eb8b487/set-men-navy-colour-shield-front-white-playbook-back-front.png",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/c3bfc457-02ad-4327-aa0f-6cb42eb8b487/set-men-navy-colour-shield-front-white-playbook-back-front.png",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-audit/set-men-navy-colour-shield-front-white-playbook-back-front.png",
+  "url": "private:sjb-comps/sjb-shirt-audit/set-men-navy-colour-shield-front-white-playbook-back-front.png",
   "original_filename": "set-men-navy-colour-shield-front-white-playbook-back-front.png",
   "size": 418303,
   "content_type": "image/png",

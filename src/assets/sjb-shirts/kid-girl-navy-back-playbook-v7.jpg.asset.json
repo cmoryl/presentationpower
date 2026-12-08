@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "19c930e3-edb6-4fa9-b643-489cdc776b24",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/19c930e3-edb6-4fa9-b643-489cdc776b24/kid-girl-navy-back-playbook-v7-v8.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/19c930e3-edb6-4fa9-b643-489cdc776b24/kid-girl-navy-back-playbook-v7-v8.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirts/kid-girl-navy-back-playbook-v7.jpg",
+  "url": "private:sjb-comps/sjb-shirts/kid-girl-navy-back-playbook-v7.jpg",
   "original_filename": "kid-girl-navy-back-playbook-v7-v8.jpg",
   "size": 183248,
   "content_type": "image/jpeg",

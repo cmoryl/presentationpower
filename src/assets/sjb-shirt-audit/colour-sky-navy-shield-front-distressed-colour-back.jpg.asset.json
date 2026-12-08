@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "122ebe2a-cb50-441a-839b-596c75bf0433",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/122ebe2a-cb50-441a-839b-596c75bf0433/colour-sky-navy-shield-front-distressed-colour-back.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/122ebe2a-cb50-441a-839b-596c75bf0433/colour-sky-navy-shield-front-distressed-colour-back.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-audit/colour-sky-navy-shield-front-distressed-colour-back.jpg",
+  "url": "private:sjb-comps/sjb-shirt-audit/colour-sky-navy-shield-front-distressed-colour-back.jpg",
   "original_filename": "colour-sky-navy-shield-front-distressed-colour-back.jpg",
   "size": 211413,
   "content_type": "image/jpeg",

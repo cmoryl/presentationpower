@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "e9e4d602-a59a-4909-a35c-78ebc3fda186",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/e9e4d602-a59a-4909-a35c-78ebc3fda186/jersey-no-conference-marks.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/e9e4d602-a59a-4909-a35c-78ebc3fda186/jersey-no-conference-marks.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-audit/jersey-no-conference-marks.jpg",
+  "url": "private:sjb-comps/sjb-shirt-audit/jersey-no-conference-marks.jpg",
   "original_filename": "jersey-no-conference-marks.jpg",
   "size": 702366,
   "content_type": "image/jpeg",

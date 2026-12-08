@@ -1,3 +1,4 @@
+import { SjbPrivateAssetRewriter } from "@/components/events/SjbPrivateAssets";
 import { BRAND } from "@/lib/brand-colors";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { SkinBackdropLibrary } from "@/components/slide/SkinBackdropContext";
@@ -277,6 +278,7 @@ function RootComponent() {
           page is never mistaken for an empty account. */}
       <ConnectionBanner />
       <Toaster />
+      <SjbPrivateAssetRewriter />
       <ToastAssertiveLiveRegion />
       {/* Back-to-top appears on every scrollable page once the user scrolls past the fold. */}
       <BackToTop />

@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "1701efde-26a6-450e-80a6-59353ab6f68b",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/1701efde-26a6-450e-80a6-59353ab6f68b/football-05-starringyou.zip",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/1701efde-26a6-450e-80a6-59353ab6f68b/football-05-starringyou.zip",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone-kits/football-05-starringyou.zip",
+  "url": "private:sjb-comps/sjb-creator-zone-kits/football-05-starringyou.zip",
   "original_filename": "football-05-starringyou.zip",
   "size": 6075448,
   "content_type": "application/zip",

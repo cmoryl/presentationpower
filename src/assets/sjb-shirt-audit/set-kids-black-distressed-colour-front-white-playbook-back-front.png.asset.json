@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "fb5b2c40-ca94-43c9-9107-d0b9c9f17ca1",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/fb5b2c40-ca94-43c9-9107-d0b9c9f17ca1/set-kids-black-distressed-colour-front-white-playbook-back-front.png",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/fb5b2c40-ca94-43c9-9107-d0b9c9f17ca1/set-kids-black-distressed-colour-front-white-playbook-back-front.png",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-audit/set-kids-black-distressed-colour-front-white-playbook-back-front.png",
+  "url": "private:sjb-comps/sjb-shirt-audit/set-kids-black-distressed-colour-front-white-playbook-back-front.png",
   "original_filename": "set-kids-black-distressed-colour-front-white-playbook-back-front.png",
   "size": 906936,
   "content_type": "image/png",

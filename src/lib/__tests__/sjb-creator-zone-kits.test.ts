@@ -10,7 +10,7 @@ describe("Supplied Creator Zone test kits", () => {
     expect(SJB_CREATOR_ZONE_KITS.map((kit) => kit.pieces.length)).toEqual(Array(12).fill(5));
     expect(new Set(SJB_CREATOR_ZONE_KITS.map((kit) => kit.sourcePack)).size).toBe(12);
     for (const kit of SJB_CREATOR_ZONE_KITS) {
-      expect(kit.sourcePack).toMatch(/^\/__l5e\/assets-v1\/.+\.zip$/);
+      expect(kit.sourcePack).toMatch(/^private:sjb-comps\/.+\.zip$/);
       expect(kit.pieces.map((piece) => piece.download?.split("-").slice(-1)[0])).toEqual(["33x80in.jpg", "33x80in.jpg", "48in.jpg", "sheet.jpg", "40x30in.jpg"]);
       expect(kit.pieces.every((piece) => piece.download?.includes(kit.board.download?.replace("-KitBoard.jpg", "") ?? "missing"))).toBe(true);
     }

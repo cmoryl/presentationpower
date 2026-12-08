@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "bbf01503-f308-46df-b634-f89cbcdd045c",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/bbf01503-f308-46df-b634-f89cbcdd045c/design-07-white.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/bbf01503-f308-46df-b634-f89cbcdd045c/design-07-white.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-audit/design-07-white.jpg",
+  "url": "private:sjb-comps/sjb-shirt-audit/design-07-white.jpg",
   "original_filename": "design-07-white.jpg",
   "size": 145567,
   "content_type": "image/jpeg",

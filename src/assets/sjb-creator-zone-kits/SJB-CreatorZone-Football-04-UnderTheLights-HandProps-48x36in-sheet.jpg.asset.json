@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "4c23b9c7-023e-4ca6-8ee9-f8d5beba97a3",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/4c23b9c7-023e-4ca6-8ee9-f8d5beba97a3/SJB-CreatorZone-Football-04-UnderTheLights-HandProps-48x36in-sheet.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/4c23b9c7-023e-4ca6-8ee9-f8d5beba97a3/SJB-CreatorZone-Football-04-UnderTheLights-HandProps-48x36in-sheet.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone-kits/SJB-CreatorZone-Football-04-UnderTheLights-HandProps-48x36in-sheet.jpg",
+  "url": "private:sjb-comps/sjb-creator-zone-kits/SJB-CreatorZone-Football-04-UnderTheLights-HandProps-48x36in-sheet.jpg",
   "original_filename": "SJB-CreatorZone-Football-04-UnderTheLights-HandProps-48x36in-sheet.jpg",
   "size": 144636,
   "content_type": "image/jpeg",

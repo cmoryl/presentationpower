@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "45f5c07a-35f9-4046-87f6-45b5e012de94",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/45f5c07a-35f9-4046-87f6-45b5e012de94/set-women-navy-colour-shield-front-white-playbook-back.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/45f5c07a-35f9-4046-87f6-45b5e012de94/set-women-navy-colour-shield-front-white-playbook-back.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-audit/set-women-navy-colour-shield-front-white-playbook-back.jpg",
+  "url": "private:sjb-comps/sjb-shirt-audit/set-women-navy-colour-shield-front-white-playbook-back.jpg",
   "original_filename": "set-women-navy-colour-shield-front-white-playbook-back.jpg",
   "size": 200138,
   "content_type": "image/jpeg",

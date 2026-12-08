@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "ba77db0e-4a1d-4cac-8736-a22f9b5c1f0b",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/ba77db0e-4a1d-4cac-8736-a22f9b5c1f0b/SJB-CreatorZone-Fun-05-SurfAndTurf-BannerR-33x80in.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/ba77db0e-4a1d-4cac-8736-a22f9b5c1f0b/SJB-CreatorZone-Fun-05-SurfAndTurf-BannerR-33x80in.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone-kits/SJB-CreatorZone-Fun-05-SurfAndTurf-BannerR-33x80in.jpg",
+  "url": "private:sjb-comps/sjb-creator-zone-kits/SJB-CreatorZone-Fun-05-SurfAndTurf-BannerR-33x80in.jpg",
   "original_filename": "SJB-CreatorZone-Fun-05-SurfAndTurf-BannerR-33x80in.jpg",
   "size": 527244,
   "content_type": "image/jpeg",

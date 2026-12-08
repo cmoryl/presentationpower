@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "a2880ca1-59a3-4fca-a58e-b0702aeb26a8",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/a2880ca1-59a3-4fca-a58e-b0702aeb26a8/SJB-CreatorZone-Football-05-StarringYou-HandProps-48x36in-sheet.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/a2880ca1-59a3-4fca-a58e-b0702aeb26a8/SJB-CreatorZone-Football-05-StarringYou-HandProps-48x36in-sheet.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone-kits/SJB-CreatorZone-Football-05-StarringYou-HandProps-48x36in-sheet.jpg",
+  "url": "private:sjb-comps/sjb-creator-zone-kits/SJB-CreatorZone-Football-05-StarringYou-HandProps-48x36in-sheet.jpg",
   "original_filename": "SJB-CreatorZone-Football-05-StarringYou-HandProps-48x36in-sheet.jpg",
   "size": 146717,
   "content_type": "image/jpeg",

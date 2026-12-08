@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "f15a87a5-995f-42b9-a5ce-0b42a60afdc2",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/f15a87a5-995f-42b9-a5ce-0b42a60afdc2/SJB-CreatorZone-Football-05-StarringYou-KitBoard.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/f15a87a5-995f-42b9-a5ce-0b42a60afdc2/SJB-CreatorZone-Football-05-StarringYou-KitBoard.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone-kits/SJB-CreatorZone-Football-05-StarringYou-KitBoard.jpg",
+  "url": "private:sjb-comps/sjb-creator-zone-kits/SJB-CreatorZone-Football-05-StarringYou-KitBoard.jpg",
   "original_filename": "SJB-CreatorZone-Football-05-StarringYou-KitBoard.jpg",
   "size": 578288,
   "content_type": "image/jpeg",

@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "930f36f8-b737-4f63-96d2-86ad12723447",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/930f36f8-b737-4f63-96d2-86ad12723447/fun-overview.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/930f36f8-b737-4f63-96d2-86ad12723447/fun-overview.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone-kits/fun-overview.jpg",
+  "url": "private:sjb-comps/sjb-creator-zone-kits/fun-overview.jpg",
   "original_filename": "fun-overview.jpg",
   "size": 450642,
   "content_type": "image/jpeg",

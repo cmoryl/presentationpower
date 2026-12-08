@@ -7,7 +7,7 @@ describe('Bowl designer live-source handoff', () => {
     expect(sjbDesignerFilesForAccess(true, 'designer')).toBe(SJB_PUBLIC_DESIGNER_FILES);
     expect(sjbDesignerFilesForAccess(false, undefined)).toBe(SJB_PUBLIC_DESIGNER_FILES);
     expect(sjbDesignerFilesForAccess(false, null)).toBe(SJB_PUBLIC_DESIGNER_FILES);
-    expect(SJB_PUBLIC_DESIGNER_FILES).toHaveLength(30);
+    expect(SJB_PUBLIC_DESIGNER_FILES).toHaveLength(18);
     expect(SJB_PUBLIC_DESIGNER_FILES.flatMap(file => file.files).every(link => link.kind !== 'canva' && link.url.startsWith('/'))).toBe(true);
     expect(SJB_PUBLIC_DESIGNER_FILES.some(file => file.id === 'artist-originals' || file.id.startsWith('artist-DAH') || file.id.startsWith('stock-'))).toBe(false);
     expect(SJB_PUBLIC_DESIGNER_FILES.some(file => file.id === 'artist-myke-towers-original')).toBe(true);
@@ -31,7 +31,7 @@ describe('Bowl designer live-source handoff', () => {
   });
   it('includes all six gift SVGs and all twelve separate Creator Zone source packs', () => {
     expect(SJB_DESIGNER_FILES.find(file => file.id === 'gift-certificate')?.files.filter(link => link.kind === 'source')).toHaveLength(6);
-    expect(SJB_DESIGNER_FILES.filter(file => file.id.startsWith('kit-'))).toHaveLength(12);
+    expect(SJB_DESIGNER_FILES.filter(file => file.id.startsWith('kit-'))).toHaveLength(0); // admin-only comps
   });
   it('combines category and multi-term file-format search', () => {
     const found = filterSjbDesignerFiles(SJB_DESIGNER_FILES, 'Signage', 'feather AI');

@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "7b661624-8de7-49dc-949e-bc772faecbfe",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/7b661624-8de7-49dc-949e-bc772faecbfe/role-vip-black.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/7b661624-8de7-49dc-949e-bc772faecbfe/role-vip-black.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-audit/role-vip-black.jpg",
+  "url": "private:sjb-comps/sjb-shirt-audit/role-vip-black.jpg",
   "original_filename": "role-vip-black.jpg",
   "size": 187301,
   "content_type": "image/jpeg",

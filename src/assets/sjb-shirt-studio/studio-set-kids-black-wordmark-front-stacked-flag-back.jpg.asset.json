@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "1836c702-6d14-4d25-a656-dec9f7e5b93c",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/1836c702-6d14-4d25-a656-dec9f7e5b93c/studio-set-kids-black-wordmark-front-stacked-flag-back-lower-v5.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/1836c702-6d14-4d25-a656-dec9f7e5b93c/studio-set-kids-black-wordmark-front-stacked-flag-back-lower-v5.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-studio/studio-set-kids-black-wordmark-front-stacked-flag-back.jpg",
+  "url": "private:sjb-comps/sjb-shirt-studio/studio-set-kids-black-wordmark-front-stacked-flag-back.jpg",
   "original_filename": "studio-set-kids-black-wordmark-front-stacked-flag-back-lower-v5.jpg",
   "size": 248791,
   "content_type": "image/jpeg",

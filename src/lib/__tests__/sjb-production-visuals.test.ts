@@ -16,7 +16,7 @@ describe("Bowl production artwork references", () => {
   });
   it("covers every production workstream without inventing missing designer files", () => {
     expect(SJB_PRODUCTION_VISUALS.map((entry) => entry.workstreamId)).toEqual(SJB_WORKSTREAMS.map((work) => work.id));
-    expect(SJB_PRODUCTION_VISUALS.filter((entry) => entry.visuals.length).map((entry) => entry.workstreamId)).toEqual(["logo-one-sheet", "credentials", "matchup-tee", "creator-zone", "bus-wraps", "feather-flags", "lanyards", "gift-certificate", "social-varsity-print"]);
+    expect(SJB_PRODUCTION_VISUALS.filter((entry) => entry.visuals.length).map((entry) => entry.workstreamId)).toEqual(["logo-one-sheet", "matchup-tee", "main-stage", "creator-zone", "bus-wraps", "feather-flags", "lanyards", "gift-certificate", "social-varsity-print"]);
     expect(SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === "matchup-tee")?.visuals).toHaveLength(1);
     expect(SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === "screen-loops")?.visuals).toEqual([]);
     expect(SJB_WORKSTREAMS.find((work) => work.id === "main-stage")?.liveFile.url).toBeUndefined();

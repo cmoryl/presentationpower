@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "1da04397-0e8f-4374-9faf-bf0dbd775b41",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/1da04397-0e8f-4374-9faf-bf0dbd775b41/set-women-navy-white-shield-front-distressed-colour-back.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/1da04397-0e8f-4374-9faf-bf0dbd775b41/set-women-navy-white-shield-front-distressed-colour-back.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirts/set-women-navy-white-shield-front-distressed-colour-back.jpg",
+  "url": "private:sjb-comps/sjb-shirts/set-women-navy-white-shield-front-distressed-colour-back.jpg",
   "original_filename": "set-women-navy-white-shield-front-distressed-colour-back.jpg",
   "size": 113097,
   "content_type": "image/jpeg",

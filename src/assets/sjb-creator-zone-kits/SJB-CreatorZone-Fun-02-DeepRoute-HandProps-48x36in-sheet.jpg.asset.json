@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "cf549ded-cedb-451c-ab82-7bf84c37d22b",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/cf549ded-cedb-451c-ab82-7bf84c37d22b/SJB-CreatorZone-Fun-02-DeepRoute-HandProps-48x36in-sheet.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/cf549ded-cedb-451c-ab82-7bf84c37d22b/SJB-CreatorZone-Fun-02-DeepRoute-HandProps-48x36in-sheet.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone-kits/SJB-CreatorZone-Fun-02-DeepRoute-HandProps-48x36in-sheet.jpg",
+  "url": "private:sjb-comps/sjb-creator-zone-kits/SJB-CreatorZone-Fun-02-DeepRoute-HandProps-48x36in-sheet.jpg",
   "original_filename": "SJB-CreatorZone-Fun-02-DeepRoute-HandProps-48x36in-sheet.jpg",
   "size": 146521,
   "content_type": "image/jpeg",

@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "5ed1e074-1c50-4d89-a699-c6c1dc968afc",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/5ed1e074-1c50-4d89-a699-c6c1dc968afc/colour-royal-colour-shield-front-distressed-colour-back-front.png",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/5ed1e074-1c50-4d89-a699-c6c1dc968afc/colour-royal-colour-shield-front-distressed-colour-back-front.png",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-audit/colour-royal-colour-shield-front-distressed-colour-back-front.png",
+  "url": "private:sjb-comps/sjb-shirt-audit/colour-royal-colour-shield-front-distressed-colour-back-front.png",
   "original_filename": "colour-royal-colour-shield-front-distressed-colour-back-front.png",
   "size": 418303,
   "content_type": "image/png",

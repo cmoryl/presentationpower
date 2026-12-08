@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "7f14cc9b-4073-4933-99ae-5ecc3685cc5a",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/7f14cc9b-4073-4933-99ae-5ecc3685cc5a/SJB-CreatorZone-Fun-03-CatchTheMoon-HandProps-48x36in-sheet.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/7f14cc9b-4073-4933-99ae-5ecc3685cc5a/SJB-CreatorZone-Fun-03-CatchTheMoon-HandProps-48x36in-sheet.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone-kits/SJB-CreatorZone-Fun-03-CatchTheMoon-HandProps-48x36in-sheet.jpg",
+  "url": "private:sjb-comps/sjb-creator-zone-kits/SJB-CreatorZone-Fun-03-CatchTheMoon-HandProps-48x36in-sheet.jpg",
   "original_filename": "SJB-CreatorZone-Fun-03-CatchTheMoon-HandProps-48x36in-sheet.jpg",
   "size": 147504,
   "content_type": "image/jpeg",

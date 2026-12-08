@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "e2227742-0ad7-4645-ad73-c83650076d7a",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/e2227742-0ad7-4645-ad73-c83650076d7a/SJB-CreatorZone-Football-06-GamedayCover-FloorDecal-48in.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/e2227742-0ad7-4645-ad73-c83650076d7a/SJB-CreatorZone-Football-06-GamedayCover-FloorDecal-48in.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone-kits/SJB-CreatorZone-Football-06-GamedayCover-FloorDecal-48in.jpg",
+  "url": "private:sjb-comps/sjb-creator-zone-kits/SJB-CreatorZone-Football-06-GamedayCover-FloorDecal-48in.jpg",
   "original_filename": "SJB-CreatorZone-Football-06-GamedayCover-FloorDecal-48in.jpg",
   "size": 240381,
   "content_type": "image/jpeg",

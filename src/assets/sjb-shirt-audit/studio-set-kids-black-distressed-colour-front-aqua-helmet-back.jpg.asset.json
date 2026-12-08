@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "cce0aaa0-a783-44fb-bf5f-d0f7d26204f5",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/cce0aaa0-a783-44fb-bf5f-d0f7d26204f5/studio-set-kids-black-distressed-colour-front-aqua-helmet-back.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/cce0aaa0-a783-44fb-bf5f-d0f7d26204f5/studio-set-kids-black-distressed-colour-front-aqua-helmet-back.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-audit/studio-set-kids-black-distressed-colour-front-aqua-helmet-back.jpg",
+  "url": "private:sjb-comps/sjb-shirt-audit/studio-set-kids-black-distressed-colour-front-aqua-helmet-back.jpg",
   "original_filename": "studio-set-kids-black-distressed-colour-front-aqua-helmet-back.jpg",
   "size": 272038,
   "content_type": "image/jpeg",

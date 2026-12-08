@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "02cf9a60-3f94-4265-b979-a17ef41c0804",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/02cf9a60-3f94-4265-b979-a17ef41c0804/studio-set-women-navy-distressed-colour-front-aqua-helmet-back.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/02cf9a60-3f94-4265-b979-a17ef41c0804/studio-set-women-navy-distressed-colour-front-aqua-helmet-back.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-audit/studio-set-women-navy-distressed-colour-front-aqua-helmet-back.jpg",
+  "url": "private:sjb-comps/sjb-shirt-audit/studio-set-women-navy-distressed-colour-front-aqua-helmet-back.jpg",
   "original_filename": "studio-set-women-navy-distressed-colour-front-aqua-helmet-back.jpg",
   "size": 271933,
   "content_type": "image/jpeg",

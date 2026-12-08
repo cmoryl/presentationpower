@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "9d01bac1-0994-49d3-9af7-722d972b49d6",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/9d01bac1-0994-49d3-9af7-722d972b49d6/gold-1.png",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/9d01bac1-0994-49d3-9af7-722d972b49d6/gold-1.png",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone/gold-1.png",
+  "url": "private:sjb-comps/sjb-creator-zone/gold-1.png",
   "original_filename": "gold-1.png",
   "size": 1120414,
   "content_type": "image/png",

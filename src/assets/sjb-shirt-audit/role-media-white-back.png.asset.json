@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "18d2d905-20f8-4896-9d72-9d386e43629d",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/18d2d905-20f8-4896-9d72-9d386e43629d/role-media-white-back.png",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/18d2d905-20f8-4896-9d72-9d386e43629d/role-media-white-back.png",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-audit/role-media-white-back.png",
+  "url": "private:sjb-comps/sjb-shirt-audit/role-media-white-back.png",
   "original_filename": "role-media-white-back.png",
   "size": 12121,
   "content_type": "image/png",

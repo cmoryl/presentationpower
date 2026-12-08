@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "66daba0e-5d13-4c8e-a65b-e9d5bb52f41c",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/66daba0e-5d13-4c8e-a65b-e9d5bb52f41c/SJB-CreatorZone-Football-01-TunnelRun-FloorDecal-48in.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/66daba0e-5d13-4c8e-a65b-e9d5bb52f41c/SJB-CreatorZone-Football-01-TunnelRun-FloorDecal-48in.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone-kits/SJB-CreatorZone-Football-01-TunnelRun-FloorDecal-48in.jpg",
+  "url": "private:sjb-comps/sjb-creator-zone-kits/SJB-CreatorZone-Football-01-TunnelRun-FloorDecal-48in.jpg",
   "original_filename": "SJB-CreatorZone-Football-01-TunnelRun-FloorDecal-48in.jpg",
   "size": 237973,
   "content_type": "image/jpeg",

@@ -13,7 +13,7 @@ describe("Bowl studio set coverage", () => {
       const pointer = JSON.parse(readFileSync(resolve("src/assets/sjb-shirt-studio", `studio-${name}`), "utf8"));
       expect(pointer.content_type).toBe("image/jpeg");
       expect(pointer.size).toBeGreaterThan(10000);
-      expect(pointer.url).toMatch(/^\/__l5e\/assets-v1\//);
+      expect(pointer.url).toMatch(/^private:sjb-comps\//);
     }
   });
 });

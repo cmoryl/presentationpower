@@ -18,6 +18,6 @@ describe("Creator Zone saved demo references", () => {
     expect(work?.status).toBe("concept");
     const demos = SJB_CREATOR_ZONE_DEMOS.flatMap((group) => group.visuals);
     expect(new Set(demos.map((visual) => visual.image)).size).toBe(11);
-    expect(demos.every((visual) => visual.image.startsWith("/__l5e/assets-v1/"))).toBe(true);
+    expect(demos.every((visual) => visual.image.startsWith("private:sjb-comps/"))).toBe(true);
   });
 });

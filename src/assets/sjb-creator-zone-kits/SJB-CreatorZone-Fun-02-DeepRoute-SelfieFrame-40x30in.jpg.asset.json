@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "9050fa40-7caa-4cd6-933f-6175bfe821bb",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/9050fa40-7caa-4cd6-933f-6175bfe821bb/SJB-CreatorZone-Fun-02-DeepRoute-SelfieFrame-40x30in.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/9050fa40-7caa-4cd6-933f-6175bfe821bb/SJB-CreatorZone-Fun-02-DeepRoute-SelfieFrame-40x30in.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone-kits/SJB-CreatorZone-Fun-02-DeepRoute-SelfieFrame-40x30in.jpg",
+  "url": "private:sjb-comps/sjb-creator-zone-kits/SJB-CreatorZone-Fun-02-DeepRoute-SelfieFrame-40x30in.jpg",
   "original_filename": "SJB-CreatorZone-Fun-02-DeepRoute-SelfieFrame-40x30in.jpg",
   "size": 142926,
   "content_type": "image/jpeg",

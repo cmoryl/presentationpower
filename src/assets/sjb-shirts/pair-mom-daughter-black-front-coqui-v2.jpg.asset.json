@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "72b06045-c07c-4ee6-abda-d78fbe13ccf8",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/72b06045-c07c-4ee6-abda-d78fbe13ccf8/pair-mom-daughter-black-front-coqui-v2-v8.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/72b06045-c07c-4ee6-abda-d78fbe13ccf8/pair-mom-daughter-black-front-coqui-v2-v8.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirts/pair-mom-daughter-black-front-coqui-v2.jpg",
+  "url": "private:sjb-comps/sjb-shirts/pair-mom-daughter-black-front-coqui-v2.jpg",
   "original_filename": "pair-mom-daughter-black-front-coqui-v2-v8.jpg",
   "size": 215022,
   "content_type": "image/jpeg",

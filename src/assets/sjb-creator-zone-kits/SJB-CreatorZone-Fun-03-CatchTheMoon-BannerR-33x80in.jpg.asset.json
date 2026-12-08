@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "49221535-f807-4bbf-a7c7-25eede144166",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/49221535-f807-4bbf-a7c7-25eede144166/SJB-CreatorZone-Fun-03-CatchTheMoon-BannerR-33x80in.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/49221535-f807-4bbf-a7c7-25eede144166/SJB-CreatorZone-Fun-03-CatchTheMoon-BannerR-33x80in.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone-kits/SJB-CreatorZone-Fun-03-CatchTheMoon-BannerR-33x80in.jpg",
+  "url": "private:sjb-comps/sjb-creator-zone-kits/SJB-CreatorZone-Fun-03-CatchTheMoon-BannerR-33x80in.jpg",
   "original_filename": "SJB-CreatorZone-Fun-03-CatchTheMoon-BannerR-33x80in.jpg",
   "size": 496730,
   "content_type": "image/jpeg",

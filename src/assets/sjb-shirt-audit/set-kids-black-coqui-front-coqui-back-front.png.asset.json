@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "11e6e0b6-3747-459b-9335-86d8fc7e12f5",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/11e6e0b6-3747-459b-9335-86d8fc7e12f5/set-kids-black-coqui-front-coqui-back-front.png",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/11e6e0b6-3747-459b-9335-86d8fc7e12f5/set-kids-black-coqui-front-coqui-back-front.png",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-audit/set-kids-black-coqui-front-coqui-back-front.png",
+  "url": "private:sjb-comps/sjb-shirt-audit/set-kids-black-coqui-front-coqui-back-front.png",
   "original_filename": "set-kids-black-coqui-front-coqui-back-front.png",
   "size": 185886,
   "content_type": "image/png",

@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "b5c67326-e241-4a34-983d-8784a7081af7",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/b5c67326-e241-4a34-983d-8784a7081af7/role-volunteer-sky.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/b5c67326-e241-4a34-983d-8784a7081af7/role-volunteer-sky.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-audit/role-volunteer-sky.jpg",
+  "url": "private:sjb-comps/sjb-shirt-audit/role-volunteer-sky.jpg",
   "original_filename": "role-volunteer-sky.jpg",
   "size": 154290,
   "content_type": "image/jpeg",

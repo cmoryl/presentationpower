@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "cb8027f7-f2d8-4786-838d-dcff9991d94d",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/cb8027f7-f2d8-4786-838d-dcff9991d94d/role-crew-charcoal.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/cb8027f7-f2d8-4786-838d-dcff9991d94d/role-crew-charcoal.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-audit/role-crew-charcoal.jpg",
+  "url": "private:sjb-comps/sjb-shirt-audit/role-crew-charcoal.jpg",
   "original_filename": "role-crew-charcoal.jpg",
   "size": 238533,
   "content_type": "image/jpeg",

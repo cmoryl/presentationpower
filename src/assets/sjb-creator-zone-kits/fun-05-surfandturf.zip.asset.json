@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "847bb2b5-1dc1-4c65-8754-d697f38a2830",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/847bb2b5-1dc1-4c65-8754-d697f38a2830/fun-05-surfandturf.zip",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/847bb2b5-1dc1-4c65-8754-d697f38a2830/fun-05-surfandturf.zip",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone-kits/fun-05-surfandturf.zip",
+  "url": "private:sjb-comps/sjb-creator-zone-kits/fun-05-surfandturf.zip",
   "original_filename": "fun-05-surfandturf.zip",
   "size": 8455269,
   "content_type": "application/zip",

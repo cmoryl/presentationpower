@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "dbd95ca8-955c-4c82-b631-c27ac257e99c",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/dbd95ca8-955c-4c82-b631-c27ac257e99c/fun-06-biggameenergy.zip",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/dbd95ca8-955c-4c82-b631-c27ac257e99c/fun-06-biggameenergy.zip",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone-kits/fun-06-biggameenergy.zip",
+  "url": "private:sjb-comps/sjb-creator-zone-kits/fun-06-biggameenergy.zip",
   "original_filename": "fun-06-biggameenergy.zip",
   "size": 8394417,
   "content_type": "application/zip",

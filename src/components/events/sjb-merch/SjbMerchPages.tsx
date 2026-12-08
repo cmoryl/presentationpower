@@ -61,6 +61,10 @@ function SjbBadgesAdminPage() {
 }
 
 export function SjbShirtsPage() {
+  return <RequireAdmin><SjbShirtsAdminPage /></RequireAdmin>;
+}
+
+function SjbShirtsAdminPage() {
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
       <h1 className="text-3xl font-semibold text-foreground">San Juan Bowl marketing T-shirts</h1>

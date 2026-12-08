@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "e5646afe-7de4-4afe-bb99-56af311edcd1",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/e5646afe-7de4-4afe-bb99-56af311edcd1/SJB-CreatorZone-Football-01-TunnelRun-HandProps-48x36in-sheet.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/e5646afe-7de4-4afe-bb99-56af311edcd1/SJB-CreatorZone-Football-01-TunnelRun-HandProps-48x36in-sheet.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone-kits/SJB-CreatorZone-Football-01-TunnelRun-HandProps-48x36in-sheet.jpg",
+  "url": "private:sjb-comps/sjb-creator-zone-kits/SJB-CreatorZone-Football-01-TunnelRun-HandProps-48x36in-sheet.jpg",
   "original_filename": "SJB-CreatorZone-Football-01-TunnelRun-HandProps-48x36in-sheet.jpg",
   "size": 141919,
   "content_type": "image/jpeg",

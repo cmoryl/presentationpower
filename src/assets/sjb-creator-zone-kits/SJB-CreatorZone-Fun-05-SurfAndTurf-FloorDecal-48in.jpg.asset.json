@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "ce31e430-2f89-434d-b1ec-7b80ad17bafb",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/ce31e430-2f89-434d-b1ec-7b80ad17bafb/SJB-CreatorZone-Fun-05-SurfAndTurf-FloorDecal-48in.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/ce31e430-2f89-434d-b1ec-7b80ad17bafb/SJB-CreatorZone-Fun-05-SurfAndTurf-FloorDecal-48in.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone-kits/SJB-CreatorZone-Fun-05-SurfAndTurf-FloorDecal-48in.jpg",
+  "url": "private:sjb-comps/sjb-creator-zone-kits/SJB-CreatorZone-Fun-05-SurfAndTurf-FloorDecal-48in.jpg",
   "original_filename": "SJB-CreatorZone-Fun-05-SurfAndTurf-FloorDecal-48in.jpg",
   "size": 241247,
   "content_type": "image/jpeg",

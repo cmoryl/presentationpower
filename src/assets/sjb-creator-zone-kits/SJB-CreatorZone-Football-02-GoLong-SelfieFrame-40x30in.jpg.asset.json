@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "16bcb52f-27e8-4b93-bb40-d2b9bc1ef0d8",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/16bcb52f-27e8-4b93-bb40-d2b9bc1ef0d8/SJB-CreatorZone-Football-02-GoLong-SelfieFrame-40x30in.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/16bcb52f-27e8-4b93-bb40-d2b9bc1ef0d8/SJB-CreatorZone-Football-02-GoLong-SelfieFrame-40x30in.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone-kits/SJB-CreatorZone-Football-02-GoLong-SelfieFrame-40x30in.jpg",
+  "url": "private:sjb-comps/sjb-creator-zone-kits/SJB-CreatorZone-Football-02-GoLong-SelfieFrame-40x30in.jpg",
   "original_filename": "SJB-CreatorZone-Football-02-GoLong-SelfieFrame-40x30in.jpg",
   "size": 136039,
   "content_type": "image/jpeg",

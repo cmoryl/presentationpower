@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "192abece-39d9-4022-9646-650b9847ef6f",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/192abece-39d9-4022-9646-650b9847ef6f/SJB-CreatorZone-Fun-05-SurfAndTurf-KitBoard.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/192abece-39d9-4022-9646-650b9847ef6f/SJB-CreatorZone-Fun-05-SurfAndTurf-KitBoard.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone-kits/SJB-CreatorZone-Fun-05-SurfAndTurf-KitBoard.jpg",
+  "url": "private:sjb-comps/sjb-creator-zone-kits/SJB-CreatorZone-Fun-05-SurfAndTurf-KitBoard.jpg",
   "original_filename": "SJB-CreatorZone-Fun-05-SurfAndTurf-KitBoard.jpg",
   "size": 685228,
   "content_type": "image/jpeg",

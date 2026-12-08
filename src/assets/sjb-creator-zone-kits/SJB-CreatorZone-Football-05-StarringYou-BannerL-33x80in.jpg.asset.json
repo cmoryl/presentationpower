@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "84c2935a-93ba-4a08-82d6-3c2e781ad558",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/84c2935a-93ba-4a08-82d6-3c2e781ad558/SJB-CreatorZone-Football-05-StarringYou-BannerL-33x80in.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/84c2935a-93ba-4a08-82d6-3c2e781ad558/SJB-CreatorZone-Football-05-StarringYou-BannerL-33x80in.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone-kits/SJB-CreatorZone-Football-05-StarringYou-BannerL-33x80in.jpg",
+  "url": "private:sjb-comps/sjb-creator-zone-kits/SJB-CreatorZone-Football-05-StarringYou-BannerL-33x80in.jpg",
   "original_filename": "SJB-CreatorZone-Football-05-StarringYou-BannerL-33x80in.jpg",
   "size": 517109,
   "content_type": "image/jpeg",

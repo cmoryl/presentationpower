@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "bac75389-a99d-42d8-a8d0-d376462309a9",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/bac75389-a99d-42d8-a8d0-d376462309a9/set-women-navy-coqui-front-coqui-back.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/bac75389-a99d-42d8-a8d0-d376462309a9/set-women-navy-coqui-front-coqui-back.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirts/set-women-navy-coqui-front-coqui-back.jpg",
+  "url": "private:sjb-comps/sjb-shirts/set-women-navy-coqui-front-coqui-back.jpg",
   "original_filename": "set-women-navy-coqui-front-coqui-back.jpg",
   "size": 159146,
   "content_type": "image/jpeg",

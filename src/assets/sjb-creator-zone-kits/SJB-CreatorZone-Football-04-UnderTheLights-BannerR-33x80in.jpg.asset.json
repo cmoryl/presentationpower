@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "d5e75a02-8725-4fe0-8ec8-762ba35e2f46",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/d5e75a02-8725-4fe0-8ec8-762ba35e2f46/SJB-CreatorZone-Football-04-UnderTheLights-BannerR-33x80in.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/d5e75a02-8725-4fe0-8ec8-762ba35e2f46/SJB-CreatorZone-Football-04-UnderTheLights-BannerR-33x80in.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone-kits/SJB-CreatorZone-Football-04-UnderTheLights-BannerR-33x80in.jpg",
+  "url": "private:sjb-comps/sjb-creator-zone-kits/SJB-CreatorZone-Football-04-UnderTheLights-BannerR-33x80in.jpg",
   "original_filename": "SJB-CreatorZone-Football-04-UnderTheLights-BannerR-33x80in.jpg",
   "size": 477731,
   "content_type": "image/jpeg",

@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "b4c7637a-c632-4174-a792-fa8012960eb6",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/b4c7637a-c632-4174-a792-fa8012960eb6/studio-set-men-white-colour-shield-front-blue-helmet-back.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/b4c7637a-c632-4174-a792-fa8012960eb6/studio-set-men-white-colour-shield-front-blue-helmet-back.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-audit/studio-set-men-white-colour-shield-front-blue-helmet-back.jpg",
+  "url": "private:sjb-comps/sjb-shirt-audit/studio-set-men-white-colour-shield-front-blue-helmet-back.jpg",
   "original_filename": "studio-set-men-white-colour-shield-front-blue-helmet-back.jpg",
   "size": 271374,
   "content_type": "image/jpeg",

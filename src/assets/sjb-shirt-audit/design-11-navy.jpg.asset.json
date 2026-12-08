@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "005dc098-a7bb-4768-a8d9-46d8e46bba61",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/005dc098-a7bb-4768-a8d9-46d8e46bba61/design-11-navy.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/005dc098-a7bb-4768-a8d9-46d8e46bba61/design-11-navy.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-audit/design-11-navy.jpg",
+  "url": "private:sjb-comps/sjb-shirt-audit/design-11-navy.jpg",
   "original_filename": "design-11-navy.jpg",
   "size": 161935,
   "content_type": "image/jpeg",

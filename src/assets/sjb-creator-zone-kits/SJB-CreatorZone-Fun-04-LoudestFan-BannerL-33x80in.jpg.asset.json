@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "1fa213c2-3d75-4710-9edd-0076047ae750",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/1fa213c2-3d75-4710-9edd-0076047ae750/SJB-CreatorZone-Fun-04-LoudestFan-BannerL-33x80in.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/1fa213c2-3d75-4710-9edd-0076047ae750/SJB-CreatorZone-Fun-04-LoudestFan-BannerL-33x80in.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone-kits/SJB-CreatorZone-Fun-04-LoudestFan-BannerL-33x80in.jpg",
+  "url": "private:sjb-comps/sjb-creator-zone-kits/SJB-CreatorZone-Fun-04-LoudestFan-BannerL-33x80in.jpg",
   "original_filename": "SJB-CreatorZone-Fun-04-LoudestFan-BannerL-33x80in.jpg",
   "size": 532479,
   "content_type": "image/jpeg",

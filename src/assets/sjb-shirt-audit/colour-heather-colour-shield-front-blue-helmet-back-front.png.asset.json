@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "6fc6f859-0880-4eae-a458-eba4dd98f823",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/6fc6f859-0880-4eae-a458-eba4dd98f823/colour-heather-colour-shield-front-blue-helmet-back-front.png",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/6fc6f859-0880-4eae-a458-eba4dd98f823/colour-heather-colour-shield-front-blue-helmet-back-front.png",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-audit/colour-heather-colour-shield-front-blue-helmet-back-front.png",
+  "url": "private:sjb-comps/sjb-shirt-audit/colour-heather-colour-shield-front-blue-helmet-back-front.png",
   "original_filename": "colour-heather-colour-shield-front-blue-helmet-back-front.png",
   "size": 385278,
   "content_type": "image/png",

@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "3f1ccd96-77e8-45f6-ba8c-8a310b41060c",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/3f1ccd96-77e8-45f6-ba8c-8a310b41060c/design-01-black-front.png",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/3f1ccd96-77e8-45f6-ba8c-8a310b41060c/design-01-black-front.png",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-audit/design-01-black-front.png",
+  "url": "private:sjb-comps/sjb-shirt-audit/design-01-black-front.png",
   "original_filename": "design-01-black-front.png",
   "size": 604054,
   "content_type": "image/png",

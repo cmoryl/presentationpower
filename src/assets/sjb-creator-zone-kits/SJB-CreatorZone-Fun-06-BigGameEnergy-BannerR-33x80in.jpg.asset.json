@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "3f9269ef-5f47-430b-bb81-8adb1e0184a8",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/3f9269ef-5f47-430b-bb81-8adb1e0184a8/SJB-CreatorZone-Fun-06-BigGameEnergy-BannerR-33x80in.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/3f9269ef-5f47-430b-bb81-8adb1e0184a8/SJB-CreatorZone-Fun-06-BigGameEnergy-BannerR-33x80in.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone-kits/SJB-CreatorZone-Fun-06-BigGameEnergy-BannerR-33x80in.jpg",
+  "url": "private:sjb-comps/sjb-creator-zone-kits/SJB-CreatorZone-Fun-06-BigGameEnergy-BannerR-33x80in.jpg",
   "original_filename": "SJB-CreatorZone-Fun-06-BigGameEnergy-BannerR-33x80in.jpg",
   "size": 529104,
   "content_type": "image/jpeg",

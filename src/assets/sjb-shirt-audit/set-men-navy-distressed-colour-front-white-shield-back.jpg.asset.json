@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "414e2dc6-74d6-4fe6-94fd-4a3f3abf209b",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/414e2dc6-74d6-4fe6-94fd-4a3f3abf209b/set-men-navy-distressed-colour-front-white-shield-back.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/414e2dc6-74d6-4fe6-94fd-4a3f3abf209b/set-men-navy-distressed-colour-front-white-shield-back.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-audit/set-men-navy-distressed-colour-front-white-shield-back.jpg",
+  "url": "private:sjb-comps/sjb-shirt-audit/set-men-navy-distressed-colour-front-white-shield-back.jpg",
   "original_filename": "set-men-navy-distressed-colour-front-white-shield-back.jpg",
   "size": 199456,
   "content_type": "image/jpeg",

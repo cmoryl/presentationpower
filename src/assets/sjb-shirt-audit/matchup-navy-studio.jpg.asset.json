@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "5f16ea59-3c01-4fe6-8357-06302ecaa922",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/5f16ea59-3c01-4fe6-8357-06302ecaa922/matchup-navy-studio.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/5f16ea59-3c01-4fe6-8357-06302ecaa922/matchup-navy-studio.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-audit/matchup-navy-studio.jpg",
+  "url": "private:sjb-comps/sjb-shirt-audit/matchup-navy-studio.jpg",
   "original_filename": "matchup-navy-studio.jpg",
   "size": 269001,
   "content_type": "image/jpeg",

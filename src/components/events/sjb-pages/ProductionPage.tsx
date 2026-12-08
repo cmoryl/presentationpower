@@ -1,3 +1,4 @@
+import { useSjbIsAdmin, isSjbPrivateUrl } from "@/components/events/SjbPrivateAssets";
 import { ArrowDown, Download, ExternalLink } from "lucide-react";
 import { useEffect } from "react";
 import { useRouterState } from "@tanstack/react-router";
@@ -20,6 +21,7 @@ import { GiftCertificate } from "./GiftCertificate";
 import { EventSigns } from "./EventSigns";
 
 export function ProductionPage() {
+  const isAdmin = useSjbIsAdmin();
   const userId = useSessionUser();
   const hash = useRouterState({ select: (state) => state.location.hash });
   // Cross-page menu links can arrive before the confirmed session renders the target.
@@ -52,7 +54,7 @@ export function ProductionPage() {
               { hash: "creator-zone-demos", title: "Creator Zone · Walls & backdrops", status: "DEMO REFERENCES", detail: "Six interactive wall demos and five backdrop / scene references, with Canva links.", image: SJB_CREATOR_ZONE_DEMOS[0]?.visuals[0]?.image },
               { hash: "creator-zone-kits", title: "Creator Zone · Editable booth kits", status: "TEST COMPS · NOT APPROVED", detail: "Twelve Football and Fun kits, sixty piece previews and original AI / SVG source packs.", image: SJB_CREATOR_ZONE_KIT_OVERVIEWS[0]?.image },
               { hash: "bus-wrap-references", title: "Next year · Bus-wrap studies", status: "FUTURE REFERENCE ONLY", detail: "Four supplied examples. Not this year’s bus-window print package or approved future artwork.", image: SJB_BUS_WRAP_REFERENCES[0]?.image },
-            ].map((reference) => <article key={reference.hash} className="min-w-0">
+            ].filter((reference) => isAdmin || !reference.hash.startsWith("creator-zone")).map((reference) => <article key={reference.hash} className="min-w-0">
               <p className="mb-2 border-l-4 border-primary pl-3 text-xs font-semibold text-foreground">{reference.status}</p>
               <Button asChild variant="ghost" className="aspect-[5/3] h-auto w-full overflow-hidden rounded-md border border-border bg-muted p-2"><a href={`#${reference.hash}`} aria-label={`View ${reference.title}`}>{reference.image && <img src={reference.image} alt={reference.title} className="h-full w-full object-contain" />}</a></Button>
               <h3 className="mt-3 text-lg font-semibold">{reference.title}</h3>
@@ -78,8 +80,8 @@ export function ProductionPage() {
                   {work.liveFile.url && <Button asChild variant="outline" size="sm" className="mt-2"><a href={work.liveFile.url} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Open live file</a></Button>}
                   {work.links?.length ? <div className="mt-3 flex flex-wrap gap-2">{work.links.map((link) => <Button key={link.url} asChild variant="outline" size="sm"><a href={link.url} {...(link.url.startsWith("https://") ? { target: "_blank", rel: "noreferrer" } : {})}><ExternalLink aria-hidden />{link.label}</a></Button>)}</div> : null}
                   {work.id === "bus-wraps" && <div className="mt-4"><Button asChild variant="outline" size="sm"><a href={SJB_BUS_WINDOW_PACKAGE.url} download={SJB_BUS_WINDOW_PACKAGE.filename}><Download aria-hidden />Download current bus-window package · ZIP</a></Button><p className="mt-2 text-sm text-muted-foreground">This year’s supplied package: three bus-pair layouts, 49 full-size panel PDFs and printer instructions. Originals unchanged; review the open release checks below before printing.</p></div>}
-                  {work.id === "screen-loops" ? <><ScreenLoopAnimations /><BarTakeoverVideos /></> : <ProductionVisuals layout={work.id === "feather-flags" ? "portrait" : work.id === "bus-wraps" ? "wide" : "standard"} visuals={SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === work.id)?.visuals ?? []} missing={SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === work.id)?.missing ?? null} />}
-                  {work.id === "creator-zone" && <CreatorZoneKits />}
+                  {work.id === "screen-loops" ? <><ScreenLoopAnimations /><BarTakeoverVideos /></> : <ProductionVisuals layout={work.id === "feather-flags" ? "portrait" : work.id === "bus-wraps" ? "wide" : "standard"} visuals={(SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === work.id)?.visuals ?? []).filter((v) => isAdmin || (work.id !== "creator-zone" && !isSjbPrivateUrl(v.image)))} missing={SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === work.id)?.missing ?? null} />}
+                  {work.id === "creator-zone" && isAdmin && <CreatorZoneKits />}
                   {work.id === "bus-wraps" && <section id="bus-wrap-references" aria-labelledby="bus-wrap-references-heading" className="mt-8 scroll-mt-48 border-t border-border pt-6">
                     <p className="mb-3 border-l-4 border-primary pl-3 text-sm font-semibold">FUTURE REFERENCE ONLY · NOT THIS YEAR’S PRINT PACKAGE</p>
                     <h4 id="bus-wrap-references-heading" className="text-2xl font-semibold">Next-year references · Bus-wrap studies</h4>
@@ -88,7 +90,7 @@ export function ProductionPage() {
                     <p className="mt-2 text-sm font-medium">Download the unchanged reference images individually below or from each enlarged preview.</p>
                     <ProductionVisuals visuals={SJB_BUS_WRAP_REFERENCES} layout="wide" />
                   </section>}
-                  {work.id === "creator-zone" && <section id="creator-zone-demos" aria-labelledby="creator-zone-demos-heading" className="mt-8 scroll-mt-48 border-t border-border pt-6">
+                  {work.id === "creator-zone" && isAdmin && <section id="creator-zone-demos" aria-labelledby="creator-zone-demos-heading" className="mt-8 scroll-mt-48 border-t border-border pt-6">
                     <p className="mb-3 border-l-4 border-primary pl-3 text-sm font-semibold">DEMO REFERENCES · NOT INSTALLATION PHOTOS OR APPROVED MASTERS</p>
                     <h4 id="creator-zone-demos-heading" className="text-2xl font-semibold">Creator Zone · Wall, backdrop &amp; scene demos</h4>
                     <p className="mt-2 text-sm text-muted-foreground">Existing Canva concepts for future reference, captured December 4, 2026. These are artwork demos, not photographs of a built area; vendor sizes and designer sign-off remain pending.</p>

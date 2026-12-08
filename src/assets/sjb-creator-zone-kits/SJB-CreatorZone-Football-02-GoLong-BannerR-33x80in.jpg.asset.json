@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "bf0a31fa-07ab-4477-8af9-28a93b2be0a7",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/bf0a31fa-07ab-4477-8af9-28a93b2be0a7/SJB-CreatorZone-Football-02-GoLong-BannerR-33x80in.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/bf0a31fa-07ab-4477-8af9-28a93b2be0a7/SJB-CreatorZone-Football-02-GoLong-BannerR-33x80in.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone-kits/SJB-CreatorZone-Football-02-GoLong-BannerR-33x80in.jpg",
+  "url": "private:sjb-comps/sjb-creator-zone-kits/SJB-CreatorZone-Football-02-GoLong-BannerR-33x80in.jpg",
   "original_filename": "SJB-CreatorZone-Football-02-GoLong-BannerR-33x80in.jpg",
   "size": 430593,
   "content_type": "image/jpeg",

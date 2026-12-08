@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "cb766916-68be-4f88-b323-a01b69635509",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/cb766916-68be-4f88-b323-a01b69635509/matchup-white-pair.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/cb766916-68be-4f88-b323-a01b69635509/matchup-white-pair.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-audit/matchup-white-pair.jpg",
+  "url": "private:sjb-comps/sjb-shirt-audit/matchup-white-pair.jpg",
   "original_filename": "matchup-white-pair.jpg",
   "size": 182637,
   "content_type": "image/jpeg",

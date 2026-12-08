@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "f36771e1-a17a-475c-949b-4e618b337094",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/f36771e1-a17a-475c-949b-4e618b337094/colour-gold-navy-shield-front-black-playbook-back-back.png",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/f36771e1-a17a-475c-949b-4e618b337094/colour-gold-navy-shield-front-black-playbook-back-back.png",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-audit/colour-gold-navy-shield-front-black-playbook-back-back.png",
+  "url": "private:sjb-comps/sjb-shirt-audit/colour-gold-navy-shield-front-black-playbook-back-back.png",
   "original_filename": "colour-gold-navy-shield-front-black-playbook-back-back.png",
   "size": 539818,
   "content_type": "image/png",

@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "dcbf7eff-136c-4964-ab15-77ec621bd57e",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/dcbf7eff-136c-4964-ab15-77ec621bd57e/design-04-white.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/dcbf7eff-136c-4964-ab15-77ec621bd57e/design-04-white.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirts/design-04-white.jpg",
+  "url": "private:sjb-comps/sjb-shirts/design-04-white.jpg",
   "original_filename": "design-04-white.jpg",
   "size": 67250,
   "content_type": "image/jpeg",

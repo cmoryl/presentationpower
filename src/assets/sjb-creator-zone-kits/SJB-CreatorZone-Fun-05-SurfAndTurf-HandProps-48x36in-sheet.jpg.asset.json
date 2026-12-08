@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "e6059b97-ca03-4e16-b552-16aed43502d3",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/e6059b97-ca03-4e16-b552-16aed43502d3/SJB-CreatorZone-Fun-05-SurfAndTurf-HandProps-48x36in-sheet.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/e6059b97-ca03-4e16-b552-16aed43502d3/SJB-CreatorZone-Fun-05-SurfAndTurf-HandProps-48x36in-sheet.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone-kits/SJB-CreatorZone-Fun-05-SurfAndTurf-HandProps-48x36in-sheet.jpg",
+  "url": "private:sjb-comps/sjb-creator-zone-kits/SJB-CreatorZone-Fun-05-SurfAndTurf-HandProps-48x36in-sheet.jpg",
   "original_filename": "SJB-CreatorZone-Fun-05-SurfAndTurf-HandProps-48x36in-sheet.jpg",
   "size": 145014,
   "content_type": "image/jpeg",

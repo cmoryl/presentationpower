@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "2c3a06d0-d98e-4a65-8198-a6481b693e87",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/2c3a06d0-d98e-4a65-8198-a6481b693e87/football-02-golong.zip",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/2c3a06d0-d98e-4a65-8198-a6481b693e87/football-02-golong.zip",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone-kits/football-02-golong.zip",
+  "url": "private:sjb-comps/sjb-creator-zone-kits/football-02-golong.zip",
   "original_filename": "football-02-golong.zip",
   "size": 6507201,
   "content_type": "application/zip",

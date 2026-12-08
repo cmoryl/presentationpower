@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "39486b27-f15d-48af-807f-b6795de2260f",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/39486b27-f15d-48af-807f-b6795de2260f/colour-gold-colour-shield-front-distressed-colour-back-front.png",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/39486b27-f15d-48af-807f-b6795de2260f/colour-gold-colour-shield-front-distressed-colour-back-front.png",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-audit/colour-gold-colour-shield-front-distressed-colour-back-front.png",
+  "url": "private:sjb-comps/sjb-shirt-audit/colour-gold-colour-shield-front-distressed-colour-back-front.png",
   "original_filename": "colour-gold-colour-shield-front-distressed-colour-back-front.png",
   "size": 385278,
   "content_type": "image/png",

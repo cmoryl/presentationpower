@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "93a00652-4ce8-4ea3-b372-887480b9cab6",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/93a00652-4ce8-4ea3-b372-887480b9cab6/measure.png",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/93a00652-4ce8-4ea3-b372-887480b9cab6/measure.png",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone/measure.png",
+  "url": "private:sjb-comps/sjb-creator-zone/measure.png",
   "original_filename": "measure.png",
   "size": 1366636,
   "content_type": "image/png",

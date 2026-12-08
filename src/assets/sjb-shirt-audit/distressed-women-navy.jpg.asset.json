@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "f66dc5c4-23d5-4ddf-84f5-abbc143d5ef6",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/f66dc5c4-23d5-4ddf-84f5-abbc143d5ef6/distressed-women-navy.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/f66dc5c4-23d5-4ddf-84f5-abbc143d5ef6/distressed-women-navy.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-audit/distressed-women-navy.jpg",
+  "url": "private:sjb-comps/sjb-shirt-audit/distressed-women-navy.jpg",
   "original_filename": "distressed-women-navy.jpg",
   "size": 209217,
   "content_type": "image/jpeg",

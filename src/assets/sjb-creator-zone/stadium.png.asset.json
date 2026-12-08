@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "3dbc907d-6c70-40f3-b691-eb0b9fff50e1",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/3dbc907d-6c70-40f3-b691-eb0b9fff50e1/stadium.png",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/3dbc907d-6c70-40f3-b691-eb0b9fff50e1/stadium.png",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone/stadium.png",
+  "url": "private:sjb-comps/sjb-creator-zone/stadium.png",
   "original_filename": "stadium.png",
   "size": 1807677,
   "content_type": "image/png",

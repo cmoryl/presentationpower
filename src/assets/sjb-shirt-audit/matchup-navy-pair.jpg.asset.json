@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "6a09f960-c551-4612-8556-5c1ee4855ca3",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/6a09f960-c551-4612-8556-5c1ee4855ca3/matchup-navy-pair.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/6a09f960-c551-4612-8556-5c1ee4855ca3/matchup-navy-pair.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-audit/matchup-navy-pair.jpg",
+  "url": "private:sjb-comps/sjb-shirt-audit/matchup-navy-pair.jpg",
   "original_filename": "matchup-navy-pair.jpg",
   "size": 180967,
   "content_type": "image/jpeg",

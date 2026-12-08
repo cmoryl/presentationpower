@@ -1,3 +1,4 @@
+import { SJB_RECENT_CANVA_ADMIN_BACKDROPS } from "./sjb-recent-canva";
 import { SJB_LANYARD_FILES } from "./sjb-lanyards";
 import { SJB_RECENT_CANVA } from "./sjb-recent-canva";
 import { SJB_WORKSTREAMS } from "./sjb-workstreams";
@@ -27,7 +28,7 @@ export const SJB_BUS_WRAP_REFERENCES: readonly SjbProductionVisual[] = [
 
 /** Saved pixels only; absence must never turn a concept into a live-file preview. */
 function canvaVisuals(ids: readonly string[]): SjbProductionVisual[] {
-  return SJB_RECENT_CANVA.filter((design) => ids.includes(design.id)).flatMap((design) =>
+  return [...SJB_RECENT_CANVA, ...SJB_RECENT_CANVA_ADMIN_BACKDROPS].filter((design) => ids.includes(design.id)).flatMap((design) =>
     design.pages.filter((page) => page.image).map((page) => ({
       label: `${design.title} · ${page.label}`,
       image: page.image,

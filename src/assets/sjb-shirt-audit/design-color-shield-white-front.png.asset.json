@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "1d8dc5db-b125-4610-bea3-5dabf83ffad1",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/1d8dc5db-b125-4610-bea3-5dabf83ffad1/design-color-shield-white-front.png",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/1d8dc5db-b125-4610-bea3-5dabf83ffad1/design-color-shield-white-front.png",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-audit/design-color-shield-white-front.png",
+  "url": "private:sjb-comps/sjb-shirt-audit/design-color-shield-white-front.png",
   "original_filename": "design-color-shield-white-front.png",
   "size": 547178,
   "content_type": "image/png",

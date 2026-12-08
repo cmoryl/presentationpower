@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "ff7f5d92-4896-42ac-9f9d-fdbb863a6d25",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/ff7f5d92-4896-42ac-9f9d-fdbb863a6d25/SJB-CreatorZone-Football-01-TunnelRun-KitBoard.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/ff7f5d92-4896-42ac-9f9d-fdbb863a6d25/SJB-CreatorZone-Football-01-TunnelRun-KitBoard.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone-kits/SJB-CreatorZone-Football-01-TunnelRun-KitBoard.jpg",
+  "url": "private:sjb-comps/sjb-creator-zone-kits/SJB-CreatorZone-Football-01-TunnelRun-KitBoard.jpg",
   "original_filename": "SJB-CreatorZone-Football-01-TunnelRun-KitBoard.jpg",
   "size": 602311,
   "content_type": "image/jpeg",

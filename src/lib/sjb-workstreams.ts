@@ -1,5 +1,5 @@
 import { SJB_COLORS, SJB_EVENT } from "./san-juan-bowl";
-import { SJB_RECENT_CANVA } from "./sjb-recent-canva";
+import { SJB_RECENT_CANVA_ADMIN_BACKDROPS } from "./sjb-recent-canva";
 import { SJB_LANYARD_FILES } from "./sjb-lanyards";
 import { SJB_EL_GRAN_COMBO_CANVA } from "./sjb-el-gran-combo";
 import { SJB_FEATHER_FLAGS, SJB_FEATHER_FLAG_ILLUSTRATOR } from "./sjb-feather-flags";
@@ -83,7 +83,7 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
   {
     id: "creator-zone", name: "Creator Zone (influencer area)", tier: 3, status: "concept", updated: "2026-12-03",
     liveFile: { label: "Canva interactive walls and booth kits" },
-    previews: SJB_RECENT_CANVA.filter((design) => ["DAHcnBwf_mM", "DAHcnGeNFN4"].includes(design.id)).flatMap((design) => design.pages.map((page) => ({ label: `${design.title} · ${page.label}`, url: page.image }))),
+    previews: SJB_RECENT_CANVA_ADMIN_BACKDROPS.filter((design) => ["DAHcnBwf_mM", "DAHcnGeNFN4"].includes(design.id)).flatMap((design) => design.pages.map((page) => ({ label: `${design.title} · ${page.label}`, url: page.image }))),
     links: [
       { label: "Make the Catch · 20 × 8 ft", url: "https://www.canva.com/d/FsJFrRkDWiuuACb" },
       { label: "It's Good · 20 × 8 ft", url: "https://www.canva.com/d/nH2QzD4DNv7kUFN" },

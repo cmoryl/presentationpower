@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "5eea68d7-167d-4db5-89e7-6e0088934a6e",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/5eea68d7-167d-4db5-89e7-6e0088934a6e/SJB-CreatorZone-Fun-01-TakeItToTheStreets-BannerR-33x80in.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/5eea68d7-167d-4db5-89e7-6e0088934a6e/SJB-CreatorZone-Fun-01-TakeItToTheStreets-BannerR-33x80in.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone-kits/SJB-CreatorZone-Fun-01-TakeItToTheStreets-BannerR-33x80in.jpg",
+  "url": "private:sjb-comps/sjb-creator-zone-kits/SJB-CreatorZone-Fun-01-TakeItToTheStreets-BannerR-33x80in.jpg",
   "original_filename": "SJB-CreatorZone-Fun-01-TakeItToTheStreets-BannerR-33x80in.jpg",
   "size": 569411,
   "content_type": "image/jpeg",

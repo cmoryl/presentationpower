@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "33f99cd4-745b-444b-b7ef-e23e873de827",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/33f99cd4-745b-444b-b7ef-e23e873de827/fun-02-deeproute.zip",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/33f99cd4-745b-444b-b7ef-e23e873de827/fun-02-deeproute.zip",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone-kits/fun-02-deeproute.zip",
+  "url": "private:sjb-comps/sjb-creator-zone-kits/fun-02-deeproute.zip",
   "original_filename": "fun-02-deeproute.zip",
   "size": 8426047,
   "content_type": "application/zip",

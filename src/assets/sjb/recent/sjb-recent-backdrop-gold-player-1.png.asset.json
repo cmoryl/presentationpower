@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "ab983ea7-7aa1-4366-86ca-994dfd8586d0",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/ab983ea7-7aa1-4366-86ca-994dfd8586d0/sjb-recent-backdrop-gold-player-1.png",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/ab983ea7-7aa1-4366-86ca-994dfd8586d0/sjb-recent-backdrop-gold-player-1.png",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-recent/sjb-recent-backdrop-gold-player-1.png",
+  "url": "private:sjb-comps/sjb-recent/sjb-recent-backdrop-gold-player-1.png",
   "original_filename": "sjb-recent-backdrop-gold-player-1.png",
   "size": 1870515,
   "content_type": "image/png",

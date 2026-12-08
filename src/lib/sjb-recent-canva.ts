@@ -47,7 +47,9 @@ export const SJB_RECENT_CANVA_ORIGINALS: SjbRecentCanvaDesign[] = [
 ];
 
 /** Active views omit unnamed-team ads; originals stay archived above. */
-export const SJB_RECENT_CANVA: SjbRecentCanvaDesign[] = SJB_RECENT_CANVA_ORIGINALS.map(design =>
+/** Creator Zone backdrops are admin-only comps (private storage); use SJB_RECENT_CANVA_ADMIN_BACKDROPS. */
+export const SJB_RECENT_CANVA_ADMIN_BACKDROPS = SJB_RECENT_CANVA_ORIGINALS.filter(d => d.kind === "Backdrops");
+export const SJB_RECENT_CANVA: SjbRecentCanvaDesign[] = SJB_RECENT_CANVA_ORIGINALS.filter(d => d.kind !== "Backdrops").map(design =>
   design.id === "DAHch0uZhy0"
     ? { ...design, pages: design.pages.filter((_, index) => !SJB_RETIRED_FEED_OPTION_PAGES.some(page => page === index + 1)) }
     : design,

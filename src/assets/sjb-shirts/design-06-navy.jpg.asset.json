@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "97ddc382-bb04-421a-baf3-35b8753c254f",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/97ddc382-bb04-421a-baf3-35b8753c254f/design-06-navy.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/97ddc382-bb04-421a-baf3-35b8753c254f/design-06-navy.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirts/design-06-navy.jpg",
+  "url": "private:sjb-comps/sjb-shirts/design-06-navy.jpg",
   "original_filename": "design-06-navy.jpg",
   "size": 79536,
   "content_type": "image/jpeg",

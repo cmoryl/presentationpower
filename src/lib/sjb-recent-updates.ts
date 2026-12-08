@@ -2,7 +2,6 @@
 // here whenever a Bowl page or artwork is created or refreshed.
 import type { LinkOptions } from "@tanstack/react-router";
 import policiesEn from "@/assets/san-juan-bowl/policies/policies-en.png.asset.json";
-import studioShirt from "@/assets/sjb-shirt-studio/studio-set-men-black-wordmark-front-flag-sjb-back.jpg.asset.json";
 import calendarGround from "@/assets/sjb-calendar-style/set2-ground.jpg.asset.json";
 import stadiumHome from "@/assets/sjb-stadium/stadium-night-wide-16x9.jpg";
 import { KIT_RELEASES } from "./brand-kit-releases";
@@ -79,13 +78,6 @@ export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
     date: "Nov 15, 2026",
     image: animationPreview.url,
     link: { to: "/events/san-juan-bowl/brand-kit", hash: "animations" },
-  },
-  {
-    title: "T-shirt studio comps",
-    detail: "Man, woman and child wearing every front-and-back set, with the artwork shown enlarged.",
-    date: "Nov 13, 2026",
-    image: studioShirt.url,
-    link: { to: "/events/san-juan-bowl/tshirts" },
   },
   {
     title: "Social calendar",

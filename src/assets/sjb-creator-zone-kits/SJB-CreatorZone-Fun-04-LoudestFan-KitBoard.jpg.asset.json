@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "24811337-1cad-4dc2-b9bd-f185073f229e",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/24811337-1cad-4dc2-b9bd-f185073f229e/SJB-CreatorZone-Fun-04-LoudestFan-KitBoard.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/24811337-1cad-4dc2-b9bd-f185073f229e/SJB-CreatorZone-Fun-04-LoudestFan-KitBoard.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-creator-zone-kits/SJB-CreatorZone-Fun-04-LoudestFan-KitBoard.jpg",
+  "url": "private:sjb-comps/sjb-creator-zone-kits/SJB-CreatorZone-Fun-04-LoudestFan-KitBoard.jpg",
   "original_filename": "SJB-CreatorZone-Fun-04-LoudestFan-KitBoard.jpg",
   "size": 634801,
   "content_type": "image/jpeg",

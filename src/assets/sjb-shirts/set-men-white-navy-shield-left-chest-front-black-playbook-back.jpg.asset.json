@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "b3a7ef44-4676-40a5-b0b5-7a50ebf2a995",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/b3a7ef44-4676-40a5-b0b5-7a50ebf2a995/set-men-white-navy-shield-left-chest-front-black-playbook-back.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/b3a7ef44-4676-40a5-b0b5-7a50ebf2a995/set-men-white-navy-shield-left-chest-front-black-playbook-back.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirts/set-men-white-navy-shield-left-chest-front-black-playbook-back.jpg",
+  "url": "private:sjb-comps/sjb-shirts/set-men-white-navy-shield-left-chest-front-black-playbook-back.jpg",
   "original_filename": "set-men-white-navy-shield-left-chest-front-black-playbook-back.jpg",
   "size": 102841,
   "content_type": "image/jpeg",

@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "asset_id": "38887370-c636-4ee6-9447-d7c0802e8c50",
-  "project_id": "c88f7719-c0c5-420f-915f-a154f8270b06",
-  "url": "/__l5e/assets-v1/38887370-c636-4ee6-9447-d7c0802e8c50/studio-set-men-white-navy-shield-left-chest-front-black-playbook-back.jpg",
-  "r2_key": "a/v1/c88f7719-c0c5-420f-915f-a154f8270b06/38887370-c636-4ee6-9447-d7c0802e8c50/studio-set-men-white-navy-shield-left-chest-front-black-playbook-back.jpg",
+  "private": true,
+  "bucket": "sjb-comps",
+  "key": "sjb-shirt-audit/studio-set-men-white-navy-shield-left-chest-front-black-playbook-back.jpg",
+  "url": "private:sjb-comps/sjb-shirt-audit/studio-set-men-white-navy-shield-left-chest-front-black-playbook-back.jpg",
   "original_filename": "studio-set-men-white-navy-shield-left-chest-front-black-playbook-back.jpg",
   "size": 248575,
   "content_type": "image/jpeg",
