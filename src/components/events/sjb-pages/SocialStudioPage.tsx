@@ -22,6 +22,7 @@ import { TeamRevealSocials } from './TeamRevealSocials';
 import { GiftCertificateExamples } from './GiftCertificateExamples';
 import { SocialFrameOverlays } from './SocialFrameOverlays';
 import { SocialJumpNav, SocialSection } from './SocialSectionNav';
+import { SocialDevelopmentImagery } from './SocialDevelopmentImagery';
 
 function PostSequences({ design }: { design: SjbSocialStudioDesign }) {
   const [format, setFormat] = useState<SjbCalendarFormat | null>(null);
@@ -140,6 +141,7 @@ export function SjbSocialStudio() {
       })}
       </SocialSection>
       <SocialSection id="gift-certificates" n={6} label="Gift certificates"><GiftCertificateExamples /></SocialSection>
+      <SocialSection id="development-imagery" n={7} label="Development imagery"><SocialDevelopmentImagery /></SocialSection>
       <dialog ref={dialog} onClose={() => setSelected(null)} onCancel={() => setSelected(null)} aria-labelledby="sjb-preview-title" className="fixed inset-0 m-auto max-h-[92dvh] w-[min(1100px,94vw)] overflow-auto rounded-lg border border-border bg-background p-5 text-foreground shadow-xl backdrop:bg-foreground/60">
         {selected && <><div className="mb-4 flex items-start justify-between gap-3"><div><h2 id="sjb-preview-title" className="text-lg font-semibold">{SJB_SOCIAL_STUDIO_COLLECTIONS.find(c => c.id === selected.collectionId)?.name} · {selected.name}</h2><p className="text-sm text-muted-foreground">{sjbCanvaSize(selected)} px · {selected.status === 'draft' ? 'Unsaved draft' : 'Saved Canva snapshot'}</p></div><Button variant="ghost" size="icon" aria-label="Close preview" onClick={() => setSelected(null)}><X /></Button></div>{selected.previewUrl ? <img src={selected.previewUrl} alt={selected.name} className="mx-auto max-h-[68dvh] max-w-full object-contain" /> : <p className="py-16 text-center text-muted-foreground">Picture awaiting Canva export</p>}<Button variant="outline" className="mr-2 mt-4" disabled={!selected.previewUrl} onClick={() => saveSocialImage(selected)}><Download />Save image</Button>{sjbIllustratorMaster(selected.id) && <Button asChild variant="outline" className="mr-2 mt-4"><a href={sjbIllustratorMaster(selected.id) ?? undefined} download={sjbIllustratorFileName([SJB_SOCIAL_STUDIO_COLLECTIONS.find(c => c.id === selected.collectionId)?.name ?? "", selected.name, sjbCanvaSize(selected)])}><Layers />Illustrator file</a></Button>}<Button asChild variant="outline" className="mt-4"><a href={selected.canvaUrl} target="_blank" rel="noreferrer"><ExternalLink />Open in Canva</a></Button></>}
       </dialog>

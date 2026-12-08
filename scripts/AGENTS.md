@@ -1,5 +1,7 @@
 # Supplied-file splitter scripts
 
+- `sjb-development-imagery.py` extracts supplied Varsity PSD layers and manually exported Canva PPTX raster media, retaining native bounds and stripping metadata; excluded text, old conference marks and restricted standalone originals stay out of public packs — why: reusable imagery must come from real source objects, not regenerated ads.
+
 - White Tailgate review banners and the white VIP entrance/exit arches are built by `sjb-tailgate-white.py` from the complete supplied wrap SVG, proportionally placed with outlined lettering; originals remain separate — why: adapting the white look must not redraw or stretch designer artwork.
 
 - GlobalLink NEXT SF pillars (`divsign-globallink-pillar-*`) are split from the supplied Canva PDF by `scripts/globallink-pillars-extract.py`: image fills form the ground (stretched past trim via `bgBox`), vectors are pieces, and the headline stays live text turned by a layout-level `rot`, anchored at the middle of its baseline (`align: center`) and set at the designer's type size — why: a retyped name then stays centred where the designer centred it.

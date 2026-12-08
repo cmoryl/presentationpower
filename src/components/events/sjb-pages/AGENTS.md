@@ -1,5 +1,7 @@
 # San Juan Bowl guide pages
 
+- Social development imagery projects extracted source snapshots through `sjb-development-imagery`; preserve native dimensions, provenance and curated exclusions, and keep previews separate from download originals — why: imagery packs must not claim invented layers, press approval or unrestricted stock/artist rights.
+
 - `SjbStadiumViewer`/`SjbStadiumScene` is an archived illustrative study, not the main location-accurate model; `sjb-stadium-evidence` records public historic evidence with accuracy unverified, and BoothHUB remains unchanged/unverified — why: generated-map coordinates and public historic records cannot certify surveyed venue geometry or approved football placement.
 - Bowl stadium-area and pre-game concepts are shared by app/share StadiumPage and enlarged with PlanZoomFrame; generated roads/radius and proposed plaza, stage, vendors and lounge stay illustrative/not to scale and venue-approval-required, separate from the BoothHUB model — why: promotional imagery cannot establish geographic coverage, site geometry or approved event placements.
 - San Juan Bowl micro extracts clone unchanged source shapes with inherited styles and coordinates; its client-loaded Three.js viewer orbits the stack midpoint — why: fused silhouettes must not be invented, and layer spread must not move the camera target.

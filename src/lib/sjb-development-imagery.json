@@ -1,0 +1,1342 @@
+[
+  {
+    "setId": "varsity-cream",
+    "label": "Header-1500x500 \u00b7 01 Background \u00b7 cream",
+    "file": "varsity-cream-header-1500x500-01-background-cream.png",
+    "width": 1500,
+    "height": 500,
+    "source": "SJB-Varsity-Header-1500x500-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "e327e90a3565d912a7e8ce33c2a9436230e015a57547a41afc99f7e59eea14c5"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Header-1500x500 \u00b7 02 Halftone",
+    "file": "varsity-cream-header-1500x500-02-halftone.png",
+    "width": 1500,
+    "height": 449,
+    "source": "SJB-Varsity-Header-1500x500-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "e0b1d91db5637fc4e7ec13e0fc0b949e67ae94d7f9d2731225f3f58958d67788"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Header-1500x500 \u00b7 03 Palm fronds",
+    "file": "varsity-cream-header-1500x500-03-palm-fronds.png",
+    "width": 1500,
+    "height": 500,
+    "source": "SJB-Varsity-Header-1500x500-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "3d45696136acf2f5bd09f1788dae175af32046334654a41436c868dbfeb75b51"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Header-1500x500 \u00b7 04 Texture",
+    "file": "varsity-cream-header-1500x500-04-texture.png",
+    "width": 1500,
+    "height": 500,
+    "source": "SJB-Varsity-Header-1500x500-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "b7482aebfa260b8ff96f71287a4d00ab7a4a8ed36a5402f259543a4b60b2426c"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Header-1500x500 \u00b7 10 Bowl logo",
+    "file": "varsity-cream-header-1500x500-10-bowl-logo.png",
+    "width": 355,
+    "height": 349,
+    "source": "SJB-Varsity-Header-1500x500-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "d9d97278087ac5819dff406422b038aab146d737a724da8d8b2e16314cc9cb16"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Header-1500x500 \u00b7 30 Footer bar",
+    "file": "varsity-cream-header-1500x500-30-footer-bar.png",
+    "width": 1500,
+    "height": 83,
+    "source": "SJB-Varsity-Header-1500x500-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "0d6e5f16fdf396b6560ff3dec7655f7d757fb0ddc1b864bad0e5259766bfd09b"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Header-1500x500 \u00b7 31 Partner \u00b7 CBS Sports Network",
+    "file": "varsity-cream-header-1500x500-31-partner-cbs-sports-network.png",
+    "width": 130,
+    "height": 35,
+    "source": "SJB-Varsity-Header-1500x500-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "bdc61c899523f59730d0d860c3807d4a472e3ba5430b34341c5d9352e7deef22"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Header-1500x500 \u00b7 32 Partner \u00b7 ticketera",
+    "file": "varsity-cream-header-1500x500-32-partner-ticketera.png",
+    "width": 136,
+    "height": 29,
+    "source": "SJB-Varsity-Header-1500x500-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "ad4d40ffdcf946292ea73442fbf1e3f37966dd3851c30d8a38e245eb53d1f1ce"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Header-1500x500 \u00b7 40 Frame",
+    "file": "varsity-cream-header-1500x500-40-frame.png",
+    "width": 1500,
+    "height": 500,
+    "source": "SJB-Varsity-Header-1500x500-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "d85fc5b4dbf4c67d3652e2e71b97d0537acd189ab8259b832e45a1a2db4c4499"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Hero-1920x600 \u00b7 01 Background \u00b7 cream",
+    "file": "varsity-cream-hero-1920x600-01-background-cream.png",
+    "width": 1920,
+    "height": 600,
+    "source": "SJB-Varsity-Hero-1920x600-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "5e3e2efa500c6a8619ce467f759bf6f76ed046483b62ba0a47e24780d91f1683"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Hero-1920x600 \u00b7 02 Halftone",
+    "file": "varsity-cream-hero-1920x600-02-halftone.png",
+    "width": 1920,
+    "height": 538,
+    "source": "SJB-Varsity-Hero-1920x600-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "cb6c4b4aa8bc50c2db45ec9ad125bf2005fb62bfcc3bdb3f94efcab0d20c2f1e"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Hero-1920x600 \u00b7 03 Palm fronds",
+    "file": "varsity-cream-hero-1920x600-03-palm-fronds.png",
+    "width": 1920,
+    "height": 600,
+    "source": "SJB-Varsity-Hero-1920x600-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "f62ca1a077445b9f66d4f91b40d20556e37bfce1b94c4a506839c9785f2817fb"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Hero-1920x600 \u00b7 04 Texture",
+    "file": "varsity-cream-hero-1920x600-04-texture.png",
+    "width": 1920,
+    "height": 600,
+    "source": "SJB-Varsity-Hero-1920x600-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "56d1558feda7b3e7d83fa0195a95c4a95322a6447b6075f75ed31d2528d38971"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Hero-1920x600 \u00b7 10 Bowl logo",
+    "file": "varsity-cream-hero-1920x600-10-bowl-logo.png",
+    "width": 426,
+    "height": 418,
+    "source": "SJB-Varsity-Hero-1920x600-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "9869c117978b4338948712a68e0ab8870f4916b51c77af92e6094af83f1ef23a"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Hero-1920x600 \u00b7 30 Footer bar",
+    "file": "varsity-cream-hero-1920x600-30-footer-bar.png",
+    "width": 1920,
+    "height": 99,
+    "source": "SJB-Varsity-Hero-1920x600-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "670e8646f14ac38429e30e9a25100b41e5b3d8b5b5f3b491626309d7847c852e"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Hero-1920x600 \u00b7 31 Partner \u00b7 CBS Sports Network",
+    "file": "varsity-cream-hero-1920x600-31-partner-cbs-sports-network.png",
+    "width": 157,
+    "height": 41,
+    "source": "SJB-Varsity-Hero-1920x600-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "0e7f64acfdb9958da343d9b12d45747e40c28f3ece5371c44314191bc78f06bb"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Hero-1920x600 \u00b7 32 Partner \u00b7 ticketera",
+    "file": "varsity-cream-hero-1920x600-32-partner-ticketera.png",
+    "width": 164,
+    "height": 34,
+    "source": "SJB-Varsity-Hero-1920x600-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "488d42d1e1f2ccffcde588e61fa11bc8686ff291563abaac213fa4fa52f6dfd8"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Hero-1920x600 \u00b7 40 Frame",
+    "file": "varsity-cream-hero-1920x600-40-frame.png",
+    "width": 1920,
+    "height": 600,
+    "source": "SJB-Varsity-Hero-1920x600-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "085bfeaf4939adb1f15d0e3b013393c49dfd8b11a4b0e484679b60b69e805190"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Leaderboard-728x90 \u00b7 01 Background \u00b7 cream",
+    "file": "varsity-cream-leaderboard-728x90-01-background-cream.png",
+    "width": 728,
+    "height": 90,
+    "source": "SJB-Varsity-Leaderboard-728x90-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "437aa7c8d057d4b999181e594c09f701402e887f9dfb5f066acc1f7cbf4dabb9"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Leaderboard-728x90 \u00b7 02 Halftone",
+    "file": "varsity-cream-leaderboard-728x90-02-halftone.png",
+    "width": 728,
+    "height": 90,
+    "source": "SJB-Varsity-Leaderboard-728x90-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "8e6e3bacdfd1ba295a35860e8a5daa859c375c9715fdeac0fa0757acbe40a925"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Leaderboard-728x90 \u00b7 04 Texture",
+    "file": "varsity-cream-leaderboard-728x90-04-texture.png",
+    "width": 728,
+    "height": 90,
+    "source": "SJB-Varsity-Leaderboard-728x90-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "3e645e9592127fa00aa7adfa8875f8d4c911a52334c776f0b93a481eed29febc"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Leaderboard-728x90 \u00b7 10 Bowl logo",
+    "file": "varsity-cream-leaderboard-728x90-10-bowl-logo.png",
+    "width": 64,
+    "height": 62,
+    "source": "SJB-Varsity-Leaderboard-728x90-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "af99d859d857f2cec7de23bfdbc7b49ff06a42742e2fdb6d581d92007619d3b8"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Leaderboard-728x90 \u00b7 30 Footer bar",
+    "file": "varsity-cream-leaderboard-728x90-30-footer-bar.png",
+    "width": 224,
+    "height": 90,
+    "source": "SJB-Varsity-Leaderboard-728x90-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "7a5b7cec2b9e22721a21ad030c518b7828bc65cd6fd062a55db44266b805d9d0"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Leaderboard-728x90 \u00b7 31 Partner \u00b7 CBS Sports Network",
+    "file": "varsity-cream-leaderboard-728x90-31-partner-cbs-sports-network.png",
+    "width": 75,
+    "height": 20,
+    "source": "SJB-Varsity-Leaderboard-728x90-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "b80f2ea4d854e92dd9a749c5df1fc42e091a528e6b8bc4b8dca203487031da8a"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Leaderboard-728x90 \u00b7 32 Partner \u00b7 ticketera",
+    "file": "varsity-cream-leaderboard-728x90-32-partner-ticketera.png",
+    "width": 89,
+    "height": 19,
+    "source": "SJB-Varsity-Leaderboard-728x90-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "397db834629ce7833d432e18321f50514ebb3fae78cf71e68bd61f3f8057e3df"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Leaderboard-728x90 \u00b7 40 Frame",
+    "file": "varsity-cream-leaderboard-728x90-40-frame.png",
+    "width": 728,
+    "height": 90,
+    "source": "SJB-Varsity-Leaderboard-728x90-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "ee8dd7987f2a5119086db882f77e11f291daf0360958cd9c041524fa18049c3f"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Link-1200x628 \u00b7 01 Background \u00b7 cream",
+    "file": "varsity-cream-link-1200x628-01-background-cream.png",
+    "width": 1200,
+    "height": 628,
+    "source": "SJB-Varsity-Link-1200x628-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "520dfd62162d8a0f2afdd17d6b2feeb9f481a5b36ab222272b41f6e02e67e2fd"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Link-1200x628 \u00b7 02 Halftone",
+    "file": "varsity-cream-link-1200x628-02-halftone.png",
+    "width": 1200,
+    "height": 485,
+    "source": "SJB-Varsity-Link-1200x628-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "40554f6b92b96693f0a7a0c4eff1a727369e15f253662daf6614eab7a0351cf1"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Link-1200x628 \u00b7 03 Palm fronds",
+    "file": "varsity-cream-link-1200x628-03-palm-fronds.png",
+    "width": 1200,
+    "height": 628,
+    "source": "SJB-Varsity-Link-1200x628-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "906b78d0a2b4d4bbe88cd639ad2482f5cfd01213cbb489bb77baa3c6331bcedd"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Link-1200x628 \u00b7 04 Texture",
+    "file": "varsity-cream-link-1200x628-04-texture.png",
+    "width": 1200,
+    "height": 628,
+    "source": "SJB-Varsity-Link-1200x628-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "0834c87e7f4cf2262202e1e1907127c4dd35ba706cc5b7338cd424012700e7ae"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Link-1200x628 \u00b7 10 Bowl logo",
+    "file": "varsity-cream-link-1200x628-10-bowl-logo.png",
+    "width": 398,
+    "height": 390,
+    "source": "SJB-Varsity-Link-1200x628-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "f4867b9ccf378edf7e608a5787e93a4efed73e5c5d666cd26de941dbf502becc"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Link-1200x628 \u00b7 30 Footer bar",
+    "file": "varsity-cream-link-1200x628-30-footer-bar.png",
+    "width": 1200,
+    "height": 134,
+    "source": "SJB-Varsity-Link-1200x628-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "de432e33eb4e446322cdaa4fd2afd0be899b4f6362b7e7c6ad56c581e1fae8a0"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Link-1200x628 \u00b7 31 Partner \u00b7 CBS Sports Network",
+    "file": "varsity-cream-link-1200x628-31-partner-cbs-sports-network.png",
+    "width": 152,
+    "height": 40,
+    "source": "SJB-Varsity-Link-1200x628-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "0cb5b5d1eb11d5a26e88aa12bec1f04ce9fdf2fe1550b19e9e054195ce0255a5"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Link-1200x628 \u00b7 32 Partner \u00b7 ticketera",
+    "file": "varsity-cream-link-1200x628-32-partner-ticketera.png",
+    "width": 161,
+    "height": 33,
+    "source": "SJB-Varsity-Link-1200x628-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "d0316f4f6f40495a886aa190aac9d1dd89c261f05cc3385bc1428b0ea75dd164"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Link-1200x628 \u00b7 40 Frame",
+    "file": "varsity-cream-link-1200x628-40-frame.png",
+    "width": 1200,
+    "height": 628,
+    "source": "SJB-Varsity-Link-1200x628-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "f48df58ae21ce314c20137a6bbbc0e539608ec161ea3624f63dacd877ce547c9"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Main-1080x1080 \u00b7 01 Background \u00b7 cream",
+    "file": "varsity-cream-main-1080x1080-01-background-cream.png",
+    "width": 1080,
+    "height": 1080,
+    "source": "SJB-Varsity-Main-1080x1080-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "cd7729d69423bfa6923bea269740d5045c605b4669707748ce3bc7b2791b06b9"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Main-1080x1080 \u00b7 02 Halftone",
+    "file": "varsity-cream-main-1080x1080-02-halftone.png",
+    "width": 1080,
+    "height": 640,
+    "source": "SJB-Varsity-Main-1080x1080-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "1828aa20d505ea09338a9884a93d1760b5d0fade49788320c88da8ee1bc4b626"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Main-1080x1080 \u00b7 03 Palm fronds",
+    "file": "varsity-cream-main-1080x1080-03-palm-fronds.png",
+    "width": 1080,
+    "height": 1080,
+    "source": "SJB-Varsity-Main-1080x1080-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "474a532802b50511af8d753396bfbf3e1534eaf7b424dc588d64b2a93669ceed"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Main-1080x1080 \u00b7 04 Texture",
+    "file": "varsity-cream-main-1080x1080-04-texture.png",
+    "width": 1080,
+    "height": 1080,
+    "source": "SJB-Varsity-Main-1080x1080-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "be76c8fc5dbbdd0aa11b2dd4cb55b50a339bb8366f7674e3c67d7d145dc936a9"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Main-1080x1080 \u00b7 10 Bowl logo",
+    "file": "varsity-cream-main-1080x1080-10-bowl-logo.png",
+    "width": 356,
+    "height": 350,
+    "source": "SJB-Varsity-Main-1080x1080-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "e5ed47dcf58615145d3929ccd66dca723bbd4a8dc3ef61269e3a1c5f408bc2a1"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Main-1080x1080 \u00b7 30 Footer bar",
+    "file": "varsity-cream-main-1080x1080-30-footer-bar.png",
+    "width": 1080,
+    "height": 212,
+    "source": "SJB-Varsity-Main-1080x1080-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "6078f1038f2dc36c7dc43a52d1dc6931c5d22de54beb82b47fd8db78215892c0"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Main-1080x1080 \u00b7 31 Partner \u00b7 CBS Sports Network",
+    "file": "varsity-cream-main-1080x1080-31-partner-cbs-sports-network.png",
+    "width": 235,
+    "height": 62,
+    "source": "SJB-Varsity-Main-1080x1080-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "b5959b65a9597fca168ce1aad7230dcb9d709ae2680cdb2b82f6ad3730e7c1ca"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Main-1080x1080 \u00b7 32 Partner \u00b7 ticketera",
+    "file": "varsity-cream-main-1080x1080-32-partner-ticketera.png",
+    "width": 249,
+    "height": 50,
+    "source": "SJB-Varsity-Main-1080x1080-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "0801608f12a0eb8fc82ac7116c6aca14327cdd34f911d2148adc8805420f7b24"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Main-1080x1080 \u00b7 40 Frame",
+    "file": "varsity-cream-main-1080x1080-40-frame.png",
+    "width": 1080,
+    "height": 1080,
+    "source": "SJB-Varsity-Main-1080x1080-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "27800db1dfed926e0416c548f42a1b6fb03055a9e1661a477c9f4b9989009679"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Portrait-1080x1350 \u00b7 01 Background \u00b7 cream",
+    "file": "varsity-cream-portrait-1080x1350-01-background-cream.png",
+    "width": 1080,
+    "height": 1350,
+    "source": "SJB-Varsity-Portrait-1080x1350-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "5344d8be06fe2a6a9f66f936d2123056b6a3492dfde51691db09e8ced193acbd"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Portrait-1080x1350 \u00b7 02 Halftone",
+    "file": "varsity-cream-portrait-1080x1350-02-halftone.png",
+    "width": 1080,
+    "height": 798,
+    "source": "SJB-Varsity-Portrait-1080x1350-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "c62146dda2c4ab826db984ab5043adfd0ae1ff8128ec6f714e90777b7abd98cc"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Portrait-1080x1350 \u00b7 03 Palm fronds",
+    "file": "varsity-cream-portrait-1080x1350-03-palm-fronds.png",
+    "width": 1080,
+    "height": 1350,
+    "source": "SJB-Varsity-Portrait-1080x1350-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "eff46861f55b29c66068ff9f27cdb3fa41ceca706e1cd30ad1ff2b42bc8baf7a"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Portrait-1080x1350 \u00b7 04 Texture",
+    "file": "varsity-cream-portrait-1080x1350-04-texture.png",
+    "width": 1080,
+    "height": 1350,
+    "source": "SJB-Varsity-Portrait-1080x1350-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "946ab3fd339c64f98eafc5679e467db8b2e9eb1b5047c8021d5146b5e4733055"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Portrait-1080x1350 \u00b7 10 Bowl logo",
+    "file": "varsity-cream-portrait-1080x1350-10-bowl-logo.png",
+    "width": 320,
+    "height": 314,
+    "source": "SJB-Varsity-Portrait-1080x1350-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "a8ff2ca9f93983e8b14a8c5714c1143000eaf0f1236252885267c2cd88a977a9"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Portrait-1080x1350 \u00b7 30 Footer bar",
+    "file": "varsity-cream-portrait-1080x1350-30-footer-bar.png",
+    "width": 1080,
+    "height": 212,
+    "source": "SJB-Varsity-Portrait-1080x1350-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "6078f1038f2dc36c7dc43a52d1dc6931c5d22de54beb82b47fd8db78215892c0"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Portrait-1080x1350 \u00b7 31 Partner \u00b7 CBS Sports Network",
+    "file": "varsity-cream-portrait-1080x1350-31-partner-cbs-sports-network.png",
+    "width": 235,
+    "height": 62,
+    "source": "SJB-Varsity-Portrait-1080x1350-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "b37258703a1cf8200c3445e7b12e605eb3aba8a21cf8a407e74f59e7caf46070"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Portrait-1080x1350 \u00b7 32 Partner \u00b7 ticketera",
+    "file": "varsity-cream-portrait-1080x1350-32-partner-ticketera.png",
+    "width": 249,
+    "height": 50,
+    "source": "SJB-Varsity-Portrait-1080x1350-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "38923dbe98cd5a8c97edb73202fe7a4e20b37947b65c96766f39aa05cfb7a00a"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Portrait-1080x1350 \u00b7 40 Frame",
+    "file": "varsity-cream-portrait-1080x1350-40-frame.png",
+    "width": 1080,
+    "height": 1350,
+    "source": "SJB-Varsity-Portrait-1080x1350-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "95327a479e3338143fbaa372dd455ab689c2554e7f7354c206976cb11899f9d4"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Story-1080x1920 \u00b7 01 Background \u00b7 cream",
+    "file": "varsity-cream-story-1080x1920-01-background-cream.png",
+    "width": 1080,
+    "height": 1920,
+    "source": "SJB-Varsity-Story-1080x1920-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "f6883f887ee05de6b2bfa762b5aa01ec774f1f1a7e2b5f358df930102cacbbdd"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Story-1080x1920 \u00b7 02 Halftone",
+    "file": "varsity-cream-story-1080x1920-02-halftone.png",
+    "width": 1080,
+    "height": 778,
+    "source": "SJB-Varsity-Story-1080x1920-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "1183b4aeb76aa7955f14fb4fa58c30d666d5252e9b2e04d1e50916127839ac5f"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Story-1080x1920 \u00b7 03 Palm fronds",
+    "file": "varsity-cream-story-1080x1920-03-palm-fronds.png",
+    "width": 1080,
+    "height": 1920,
+    "source": "SJB-Varsity-Story-1080x1920-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "0732d16637c34984993a1b2731204ad3576d29503569f40b2bc495896c303621"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Story-1080x1920 \u00b7 04 Texture",
+    "file": "varsity-cream-story-1080x1920-04-texture.png",
+    "width": 1080,
+    "height": 1920,
+    "source": "SJB-Varsity-Story-1080x1920-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "ee7fc9725ef67ff51220ecc131db617018fa5a686b4f34e62cf303cbf8cb57a0"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Story-1080x1920 \u00b7 10 Bowl logo",
+    "file": "varsity-cream-story-1080x1920-10-bowl-logo.png",
+    "width": 390,
+    "height": 382,
+    "source": "SJB-Varsity-Story-1080x1920-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "a9cf0e7018c60c7d4e7698724587863e8aefac7ad47c9501161363847c2d9e0b"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Story-1080x1920 \u00b7 30 Footer bar",
+    "file": "varsity-cream-story-1080x1920-30-footer-bar.png",
+    "width": 1080,
+    "height": 212,
+    "source": "SJB-Varsity-Story-1080x1920-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "6078f1038f2dc36c7dc43a52d1dc6931c5d22de54beb82b47fd8db78215892c0"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Story-1080x1920 \u00b7 31 Partner \u00b7 CBS Sports Network",
+    "file": "varsity-cream-story-1080x1920-31-partner-cbs-sports-network.png",
+    "width": 235,
+    "height": 62,
+    "source": "SJB-Varsity-Story-1080x1920-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "b37258703a1cf8200c3445e7b12e605eb3aba8a21cf8a407e74f59e7caf46070"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Story-1080x1920 \u00b7 32 Partner \u00b7 ticketera",
+    "file": "varsity-cream-story-1080x1920-32-partner-ticketera.png",
+    "width": 249,
+    "height": 50,
+    "source": "SJB-Varsity-Story-1080x1920-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "0801608f12a0eb8fc82ac7116c6aca14327cdd34f911d2148adc8805420f7b24"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Story-1080x1920 \u00b7 40 Frame",
+    "file": "varsity-cream-story-1080x1920-40-frame.png",
+    "width": 1080,
+    "height": 1920,
+    "source": "SJB-Varsity-Story-1080x1920-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "f02cfcb52d6f3f77fe2f400b8075ebd71d7a05c90221a61609b279485be2f541"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Tall-1080x1440 \u00b7 01 Background \u00b7 cream",
+    "file": "varsity-cream-tall-1080x1440-01-background-cream.png",
+    "width": 1080,
+    "height": 1440,
+    "source": "SJB-Varsity-Tall-1080x1440-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "559c060d8ce9f56052513ef30aaf55f8d67174a9bde3ad9160f67010d2c8538b"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Tall-1080x1440 \u00b7 02 Halftone",
+    "file": "varsity-cream-tall-1080x1440-02-halftone.png",
+    "width": 1080,
+    "height": 851,
+    "source": "SJB-Varsity-Tall-1080x1440-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "19834b19dacb3ea4d0d06f36d762fe417baa6ecc72c55bf83b41d17e8d80fb82"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Tall-1080x1440 \u00b7 03 Palm fronds",
+    "file": "varsity-cream-tall-1080x1440-03-palm-fronds.png",
+    "width": 1080,
+    "height": 1440,
+    "source": "SJB-Varsity-Tall-1080x1440-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "b16d0411e1c0f76933f1602c37eb47d863d74394b7712411782c1ac18fdfcd68"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Tall-1080x1440 \u00b7 04 Texture",
+    "file": "varsity-cream-tall-1080x1440-04-texture.png",
+    "width": 1080,
+    "height": 1440,
+    "source": "SJB-Varsity-Tall-1080x1440-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "7b97d6bdec23ea0a0e05b313063adc7c197c899a3a2d7c60fa59315803709d75"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Tall-1080x1440 \u00b7 10 Bowl logo",
+    "file": "varsity-cream-tall-1080x1440-10-bowl-logo.png",
+    "width": 515,
+    "height": 506,
+    "source": "SJB-Varsity-Tall-1080x1440-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "30271e164a363725161f4be04ff5ed04d896fd2a622886a8e059638a52519ca3"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Tall-1080x1440 \u00b7 30 Footer bar",
+    "file": "varsity-cream-tall-1080x1440-30-footer-bar.png",
+    "width": 1080,
+    "height": 212,
+    "source": "SJB-Varsity-Tall-1080x1440-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "6078f1038f2dc36c7dc43a52d1dc6931c5d22de54beb82b47fd8db78215892c0"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Tall-1080x1440 \u00b7 31 Partner \u00b7 CBS Sports Network",
+    "file": "varsity-cream-tall-1080x1440-31-partner-cbs-sports-network.png",
+    "width": 235,
+    "height": 62,
+    "source": "SJB-Varsity-Tall-1080x1440-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "b37258703a1cf8200c3445e7b12e605eb3aba8a21cf8a407e74f59e7caf46070"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Tall-1080x1440 \u00b7 32 Partner \u00b7 ticketera",
+    "file": "varsity-cream-tall-1080x1440-32-partner-ticketera.png",
+    "width": 249,
+    "height": 50,
+    "source": "SJB-Varsity-Tall-1080x1440-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "0801608f12a0eb8fc82ac7116c6aca14327cdd34f911d2148adc8805420f7b24"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Tall-1080x1440 \u00b7 40 Frame",
+    "file": "varsity-cream-tall-1080x1440-40-frame.png",
+    "width": 1080,
+    "height": 1440,
+    "source": "SJB-Varsity-Tall-1080x1440-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "c5720b496a607e92111cef2726159ff3e433982015910daeeaa1f57414e327f3"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "VS-Teams-1080x1080 \u00b7 01 Background \u00b7 cream",
+    "file": "varsity-cream-vs-teams-1080x1080-01-background-cream.png",
+    "width": 1080,
+    "height": 1080,
+    "source": "SJB-Varsity-VS-Teams-1080x1080-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "cd7729d69423bfa6923bea269740d5045c605b4669707748ce3bc7b2791b06b9"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "VS-Teams-1080x1080 \u00b7 02 Halftone",
+    "file": "varsity-cream-vs-teams-1080x1080-02-halftone.png",
+    "width": 1080,
+    "height": 640,
+    "source": "SJB-Varsity-VS-Teams-1080x1080-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "1828aa20d505ea09338a9884a93d1760b5d0fade49788320c88da8ee1bc4b626"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "VS-Teams-1080x1080 \u00b7 03 Palm fronds",
+    "file": "varsity-cream-vs-teams-1080x1080-03-palm-fronds.png",
+    "width": 1080,
+    "height": 1080,
+    "source": "SJB-Varsity-VS-Teams-1080x1080-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "474a532802b50511af8d753396bfbf3e1534eaf7b424dc588d64b2a93669ceed"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "VS-Teams-1080x1080 \u00b7 04 Texture",
+    "file": "varsity-cream-vs-teams-1080x1080-04-texture.png",
+    "width": 1080,
+    "height": 1080,
+    "source": "SJB-Varsity-VS-Teams-1080x1080-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "be76c8fc5dbbdd0aa11b2dd4cb55b50a339bb8366f7674e3c67d7d145dc936a9"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "VS-Teams-1080x1080 \u00b7 30 Footer bar",
+    "file": "varsity-cream-vs-teams-1080x1080-30-footer-bar.png",
+    "width": 1080,
+    "height": 212,
+    "source": "SJB-Varsity-VS-Teams-1080x1080-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "6078f1038f2dc36c7dc43a52d1dc6931c5d22de54beb82b47fd8db78215892c0"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "VS-Teams-1080x1080 \u00b7 31 Partner \u00b7 CBS Sports Network",
+    "file": "varsity-cream-vs-teams-1080x1080-31-partner-cbs-sports-network.png",
+    "width": 235,
+    "height": 62,
+    "source": "SJB-Varsity-VS-Teams-1080x1080-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "b5959b65a9597fca168ce1aad7230dcb9d709ae2680cdb2b82f6ad3730e7c1ca"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "VS-Teams-1080x1080 \u00b7 32 Partner \u00b7 ticketera",
+    "file": "varsity-cream-vs-teams-1080x1080-32-partner-ticketera.png",
+    "width": 249,
+    "height": 50,
+    "source": "SJB-Varsity-VS-Teams-1080x1080-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "0801608f12a0eb8fc82ac7116c6aca14327cdd34f911d2148adc8805420f7b24"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "VS-Teams-1080x1080 \u00b7 40 Frame",
+    "file": "varsity-cream-vs-teams-1080x1080-40-frame.png",
+    "width": 1080,
+    "height": 1080,
+    "source": "SJB-Varsity-VS-Teams-1080x1080-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "27800db1dfed926e0416c548f42a1b6fb03055a9e1661a477c9f4b9989009679"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Video-1920x1080 \u00b7 01 Background \u00b7 cream",
+    "file": "varsity-cream-video-1920x1080-01-background-cream.png",
+    "width": 1920,
+    "height": 1080,
+    "source": "SJB-Varsity-Video-1920x1080-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "5666aef9f0235d614f6fd84c236baf4c2346bb84f3cdceee5ab3dcba74f19028"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Video-1920x1080 \u00b7 02 Halftone",
+    "file": "varsity-cream-video-1920x1080-02-halftone.png",
+    "width": 1920,
+    "height": 778,
+    "source": "SJB-Varsity-Video-1920x1080-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "cca14be36095c6a4ee76aad70a8fd92ca073425e7ff0a69b2e83d0eddeeffcf8"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Video-1920x1080 \u00b7 03 Palm fronds",
+    "file": "varsity-cream-video-1920x1080-03-palm-fronds.png",
+    "width": 1920,
+    "height": 1080,
+    "source": "SJB-Varsity-Video-1920x1080-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "2f548538b566c16929607925e28485d59b1a551bcb7662a5bba115351794c850"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Video-1920x1080 \u00b7 04 Texture",
+    "file": "varsity-cream-video-1920x1080-04-texture.png",
+    "width": 1920,
+    "height": 1080,
+    "source": "SJB-Varsity-Video-1920x1080-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "0a55e3d1aea04b30f7f8af36b08b55e939989fe646ce9b55df2df9eaf3be5ae6"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Video-1920x1080 \u00b7 10 Bowl logo",
+    "file": "varsity-cream-video-1920x1080-10-bowl-logo.png",
+    "width": 321,
+    "height": 314,
+    "source": "SJB-Varsity-Video-1920x1080-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "c73ae7cc4c18fe09661b6889331d8e508fc1e8491c23f35ad0b75b712d9a06d7"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Video-1920x1080 \u00b7 30 Footer bar",
+    "file": "varsity-cream-video-1920x1080-30-footer-bar.png",
+    "width": 1920,
+    "height": 230,
+    "source": "SJB-Varsity-Video-1920x1080-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "0257d0c8ffe8b1a83dde11a02bd47db2261599cfceb2a0ed517d02710ac1eda7"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Video-1920x1080 \u00b7 31 Partner \u00b7 CBS Sports Network",
+    "file": "varsity-cream-video-1920x1080-31-partner-cbs-sports-network.png",
+    "width": 260,
+    "height": 69,
+    "source": "SJB-Varsity-Video-1920x1080-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "fb41411bc258c91bce0bbc1718154c0232f796952d0cf38d1ca82d17d9dcf519"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Video-1920x1080 \u00b7 32 Partner \u00b7 ticketera",
+    "file": "varsity-cream-video-1920x1080-32-partner-ticketera.png",
+    "width": 276,
+    "height": 55,
+    "source": "SJB-Varsity-Video-1920x1080-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "c94c17b58c463edf6482a2b2de8cbf8386415293b4146bf6a792051ed9bcb92e"
+  },
+  {
+    "setId": "varsity-cream",
+    "label": "Video-1920x1080 \u00b7 40 Frame",
+    "file": "varsity-cream-video-1920x1080-40-frame.png",
+    "width": 1920,
+    "height": 1080,
+    "source": "SJB-Varsity-Video-1920x1080-layered.zip",
+    "note": "Extracted supplied PSD layer; native bounds. Text/date/example layers omitted.",
+    "sha256": "fb154f0a44f7860067b07d729fe9e3ebb07ac0170dc60f29a0e5e74bcbb0b637"
+  },
+  {
+    "setId": "light",
+    "label": "Campaign background",
+    "file": "light-campaign-background.png",
+    "width": 1088,
+    "height": 1360,
+    "source": "light.pptx / ppt/media/image1.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "1e5f6a7b116b3c263072f712053811e9aef476c935c364825b052b31638137c0"
+  },
+  {
+    "setId": "light",
+    "label": "Frame overlay",
+    "file": "light-frame-overlay.png",
+    "width": 929,
+    "height": 36,
+    "source": "light.pptx / ppt/media/image2.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "666919a8ca9461755b533d31397359de63491315b04946528f260976dd496775"
+  },
+  {
+    "setId": "light",
+    "label": "Bowl shield",
+    "file": "light-bowl-shield.png",
+    "width": 1000,
+    "height": 1000,
+    "source": "light.pptx / ppt/media/image3.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "64309c4de35409bc8a384d4311960d83820bec9c1b071ba8e20cfa5c3a02b589"
+  },
+  {
+    "setId": "set2",
+    "label": "Campaign background",
+    "file": "set2-campaign-background.png",
+    "width": 1080,
+    "height": 1350,
+    "source": "set2.pptx / ppt/media/image1.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "f07f64d285812b2c0e8b0e14912b23533453f2b0d9c3909b27ca69c78e316f63"
+  },
+  {
+    "setId": "set2",
+    "label": "Bowl shield",
+    "file": "set2-bowl-shield.png",
+    "width": 1000,
+    "height": 1000,
+    "source": "set2.pptx / ppt/media/image2.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "7272b39c40ed5b86ca79d0984e1ef20428259b1f0d2674867bd75b633e426c7c"
+  },
+  {
+    "setId": "set3",
+    "label": "Campaign background",
+    "file": "set3-campaign-background.png",
+    "width": 1122,
+    "height": 1402,
+    "source": "set3.pptx / ppt/media/image1.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "bda14521b4bb74f8978847ae568eea50f5ab740eb5616d1871f42efd0d11c18a"
+  },
+  {
+    "setId": "set3",
+    "label": "Player silhouette",
+    "file": "set3-player-silhouette.png",
+    "width": 519,
+    "height": 1192,
+    "source": "set3.pptx / ppt/media/image2.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "38b3f1fd76bdd1fb8fcb692974bd3bc3abd3c88d03a80084e9ef1a92cf61eca2"
+  },
+  {
+    "setId": "set3",
+    "label": "Bowl shield",
+    "file": "set3-bowl-shield.png",
+    "width": 1000,
+    "height": 1000,
+    "source": "set3.pptx / ppt/media/image3.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "7272b39c40ed5b86ca79d0984e1ef20428259b1f0d2674867bd75b633e426c7c"
+  },
+  {
+    "setId": "set3",
+    "label": "Palm left",
+    "file": "set3-palm-left.png",
+    "width": 177,
+    "height": 817,
+    "source": "set3.pptx / ppt/media/image5.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "3979d607b08d84a47bf48703fdc4ca877d9373bef1e191009f77ca1b8f011a77"
+  },
+  {
+    "setId": "set3",
+    "label": "Palm right",
+    "file": "set3-palm-right.png",
+    "width": 138,
+    "height": 579,
+    "source": "set3.pptx / ppt/media/image6.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "b63eb5ecf4555d39b5ebc6b217187ab551a44934b12bf27534f55c55e4259285"
+  },
+  {
+    "setId": "set4",
+    "label": "Campaign background",
+    "file": "set4-campaign-background.png",
+    "width": 1080,
+    "height": 1350,
+    "source": "set4.pptx / ppt/media/image1.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "3175454e29f135081a5ef9894d0f78ac683e9a4886d4c8a2a97b30f8b739ceab"
+  },
+  {
+    "setId": "set4",
+    "label": "Bowl shield",
+    "file": "set4-bowl-shield.png",
+    "width": 1000,
+    "height": 1000,
+    "source": "set4.pptx / ppt/media/image2.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "7272b39c40ed5b86ca79d0984e1ef20428259b1f0d2674867bd75b633e426c7c"
+  },
+  {
+    "setId": "varsity-white",
+    "label": "White background",
+    "file": "varsity-white-white-background.png",
+    "width": 1728,
+    "height": 1728,
+    "source": "varsity-white.pptx / ppt/media/image1.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "cfe6aa9b18f1cc5884e070c769e918c6612258398de031d426539b7ad08e89d1"
+  },
+  {
+    "setId": "varsity-white",
+    "label": "Sky gradient",
+    "file": "varsity-white-sky-gradient.png",
+    "width": 1500,
+    "height": 449,
+    "source": "varsity-white.pptx / ppt/media/image2.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "e0b1d91db5637fc4e7ec13e0fc0b949e67ae94d7f9d2731225f3f58958d67788"
+  },
+  {
+    "setId": "varsity-white",
+    "label": "Palm fronds",
+    "file": "varsity-white-palm-fronds.png",
+    "width": 1500,
+    "height": 500,
+    "source": "varsity-white.pptx / ppt/media/image3.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "3d45696136acf2f5bd09f1788dae175af32046334654a41436c868dbfeb75b51"
+  },
+  {
+    "setId": "varsity-white",
+    "label": "Bowl shield",
+    "file": "varsity-white-bowl-shield.png",
+    "width": 482,
+    "height": 473,
+    "source": "varsity-white.pptx / ppt/media/image4.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "e7c19d23c1f376c86d4d3348cdb4af591a953cb1085ecf5f01bcb14f6a81cd59"
+  },
+  {
+    "setId": "varsity-white",
+    "label": "CBS Sports Network",
+    "file": "varsity-white-cbs-sports-network.png",
+    "width": 213,
+    "height": 57,
+    "source": "varsity-white.pptx / ppt/media/image5.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "5c9b8ebf03232a0b66d48323a8bfc23d9be7f56eec9b86bd766278ee0b37e1d9"
+  },
+  {
+    "setId": "varsity-white",
+    "label": "Ticketera",
+    "file": "varsity-white-ticketera.png",
+    "width": 207,
+    "height": 44,
+    "source": "varsity-white.pptx / ppt/media/image6.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "5093c7e966384992f3f30123142fcfe8782048d375e48b670426e01399118162"
+  },
+  {
+    "setId": "varsity-white",
+    "label": "Website artwork",
+    "file": "varsity-white-website-artwork.png",
+    "width": 563,
+    "height": 24,
+    "source": "varsity-white.pptx / ppt/media/image7.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "6eac4bddf9db98e6af1d725b50873e001e604eb6b5f9ccb2505623ee817d8c40"
+  },
+  {
+    "setId": "varsity-white",
+    "label": "White frame",
+    "file": "varsity-white-white-frame.png",
+    "width": 1800,
+    "height": 600,
+    "source": "varsity-white.pptx / ppt/media/image8.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "d59a08435a0bd9837bdd6c475e6f12543a64e4e48d5e46f79d7258225fb68e2e"
+  },
+  {
+    "setId": "email",
+    "label": "Night stadium",
+    "file": "email-night-stadium.png",
+    "width": 1088,
+    "height": 1088,
+    "source": "email.pptx / ppt/media/image1.jpeg",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "c08cf549ca6305fdf7f5a19cfe060506ab5294a9f36d526bc44f99adb2a46ed4"
+  },
+  {
+    "setId": "email",
+    "label": "Navy glow",
+    "file": "email-navy-glow.png",
+    "width": 1200,
+    "height": 840,
+    "source": "email.pptx / ppt/media/image3.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "d1c04a66f2532f1d2d11aabd1eaeb50ed3e81184e3ca7c299047617c35299a4b"
+  },
+  {
+    "setId": "email",
+    "label": "Blue glow",
+    "file": "email-blue-glow.png",
+    "width": 1200,
+    "height": 1200,
+    "source": "email.pptx / ppt/media/image4.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "cc3b9c05e6172e15fc85610c8307b13b64b4a61be7bd74e2ee242bdc942c2b65"
+  },
+  {
+    "setId": "email",
+    "label": "Chamber partner mark",
+    "file": "email-chamber-partner-mark.png",
+    "width": 180,
+    "height": 49,
+    "source": "email.pptx / ppt/media/image7.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "cb678733659826a688d58a42e0ad8e7965a4eae35b671af7465b89d04cbd31a6"
+  },
+  {
+    "setId": "email",
+    "label": "Ribbon",
+    "file": "email-ribbon.png",
+    "width": 1920,
+    "height": 320,
+    "source": "email.pptx / ppt/media/image8.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "32ae0da6e29e6251ab7b1645201692e530def2129a43eadbd66b73914f824a02"
+  },
+  {
+    "setId": "email",
+    "label": "Gold smoke",
+    "file": "email-gold-smoke.png",
+    "width": 1644,
+    "height": 934,
+    "source": "email.pptx / ppt/media/image10.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "04a94d85ed582de52c87449680e0f2b5f2d568bc58523d00c41cc597f94da828"
+  },
+  {
+    "setId": "email",
+    "label": "CBS Sports Network",
+    "file": "email-cbs-sports-network.png",
+    "width": 360,
+    "height": 360,
+    "source": "email.pptx / ppt/media/image11.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "87ac401330b04c535c991d80271cfe41f379ce172f80a3a671c4c89f08627cfa"
+  },
+  {
+    "setId": "email",
+    "label": "Ticketera",
+    "file": "email-ticketera.png",
+    "width": 1000,
+    "height": 258,
+    "source": "email.pptx / ppt/media/image12.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "f3966a3f996bbe8106b67367eef016d32cff9aabac9b2302d356af239f4c7337"
+  },
+  {
+    "setId": "email",
+    "label": "Bowl wordmark",
+    "file": "email-bowl-wordmark.png",
+    "width": 1254,
+    "height": 489,
+    "source": "email.pptx / ppt/media/image14.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "60a3f00528bfac4eafe6807daadbb8b2ff61f58ba087ed1b16923029ad572e17"
+  },
+  {
+    "setId": "email",
+    "label": "Bowl shield",
+    "file": "email-bowl-shield.png",
+    "width": 1254,
+    "height": 1254,
+    "source": "email.pptx / ppt/media/image16.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "5fcf7c550e5d0699e22d96cf09057de14163e766aff612d1ae298585f54a0674"
+  },
+  {
+    "setId": "email",
+    "label": "Ribbon alternate",
+    "file": "email-ribbon-alternate.png",
+    "width": 1920,
+    "height": 160,
+    "source": "email.pptx / ppt/media/image19.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "0b6c95d03d558fc022360d618f9de6b503e755f039cc72f9872c3117097370b3"
+  },
+  {
+    "setId": "email",
+    "label": "Smoke texture",
+    "file": "email-smoke-texture.png",
+    "width": 1644,
+    "height": 934,
+    "source": "email.pptx / ppt/media/image22.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "c2b3db6e43e0634271137ce81874b5be5c6f40916ed20b17d368f4493cbf7bae"
+  },
+  {
+    "setId": "email",
+    "label": "Smoke texture alternate",
+    "file": "email-smoke-texture-alternate.png",
+    "width": 1042,
+    "height": 675,
+    "source": "email.pptx / ppt/media/image27.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "2f1c3bb85aa267f1eadc5391590d2ebe332e07431ad6ca2286614fb9d49a42ba"
+  },
+  {
+    "setId": "email",
+    "label": "Football background",
+    "file": "email-football-background.png",
+    "width": 1584,
+    "height": 1114,
+    "source": "email.pptx / ppt/media/image28.jpeg",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "f728fd911f31867b4fa02d7ef01124da0b1a0ec8f27f64035e09a064e77aabd1"
+  },
+  {
+    "setId": "feed",
+    "label": "Stadium ground",
+    "file": "feed-stadium-ground.png",
+    "width": 1800,
+    "height": 2400,
+    "source": "feed.pptx / ppt/media/image1.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "06c92f59e5643795e3be9b077f372ac83cf1d502dd5c5a567a1320c235a139f3"
+  },
+  {
+    "setId": "feed",
+    "label": "Goalposts",
+    "file": "feed-goalposts.png",
+    "width": 1774,
+    "height": 887,
+    "source": "feed.pptx / ppt/media/image2.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "6d4cddf7bc0b78870e54387012c7b75748c6ce57e0cd6db6cbb74cc449e9a954"
+  },
+  {
+    "setId": "feed",
+    "label": "Dark shadow",
+    "file": "feed-dark-shadow.png",
+    "width": 1491,
+    "height": 1497,
+    "source": "feed.pptx / ppt/media/image3.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "94b2fa8e10d1cb94914519c022edbcd538d5925a5a700fd025f672c8f9b19d0a"
+  },
+  {
+    "setId": "feed",
+    "label": "Bowl shield",
+    "file": "feed-bowl-shield.png",
+    "width": 1254,
+    "height": 1254,
+    "source": "feed.pptx / ppt/media/image6.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "5fcf7c550e5d0699e22d96cf09057de14163e766aff612d1ae298585f54a0674"
+  },
+  {
+    "setId": "feed",
+    "label": "Ribbon",
+    "file": "feed-ribbon.png",
+    "width": 480,
+    "height": 480,
+    "source": "feed.pptx / ppt/media/image10.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "1ad1b817d37c490445b8c8b25fe03c498269c80629c8aaa0f0e41347653cd674"
+  },
+  {
+    "setId": "feed",
+    "label": "CBS Sports Network",
+    "file": "feed-cbs-sports-network.png",
+    "width": 1920,
+    "height": 320,
+    "source": "feed.pptx / ppt/media/image11.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "32ae0da6e29e6251ab7b1645201692e530def2129a43eadbd66b73914f824a02"
+  },
+  {
+    "setId": "feed",
+    "label": "Dark glow",
+    "file": "feed-dark-glow.png",
+    "width": 2000,
+    "height": 1400,
+    "source": "feed.pptx / ppt/media/image18.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "bbd3c12b4f05ad7de3cadb22f20ffd26c5615d74fcc2d7a8ce95dddba132fda5"
+  },
+  {
+    "setId": "feed",
+    "label": "Gold smoke",
+    "file": "feed-gold-smoke.png",
+    "width": 2466,
+    "height": 1401,
+    "source": "feed.pptx / ppt/media/image19.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "c1337d8050e3c458ea137316fbf14cbcba3bc7364b7369fa2baca2cf75b1c630"
+  },
+  {
+    "setId": "feed",
+    "label": "Ribbon alternate",
+    "file": "feed-ribbon-alternate.png",
+    "width": 1920,
+    "height": 160,
+    "source": "feed.pptx / ppt/media/image20.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "e0313c24ae3dddf8a18a2182a599b069df87cf842de129bc1ed4c7d74f4f494e"
+  },
+  {
+    "setId": "feed",
+    "label": "CBS alternate",
+    "file": "feed-cbs-alternate.png",
+    "width": 1000,
+    "height": 258,
+    "source": "feed.pptx / ppt/media/image22.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "f3966a3f996bbe8106b67367eef016d32cff9aabac9b2302d356af239f4c7337"
+  },
+  {
+    "setId": "feed",
+    "label": "Light stadium ground",
+    "file": "feed-light-stadium-ground.png",
+    "width": 1088,
+    "height": 1088,
+    "source": "feed.pptx / ppt/media/image24.jpeg",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "c08cf549ca6305fdf7f5a19cfe060506ab5294a9f36d526bc44f99adb2a46ed4"
+  },
+  {
+    "setId": "feed",
+    "label": "Navy glow",
+    "file": "feed-navy-glow.png",
+    "width": 2000,
+    "height": 1400,
+    "source": "feed.pptx / ppt/media/image25.png",
+    "note": "Canva embedded image; fused details remain fused. Not a vector redraw.",
+    "sha256": "1f049c1045942debff033516cc7e46f46e32a1d46e574abed59aa20ed9bb97be"
+  }
+]

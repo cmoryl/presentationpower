@@ -7,6 +7,7 @@ export const SJB_SOCIAL_SECTIONS = [
   { id: "new-ads", label: "New social ads" },
   { id: "calendar", label: "Calendar campaigns" },
   { id: "gift-certificates", label: "Gift certificates" },
+  { id: "development-imagery", label: "Development imagery" },
 ] as const;
 
 /** Numbered section wrapper. Varsity keeps its own section id, so its wrapper takes none. */

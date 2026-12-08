@@ -1,3 +1,7 @@
+## Bowl social development imagery
+- [x] Add ten separate social/banner imagery areas with individual originals and full-set downloads; extract 134 source pieces, preserve saved artwork and exclude restricted sources.
+- [x] Label fused artwork and incomplete banner-specific coverage explicitly; full matchup reveal source and restricted gift/artist/stock imagery are not included in public packs.
+- [x] App/share desktop and phone checked: real Set 2 image and ZIP downloads succeed, no horizontal overflow; focused tests and automatic build pass.
 ## Tailgate banner · white table-wrap style
 - [x] Restyle the top Tailgate / Portón banner using the supplied white table-wrap visual language; retain the original Illustrator file separately and verify the new preview and vector download.
 - [ ] Signed-in Production page visual check blocked by test sign-in HTTP 500; vendor finishing and designer print approval remain unconfirmed.

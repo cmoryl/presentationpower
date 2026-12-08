@@ -1,0 +1,34 @@
+/** Source-labelled imagery snapshots; existing campaign registries remain authoritative. */
+import records from './sjb-development-imagery.json';
+import { SJB_SOCIAL_STUDIO_COLLECTIONS } from './sjb-social-studio';
+import { SJB_SOCIAL_FRAMES } from './sjb-social-frames';
+import { SJB_EVENT } from './san-juan-bowl';
+
+const pointers = import.meta.glob<{ url: string }>('../assets/sjb-development-imagery/*.asset.json', { eager: true, import: 'default' });
+const assetUrl = (file: string) => pointers[`../assets/sjb-development-imagery/${file}.asset.json`]?.url ?? '';
+
+export interface SjbDevelopmentImage {
+  label: string; file: string; url: string; preview: string;
+  width: number | null; height: number | null; source: string; note: string;
+}
+export interface SjbDevelopmentSet {
+  id: string; title: string; note: string; images: SjbDevelopmentImage[]; zip: string;
+}
+function extracted(id: string, title: string, note: string): SjbDevelopmentSet {
+  return { id, title, note, zip: assetUrl(`${id}-imagery.zip`), images: records.filter(r => r.setId === id).map(r => ({
+    ...r, url: assetUrl(r.file), preview: assetUrl(r.file.replace('.png', '-preview.png')),
+  })) };
+}
+const sharedNote = 'Extracted Canva master imagery. Fused artwork remains one image; additional banner-specific layers are not certified complete. Obsolete conference marks excluded.';
+export const SJB_DEVELOPMENT_SETS: readonly SjbDevelopmentSet[] = [
+  extracted('varsity-cream', 'Varsity Print · Cream', '88 image layers from all ten supplied PSD formats. Backgrounds, halftone, palms, texture, logo, footer, partners and frames; example text/date layers omitted.'),
+  extracted('varsity-white', 'Varsity Print · White', 'Eight embedded images from the White Canva master; other formats retain their original Canva sources. Not ten newly extracted White PSDs.'),
+  ...SJB_SOCIAL_STUDIO_COLLECTIONS.map(c => extracted(c.id, c.name, sharedNote)),
+  extracted('feed', 'New social ads · Feed options', 'Active source pages 1, 7, 8 and 9 only. Retired announcement pages, old team/conference marks and restricted standalone stock originals excluded.'),
+  extracted('email', 'Email banners · Current set', 'Reusable images from the twelve-page Canva email master. Restricted standalone stock photos and obsolete conference marks excluded; backgrounds may retain fused details.'),
+  { id: 'frames', title: 'Frame overlays', note: 'Chris’s unchanged transparent-centre PNGs, at native and doubled resolution.', zip: '', images: SJB_SOCIAL_FRAMES.flatMap(f => [
+    { label: f.name, file: f.file, url: f.url, preview: f.url, width: f.width, height: f.height, source: 'Chris · supplied PNG', note: 'Transparent frame overlay' },
+    { label: `${f.name} · @2x`, file: f.file2x, url: f.url2x, preview: f.url2x, width: f.width * 2, height: f.height * 2, source: 'Chris · supplied PNG', note: 'Supplied @2x export' },
+  ]) },
+  { id: 'matchup', title: `Team reveal · ${SJB_EVENT.home.name} vs. ${SJB_EVENT.away.name}`, note: 'Current supplied team marks only, home left. No separate full-reveal imagery source has been supplied; school approval is not implied.', zip: '', images: [SJB_EVENT.home, SJB_EVENT.away].map(team => ({ label: team.name, file: team.logo.filename, url: team.logo.url, preview: team.logo.url, width: null, height: null, source: 'Chris · supplied team logo', note: 'Use supplied pixels unchanged; observe school brand restrictions.' })) },
+];
