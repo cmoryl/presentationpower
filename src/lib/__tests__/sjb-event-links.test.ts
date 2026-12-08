@@ -35,6 +35,11 @@ describe("Bowl event isolation", () => {
     expect(sjbEventAreas(false).flatMap((area) => area.tools).filter((tool) => tool.link.to === "/events/san-juan-bowl/production")).toEqual([]);
     expect(sjbEventAreas(true).flatMap((area) => area.tools).filter((tool) => tool.link.to === "/events/san-juan-bowl/production").length).toBe(23);
   });
+  it("links the master assets gallery from the event home areas for everyone", () => {
+    expect(sjbEventAreas(true).find((area) => area.id === "brand")?.tools.map((t) => t.link.to)).toContain("/events/san-juan-bowl/assets");
+    expect(sjbEventAreas(false).find((area) => area.id === "brand")?.tools.map((t) => t.link.to)).toContain("/events/san-juan-bowl/assets");
+    expect(sjbEventAreas(false).find((area) => area.id === "share")?.tools.map((t) => t.link.to)).toContain("/share/san-juan-bowl/assets");
+  });
   it("provides direct internal destinations for all Creator Zone and next-year reference subareas", () => {
     expect(sjbEventAreas(true).find((area) => area.id === "creator-references")?.tools.map((tool) => tool.link.hash)).toEqual(["creator-zone-references", "creator-zone", "creator-zone-demos", "creator-zone-kits", "bus-wrap-references"]);
     expect(sjbEventAreas(false).some((area) => area.id === "creator-references")).toBe(false);

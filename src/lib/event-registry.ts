@@ -515,6 +515,7 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
       { label: "Single-colour logos", detail: "Navy, black and white versions.", link: { to: "/events/san-juan-bowl/brand-kit/single-colour" } },
       // Lettering spec is withheld (SJB_LETTERING_SPEC_VISIBLE); re-add its entry when it is re-enabled.
       { label: "Designer live files", detail: "Layered PSD, Illustrator, SVG and live Canva sources for authorised designers.", signedInOnly: true, link: { to: "/events/san-juan-bowl/brand-kit", hash: "bowl-designer-live-files" } },
+      { label: "Master assets", detail: "Artwork gallery of every extracted piece — Illustrator vectors and social imagery — with individual, collection and selected-file ZIP downloads.", link: { to: "/events/san-juan-bowl/assets" } },
     ],
   },
   {
@@ -600,6 +601,7 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
       { label: "Designer source downloads", detail: "Curated layered and original files for outside designers; Canva edit links stay private.", link: { to: "/share/san-juan-bowl", hash: "bowl-designer-live-files" } },
       { label: "Public social posts", detail: "Social posts anyone can download.", link: { to: "/share/san-juan-bowl/social" } },
       { label: "Public billboards", detail: "Billboard examples for the team.", link: { to: "/share/san-juan-bowl/billboards" } },
+      { label: "Public master assets", detail: "Artwork gallery anyone can browse and download — individual files, whole collections or a selected-files ZIP.", link: { to: "/share/san-juan-bowl/assets" } },
     ],
   },
 ];

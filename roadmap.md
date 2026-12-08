@@ -1,3 +1,6 @@
+## Bowl master assets link on the event page
+- [x] Add the master-assets gallery to the Bowl Event areas (Brand & logos) and the public Share group so it is reachable from the event home, not only the share tab strip; one test covers both.
+
 ## Visual public asset browser
 - [x] Replace the long download listing with thirteen visual collection cards, search, file filters, enlarged previews and retained individual/set/selected ZIP downloads.
 - [x] Public desktop/phone collection switching, artwork preview, search reset and real selected ZIP verified; no overflow or page errors after hydration. Twelve focused tests pass.
