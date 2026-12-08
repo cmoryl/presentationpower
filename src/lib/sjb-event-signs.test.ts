@@ -76,9 +76,9 @@ describe("Chris's football wayfinding signs", () => {
   it("uses the December 8 updated live files for all three colours", async () => {
     const { SJB_FOOTBALL_WAYFINDING } = await import("./sjb-event-signs");
     expect(SJB_FOOTBALL_WAYFINDING.map((w) => w.file)).toEqual([
-      "football-wayfinding-sky-updated-20261208-v2",
-      "football-wayfinding-dark-updated-20261208-v2",
-      "football-wayfinding-gold-updated-20261208-v2",
+      "football-wayfinding-sky-updated-20261208-v3",
+      "football-wayfinding-dark-updated-20261208-v3",
+      "football-wayfinding-gold-updated-20261208-v3",
     ]);
     for (const w of SJB_FOOTBALL_WAYFINDING) {
       expect(w.pdf).not.toBe("");

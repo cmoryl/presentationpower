@@ -48,13 +48,13 @@ export type SjbSignGround = "dark" | "light" | "flag";
 /** Slugs where Chris's own supplied file replaces every generated look (2026-12-07). */
 const SUPPLIED_SIGNS = new Set(["table-wrap-main-front", "table-wrap-side-cube"]);
 
-/** Chris's latest live football wayfinding files (2026-12-08): lblue-2.pdf, navy-2.pdf and yellow-2.pdf, unchanged. Earlier supplied copies stay archived. */
+/** Chris's latest live football wayfinding files (2026-12-08): lblue-3.pdf, navy-3.pdf and yellow-3.pdf, unchanged. Earlier supplied copies stay archived. */
 export const SJB_FOOTBALL_WAYFINDING = [
   { colour: "sky", title: "Football wayfinding sign · Sky blue" },
   { colour: "dark", title: "Football wayfinding sign · Navy" },
   { colour: "gold", title: "Football wayfinding sign · Gold" },
 ].map((w) => {
-  const file = `football-wayfinding-${w.colour}-updated-20261208-v2`;
+  const file = `football-wayfinding-${w.colour}-updated-20261208-v3`;
   return { ...w, file, wIn: 36, hIn: 48, png: url(file, "png"), pdf: url(file, "pdf") };
 });
 
