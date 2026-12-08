@@ -10,6 +10,7 @@ import { SJB_MYKE_TOWERS_BILLBOARDS, SJB_MYKE_TOWERS_IMAGE } from "./sjb-myke-to
 import { SJB_TEAM_LOGO_DOWNLOADS, SJB_TEAM_LOGO_LIBRARY, SJB_TEAM_UNIVERSITY_GUIDE } from "./sjb-team-logo-sources";
 import { SJB_TAILGATE_WHITE_BANNER } from "./sjb-event-signs";
 import { SJB_HOTEL_ELEVATORS } from "./sjb-hotel-elevators";
+import elevatorTwoDoorsPack from "@/assets/sjb-hotel-elevators/sonesta-hotel-elevators-two-doors-v2.zip.asset.json";
 import { SJB_MATCHUP_SHIRT_EXAMPLES, SJB_SHIRT_REFRESH_DATE } from "./sjb-shirt-refresh";
 import vintageShirtComp from "@/assets/sjb-shirt-vintage/supplied-vintage.png.asset.json";
 import { SJB_VARSITY_ANIM_NOTE, SJB_VARSITY_CANVA_MASTER_WHITE, SJB_VARSITY_CANVA_MASTER_WHITE_ES, SJB_VARSITY_CANVA_MASTER, SJB_VARSITY_TEMPLATES } from "./sjb-social-varsity";
@@ -44,12 +45,12 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
   {
     id: "hotel-elevators", name: "Sonesta · Hotel elevators", tier: 2, status: "in progress", updated: "2026-12-08",
     liveFile: { label: "Element-made bilingual welcome reviews · Three separate full-size vector PDF/SVG files; no supplied hotel master or Canva file." },
-    links: SJB_HOTEL_ELEVATORS.flatMap((panel) => [
+    links: [{ label: "Two-door Illustrator-compatible files · ZIP", url: elevatorTwoDoorsPack.url }, ...SJB_HOTEL_ELEVATORS.flatMap((panel) => [
       { label: `${panel.label} · Live SVG with guides`, url: panel.guides.svg },
       { label: `${panel.label} · Live PDF with guides`, url: panel.guides.pdf },
-    ]),
+    ])],
     specs: [...SJB_HOTEL_ELEVATORS.map((panel) => `${panel.label}: ${panel.sizeLabel} · user-supplied panel measurement.`), "Each review PDF/SVG is 1:1 at its own panel size, with outlined lettering and the unchanged approved white-outline shield. Guided PNGs are 1000 px-wide viewing previews, not print-resolution masters.", "Chris confirmed vertical centre divisions for all three doors and a 1½-inch review inset. Guided SVGs separate ARTWORK and REVIEW-GUIDES groups; clean originals remain available."],
-    direction: ["Current Tailgate signage ground, Bowl condensed italic headings and WELCOME / BIENVENIDOS. Coordinated artwork reflows for each exact panel size; the supplied badge remains proportional and unchanged.", "Sonesta identified by Chris on December 8. No hotel logo, address or dates invented. Guide overlays expose existing artwork crossing the confirmed door seam without redesigning it."],
+    direction: ["Current Tailgate signage ground, Bowl condensed italic headings and WELCOME / BIENVENIDOS. Coordinated artwork reflows for each exact panel size; the supplied badge remains proportional and unchanged.", "Sonesta identified by Chris on December 8. No hotel logo, address or dates invented. Guide overlays expose existing artwork crossing the confirmed door seam without redesigning it.", "December 8 two-door handoff ZIP: one PDF-compatible .ai per elevator, with left/right vector pages at exact half-panel widths and review guides retained. Grouped full-panel SVG sources, joined previews and an unexecuted Illustrator native-save helper are included. These are not native Illustrator-saved files; opening, page import and layer retention in Illustrator remain unverified. Live artwork is unchanged."],
     open: ["Chris's design sign-off and Sonesta/vendor installation approval remain pending; these are review artwork, not issued production masters.", "Confirm whether supplied measurements describe finished full panels or individual door leaves; obtain seams, door gaps, safe areas, bleed, substrate and finishing before production."],
   },
   {

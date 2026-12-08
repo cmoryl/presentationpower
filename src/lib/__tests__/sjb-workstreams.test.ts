@@ -9,8 +9,9 @@ import { SJB_HOTEL_ELEVATORS } from "../sjb-hotel-elevators";
 describe("Bowl design-session governance", () => {
   it("links each elevator's current guided SVG and PDF from the production register", () => {
     const links = SJB_WORKSTREAMS.find((w) => w.id === "hotel-elevators")?.links;
-    expect(links).toHaveLength(6);
-    expect(links?.map((link) => link.url)).toEqual(
+    expect(links).toHaveLength(7);
+    expect(links?.[0]?.url).toMatch(/\/sonesta-hotel-elevators-two-doors-v2\.zip$/);
+    expect(links?.slice(1).map((link) => link.url)).toEqual(
       SJB_HOTEL_ELEVATORS.flatMap((panel) => [panel.guides.svg, panel.guides.pdf]),
     );
     for (const link of links ?? []) expect(link.url).toMatch(/^\/__l5e\/assets-v1\//);
