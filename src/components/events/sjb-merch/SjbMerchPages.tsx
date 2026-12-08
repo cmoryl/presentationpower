@@ -7,6 +7,9 @@ import { SJB_ATTENDEE_BADGE_FILES, SJB_CREDENTIAL_BADGES, SJB_CREDENTIAL_CANVA_U
 import { SjbShirtPhotos } from "./SjbShirtPhotos";
 import { SjbLanyards } from "@/components/events/SjbLanyards";
 import { SJB_BADGE_SIZE } from "@/lib/sjb-merch-comps";
+import { SJB_APPROVED_SHIRT } from "@/lib/sjb-approved-shirt";
+import { useSjbIsAdmin } from "@/components/events/SjbPrivateAssets";
+import { PlanZoomFrame } from "@/components/events/PlanZoomFrame";
 
 function CompNote() {
   return <p className="mt-2 max-w-3xl text-sm text-muted-foreground">These are <strong>comps</strong> — design directions to choose finals from, not print-ready files. Names are samples; every date, venue and matchup comes from the announced event facts.</p>;
@@ -61,7 +64,14 @@ function SjbBadgesAdminPage() {
 }
 
 export function SjbShirtsPage() {
-  return <RequireAdmin><SjbShirtsAdminPage /></RequireAdmin>;
+  const isAdmin = useSjbIsAdmin();
+  return <main className="mx-auto max-w-6xl px-6 py-10">
+    <h1 className="text-3xl font-semibold text-foreground">San Juan Bowl · Approved matchup T-shirt</h1>
+    <p className="mt-3 max-w-3xl text-sm text-muted-foreground">{SJB_APPROVED_SHIRT.note}</p>
+    <div className="mt-6 max-w-3xl"><PlanZoomFrame label="Approved matchup T-shirt"><img src={SJB_APPROVED_SHIRT.preview} alt="Approved San Juan Bowl matchup T-shirt artwork" className="h-auto w-full" /></PlanZoomFrame></div>
+    <Button asChild className="mt-5"><a href={SJB_APPROVED_SHIRT.original} download={SJB_APPROVED_SHIRT.filename}><Download aria-hidden />Original Illustrator file</a></Button>
+    {isAdmin && <details className="mt-12 border-t border-border pt-5"><summary className="cursor-pointer font-semibold">Earlier shirt comps · Admin only</summary><SjbShirtsAdminPage /></details>}
+  </main>;
 }
 
 function SjbShirtsAdminPage() {

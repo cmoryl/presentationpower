@@ -17,6 +17,7 @@ import lettering from '@/assets/sjb/curved-lettering.ai.asset.json';
 import { cleanSjbSocialImage } from './sjb-clean-social-image';
 import { hasAiLabel } from './strip-image-metadata';
 import { SJB_TEAM_LOGO_DOWNLOADS } from './sjb-team-logo-sources';
+import { SJB_APPROVED_SHIRT } from './sjb-approved-shirt';
 
 export interface SjbSelectableAsset {
   id: string;
@@ -176,6 +177,7 @@ const TEAM_LOGO_SOURCE_ASSETS: readonly SjbSelectableAsset[] = SJB_TEAM_LOGO_DOW
 
 /** Everything except availability-dependent Set 5 artwork. */
 export const SJB_SELECTABLE_CORE_ASSETS: readonly SjbSelectableAsset[] = [
+  { id: 'approved-matchup-tee', label: SJB_APPROVED_SHIRT.title, file: SJB_APPROVED_SHIRT.filename, url: SJB_APPROVED_SHIRT.original, preview: SJB_APPROVED_SHIRT.preview, group: 'Approved-apparel', source: 'Chris · approved supplied Illustrator original', note: SJB_APPROVED_SHIRT.note },
   ...TEAM_LOGO_SOURCE_ASSETS,
   ...SJB_SELECTABLE_ORIGINALS,
   ...GIFT_SOURCE_ASSETS,

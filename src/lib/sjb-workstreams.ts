@@ -10,6 +10,7 @@ import { SJB_MYKE_TOWERS_BILLBOARDS, SJB_MYKE_TOWERS_IMAGE } from "./sjb-myke-to
 import { SJB_TEAM_LOGO_DOWNLOADS, SJB_TEAM_LOGO_LIBRARY, SJB_TEAM_UNIVERSITY_GUIDE } from "./sjb-team-logo-sources";
 import { SJB_TAILGATE_WHITE_BANNER } from "./sjb-event-signs";
 import { SJB_HOTEL_ELEVATORS } from "./sjb-hotel-elevators";
+import { SJB_APPROVED_SHIRT } from "./sjb-approved-shirt";
 import elevatorTwoDoorsPack from "@/assets/sjb-hotel-elevators/sonesta-hotel-elevators-two-doors-v2.zip.asset.json";
 import { SJB_VARSITY_ANIM_NOTE, SJB_VARSITY_CANVA_MASTER_WHITE, SJB_VARSITY_CANVA_MASTER_WHITE_ES, SJB_VARSITY_CANVA_MASTER, SJB_VARSITY_TEMPLATES } from "./sjb-social-varsity";
 import giftPrintEn from "@/assets/sjb-gift-certificate/SJB-Gift-Certificate-EN-Print-2up.pdf.asset.json";
@@ -71,13 +72,13 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     open: ["Printer handoff is not certified press-ready: confirm quantities, stock, finishing, duplex registration, colour and bleed. Canva TrimBox/BleedBox extend about 0.11 in beyond MediaBox; printer must resolve before release. No crop marks, extra bleed, CMYK conversion or PDF/X certification added.", "Creator/Influencer pass name and band colour (#0A9396) remain proposed; the I zone and Social-only highlight follow Chris's December 7 direction.", `The credential proposal's navy/yellow/cyan (#0C0F22 / #FFD500 / #00ADE8) differ slightly from the brand master (${masterColours}) — align to master.`],
   },
   {
-    id: "matchup-tee", name: "Matchup tee", tier: 3, status: "in progress", updated: "2026-12-08",
-    adminOnly: true,
-    liveFile: { label: "SJB-Matchup-Tee-LIVE_monday-Logo-Drop.ai · Current designer file supplied December 8", url: "private:sjb-comps/sjb-shirt-audit/SJB-Matchup-Tee-LIVE_monday-Logo-Drop.ai" },
-    previews: [{ label: "Current matchup T-shirt artwork · Supplied Illustrator file", url: "private:sjb-comps/sjb-shirt-audit/matchup-tee-live-20261208.png" }],
+    id: "matchup-tee", name: "Matchup tee", tier: 3, status: "live", updated: SJB_APPROVED_SHIRT.approved,
+    liveFile: { label: "Approved matchup T-shirt · Original Illustrator file", url: SJB_APPROVED_SHIRT.original },
+    previews: [{ label: "Approved matchup T-shirt artwork · Supplied Illustrator file", url: SJB_APPROVED_SHIRT.preview }],
+    links: [{ label: "Approved T-shirt · Public event page", url: "/events/san-juan-bowl/tshirts" }],
     specs: ["Supplied Illustrator 29.8 original, unchanged; one PDF-compatible artboard, 12 × 10.8 in. Preview rendered from that artboard, not a new design or garment mockup."],
-    direction: ["Chris identified this upload as the current matchup T-shirt design on December 8. It replaces the earlier production baseline; previous review comps are not current production artwork. Preserve the supplied file unchanged."],
-    open: [`The supplied artwork places ${SJB_EVENT.away.name} left and ${SJB_EVENT.home.name} right. The standing home-left rule requires the reverse; designer confirmation or a revised live file is needed, not an automatic edit.`, "Final designer/vendor release and separate school approval are not recorded. Garment sizes, fabric, inks, underbase, separations, finishing and physical samples remain unconfirmed."],
+    direction: ["Chris approved the current supplied matchup shirt and its public event-area release on December 8. Preserve the supplied artwork unchanged, including its designer-authored team placement. Earlier review comps remain admin-only and are not current production artwork."],
+    open: ["Separate school approval and vendor print certification are not recorded. Garment sizes, fabric, inks, underbase, separations, finishing and physical samples remain unconfirmed."],
   },
   {
     id: "main-stage", name: "Main stage", tier: 2, status: "in progress", updated: "2026-12-08",

@@ -5,6 +5,7 @@ import { SJB_VARSITY_ALL_PSD, SJB_VARSITY_ALL_PSD_URL, SJB_VARSITY_TEMPLATES, SJ
 import { SJB_EXPRESSION_TIERS, SJB_LOCKUPS, SJB_EVENT, SJB_MIN_SIZES, SJB_COLORS } from "../san-juan-bowl";
 import { isPublicNoLoginPath, requiresSignInPath } from "../sign-out";
 import { SJB_HOTEL_ELEVATORS } from "../sjb-hotel-elevators";
+import { SJB_APPROVED_SHIRT } from "../sjb-approved-shirt";
 
 describe("Bowl design-session governance", () => {
   it("links each elevator's current guided SVG and PDF from the production register", () => {
@@ -20,20 +21,21 @@ describe("Bowl design-session governance", () => {
     expect(SJB_WORKSTREAMS.map((w) => [w.id, w.tier, w.status])).toEqual([
       ["hotel-elevators", 2, "in progress"],
       ["logo-one-sheet", 1, "live"],
-      ["credentials", 2, "live"], ["matchup-tee", 3, "in progress"], ["main-stage", 2, "in progress"],
+      ["credentials", 2, "live"], ["matchup-tee", 3, "live"], ["main-stage", 2, "in progress"],
       ["pennant-banners", 2, "in progress"], ["creator-zone", 3, "concept"], ["screen-loops", 3, "live"],
       ["tagline", 3, "in progress"], ["bus-wraps", 2, "in progress"], ["flag-football-jerseys", 2, "in progress"],
       ["feather-flags", 2, "in progress"], ["lanyards", 2, "in progress"], ["bowl-icon", 1, "exploratory"], ["gift-certificate", 3, "live"], ["social-varsity-print", 3, "templates ready · layered"],
     ]);
   });
-  it("shows the current supplied matchup file only to admins in Production", () => {
+  it("releases only the approved supplied matchup file to ordinary Production readers", () => {
     const tee = SJB_WORKSTREAMS.find((w) => w.id === "matchup-tee");
     expect(tee).toBeDefined();
-    expect(tee?.adminOnly).toBe(true);
-    expect(sjbProductionWorkstreams(false).map((w) => w.id)).not.toContain("matchup-tee");
+    expect(tee?.adminOnly).not.toBe(true);
+    expect(sjbProductionWorkstreams(false).map((w) => w.id)).toContain("matchup-tee");
     expect(sjbProductionWorkstreams(true).map((w) => w.id)).toContain("matchup-tee");
-    expect(tee?.liveFile.url).toBe("private:sjb-comps/sjb-shirt-audit/SJB-Matchup-Tee-LIVE_monday-Logo-Drop.ai");
-    expect(tee?.previews?.map((p) => p.url)).toEqual(["private:sjb-comps/sjb-shirt-audit/matchup-tee-live-20261208.png"]);
+    expect(tee?.status).toBe("live");
+    expect(tee?.liveFile.url).toBe(SJB_APPROVED_SHIRT.original);
+    expect(tee?.previews?.map((p) => p.url)).toEqual([SJB_APPROVED_SHIRT.preview]);
   });
   it("retains supplied date precision instead of inventing days", () => {
     expect(SJB_WORKSTREAMS.map((w) => w.updated)).toEqual([

@@ -433,3 +433,8 @@
 ## Bowl signs · feather-flag look (2026-12-07)
 - [x] Feather flag ground option on tailgate/VIP arches and wayfinding (with and without footer); Chris's supplied table wraps unchanged.
 - [ ] Chris sign-off on the flag look for signs; signed-in page not browser-checked.
+
+## Approved matchup shirt public release (2026-12-08)
+- [x] Publish the unchanged approved original and clean preview on the event T-shirts page, Production entry and Master Assets; retain earlier comps as admin-only.
+- [x] Test approved status and public catalogue inclusion with private-comp exclusions.
+- [x] Verified signed-out shirt preview on desktop/phone, byte-identical Illustrator download, private-comp exclusion and public Master Assets entry.

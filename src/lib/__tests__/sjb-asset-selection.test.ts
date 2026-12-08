@@ -6,8 +6,16 @@ import { SJB_SET5_ASSETS } from '../sjb-set5-assets';
 import { SJB_SELECTED_BILLBOARDS } from '../sjb-selected-billboards';
 import { SJB_EMAIL_BANNERS } from '../sjb-email-banners';
 import { SJB_VARSITY_TEMPLATES } from '../sjb-social-varsity';
+import { SJB_APPROVED_SHIRT } from '../sjb-approved-shirt';
 
 describe('Bowl selected asset ZIP', () => {
+  it('includes the approved shirt original without publishing earlier private shirt comps', () => {
+    const shirts = SJB_SELECTABLE_ASSETS.filter(asset => asset.group === 'Approved-apparel');
+    expect(shirts).toHaveLength(1);
+    expect(shirts[0]?.url).toBe(SJB_APPROVED_SHIRT.original);
+    expect(shirts[0]?.preview).toBe(SJB_APPROVED_SHIRT.preview);
+    expect(SJB_SELECTABLE_ASSETS.some(asset => asset.url.startsWith('private:sjb-comps/'))).toBe(false);
+  });
   it('includes only the selected vector and social image, in separate folders', async () => {
     const vector = SJB_SELECTABLE_ASSETS.find(a => a.group === 'Illustrator-extracts');
     const image = SJB_SELECTABLE_ASSETS.find(a => a.group === 'Social-light');
@@ -104,9 +112,9 @@ describe('Bowl selected asset ZIP', () => {
 });
 
 describe('Bowl matching-artwork gallery groups', () => {
-  it('condenses all 78 repeated previews without losing a downloadable file', () => {
+  it('condenses all 134 repeated previews without losing a downloadable file', () => {
     const grouped = groupSjbArtwork(SJB_SELECTABLE_ASSETS);
-    expect(grouped).toHaveLength(SJB_SELECTABLE_ASSETS.length - 78);
+    expect(grouped).toHaveLength(SJB_SELECTABLE_ASSETS.length - 134);
     expect(grouped.flatMap(item => item.assets.map(asset => asset.id)).sort()).toEqual(SJB_SELECTABLE_ASSETS.map(asset => asset.id).sort());
     expect(new Set(grouped.flatMap(item => item.assets.map(asset => asset.id))).size).toBe(SJB_SELECTABLE_ASSETS.length);
   });

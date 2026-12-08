@@ -558,7 +558,7 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
       { label: "Attendee badges", detail: "Working final badge and downloads.", link: { to: "/events/san-juan-bowl/badges", hash: "badge-live" } },
       { label: "Credentials", detail: "Eleven credential designs and the supplied terms sheet.", link: { to: "/events/san-juan-bowl/badges", hash: "bowl-credentials" } },
       { label: "Lanyards", detail: "Supplied vector template and five colourways.", link: { to: "/events/san-juan-bowl/badges", hash: "bowl-lanyards" } },
-      { label: "T-shirts", detail: "Existing front/back artwork and retained comps.", link: { to: "/events/san-juan-bowl/tshirts" } },
+      { label: "T-shirts", detail: "Approved matchup shirt artwork and original Illustrator download.", link: { to: "/events/san-juan-bowl/tshirts" } },
       { label: "Flag football jerseys", detail: "Sublimated proof direction and open logo confirmation.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "flag-football-jerseys" } },
       { label: "El Gran Combo · Pre-game performance", detail: "Tailgate stage artist originals, mandatory promotional rules and approval contacts.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "el-gran-combo" } },
     ],
