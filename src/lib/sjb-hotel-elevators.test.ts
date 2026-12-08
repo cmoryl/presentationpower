@@ -2,6 +2,20 @@ import { describe, expect, it } from "vitest";
 import { SJB_HOTEL_ELEVATORS } from "./sjb-hotel-elevators";
 
 describe("Sonesta elevator panel measurements", () => {
+  it("places all three confirmed door divisions at the vertical centre", () => {
+    expect(SJB_HOTEL_ELEVATORS.map((p) => p.guides.divisionIn)).toEqual([20.75, 20.625, 20.5]);
+  });
+  it("uses the confirmed 1½-inch review safe inset for every panel", () => {
+    expect(SJB_HOTEL_ELEVATORS.map((p) => p.guides.safeInsetIn)).toEqual([1.5, 1.5, 1.5]);
+  });
+  it("keeps guided files separate from clean artwork", () => {
+    for (const p of SJB_HOTEL_ELEVATORS) {
+      expect(p.guides.pdf).toContain(`${p.id}-review-guides.pdf`);
+      expect(p.guides.svg).toContain(`${p.id}-review-guides.svg`);
+      expect(p.guides.png).toContain(`${p.id}-review-guides.png`);
+      expect(p.guides.pdf).not.toBe(p.pdf);
+    }
+  });
   it("keeps Elevator #1 at 41 ½ × 83 ½ inches", () => {
     const panel = SJB_HOTEL_ELEVATORS.find((p) => p.id === "hotel-elevator-1");
     expect([panel?.wIn, panel?.hIn]).toEqual([41.5, 83.5]);

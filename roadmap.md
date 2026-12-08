@@ -1,4 +1,5 @@
 ## Sonesta hotel elevator designs
+- [x] Added guides to all three live PDF/SVG/PNG files: panel boundary, confirmed vertical centre division and 1½-inch review safe zones on each door; clean artwork retained. All three PDFs visually inspected with no clipping/overlap defects; exact dimensions, unchanged source geometry and all nine served file hashes verified. Signed-in section remains blocked by test sign-in HTTP 500.
 - [x] Created coordinated bilingual welcome reviews at all three supplied exact sizes; Sonesta appears in Production without invented hotel logos or door splits.
 - [x] Added three individual 1:1 vector PDFs, SVGs and viewing PNGs; verified every PDF measurement, unchanged shield geometry, outlined type and all nine byte-identical hosted downloads.
 - [ ] Signed-in Production appearance unverified: requester has no matching app account and temporary test-user creation returned HTTP 500. Review artwork is not approved for production; vendor door seams, bleed and finishing remain unconfirmed.

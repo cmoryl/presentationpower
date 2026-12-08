@@ -1,9 +1,10 @@
 import sizes from "./sjb-hotel-elevators.json";
+import guides from "./sjb-hotel-elevator-guides.json";
 
 const assets = import.meta.glob<{ url: string }>("../assets/sjb-hotel-elevators/*.asset.json", { eager: true, import: "default" });
 
-function fileUrl(id: string, extension: string): string {
-  const pointer = assets[`../assets/sjb-hotel-elevators/${id}-review.${extension}.asset.json`];
+function fileUrl(id: string, extension: string, suffix = "review"): string {
+  const pointer = assets[`../assets/sjb-hotel-elevators/${id}-${suffix}.${extension}.asset.json`];
   if (!pointer) throw new Error(`Missing hotel elevator review: ${id}.${extension}`);
   return pointer.url;
 }
@@ -16,4 +17,12 @@ export const SJB_HOTEL_ELEVATORS = sizes.map((panel) => ({
   png: fileUrl(panel.id, "png"),
   pdf: fileUrl(panel.id, "pdf"),
   svg: fileUrl(panel.id, "svg"),
+  guides: {
+    file: `${panel.id}-${guides.suffix}`,
+    safeInsetIn: guides.safeInsetIn,
+    divisionIn: panel.wIn / 2,
+    png: fileUrl(panel.id, "png", guides.suffix),
+    pdf: fileUrl(panel.id, "pdf", guides.suffix),
+    svg: fileUrl(panel.id, "svg", guides.suffix),
+  },
 }));
