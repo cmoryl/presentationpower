@@ -2,9 +2,10 @@ import { useState } from "react";
 import { Download, ExternalLink } from "lucide-react";
 import { Button } from "@/design-system/element";
 import { SJB_EVENT } from "@/lib/san-juan-bowl";
-import { SJB_REVEAL_MATCHUP, SJB_REVEAL_STATUS, SJB_REVEAL_STATUS_ES } from "@/lib/sjb-social-reveal";
+import { SJB_TEAM_ANNOUNCE_LIVE, SJB_TEAM_ANNOUNCE_POSTS, SJB_REVEAL_MATCHUP, SJB_REVEAL_STATUS, SJB_REVEAL_STATUS_ES } from "@/lib/sjb-social-reveal";
 import { SJB_TEAM_LOGO_LIBRARY } from "@/lib/sjb-team-logo-sources";
 import { SouthAlabamaBrandGuide } from "./SouthAlabamaBrandGuide";
+import { useSjbShare } from "@/components/events/SjbShare";
 import { SJB_ONE_INK_NOTE, SJB_TEAM_LOGOS_1C } from "@/lib/sjb-team-logos-1c";
 
 type Lang = "en" | "es";
@@ -14,6 +15,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 export function TeamRevealSocials() {
   const [lang, setLang] = useState<Lang>("en");
   const es = lang === "es";
+  const share = useSjbShare();
   const title = `${SJB_EVENT.home.name} vs ${SJB_EVENT.away.name}`;
   return <section id="team-reveal" className="mt-10 border-b border-border pb-10" aria-labelledby="team-reveal-title">
     <div className="flex flex-wrap items-center justify-between gap-3">
@@ -26,6 +28,24 @@ export function TeamRevealSocials() {
       </div>
     </div>
     <p role="status" className="mt-4 border-l-4 border-primary bg-muted px-4 py-3 text-sm font-medium">{es ? SJB_REVEAL_STATUS_ES : SJB_REVEAL_STATUS}</p>
+    <div className="mt-6" aria-labelledby="team-announce-title">
+      <div className="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <h3 id="team-announce-title" className="text-lg font-semibold">{es ? "Anuncio de equipos · publicaciones nuevas" : "Team announcement · new posts"}</h3>
+          <p className="text-sm text-muted-foreground">{es ? "5 publicaciones · 1080×1080 · del archivo de Canva en vivo" : "5 posts · 1080×1080 · from the live Canva file"}</p>
+        </div>
+        {!share && <Button asChild variant="outline" size="sm"><a href={SJB_TEAM_ANNOUNCE_LIVE.canvaUrl} {...ext}><ExternalLink />{es ? "Abrir archivo en vivo" : "Open live file"}</a></Button>}
+      </div>
+      <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {SJB_TEAM_ANNOUNCE_POSTS.map(p => <li key={p.key} className="border border-border bg-card">
+          <img src={p.url} alt={`${es ? p.nameEs : p.nameEn} — ${title}`} loading="lazy" className="aspect-square w-full object-cover" />
+          <div className="flex flex-wrap items-center justify-between gap-2 p-3">
+            <div><p className="font-semibold">{es ? p.nameEs : p.nameEn}</p><p className="text-xs text-muted-foreground">{es ? "Página" : "Page"} {p.page} · 1080×1080</p></div>
+            <Button asChild variant="outline" size="sm"><a href={p.url} download={p.file} aria-label={`${es ? "Descargar" : "Download"} ${p.nameEn} PNG`}><Download />PNG</a></Button>
+          </div>
+        </li>)}
+      </ul>
+    </div>
     <ul aria-label={es ? "Logos de los equipos" : "Team logos"} className="mt-6 grid grid-cols-2 gap-4">
       {[SJB_EVENT.home, SJB_EVENT.away].map((team) => {
         const side = team === SJB_EVENT.home ? "home" : "away";

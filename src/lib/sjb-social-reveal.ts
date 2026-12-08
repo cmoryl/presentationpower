@@ -34,3 +34,23 @@ export const SJB_REVEAL_MATCHUP: readonly SjbRevealMatchupStyle[] = [
   { key: "cream", nameEn: "Teams Announced · VS (Cream)", nameEs: "Equipos anunciados · VS (Crema)", en: v("template-VS-Teams.jpg", "https://www.canva.com/d/BD0yuYrBxzhNlDK"), es: v("template-VS-Teams-ES.jpg", "https://www.canva.com/d/H9UnTz6BUNkmIzb") },
   { key: "white", nameEn: "Teams Announced · VS (White)", nameEs: "Equipos anunciados · VS (Blanco)", en: v("template-VS-Teams-WHITE.jpg", "https://www.canva.com/d/OEgLpFsorcMNbL5"), es: v("template-VS-Teams-WHITE-ES.jpg", "https://www.canva.com/d/ALmcAdLahaar2wU") },
 ];
+
+import sandVs from "@/assets/sjb-team-announce/team-announce-sand-vs-logo.png.asset.json";
+import boundSjb from "@/assets/sjb-team-announce/team-announce-bound-sjb.png.asset.json";
+import boundCentre from "@/assets/sjb-team-announce/team-announce-bound-logo-centre.png.asset.json";
+import helmetSouth from "@/assets/sjb-team-announce/team-announce-helmet-south-alabama.png.asset.json";
+import helmetFresno from "@/assets/sjb-team-announce/team-announce-helmet-fresno-state.png.asset.json";
+
+/** Live Canva file "team announce" (DAHc9MPBo_4), reworked 2026-12-07 for Fresno State vs South Alabama.
+ * Posts are pages 1–4 and 6; pages 5, 7 and 8 are working cut-outs, not posts. Previews were exported
+ * 2026-12-08 at 1080×1080 from a page copy (the shared live file can't be exported directly), metadata stripped. */
+export const SJB_TEAM_ANNOUNCE_LIVE = { designId: "DAHc9MPBo_4", canvaUrl: "https://www.canva.com/d/0bkC-d-wUkEUqFC", exportedAt: "2026-12-08" } as const;
+export interface SjbTeamAnnouncePost { key: string; page: number; nameEn: string; nameEs: string; url: string; file: string }
+const t = (key: string, page: number, nameEn: string, nameEs: string, a: { url: string; original_filename: string }): SjbTeamAnnouncePost => ({ key, page, nameEn, nameEs, url: a.url, file: a.original_filename });
+export const SJB_TEAM_ANNOUNCE_POSTS: readonly SjbTeamAnnouncePost[] = [
+  t("sand-vs-logo", 1, "Helmets in the sand · VS", "Cascos en la arena · VS", sandVs),
+  t("bound-sjb", 2, "San Juan Bound!", "San Juan Bound!", boundSjb),
+  t("bound-logo-centre", 3, "San Juan Bound! · Centre logo", "San Juan Bound! · Logo al centro", boundCentre),
+  t("helmet-south-alabama", 4, "South Alabama helmet", "Casco de South Alabama", helmetSouth),
+  t("helmet-fresno-state", 6, "Fresno State helmet", "Casco de Fresno State", helmetFresno),
+];
