@@ -7,7 +7,7 @@ describe('Bowl designer live-source handoff', () => {
     expect(sjbDesignerFilesForAccess(true, 'designer')).toBe(SJB_PUBLIC_DESIGNER_FILES);
     expect(sjbDesignerFilesForAccess(false, undefined)).toBe(SJB_PUBLIC_DESIGNER_FILES);
     expect(sjbDesignerFilesForAccess(false, null)).toBe(SJB_PUBLIC_DESIGNER_FILES);
-    expect(SJB_PUBLIC_DESIGNER_FILES).toHaveLength(18);
+    expect(SJB_PUBLIC_DESIGNER_FILES).toHaveLength(17);
     expect(SJB_PUBLIC_DESIGNER_FILES.flatMap(file => file.files).every(link => link.kind !== 'canva' && link.url.startsWith('/'))).toBe(true);
     expect(SJB_PUBLIC_DESIGNER_FILES.some(file => file.id === 'artist-originals' || file.id.startsWith('artist-DAH') || file.id.startsWith('stock-'))).toBe(false);
     expect(SJB_PUBLIC_DESIGNER_FILES.some(file => file.id === 'artist-myke-towers-original')).toBe(true);
@@ -22,7 +22,7 @@ describe('Bowl designer live-source handoff', () => {
     expect(SJB_DESIGNER_FILES.flatMap(file => file.files).some(link => link.kind === 'canva')).toBe(true);
     expect(SJB_PUBLIC_DESIGNER_FILES.flatMap(file => file.files).some(link => link.kind === 'canva')).toBe(false);
   });
-  it('includes each of the ten supplied layered masters without unfinished animation downloads', () => {
+  it('includes each of the nine active layered masters without unfinished animation downloads', () => {
     for (const template of SJB_VARSITY_TEMPLATES) {
       const file = SJB_DESIGNER_FILES.find(item => item.id === `varsity-${template.file}`);
       expect(file?.files.map(link => link.url)).toEqual([template.psdUrl, template.canvaUrl]);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SJB_REVEAL_ARCHIVED_GEORGIA_SOUTHERN, SJB_REVEAL_MATCHUP } from "../sjb-social-reveal";
+import { SJB_REVEAL_ARCHIVED_GEORGIA_SOUTHERN, SJB_REVEAL_MATCHUP, SJB_REVEAL_RETIRED_MATCHUP } from "../sjb-social-reveal";
 
 describe("Team reveal social set", () => {
   it("keeps the 7 Georgia Southern posts archived", () => expect(SJB_REVEAL_ARCHIVED_GEORGIA_SOUTHERN).toHaveLength(7));
@@ -9,11 +9,11 @@ describe("Team reveal social set", () => {
       expect(l.canvaUrl.startsWith("https://www.canva.com/")).toBe(true);
     }
   });
-  it("shows the Teams Announced VS template with the supplied Canva links", () => {
-    expect(SJB_REVEAL_MATCHUP.flatMap((s) => [s.en.canvaUrl, s.es.canvaUrl])).toEqual([
+  it("retires the old VS placeholder while preserving its two source records", () => {
+    expect(SJB_REVEAL_MATCHUP).toEqual([]);
+    expect(SJB_REVEAL_RETIRED_MATCHUP.flatMap((s) => [s.en.canvaUrl, s.es.canvaUrl])).toEqual([
       "https://www.canva.com/d/BD0yuYrBxzhNlDK", "https://www.canva.com/d/H9UnTz6BUNkmIzb",
       "https://www.canva.com/d/OEgLpFsorcMNbL5", "https://www.canva.com/d/ALmcAdLahaar2wU",
     ]);
-
   });
 });

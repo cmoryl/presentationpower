@@ -24,16 +24,18 @@ export const SJB_REVEAL_ARCHIVED_GEORGIA_SOUTHERN: readonly SjbRevealPost[] = [
   p("field-teams", "Field · Teams Announced!", "Campo · ¡Equipos anunciados!", "https://www.canva.com/d/MeJttvzfkmmYlZD", "https://www.canva.com/d/lSFEsL0W--_nsGr"),
 ];
 
-/** Current matchup (home LEFT, away RIGHT): Teams Announced VS template until logo-approved artwork is ready. */
-export const SJB_REVEAL_STATUS = "Full reveal set in production — supplied team logos are ready for use; saved template previews remain unchanged.";
-export const SJB_REVEAL_STATUS_ES = "Set completo en producción — los logos suministrados están listos para usar; las vistas previas guardadas siguen sin cambios.";
+/** Current matchup: the newer framed posts below are the active announcement artwork. */
+export const SJB_REVEAL_STATUS = "Current framed announcement posts and supplied team logos are shown below.";
+export const SJB_REVEAL_STATUS_ES = "Abajo se muestran las publicaciones enmarcadas actuales y los logos suministrados de los equipos.";
 export interface SjbRevealMatchupStyle { key: "cream" | "white"; nameEn: string; nameEs: string; en: SjbRevealFile; es: SjbRevealFile }
 const V = "/downloads/sjb-social-varsity";
 const v = (file: string, canvaUrl: string): SjbRevealFile => ({ file, url: `${V}/${file}`, canvaUrl });
-export const SJB_REVEAL_MATCHUP: readonly SjbRevealMatchupStyle[] = [
+/** Withdrawn Cream/White placeholder sources, retained only as an unlisted archive. */
+export const SJB_REVEAL_RETIRED_MATCHUP: readonly SjbRevealMatchupStyle[] = [
   { key: "cream", nameEn: "Teams Announced · VS (Cream)", nameEs: "Equipos anunciados · VS (Crema)", en: v("template-VS-Teams.jpg", "https://www.canva.com/d/BD0yuYrBxzhNlDK"), es: v("template-VS-Teams-ES.jpg", "https://www.canva.com/d/H9UnTz6BUNkmIzb") },
   { key: "white", nameEn: "Teams Announced · VS (White)", nameEs: "Equipos anunciados · VS (Blanco)", en: v("template-VS-Teams-WHITE.jpg", "https://www.canva.com/d/OEgLpFsorcMNbL5"), es: v("template-VS-Teams-WHITE-ES.jpg", "https://www.canva.com/d/ALmcAdLahaar2wU") },
 ];
+export const SJB_REVEAL_MATCHUP: readonly SjbRevealMatchupStyle[] = [];
 
 import sandVs from "@/assets/sjb-team-announce/team-announce-sand-vs-logo.png.asset.json";
 import boundSjb from "@/assets/sjb-team-announce/team-announce-bound-sjb.png.asset.json";

@@ -1,5 +1,6 @@
 /** Varsity Print social frames (Chris approved 2026-12-05). JPGs carry placeholder example content. */
-import allPsd from "@/assets/sjb-varsity-all-layered-psd.zip.asset.json";
+import allPsd from "@/assets/sjb-varsity-active-layered-psd.zip.asset.json";
+import { sjbVarsityTemplateRetired } from "./sjb-retired-announcements";
 
 export const SJB_VARSITY_CANVA_MASTER = "https://www.canva.com/d/BmC1NGhwDv8E5EO";
 /** Spanish all-in-one Canva master (10 pages). */
@@ -12,13 +13,13 @@ const dir = "/downloads/sjb-social-varsity";
 export const SJB_VARSITY_PSD_DIR = `${dir}/psd`;
 export const SJB_VARSITY_ANIM_DIR = `${dir}/animated`;
 export const SJB_VARSITY_ANIM_NOTE = "Animated loops · 10 s, seamless loop. MP4: native size, 30 fps, H.264 (social upload). GIF: 12 fps preview size (720 px wide for square and landscape formats, 600 px tall for portrait/story formats; leaderboard at 728×90). Headline/date are baked in — for custom copy, open the Canva template (each now has a 10 s Rise animation on enter & exit) and export MP4 from Canva.";
-/** All ten layered PSDs in one zip, saved unchanged from the designer. */
+/** Nine active layered PSDs in one zip; each included PSD is unchanged from the designer. */
 export const SJB_VARSITY_ALL_PSD = "SJB-Varsity-ALL-layered-PSD.zip";
 /** Hosted copy: the repository refuses files over 10 MB, so the all-in-one zip is served from app file storage. */
 export const SJB_VARSITY_ALL_PSD_URL = allPsd.url;
 /** Layer structure of the Canva master, as recorded by the designer. */
 export const SJB_VARSITY_MASTER_LAYERS = "Canva master is fully layered — background, halftone, palms, bowl logo, date lockup, footer bar, partner logos, URL and frame are separate layers; headline, supporting line and team names are live text.";
-export const SJB_VARSITY_TEMPLATES = [
+export const SJB_VARSITY_TEMPLATE_SOURCES = [
   ["Square 1:1 · Stack", 1080, 1080, "template-Main.jpg", "https://www.canva.com/d/j_R6oy1u6xrgkGQ", "SJB-Varsity-Main-1080x1080-layered.zip", "https://www.canva.com/d/eBkjdTYEJisoUGC", "https://www.canva.com/d/ly8zrt7nB5PFSuB", "https://www.canva.com/d/RF9J3BGYASYul_F"],
   ["Portrait 4:5 · Left", 1080, 1350, "template-Portrait.jpg", "https://www.canva.com/d/9wiw2y9eU4w5Zil", "SJB-Varsity-Portrait-1080x1350-layered.zip", "https://www.canva.com/d/6NuQWW7_OqaeO-k", "https://www.canva.com/d/eA5uVGtYtplFcaq", "https://www.canva.com/d/903TZMr6tdyhmx7"],
   ["3:4 · Headline First", 1080, 1440, "template-Tall.jpg", "https://www.canva.com/d/BSoR8xGaBtvnX9M", "SJB-Varsity-Tall-1080x1440-layered.zip", "https://www.canva.com/d/zkx9XfKPi00JRj1", "https://www.canva.com/d/iQvDqFybcollTGI", "https://www.canva.com/d/qOWGahsTODbvbmm"],
@@ -60,3 +61,6 @@ export const SJB_VARSITY_TEMPLATES = [
   whiteEsCanvaUrl: whiteEsCanvaUrl as string,
   };
 });
+
+/** Nine active framed templates; withdrawn source rows remain archived above. */
+export const SJB_VARSITY_TEMPLATES = SJB_VARSITY_TEMPLATE_SOURCES.filter(template => !sjbVarsityTemplateRetired(template.file));

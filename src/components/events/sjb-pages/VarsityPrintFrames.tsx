@@ -25,12 +25,12 @@ export function VarsityPrintFrames() {
     <p className="mt-2 text-sm text-muted-foreground">Same layouts in two jersey styles. White = light ground + white frame.</p>
     <div className="mt-4">
       <div className="flex flex-wrap items-center gap-2">
-        <Button asChild><a href={white ? SJB_VARSITY_CANVA_MASTER_WHITE : SJB_VARSITY_CANVA_MASTER} {...ext}><ExternalLink />Open all-in-one Canva master (10 pages)</a></Button>
-        <Button asChild variant="outline"><a href={white ? SJB_VARSITY_CANVA_MASTER_WHITE_ES : SJB_VARSITY_CANVA_MASTER_ES} {...ext}><ExternalLink />Abrir master en español (10 páginas)</a></Button>
-        {!white && <Button asChild variant="outline"><a href={SJB_VARSITY_ALL_PSD_URL} download={SJB_VARSITY_ALL_PSD}><Download />Download all layered PSDs (zip)</a></Button>}
+        <Button asChild><a href={white ? SJB_VARSITY_CANVA_MASTER_WHITE : SJB_VARSITY_CANVA_MASTER} {...ext}><ExternalLink />Open all-in-one Canva master</a></Button>
+        <Button asChild variant="outline"><a href={white ? SJB_VARSITY_CANVA_MASTER_WHITE_ES : SJB_VARSITY_CANVA_MASTER_ES} {...ext}><ExternalLink />Abrir master en español</a></Button>
+        {!white && <Button asChild variant="outline"><a href={SJB_VARSITY_ALL_PSD_URL} download={SJB_VARSITY_ALL_PSD}><Download />Download {SJB_VARSITY_TEMPLATES.length} layered PSDs (zip)</a></Button>}
       </div>
       <p className="mt-2 text-sm text-muted-foreground">{SJB_VARSITY_MASTER_LAYERS}</p>
-      <p className="mt-2 text-sm text-muted-foreground">10 pages; headline, supporting line and team names are editable text. Frame, date lockup and partner footer are fixed.</p>
+      <p className="mt-2 text-sm text-muted-foreground">{SJB_VARSITY_TEMPLATES.length} active templates; headline, supporting line and team names are editable text. Frame, date lockup and partner footer are fixed.</p>
     </div>
     <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {SJB_VARSITY_TEMPLATES.map((t) => {

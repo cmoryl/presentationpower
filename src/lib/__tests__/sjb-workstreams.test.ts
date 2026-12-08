@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { existsSync, readdirSync } from "node:fs";
 import { SJB_WORKSTREAMS } from "../sjb-workstreams";
-import { SJB_VARSITY_ALL_PSD, SJB_VARSITY_ALL_PSD_URL, SJB_VARSITY_TEMPLATES } from "../sjb-social-varsity";
+import { SJB_VARSITY_ALL_PSD, SJB_VARSITY_ALL_PSD_URL, SJB_VARSITY_TEMPLATES, SJB_VARSITY_TEMPLATE_SOURCES } from "../sjb-social-varsity";
 import { SJB_EXPRESSION_TIERS, SJB_LOCKUPS, SJB_EVENT, SJB_MIN_SIZES, SJB_COLORS } from "../san-juan-bowl";
 import { isPublicNoLoginPath, requiresSignInPath } from "../sign-out";
 
@@ -32,7 +32,7 @@ describe("Bowl design-session governance", () => {
   it("gives every Varsity Print template a layered PSD source on disk", () => {
     const dir = new URL("../../../public/downloads/sjb-social-varsity/psd/", import.meta.url);
     const psds = readdirSync(dir).filter((f) => f.endsWith(".zip")).sort();
-    expect(psds).toEqual(SJB_VARSITY_TEMPLATES.map((t) => t.psd).sort());
+    expect(psds).toEqual(SJB_VARSITY_TEMPLATE_SOURCES.map((t) => t.psd).sort());
     for (const t of SJB_VARSITY_TEMPLATES) {
       expect(existsSync(new URL(t.psd, dir)), t.psd).toBe(true);
       expect(t.psd).toContain(`${t.width}x${t.height}`);
@@ -40,12 +40,12 @@ describe("Bowl design-session governance", () => {
     // The all-in-one zip is over the repository's 10 MB per-file limit, so it is served from app file storage.
     expect(SJB_VARSITY_ALL_PSD).toBe("SJB-Varsity-ALL-layered-PSD.zip");
     expect(SJB_VARSITY_ALL_PSD_URL).toContain(SJB_VARSITY_ALL_PSD);
-    expect(existsSync(new URL("../../assets/sjb-varsity-all-layered-psd.zip.asset.json", import.meta.url))).toBe(true);
+    expect(existsSync(new URL("../../assets/sjb-varsity-active-layered-psd.zip.asset.json", import.meta.url))).toBe(true);
   });
   it("gives every Varsity Print template its own Canva master, listed in the register", () => {
     const urls = SJB_VARSITY_TEMPLATES.map((t) => t.canvaUrl);
-    expect(urls).toHaveLength(10);
-    expect(new Set(urls).size).toBe(10);
+    expect(urls).toHaveLength(9);
+    expect(new Set(urls).size).toBe(9);
     for (const url of urls) expect(url).toMatch(/^https:\/\/www\.canva\.com\/d\/[\w-]+$/);
     const entry = SJB_WORKSTREAMS.find((w) => w.id === "social-varsity-print");
     expect(entry?.links?.filter((l) => l.url.startsWith("https://www.canva.com/")).map((l) => l.url)).toEqual([

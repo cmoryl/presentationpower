@@ -12,7 +12,6 @@ const suppliedHashes: Record<string, string> = {
   "SJB-Varsity-Portrait-1080x1350-animated.gif": "50c028d60a4e6a464919ac0811826237282247376e9f5301608fc327fb08ef17",
   "SJB-Varsity-Story-1080x1920-animated.gif": "cdacfd05a9fa64ff7665790f11cefdbc6d280d5ce40bf6c9c404abe7cdf17582",
   "SJB-Varsity-Tall-1080x1440-animated.gif": "33f74cada4d963189bcc784e5c340bfc94a61e660bd81aee0ede2b8aa8f26e47",
-  "SJB-Varsity-VS-Teams-1080x1080-animated.gif": "9dd31d8af04534d6ada1041da477e88abc30710175070222622d272bfc148304",
   "SJB-Varsity-Video-1920x1080-animated.gif": "fc93d91f5b01e07dc0524fb32e4182b23ea8c20ac19015a118d4ee07338580ff",
   "SJB-Varsity-Header-1500x500-animated.mp4": "71665853e5a6d1bf9d7a1b092f98a7436913e3f85d5b3acd51cc257d1c7c2e5a",
   "SJB-Varsity-Hero-1920x600-animated.mp4": "5544032f631fd26f0f1a0dd5f0afc4bd93a1daae81688c82f4728f32c7b79a67",
@@ -22,14 +21,13 @@ const suppliedHashes: Record<string, string> = {
   "SJB-Varsity-Portrait-1080x1350-animated.mp4": "5373f79d2af744bdb65d549463d40f45bd0961c5591ee0229805e8c7850a93ca",
   "SJB-Varsity-Story-1080x1920-animated.mp4": "bb9d895f241541f649a43492a77e2a32e2158d977d1071c640e67e5e50f28741",
   "SJB-Varsity-Tall-1080x1440-animated.mp4": "2475f0157f2e0e0ff29eeab0a4e07b3984fa630c781a034abb91eccc50bcd627",
-  "SJB-Varsity-VS-Teams-1080x1080-animated.mp4": "4458fb2269c5366adabc36cd20f1c60a7ee800e36d46583e6448e2349e29ca51",
   "SJB-Varsity-Video-1920x1080-animated.mp4": "e5b444a59ec8d98395632b310b27b3ac6b0b7bfc5b5e07617645217ca188c367",
 };
 
 describe("Varsity Print animated downloads", () => {
-  it("derives all ten MP4 and GIF paths from the matching layered source", () => {
+  it("derives nine active MP4 and GIF paths from the matching layered source", () => {
     expect(SJB_VARSITY_ANIM_DIR).toBe("/downloads/sjb-social-varsity/animated");
-    expect(SJB_VARSITY_TEMPLATES).toHaveLength(10);
+    expect(SJB_VARSITY_TEMPLATES).toHaveLength(9);
     for (const t of SJB_VARSITY_TEMPLATES) {
       expect(t.mp4).toBe(t.psd.replace("-layered.zip", "-animated.mp4"));
       expect(t.gif).toBe(t.psd.replace("-layered.zip", "-animated.gif"));

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Download, ExternalLink } from "lucide-react";
 import { Button } from "@/design-system/element";
 import { SJB_EVENT } from "@/lib/san-juan-bowl";
-import { SJB_TEAM_ANNOUNCE_LIVE, SJB_TEAM_ANNOUNCE_POSTS, SJB_REVEAL_MATCHUP, SJB_REVEAL_STATUS, SJB_REVEAL_STATUS_ES } from "@/lib/sjb-social-reveal";
+import { SJB_TEAM_ANNOUNCE_LIVE, SJB_TEAM_ANNOUNCE_POSTS, SJB_REVEAL_STATUS, SJB_REVEAL_STATUS_ES } from "@/lib/sjb-social-reveal";
 import { SJB_TEAM_LOGO_LIBRARY } from "@/lib/sjb-team-logo-sources";
 import { SouthAlabamaBrandGuide } from "./SouthAlabamaBrandGuide";
 import { SJB_TEAM_HELMETS, SJB_TEAM_HELMET_NOTE } from "@/lib/sjb-team-helmets";
@@ -22,7 +22,7 @@ export function TeamRevealSocials() {
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div>
         <h2 id="team-reveal-title" className="text-2xl font-bold">{es ? `Presentación de equipos · ${title}` : `Team reveal · ${title}`}</h2>
-        <p className="mt-1 text-sm text-muted-foreground">{SJB_EVENT.conferenceLabel} · {es ? "Teams Announced VS · 1080×1080 · Crema y Blanco" : "Teams Announced VS · 1080×1080 · Cream and White"}</p>
+        <p className="mt-1 text-sm text-muted-foreground">{SJB_EVENT.conferenceLabel} · {es ? "Publicaciones enmarcadas · 1080×1080 · Inglés y Español" : "Framed announcement posts · 1080×1080 · English and Spanish"}</p>
       </div>
       <div role="group" aria-label="Post language" className="inline-flex border border-border">
         {(["en", "es"] as const).map((l) => <Button key={l} size="sm" variant={lang === l ? "default" : "ghost"} aria-pressed={lang === l} onClick={() => setLang(l)}>{l.toUpperCase()}</Button>)}
@@ -96,23 +96,5 @@ export function TeamRevealSocials() {
     </div>
     <p className="mt-2 text-xs text-muted-foreground">{SJB_ONE_INK_NOTE}</p>
     <SouthAlabamaBrandGuide es={es} />
-    <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-      {SJB_REVEAL_MATCHUP.map((p) => {
-        const cur = es ? p.es : p.en, other = es ? p.en : p.es, name = es ? p.nameEs : p.nameEn;
-        return <li key={p.key} className="border border-border bg-card">
-          <div className="flex aspect-square items-center justify-center bg-muted p-3">
-            <img src={cur.url} alt={`${name} — ${title} (${lang.toUpperCase()})`} loading="lazy" className="max-h-full max-w-full object-contain" />
-          </div>
-          <div className="flex flex-wrap items-center justify-between gap-2 p-4">
-            <div><h3 className="font-semibold">{name}</h3><p className="text-sm text-muted-foreground">1080×1080 px</p></div>
-            <div className="flex flex-wrap items-center justify-end gap-2">
-              <Button asChild variant="outline" size="sm"><a href={cur.url} download={cur.file}><Download />{es ? "Descargar JPG" : "Download JPG"}</a></Button>
-              <Button asChild variant="outline" size="sm"><a href={cur.canvaUrl} {...ext}><ExternalLink />{es ? "Abrir en Canva" : "Open in Canva"}</a></Button>
-            </div>
-          </div>
-          <p className="px-4 pb-3 text-xs"><a className="underline text-muted-foreground" href={other.canvaUrl} {...ext}>{es ? "English Canva file" : "Archivo de Canva en español"}</a></p>
-        </li>;
-      })}
-    </ul>
   </section>;
 }

@@ -63,7 +63,7 @@ const GIFT_SOURCE_ASSETS: readonly SjbSelectableAsset[] = (gift?.links ?? [])
 
 const VARSITY_SOURCE_ASSETS: readonly SjbSelectableAsset[] = [
   {
-    id: 'varsity-source-complete', label: 'Varsity Print · All ten layered PSD masters', file: SJB_VARSITY_ALL_PSD,
+    id: 'varsity-source-complete', label: 'Varsity Print · Nine active layered PSD masters', file: SJB_VARSITY_ALL_PSD,
     url: SJB_VARSITY_ALL_PSD_URL, preview: SJB_VARSITY_TEMPLATES[0]?.url ?? '', group: 'Marketing-varsity-sources',
     source: 'Chris · supplied layered Photoshop sources', note: 'Complete Cream set. Example copy must be replaced; White uses its public Canva masters and has no supplied PSD set.',
   },
@@ -208,19 +208,11 @@ export const SJB_ARTWORK_ALIASES: Readonly<Record<string, string>> = {
   'flag-3-object-0-v2': 'flag-1-object-0-v2',
   'varsity-white/varsity-white-sky-gradient.png': 'varsity-cream/varsity-cream-header-1500x500-02-halftone.png',
   'varsity-white/varsity-white-palm-fronds.png': 'varsity-cream/varsity-cream-header-1500x500-03-palm-fronds.png',
-  'varsity-cream/varsity-cream-vs-teams-1080x1080-01-background-cream.png': 'varsity-cream/varsity-cream-main-1080x1080-01-background-cream.png',
-  'varsity-cream/varsity-cream-vs-teams-1080x1080-02-halftone.png': 'varsity-cream/varsity-cream-main-1080x1080-02-halftone.png',
-  'varsity-cream/varsity-cream-vs-teams-1080x1080-03-palm-fronds.png': 'varsity-cream/varsity-cream-main-1080x1080-03-palm-fronds.png',
-  'varsity-cream/varsity-cream-vs-teams-1080x1080-04-texture.png': 'varsity-cream/varsity-cream-main-1080x1080-04-texture.png',
   'varsity-cream/varsity-cream-portrait-1080x1350-30-footer-bar.png': 'varsity-cream/varsity-cream-main-1080x1080-30-footer-bar.png',
   'varsity-cream/varsity-cream-story-1080x1920-30-footer-bar.png': 'varsity-cream/varsity-cream-main-1080x1080-30-footer-bar.png',
   'varsity-cream/varsity-cream-tall-1080x1440-30-footer-bar.png': 'varsity-cream/varsity-cream-main-1080x1080-30-footer-bar.png',
-  'varsity-cream/varsity-cream-vs-teams-1080x1080-30-footer-bar.png': 'varsity-cream/varsity-cream-main-1080x1080-30-footer-bar.png',
-  'varsity-cream/varsity-cream-vs-teams-1080x1080-31-partner-cbs-sports-network.png': 'varsity-cream/varsity-cream-main-1080x1080-31-partner-cbs-sports-network.png',
   'varsity-cream/varsity-cream-story-1080x1920-32-partner-ticketera.png': 'varsity-cream/varsity-cream-main-1080x1080-32-partner-ticketera.png',
   'varsity-cream/varsity-cream-tall-1080x1440-32-partner-ticketera.png': 'varsity-cream/varsity-cream-main-1080x1080-32-partner-ticketera.png',
-  'varsity-cream/varsity-cream-vs-teams-1080x1080-32-partner-ticketera.png': 'varsity-cream/varsity-cream-main-1080x1080-32-partner-ticketera.png',
-  'varsity-cream/varsity-cream-vs-teams-1080x1080-40-frame.png': 'varsity-cream/varsity-cream-main-1080x1080-40-frame.png',
   'varsity-cream/varsity-cream-story-1080x1920-31-partner-cbs-sports-network.png': 'varsity-cream/varsity-cream-portrait-1080x1350-31-partner-cbs-sports-network.png',
   'varsity-cream/varsity-cream-tall-1080x1440-31-partner-cbs-sports-network.png': 'varsity-cream/varsity-cream-portrait-1080x1350-31-partner-cbs-sports-network.png',
   'set3/set3-bowl-shield.png': 'set2/set2-bowl-shield.png',

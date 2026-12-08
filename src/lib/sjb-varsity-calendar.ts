@@ -8,6 +8,6 @@ export function sjbVarsityCalendarSets(fromDate: string) {
     .map((post) => ({
       post,
       status: "Artwork to prepare" as const,
-      templates: SJB_VARSITY_TEMPLATES.filter((template) => template.file !== "template-VS-Teams.jpg" || post.n === "15"),
+      templates: SJB_VARSITY_TEMPLATES,
     }));
 }

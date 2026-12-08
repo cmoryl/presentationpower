@@ -45,13 +45,6 @@ export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
     link: { to: "/events/san-juan-bowl/social", hash: "team-reveal" },
   },
   {
-    title: "Teams announced · Fresno State vs South Alabama",
-    detail: "Updated Teams Announced VS template in Cream and White, English and Spanish, with live Canva files. Chris’s supplied team logos are now available; full reveal artwork remains in production.",
-    date: "Dec 6, 2026",
-    image: "/downloads/sjb-social-varsity/template-VS-Teams.jpg",
-    link: { to: "/events/san-juan-bowl/social", hash: "team-reveal" },
-  },
-  {
     title: "Gift certificate examples",
     detail: "1-item, $50 and $25 bar-giveaway certificates in English and Spanish, shown as VOID-stamped examples.",
     date: "Dec 6, 2026",
@@ -60,7 +53,7 @@ export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
   },
   {
     title: "Varsity Print social frames",
-    detail: "Ten frame templates now in English and Spanish, with layered PSDs and live Canva files for every size.",
+    detail: "Nine active frame templates in English and Spanish, with layered PSDs and live Canva files for every size.",
     date: "Dec 6, 2026",
     image: "/downloads/sjb-social-varsity/template-Main-ES.jpg",
     link: { to: "/events/san-juan-bowl/social", hash: "varsity-print" },

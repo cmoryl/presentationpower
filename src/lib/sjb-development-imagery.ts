@@ -3,6 +3,7 @@ import records from './sjb-development-imagery.json';
 import { SJB_SOCIAL_STUDIO_COLLECTIONS } from './sjb-social-studio';
 import { SJB_SOCIAL_FRAMES } from './sjb-social-frames';
 import { SJB_EVENT } from './san-juan-bowl';
+import { sjbDevelopmentArtworkRetired } from './sjb-retired-announcements';
 
 const pointers = import.meta.glob<{ url: string }>('../assets/sjb-development-imagery/*.asset.json', { eager: true, import: 'default' });
 const assetUrl = (file: string) => pointers[`../assets/sjb-development-imagery/${file}.asset.json`]?.url ?? '';
@@ -15,13 +16,14 @@ export interface SjbDevelopmentSet {
   id: string; title: string; note: string; images: SjbDevelopmentImage[]; zip: string;
 }
 function extracted(id: string, title: string, note: string): SjbDevelopmentSet {
-  return { id, title, note, zip: assetUrl(`${id}-imagery.zip`), images: records.filter(r => r.setId === id).map(r => ({
+  const zip = id === 'varsity-cream' ? assetUrl('varsity-cream-active-imagery.zip') : assetUrl(`${id}-imagery.zip`);
+  return { id, title, note, zip, images: records.filter(r => r.setId === id && !sjbDevelopmentArtworkRetired(r.file)).map(r => ({
     ...r, url: assetUrl(r.file), preview: assetUrl(r.file.replace('.png', '-preview.png')),
   })) };
 }
 const sharedNote = 'Extracted Canva master imagery. Fused artwork remains one image; additional banner-specific layers are not certified complete. Obsolete conference marks excluded.';
 export const SJB_DEVELOPMENT_SETS: readonly SjbDevelopmentSet[] = [
-  extracted('varsity-cream', 'Varsity Print · Cream', '88 image layers from all ten supplied PSD formats. Backgrounds, halftone, palms, texture, logo, footer, partners and frames; example text/date layers omitted.'),
+  extracted('varsity-cream', 'Varsity Print · Cream', '80 image layers from the nine active supplied PSD formats. Backgrounds, halftone, palms, texture, logo, footer, partners and frames; example text/date layers and the withdrawn square placeholder are omitted.'),
   extracted('varsity-white', 'Varsity Print · White', 'Eight embedded images from the White Canva master; other formats retain their original Canva sources. Not ten newly extracted White PSDs.'),
   ...SJB_SOCIAL_STUDIO_COLLECTIONS.map(c => extracted(c.id, c.name, sharedNote)),
   extracted('feed', 'New social ads · Feed options', 'Active source pages 1, 7, 8 and 9 only. Retired announcement pages, old team/conference marks and restricted standalone stock originals excluded.'),

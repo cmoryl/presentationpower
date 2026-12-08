@@ -46,10 +46,11 @@ describe('Bowl selected asset ZIP', () => {
     ].sort());
     expect(sources.every(asset => !/print|redemption|booth.*log/i.test(asset.file))).toBe(true);
   });
-  it('includes all ten individual Varsity PSD packages plus the complete set', () => {
+  it('includes nine individual Varsity PSD packages plus the complete active set, with no withdrawn VS package', () => {
     const sources = SJB_SELECTABLE_ASSETS.filter(asset => asset.group === 'Marketing-varsity-sources');
-    expect(sources).toHaveLength(11);
+    expect(sources).toHaveLength(10);
     for (const template of SJB_VARSITY_TEMPLATES) expect(sources.some(asset => asset.url === template.psdUrl && asset.preview === template.url)).toBe(true);
+    expect(sources.some(asset => /VS-Teams|Teams Announced · VS/i.test(`${asset.file} ${asset.label}`))).toBe(false);
   });
   it('includes only active recent marketing pages as cleaned flattened downloads, never Canva edit links', () => {
     const pages = SJB_RECENT_CANVA.flatMap(design => design.pages);
@@ -103,9 +104,9 @@ describe('Bowl selected asset ZIP', () => {
 });
 
 describe('Bowl matching-artwork gallery groups', () => {
-  it('condenses all 83 repeated previews without losing a downloadable file', () => {
+  it('condenses all 75 repeated previews without losing a downloadable file', () => {
     const grouped = groupSjbArtwork(SJB_SELECTABLE_ASSETS);
-    expect(grouped).toHaveLength(SJB_SELECTABLE_ASSETS.length - 83);
+    expect(grouped).toHaveLength(SJB_SELECTABLE_ASSETS.length - 75);
     expect(grouped.flatMap(item => item.assets.map(asset => asset.id)).sort()).toEqual(SJB_SELECTABLE_ASSETS.map(asset => asset.id).sort());
     expect(new Set(grouped.flatMap(item => item.assets.map(asset => asset.id))).size).toBe(SJB_SELECTABLE_ASSETS.length);
   });
