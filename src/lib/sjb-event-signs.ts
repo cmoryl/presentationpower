@@ -48,13 +48,13 @@ export type SjbSignGround = "dark" | "light" | "flag";
 /** Slugs where Chris's own supplied file replaces every generated look (2026-12-07). */
 const SUPPLIED_SIGNS = new Set(["table-wrap-main-front", "table-wrap-side-cube"]);
 
-/** Chris's supplied football wayfinding signs (2026-12-08), 36 × 48 in cut, three colourways; PDFs unchanged (include guide, cut and slot layers). They replace the generated football sign. */
+/** Chris's updated live football wayfinding files (2026-12-08): lblue.pdf, navy.pdf and yellow.pdf, unchanged. Earlier supplied copies stay archived. */
 export const SJB_FOOTBALL_WAYFINDING = [
   { colour: "sky", title: "Football wayfinding sign · Sky blue" },
   { colour: "dark", title: "Football wayfinding sign · Navy" },
   { colour: "gold", title: "Football wayfinding sign · Gold" },
 ].map((w) => {
-  const file = `football-wayfinding-${w.colour}-supplied`;
+  const file = `football-wayfinding-${w.colour}-updated-20261208`;
   return { ...w, file, wIn: 36, hIn: 48, png: url(file, "png"), pdf: url(file, "pdf") };
 });
 

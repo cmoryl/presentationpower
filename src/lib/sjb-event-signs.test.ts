@@ -23,7 +23,8 @@ describe("Chris's supplied table-wrap files", () => {
       const pdfs = new Set<string>();
       const pngs = new Set<string>();
       for (const [ground, footer] of LOOKS) {
-        const look = s!.look(ground, footer);
+        if (!s) throw new Error(`Missing supplied sign: ${slug}`);
+        const look = s.look(ground, footer);
         expect("supplied" in look && look.supplied).toBe(true);
         expect(look.file).toBe(`${slug}-supplied`);
         expect(look.pdf).toContain(`${slug}-supplied.pdf`);
@@ -72,6 +73,18 @@ describe("Retired VIP arches and wayfinding arrows", () => {
 });
 
 describe("Chris's football wayfinding signs", () => {
+  it("uses the December 8 updated live files for all three colours", async () => {
+    const { SJB_FOOTBALL_WAYFINDING } = await import("./sjb-event-signs");
+    expect(SJB_FOOTBALL_WAYFINDING.map((w) => w.file)).toEqual([
+      "football-wayfinding-sky-updated-20261208",
+      "football-wayfinding-dark-updated-20261208",
+      "football-wayfinding-gold-updated-20261208",
+    ]);
+    for (const w of SJB_FOOTBALL_WAYFINDING) {
+      expect(w.pdf).not.toBe("");
+      expect(w.png).not.toBe("");
+    }
+  });
   it("replace the generated sign with three supplied 36 x 48 in colourways", async () => {
     const { SJB_FOOTBALL_WAYFINDING } = await import("./sjb-event-signs");
     expect(sign("football-wayfinding-sky")).toBeUndefined();
