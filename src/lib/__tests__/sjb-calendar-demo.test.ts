@@ -13,9 +13,9 @@ const MULTI = SJB_CALENDAR_FORMATS.filter((f) => f.id !== "single").map((f) => f
 describe("Bowl calendar demo sequences", () => {
   it("replaces calendar and downloadable covers with the exact saved size-specific artwork", () => {
     for (const [format, size] of Object.entries(SJB_DEMO_SOURCE_SIZE)) {
-      const saved = sjbCalendarDesign("04", "set2", size);
+      const saved = sjbCalendarDesign("04", "light", size);
       expect(saved?.previewUrl).toBeTruthy();
-      expect(sjbCalendarCover("04", "set2", format as keyof typeof SJB_DEMO_SOURCE_SIZE)).toEqual({
+      expect(sjbCalendarCover("04", "light", format as keyof typeof SJB_DEMO_SOURCE_SIZE)).toEqual({
         previewUrl: saved?.previewUrl,
         downloadUrl: saved?.downloadUrl,
         downloadName: saved?.downloadName,
@@ -24,7 +24,7 @@ describe("Bowl calendar demo sequences", () => {
   });
 
   it("keeps a missing cover pending instead of borrowing another post or size", () => {
-    expect(sjbCalendarCover("99", "set2", "story-sequence")).toBeNull();
+    expect(sjbCalendarCover("99", "light", "story-sequence")).toBeNull();
   });
 
   it("covers every post, look and multi-page format with four pages in role order", () => {

@@ -5,14 +5,15 @@ import { SJB_RECENT_UPDATES } from "./sjb-recent-updates";
 describe("Bowl recent updates bar", () => {
   it("covers every recent Bowl page", () => {
     const links = SJB_RECENT_UPDATES.map((u) => (u.link ? JSON.stringify(u.link) : ""));
-    expect(links.some((l) => l.includes("/events/san-juan-bowl/tshirts"))).toBe(true);
-    expect(links.some((l) => l.includes("/events/san-juan-bowl/badges"))).toBe(true);
+    expect(links.some((l) => l.includes("/events/san-juan-bowl/billboards"))).toBe(true);
+    expect(links.some((l) => l.includes("/events/san-juan-bowl/tshirts"))).toBe(false);
+    expect(links.some((l) => l.includes("/events/san-juan-bowl/badges"))).toBe(false);
     expect(links.some((l) => l.includes("/events/san-juan-bowl/social-calendar"))).toBe(true);
     expect(links.some((l) => l.includes("san-juan-bowl") && l.includes("$eventId"))).toBe(true);
   });
 
   it("shows the newest work first and every card has artwork", () => {
-    expect(SJB_RECENT_UPDATES[0]?.title).toBe("South Alabama · 2026 team brand toolkit");
+    expect(SJB_RECENT_UPDATES[0]?.title).toBe("Myke Towers · Halftime billboards");
     const dated = SJB_RECENT_UPDATES.filter((u) => u.date).map((u) => Date.parse(u.date!));
     expect(dated.length).toBeGreaterThan(3);
     dated.forEach((time, i) => {

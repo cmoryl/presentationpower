@@ -3,18 +3,21 @@
 // designs in five looks (dark, light, Set 2, Set 3, Set 4), in
 // three sizes. Design IDs live in sjb-social-calendar-designs.json; posts without
 // an entry there have not been built in Canva yet.
-import { sjbAnnouncementArtworkRetired } from "./sjb-retired-announcements";
+import { sjbAnnouncementArtworkRetired, sjbCampaignModeRetired } from "./sjb-retired-announcements";
 import designs from "./sjb-social-calendar-designs.json";
 import { sjbIllustratorMaster } from "./sjb-illustrator-masters";
 
 export type SjbCalendarMode = "dark" | "light" | "set2" | "set3" | "set4";
-export const SJB_CALENDAR_MODES: { id: SjbCalendarMode; label: string }[] = [
-  // Dark (gold player) retired from the calendar Nov 2026; registry entries and Canva files are kept.
+/** Complete source registry, including retired looks kept only for recovery. */
+export const SJB_CALENDAR_MODE_SOURCES: readonly { id: SjbCalendarMode; label: string }[] = [
+  { id: "dark", label: "Dark (gold player)" },
   { id: "light", label: "Light (light action)" },
   { id: "set2", label: "Set 2 (night grandstand)" },
   { id: "set3", label: "Set 3 (player spotlight)" },
   { id: "set4", label: "Set 4 (stadium + field)" },
 ];
+/** Active campaign choices: Dark and Sets 2–4 are retired from every listing. */
+export const SJB_CALENDAR_MODES = SJB_CALENDAR_MODE_SOURCES.filter(mode => mode.id !== "dark" && !sjbCampaignModeRetired(mode.id));
 export type SjbCalendarSize = "1350" | "1080" | "1920";
 export const SJB_CALENDAR_SIZES: { id: SjbCalendarSize; label: string; w: number; h: number }[] = [
   { id: "1350", label: "Feed", w: 1080, h: 1350 },

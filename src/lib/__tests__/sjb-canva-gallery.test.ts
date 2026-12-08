@@ -64,8 +64,8 @@ describe('Bowl Canva gallery', () => {
       expect(email.every(d => d.status === 'saved' && !d.draftTransactionId)).toBe(true);
     }
   });
-  it('covers all five social formats in every one of the six design sets', () => {
-    expect(SJB_CANVA_COLLECTIONS).toHaveLength(6);
+  it('covers all five social formats in every one of the three active design sets', () => {
+    expect(SJB_CANVA_COLLECTIONS.map(collection => collection.id)).toEqual(['bold-graphic', 'light-action', 'light-cinematic']);
     for (const { id } of SJB_CANVA_COLLECTIONS) {
       const social = filterSjbCanvaDesigns(id, 'all', 'all').filter(d => ['Instagram post', 'Portrait post', 'Instagram Story', 'Wide post', 'Facebook ad'].includes(d.name));
       expect(social).toHaveLength(5);

@@ -5,15 +5,19 @@ import { sjbCalendarActiveDesignIds, sjbCalendarDesignLabel } from "./sjb-social
 import { SJB_SELECTED_BILLBOARDS } from "./sjb-selected-billboards";
 import { SJB_MYKE_TOWERS_BILLBOARDS } from "./sjb-myke-towers";
 import { SJB_CAMPAIGN_SEQUENCE_MASTERS } from "./sjb-campaign-sequence-masters";
+import { sjbCampaignModeRetired } from "./sjb-retired-announcements";
 
 export type CanvaSyncTarget = { id: string; format: "jpg" | "png"; allPages: boolean; group: "calendar" | "billboard" | "sequence" };
 
+/** Archived shared frames: all six belong to retired Sets 2 and 4. */
 export const SJB_SEQUENCE_FRAME_IDS = ["DAHapAooonM", "DAHapHBhr1A", "DAHapMc9w6E", "DAHapBqBImY", "DAHapMmFbks", "DAHapIKzcRk"];
 
 export function canvaSyncTargets(): CanvaSyncTarget[] {
   const out: CanvaSyncTarget[] = sjbCalendarActiveDesignIds().map((id) => ({ id, format: "jpg", allPages: false, group: "calendar" }));
   for (const b of [...SJB_SELECTED_BILLBOARDS, ...SJB_MYKE_TOWERS_BILLBOARDS]) out.push({ id: b.id, format: "png", allPages: false, group: "billboard" });
-  const seq = [...SJB_SEQUENCE_FRAME_IDS, ...Object.values(SJB_CAMPAIGN_SEQUENCE_MASTERS).flat().map((m) => m.id)];
+  const seq = Object.entries(SJB_CAMPAIGN_SEQUENCE_MASTERS)
+    .filter(([mode]) => !sjbCampaignModeRetired(mode))
+    .flatMap(([, masters]) => masters.map((m) => m.id));
   for (const id of seq) out.push({ id, format: "jpg", allPages: true, group: "sequence" });
   const seen = new Set<string>();
   return out.filter((t) => !seen.has(t.id) && seen.add(t.id));

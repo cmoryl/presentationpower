@@ -19,10 +19,10 @@ describe("PNG cleaning for Canva billboard sync", () => {
     expect(hasAiLabel(out)).toBe(false);
     expect(out.length).toBe(png.length - 12 - 26);
   });
-  it("billboards sync as PNG and carousel files sync every page", () => {
+  it("syncs every active billboard as PNG without queueing retired campaign sequences", () => {
     const t = canvaSyncTargets();
     expect(t.filter((x) => x.group === "billboard").every((x) => x.format === "png")).toBe(true);
-    expect(t.find((x) => x.id === "DAHap9Nqgk8")?.allPages).toBe(true);
-    expect(t.filter((x) => x.group === "billboard")).toHaveLength(7);
+    expect(t.find((x) => x.id === "DAHap9Nqgk8")).toBeUndefined();
+    expect(t.filter((x) => x.group === "billboard")).toHaveLength(11);
   });
 });

@@ -10,7 +10,7 @@ import { SJB_VARSITY_TEMPLATES } from '../sjb-social-varsity';
 describe('Bowl selected asset ZIP', () => {
   it('includes only the selected vector and social image, in separate folders', async () => {
     const vector = SJB_SELECTABLE_ASSETS.find(a => a.group === 'Illustrator-extracts');
-    const image = SJB_SELECTABLE_ASSETS.find(a => a.group === 'Social-set2');
+    const image = SJB_SELECTABLE_ASSETS.find(a => a.group === 'Social-light');
     if (!vector || !image) throw new Error('Expected vector and social assets.');
     const svg = new TextEncoder().encode('<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0L1 1"/></svg>');
     const png = new Uint8Array(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=', 'base64'));
@@ -104,9 +104,9 @@ describe('Bowl selected asset ZIP', () => {
 });
 
 describe('Bowl matching-artwork gallery groups', () => {
-  it('condenses all 75 repeated previews without losing a downloadable file', () => {
+  it('condenses all 73 repeated previews without losing a downloadable file', () => {
     const grouped = groupSjbArtwork(SJB_SELECTABLE_ASSETS);
-    expect(grouped).toHaveLength(SJB_SELECTABLE_ASSETS.length - 75);
+    expect(grouped).toHaveLength(SJB_SELECTABLE_ASSETS.length - 73);
     expect(grouped.flatMap(item => item.assets.map(asset => asset.id)).sort()).toEqual(SJB_SELECTABLE_ASSETS.map(asset => asset.id).sort());
     expect(new Set(grouped.flatMap(item => item.assets.map(asset => asset.id))).size).toBe(SJB_SELECTABLE_ASSETS.length);
   });
@@ -120,10 +120,9 @@ describe('Bowl matching-artwork gallery groups', () => {
     const match = groupSjbArtwork(SJB_SELECTABLE_ASSETS).find(item => item.primary.id === 'frames/SJB-Frame-White-1080x1080.png');
     expect(match?.assets.map(asset => asset.file)).toEqual(['SJB-Frame-White-1080x1080.png', 'SJB-Frame-White-1080x1080@2x.png']);
   });
-  it('keeps identical shields from different social sets in their own collections', () => {
-    const set2 = SJB_SELECTABLE_ASSETS.filter(asset => asset.group === 'Social-set2');
-    const set3 = SJB_SELECTABLE_ASSETS.filter(asset => asset.group === 'Social-set3');
-    expect(groupSjbArtwork(set2).find(item => item.primary.id === 'set2/set2-bowl-shield.png')?.assets).toHaveLength(1);
-    expect(groupSjbArtwork(set3).find(item => item.primary.id === 'set3/set3-bowl-shield.png')?.assets).toHaveLength(1);
+  it('keeps the active Light shield in its own collection without retired-set aliases', () => {
+    const light = SJB_SELECTABLE_ASSETS.filter(asset => asset.group === 'Social-light');
+    expect(groupSjbArtwork(light).find(item => item.primary.id === 'light/light-bowl-shield.png')?.assets).toHaveLength(1);
+    expect(SJB_SELECTABLE_ASSETS.some(asset => /^Social-set[234]$/.test(asset.group))).toBe(false);
   });
 });

@@ -13,7 +13,7 @@ describe('Bowl development imagery', () => {
     for (const set of SJB_DEVELOPMENT_SETS) for (const image of set.images) {
       expect(image.url.length).toBeGreaterThan(0); expect(image.preview.length).toBeGreaterThan(0);
     }
-    expect(SJB_DEVELOPMENT_SETS.find(s => s.id === 'varsity-cream')?.images).toHaveLength(88);
+    expect(SJB_DEVELOPMENT_SETS.find(s => s.id === 'varsity-cream')?.images).toHaveLength(80);
   });
   it('keeps Fresno State before South Alabama', () => {
     expect(SJB_DEVELOPMENT_SETS.find(s => s.id === 'matchup')?.images.map(i => i.label)).toEqual(['Fresno State', 'South Alabama']);

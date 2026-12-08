@@ -2,7 +2,8 @@
 // here whenever a Bowl page or artwork is created or refreshed.
 import type { LinkOptions } from "@tanstack/react-router";
 import policiesEn from "@/assets/san-juan-bowl/policies/policies-en.png.asset.json";
-import calendarGround from "@/assets/sjb-calendar-style/set2-ground.jpg.asset.json";
+import calendarGround from "@/assets/sjb-calendar-style/light-ground.jpg.asset.json";
+import socialPosts from "@/assets/sjb-canva/light-tickets-ig.png.asset.json";
 import stadiumHome from "@/assets/sjb-stadium/stadium-night-wide-16x9.jpg";
 import { KIT_RELEASES } from "./brand-kit-releases";
 import { selectedBillboardArtwork } from "./sjb-selected-billboards";
@@ -96,5 +97,5 @@ export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
   },
   { title: "Digital billboards · gold player", detail: "Selected English and Spanish boards.", date: "Nov 8, 2026", image: selectedBillboardArtwork("DAHaD3KaDEU"), link: { to: "/events/san-juan-bowl/billboards" } },
   { title: "Digital billboards · light action", detail: "Wide 1,728 × 512 board.", date: "Nov 8, 2026", image: selectedBillboardArtwork("DAHaLhvVST4"), link: { to: "/events/san-juan-bowl/billboards" } },
-  { title: "Social posts", detail: "Every campaign set with Illustrator downloads.", image: "/sjb-canva/live/DAHZ-GDY4eA.png", link: { to: "/events/san-juan-bowl/social" } },
+  { title: "Social posts", detail: "Current campaign artwork with editable source links.", image: socialPosts.url, link: { to: "/events/san-juan-bowl/social" } },
 ];

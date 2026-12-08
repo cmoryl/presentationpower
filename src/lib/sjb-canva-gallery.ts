@@ -1,4 +1,5 @@
 import { SJB_CANVA_LIVE_PREVIEW_IDS } from './sjb-canva-live';
+import { sjbCanvaCollectionRetired } from './sjb-retired-announcements';
 import set4SocialPortrait from '@/assets/sjb-canva/set4-social-portrait.png.asset.json';
 import set4SocialTall from '@/assets/sjb-canva/set4-social-tall.png.asset.json';
 import set4SocialStory from '@/assets/sjb-canva/set4-social-story.png.asset.json';
@@ -87,7 +88,8 @@ const cineEmailHero = { url: '/sjb-canva/cine-email-hero.png' };
 const cineEmailHeader = { url: '/sjb-canva/cine-email-header.png' };
 const cineEmailSignature = { url: '/sjb-canva/cine-email-signature.png' };
 
-export const SJB_CANVA_COLLECTIONS = [
+/** Complete six-set source registry; Sets 2–4 remain available here only for recovery. */
+export const SJB_CANVA_COLLECTION_SOURCES = [
   { id: 'bold-graphic', name: 'Design Set 1', folderId: 'FAHZ9_NN2FQ', blurb: 'Gritty action-sports broadcast', accent: '#FFEB66' },
   { id: 'stadium-night', name: 'Design Set 2', folderId: 'FAHZ93d8ki8', blurb: 'Night grandstand + broadcast lines', accent: '#A1FBF9' },
   { id: 'action-spotlight', name: 'Design Set 3', folderId: 'FAHZ90BI6Mo', blurb: 'Player spotlight under the lights', accent: '#C2A3FF' },
@@ -95,7 +97,9 @@ export const SJB_CANVA_COLLECTIONS = [
   { id: 'light-action', name: 'Design Set 5', folderId: 'FAHZ_aTVaIg', blurb: 'Bright high-energy action', accent: '#A6FA87' },
   { id: 'light-cinematic', name: 'Design Set 6', folderId: 'FAHZ_qwxXeQ', blurb: 'Light cinematic stadium realism', accent: '#003FC7' },
 ] as const;
-export type SjbCanvaCollectionId = typeof SJB_CANVA_COLLECTIONS[number]['id'];
+export type SjbCanvaCollectionId = typeof SJB_CANVA_COLLECTION_SOURCES[number]['id'];
+/** Active collections drive guide examples; archived designs never become campaign choices. */
+export const SJB_CANVA_COLLECTIONS = SJB_CANVA_COLLECTION_SOURCES.filter(collection => !sjbCanvaCollectionRetired(collection.id));
 export interface SjbCanvaGalleryDesign {
   id: string;
   collectionId: SjbCanvaCollectionId;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SJB_CALENDAR_MODES, SJB_CALENDAR_POSTS, SJB_CALENDAR_SIZES, sjbCalendarDesign } from '../sjb-social-calendar';
+import { SJB_CALENDAR_MODES, SJB_CALENDAR_MODE_SOURCES, SJB_CALENDAR_POSTS, SJB_CALENDAR_SIZES, sjbCalendarDesign } from '../sjb-social-calendar';
 import { SJB_CALENDAR_FORMATS, sjbCalendarSequence, sjbCalendarSequenceCanvaUrl } from '../sjb-calendar-formats';
 import { SJB_RECENT_CANVA, SJB_RECENT_CANVA_ORIGINALS } from '../sjb-recent-canva';
 import { SJB_REVEAL_MATCHUP, SJB_REVEAL_RETIRED_MATCHUP, SJB_TEAM_ANNOUNCE_POSTS } from '../sjb-social-reveal';
@@ -8,6 +8,9 @@ import { SJB_SELECTABLE_ASSETS } from '../sjb-asset-selection';
 import { SJB_DEVELOPMENT_SETS } from '../sjb-development-imagery';
 import { SJB_DESIGNER_FILES } from '../sjb-designer-files';
 import { SJB_RECENT_UPDATES } from '../sjb-recent-updates';
+import { SJB_CANVA_COLLECTIONS, SJB_CANVA_COLLECTION_SOURCES } from '../sjb-canva-gallery';
+import { canvaSyncTargets, SJB_SEQUENCE_FRAME_IDS } from '../canva-sync-targets';
+import { SJB_WORKSTREAMS } from '../sjb-workstreams';
 
 describe('obsolete Bowl announcement artwork', () => {
   for (const post of ['05', '08', '12', '14', '15']) {
@@ -41,6 +44,21 @@ describe('obsolete Bowl announcement artwork', () => {
       updates: SJB_RECENT_UPDATES,
     });
     expect(publicListings).not.toMatch(/VS-Teams|Teams Announced · VS|Teams Announced VS/i);
+  });
+  it('retires Sets 2–4 everywhere active while preserving their original source registrations', () => {
+    expect(SJB_CALENDAR_MODES.map(mode => mode.id)).toEqual(['light']);
+    expect(SJB_CALENDAR_MODE_SOURCES.map(mode => mode.id)).toEqual(['dark', 'light', 'set2', 'set3', 'set4']);
+    expect(SJB_CANVA_COLLECTIONS.map(collection => collection.id)).toEqual(['bold-graphic', 'light-action', 'light-cinematic']);
+    expect(SJB_CANVA_COLLECTION_SOURCES.map(collection => collection.id)).toEqual(['bold-graphic', 'stadium-night', 'action-spotlight', 'launch', 'light-action', 'light-cinematic']);
+    expect(SJB_DEVELOPMENT_SETS.some(set => ['set2', 'set3', 'set4'].includes(set.id))).toBe(false);
+    expect(SJB_SELECTABLE_ASSETS.some(asset => ['Social-set2', 'Social-set3', 'Social-set4'].includes(asset.group))).toBe(false);
     expect(sjbCalendarDesign('02', 'set2', '1350')?.id).toBe('DAHai_eitCA');
+
+    const targets = canvaSyncTargets();
+    expect(targets.some(target => target.group === 'sequence')).toBe(false);
+    for (const id of SJB_SEQUENCE_FRAME_IDS) expect(targets.some(target => target.id === id)).toBe(false);
+    expect(targets.some(target => target.id === 'DAHap9Nqgk8')).toBe(false);
+    expect(JSON.stringify(SJB_RECENT_UPDATES)).not.toContain('set2-ground');
+    expect(SJB_WORKSTREAMS.find(work => work.id === 'social-varsity-print')?.specs.some(spec => spec.includes('campaign Sets 2–4 retired'))).toBe(true);
   });
 });

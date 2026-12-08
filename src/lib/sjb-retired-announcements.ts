@@ -14,3 +14,15 @@ export function sjbVarsityTemplateRetired(file: string): boolean {
 export function sjbDevelopmentArtworkRetired(file: string): boolean {
   return file.toLowerCase().includes("vs-teams");
 }
+
+/** Chris retired campaign Sets 2–4 on 2026-12-08; source registries stay recoverable. */
+export const SJB_RETIRED_CAMPAIGN_MODES = ["set2", "set3", "set4"] as const;
+export function sjbCampaignModeRetired(mode: string): boolean {
+  return SJB_RETIRED_CAMPAIGN_MODES.some(retired => retired === mode);
+}
+
+/** Matching numbered collections in the original six-set Canva source registry. */
+export const SJB_RETIRED_CANVA_COLLECTIONS = ["stadium-night", "action-spotlight", "launch"] as const;
+export function sjbCanvaCollectionRetired(collection: string): boolean {
+  return SJB_RETIRED_CANVA_COLLECTIONS.some(retired => retired === collection);
+}
