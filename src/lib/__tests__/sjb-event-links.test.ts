@@ -32,7 +32,7 @@ describe("Bowl event isolation", () => {
     expect(SJB_EVENT_AREAS.find((area) => area.id === "signage")?.tools.map((tool) => tool.link.hash).filter(Boolean)).toEqual(["main-stage", "pennant-banners", "feather-flags", "bus-wraps", "screen-loops"]);
   });
   it("omits every internal production destination for signed-out visitors", () => {
-    const internal = (to: string) => to === "/events/san-juan-bowl/production" || to === "/events/san-juan-bowl/creator-zone";
+    const internal = (to?: string) => to === "/events/san-juan-bowl/production" || to === "/events/san-juan-bowl/creator-zone";
     expect(sjbEventAreas(false).flatMap((area) => area.tools).filter((tool) => internal(tool.link.to))).toEqual([]);
     expect(sjbEventAreas(true).flatMap((area) => area.tools).filter((tool) => tool.link.to === "/events/san-juan-bowl/creator-zone").length).toBe(3);
   });
