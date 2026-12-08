@@ -1,8 +1,16 @@
 import mykeTowersPhoto from "@/assets/sjb/myke-towers-halftime.jpeg.asset.json";
-import compactEn from "@/assets/sjb-myke-towers/myke-towers-halftime-840-en.png.asset.json";
-import compactEs from "@/assets/sjb-myke-towers/myke-towers-halftime-840-es.png.asset.json";
-import wideEn from "@/assets/sjb-myke-towers/myke-towers-halftime-1728-en.png.asset.json";
-import wideEs from "@/assets/sjb-myke-towers/myke-towers-halftime-1728-es.png.asset.json";
+import t1080x1080en from "@/assets/sjb-myke-towers/myke-towers-template-1080x1080-en.png.asset.json";
+import t1080x1080es from "@/assets/sjb-myke-towers/myke-towers-template-1080x1080-es.png.asset.json";
+import t1080x1350en from "@/assets/sjb-myke-towers/myke-towers-template-1080x1350-en.png.asset.json";
+import t1080x1350es from "@/assets/sjb-myke-towers/myke-towers-template-1080x1350-es.png.asset.json";
+import t1080x1920en from "@/assets/sjb-myke-towers/myke-towers-template-1080x1920-en.png.asset.json";
+import t1080x1920es from "@/assets/sjb-myke-towers/myke-towers-template-1080x1920-es.png.asset.json";
+import t1920x1080en from "@/assets/sjb-myke-towers/myke-towers-template-1920x1080-en.png.asset.json";
+import t1920x1080es from "@/assets/sjb-myke-towers/myke-towers-template-1920x1080-es.png.asset.json";
+import t1728x512en from "@/assets/sjb-myke-towers/myke-towers-template-1728x512-en.png.asset.json";
+import t1728x512es from "@/assets/sjb-myke-towers/myke-towers-template-1728x512-es.png.asset.json";
+import t840x400en from "@/assets/sjb-myke-towers/myke-towers-template-840x400-en.png.asset.json";
+import t840x400es from "@/assets/sjb-myke-towers/myke-towers-template-840x400-es.png.asset.json";
 import type { SjbProductionVisual } from "./sjb-production-visuals";
 
 /** Chris supplied the performer identity and source photograph on 2026-12-08. */
@@ -47,10 +55,19 @@ export interface SjbMykeTowersBillboard {
   edit: string;
 }
 
-/** Four user-approved saved Canva designs, exported and metadata-cleaned December 8. */
+/** Chris's "MT 1080x1080" Canva template look (2026-12-08), adapted into six sizes × English/Spanish; metadata-cleaned exports.
+ * The earlier four portrait billboards stay archived as unreferenced asset pointers. */
 export const SJB_MYKE_TOWERS_BILLBOARDS: readonly SjbMykeTowersBillboard[] = [
-  { id: "DAHdJ1lu8Vs", label: "Halftime portrait · 840 × 400", lang: "en", w: 840, h: 400, image: compactEn.url, download: "myke-towers-halftime-840-en.png", edit: "https://www.canva.com/d/evBMZKFmcsDRTTo" },
-  { id: "DAHdJ_KbvLQ", label: "Halftime portrait · 840 × 400", lang: "es", w: 840, h: 400, image: compactEs.url, download: "myke-towers-halftime-840-es.png", edit: "https://www.canva.com/d/WkJ_sT8Nj4D-mcF" },
-  { id: "DAHdJ4dWv7E", label: "Halftime portrait · 1,728 × 512", lang: "en", w: 1728, h: 512, image: wideEn.url, download: "myke-towers-halftime-1728-en.png", edit: "https://www.canva.com/d/sDHWWqrKiwEBfiU" },
-  { id: "DAHdJzoRI8g", label: "Halftime portrait · 1,728 × 512", lang: "es", w: 1728, h: 512, image: wideEs.url, download: "myke-towers-halftime-1728-es.png", edit: "https://www.canva.com/d/LMwgZJmxGXNZjk5" },
+  { id: "DAHdKQUr9hs", label: "Square post · 1,080 × 1,080", lang: "en", w: 1080, h: 1080, image: t1080x1080en.url, download: "myke-towers-halftime-1080x1080-en.png", edit: "https://www.canva.com/d/0AdVCkj-bnescpz" },
+  { id: "DAHdLzKyrsI", label: "Square post · 1,080 × 1,080", lang: "es", w: 1080, h: 1080, image: t1080x1080es.url, download: "myke-towers-halftime-1080x1080-es.png", edit: "https://www.canva.com/d/D-tHbYnT-8ogkMX" },
+  { id: "DAHdL-wOhdA", label: "Feed post · 1,080 × 1,350", lang: "en", w: 1080, h: 1350, image: t1080x1350en.url, download: "myke-towers-halftime-1080x1350-en.png", edit: "https://www.canva.com/d/YRX56ihPYQvtWao" },
+  { id: "DAHdL0OfcGw", label: "Feed post · 1,080 × 1,350", lang: "es", w: 1080, h: 1350, image: t1080x1350es.url, download: "myke-towers-halftime-1080x1350-es.png", edit: "https://www.canva.com/d/1c_GID0HmFUydU4" },
+  { id: "DAHdL6LXOU8", label: "Story · 1,080 × 1,920", lang: "en", w: 1080, h: 1920, image: t1080x1920en.url, download: "myke-towers-halftime-1080x1920-en.png", edit: "https://www.canva.com/d/AITpdg22ScX7Ftm" },
+  { id: "DAHdLynN9q0", label: "Story · 1,080 × 1,920", lang: "es", w: 1080, h: 1920, image: t1080x1920es.url, download: "myke-towers-halftime-1080x1920-es.png", edit: "https://www.canva.com/d/K8kfHFAYLgKCg2W" },
+  { id: "DAHdL8RoXZo", label: "Widescreen · 1,920 × 1,080", lang: "en", w: 1920, h: 1080, image: t1920x1080en.url, download: "myke-towers-halftime-1920x1080-en.png", edit: "https://www.canva.com/d/ysXp3egcOHwpd-X" },
+  { id: "DAHdL1GNliI", label: "Widescreen · 1,920 × 1,080", lang: "es", w: 1920, h: 1080, image: t1920x1080es.url, download: "myke-towers-halftime-1920x1080-es.png", edit: "https://www.canva.com/d/fOgqPPFF4_ZmI-8" },
+  { id: "DAHdLyR18YA", label: "Wide billboard · 1,728 × 512", lang: "en", w: 1728, h: 512, image: t1728x512en.url, download: "myke-towers-halftime-1728x512-en.png", edit: "https://www.canva.com/d/3uzSVLhg-fQjr_1" },
+  { id: "DAHdL94OE6Y", label: "Wide billboard · 1,728 × 512", lang: "es", w: 1728, h: 512, image: t1728x512es.url, download: "myke-towers-halftime-1728x512-es.png", edit: "https://www.canva.com/d/VJb3WmExf8qnQky" },
+  { id: "DAHdL2Ij0Wg", label: "Compact billboard · 840 × 400", lang: "en", w: 840, h: 400, image: t840x400en.url, download: "myke-towers-halftime-840x400-en.png", edit: "https://www.canva.com/d/O6tkcP1Rk6Cdvbm" },
+  { id: "DAHdL9w7Xb8", label: "Compact billboard · 840 × 400", lang: "es", w: 840, h: 400, image: t840x400es.url, download: "myke-towers-halftime-840x400-es.png", edit: "https://www.canva.com/d/II4C-LrN_XkGZF_" },
 ];

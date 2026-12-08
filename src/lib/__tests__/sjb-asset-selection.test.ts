@@ -90,10 +90,10 @@ describe('Bowl selected asset ZIP', () => {
     expect(sources[0]?.url).toBe(sources[0]?.preview);
     expect(sources[0]?.note).toContain('explicitly approved public source downloads');
   });
-  it('includes the unchanged performer source plus all four approved halftime billboard PNGs', () => {
+  it('includes the unchanged performer source plus all twelve halftime set PNGs', () => {
     const sources = SJB_SELECTABLE_ASSETS.filter(asset => asset.group === 'Marketing-myke-towers');
-    expect(sources).toHaveLength(5);
-    expect(sources.filter(asset => asset.id.startsWith('myke-towers-billboard-'))).toHaveLength(4);
+    expect(sources).toHaveLength(13);
+    expect(sources.filter(asset => asset.id.startsWith('myke-towers-billboard-'))).toHaveLength(12);
     expect(sources.every(asset => asset.url === asset.preview && asset.url.startsWith('/__l5e/'))).toBe(true);
   });
   it('keeps Set 5 deletions out of both browsing and custom ZIP selection', () => {

@@ -20,11 +20,12 @@ describe("Myke Towers halftime source", () => {
     expect(SJB_MYKE_TOWERS_IMAGE.image).toMatch(/^\/__l5e\/assets-v1\//);
   });
 
-  it("keeps the four approved bilingual boards at native sizes with the exact confirmed wording", () => {
-    expect(SJB_MYKE_TOWERS_BILLBOARDS).toHaveLength(4);
-    expect(new Set(SJB_MYKE_TOWERS_BILLBOARDS.map((board) => board.id)).size).toBe(4);
+  it("keeps the template-look set: six sizes in English and Spanish, each its own Canva design", () => {
+    expect(SJB_MYKE_TOWERS_BILLBOARDS).toHaveLength(12);
+    expect(new Set(SJB_MYKE_TOWERS_BILLBOARDS.map((board) => board.id)).size).toBe(12);
     expect(SJB_MYKE_TOWERS_BILLBOARDS.map((board) => [board.lang, board.w, board.h])).toEqual([
-      ["en", 840, 400], ["es", 840, 400], ["en", 1728, 512], ["es", 1728, 512],
+      ["en", 1080, 1080], ["es", 1080, 1080], ["en", 1080, 1350], ["es", 1080, 1350], ["en", 1080, 1920], ["es", 1080, 1920],
+      ["en", 1920, 1080], ["es", 1920, 1080], ["en", 1728, 512], ["es", 1728, 512], ["en", 840, 400], ["es", 840, 400],
     ]);
     expect(SJB_MYKE_TOWERS_COPY.en).toEqual(["MYKE TOWERS", "HALFTIME SHOW", "SANJUANBOWL.COM"]);
     expect(SJB_MYKE_TOWERS_COPY.es).toEqual(["MYKE TOWERS", "SHOW DE MEDIO TIEMPO", "SANJUANBOWL.COM"]);
@@ -33,7 +34,7 @@ describe("Myke Towers halftime source", () => {
     expect(SJB_MYKE_TOWERS_BILLBOARDS.every((board) => board.image.startsWith("/__l5e/") && board.download.endsWith(".png"))).toBe(true);
   });
 
-  it("watches all four live Canva designs in the existing billboard picture sync", () => {
+  it("watches every live Canva design in the set in the existing billboard picture sync", () => {
     const targets = canvaSyncTargets();
     for (const board of SJB_MYKE_TOWERS_BILLBOARDS) {
       expect(targets.find((target) => target.id === board.id)).toEqual({ id: board.id, format: "png", allPages: false, group: "billboard" });
