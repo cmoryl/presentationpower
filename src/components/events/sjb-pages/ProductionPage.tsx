@@ -5,7 +5,7 @@ import { useRouterState } from "@tanstack/react-router";
 import { Button } from "@/design-system/element";
 import { SjbShell } from "@/components/events/SjbShare";
 import { SJB_EXPRESSION_TIERS } from "@/lib/san-juan-bowl";
-import { SJB_WORKSTREAMS } from "@/lib/sjb-workstreams";
+import { sjbProductionWorkstreams } from "@/lib/sjb-workstreams";
 import { useSessionUser } from "@/hooks/use-session-user";
 import { SJB_BUS_WRAP_REFERENCES, SJB_PRODUCTION_PRINT_MATERIALS, SJB_PRODUCTION_VISUALS } from "@/lib/sjb-production-visuals";
 import { ProductionVisuals } from "./ProductionVisuals";
@@ -72,7 +72,7 @@ export function ProductionPage() {
           <section key={tier.tier} aria-labelledby={`production-tier-${tier.tier}`} className="mt-10">
             <h2 id={`production-tier-${tier.tier}`} className="scroll-mt-48 border-b border-border pb-3 text-xl font-semibold">Tier {tier.tier} · {tier.name}</h2>
             <div className="divide-y divide-border">
-              {SJB_WORKSTREAMS.filter((work) => work.tier === tier.tier && !work.hidden).map((work) => (
+              {sjbProductionWorkstreams(isAdmin).filter((work) => work.tier === tier.tier).map((work) => (
                 <article key={work.id} id={work.id} className="scroll-mt-48 py-6">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h3 className="text-lg font-semibold">{work.name}</h3>

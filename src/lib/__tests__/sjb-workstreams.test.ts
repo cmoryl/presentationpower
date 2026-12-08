@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { existsSync, readdirSync } from "node:fs";
-import { SJB_WORKSTREAMS } from "../sjb-workstreams";
+import { SJB_WORKSTREAMS, sjbProductionWorkstreams } from "../sjb-workstreams";
 import { SJB_VARSITY_ALL_PSD, SJB_VARSITY_ALL_PSD_URL, SJB_VARSITY_TEMPLATES, SJB_VARSITY_TEMPLATE_SOURCES } from "../sjb-social-varsity";
 import { SJB_EXPRESSION_TIERS, SJB_LOCKUPS, SJB_EVENT, SJB_MIN_SIZES, SJB_COLORS } from "../san-juan-bowl";
 import { isPublicNoLoginPath, requiresSignInPath } from "../sign-out";
@@ -26,16 +26,19 @@ describe("Bowl design-session governance", () => {
       ["feather-flags", 2, "in progress"], ["lanyards", 2, "in progress"], ["bowl-icon", 1, "exploratory"], ["gift-certificate", 3, "live"], ["social-varsity-print", 3, "templates ready · layered"],
     ]);
   });
-  it("hides the matchup tee from the production page while it is still being worked on", () => {
+  it("shows the current supplied matchup file only to admins in Production", () => {
     const tee = SJB_WORKSTREAMS.find((w) => w.id === "matchup-tee");
     expect(tee).toBeDefined();
-    expect(tee?.hidden).toBe(true);
-    expect(SJB_WORKSTREAMS.filter((w) => !w.hidden).map((w) => w.id)).not.toContain("matchup-tee");
+    expect(tee?.adminOnly).toBe(true);
+    expect(sjbProductionWorkstreams(false).map((w) => w.id)).not.toContain("matchup-tee");
+    expect(sjbProductionWorkstreams(true).map((w) => w.id)).toContain("matchup-tee");
+    expect(tee?.liveFile.url).toBe("private:sjb-comps/sjb-shirt-audit/SJB-Matchup-Tee-LIVE_monday-Logo-Drop.ai");
+    expect(tee?.previews?.map((p) => p.url)).toEqual(["private:sjb-comps/sjb-shirt-audit/matchup-tee-live-20261208.png"]);
   });
   it("retains supplied date precision instead of inventing days", () => {
     expect(SJB_WORKSTREAMS.map((w) => w.updated)).toEqual([
       "2026-12-08",
-      "2026-12-07", "2026-12-07", "2026-12-07", "2026-12-08", "2026-12-02", "2026-12-03", "2026-12-04",
+      "2026-12-07", "2026-12-07", "2026-12-08", "2026-12-08", "2026-12-02", "2026-12-03", "2026-12-04",
       "2026-12-02", "2026-12-04", "2026-11", "2026-12-04", "2026-11", "2026-10-26", "2026-12-05", "2026-12-08",
     ]);
     expect(SJB_WORKSTREAMS.find((w) => w.id === "credentials")?.liveFile.url).toBe("https://canva.link/tr0kxesukzrcnoa");

@@ -11,8 +11,6 @@ import { SJB_TEAM_LOGO_DOWNLOADS, SJB_TEAM_LOGO_LIBRARY, SJB_TEAM_UNIVERSITY_GUI
 import { SJB_TAILGATE_WHITE_BANNER } from "./sjb-event-signs";
 import { SJB_HOTEL_ELEVATORS } from "./sjb-hotel-elevators";
 import elevatorTwoDoorsPack from "@/assets/sjb-hotel-elevators/sonesta-hotel-elevators-two-doors-v2.zip.asset.json";
-import { SJB_MATCHUP_SHIRT_EXAMPLES, SJB_SHIRT_REFRESH_DATE } from "./sjb-shirt-refresh";
-import vintageShirtComp from "@/assets/sjb-shirt-vintage/supplied-vintage.png.asset.json";
 import { SJB_VARSITY_ANIM_NOTE, SJB_VARSITY_CANVA_MASTER_WHITE, SJB_VARSITY_CANVA_MASTER_WHITE_ES, SJB_VARSITY_CANVA_MASTER, SJB_VARSITY_TEMPLATES } from "./sjb-social-varsity";
 import giftPrintEn from "@/assets/sjb-gift-certificate/SJB-Gift-Certificate-EN-Print-2up.pdf.asset.json";
 import giftPrintEs from "@/assets/sjb-gift-certificate/SJB-Gift-Certificate-ES-Print-2up.pdf.asset.json";
@@ -33,6 +31,8 @@ export interface SjbWorkstream {
   links?: { label: string; url: string }[];
   /** Keeps the record in the register while hiding the piece from the production page. */
   hidden?: boolean;
+  /** Restricted designer artwork is shown only to confirmed admins. */
+  adminOnly?: boolean;
   specs: string[];
   direction: string[];
   open: string[];
@@ -71,14 +71,13 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     open: ["Printer handoff is not certified press-ready: confirm quantities, stock, finishing, duplex registration, colour and bleed. Canva TrimBox/BleedBox extend about 0.11 in beyond MediaBox; printer must resolve before release. No crop marks, extra bleed, CMYK conversion or PDF/X certification added.", "Creator/Influencer pass name and band colour (#0A9396) remain proposed; the I zone and Social-only highlight follow Chris's December 7 direction.", `The credential proposal's navy/yellow/cyan (#0C0F22 / #FFD500 / #00ADE8) differ slightly from the brand master (${masterColours}) — align to master.`],
   },
   {
-    id: "matchup-tee", name: "Matchup tee", tier: 3, status: "in progress", updated: SJB_SHIRT_REFRESH_DATE,
-    hidden: true,
-    liveFile: { label: "Dropbox · SJB/Matchup Tees/CM_V1/SJB-Matchup-Tee-LIVE.ai (designer's file; baseline)" },
-    previews: [{ label: "Vintage football · Supplied reference, team order needs revision", url: vintageShirtComp.url }],
-    links: [{ label: "Vintage football supplied comp", url: "/events/san-juan-bowl/tshirts#sjb-vintage-shirt-comp" }, { label: "Helmet campaign shirt review studies", url: "/events/san-juan-bowl/tshirts#sjb-helmet-shirts" }, { label: "Updated matchup shirt review comps", url: "/events/san-juan-bowl/tshirts#sjb-matchup-shirts" }],
-    specs: ["Designer baseline: three artboards, 12 × 10.8 in: white, navy, and a white alternate with palms.", "Separate review comps: navy, white and charcoal; supplied team logos placed unchanged, home left; all 38 current shirt pictures refreshed across colour, role, flat-front, distressed and front/back groups; 37 tee versions have matching men/women/kids close-ups and studio companions, plus three matchup colourways; eight old monogram examples retired; replica jersey conference sleeve marks removed. Clean reusable fabric plates replace erased flat artwork. Not print masters."],
-    direction: ["For print at every stage; full crest as centrepiece with restyled SAN JUAN BOWL lettering, helmets either side, curved PUERTO RICO in the logo lettering style, date/venue line, yellow matchup ribbon; sun, where used, in the logo's sun style.", `${SJB_EVENT.home.name} is always left and ${SJB_EVENT.away.name} right. Review fan comps now integrate smaller original team marks beside the lower portion of each existing artwork, with a single aligned matchup line and shared typographic hierarchy rather than a detached logo block. Chest/upper-back placements retain wearer-specific scaling; operational role shirts remain role-led. These review copies do not replace the live designer baseline.`],
-    open: ["Four helmet campaign review studies retain Chris’s supplied campaign top artwork, current home-left marks on illustrative unbranded helmet shells, and distinct men/women/kids placement; these are not approved helmet specifications or print masters. Designer live file still needs the announced matchup update and final sign-off. School approval is not separately recorded.", "Garment sizes, fabric composition, ink system, underbase, separations, minimum printable details, cure settings and physical samples remain unconfirmed; illustrated wearer proportions do not establish production dimensions or fabric suitability.", `Review examples are on the T-shirts page (${SJB_MATCHUP_SHIRT_EXAMPLES.length} colourways); production-master preview to follow.`],
+    id: "matchup-tee", name: "Matchup tee", tier: 3, status: "in progress", updated: "2026-12-08",
+    adminOnly: true,
+    liveFile: { label: "SJB-Matchup-Tee-LIVE_monday-Logo-Drop.ai · Current designer file supplied December 8", url: "private:sjb-comps/sjb-shirt-audit/SJB-Matchup-Tee-LIVE_monday-Logo-Drop.ai" },
+    previews: [{ label: "Current matchup T-shirt artwork · Supplied Illustrator file", url: "private:sjb-comps/sjb-shirt-audit/matchup-tee-live-20261208.png" }],
+    specs: ["Supplied Illustrator 29.8 original, unchanged; one PDF-compatible artboard, 12 × 10.8 in. Preview rendered from that artboard, not a new design or garment mockup."],
+    direction: ["Chris identified this upload as the current matchup T-shirt design on December 8. It replaces the earlier production baseline; previous review comps are not current production artwork. Preserve the supplied file unchanged."],
+    open: [`The supplied artwork places ${SJB_EVENT.away.name} left and ${SJB_EVENT.home.name} right. The standing home-left rule requires the reverse; designer confirmation or a revised live file is needed, not an automatic edit.`, "Final designer/vendor release and separate school approval are not recorded. Garment sizes, fabric, inks, underbase, separations, finishing and physical samples remain unconfirmed."],
   },
   {
     id: "main-stage", name: "Main stage", tier: 2, status: "in progress", updated: "2026-12-08",
@@ -214,3 +213,7 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     open: ["Full reveal artwork with the supplied team logos remains in production. Chris selected the December 8 full Fresno State Bulldog and South Alabama Jaguars lockup as replacements for the earlier primary marks across Bowl data. The DOG and Jaguar-only originals remain alternates; earlier fs.png and ja.png are legacy sources. No separate school approval is recorded. Saved Canva previews and shirt artwork are not rewritten by these uploads and must be revised through their live design sources.", "Corner style final pick (Wedge vs Wrap).", "Anton sign-off.", "Varsity Print templates and upcoming set plans are available in the signed-in social calendar, following existing scheduled posts only. Dated artwork has not been saved: Canva returned no updated draft preview. The independent working copy remains unmodified; the original masters are untouched."],
   },
 ];
+
+export function sjbProductionWorkstreams(isAdmin: boolean): readonly SjbWorkstream[] {
+  return SJB_WORKSTREAMS.filter((work) => !work.hidden && (!work.adminOnly || isAdmin));
+}
