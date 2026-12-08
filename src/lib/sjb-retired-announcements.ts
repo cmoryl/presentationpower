@@ -26,3 +26,9 @@ export const SJB_RETIRED_CANVA_COLLECTIONS = ["stadium-night", "action-spotlight
 export function sjbCanvaCollectionRetired(collection: string): boolean {
   return SJB_RETIRED_CANVA_COLLECTIONS.some(retired => retired === collection);
 }
+
+/** Chris retired the two VIP arches and both wayfinding arrow signs on 2026-12-08; their generated files stay unlisted. */
+export const SJB_RETIRED_SIGN_SLUGS = ["vip-entrance-arch", "vip-exit-arch", "wayfinding-arrow-vip-entrance", "wayfinding-arrow-exit"] as const;
+export function sjbSignRetired(slug: string): boolean {
+  return SJB_RETIRED_SIGN_SLUGS.some(retired => retired === slug);
+}

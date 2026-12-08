@@ -3,6 +3,7 @@
 // Built by scripts/sjb-signs-tailgate-style.py. Earlier Varsity/Canva versions stay in
 // src/assets/sjb-event-signs*/ and in Canva but are no longer shown.
 import manifest from "./sjb-event-signs-tailgate.json";
+import { sjbSignRetired } from "./sjb-retired-announcements";
 import liveAi from "@/assets/sjb-event-signs-tailgate/tailgate-live-file.ai.asset.json";
 import livePreview from "@/assets/sjb-event-signs-tailgate/tailgate-live-file-preview.png.asset.json";
 import whitePreview from "@/assets/sjb-event-signs-tailgate/tailgate-banner-white-wrap-review.png.asset.json";
@@ -41,12 +42,6 @@ export const SJB_TAILGATE_WHITE_BANNER = {
   file: "tailgate-banner-white-wrap-review",
 };
 
-/** VIP arches in the same white table-wrap look (estimated 10 x 3 ft, vendor to confirm); built by scripts/sjb-tailgate-white.py. */
-export const SJB_VIP_WHITE_ARCHES = [
-  { file: "vip-entrance-arch-white-wrap-review", title: "VIP entrance arch · VIP Entrance / Entrada VIP · White table-wrap look" },
-  { file: "vip-exit-arch-white-wrap-review", title: "VIP exit arch · Exit / Salida · White table-wrap look" },
-].map((a) => ({ ...a, wIn: 120, hIn: 36, estimated: true, png: url(a.file, "png"), pdf: url(a.file, "pdf"), svg: url(a.file, "svg") }));
-
 /** "flag" = the feather-flag look (Chris's Dec 4 flags): flag sky ground, full-colour shield, white lettering, white + gold diagonal stripes over a navy corner. */
 export type SjbSignGround = "dark" | "light" | "flag";
 
@@ -63,7 +58,7 @@ export const SJB_FOOTBALL_WAYFINDING = [
   return { ...w, file, wIn: 36, hIn: 48, png: url(file, "png"), pdf: url(file, "pdf") };
 });
 
-export const SJB_EVENT_SIGNS = manifest.filter((p) => p.slug !== "football-wayfinding-sky").map((p) => ({
+export const SJB_EVENT_SIGNS = manifest.filter((p) => p.slug !== "football-wayfinding-sky" && !sjbSignRetired(p.slug)).map((p) => ({
   ...p,
   title: SJB_EVENT_SIGN_TITLES[p.slug] ?? p.slug,
   png: url(p.slug, "png"),

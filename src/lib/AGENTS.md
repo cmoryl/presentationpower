@@ -1,6 +1,6 @@
 # Events, kiosks, signage, venue maps
 
-- Bowl announcement, Varsity and Sets 2–4 retirements use `sjb-retired-announcements` across calendar, galleries, imagery, bundles and sync; originals stay archived — why: old artwork must vanish together without losing sources.
+- Bowl announcement, Varsity, Sets 2–4 and VIP arch/wayfinding-arrow sign retirements use `sjb-retired-announcements` across calendar, galleries, imagery, bundles, sync and `sjb-event-signs`; originals stay archived — why: old artwork must vanish together without losing sources.
 
 - NEXT location masthead photos resolve city-specific private references for signed-in staff and the existing approved-and-marketing-cleared guide feed for visitors; shared pages retain issued artwork — why: human event headers must not expose uncleared attendees or mix cities.
 

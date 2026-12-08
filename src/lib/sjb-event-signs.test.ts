@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SJB_EVENT_SIGNS, SJB_TAILGATE_LIVE_FILE, SJB_TAILGATE_WHITE_BANNER } from "./sjb-event-signs";
+import { SJB_RETIRED_SIGN_SLUGS, sjbSignRetired } from "./sjb-retired-announcements";
 
 const sign = (slug: string) => SJB_EVENT_SIGNS.find((s) => s.slug === slug);
 const LOOKS = [["dark", false], ["dark", true], ["light", false], ["light", true]] as const;
@@ -44,36 +45,29 @@ describe("Chris's supplied table-wrap files", () => {
     expect(s?.title).toBe("Table wrap · Main table front (Chris’s updated file)");
   });
 
-  it("generated signs still change with the ground and footer options", () => {
-    const s = sign("vip-entrance-arch");
-    expect(s).toBeDefined();
-    const dark = s!.look("dark", false);
-    const lightFooter = s!.look("light", true);
-    expect("supplied" in dark && dark.supplied).toBe(false);
-    expect(dark.pdf).toContain("vip-entrance-arch--dark.pdf");
-    expect(lightFooter.pdf).toContain("vip-entrance-arch--light-footer.pdf");
+  it("every active sign serves Chris's supplied file", () => {
+    for (const s of SJB_EVENT_SIGNS) {
+      const look = s.look("dark", false);
+      expect("supplied" in look && look.supplied).toBe(true);
+    }
   });
 });
 
-describe("Feather-flag look on tailgate and VIP signs", () => {
-  const generated = ["vip-entrance-arch", "vip-exit-arch", "wayfinding-arrow-vip-entrance", "wayfinding-arrow-exit"];
-  for (const slug of generated) {
-    it(`${slug} has flag files with and without the footer`, () => {
-      for (const footer of [false, true]) {
-        const look = sign(slug)!.look("flag", footer);
-        const v = `${slug}--flag${footer ? "-footer" : ""}`;
-        expect(look.png).toContain(`${v}.png`);
-        expect(look.pdf).toContain(`${v}.pdf`);
-      }
-    });
-  }
-  it("Chris's supplied table wraps stay unchanged under the flag look", () => {
-    expect(sign("table-wrap-main-front")!.look("flag", false).file).toBe("table-wrap-main-front-supplied");
+describe("Retired VIP arches and wayfinding arrows", () => {
+  it("keeps all four retired signs out of the active listing", () => {
+    for (const slug of SJB_RETIRED_SIGN_SLUGS) expect(sign(slug)).toBeUndefined();
   });
-  it("offers both VIP arches in the white table-wrap look with vector downloads", async () => {
-    const { SJB_VIP_WHITE_ARCHES } = await import("./sjb-event-signs");
-    expect(SJB_VIP_WHITE_ARCHES.map((a) => a.file)).toEqual(["vip-entrance-arch-white-wrap-review", "vip-exit-arch-white-wrap-review"]);
-    for (const a of SJB_VIP_WHITE_ARCHES) { expect(a.pdf).toContain(`${a.file}.pdf`); expect(a.svg).toContain(`${a.file}.svg`); }
+
+  it("keeps the retired rows recoverable in the source manifest", async () => {
+    const manifest = (await import("./sjb-event-signs-tailgate.json")).default as { slug: string }[];
+    for (const slug of SJB_RETIRED_SIGN_SLUGS) {
+      expect(sjbSignRetired(slug)).toBe(true);
+      expect(manifest.some((p) => p.slug === slug)).toBe(true);
+    }
+  });
+
+  it("leaves only the two supplied table wraps active", () => {
+    expect(SJB_EVENT_SIGNS.map((s) => s.slug)).toEqual(["table-wrap-main-front", "table-wrap-side-cube"]);
   });
 });
 
