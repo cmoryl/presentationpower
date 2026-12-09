@@ -13,7 +13,7 @@ describe("Bowl recent updates bar", () => {
   });
 
   it("shows the newest work first and every card has artwork", () => {
-    expect(SJB_RECENT_UPDATES[0]?.title).toBe("Myke Towers · Halftime billboards");
+    expect(SJB_RECENT_UPDATES[0]?.title).toBe("Tailgate stage · Chris's live layouts");
     const dated = SJB_RECENT_UPDATES.filter((u) => u.date).map((u) => Date.parse(u.date!));
     expect(dated.length).toBeGreaterThan(3);
     dated.forEach((time, i) => {

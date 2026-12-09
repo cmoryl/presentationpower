@@ -10,6 +10,7 @@ import { SJB_FEATHER_FLAGS } from "./sjb-feather-flags";
 import { SJB_BUS_WINDOW_SETS } from "./sjb-bus-windows";
 import { SJB_TAILGATE_LIVE_LAYOUTS } from "./sjb-tailgate-live-layouts";
 import { SJB_TAILGATE_REVIEWS } from "./sjb-tailgate-reviews";
+import { SJB_TAILGATE_STAGE_PACKAGE, SJB_TAILGATE_STAGE_PIECES } from "./sjb-tailgate-stage";
 
 export interface SjbProductionVisual {
   label: string;
@@ -18,6 +19,7 @@ export interface SjbProductionVisual {
   sourceUrl?: string;
   download?: string;
   downloadLabel?: string;
+  files?: readonly { label: string; url: string; download: string }[];
 }
 
 /** Supplied future studies only; never substitute these for the windows-only live brief. */
@@ -42,7 +44,12 @@ function canvaVisuals(ids: readonly string[]): SjbProductionVisual[] {
 }
 
 const available: Record<string, SjbProductionVisual[]> = {
-  "tailgate-dimensions": [...SJB_TAILGATE_LIVE_LAYOUTS.map(piece => ({ label: piece.label, image: piece.image, source: `From Chris's live Tailgate Illustrator file · ${piece.wIn} × ${piece.hIn} in · re-laid out at the supplied size; pending Chris's approval.`, sourceUrl: piece.svg })), ...SJB_TAILGATE_REVIEWS.map(piece => ({ label: piece.label, image: piece.image, source: `Element-made Tier 2 review · ${piece.wIn} × ${piece.hIn} in · ${piece.note} Designer and vendor approval pending.`, sourceUrl: piece.svg, download: `${piece.id}.png`, downloadLabel: "Download viewing PNG" }))],
+  "tailgate-dimensions": [
+    { label: "Complete tailgate stage · Schematic elevation", image: SJB_TAILGATE_STAGE_PACKAGE.elevation, source: "Current native stage pieces in place; spacing is schematic, not a vendor drawing.", download: "tailgate-stage-elevation.png", downloadLabel: "Download elevation PNG" },
+    ...SJB_TAILGATE_STAGE_PIECES.map(piece => ({ label: piece.label, image: piece.image, source: `Chris's native stage layout · ${piece.wIn} × ${piece.hIn} in · ${piece.note}`, sourceUrl: piece.svg, files: [{ label: "PDF · CMYK vector", url: piece.pdf, download: `${piece.id}.pdf` }, { label: "SVG · RGB preview", url: piece.svg, download: `${piece.id}.svg` }] })),
+    ...SJB_TAILGATE_LIVE_LAYOUTS.map(piece => ({ label: piece.label, image: piece.image, source: `Current non-stage layout · ${piece.wIn} × ${piece.hIn} in · unchanged.`, sourceUrl: piece.svg })),
+    ...SJB_TAILGATE_REVIEWS.map(piece => ({ label: piece.label, image: piece.image, source: `Earlier Element-made Tier 2 review · ${piece.wIn} × ${piece.hIn} in · ${piece.note} Designer and vendor approval pending.`, sourceUrl: piece.svg, download: `${piece.id}.png`, downloadLabel: "Download viewing PNG" })),
+  ],
   "bus-wraps": [...SJB_BUS_WINDOW_SETS],
   "feather-flags": [...SJB_FEATHER_FLAGS],
   // Credentials: admin-only on the badges page (private storage); never listed here.
@@ -57,7 +64,7 @@ const available: Record<string, SjbProductionVisual[]> = {
 export const SJB_PRODUCTION_VISUALS = SJB_WORKSTREAMS.map((work) => ({
   workstreamId: work.id,
   visuals: (work.previews ?? []).filter((preview) => preview.url).map((preview) =>
-    available[work.id]?.find((visual) => visual.image === preview.url) ?? {
+    available[work.id]?.find((visual) => visual.image === preview.url && visual.label === preview.label) ?? {
       label: preview.label, image: preview.url, source: "Supplied designer preview",
     },
   ),

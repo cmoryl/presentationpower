@@ -12,6 +12,7 @@ import { SjbGameDaySchedule } from "@/components/events/SjbGameDaySchedule";
 import { SjbStadiumNav } from "@/components/events/SjbStadiumNav";
 import { SjbStadiumViewer } from "@/components/events/SjbStadiumViewer";
 import { SJB_STADIUM_EVIDENCE } from "@/lib/sjb-stadium-evidence";
+import { SJB_TAILGATE_STAGE_PACKAGE } from "@/lib/sjb-tailgate-stage";
 
 const aerialConcept = aerialAsset.url;
 const pregameConcept = pregameAsset.url;
@@ -47,6 +48,22 @@ export function StadiumPage() {
             <div><dt className="flex items-center gap-2 text-sm font-semibold"><Armchair className="size-4 shrink-0" />04 · Outdoor lounge</dt><dd className="mt-1 text-sm text-muted-foreground">Shaded seating, tables and umbrellas.</dd></div>
           </dl>
           <p className="text-sm text-muted-foreground">AI-generated concept showing the planned football conversion inside the existing stadium; field positioning is illustrative, not an approved conversion plan. All four outdoor areas are suggestions; locations, land availability, access and footprints require venue approval. Geography is not to scale; not for navigation or site planning.</p>
+        </section>
+        <section id="tailgate-stage-layouts" tabIndex={-1} aria-labelledby="sjb-tailgate-stage-title" className="space-y-3 border-b pb-6">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold uppercase text-muted-foreground">Chris's native stage layouts · December 9</p>
+              <h2 id="sjb-tailgate-stage-title" className="text-2xl font-semibold">Tailgate stage · Complete elevation</h2>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Button asChild variant="outline"><a href={SJB_TAILGATE_STAGE_PACKAGE.elevation} download="tailgate-stage-elevation.png"><Download className="size-4" />Download elevation</a></Button>
+              {!share && <Button asChild variant="outline"><a href="/events/san-juan-bowl/production#tailgate-dimensions">View current stage files</a></Button>}
+            </div>
+          </div>
+          <PlanZoomFrame label="Chris's Tailgate stage elevation">
+            <img src={SJB_TAILGATE_STAGE_PACKAGE.elevation} alt="Schematic El Gran Combo tailgate stage elevation with four strips, two navy pennants, lower front and die-cut Bowl badge from Chris's native Illustrator layouts" width={4464} height={2160} className="h-auto w-full" />
+          </PlanZoomFrame>
+          <p className="text-sm text-muted-foreground">Built from Chris's tailgate-start.ai with eight native CMYK vector pieces at the supplied sizes. This is a schematic elevation, not installation photography; spacing is not a vendor drawing. Awaiting Chris's review; bleed and safe zones are not yet supplied.</p>
         </section>
         <section id="stadium-area" tabIndex={-1} aria-labelledby="sjb-aerial-title" className="space-y-3 pb-6">
           <div className="flex flex-wrap items-end justify-between gap-3">

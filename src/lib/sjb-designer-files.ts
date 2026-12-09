@@ -15,8 +15,10 @@ import { SJB_RECREATED_FRAMES, SJB_RECREATED_FRAME_SOURCE } from './sjb-recreate
 import { SJB_FOOTBALL_WAYFINDING, SJB_REGISTRATION_TABLE_WRAPS } from './sjb-event-signs';
 import { SJB_APPROVED_SHIRT } from './sjb-approved-shirt';
 import { SJB_TEAM_LOGO_DOWNLOADS, SJB_TEAM_LOGO_LIBRARY, SJB_TEAM_UNIVERSITY_GUIDE } from './sjb-team-logo-sources';
-import { SJB_TAILGATE_LIVE_LAYOUTS } from './sjb-tailgate-live-layouts';
+import { SJB_TAILGATE_LIVE_LAYOUTS, SJB_TAILGATE_SUPERSEDED_LAYOUTS, SJB_TAILGATE_SUPERSEDED_NOTE } from './sjb-tailgate-live-layouts';
 import { SJB_TAILGATE_REVIEWS } from './sjb-tailgate-reviews';
+import { SJB_TAILGATE_STAGE_PACKAGE, SJB_TAILGATE_STAGE_PIECES, SJB_TAILGATE_STAGE_PROVENANCE, SJB_TAILGATE_STAGE_SOURCE } from './sjb-tailgate-stage';
+import { SJB_TAILGATE_DIMENSIONS } from './sjb-tailgate-dimensions';
 
 export interface SjbDesignerFileLink { label: string; url: string; kind: 'canva' | 'source' | 'print' }
 export interface SjbDesignerFile {
@@ -40,9 +42,11 @@ const teamDesignerFile = (team: 'home' | 'away'): SjbDesignerFile => {
   };
 };
 export const SJB_DESIGNER_FILES: readonly SjbDesignerFile[] = [
-  { id: 'tailgate-live-layouts', title: 'Tailgate · Live file at new dimensions', area: 'Signage', state: 'From live Illustrator file · approval pending', updated: '2026-12-08', image: SJB_TAILGATE_LIVE_LAYOUTS[0].image, note: "Chris's live Tailgate artwork re-laid out at the supplied tailgate sizes; vector, outlined lettering, nothing redrawn or stretched. Pending Chris's approval.", files: SJB_TAILGATE_LIVE_LAYOUTS.flatMap(piece => [{ label: `${piece.label} · SVG`, url: piece.svg, kind: 'source' as const }, { label: `${piece.label} · PDF`, url: piece.pdf, kind: 'source' as const }]) },
+  { id: 'tailgate-stage-live', title: 'Tailgate stage · Chris’s native live layouts', area: 'Signage', state: "Built from designer's file · awaiting Chris's review", updated: SJB_TAILGATE_STAGE_SOURCE.updated, image: SJB_TAILGATE_STAGE_PACKAGE.elevation, note: SJB_TAILGATE_STAGE_PROVENANCE, files: [{ label: SJB_TAILGATE_STAGE_SOURCE.label, url: SJB_TAILGATE_STAGE_SOURCE.url, kind: 'source' }, { label: 'All eight pieces · Combined CMYK PDF', url: SJB_TAILGATE_STAGE_PACKAGE.combinedPdf, kind: 'print' }, { label: 'Complete supplied package · ZIP', url: SJB_TAILGATE_STAGE_PACKAGE.zip, kind: 'source' }, { label: 'Package README', url: SJB_TAILGATE_STAGE_PACKAGE.readme, kind: 'source' }, { label: 'Supplied manifest.json', url: SJB_TAILGATE_STAGE_PACKAGE.manifest, kind: 'source' }, ...SJB_TAILGATE_STAGE_PIECES.flatMap(piece => [{ label: `${piece.label} · CMYK PDF`, url: piece.pdf, kind: 'print' as const }, { label: `${piece.label} · RGB SVG`, url: piece.svg, kind: 'source' as const }])] },
+  { id: 'tailgate-live-layouts', title: 'Tailgate · Entrance, barrier & photo wall', area: 'Signage', state: 'Earlier live-file layouts · unchanged', updated: '2026-12-08', image: SJB_TAILGATE_LIVE_LAYOUTS[0].image, note: "The stadium header, barrier and photo-wall study remain unchanged. Current stage artwork is listed separately from tailgate-start.ai.", files: SJB_TAILGATE_LIVE_LAYOUTS.flatMap(piece => [{ label: `${piece.label} · SVG`, url: piece.svg, kind: 'source' as const }, { label: `${piece.label} · PDF`, url: piece.pdf, kind: 'source' as const }]) },
+  { id: 'tailgate-superseded-layouts', title: 'Tailgate stage · Superseded re-layouts', area: 'Signage', state: SJB_TAILGATE_SUPERSEDED_NOTE, updated: '2026-12-09', image: SJB_TAILGATE_SUPERSEDED_LAYOUTS[0].image, note: `${SJB_TAILGATE_SUPERSEDED_NOTE}. Original files retained for history only; not current stage artwork.`, files: SJB_TAILGATE_SUPERSEDED_LAYOUTS.flatMap(piece => [{ label: `${piece.label} · Superseded SVG`, url: piece.svg, kind: 'source' as const }, { label: `${piece.label} · Superseded PDF`, url: piece.pdf, kind: 'print' as const }]) },
   { id: 'tailgate-review-set', title: 'Tailgate · Coordinated signage reviews', area: 'Signage', state: 'Element-made review variations · approval pending', updated: '2026-12-08', image: SJB_TAILGATE_REVIEWS.find(piece => piece.id === 'tailgate-stage-elevation-review')?.image, note: 'Eight dimension-led reviews in the current Bowl look; unchanged supplied badge and outlined lettering. Photo-wall face, pennant tip inclusion, structural gaps, bleed and finishing remain unconfirmed. Original live masters and retired VIP exclusions remain unchanged; no new Canva file is claimed.', files: SJB_TAILGATE_REVIEWS.flatMap(piece => [{ label: `${piece.label} · SVG`, url: piece.svg, kind: 'source' as const }, { label: `${piece.label} · Review PDF`, url: piece.pdf, kind: 'print' as const }]) },
-  ...SJB_WORKSTREAMS.filter(w => w.id === 'tailgate-dimensions').map(w => ({ id: w.id, title: w.name, area: 'Signage' as const, state: 'Supplied measurement reference · not artwork', updated: w.updated, note: [...w.specs, ...w.open].join(' '), files: w.liveFile.url ? [{ label: 'Unchanged supplied dimension PDF', url: w.liveFile.url, kind: 'source' as const }] : [] })),
+  ...SJB_WORKSTREAMS.filter(w => w.id === 'tailgate-dimensions').map(w => ({ id: w.id, title: 'Tailgate · Supplied dimension reference', area: 'Signage' as const, state: 'Supplied measurement reference · not artwork', updated: SJB_TAILGATE_DIMENSIONS.received, note: [...w.specs, ...w.open].join(' '), files: [{ label: 'Unchanged supplied dimension PDF', url: SJB_TAILGATE_DIMENSIONS.source, kind: 'source' as const }] })),
   teamDesignerFile('home'),
   teamDesignerFile('away'),
   { id: 'south-alabama-university-guide', title: SJB_TEAM_UNIVERSITY_GUIDE.title, area: 'Team brand sources', state: 'Supplied institutional reference · staff only', updated: '2026-12-08', image: SJB_TEAM_LOGO_LIBRARY.find(entry => entry.id === 'south-primary')?.preview, note: SJB_TEAM_UNIVERSITY_GUIDE.note, files: [{ label: `Unchanged original PDF · ${SJB_TEAM_UNIVERSITY_GUIDE.pages} pages`, url: SJB_TEAM_UNIVERSITY_GUIDE.url, kind: 'source' }] },
@@ -93,7 +97,9 @@ const PUBLIC_SOURCE_IDS = new Set([
   'approved-shirt',
   'registration-table-wraps',
   'tailgate-review-set',
+  'tailgate-stage-live',
   'tailgate-live-layouts',
+  'tailgate-superseded-layouts',
 ]);
 
 /** Curated source handoff: no edit links, restricted artist originals or standalone stock images. */

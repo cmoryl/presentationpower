@@ -1,3 +1,9 @@
+## Chris's Tailgate stage live layouts (December 9)
+- [x] Host the complete supplied stage package unchanged, with metadata-clean PNGs and byte-verified downloads; preserve `tailgate-start.ai` as the designer source. All 30 hosted files match the supplied bytes; all eight PDFs match their supplied dimensions.
+- [x] Make the eight native-stage pieces current in Production, Master Assets, Designer files and the workstream; retain four earlier stage re-layouts only as superseded archives and leave the header, barrier and photo wall unchanged.
+- [x] Add the large elevation to Production, newest-first Recent updates and Stadium; copy the supplied scripts and record provenance/open print items. Public event, Stadium and Designer files were visually checked, and a real combined-PDF download matched the original.
+- [ ] Signed-in Production appearance remains unverified because temporary test-user creation returns HTTP 500. Chris's review, vendor bleed/safe zones, pennant-tip confirmation and remaining print specifications stay open.
+
 ## Tailgate styled review set
 - [x] Create eight coordinated Tier 2 reviews from the supplied dimensions using the current Tailgate look and unchanged approved badge; preserve retired VIP exclusions and separate unconfirmed wall/pennant assumptions.
 - [x] Add review SVG/PDF files and PNG previews to Production, designer sources and Master Assets; verify physical PDF dimensions and outlined lettering. Visual review caught title/badge and lower-front/pennant overlap in the elevation; corrected spacing and re-rendered it.

@@ -31,8 +31,10 @@ describe('supplied tailgate dimension reference', () => {
   it('keeps the 7 ft badge width proportional rather than inventing it', () => {
     expect(d.stageBadge).toEqual({ page: 8, heightIn: 84, width: 'proportional' });
   });
-  it('shares one source across internal records without adding it to public designer downloads', () => {
-    expect(SJB_WORKSTREAMS.find(w => w.id === 'tailgate-dimensions')?.liveFile.url).toBe(d.source);
+  it('keeps the dimension reference linked beside the new native stage source without making it public', () => {
+    const work = SJB_WORKSTREAMS.find(w => w.id === 'tailgate-dimensions');
+    expect(work?.liveFile.url).not.toBe(d.source);
+    expect(work?.links?.some(link => link.url === d.source)).toBe(true);
     expect(SJB_DESIGNER_FILES.find(w => w.id === 'tailgate-dimensions')?.files[0]?.url).toBe(d.source);
     expect(SJB_PUBLIC_DESIGNER_FILES.some(w => w.id === 'tailgate-dimensions')).toBe(false);
   });
