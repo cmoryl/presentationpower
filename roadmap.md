@@ -1,3 +1,9 @@
+## On-field screens (December 9)
+- [x] 24 requirement/area tests pass; automatic build OK; desktop/phone visitors still see only Coming soon with no overflow.
+- [ ] Signed-in screen-brief appearance could not be verified: temporary test-account creation returned HTTP 500.
+- [x] Record supplied 882 × 666 screen, 15-second 1920 × 1080 / 1080p or 4K / 30 fps / H.264 MP4 video, and 72–300 DPI artwork in the stage page and register; existing campaign files unchanged.
+- [ ] Create still/video artwork and live files after the user chooses the existing look; screen mapping and exact optional 4K raster await vendor confirmation.
+
 ## Complete Bowl asset organisation from cee2759
 - [x] 1. Full collapsed Socials Archive cards; retain parked calendar and existing anchors.
 - [x] 2. Shared index-driven galleries and per-area strips; preserve curated access and removals.

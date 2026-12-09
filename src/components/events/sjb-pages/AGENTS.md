@@ -58,3 +58,5 @@
 - Area strips and Master Assets share `indexedMasterAssets` plus persisted removals; public rows remain limited to the curated catalogue, credentials excluded — why: area counts, galleries and filters must agree without expanding access.
 
 - Unfiled source-reference findings appear only through the explicit signed-in admin filter, never public/share or default galleries, with no download controls — why: uncertain provenance cannot create new release or public access.
+
+- On-field screen requirements share sjb-on-field-screens between the stage page and register; supplied display pixels remain separate from video raster and other stage LEDs — why: mismatched aspect ratios require vendor mapping, not stretched artwork.
