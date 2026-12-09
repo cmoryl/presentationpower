@@ -1,5 +1,8 @@
 import { canonicalBowlPointers, canonicalBowlUrl } from './sjb-asset-canonical';
 import bundled from './sjb-bundled-asset-inventory.json';
+import lifecycle from './sjb-asset-lifecycle.json';
+import { SJB_SOCIAL_ARCHIVE } from './sjb-social-archive';
+import { SJB_APPROVED_SHIRT } from './sjb-approved-shirt';
 import { SJB_STAGE_ILLUSTRATOR_SETS } from './sjb-stage-illustrator';
 import { SJB_VIP_HEADER, SJB_ENTRANCE_REFERENCES } from './sjb-entrances';
 import { sjbMasterAssets, type SjbSelectableAsset } from './sjb-asset-selection';
@@ -68,10 +71,10 @@ export function inferBowlArea(text: string): SjbAssetArea {
 export function classifyBowlAsset(text: string): SjbAssetStatus {
   if (/superseded|earlier original/i.test(text)) return 'Superseded';
   if (/retired|withdrawn|archived/i.test(text)) return 'Retired';
-  if (/calendar|parked/i.test(text)) return 'Parked';
-  if (/test|review|concept|study|draft|not approved/i.test(text)) return 'Test';
+  if (/parked/i.test(text)) return 'Parked';
+  if (/\btest\b|review|concept|study|draft|not approved/i.test(text)) return 'Test';
   if (/reference|construction|dimension|measurement/i.test(text)) return 'Reference';
-  if (/current|approved|supplied original|unchanged native|finished|active|saved/i.test(text)) return 'Current';
+  if (/\bcurrent\b|\bapproved\b/i.test(text)) return 'Current';
   if (/working|pending|in progress/i.test(text)) return 'In progress';
   return 'Unlabeled';
 }
@@ -91,10 +94,10 @@ function add(url: string, meta: Partial<SjbIndexedAsset> = {}) {
   const extension = file.split('.').pop()?.toLowerCase() ?? '';
   const entry: SjbIndexedAsset = prior ?? { id: `asset:${url}`, title: file, area, areas: [area], kind: /mp4|webm/.test(extension) ? 'video' : /ai|psd|zip/.test(extension) ? 'live source' : 'preview', status: 'Unlabeled', language: language(file), sizeLabel: 'Size not recorded', formats: extension ? [extension] : [], sourceLiveFile: null, updated: null, url, preview: /png|jpe?g|svg|webp/.test(extension) ? url : '', file, paths: [], bytes: null, public: false, adminOnly: /private:|creator-zone|credential|shirt-(?:audit|studio|review|finetune)/i.test(url), registered: false };
   const areas = [...new Set([...entry.areas, area, ...(meta.areas ?? [])])];
-  rows.set(url, { ...entry, ...meta, area: entry.area, areas, paths: [...new Set([...entry.paths, ...(meta.paths ?? [])])], public: entry.public || meta.public === true, adminOnly: entry.adminOnly || meta.adminOnly === true });
+  rows.set(url, { ...entry, ...meta, status: meta.status === 'Unlabeled' && entry.status !== 'Unlabeled' ? entry.status : meta.status ?? entry.status, area: entry.area, areas, paths: [...new Set([...entry.paths, ...(meta.paths ?? [])])], public: entry.public || meta.public === true, adminOnly: entry.adminOnly || meta.adminOnly === true });
 }
-for (const [path, pointer] of Object.entries(pointers)) add(pointer.url, { title: pointer.original_filename, file: pointer.original_filename, bytes: pointer.size, updated: pointer.created_at, paths: [path.replace('../', 'src/')] });
-for (const asset of bundled) add(asset.url, { title: asset.title, file: asset.title, bytes: asset.size, paths: [asset.path] });
+for (const [path, pointer] of Object.entries(pointers)) add(pointer.url, { area: inferBowlArea(path), title: pointer.original_filename ?? path.split('/').pop()?.replace('.asset.json', '') ?? 'Asset', file: pointer.original_filename ?? path.split('/').pop()?.replace('.asset.json', '') ?? 'asset', bytes: pointer.size, updated: pointer.created_at, paths: [path.replace('../', 'src/')] });
+for (const asset of bundled) add(asset.url, { area: inferBowlArea(asset.path), title: asset.title, file: asset.title, bytes: asset.size, paths: [asset.path] });
 
 interface Projection { area: SjbAssetArea; kind?: SjbAssetKind; status?: SjbAssetStatus; public?: boolean; adminOnly?: boolean; sourceLiveFile?: string | null; updated?: string | null }
 function project(value: unknown, context: Projection, inheritedTitle = '') {
@@ -112,7 +115,7 @@ function project(value: unknown, context: Projection, inheritedTitle = '') {
     } else if (val && typeof val === 'object') project(val, { ...context, ...(source ? { sourceLiveFile: source } : {}) }, text);
   }
 }
-for (const work of SJB_WORKSTREAMS) project(work, { area: inferBowlArea(work.id), status: work.status === 'concept' || work.status === 'exploratory' ? 'Test' : work.status === 'in progress' ? 'In progress' : 'Current', adminOnly: work.adminOnly === true || work.id === 'creator-zone', sourceLiveFile: work.liveFile.url ?? work.liveFile.label, updated: work.updated });
+for (const work of SJB_WORKSTREAMS) project(work, { area: inferBowlArea(work.id), status: work.status === 'concept' || work.status === 'exploratory' ? 'Test' : work.status === 'live' ? 'Current' : 'In progress', adminOnly: work.adminOnly === true || work.id === 'creator-zone', sourceLiveFile: work.liveFile.url ?? work.liveFile.label, updated: work.updated });
 project(SJB_DESIGNER_FILES, { area: 'Brand' });
 project(SJB_PUBLIC_DESIGNER_FILES, { area: 'Brand', public: true });
 for (const look of SJB_TAILGATE_STAGE_LOOKS) project(look, { area: 'Tailgate', status: look.id === 'a' ? 'Current' : 'Test' });
@@ -130,6 +133,9 @@ project(SJB_TAILGATE_REVIEWS, { area: 'Tailgate', status: 'Test' });
 project(SJB_SCREEN_LOOPS, { area: 'Billboards', status: 'Current' });
 project(SJB_CREATOR_ZONE_DEMOS, { area: 'Creator Zone', status: 'Test', adminOnly: true });
 project(SJB_CREATOR_ZONE_KITS, { area: 'Creator Zone', status: 'Test', adminOnly: true });
+project(SJB_SOCIAL_ARCHIVE, { area: 'Socials' });
+for (const card of SJB_SOCIAL_ARCHIVE) project(card, { area: 'Socials', status: card.status });
+project(SJB_APPROVED_SHIRT, { area: 'Apparel', status: 'Current' });
 project(SJB_SOCIAL_STUDIO_DESIGNS, { area: 'Socials', status: 'Parked', public: true });
 project(SJB_SOCIAL_FRAMES, { area: 'Socials', status: 'Current', public: true });
 project(SJB_RECREATED_FRAMES, { area: 'Socials', status: 'Test', public: true });
@@ -155,6 +161,11 @@ for (const original of sjbMasterAssets()) {
 }
 for (const photo of SJB_FRESNO_ACTION_PHOTOS) {
   add(photo.image, { id: photo.id, title: photo.label, area: 'Socials', areas: ['Socials', 'Billboards'], status: 'Current', kind: 'artwork', public: SJB_FRESNO_ACTION_PERMISSION.public, registered: true, preview: photo.preview, file: photo.file, sizeLabel: `${photo.width} × ${photo.height} px`, bytes: photo.bytes, sourceLiveFile: 'TransPerfect-supplied Fresno State action-photo originals', updated: SJB_FRESNO_ACTION_PERMISSION.confirmed });
+}
+const recordedLifecycle: Readonly<Record<string, { status: string; evidence: string }>> = lifecycle;
+for (const [url, asset] of rows) {
+  const recorded = recordedLifecycle[url];
+  if (recorded && SJB_ASSET_STATUSES.some(status => status === recorded.status)) rows.set(url, { ...asset, status: recorded.status as SjbAssetStatus });
 }
 export const SJB_ASSET_INDEX: readonly SjbIndexedAsset[] = [...rows.values()];
 export interface SjbAssetFilters { area?: string; status?: string; kind?: string; language?: string; showArchive?: boolean }

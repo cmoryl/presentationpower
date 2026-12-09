@@ -40,3 +40,5 @@
 - Event web-reference, map-preview, SF issued-map and venue-spot submission component rules live in `src/components/events/AGENTS.md`.
 
 - Byte-verified Bowl duplicate references resolve through `sjb-asset-canonical`; retain all immutable pointers and hosted copies — why: one active URL must not break issued historical links.
+
+- Bowl lifecycle annotations require recorded registry or explicit-label evidence; review suggestions live only in docs and never feed status or public access — why: metadata organisation must not invent approval.
