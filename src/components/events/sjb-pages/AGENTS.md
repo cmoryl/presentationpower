@@ -56,3 +56,5 @@
 - Bowl archive cards project preserved campaign registries with staff-only archived pictures; public cards carry names/counts only — why: archive browsing must not restore retired public artwork.
 
 - Area strips and Master Assets share `indexedMasterAssets` plus persisted removals; public rows remain limited to the curated catalogue, credentials excluded — why: area counts, galleries and filters must agree without expanding access.
+
+- Unfiled source-reference findings appear only through the explicit signed-in admin filter, never public/share or default galleries, with no download controls — why: uncertain provenance cannot create new release or public access.

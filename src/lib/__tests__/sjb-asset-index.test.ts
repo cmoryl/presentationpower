@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SJB_ASSET_INDEX, filterBowlAssets, bowlAssetsForAccess, indexedMasterAssets, newBowlDownloadName } from '../sjb-asset-index';
+import { SJB_ASSET_INDEX, filterBowlAssets, bowlAssetsForAccess, indexedMasterAssets, unfiledBowlAssets, newBowlDownloadName } from '../sjb-asset-index';
 import { SJB_EVENT_AREAS } from '../event-registry';
 import { SJB_RECENT_UPDATES } from '../sjb-recent-updates';
 import { SJB_SCREEN_LOOPS } from '../sjb-screen-loops';
@@ -7,6 +7,14 @@ import { sjbMasterAssets } from '../sjb-asset-selection';
 import { SJB_FOOTBALL_WAYFINDING, SJB_TAILGATE_LIVE_FILE, SJB_TAILGATE_WHITE_BANNER, SJB_REGISTRATION_TABLE_WRAPS } from '../sjb-event-signs';
 import { SJB_FEATHER_FLAGS } from '../sjb-feather-flags';
 describe('Bowl asset organisation', () => {
+  it('keeps Unfiled hidden by default and out of every visitor catalogue', () => {
+    expect(unfiledBowlAssets(false, false, false)).toEqual([]);
+    expect(unfiledBowlAssets(true, true, true)).toEqual([]);
+    expect(unfiledBowlAssets(true, false, false)).toEqual([]);
+    expect(unfiledBowlAssets(true, false, true).length).toBeGreaterThan(0);
+    expect(filterBowlAssets(SJB_ASSET_INDEX, { showArchive: true }).some(asset => asset.unfiled)).toBe(false);
+  });
+
   it('keeps public area galleries within the curated catalogue and applies removals', () => {
     const catalogue = sjbMasterAssets(); const first = catalogue[0];
     expect(first).toBeDefined(); if (!first) return;

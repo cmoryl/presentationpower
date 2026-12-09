@@ -1,6 +1,7 @@
 import { canonicalBowlPointers, canonicalBowlUrl } from './sjb-asset-canonical';
 import bundled from './sjb-bundled-asset-inventory.json';
 import lifecycle from './sjb-asset-lifecycle.json';
+import orphanRecords from './sjb-asset-orphans.json';
 import { SJB_SOCIAL_ARCHIVE } from './sjb-social-archive';
 import { SJB_APPROVED_SHIRT } from './sjb-approved-shirt';
 import { SJB_STAGE_ILLUSTRATOR_SETS } from './sjb-stage-illustrator';
@@ -42,7 +43,7 @@ export interface SjbIndexedAsset {
   id: string; title: string; area: SjbAssetArea; areas: SjbAssetArea[]; kind: SjbAssetKind; status: SjbAssetStatus;
   language: SjbAssetLanguage; sizeLabel: string; formats: string[]; sourceLiveFile: string | null; updated: string | null;
   url: string; preview: string; file: string; paths: string[]; bytes: number | null; public: boolean; adminOnly: boolean;
-  registered: boolean; original?: SjbSelectableAsset;
+  registered: boolean; unfiled?: boolean; original?: SjbSelectableAsset;
 }
 interface Pointer { url: string; original_filename: string; size: number; created_at: string }
 // Empty legacy pointers are audit findings, not importable JSON. No file is deleted.
@@ -167,10 +168,14 @@ for (const [url, asset] of rows) {
   const recorded = recordedLifecycle[url];
   if (recorded && SJB_ASSET_STATUSES.some(status => status === recorded.status)) rows.set(url, { ...asset, status: recorded.status as SjbAssetStatus });
 }
-export const SJB_ASSET_INDEX: readonly SjbIndexedAsset[] = [...rows.values()];
+const unfiledUrls = new Set(Object.keys(orphanRecords));
+export const SJB_ASSET_INDEX: readonly SjbIndexedAsset[] = [...rows.values()].map(asset => ({ ...asset, unfiled: unfiledUrls.has(asset.url) }));
+export function unfiledBowlAssets(signedIn: boolean, share: boolean, admin: boolean) {
+  return signedIn && !share && admin ? SJB_ASSET_INDEX.filter(asset => asset.unfiled) : [];
+}
 export interface SjbAssetFilters { area?: string; status?: string; kind?: string; language?: string; showArchive?: boolean }
 export function filterBowlAssets(assets: readonly SjbIndexedAsset[], filters: SjbAssetFilters = {}) {
-  return assets.filter(asset => (filters.showArchive || asset.status === 'Current' || asset.status === 'Unlabeled') && (!filters.area || filters.area === 'all' || asset.areas.includes(filters.area as SjbAssetArea)) && (!filters.status || filters.status === 'all' || asset.status === filters.status) && (!filters.kind || filters.kind === 'all' || asset.kind === filters.kind) && (!filters.language || filters.language === 'all' || asset.language === filters.language));
+  return assets.filter(asset => !asset.unfiled && (filters.showArchive || asset.status === 'Current' || asset.status === 'Unlabeled') && (!filters.area || filters.area === 'all' || asset.areas.includes(filters.area as SjbAssetArea)) && (!filters.status || filters.status === 'all' || asset.status === filters.status) && (!filters.kind || filters.kind === 'all' || asset.kind === filters.kind) && (!filters.language || filters.language === 'all' || asset.language === filters.language));
 }
 export function bowlAssetsForAccess(signedIn: boolean, share: boolean, admin = false) {
   return SJB_ASSET_INDEX.filter(asset => asset.registered && asset.area !== 'Credentials' && (!/sjb-gift-certificate/i.test(`${asset.url} ${asset.file}`) || /VOID-Example\.jpg$/i.test(asset.file)) && (signedIn && !share ? !asset.adminOnly || admin : asset.public && !asset.adminOnly) && !/canva\.com|dropbox/i.test(asset.url));

@@ -48,6 +48,36 @@ def source_references(rows):
         row['currentReferences'] = sorted(refs[path] | refs['@/' + path.removeprefix('src/')] | refs[url])
     return refs
 
+
+# Provenance authorities for generated families; not lifecycle or approval rules.
+GENERATED_FAMILIES = {
+    'sjb-shirt': 'scripts/sjb-shirt-audit.py',
+    'sjb-illustrator': 'scripts/sjb-illustrator-masters.py',
+    'sjb-lettering': 'scripts/sjb-lettering-exact.py',
+    'sjb-lockups': 'scripts/sjb-lockups.py',
+    'sjb-mark': 'scripts/sjb-small-mark.py',
+    'sjb-billboards': 'scripts/sjb-billboards.py',
+    'sjb-set5': 'src/lib/sjb-set5-assets.ts',
+    'sjb-sequence': 'src/lib/sjb-post-sequences.ts',
+}
+
+def orphan_class(row, indexed, aliases, linked_urls):
+    url = canonical(row['url'], aliases); live = indexed.get(url)
+    if row['url'] != url:
+        return 'superseded', 'Byte-identical historical alias; active references use ' + url
+    if row['status'] in ['Retired', 'Superseded']:
+        return 'superseded', row['statusEvidence']
+    if live and live.get('sourceLiveFile') and row['format'] in ['png', 'jpg', 'jpeg', 'webp', 'svg']:
+        return 'preview of a linked master', live['sourceLiveFile']
+    if url in linked_urls or (live and live['registered']):
+        return 'preview of a linked master' if row['format'] in ['png', 'jpg', 'jpeg', 'webp'] else 'generated intermediate', 'Retained by an existing source registry or linked artwork record'
+    for family, authority in GENERATED_FAMILIES.items():
+        if family in row['path'] and (ROOT / authority).exists():
+            return 'generated intermediate', 'Generated family provenance: ' + authority
+    if '/sjb-canva/live/' in row['path'] or re.search(r'sjb-(?:card-covers|sign-lettering|tailgate-reviews|tailgate-stage|social-frames)', row['path']):
+        return 'generated intermediate', 'Existing exported snapshot / vector extraction / review family; no production release inferred'
+    return 'truly unreferenced', 'No direct source reference, registered master relationship, canonical use or recorded generated-family provenance found in the checked repository; storage/ZIP runtime use is not asserted'
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--index', required=True)
@@ -97,7 +127,21 @@ def main():
             clean = lambda v: str(v or 'No thumbnail recorded').replace('|', '\\|').replace('\n', ' ')
             md.append('| ' + ' | '.join(clean(v) for v in [row['thumbnail'], row['title'], row['path'], row['suggestedStatus']]) + ' |')
     (ROOT / 'docs/sjb-asset-review-list.md').write_text('\n'.join(md) + '\n')
+    if args.orphans:
+        linked_urls = {row['canonicalUrl'] for row in rows if row['currentReferences'] or row['registered'] or not row['orphan']}
+        orphan_rows = [row for row in rows if row['orphan']]
+        orphan_annotations = {}
+        for row in orphan_rows:
+            row['orphanClass'], row['orphanEvidence'] = orphan_class(row, indexed, aliases, linked_urls)
+            if row['url'] and row['orphanClass'] == 'truly unreferenced':
+                orphan_annotations[row['canonicalUrl']] = {'classification': row['orphanClass'], 'evidence': row['orphanEvidence'], 'path': row['path']}
+        (ROOT / 'src/lib/sjb-asset-orphans.json').write_text(json.dumps(orphan_annotations, indent=2) + '\n')
+        (ROOT / 'docs/sjb-asset-orphan-classification.json').write_text(json.dumps(orphan_rows, indent=2) + '\n')
     counts = {'cohort': len(rows), 'redundant_urls_before': 419, 'active_redundant_urls_after': len({canonical(old, aliases) for old in aliases if canonical(old, aliases) == old}), 'historical_redundant_urls_retained': len(aliases), 'orphan_candidates_before': baseline['counts']['orphans'], 'unlabeled_before': baseline['counts']['unlabeled'], 'unlabeled_after': sum(row['status'] == 'Unlabeled' for row in rows), 'review_by_area': {area: len(items) for area, items in sorted(review.items())}, 'deleted_files': 0}
+    if args.orphans:
+        counts['orphan_classification'] = dict(collections.Counter(row['orphanClass'] for row in orphan_rows))
+        counts['orphan_candidates_remaining_unclassified'] = sum('orphanClass' not in row for row in orphan_rows)
+        counts['truly_unreferenced_after'] = sum(row['orphanClass'] == 'truly unreferenced' for row in orphan_rows)
     report = {'scope': 'Comparable frozen Phase A cohort, reconciled against fresh current source references and runtime registry projection; broad inventory globs never count as use.', 'before': baseline['counts'], 'after': counts, 'assets': rows}
     (ROOT / 'docs/sjb-asset-audit-after.json').write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps(counts, indent=2))
