@@ -38,3 +38,4 @@
 - `sjb-asset-audit.py` reconciles the frozen Phase A cohort against current code references and exported registry metadata; inventory globs are not usage and suggestions stay docs-only — why: before/after metrics must not manufacture classification or resolve orphans by indexing them.
 
 - `scripts/sjb-master-download-pdf.py` builds the outside-designer master PDF only from `SJB_PUBLIC_DESIGNER_FILES` (dump JSON via vitest), with absolute published and live Canva links; rebuild and upload under a new versioned name when that list changes — why: the PDF must never expose Canva edit links or restricted originals.
+- The master designer PDF also gets Tailgate stage banner, pennant-flag and vector-layout pieces appended by `sjb-master-pdf-tailgate-extras.py` (skips URLs already listed) — why: the agency handoff must include every live Tailgate piece.

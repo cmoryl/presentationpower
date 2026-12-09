@@ -4,7 +4,7 @@ import { Button, Input } from '@/design-system/element';
 import { useSessionUser } from '@/hooks/use-session-user';
 import { useSjbShare } from './SjbShare';
 import nativePdf from '@/assets/sjb/illustrator-live-files.pdf.asset.json';
-import masterPdf from '@/assets/sjb/master-designer-downloads-v4.pdf.asset.json';
+import masterPdf from '@/assets/sjb/master-designer-downloads-v5.pdf.asset.json';
 import { filterSjbDesignerFiles, sjbDesignerFilesForAccess } from '@/lib/sjb-designer-files';
 
 export function SjbDesignerLiveFiles() {
