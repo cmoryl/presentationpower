@@ -11,9 +11,11 @@ export function HotelElevators() {
       <div className="mt-5 grid gap-6 md:grid-cols-3">
         {SJB_HOTEL_ELEVATORS.map((panel) => (
           <div key={panel.id} className="min-w-0" data-elevator={panel.id}>
-            <PlanZoomFrame label={`Sonesta · ${panel.label}`} className="h-[30rem]">
-              <img src={panel.guides.png} alt={`Sonesta ${panel.label} · Centre division and 1½-inch review safe zones`} className="h-full w-full object-contain" loading="lazy" />
-            </PlanZoomFrame>
+            <div className="mx-auto w-full max-w-sm overflow-hidden" style={{ aspectRatio: `${panel.wIn} / ${panel.hIn}` }}>
+              <PlanZoomFrame label={`Sonesta · ${panel.label}`} className="h-full">
+                <img src={panel.guides.png} alt={`Sonesta ${panel.label} · Centre division and 1½-inch review safe zones`} className="h-full w-full object-contain" loading="lazy" />
+              </PlanZoomFrame>
+            </div>
             <h4 className="mt-3 text-lg font-semibold">{panel.label}</h4>
             <p className="text-sm text-muted-foreground">{panel.sizeLabel}</p>
             <div className="mt-3 flex flex-wrap gap-2">
