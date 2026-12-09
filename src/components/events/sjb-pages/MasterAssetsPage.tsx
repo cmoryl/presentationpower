@@ -22,6 +22,7 @@ import { AssetSelectionProvider, AssetSelect, AssetGroupSelect } from './AssetSe
 import { groupSjbArtwork, sjbMasterAssets, type SjbArtworkGroup } from '@/lib/sjb-asset-selection';
 
 const groups = [
+  { id: 'Tailgate-illustrator-templates', name: 'Tailgate stage · Illustrator working templates', note: 'In progress · Not for print release. A, original B, current B review and C: individual pieces + master packages at 1:10 with confirmed ½-inch bleed guides; native-save helper included. Bleed artwork, die lines and native Illustrator verification pending.', zip: '' },
   { id: 'VIP-header-review', name: 'VIP entrance · Header review', note: 'In progress · Not for release. Separate 16 × 3 ft header review with editable SVG and PDF; retired arches stay archived.', zip: '' },
   { id: 'Team-announcements', name: 'Team announcement · Current posts', note: 'The three current 1080 × 1080 Canva announcement pages, refreshed December 9. The same cleaned PNGs appear in Socials and downloads.', zip: '' },
   { id: 'Team-fresno-action', name: 'Fresno State · Player action photos', note: SJB_FRESNO_ACTION_PERMISSION.note, zip: SJB_FRESNO_ACTION_ZIP },

@@ -9,11 +9,14 @@ import { SJB_TAILGATE_DIAGRAM } from "@/lib/sjb-tailgate-diagram";
 import type { SjbProductionVisual } from "@/lib/sjb-production-visuals";
 import { ProductionVisuals } from "./ProductionVisuals";
 import { TailgateBReferenceReview } from "./TailgateBReferenceReview";
+import { SjbStageIllustratorDownloads } from './SjbStageIllustratorDownloads';
+import { sjbStageIllustratorPiece } from '@/lib/sjb-stage-illustrator';
 
 export interface TailgateStageLooksProps { className?: string }
 
-function pieceVisual(piece: TailgateStagePiece): SjbProductionVisual {
-  return { label: piece.label, image: piece.image, source: `${piece.wIn} × ${piece.hIn} in · ${piece.note}`, download: `${piece.id}.png`, downloadLabel: "PNG preview", files: [{ label: piece.note.startsWith("One continuous") ? "PDF · Continuous strip review" : "PDF · CMYK vector", url: piece.pdf, download: `${piece.id}.pdf` }] };
+function pieceVisual(piece: TailgateStagePiece, setId: 'a' | 'b' | 'c'): SjbProductionVisual {
+  const template = sjbStageIllustratorPiece(setId, piece.id);
+  return { label: piece.label, image: piece.image, source: `${piece.wIn} × ${piece.hIn} in · ${piece.note}`, download: `${piece.id}.png`, downloadLabel: "PNG preview", files: [{ label: piece.note.startsWith("One continuous") ? "PDF · Continuous strip review" : "PDF · CMYK vector", url: piece.pdf, download: `${piece.id}.pdf` }, ...(template ? [{ label: 'Illustrator template PDF · 1:10', url: template.pdf, download: template.file }] : [])] };
 }
 
 export function TailgateStageLooks({ className }: TailgateStageLooksProps) {
@@ -45,6 +48,7 @@ export function TailgateStageLooks({ className }: TailgateStageLooksProps) {
         <div className="flex flex-wrap items-center gap-3"><h3 className="text-xl font-semibold">{look.label}</h3><Badge variant={look.id === "a" ? "default" : "outline"}>{look.status}</Badge></div>
         <p className="mt-2 max-w-4xl text-sm text-muted-foreground">{look.note}</p>
         <p className="mt-3 border-l-4 border-primary pl-3 text-sm font-semibold">Lower front: one continuous 32 × 5 ft strip. A/B front adaptations are review-only; C’s continuous artwork is retained. Issued originals remain in the archive.</p>
+        <SjbStageIllustratorDownloads setId={active === 'b' && bView === 'reference' ? 'b-review' : active} />
         {active === "b" && <div className="my-5 flex flex-wrap gap-2" role="group" aria-label="Look B version"><Button variant={bView === "reference" ? "default" : "outline"} aria-pressed={bView === "reference"} onClick={() => setBView("reference")}>Reference-match review</Button><Button variant={bView === "original" ? "default" : "outline"} aria-pressed={bView === "original"} onClick={() => setBView("original")}>Original B files</Button></div>}
         {active === "b" && bView === "reference" ? <TailgateBReferenceReview /> : <>
         <ProductionVisuals key={`${active}-elevation`} visuals={[{ label: `${look.label} · Complete stage elevation`, image: diagram.image, source:  "Artwork mapped proportionally onto the supplied December 9 diagram. Grey structure, screen, badge and dimensions are retained; screenshot spacing is not to scale. Review proof, not a print master.", files: [{ label: "Mapped diagram PNG", url: diagram.detail, download: diagram.file }] }]} layout="wide" />
@@ -55,7 +59,7 @@ export function TailgateStageLooks({ className }: TailgateStageLooksProps) {
         <div className="mt-8 space-y-8">
           {SJB_TAILGATE_STAGE_GROUPS.map(group => <section key={group.id} data-stage-group={group.id}>
             <h4 className="border-b border-border pb-2 text-base font-semibold">{group.title} <span className="font-normal text-muted-foreground">· {group.count}</span></h4>
-            <ProductionVisuals key={`${active}-${group.id}`} visuals={look.pieces.filter(piece => piece.group === group.id).map(piece => pieceVisual(piece.group === "front" ? { ...piece, image: front.image, pdf: front.pdf, note: front.note } : piece))} layout={group.id === "strips" || group.id === "pennants" ? "portrait" : group.id === "front" ? "wide" : "standard"} />
+            <ProductionVisuals key={`${active}-${group.id}`} visuals={look.pieces.filter(piece => piece.group === group.id).map(piece => pieceVisual(piece.group === "front" ? { ...piece, image: front.image, pdf: front.pdf, note: front.note } : piece, active))} layout={group.id === "strips" || group.id === "pennants" ? "portrait" : group.id === "front" ? "wide" : "standard"} />
           </section>)}
         </div>
         <details className="mt-6 border-t border-border pt-4"><summary className="cursor-pointer font-semibold">Issued original files · Archive</summary><div className="mt-3 flex gap-2"><Button asChild variant="outline"><a href={look.zip} download>Original ZIP</a></Button><Button asChild variant="outline"><a href={look.combinedPdf} download>Original PDF</a></Button></div></details>

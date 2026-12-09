@@ -1,5 +1,7 @@
 # San Juan Bowl guide pages
 
+- Stage Illustrator working downloads project sjb-stage-illustrator; PDF templates and unexecuted native-save helpers stay distinct from native .ai masters and vendor-approved bleed/die lines — why: editable paths do not certify Illustrator saving or print readiness.
+
 - Entrance reviews use sjb-entrances alongside the existing dimension authority; supplied location references stay separate from artwork and barrier trim stays unassigned until printer confirmation — why: structural diagrams cannot establish banner finishing or revive retired arches.
 
 - Master asset selection uses only the curated `sjb-asset-selection` catalogue; selected ZIPs retain group folders/provenance, invalidate prepared files on selection changes and fail without partial delivery — why: multi-downloads must not overwrite names, deliver stale choices or bypass public-source restrictions.

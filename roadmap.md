@@ -1,3 +1,11 @@
+## Tailgate stage Illustrator template handoff (December 9)
+- [x] Packaged 32 individual vector-editable working PDFs and four eight-page masters for A, original B, current B reference review and C, retaining continuous fronts and source path/image operators.
+- [x] Applied confirmed ½-inch bleed boxes on every edge at 1:10 working scale, with separate hidden/non-printing trim-envelope and bleed guides. Original artwork stays unchanged.
+- [x] Included native-save helper for eight individual .ai files and one eight-artboard .ai master per set; individual/master downloads, designer/Master Assets/register entries updated.
+- [x] 49 focused tests + three geometry tests pass; all 48 hosted handoffs byte-verified; desktop/phone real package and individual PDF downloads, exact trim/bleed and A/B/B-review/C switching verified, no overflow/page errors; automatic build OK.
+- [ ] Native .ai files are not delivered yet: the helper must be run and checked inside Illustrator, unavailable here. Source copy remains outlined where supplied; raster textures remain raster.
+- [ ] Bleed artwork extension and vendor pennant/badge cut contours remain unfinished; confirmed allowance and rectangular trim envelopes are not print-ready die lines.
+
 ## VIP entrance and barrier handoff (December 9)
 - [x] Added supplied VIP and stadium entrance dimension/location references unchanged.
 - [x] Added separate 192 × 36 in VIP header review with live editable SVG and full-size RGB PDF; retired arches/arrows remain archived. No new Canva file claimed.

@@ -1,4 +1,5 @@
 import bundled from './sjb-bundled-asset-inventory.json';
+import { SJB_STAGE_ILLUSTRATOR_SETS } from './sjb-stage-illustrator';
 import { SJB_VIP_HEADER, SJB_ENTRANCE_REFERENCES } from './sjb-entrances';
 import { sjbMasterAssets, type SjbSelectableAsset } from './sjb-asset-selection';
 import { SJB_WORKSTREAMS } from './sjb-workstreams';
@@ -119,6 +120,7 @@ project(SJB_TAILGATE_B_CORRECTION_PIECES, { area: 'Tailgate', status: 'Test', up
 project(SJB_TAILGATE_B_TEMPLATE, { area: 'Tailgate', status: 'Test', updated: SJB_TAILGATE_B_TEMPLATE.updated });
 project(SJB_TAILGATE_B_TEMPLATE_PIECES, { area: 'Tailgate', status: 'Test', updated: SJB_TAILGATE_B_TEMPLATE.updated });
 project(SJB_TAILGATE_LIVE_LAYOUTS, { area: 'Tailgate', status: 'Current' });
+project(SJB_STAGE_ILLUSTRATOR_SETS, { area: 'Tailgate', status: 'In progress', kind: 'live source' });
 project(SJB_VIP_HEADER, { area: 'Tailgate', status: 'In progress' });
 project(SJB_ENTRANCE_REFERENCES, { area: 'Tailgate', status: 'Reference', kind: 'dimension drawing' });
 project(SJB_TAILGATE_SUPERSEDED_LAYOUTS, { area: 'Tailgate', status: 'Superseded' });

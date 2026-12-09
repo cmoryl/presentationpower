@@ -1,5 +1,6 @@
 /** Designer handoff is a projection of existing sources, never a second artwork authority. */
 import { SJB_WORKSTREAMS } from './sjb-workstreams';
+import { SJB_STAGE_ILLUSTRATOR_SETS } from './sjb-stage-illustrator';
 import { SJB_VIP_HEADER, SJB_ENTRANCE_REFERENCES } from './sjb-entrances';
 import { SJB_VARSITY_TEMPLATES, SJB_VARSITY_ALL_PSD_URL, SJB_VARSITY_CANVA_MASTER, SJB_VARSITY_MASTER_LAYERS } from './sjb-social-varsity';
 import { SJB_RECENT_CANVA } from './sjb-recent-canva';
@@ -44,6 +45,7 @@ const teamDesignerFile = (team: 'home' | 'away'): SjbDesignerFile => {
   };
 };
 const SJB_DESIGNER_FILE_SOURCES: readonly SjbDesignerFile[] = [
+  ...SJB_STAGE_ILLUSTRATOR_SETS.map(set => ({ id: `tailgate-illustrator-${set.id}`, title: `${set.title} · Illustrator working templates`, area: 'Signage' as const, state: 'In progress · Not for print release', updated: '2026-12-09', image: set.preview, note: 'Eight individual vector-editable templates and one master at 1:10. Confirmed ½-inch bleed on every edge with separate trim/bleed guides. Native-save helper included, execution unverified. Bleed artwork and cut contours pending; source artwork unchanged.', files: [{ label: 'Individual + master template package', url: set.zip, kind: 'source' as const }, { label: 'Eight-page master PDF', url: set.master, kind: 'source' as const }, ...set.pieces.map(piece => ({ label: `${piece.label} · Illustrator working PDF`, url: piece.pdf, kind: 'source' as const }))] })),
   { id: 'vip-header-review', title: SJB_VIP_HEADER.label, area: 'Signage', state: 'In progress · Not for release', image: SJB_VIP_HEADER.image, updated: '2026-12-09', note: SJB_VIP_HEADER.note, files: [{ label: 'Live editable SVG', url: SJB_VIP_HEADER.svg, kind: 'source' }, { label: 'Full-size review PDF', url: SJB_VIP_HEADER.pdf, kind: 'print' }] },
   { id: 'entrance-location-references', title: 'Entrances · Supplied dimensions and location', area: 'Signage', state: 'Supplied measurement references', image: SJB_ENTRANCE_REFERENCES[0].image, note: SJB_ENTRANCE_REFERENCES.map(ref => ref.note).join(' '), files: SJB_ENTRANCE_REFERENCES.map(ref => ({ label: ref.label, url: ref.url, kind: 'source' })) },
   { id: 'tailgate-current-banner', title: SJB_TAILGATE_LIVE_FILE.title, area: 'Signage', state: 'Current supplied original', image: SJB_TAILGATE_LIVE_FILE.png, note: `${SJB_TAILGATE_LIVE_FILE.wIn} × ${SJB_TAILGATE_LIVE_FILE.hIn} in. Existing designer artwork unchanged; vendor print release remains separate.`, files: [{ label: 'Supplied Illustrator original', url: SJB_TAILGATE_LIVE_FILE.ai, kind: 'source' }] },
@@ -93,6 +95,7 @@ const SJB_DESIGNER_FILE_SOURCES: readonly SjbDesignerFile[] = [
 export const SJB_DESIGNER_FILES = SJB_DESIGNER_FILE_SOURCES.filter(file => !file.id.startsWith('varsity-'));
 
 const PUBLIC_SOURCE_IDS = new Set([
+  ...SJB_STAGE_ILLUSTRATOR_SETS.map(set => `tailgate-illustrator-${set.id}`),
   'team-logos-home',
   'team-logos-away',
   'varsity-all',

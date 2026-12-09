@@ -1,5 +1,6 @@
 import { SJB_COLORS, SJB_EVENT } from "./san-juan-bowl";
 import { SJB_APP_BACKGROUNDS } from './sjb-app-backgrounds';
+import { SJB_STAGE_ILLUSTRATOR_SETS } from './sjb-stage-illustrator';
 import { SJB_VIP_HEADER, SJB_ENTRANCE_REFERENCES, SJB_BARRIER_BANNER } from './sjb-entrances';
 import { SJB_RECENT_CANVA_ADMIN_BACKDROPS } from "./sjb-recent-canva";
 import { SJB_LANYARD_FILES } from "./sjb-lanyards";
@@ -54,6 +55,15 @@ export interface SjbWorkstream {
 const masterColours = ["navy", "gold", "sky"].map((id) => SJB_COLORS.find((colour) => colour.id === id)?.hex).join(" / ");
 
 export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
+  {
+    id: 'tailgate-illustrator-templates', name: 'Tailgate stage · Illustrator working templates', tier: 2, status: 'in progress', updated: '2026-12-09',
+    liveFile: { label: '32 individual vector-editable PDFs and four eight-page master templates; native-save helper included, not executed in Illustrator' },
+    previews: SJB_STAGE_ILLUSTRATOR_SETS.map(set => ({ label: `${set.title} · Source artwork`, url: set.preview })),
+    links: SJB_STAGE_ILLUSTRATOR_SETS.flatMap(set => [{ label: `${set.title} · Individual + master template package`, url: set.zip }, { label: `${set.title} · Master working PDF`, url: set.master }, { label: `${set.title} · Handoff notes`, url: set.readme }]),
+    specs: ['Four source-based sets: current A, original B test, current B reference review and C test; eight assets in each. Continuous lower fronts retained, issued originals unchanged.', 'Working scale 1:10. Source path and embedded-image operators retained; rectangular TrimBox envelopes, hidden non-printing trim/bleed guide layers. TransPerfect confirmed ½-inch bleed on each edge December 9; physical allowance is 0.05 in in the working-scale files. BleedBox assigned; bleed artwork extension still pending.', 'Illustrator helper creates native individual .ai files and one eight-artboard .ai master per set, with named editable artwork groups and separate guide/bleed-artwork layers. Native save/open/object fidelity is unverified; no disguised PDF .ai downloads.'],
+    direction: ['December 9: TransPerfect requested editable individual assets and one master stage Illustrator document with trim/bleed layouts. Prepared source-preserving working templates, not new artwork. PDF imports retain outlined source copy; embedded raster textures remain raster. Schematic team-logo placements and extended test-render pennants do not change issued print artwork.'],
+    open: ['Confirm safe areas, pockets, grommets, seams and cut contours; pennant/badge envelope boxes are not vendor die lines. Half-inch bleed allowance is confirmed.', 'Designer must extend appropriate artwork into the confirmed bleed; template margins alone do not provide printable bleed.', 'Run native-save helper in Illustrator and verify each saved file/artboard/object group before treating it as a native live master or releasing to print.'],
+  },
   {
     id: 'tailgate-vip-entrance', name: 'VIP entrance · Header and barrier proposal', tier: 2, status: 'in progress', updated: '2026-12-09',
     liveFile: { label: 'Separate VIP header review · Live editable SVG', url: SJB_VIP_HEADER.svg },
