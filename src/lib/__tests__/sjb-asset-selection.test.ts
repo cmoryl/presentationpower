@@ -44,15 +44,12 @@ describe('Bowl selected asset ZIP', () => {
     if (!asset) throw new Error('Missing original.');
     await expect(prepareBowlAssetZip([asset.id], { fetchFile: async () => { throw new Error('Unavailable'); } })).rejects.toThrow('Unavailable');
   });
-  it('includes the six public unstamped giveaway sources without print or redemption files', () => {
-    const sources = SJB_SELECTABLE_ASSETS.filter(asset => asset.group === 'Marketing-gift-sources');
-    expect(sources).toHaveLength(6);
-    expect(sources.every(asset => asset.file.endsWith('.svg') && asset.preview.endsWith('.png'))).toBe(true);
-    expect(sources.map(asset => asset.file).sort()).toEqual([
-      'SJB-Gift-Certificate-EN-25-Layered.svg', 'SJB-Gift-Certificate-EN-50-Layered.svg', 'SJB-Gift-Certificate-EN-Layered.svg',
-      'SJB-Gift-Certificate-ES-25-Layered.svg', 'SJB-Gift-Certificate-ES-50-Layered.svg', 'SJB-Gift-Certificate-ES-Layered.svg',
-    ].sort());
-    expect(sources.every(asset => !/print|redemption|booth.*log/i.test(asset.file))).toBe(true);
+  it('offers only six VOID giveaway examples, never live sources', () => {
+    const examples = SJB_SELECTABLE_ASSETS.filter(asset => asset.group === 'Marketing-gift-examples');
+    expect(examples).toHaveLength(6);
+    expect(examples.every(asset => asset.url === asset.preview && asset.file.endsWith('-VOID-Example.jpg'))).toBe(true);
+    expect(SJB_SELECTABLE_ASSETS.filter(asset => asset.group === 'Marketing-gift-sources')).toEqual([]);
+    expect(selectedBowlAssets(['gift-source-SJB-Gift-Certificate-EN-Layered.svg'])).toEqual([]);
   });
   it('includes nine individual Varsity PSD packages plus the complete active set, with no withdrawn VS package', () => {
     const sources = SJB_SELECTABLE_ASSETS.filter(asset => asset.group === 'Marketing-varsity-sources');

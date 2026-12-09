@@ -33,7 +33,6 @@ export interface SjbDesignerFile {
   note: string;
   files: SjbDesignerFileLink[];
 }
-const gift = SJB_WORKSTREAMS.find(work => work.id === 'gift-certificate');
 const teamDesignerFile = (team: 'home' | 'away'): SjbDesignerFile => {
   const primary = SJB_TEAM_LOGO_LIBRARY.find(entry => entry.primary && entry.team === team);
   const title = team === 'home' ? 'Fresno State · Primary logo & supplied alternates' : 'South Alabama · Primary lockup & supplied alternates';
@@ -59,7 +58,6 @@ export const SJB_DESIGNER_FILES: readonly SjbDesignerFile[] = [
   { id: 'varsity-all', title: 'Varsity Print · complete layered set', area: 'Social & digital', state: 'Template · example content', updated: SJB_WORKSTREAMS.find(work => work.id === 'social-varsity-print')?.updated, image: SJB_VARSITY_TEMPLATES[0]?.url,
     note: `${SJB_VARSITY_MASTER_LAYERS} Animated exports are withheld until final content is ready.`, files: [{ label: 'Nine active layered PSDs · ZIP', url: SJB_VARSITY_ALL_PSD_URL, kind: 'source' }, { label: 'All-in-one Canva source master', url: SJB_VARSITY_CANVA_MASTER, kind: 'canva' }] },
   ...SJB_VARSITY_TEMPLATES.map(t => ({ id: `varsity-${t.file}`, title: `Varsity Print · ${t.name}`, area: 'Social & digital' as const, state: 'Template · example content', image: t.url, note: `${t.width} × ${t.height} px. Preserve the frame, date lockup and partner footer; replace example copy before use.`, files: [{ label: 'Layered PSD · ZIP', url: t.psdUrl, kind: 'source' as const }, { label: 'Layered Canva master', url: t.canvaUrl, kind: 'canva' as const }] })),
-  ...(gift ? [{ id: gift.id, title: 'Gift certificates · 1 item / $50 / $25 · EN / ES', area: 'Print & event materials' as const, state: 'Live source · print checks pending', updated: gift.updated, image: gift.previews?.[0]?.url, note: 'Layered SVGs and numbered print PDFs. Confirm wording and quantities before printing; redemption logs are private and not included.', files: (gift.links ?? []).map(link => ({ ...link, kind: (link.url.endsWith('.svg') ? 'source' : 'print') as 'source' | 'print' })) }] : []),
   { id: 'feather-flags', title: 'Feather flags · three designs', area: 'Signage', state: 'Supplied original · vendor checks pending', image: SJB_FEATHER_FLAGS[0]?.image, updated: SJB_WORKSTREAMS.find(work => work.id === 'feather-flags')?.updated, note: 'Original three-artboard Illustrator source and supplied PDFs. Confirm die line, bleed and pole sleeve with the printer.', files: [{ label: 'Original Illustrator · AI', url: SJB_FEATHER_FLAG_ILLUSTRATOR.url, kind: 'source' }, ...SJB_FEATHER_FLAGS.map(flag => ({ label: `${flag.label} · PDF`, url: flag.pdf, kind: 'print' as const }))] },
   { id: 'lanyards', title: 'Lanyards · five colourways', area: 'Print & event materials', state: 'Supplied vector template', image: SJB_LANYARD_FILES.preview, note: 'Supplied vectors stay unchanged. Confirm Pantone builds, repeating imprint and vendor proof.', files: [...(SJB_LANYARD_FILES.ai ? [{ label: 'Original Illustrator · AI', url: SJB_LANYARD_FILES.ai, kind: 'source' as const }] : []), ...(SJB_LANYARD_FILES.pdf ? [{ label: 'Original template · PDF', url: SJB_LANYARD_FILES.pdf, kind: 'print' as const }] : [])] },
   { id: 'bus-windows', title: 'Bus windows · current-year print package', area: 'Signage', state: 'Print package · not editable master', image: SJB_BUS_WINDOW_SETS[0]?.image, note: '49 panel PDFs / 98 pieces, layouts and cut list. Original Illustrator source was not supplied. Resolve low-resolution logos, QR and vendor checks before release.', files: [{ label: 'Complete print package · ZIP', url: SJB_BUS_WINDOW_PACKAGE.url, kind: 'print' }] },
@@ -93,7 +91,6 @@ const PUBLIC_SOURCE_IDS = new Set([
   'team-logos-away',
   'varsity-all',
   ...SJB_VARSITY_TEMPLATES.map(template => `varsity-${template.file}`),
-  'gift-certificate',
   'feather-flags',
   'lanyards',
   'bus-windows',

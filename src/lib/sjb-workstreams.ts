@@ -205,6 +205,7 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
       "Three versions: 1 official item (EN 60 / ES 60), $50 (one per bar for 3 bars + spares: EN 6 / ES 6) and $25 (EN 30 / ES 30). $25/$50 headline: \"$50 IN OFFICIAL SAN JUAN BOWL GEAR.\" (ES \"$50 EN ARTÍCULOS OFICIALES DEL BOWL.\") with a large dimensional yellow value and GIFT VALUE / VALOR DE REGALO; fine print: merchandise only, no cash value or change given. Numbers never repeat across sets.",
     ],
     direction: [
+      "December 9: Master Assets and designer handoff show only VOID giveaway examples. Live files are withheld and not available on request; stored originals and production records remain unchanged.",
       "Built on the round-8 dimensional style Chris chose; brand navy #0D0E21, cyan #00AAE7, yellow #FFD600 on cream #F7F4EC.",
       "No seal, rosette or guilloche (removed at Chris's request); copy protection is the serial + check code, microtext lines and the hand signature in blue ink.",
       "Every template shows the date and location (standing Bowl rule).",

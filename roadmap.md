@@ -543,3 +543,7 @@
 ## Master Assets banners and signage (December 9)
 - [x] Add current Tailgate/banner collections and existing public football signs, flag PDFs, bus proofs/package and table-wrap navigation; preserve review/archive labels, originals, removals and private exclusions.
 - [x] Keep designer handoff aligned; verify public desktop/phone gallery, enlargement and latest PDF download without overflow or Canva links.
+
+## Giveaway cards in Master Assets (December 9)
+- [x] Withhold live sources and request offers, reuse six existing VOID examples, and align designer handoff while preserving original files.
+- [x] Verify focused tests and public desktop/phone examples and downloads; six existing VOID JPGs enlarge and download correctly without overflow or live-source links.

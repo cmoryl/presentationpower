@@ -8,7 +8,7 @@ import { SJB_EMAIL_BANNERS } from './sjb-email-banners';
 import { SJB_SET5_ASSETS, type SjbSet5Asset } from './sjb-set5-assets';
 import { availableSet5Assets } from './sjb-set5-availability';
 import { SJB_VARSITY_ALL_PSD, SJB_VARSITY_ALL_PSD_URL, SJB_VARSITY_TEMPLATES } from './sjb-social-varsity';
-import { SJB_WORKSTREAMS } from './sjb-workstreams';
+import { SJB_GIFT_EXAMPLES, SJB_GIFT_AVAILABILITY } from './sjb-gift-examples';
 import { SJB_MYKE_TOWERS_BILLBOARDS, SJB_MYKE_TOWERS_IMAGE } from './sjb-myke-towers';
 import flags from '@/assets/sjb-feather-flags/three-flags.ai.asset.json';
 import tailgate from '@/assets/sjb-event-signs-tailgate/tailgate-live-file.ai.asset.json';
@@ -47,27 +47,14 @@ export const SJB_SELECTABLE_ORIGINALS: readonly SjbSelectableAsset[] = [
   { id: 'original-lettering', label: 'Bowl curved lettering · Original', file: 'curved-lettering.ai', url: lettering.url, preview: piecePreview('lettering-artboard-1-v2'), group: 'Illustrator-originals', source: 'Chris · supplied Illustrator original', note: 'Preserve supplied lettering paths.' },
 ];
 
-const gift = SJB_WORKSTREAMS.find(work => work.id === 'gift-certificate');
-function giftPreview(url: string) {
-  const value = /-(?:EN|ES)-(?:50|25)-/.test(url) ? url.match(/-(?:EN|ES)-(50|25)-/)?.[1] : undefined;
-  const spanish = /-ES(?:-|$)/.test(url);
-  return gift?.previews?.find(preview => {
-    const previewValue = preview.label.match(/^\$(50|25)\b/)?.[1];
-    return previewValue === value && preview.label.includes(spanish ? 'Español' : 'English');
-  })?.url ?? '';
-}
-const GIFT_SOURCE_ASSETS: readonly SjbSelectableAsset[] = (gift?.links ?? [])
-  .filter(link => link.url.endsWith('.svg'))
-  .map(link => ({
-    id: `gift-source-${link.url.split('/').pop() ?? link.label}`,
-    label: link.label.replace('SVG por capas · Español', 'Layered SVG · Español'),
-    file: link.url.split('/').pop() ?? 'gift-certificate-source.svg',
-    url: link.url,
-    preview: giftPreview(link.url),
-    group: 'Marketing-gift-sources',
-    source: 'Chris-approved giveaway design · existing curated public source handoff',
-    note: 'Editable, unstamped layered SVG. Numbered print PDFs, booth records and redemption logs are not included; confirm wording, serial controls and print release before use.',
-  }));
+const GIFT_EXAMPLE_ASSETS: readonly SjbSelectableAsset[] = SJB_GIFT_EXAMPLES.flatMap(version => version.images.map(image => ({
+  id: `gift-example-${image.url.split('/').pop()}`,
+  label: `Giveaway card · ${version.version} · ${image.lang} · VOID example`,
+  file: image.url.split('/').pop() ?? 'void-example.jpg',
+  url: image.url, preview: image.url, group: 'Marketing-gift-examples',
+  source: 'Existing VOID-stamped example · not redeemable',
+  note: SJB_GIFT_AVAILABILITY,
+})));
 
 const VARSITY_SOURCE_ASSETS: readonly SjbSelectableAsset[] = [
   {
@@ -202,7 +189,7 @@ export const SJB_SELECTABLE_CORE_ASSETS: readonly SjbSelectableAsset[] = [
   ...SJB_REGISTRATION_TABLE_WRAPS.map(w => ({ id: `table-wrap/${w.file}`, label: w.title, file: `${w.file}.pdf`, url: w.pdf, preview: w.png, group: 'Table-wraps', source: 'Chris · supplied PDF, unchanged', note: `${w.wIn} × ${w.hIn} in.` })),
   ...TEAM_LOGO_SOURCE_ASSETS,
   ...SJB_SELECTABLE_ORIGINALS,
-  ...GIFT_SOURCE_ASSETS,
+  ...GIFT_EXAMPLE_ASSETS,
   ...VARSITY_SOURCE_ASSETS,
   ...SJB_ILLUSTRATOR_PIECES.map(piece => ({ id: piece.id, label: piece.label, file: piece.svg, url: piece.url, preview: piece.image, group: 'Illustrator-extracts', source: piece.source, note: piece.note })),
   ...SJB_COMPONENTS.map(piece => ({ id: `logo-${piece.id}`, label: piece.definition?.role ?? piece.id, file: `${piece.id}.svg`, url: piece.url, preview: piece.url, group: 'Logo-reference', source: 'Supplied master · exact source shapes', note: piece.definition?.rule ?? 'Reference only' })),
@@ -324,6 +311,6 @@ export async function prepareBowlAssetZip(ids: readonly string[], options: {
     options.onProgress?.(index + 1, assets.length);
   }
   zip.file('manifest.json', JSON.stringify(assets.map(({ url: _url, preview: _preview, ...asset }) => asset), null, 2));
-  zip.file('README.txt', 'San Juan Bowl selected asset handoff. Source artwork and proportions remain unchanged. Logo pieces are construction references, not permission to restyle logos. Fused artwork remains fused. Restricted standalone stock/artist originals, numbered certificate print PDFs, booth/redemption records and private files are excluded. Editable giveaway SVGs and Varsity PSD packages come from the existing curated public designer handoff. Recent Canva pages are flattened cleaned exports, not layered masters. Set 5 native-detail and enlargement limits remain stated on each item. Native Illustrator originals remain distinct from SVG extracts. No print or campaign approval is implied.');
+  zip.file('README.txt', 'San Juan Bowl selected asset handoff. Source artwork and proportions remain unchanged. Logo pieces are construction references, not permission to restyle logos. Fused artwork remains fused. Restricted standalone stock/artist originals, numbered certificate print PDFs, booth/redemption records and private files are excluded. Giveaway cards are VOID examples only; live files are not available on request. Varsity PSD packages come from the existing curated public designer handoff. Recent Canva pages are flattened cleaned exports, not layered masters. Set 5 native-detail and enlargement limits remain stated on each item. Native Illustrator originals remain distinct from SVG extracts. No print or campaign approval is implied.');
   return zip.generateAsync({ type: 'blob', compression: 'STORE' });
 }
