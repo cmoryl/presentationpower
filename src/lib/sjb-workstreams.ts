@@ -15,7 +15,7 @@ import { SJB_TEAM_LOGO_DOWNLOADS, SJB_TEAM_LOGO_LIBRARY, SJB_TEAM_UNIVERSITY_GUI
 import { SJB_TAILGATE_WHITE_BANNER } from "./sjb-event-signs";
 import { SJB_HOTEL_ELEVATORS } from "./sjb-hotel-elevators";
 import { SJB_APPROVED_SHIRT } from "./sjb-approved-shirt";
-import elevatorTwoDoorsPack from "@/assets/sjb-hotel-elevators/sonesta-hotel-elevators-two-doors-v2.zip.asset.json";
+import elevatorTwoDoorsPack from "@/assets/sjb-hotel-elevators/sonesta-hotel-elevators-v3.zip.asset.json";
 import { SJB_VARSITY_ANIM_NOTE, SJB_VARSITY_CANVA_MASTER_WHITE, SJB_VARSITY_CANVA_MASTER_WHITE_ES, SJB_VARSITY_CANVA_MASTER, SJB_VARSITY_TEMPLATES } from "./sjb-social-varsity";
 import giftPrintEn from "@/assets/sjb-gift-certificate/SJB-Gift-Certificate-EN-Print-2up.pdf.asset.json";
 import giftPrintEs from "@/assets/sjb-gift-certificate/SJB-Gift-Certificate-ES-Print-2up.pdf.asset.json";
@@ -101,14 +101,14 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     open: [...SJB_TAILGATE_STAGE_OPEN_ITEMS, "Approve continuous-strip A/B adaptations and confirm vendor roll width, bleed and finishing for the single 32 × 5 ft front.", "Confirm the second entrance header dimensions and artwork requirements.", "TransPerfect to decide on test looks B and C; neither is approved or replaces current A.", "Confirm whether the photo-wall opening/face is separately dimensioned; structural dimensions alone do not establish a finished print area.", "Vendor to confirm quantities, substrate, seams, pockets, grommets, installation and proof before production. TransPerfect's review and vendor print approval are not recorded."],
   },
   {
-    id: "hotel-elevators", name: "Sonesta · Hotel elevators", tier: 2, status: "in progress", updated: "2026-12-08",
-    liveFile: { label: "Element-made bilingual welcome reviews · Three separate full-size vector PDF/SVG files; no supplied hotel master or Canva file." },
-    links: [{ label: "Two-door Illustrator-compatible files · ZIP", url: elevatorTwoDoorsPack.url }, ...SJB_HOTEL_ELEVATORS.flatMap((panel) => [
+    id: "hotel-elevators", name: "Sonesta · Hotel elevators", tier: 2, status: "in progress", updated: "2026-12-09",
+    liveFile: { label: "Sonesta-Elevator-1-Grouped-Source.ai (TransPerfect, December 9) · adapted to all three elevator sizes." },
+    links: [{ label: "All three elevators + supplied Illustrator source · ZIP", url: elevatorTwoDoorsPack.url }, ...SJB_HOTEL_ELEVATORS.flatMap((panel) => [
       { label: `${panel.label} · Live SVG with guides`, url: panel.guides.svg },
       { label: `${panel.label} · Live PDF with guides`, url: panel.guides.pdf },
     ])],
     specs: [...SJB_HOTEL_ELEVATORS.map((panel) => `${panel.label}: ${panel.sizeLabel} · user-supplied panel measurement.`), "Each review PDF/SVG is 1:1 at its own panel size, with outlined lettering and the unchanged approved white-outline shield. Guided PNGs are 1000 px-wide viewing previews, not print-resolution masters.", "TransPerfect confirmed vertical centre divisions for all three doors and a 1½-inch review inset. Guided SVGs separate ARTWORK and REVIEW-GUIDES groups; clean originals remain available."],
-    direction: ["Current Tailgate signage ground, Bowl condensed italic headings and WELCOME / BIENVENIDOS. Coordinated artwork reflows for each exact panel size; the supplied badge remains proportional and unchanged.", "Sonesta identified by TransPerfect on December 8. No hotel logo, address or dates invented. Guide overlays expose existing artwork crossing the confirmed door seam without redesigning it.", "December 8 two-door handoff ZIP: one PDF-compatible .ai per elevator, with left/right vector pages at exact half-panel widths and review guides retained. Grouped full-panel SVG sources, joined previews and an unexecuted Illustrator native-save helper are included. These are not native Illustrator-saved files; opening, page import and layer retention in Illustrator remain unverified. Live artwork is unchanged."],
+    direction: ["December 9 design from TransPerfect's Elevator 1 source: blue left door with the Bowl badge, gold right door with the QR code, navy/gold/white diagonal bands. Elevator 1 is the supplied artwork with its review guides removed; Elevators 2 and 3 are the same artwork scaled evenly (never stretched) and trimmed 0.125 in and 0.31 in per side to fit.", "Sonesta identified by TransPerfect on December 8. No hotel logo, address or dates invented. Guide overlays expose existing artwork crossing the confirmed door seam without redesigning it.", "December 8 two-door handoff ZIP: one PDF-compatible .ai per elevator, with left/right vector pages at exact half-panel widths and review guides retained. Grouped full-panel SVG sources, joined previews and an unexecuted Illustrator native-save helper are included. These are not native Illustrator-saved files; opening, page import and layer retention in Illustrator remain unverified. Live artwork is unchanged."],
     open: ["TransPerfect's design sign-off and Sonesta/vendor installation approval remain pending; these are review artwork, not issued production masters.", "Confirm whether supplied measurements describe finished full panels or individual door leaves; obtain seams, door gaps, safe areas, bleed, substrate and finishing before production."],
   },
   {
