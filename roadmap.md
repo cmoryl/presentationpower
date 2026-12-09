@@ -579,3 +579,8 @@
 ## Team announcement Canva refresh (December 9)
 - [x] Export the three current 1080×1080 Canva pages, remove metadata without pixel changes and refresh the shared Socials/Master Assets registry; retain five earlier snapshots separately.
 - [x] Verified three current previews in public Socials and Master Assets at desktop/phone sizes, byte-identical cleaned downloads, no overflow and 29 focused regression tests passing.
+
+## Public Canva template access (December 9)
+- [x] Confirm outside visitors must make their own copies, not edit live originals; preserve explicit withheld-file and coming-soon restrictions.
+- [x] Check Canva’s official sharing requirements: genuine Template links are created in Canva Share, not by rewriting edit URLs; recipients need Canva sign-in.
+- [ ] Add genuine copy-only Template links throughout eligible Bowl pages and public designer handoffs, and verify external access. Blocked: Canva Template links must be provided; available connector tools cannot create them or change sharing permissions.
