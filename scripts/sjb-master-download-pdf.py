@@ -43,9 +43,9 @@ for f in files:
     if f['area'] not in areas: areas.append(f['area'])
 c.setFillColorRGB(*NAVY); c.setFont('FB', 18); c.drawString(M, H - M - 10, 'Contents'); y = H - M - 44; page = 3; toc = []
 for a in areas:
-    c.setFont('FB', 11); c.setFillColorRGB(*BLUE); c.drawString(M, y, a); y -= 16
+    c.setFont('FB', 11); c.setFillColorRGB(*BLUE); c.drawString(M, y, a); y -= 14
     for f in [f for f in files if f['area'] == a]:
-        c.setFont('F', 9); c.setFillColorRGB(*NAVY); t = f['title'][:85]; c.drawString(M + 12, y, t); c.drawRightString(W - M, y, str(page)); c.linkRect('', f['id'], (M, y - 3, W - M, y + 10), relative=0); y -= 13; page += 1
+        c.setFont('F', 9); c.setFillColorRGB(*NAVY); t = f['title'][:85]; c.drawString(M + 12, y, t); c.drawRightString(W - M, y, str(page)); c.linkRect('', f['id'], (M, y - 3, W - M, y + 10), relative=0); y -= 12; page += 1
     y -= 6
 footer(2); c.showPage()
 for n, f in enumerate([f for a in areas for f in files if f['area'] == a], start=3):
