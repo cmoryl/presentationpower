@@ -1,5 +1,10 @@
 # Event lessons log
 
+### 2026-12-09 — Saved campaign animations are not stage templates
+**What happened:** Main stage browsing displayed campaign animations as current screen artwork.
+**Rule now:** show dedicated stage templates as Waiting until created; retain existing campaign files separately without inferring screen sizes or assignment.
+**Enforced by:** Main stage register, asset tags and focused area tests.
+
 ### 2026-12-07 — Temporary Bowl exports need an explicit metadata-cleaning path
 **Context:** Eleven refreshed Bowl credential PNG exports staged outside `src/assets`.
 **What happened:** calling `sjb-strip-ai-metadata.py` with temporary file arguments did not clean them; its command-line loop only scans Bowl folders under `src/assets`. Export verification caught the remaining XMP/EXIF before the app switched to the new files.

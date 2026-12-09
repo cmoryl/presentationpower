@@ -43,7 +43,8 @@ export function inferBowlArea(text: string): SjbAssetArea {
   const t = text.toLowerCase();
   if (/tailgate/.test(t)) return 'Tailgate';
   if (/creator/.test(t)) return 'Creator Zone';
-  if (/main-stage|screen-loop|pennant/.test(t)) return 'Main stage';
+  if (/screen-loop/.test(t)) return 'Billboards';
+  if (/main-stage|pennant/.test(t)) return 'Main stage';
   if (/email/.test(t)) return 'Email';
   if (/billboard/.test(t)) return 'Billboards';
   if (/credential|badge/.test(t)) return 'Credentials';
@@ -108,7 +109,7 @@ for (const look of SJB_TAILGATE_STAGE_LOOKS) project(look, { area: 'Tailgate', s
 project(SJB_TAILGATE_LIVE_LAYOUTS, { area: 'Tailgate', status: 'Current' });
 project(SJB_TAILGATE_SUPERSEDED_LAYOUTS, { area: 'Tailgate', status: 'Superseded' });
 project(SJB_TAILGATE_REVIEWS, { area: 'Tailgate', status: 'Test' });
-project(SJB_SCREEN_LOOPS, { area: 'Main stage', status: 'Current' });
+project(SJB_SCREEN_LOOPS, { area: 'Billboards', status: 'Current' });
 project(SJB_CREATOR_ZONE_DEMOS, { area: 'Creator Zone', status: 'Test', adminOnly: true });
 project(SJB_CREATOR_ZONE_KITS, { area: 'Creator Zone', status: 'Test', adminOnly: true });
 project(SJB_SOCIAL_STUDIO_DESIGNS, { area: 'Socials', status: 'Parked', public: true });

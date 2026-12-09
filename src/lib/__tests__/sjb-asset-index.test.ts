@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { SJB_ASSET_INDEX, filterBowlAssets, bowlAssetsForAccess, newBowlDownloadName } from '../sjb-asset-index';
 import { SJB_EVENT_AREAS } from '../event-registry';
 import { SJB_RECENT_UPDATES } from '../sjb-recent-updates';
+import { SJB_SCREEN_LOOPS } from '../sjb-screen-loops';
 describe('Bowl asset organisation', () => {
   it('gives every indexed file a unique id, area and explicit lifecycle', () => {
     expect(SJB_ASSET_INDEX.length).toBeGreaterThan(3000);
@@ -23,5 +24,13 @@ describe('Bowl asset organisation', () => {
   });
   it('names only new downloads with the agreed fields', () => {
     expect(newBowlDownloadName('Tailgate', 'stage strip', 'A', 'EN', '20x240in', 'PDF')).toBe('sjb-tailgate-stage-strip-a-en-20x240in.pdf');
+  });
+  it('does not classify existing campaign screen videos as Main stage assets', () => {
+    for (const loop of SJB_SCREEN_LOOPS) {
+      const asset = SJB_ASSET_INDEX.find(item => item.url === loop.video);
+      expect(asset).toBeDefined();
+      expect(asset?.areas).toContain('Billboards');
+      expect(asset?.areas).not.toContain('Main stage');
+    }
   });
 });

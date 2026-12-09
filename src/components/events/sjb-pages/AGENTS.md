@@ -33,3 +33,5 @@
 - Bowl browsing routes are public; file and edit permissions remain independently enforced, and signed-out Production renders source-free register summaries — why: browsing access must not grant private artwork, artist originals or write access.
 
 - Look B reference-match reviews use a separate versioned registry and retain original B downloads; generated grounds and original vector logos remain distinct, with native-detail limits explicit — why: visual fidelity work must not overwrite issued files or imply raster print certification.
+
+- Main stage digital-template availability derives from its own register, never campaign billboard or animation registries; legacy campaign playback remains separately labelled — why: saved campaign files do not establish stage assignment or delivered screen templates.

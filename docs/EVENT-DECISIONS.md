@@ -1,5 +1,11 @@
 # Event design decisions
 
+### 2026-12-09 — Main stage digital templates remain separate
+**Options considered:** reuse saved campaign animations as stage artwork, or keep them separately labelled and show stage templates as unbuilt.
+**Chosen:** separate legacy playback; dedicated LED-screen and animated-banner templates remain Waiting.
+**Why:** Chris confirmed the existing billboards are not for this area.
+**Would change if:** dedicated templates are created and their Main stage assignment is confirmed.
+
 ### 2026-12-09 — Tailgate materials share one internal area
 **Area:** Bowl Tailgate navigation and material browsing.
 **Options considered:** keep full galleries scattered across Production/Stadium/Event materials, or use a dedicated area with collapsed source-based sections and compact links elsewhere.

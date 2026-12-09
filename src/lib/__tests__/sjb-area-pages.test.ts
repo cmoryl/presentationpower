@@ -52,8 +52,8 @@ describe("Shared Bowl areas", () => {
     expect(existsSync(`src/routes/share.san-juan-bowl.${area}.tsx`)).toBe(false);
   });
   it("uses the recorded Main stage checklist and never substitutes Myke Towers for a master preview", () => {
-    expect(mainStageWorkstreams().map(work => work.id)).toEqual(["main-stage", "pennant-banners", "screen-loops"]);
-    expect(mainStageOpenItems()).toEqual([...new Set(SJB_WORKSTREAMS.filter(work => ["main-stage", "pennant-banners", "screen-loops"].includes(work.id)).flatMap(work => work.open))]);
+    expect(mainStageWorkstreams().map(work => work.id)).toEqual(["main-stage", "pennant-banners"]);
+    expect(mainStageOpenItems()).toEqual([...new Set(SJB_WORKSTREAMS.filter(work => ["main-stage", "pennant-banners"].includes(work.id)).flatMap(work => work.open))]);
     expect(mainStagePreview()).toBeUndefined();
     expect(SJB_WORKSTREAMS.find(work => work.id === "main-stage")?.status).toBe("in progress");
     expect(SJB_WORKSTREAMS.find(work => work.id === "creator-zone")?.status).toBe("concept");
@@ -63,6 +63,12 @@ describe("Shared Bowl areas", () => {
     expect(canShowBowlAreaLink(destination, false, false)).toBe(true);
     expect(canShowBowlAreaLink(destination, true, true)).toBe(false);
     expect(canShowBowlAreaLink(destination, true, false)).toBe(true);
+  });
+  it("keeps Main stage digital templates waiting rather than substituting campaign animations", () => {
+    expect(SJB_MAIN_STAGE_SECTIONS.find(section => section.id === "screen-loops")?.status).toBe("Waiting");
+    expect(mainStageWorkstreams().some(work => work.id === "screen-loops")).toBe(false);
+    expect(SJB_WORKSTREAMS.find(work => work.id === "main-stage")?.previews ?? []).toEqual([]);
+    expect(mainStageOpenItems()).toContain("Create dedicated Main stage LED-screen digital templates and animated-banner templates; none are currently available.");
   });
   it("keeps normal public links visible", () => {
     expect(canShowBowlAreaLink("/share/san-juan-bowl/stadium", false, true)).toBe(true);

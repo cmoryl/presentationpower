@@ -1,3 +1,9 @@
+## Main stage digital-template correction (December 9)
+- [x] Separate existing campaign billboards/animations from Main stage templates; keep legacy files and links accessible without implying stage assignment.
+- [x] Mark the digital-template section Waiting, add register open items, and remove campaign assets from the Main stage index tag.
+- [x] 34 focused tests pass; desktop/phone show Waiting templates, separately collapsed campaign videos, no overflow or page errors; automatic build OK.
+- [ ] Create dedicated digital templates after Main stage screen dimensions, LED pixel map and playback requirements are supplied.
+
 ## Look B · AI-render reference match (December 9)
 - [x] Compare the supplied 1920 × 1085 AI-render reference with Look B and measure existing eight PDF/PNG pieces; original layered artwork does not exist.
 - [x] Record piece-by-piece visual targets and honest full-size pixel requirements; preserve A, C and original B downloads.
