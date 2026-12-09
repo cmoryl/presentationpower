@@ -1,3 +1,8 @@
+## Tailgate Illustrator source access (December 9)
+- [x] Consolidate two native originals, five editable SVGs, six supplied PDFs and four stage template sets under Tailgate Live files; add direct individual stage links without changing artwork or access.
+- [x] 18 source/stage/sharing tests pass; desktop/phone show all 13 source cards, direct eight-piece templates and successful native AI/PDF downloads, without overflow or page errors. Automatic build OK.
+- [ ] Native stage review .ai files require the supplied save helper to run in Illustrator, which is unavailable here; PDF-only wayfinding/table sources were not supplied as native AI.
+
 ## On-field screens (December 9)
 - [x] 24 requirement/area tests pass; automatic build OK; desktop/phone visitors still see only Coming soon with no overflow.
 - [ ] Signed-in screen-brief appearance could not be verified: temporary test-account creation returned HTTP 500.

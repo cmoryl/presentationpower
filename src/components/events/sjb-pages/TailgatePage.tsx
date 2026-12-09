@@ -14,6 +14,7 @@ import { TailgateStageLooks } from "./TailgateStageLooks";
 import { ProductionVisuals } from "./ProductionVisuals";
 import { ElGranComboMaterials } from "./ElGranComboMaterials";
 import { SJB_VIP_HEADER, SJB_ENTRANCE_REFERENCES, SJB_BARRIER_BANNER } from '@/lib/sjb-entrances';
+import { TailgateSourceDownloads } from './TailgateSourceDownloads';
 
 type Section = (typeof SJB_TAILGATE_SECTIONS)[number];
 export interface TailgatePageProps { className?: string }
@@ -55,6 +56,7 @@ function TailgateSectionContent({ section }: { section: Section }) {
     <Button asChild variant="outline" className="mt-3"><Link to="/events/san-juan-bowl/production" hash="event-signs">View Event signs · Wayfinding and table wraps<ExternalLink aria-hidden /></Link></Button>
   </>;
   if (section.id === "live-files") return <>
+    <TailgateSourceDownloads />
     <div className="flex flex-wrap gap-2">
       <DownloadLink url={SJB_TAILGATE_STAGE_SOURCE.url} filename="tailgate-start.ai">{SJB_TAILGATE_STAGE_SOURCE.label}</DownloadLink>
       <DownloadLink url={SJB_TAILGATE_LIVE_FILE.ai} filename="tailgate_start2.ai">tailgate_start2.ai · Banner live file</DownloadLink>

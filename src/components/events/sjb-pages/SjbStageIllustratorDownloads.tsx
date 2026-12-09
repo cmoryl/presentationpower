@@ -15,5 +15,8 @@ export function SjbStageIllustratorDownloads({ setId, className = '' }: SjbStage
       <Button asChild variant="outline" size="sm"><a href={set.master} download={`sjb-tailgate-stage-${set.id}-none-master-template.pdf`}><Download aria-hidden />Master template PDF · 8 pages</a></Button>
       <Button asChild variant="outline" size="sm"><a href={set.readme} download={`sjb-tailgate-stage-${set.id}-none-template-notes.txt`}><FileText aria-hidden />Designer handoff notes</a></Button>
     </div>
+    <ul className="mt-4 grid gap-2 sm:grid-cols-2" aria-label="Individual Illustrator templates">
+      {set.pieces.map(piece => <li key={piece.key} className="min-w-0"><Button asChild variant="outline" size="sm" className="h-auto min-h-10 w-full justify-start whitespace-normal text-left"><a href={piece.pdf} download={piece.file}><Download aria-hidden className="shrink-0" />{piece.label} · Editable PDF</a></Button></li>)}
+    </ul>
   </section>;
 }
