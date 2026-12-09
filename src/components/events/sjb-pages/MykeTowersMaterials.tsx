@@ -1,13 +1,13 @@
 import { Download, ExternalLink } from "lucide-react";
-import { Button } from "@/design-system/element";
-import { SJB_MYKE_TOWERS, SJB_MYKE_TOWERS_BILLBOARDS, SJB_MYKE_TOWERS_IMAGE } from "@/lib/sjb-myke-towers";
+import { Button, Badge } from "@/design-system/element";
+import { SJB_MYKE_TOWERS, SJB_MYKE_TOWERS_BILLBOARDS, SJB_MYKE_TOWERS_IMAGE, SJB_MYKE_TOWERS_RELEASE } from "@/lib/sjb-myke-towers";
 import { ProductionVisuals } from "./ProductionVisuals";
 
 export function MykeTowersMaterials() {
   const sizes = [...new Set(SJB_MYKE_TOWERS_BILLBOARDS.map((b) => b.label))];
   return (
     <section id="myke-towers" aria-labelledby="myke-towers-heading" className="scroll-mt-48 border-t border-border pt-6 text-foreground" data-export-ignore="true">
-      <p className="text-sm font-medium text-muted-foreground">Halftime performance</p>
+      <Badge variant="outline">{SJB_MYKE_TOWERS_RELEASE.label}</Badge><p className="text-sm font-medium text-muted-foreground">Halftime performance</p>
       <h2 id="myke-towers-heading" className="mt-2 text-2xl font-semibold">{SJB_MYKE_TOWERS.artist}</h2>
       <p className="mt-2 text-sm text-muted-foreground">Performer and photograph supplied by Chris on December 8, 2026. Start time, duration, set list and stage plan have not been supplied. No artist approval is recorded here.</p>
       <div className="mt-4 flex flex-wrap gap-2">
@@ -29,7 +29,7 @@ export function MykeTowersMaterials() {
             <h4 className="text-base font-semibold">{size}</h4>
             <div className="flex flex-wrap gap-2">{boards.map((b) => <Button key={b.id} asChild variant="outline" size="sm"><a href={b.edit} target="_blank" rel="noreferrer" aria-label={`Open in Canva · ${size} · ${b.lang === "en" ? "English" : "Spanish"}`}><ExternalLink aria-hidden />Canva · {b.lang === "en" ? "English" : "Spanish"}</a></Button>)}</div>
           </div>
-          <div className="[&>div.grid]:lg:grid-cols-2"><ProductionVisuals layout={wide ? "wide" : "standard"} visuals={boards.map((b) => ({ label: `${size} · ${b.lang === "en" ? "English" : "Spanish"}`, image: b.image, download: b.download, source: `Saved Canva export · ${b.w} × ${b.h} px · December 8, 2026`, sourceUrl: b.edit }))} /></div>
+          <div className="[&>div.grid]:lg:grid-cols-2"><ProductionVisuals layout={wide ? "wide" : "standard"} visuals={boards.map((b) => ({ label: `${size} · ${b.lang === "en" ? "English" : "Spanish"}`, image: b.image, download: b.download, source: `${SJB_MYKE_TOWERS_RELEASE.label} · Saved Canva export · ${b.w} × ${b.h} px · December 8, 2026`, sourceUrl: b.edit }))} /></div>
         </section>;
       })}</div>
     </section>

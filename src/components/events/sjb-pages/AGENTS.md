@@ -37,3 +37,4 @@
 - Main stage digital-template availability derives from its own register, never campaign billboard or animation registries; legacy campaign playback remains separately labelled — why: saved campaign files do not establish stage assignment or delivered screen templates.
 
 - Giveaway examples share `sjb-gift-examples` across public galleries; live sources stay out of handoff and asset browsing — why: VOID samples must never offer redeemable or editable files.
+- Myke Towers campaign availability reads `SJB_MYKE_TOWERS_RELEASE` across billboard, source and asset-index projections — why: design/source permission must not be mistaken for campaign release.

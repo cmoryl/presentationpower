@@ -48,7 +48,7 @@ export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
   },
   {
     title: "Myke Towers · Halftime billboards",
-    detail: "Four new English and Spanish designs in two digital sizes, with the supplied performer photo, cleaned PNG downloads and live Canva files.",
+    detail: "In progress · Not for release. Twelve English and Spanish halftime adaptations and the supplied performer source remain review assets.",
     date: "Dec 8, 2026",
     image: SJB_MYKE_TOWERS_BILLBOARDS[2]?.image ?? "",
     link: { to: "/events/san-juan-bowl/billboards", hash: "myke-towers-billboards" },

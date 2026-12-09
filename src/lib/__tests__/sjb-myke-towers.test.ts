@@ -1,10 +1,21 @@
 import { describe, expect, it } from "vitest";
 import { SJB_MYKE_TOWERS, SJB_MYKE_TOWERS_BILLBOARDS, SJB_MYKE_TOWERS_COPY, SJB_MYKE_TOWERS_IMAGE } from "../sjb-myke-towers";
 import { SJB_DESIGNER_FILES, SJB_PUBLIC_DESIGNER_FILES } from "../sjb-designer-files";
+import { SJB_ASSET_INDEX } from "../sjb-asset-index";
+import { filterBowlAssets } from "../sjb-asset-index";
 import { billboardWordCount } from "../sjb-billboards";
 import { canvaSyncLabel, canvaSyncTargets } from "../canva-sync-targets";
 
 describe("Myke Towers halftime source", () => {
+  it("keeps every halftime asset in progress and outside current releases", () => {
+    expect(SJB_MYKE_TOWERS.release.status).toBe("In progress");
+    expect(SJB_MYKE_TOWERS.release.forRelease).toBe(false);
+    const urls = [SJB_MYKE_TOWERS_IMAGE.image, ...SJB_MYKE_TOWERS_BILLBOARDS.map(board => board.image)];
+    const assets = SJB_ASSET_INDEX.filter(asset => urls.includes(asset.url));
+    expect(assets).toHaveLength(13);
+    expect(assets.map(asset => asset.status)).toEqual(Array(13).fill("In progress"));
+    expect(filterBowlAssets(assets)).toEqual([]);
+  });
   it("records only the supplied performer and phase without inventing performance details", () => {
     expect(SJB_MYKE_TOWERS.artist).toBe("Myke Towers");
     expect(SJB_MYKE_TOWERS.phase).toBe("Halftime");

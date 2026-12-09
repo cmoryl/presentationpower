@@ -13,6 +13,8 @@ import t840x400en from "@/assets/sjb-myke-towers/myke-towers-template-840x400-en
 import t840x400es from "@/assets/sjb-myke-towers/myke-towers-template-840x400-es.png.asset.json";
 import type { SjbProductionVisual } from "./sjb-production-visuals";
 
+export const SJB_MYKE_TOWERS_RELEASE = { status: "In progress", forRelease: false, label: "In progress · Not for release" } as const;
+
 /** Chris supplied the performer identity and source photograph on 2026-12-08. */
 export const SJB_MYKE_TOWERS = {
   artist: "Myke Towers",
@@ -22,6 +24,7 @@ export const SJB_MYKE_TOWERS = {
   duration: null,
   setList: null,
   approvalRecorded: false,
+  release: SJB_MYKE_TOWERS_RELEASE,
 } as const;
 
 /** Unchanged supplied original; no stock or generated performer substitute. */

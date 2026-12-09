@@ -547,3 +547,7 @@
 ## Giveaway cards in Master Assets (December 9)
 - [x] Withhold live sources and request offers, reuse six existing VOID examples, and align designer handoff while preserving original files.
 - [x] Verify focused tests and public desktop/phone examples and downloads; six existing VOID JPGs enlarge and download correctly without overflow or live-source links.
+
+## Myke Towers release status (December 9)
+- [x] Mark all halftime billboard/social/source assets In progress · Not for release across billboard pages, Master Assets, designer handoffs, Socials and Recent updates; preserve files and links.
+- [x] Verified all thirteen assets are In progress and excluded from Current-only browsing; twelve billboard captions and review-gallery labels checked on desktop and phone without overflow.
