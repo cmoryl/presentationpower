@@ -1,10 +1,11 @@
+import { canonicalBowlPointers } from './sjb-asset-canonical';
 // Editable Illustrator packages for Bowl socials, rebuilt from each saved
 // Canva design's PowerPoint export: one named group per Canva object, live
 // text, the supplied vector Bowl shield swapped in for its picture, and the
 // original Canva images embedded. Canva originals are never modified.
 // Packages are snapshots — re-run the rebuild after Canva edits (manual).
 type Pointer = { url?: string; default?: { url?: string } };
-const POINTERS = import.meta.glob<Pointer>('/src/assets/sjb-illustrator/*.asset.json', { eager: true });
+const POINTERS = canonicalBowlPointers(import.meta.glob<Pointer>('/src/assets/sjb-illustrator/*.asset.json', { eager: true }));
 
 export const SJB_ILLUSTRATOR_SNAPSHOT_DATE = '2026-11-09';
 

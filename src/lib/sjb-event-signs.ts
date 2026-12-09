@@ -1,3 +1,4 @@
+import { canonicalBowlPointers } from './sjb-asset-canonical';
 // San Juan Bowl event signs. Current look = TransPerfect's Tailgate/Portón live file (2026-12-07):
 // flat navy, supplied dark-ground shield unchanged, Barlow Condensed Bold Italic caps (Bowl heading face), English/Spanish.
 // Built by scripts/sjb-signs-tailgate-style.py. Earlier Varsity/Canva versions stay in
@@ -10,7 +11,7 @@ import whitePreview from "@/assets/sjb-event-signs-tailgate/tailgate-banner-whit
 import whitePdf from "@/assets/sjb-event-signs-tailgate/tailgate-banner-white-wrap-review.pdf.asset.json";
 import whiteSvg from "@/assets/sjb-event-signs-tailgate/tailgate-banner-white-wrap-review.svg.asset.json";
 
-const files = import.meta.glob<{ url: string }>("../assets/sjb-event-signs-tailgate/*.asset.json", { eager: true, import: "default" });
+const files = canonicalBowlPointers(import.meta.glob<{ url: string }>("../assets/sjb-event-signs-tailgate/*.asset.json", { eager: true, import: "default" }));
 const url = (slug: string, ext: string) => files[`../assets/sjb-event-signs-tailgate/${slug}.${ext}.asset.json`]?.url ?? "";
 
 export const SJB_EVENT_SIGN_TITLES: Record<string, string> = {

@@ -1,3 +1,4 @@
+import { canonicalBowlPointers } from './sjb-asset-canonical';
 // San Juan Bowl social calendar, imported from the team's calendar spreadsheet
 // (San_Juan_Bowl_Social_Media_Social_Calendar, Nov 10 2026). Each post gets Canva
 // designs in five looks (dark, light, Set 2, Set 3, Set 4), in
@@ -143,7 +144,7 @@ export const SJB_CALENDAR_POSTS: SjbCalendarPost[] = [
 ];
 
 // Cleaned (AI-label-free) Canva exports, one pointer per design id.
-const PREVIEW_POINTERS = import.meta.glob<{ url: string }>("../assets/sjb-calendar/*.jpg.asset.json", { eager: true, import: "default" });
+const PREVIEW_POINTERS = canonicalBowlPointers(import.meta.glob<{ url: string }>("../assets/sjb-calendar/*.jpg.asset.json", { eager: true, import: "default" }));
 export const SJB_CALENDAR_PREVIEWS: Record<string, string> = Object.fromEntries(
   Object.entries(PREVIEW_POINTERS).map(([path, ptr]) => [path.split("/").pop()!.replace(".jpg.asset.json", ""), ptr.url]),
 );

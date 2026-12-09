@@ -39,7 +39,7 @@ import preview18 from "@/assets/sjb-applications/backlit-artwork.png.asset.json"
 import source19 from "@/assets/sjb-applications/vinyl-artwork.zip.asset.json";
 import preview19 from "@/assets/sjb-applications/vinyl-artwork.png.asset.json";
 import source20 from "@/assets/sjb-applications/holding-hd-light.zip.asset.json";
-import preview20 from "@/assets/sjb-applications/holding-hd-light.png.asset.json";
+import preview20 from "@/assets/sjb-applications/holding-4k-light.png.asset.json";
 import source21 from "@/assets/sjb-applications/holding-4k-light.zip.asset.json";
 import preview21 from "@/assets/sjb-applications/holding-4k-light.png.asset.json";
 import source22 from "@/assets/sjb-applications/speaker-hd-light.zip.asset.json";
@@ -53,7 +53,7 @@ import preview25 from "@/assets/sjb-applications/opening-portrait-light.png.asse
 import source26 from "@/assets/sjb-applications/closing-portrait-light.zip.asset.json";
 import preview26 from "@/assets/sjb-applications/closing-portrait-light.png.asset.json";
 import source27 from "@/assets/sjb-applications/holding-hd-dark.zip.asset.json";
-import preview27 from "@/assets/sjb-applications/holding-hd-dark.png.asset.json";
+import preview27 from "@/assets/sjb-applications/holding-4k-dark.png.asset.json";
 import source28 from "@/assets/sjb-applications/holding-4k-dark.zip.asset.json";
 import preview28 from "@/assets/sjb-applications/holding-4k-dark.png.asset.json";
 import source29 from "@/assets/sjb-applications/speaker-hd-dark.zip.asset.json";

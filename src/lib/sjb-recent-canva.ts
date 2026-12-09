@@ -1,8 +1,9 @@
+import { canonicalBowlPointers } from './sjb-asset-canonical';
 import { SJB_RETIRED_FEED_OPTION_PAGES } from "./sjb-retired-announcements";
 // Recent San Juan Bowl Canva work (Dec 2026): social ads, print posters,
 // flyers, napkins, backdrops and stadium screens. Pictures are page exports of
 // the live Canva designs with AI-generation metadata stripped; edit in Canva.
-const ptr = import.meta.glob<{ url: string }>("../assets/sjb/recent/*.asset.json", { eager: true, import: "default" });
+const ptr = canonicalBowlPointers(import.meta.glob<{ url: string }>("../assets/sjb/recent/*.asset.json", { eager: true, import: "default" }));
 const pic = (slug: string) => ptr[`../assets/sjb/recent/sjb-recent-${slug}.png.asset.json`]?.url ?? "";
 
 export type SjbRecentArea = "social" | "print";

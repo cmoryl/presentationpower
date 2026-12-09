@@ -16,8 +16,8 @@ import b5pdf from "@/assets/sjb-tailgate-stage/look-b/tailgate-stage-strip-inner
 import b5png from "@/assets/sjb-tailgate-stage/look-b/tailgate-stage-strip-inner-right-b.png.asset.json";
 import b6pdf from "@/assets/sjb-tailgate-stage/look-b/tailgate-stage-front-b.pdf.asset.json";
 import b6png from "@/assets/sjb-tailgate-stage/look-b/tailgate-stage-front-b.png.asset.json";
-import b7pdf from "@/assets/sjb-tailgate-stage/look-b/tailgate-stage-badge-b.pdf.asset.json";
-import b7png from "@/assets/sjb-tailgate-stage/look-b/tailgate-stage-badge-b.png.asset.json";
+import b7pdf from "@/assets/sjb-tailgate-stage/tailgate-stage-badge.pdf.asset.json";
+import b7png from "@/assets/sjb-tailgate-stage/tailgate-stage-badge.png.asset.json";
 import belevation from "@/assets/sjb-tailgate-stage/look-b/tailgate-stage-elevation-b.png.asset.json";
 import bcombinedPdf from "@/assets/sjb-tailgate-stage/look-b/SJB-Tailgate-Stage-Test-Look-B.pdf.asset.json";
 import bzip from "@/assets/sjb-tailgate-stage/look-b/SJB-Tailgate-Stage-Test-Look-B.zip.asset.json";
@@ -32,19 +32,19 @@ const B_PIECES: readonly TailgateStagePiece[] = [
   { ...{"id": "tailgate-stage-badge-b", "label": "Stage badge · 7 ft high", "wIn": 86.33, "hIn": 84.0, "note": "badge from the stage mock-up header, die-cut, no ground", "group": "badge"}, pdf: b7pdf.url, image: b7png.url },
 ];
 import c0pdf from "@/assets/sjb-tailgate-stage/look-c/tailgate-stage-strip-outer-left-c.pdf.asset.json";
-import c0png from "@/assets/sjb-tailgate-stage/look-c/tailgate-stage-strip-outer-left-c.png.asset.json";
+import c0png from "@/assets/sjb-tailgate-stage/look-c/tailgate-stage-strip-outer-right-c.png.asset.json";
 import c1pdf from "@/assets/sjb-tailgate-stage/look-c/tailgate-stage-strip-outer-right-c.pdf.asset.json";
 import c1png from "@/assets/sjb-tailgate-stage/look-c/tailgate-stage-strip-outer-right-c.png.asset.json";
 import c2pdf from "@/assets/sjb-tailgate-stage/look-c/tailgate-stage-strip-inner-left-c.pdf.asset.json";
 import c2png from "@/assets/sjb-tailgate-stage/look-c/tailgate-stage-strip-inner-left-c.png.asset.json";
 import c3pdf from "@/assets/sjb-tailgate-stage/look-c/tailgate-stage-strip-inner-right-c.pdf.asset.json";
-import c3png from "@/assets/sjb-tailgate-stage/look-c/tailgate-stage-strip-inner-right-c.png.asset.json";
+import c3png from "@/assets/sjb-tailgate-stage/look-c/tailgate-stage-strip-inner-left-c.png.asset.json";
 import c4pdf from "@/assets/sjb-tailgate-stage/look-c/tailgate-stage-pennant-left-c.pdf.asset.json";
 import c4png from "@/assets/sjb-tailgate-stage/look-c/tailgate-stage-pennant-left-c.png.asset.json";
 import c5pdf from "@/assets/sjb-tailgate-stage/look-c/tailgate-stage-pennant-right-c.pdf.asset.json";
-import c5png from "@/assets/sjb-tailgate-stage/look-c/tailgate-stage-pennant-right-c.png.asset.json";
-import c6pdf from "@/assets/sjb-tailgate-stage/look-c/tailgate-stage-badge-c.pdf.asset.json";
-import c6png from "@/assets/sjb-tailgate-stage/look-c/tailgate-stage-badge-c.png.asset.json";
+import c5png from "@/assets/sjb-tailgate-stage/look-c/tailgate-stage-pennant-left-c.png.asset.json";
+import c6pdf from "@/assets/sjb-tailgate-stage/tailgate-stage-badge.pdf.asset.json";
+import c6png from "@/assets/sjb-tailgate-stage/tailgate-stage-badge.png.asset.json";
 import c7pdf from "@/assets/sjb-tailgate-stage/look-c/tailgate-stage-front-c.pdf.asset.json";
 import c7png from "@/assets/sjb-tailgate-stage/look-c/tailgate-stage-front-c.png.asset.json";
 import celevation from "@/assets/sjb-tailgate-stage/look-c/tailgate-stage-elevation-c.png.asset.json";

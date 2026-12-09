@@ -1,3 +1,4 @@
+import { canonicalBowlPointers } from './sjb-asset-canonical';
 /** Supplied square originals plus transparent aspect-ratio adaptations of their border artwork. */
 export interface SjbSocialFrame {
   id: string; name: string; nameEs: string; width: number; height: number;
@@ -5,7 +6,7 @@ export interface SjbSocialFrame {
   adapted?: boolean;
 }
 const dir = "/downloads/sjb-social-frames";
-const pointers = import.meta.glob<{ url: string }>('../assets/sjb-social-frames/*.asset.json', { eager: true, import: 'default' });
+const pointers = canonicalBowlPointers(import.meta.glob<{ url: string }>('../assets/sjb-social-frames/*.asset.json', { eager: true, import: 'default' }));
 const adaptationSizes = [
   ['portrait', 'Portrait · 4:5', 'Retrato · 4:5', 1080, 1350],
   ['tall', 'Tall · 3:4', 'Vertical · 3:4', 1080, 1440],

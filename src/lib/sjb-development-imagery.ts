@@ -1,3 +1,4 @@
+import { canonicalBowlPointers } from './sjb-asset-canonical';
 /** Source-labelled imagery snapshots; existing campaign registries remain authoritative. */
 import records from './sjb-development-imagery.json';
 import { SJB_SOCIAL_STUDIO_COLLECTIONS } from './sjb-social-studio';
@@ -6,7 +7,7 @@ import { SJB_RECREATED_FRAMES } from './sjb-recreated-frames';
 import { SJB_EVENT } from './san-juan-bowl';
 import { sjbDevelopmentArtworkRetired } from './sjb-retired-announcements';
 
-const pointers = import.meta.glob<{ url: string }>('../assets/sjb-development-imagery/*.asset.json', { eager: true, import: 'default' });
+const pointers = canonicalBowlPointers(import.meta.glob<{ url: string }>('../assets/sjb-development-imagery/*.asset.json', { eager: true, import: 'default' }));
 const assetUrl = (file: string) => pointers[`../assets/sjb-development-imagery/${file}.asset.json`]?.url ?? '';
 
 export interface SjbDevelopmentImage {

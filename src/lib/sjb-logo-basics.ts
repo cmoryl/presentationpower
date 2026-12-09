@@ -27,7 +27,7 @@ import whiteSvg from "@/assets/san-juan-bowl/u-sjb-1c-white.svg.asset.json";
 import whiteEps from "@/assets/san-juan-bowl/u-sjb-1c-white.eps.asset.json";
 
 import navyPng from "@/assets/sjb-logo-basics/1c-navy.png.asset.json";
-import navySvg from "@/assets/sjb-logo-basics/1c-navy.svg.asset.json";
+import navySvg from "@/assets/san-juan-bowl/u-sjb-1c-Navy.svg.asset.json";
 import navyEps from "@/assets/san-juan-bowl/u-sjb-1c-Navy.eps.asset.json";
 
 import setZip from "@/assets/sjb-logo-basics/sjb-logo-set.zip.asset.json";

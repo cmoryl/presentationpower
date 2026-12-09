@@ -1,0 +1,37 @@
+{
+  "verified_groups": 300,
+  "redundant_urls": 419,
+  "direct_references_repointed": 153,
+  "files": {
+    "src/lib/sjb-application-templates.ts": 2,
+    "src/lib/sjb-logo-basics.ts": 1,
+    "src/lib/sjb-set5-assets.ts": 21,
+    "src/lib/sjb-set5-variety.ts": 1,
+    "src/lib/sjb-shirt-audit.json": 112,
+    "src/lib/sjb-shirt-helmet-reviews.json": 2,
+    "src/lib/sjb-tailgate-stage.ts": 1,
+    "src/lib/sjb-tailgate-stage-looks.ts": 7,
+    "src/lib/sjb-stage-illustrator.ts": 6
+  },
+  "dynamic_loaders": {
+    "src/lib/sjb-billboard-refresh.ts": 1,
+    "src/lib/sjb-campaign-sequence-masters.ts": 1,
+    "src/lib/sjb-development-imagery.ts": 1,
+    "src/lib/sjb-event-signs.ts": 1,
+    "src/lib/sjb-hotel-elevators.ts": 1,
+    "src/lib/sjb-illustrator-masters.ts": 1,
+    "src/lib/sjb-master-assets.ts": 1,
+    "src/lib/sjb-post-sequences.ts": 2,
+    "src/lib/sjb-projections.ts": 1,
+    "src/lib/sjb-recent-canva.ts": 1,
+    "src/lib/sjb-recreated-frames.ts": 1,
+    "src/lib/sjb-social-calendar.ts": 1,
+    "src/lib/sjb-social-frames.ts": 1,
+    "src/lib/sjb-asset-index.ts": 1,
+    "src/components/events/sjb-merch/SjbShirtPhotos.tsx": 1
+  },
+  "dynamic_loader_count": 16,
+  "aliases": 419,
+  "hosted_files_deleted": 0,
+  "note": "Physical copies and immutable pointer JSON remain for historical links; active references use one canonical hosted copy. No storage deletion or redirect is required."
+}

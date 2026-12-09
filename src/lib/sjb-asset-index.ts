@@ -1,3 +1,4 @@
+import { canonicalBowlPointers, canonicalBowlUrl } from './sjb-asset-canonical';
 import bundled from './sjb-bundled-asset-inventory.json';
 import { SJB_STAGE_ILLUSTRATOR_SETS } from './sjb-stage-illustrator';
 import { SJB_VIP_HEADER, SJB_ENTRANCE_REFERENCES } from './sjb-entrances';
@@ -42,11 +43,11 @@ export interface SjbIndexedAsset {
 }
 interface Pointer { url: string; original_filename: string; size: number; created_at: string }
 // Empty legacy pointers are audit findings, not importable JSON. No file is deleted.
-const pointers = import.meta.glob<Pointer>([
+const pointers = canonicalBowlPointers(import.meta.glob<Pointer>([
   '../assets/sjb*/**/*.asset.json', '../assets/sjb*.asset.json', '../assets/san-juan-bowl/**/*.asset.json',
   '!../assets/sjb-canva/action-accent-portrait.png.asset.json', '!../assets/sjb-canva/action-accent-story.png.asset.json', '!../assets/sjb-canva/action-accent-tall.png.asset.json',
   '!../assets/sjb-canva/stadium-email-header.png.asset.json', '!../assets/sjb-canva/stadium-email-hero.png.asset.json', '!../assets/sjb-canva/stadium-email-signature.png.asset.json',
-], { eager: true, import: 'default' });
+], { eager: true, import: 'default' }));
 export function inferBowlArea(text: string): SjbAssetArea {
   const t = text.toLowerCase();
   if (/tailgate/.test(t)) return 'Tailgate';
@@ -82,6 +83,7 @@ function language(text: string): SjbAssetLanguage {
 }
 const rows = new Map<string, SjbIndexedAsset>();
 function add(url: string, meta: Partial<SjbIndexedAsset> = {}) {
+  url = canonicalBowlUrl(url);
   if (!url || !/^(?:\/|https:\/\/|private:|src\/assets\/)/.test(url)) return;
   const prior = rows.get(url);
   const file = url.split('/').pop()?.split('?')[0] ?? 'asset';

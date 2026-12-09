@@ -38,3 +38,5 @@
 - Event floor room names break onto two lines when one line would fill over 60% of the room (its air-wall cut outline when it has one); saved names always win — why: rooms in shared halls must not print names wider than the room.
 - NeXus London '26 and the GlobalLink Hackathon London '26 are separate built-in events, each with its own supplied kit (`KIT_EVENT` maps kit → event); files are CDN copies listed in `src/lib/supplied-kits/*.json`, shown by the one data-driven `/events/kits/$kitId` page via `src/lib/supplied-event-kits.ts` — why: new supplied kits add a manifest, not a new page.
 - Event web-reference, map-preview, SF issued-map and venue-spot submission component rules live in `src/components/events/AGENTS.md`.
+
+- Byte-verified Bowl duplicate references resolve through `sjb-asset-canonical`; retain all immutable pointers and hosted copies — why: one active URL must not break issued historical links.

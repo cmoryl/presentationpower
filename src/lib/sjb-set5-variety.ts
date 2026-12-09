@@ -29,7 +29,7 @@ import power_square_p from '@/assets/sjb-set5-variety/power-square-preview.webp.
 import power_square_n from '@/assets/sjb-set5-variety/power-square.jpg.asset.json';
 import power_square_e from '@/assets/sjb-set5-variety/power-square-12000px.jpg.asset.json';
 import power_story_p from '@/assets/sjb-set5-variety/power-story-preview.webp.asset.json';
-import power_story_n from '@/assets/sjb-set5-variety/power-story.jpg.asset.json';
+import power_story_n from '@/assets/sjb-sequence/light-tickets-v3-1920.jpg.asset.json';
 import power_story_e from '@/assets/sjb-set5-variety/power-story-12000px.jpg.asset.json';
 import comet_p from '@/assets/sjb-set5-variety/power-football-comet-preview.webp.asset.json';
 import comet_n from '@/assets/sjb-set5-variety/power-football-comet.png.asset.json';

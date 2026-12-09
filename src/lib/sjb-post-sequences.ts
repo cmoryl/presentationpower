@@ -1,8 +1,9 @@
+import { canonicalBowlPointers } from './sjb-asset-canonical';
 import designs from './sjb-social-calendar-designs.json';
 import type { SjbCalendarFormat, SjbCalendarSequence } from './sjb-calendar-formats';
 
-const singles = import.meta.glob<{ url: string }>('../assets/sjb-calendar/*.jpg.asset.json', { eager: true, import: 'default' });
-const shared = import.meta.glob<{ url: string }>('../assets/sjb-sequences/*.jpg.asset.json', { eager: true, import: 'default' });
+const singles = canonicalBowlPointers(import.meta.glob<{ url: string }>('../assets/sjb-calendar/*.jpg.asset.json', { eager: true, import: 'default' }));
+const shared = canonicalBowlPointers(import.meta.glob<{ url: string }>('../assets/sjb-sequences/*.jpg.asset.json', { eager: true, import: 'default' }));
 const sizes: Partial<Record<SjbCalendarFormat, string>> = { 'linkedin-portrait': '1350', 'instagram-carousel': '1350', 'linkedin-square': '1080', 'story-sequence': '1920' };
 const frames = {
   set2: { '1350': 'DAHapAooonM', '1080': 'DAHapHBhr1A', '1920': 'DAHapMc9w6E' },

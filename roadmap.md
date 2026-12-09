@@ -1,7 +1,7 @@
 ## Complete Bowl asset organisation from cee2759
 - [x] 1. Full collapsed Socials Archive cards; retain parked calendar and existing anchors.
 - [x] 2. Shared index-driven galleries and per-area strips; preserve curated access and removals.
-- [ ] 3. Canonicalise 419 verified redundant URLs without deleting hosted originals; count repointed references.
+- [x] 3. Canonicalise 419 verified redundant URLs without deleting hosted originals; count repointed references.
 - [ ] 4. Evidence-only statuses and grouped Unlabeled review list; suggestions never applied.
 - [ ] 5. Classify 1,577 orphan candidates; private Unfiled filter only, delete nothing.
 - [ ] 6. Counts-only private bucket inventory; no access changes.

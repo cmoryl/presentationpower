@@ -1,7 +1,8 @@
+import { canonicalBowlPointers } from './sjb-asset-canonical';
 import sizes from "./sjb-hotel-elevators.json";
 import guides from "./sjb-hotel-elevator-guides.json";
 
-const assets = import.meta.glob<{ url: string }>("../assets/sjb-hotel-elevators/*.asset.json", { eager: true, import: "default" });
+const assets = canonicalBowlPointers(import.meta.glob<{ url: string }>("../assets/sjb-hotel-elevators/*.asset.json", { eager: true, import: "default" }));
 
 function fileUrl(id: string, extension: string, suffix = "review"): string {
   const pointer = assets[`../assets/sjb-hotel-elevators/${id}-${suffix}.${extension}.asset.json`];

@@ -1,3 +1,4 @@
+import { canonicalBowlPointers } from '@/lib/sjb-asset-canonical';
 import { useState } from "react";
 import { Button } from "@/design-system/element";
 import { sjbCurrentShirtPicture, sjbCurrentShirtStudio, sjbCurrentShirtDetails, sjbShirtIsCurrent, sjbShirtFitPicture, type SjbShirtFit } from "@/lib/sjb-shirt-refresh";
@@ -5,7 +6,7 @@ import { SjbMatchupShirts } from "./SjbMatchupShirts";
 import { SjbHelmetShirts } from "./SjbHelmetShirts";
 
 type Ptr = { url: string };
-const all = import.meta.glob<Ptr>("@/assets/sjb-shirts/*.asset.json", { eager: true, import: "default" });
+const all = canonicalBowlPointers(import.meta.glob<Ptr>("@/assets/sjb-shirts/*.asset.json", { eager: true, import: "default" }));
 const items = Object.entries(all).map(([p, v]) => {
   const name = (p.split("/").pop() ?? p).replace(/\.jpg\.asset\.json$/, "");
   return { name, url: sjbCurrentShirtPicture(name, v.url) };

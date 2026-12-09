@@ -1,43 +1,43 @@
 {
   "pictures": {
-    "colour-gold-colour-shield-front-distressed-colour-back": "/__l5e/assets-v1/f68d53df-b7de-4e32-a2ab-cce952b00321/colour-gold-colour-shield-front-distressed-colour-back.jpg",
-    "colour-gold-navy-shield-front-black-playbook-back": "/__l5e/assets-v1/ba3ba5fa-846f-4d0a-b6e9-b1f5342e1657/colour-gold-navy-shield-front-black-playbook-back.jpg",
-    "colour-heather-colour-shield-front-blue-helmet-back": "/__l5e/assets-v1/501a0aab-b13a-4ccd-be5a-be26519c8b05/colour-heather-colour-shield-front-blue-helmet-back.jpg",
-    "colour-heather-navy-shield-left-chest-front-distressed-colour-back": "/__l5e/assets-v1/82cdb4e7-0dea-48cf-b636-1a55621eb80e/colour-heather-navy-shield-left-chest-front-distressed-colour-back.jpg",
-    "colour-royal-colour-shield-front-distressed-colour-back": "/__l5e/assets-v1/c322be95-63da-4666-a96e-a2b7f4816c25/colour-royal-colour-shield-front-distressed-colour-back.jpg",
-    "colour-royal-white-shield-front-white-playbook-back": "/__l5e/assets-v1/534b2745-360d-4b42-855f-6c3844d9a047/colour-royal-white-shield-front-white-playbook-back.jpg",
-    "colour-sky-colour-shield-front-black-playbook-back": "/__l5e/assets-v1/063ca64e-0f14-4fe5-af6c-976f9dfa5fda/colour-sky-colour-shield-front-black-playbook-back.jpg",
-    "colour-sky-navy-shield-front-distressed-colour-back": "/__l5e/assets-v1/6cd4ae26-de05-4dda-bbe9-a9820cc4c1ac/colour-sky-navy-shield-front-distressed-colour-back.jpg",
+    "colour-gold-colour-shield-front-distressed-colour-back": "/__l5e/assets-v1/2fe80f5f-b54b-4370-8110-0c16884d8f41/colour-gold-colour-shield-front-distressed-colour-back-men.jpg",
+    "colour-gold-navy-shield-front-black-playbook-back": "/__l5e/assets-v1/61dfce6f-ea1a-4960-b425-74077ada3275/colour-gold-navy-shield-front-black-playbook-back-men.jpg",
+    "colour-heather-colour-shield-front-blue-helmet-back": "/__l5e/assets-v1/9affd8e9-57d6-41a6-bc73-48f1472bb81d/colour-heather-colour-shield-front-blue-helmet-back-men.jpg",
+    "colour-heather-navy-shield-left-chest-front-distressed-colour-back": "/__l5e/assets-v1/1513e103-2ddd-49ef-914e-10cabddeebdf/colour-heather-navy-shield-left-chest-front-distressed-colour-back-men.jpg",
+    "colour-royal-colour-shield-front-distressed-colour-back": "/__l5e/assets-v1/87da01b0-ae79-47e4-ad83-f9d8ebd2e2f8/colour-royal-colour-shield-front-distressed-colour-back-men.jpg",
+    "colour-royal-white-shield-front-white-playbook-back": "/__l5e/assets-v1/5d97e480-5742-42e7-aeff-676e94b77fb8/colour-royal-white-shield-front-white-playbook-back-men.jpg",
+    "colour-sky-colour-shield-front-black-playbook-back": "/__l5e/assets-v1/f16639f8-24a7-4d29-b056-ccf4ee0a3776/colour-sky-colour-shield-front-black-playbook-back-men.jpg",
+    "colour-sky-navy-shield-front-distressed-colour-back": "/__l5e/assets-v1/94a9ec45-b186-430c-b6af-313490999078/colour-sky-navy-shield-front-distressed-colour-back-men.jpg",
     "design-01-black": "/__l5e/assets-v1/2a605f2f-9d00-4b03-8f9c-bddc3fa2bdba/design-01-black.jpg",
-    "design-02-navy": "/__l5e/assets-v1/d9b1ff0c-c382-4c12-9a8c-9f2b47e871d5/design-02-navy.jpg",
-    "design-03-black": "/__l5e/assets-v1/a0ee3fc5-92c6-4fb8-ab02-4db0cd79a1f3/design-03-black.jpg",
-    "design-04-white": "/__l5e/assets-v1/e92aced6-ce38-4339-9d98-95325493adb0/design-04-white.jpg",
-    "design-06-navy": "/__l5e/assets-v1/f1d4b0f0-8c13-4ca0-b02e-6def0f4e97ff/design-06-navy.jpg",
-    "design-07-white": "/__l5e/assets-v1/ded0b016-ed26-4be9-849a-7da938d79b91/design-07-white.jpg",
-    "design-11-navy": "/__l5e/assets-v1/baa7109f-c54b-4103-9c42-94272d9b40be/design-11-navy.jpg",
-    "design-color-shield-white": "/__l5e/assets-v1/330600ed-ed28-45eb-b3d2-0bfc5aa61443/design-color-shield-white.jpg",
-    "design-dark-shield-navy": "/__l5e/assets-v1/6ac6ede2-45ca-4568-be40-393049c88304/design-dark-shield-navy.jpg",
-    "distressed-kids-black": "/__l5e/assets-v1/6f9210d2-6cc9-4943-85c5-580318ee25c5/distressed-kids-black.jpg",
-    "distressed-men-charcoal": "/__l5e/assets-v1/4a6f7820-b5e7-483a-8e3b-39da7b16d02a/distressed-men-charcoal.jpg",
-    "distressed-women-navy": "/__l5e/assets-v1/0ba93e31-b051-45bc-b625-25770b73a410/distressed-women-navy.jpg",
-    "role-crew-charcoal": "/__l5e/assets-v1/9137033e-cc37-4bf7-87f8-c33992d31bdb/role-crew-charcoal.jpg",
-    "role-media-white": "/__l5e/assets-v1/89a81c18-2997-406b-8cad-aae229f7e2a0/role-media-white.jpg",
-    "role-staff-navy": "/__l5e/assets-v1/056e7689-43d7-4ea2-8595-fb456afa92ff/role-staff-navy.jpg",
-    "role-vip-black": "/__l5e/assets-v1/d5cbf20b-f4c1-4e6b-bf63-0d5df41f7c0f/role-vip-black.jpg",
-    "role-volunteer-sky": "/__l5e/assets-v1/e13b2288-a46e-4284-8dd4-fd9fe3e69550/role-volunteer-sky.jpg",
-    "set-kids-black-coqui-front-coqui-back": "/__l5e/assets-v1/e9f631b0-1a10-41f7-9d06-7fd806570590/set-kids-black-coqui-front-coqui-back.jpg",
-    "set-kids-black-distressed-colour-front-aqua-helmet-back": "/__l5e/assets-v1/ea0d0f84-b93e-49d1-b1bc-e72c7d9e62b3/set-kids-black-distressed-colour-front-aqua-helmet-back.jpg",
-    "set-kids-black-distressed-colour-front-white-playbook-back": "/__l5e/assets-v1/37cee143-cb3f-4d82-95b8-60bd0af2a63f/set-kids-black-distressed-colour-front-white-playbook-back.jpg",
-    "set-men-black-colour-shield-front-aqua-helmet-back": "/__l5e/assets-v1/83959aeb-d3e8-4ca3-938a-f9cb6d1aa3a9/set-men-black-colour-shield-front-aqua-helmet-back.jpg",
-    "set-men-navy-colour-shield-front-white-playbook-back": "/__l5e/assets-v1/09e14293-0ec7-472a-9aa5-a2713510dc00/set-men-navy-colour-shield-front-white-playbook-back.jpg",
-    "set-men-navy-distressed-colour-front-white-shield-back": "/__l5e/assets-v1/62342206-fe15-4380-a9f1-a46d7886b75c/set-men-navy-distressed-colour-front-white-shield-back.jpg",
-    "set-men-white-colour-shield-front-blue-helmet-back": "/__l5e/assets-v1/ce3d147f-ca83-4593-863b-150d288dbf61/set-men-white-colour-shield-front-blue-helmet-back.jpg",
-    "set-men-white-navy-shield-left-chest-front-black-playbook-back": "/__l5e/assets-v1/9af94533-adb3-4dd8-8fdd-ef7c526ef5d4/set-men-white-navy-shield-left-chest-front-black-playbook-back.jpg",
-    "set-women-navy-colour-shield-front-white-playbook-back": "/__l5e/assets-v1/1c298d5e-5823-444a-93d2-812e4082a723/set-women-navy-colour-shield-front-white-playbook-back.jpg",
-    "set-women-navy-coqui-front-coqui-back": "/__l5e/assets-v1/c4f84810-b0b7-49eb-a91e-6e702876c369/set-women-navy-coqui-front-coqui-back.jpg",
-    "set-women-navy-distressed-colour-front-aqua-helmet-back": "/__l5e/assets-v1/45cfc5c8-2482-4a11-bdd0-b2157767630d/set-women-navy-distressed-colour-front-aqua-helmet-back.jpg",
-    "set-women-navy-white-shield-front-distressed-colour-back": "/__l5e/assets-v1/83292a91-3983-46f1-9222-a6e4beafa2ca/set-women-navy-white-shield-front-distressed-colour-back.jpg",
-    "distressed-jersey-navy-gold": "/__l5e/assets-v1/f3366699-28b1-41e2-8118-2979e0df0066/jersey-no-conference-marks.jpg"
+    "design-02-navy": "/__l5e/assets-v1/9593e9a3-efc0-4db4-a0e4-f99da97e4b77/design-02-navy-men.jpg",
+    "design-03-black": "/__l5e/assets-v1/a3fa38a4-8f39-4058-9c47-d2b9d4f7a99b/design-03-black-men.jpg",
+    "design-04-white": "/__l5e/assets-v1/532941f5-fc42-45da-9588-ec2a24fe8931/design-04-white-men.jpg",
+    "design-06-navy": "/__l5e/assets-v1/ab653a33-db42-4a16-a901-294aab10587e/design-06-navy-men.jpg",
+    "design-07-white": "/__l5e/assets-v1/a859734e-0e1e-418d-8765-2f4da1eb1ccc/design-07-white-men.jpg",
+    "design-11-navy": "/__l5e/assets-v1/f3af37da-ec59-48c5-b390-56cd30bd2ad0/design-11-navy-men.jpg",
+    "design-color-shield-white": "/__l5e/assets-v1/2e95b329-e057-42e7-acc0-c4e252e3b9f1/design-color-shield-white-men.jpg",
+    "design-dark-shield-navy": "/__l5e/assets-v1/21cf7bec-f237-4d30-a56f-c645782b6650/design-dark-shield-navy-men.jpg",
+    "distressed-kids-black": "/__l5e/assets-v1/884144e2-22d1-42b0-b743-e50de5e966ba/distressed-kids-black-kids.jpg",
+    "distressed-men-charcoal": "/__l5e/assets-v1/8e2ecf97-a4a4-4837-b366-56d3d243aa2f/distressed-men-charcoal-men.jpg",
+    "distressed-women-navy": "/__l5e/assets-v1/9e4e8e43-b54c-46c9-9c5a-c7ea4b8b93ed/distressed-women-navy-women.jpg",
+    "role-crew-charcoal": "/__l5e/assets-v1/e1d73c95-3dd7-4d98-9a33-4791bfc435f7/role-crew-charcoal-men.jpg",
+    "role-media-white": "/__l5e/assets-v1/8f4a3c9f-60f4-44ca-8eb2-03a30a7bbfb3/role-media-white-men.jpg",
+    "role-staff-navy": "/__l5e/assets-v1/5398a6c2-17e7-48dc-b451-c2206a9be576/role-staff-navy-men.jpg",
+    "role-vip-black": "/__l5e/assets-v1/62a4eab6-9931-4f0b-9f29-e924d300d0b9/role-vip-black-men.jpg",
+    "role-volunteer-sky": "/__l5e/assets-v1/38e06465-1123-4e08-9601-52546d6c164d/role-volunteer-sky-men.jpg",
+    "set-kids-black-coqui-front-coqui-back": "/__l5e/assets-v1/78891dbe-542a-469d-8184-8e6c829784e1/set-kids-black-coqui-front-coqui-back-kids.jpg",
+    "set-kids-black-distressed-colour-front-aqua-helmet-back": "/__l5e/assets-v1/9fd9c4e9-ec62-4884-a07c-331609987cbb/set-kids-black-distressed-colour-front-aqua-helmet-back-kids.jpg",
+    "set-kids-black-distressed-colour-front-white-playbook-back": "/__l5e/assets-v1/a712cbb3-b66a-4de8-a741-1d7a1c1b6ba0/set-kids-black-distressed-colour-front-white-playbook-back-kids.jpg",
+    "set-men-black-colour-shield-front-aqua-helmet-back": "/__l5e/assets-v1/830d64fd-6bb3-422a-a792-64a69d1b1726/set-men-black-colour-shield-front-aqua-helmet-back-men.jpg",
+    "set-men-navy-colour-shield-front-white-playbook-back": "/__l5e/assets-v1/cea9f6cf-62e4-4495-b2e3-197490b9ad33/set-men-navy-colour-shield-front-white-playbook-back-men.jpg",
+    "set-men-navy-distressed-colour-front-white-shield-back": "/__l5e/assets-v1/5f69dc38-b0d7-4a1b-9bc0-db803057b475/set-men-navy-distressed-colour-front-white-shield-back-men.jpg",
+    "set-men-white-colour-shield-front-blue-helmet-back": "/__l5e/assets-v1/66bcca81-ab9e-4c05-ae7e-904bd33cd01d/set-men-white-colour-shield-front-blue-helmet-back-men.jpg",
+    "set-men-white-navy-shield-left-chest-front-black-playbook-back": "/__l5e/assets-v1/b74d8256-ec1f-4887-a2ca-7067ee1c9385/set-men-white-navy-shield-left-chest-front-black-playbook-back-men.jpg",
+    "set-women-navy-colour-shield-front-white-playbook-back": "/__l5e/assets-v1/b7f8bd41-bb93-4425-9415-3c59b8ee1c64/set-men-navy-colour-shield-front-white-playbook-back-women.jpg",
+    "set-women-navy-coqui-front-coqui-back": "/__l5e/assets-v1/2c1093e4-a9bf-4800-affa-89006bdbb1d1/set-women-navy-coqui-front-coqui-back-women.jpg",
+    "set-women-navy-distressed-colour-front-aqua-helmet-back": "/__l5e/assets-v1/3145de1e-21cf-4e4a-b71d-2de43856a374/set-women-navy-distressed-colour-front-aqua-helmet-back-women.jpg",
+    "set-women-navy-white-shield-front-distressed-colour-back": "/__l5e/assets-v1/8e1b4bb0-3b81-4680-adac-20ecb86f9d1c/set-women-navy-white-shield-front-distressed-colour-back-women.jpg",
+    "distressed-jersey-navy-gold": "/__l5e/assets-v1/c62ea840-4227-4d7f-94a6-ef21f901e684/jersey-no-conference-marks.jpg"
   },
   "studios": {
     "colour-gold-colour-shield-front-distressed-colour-back": "/__l5e/assets-v1/35a051c2-bbbd-4dc9-b858-78f1f0fbc59c/studio-colour-gold-colour-shield-front-distressed-colour-back.jpg",
@@ -60,11 +60,11 @@
     "distressed-kids-black": "/__l5e/assets-v1/c638753d-166f-4ae3-88b9-32b0bde2561c/studio-distressed-kids-black.jpg",
     "distressed-men-charcoal": "/__l5e/assets-v1/0c0452b7-627c-470b-9f5e-f2671c0bf897/studio-distressed-men-charcoal.jpg",
     "distressed-women-navy": "/__l5e/assets-v1/f862e530-527b-4042-ad9c-4871f71b91f7/studio-distressed-women-navy.jpg",
-    "role-crew-charcoal": "/__l5e/assets-v1/1126e51d-634e-4586-8c28-b3c1b5afe32a/studio-role-crew-charcoal.jpg",
-    "role-media-white": "/__l5e/assets-v1/eca05abe-3d5d-478d-b3ba-44d663eb0edf/studio-role-media-white.jpg",
-    "role-staff-navy": "/__l5e/assets-v1/68462aa6-581b-413c-b4c2-b7dd78a846fa/studio-role-staff-navy.jpg",
+    "role-crew-charcoal": "/__l5e/assets-v1/6d5e94bc-beaf-44b7-b24c-1c3bc25eef32/studio-role-crew-charcoal.jpg",
+    "role-media-white": "/__l5e/assets-v1/c478a9b6-f93f-4541-a2f8-539e5ad3a8e7/studio-role-media-white.jpg",
+    "role-staff-navy": "/__l5e/assets-v1/dea2935f-3d61-4dab-a4f9-c4eb51dcbbe7/studio-role-staff-navy.jpg",
     "role-vip-black": "/__l5e/assets-v1/2287e890-563f-400a-89db-7089042ffc67/studio-role-vip-black.jpg",
-    "role-volunteer-sky": "/__l5e/assets-v1/6cb674b0-9e8a-4de3-abd6-ea0227b02b59/studio-role-volunteer-sky.jpg",
+    "role-volunteer-sky": "/__l5e/assets-v1/feb4bb23-4af7-46d7-9947-081cd15c4154/studio-role-volunteer-sky.jpg",
     "set-kids-black-coqui-front-coqui-back": "/__l5e/assets-v1/f9c01c45-2c53-4949-bf1f-00310c20ef63/studio-set-kids-black-coqui-front-coqui-back.jpg",
     "set-kids-black-distressed-colour-front-aqua-helmet-back": "/__l5e/assets-v1/03505c52-316e-48af-93ee-f592c8ded245/studio-set-kids-black-distressed-colour-front-aqua-helmet-back.jpg",
     "set-kids-black-distressed-colour-front-white-playbook-back": "/__l5e/assets-v1/6ba7ad6d-466b-4686-ba6a-b681a863accc/studio-set-kids-black-distressed-colour-front-white-playbook-back.jpg",
@@ -73,43 +73,43 @@
     "set-men-navy-distressed-colour-front-white-shield-back": "/__l5e/assets-v1/634954c0-143e-4197-9e82-72315007451b/studio-set-men-navy-distressed-colour-front-white-shield-back.jpg",
     "set-men-white-colour-shield-front-blue-helmet-back": "/__l5e/assets-v1/c00c3ccc-a2a0-4537-9379-fb7e256dca7f/studio-set-men-white-colour-shield-front-blue-helmet-back.jpg",
     "set-men-white-navy-shield-left-chest-front-black-playbook-back": "/__l5e/assets-v1/45482bff-417c-44b8-a084-cc302f4a8763/studio-set-men-white-navy-shield-left-chest-front-black-playbook-back.jpg",
-    "set-women-navy-colour-shield-front-white-playbook-back": "/__l5e/assets-v1/51e3d36e-9ae7-4c6d-a84d-e18e7e277ec8/studio-set-women-navy-colour-shield-front-white-playbook-back.jpg",
+    "set-women-navy-colour-shield-front-white-playbook-back": "/__l5e/assets-v1/e14b953d-2d94-4c70-b5cb-99d38252f7e4/studio-set-men-navy-colour-shield-front-white-playbook-back.jpg",
     "set-women-navy-coqui-front-coqui-back": "/__l5e/assets-v1/b81692ed-8929-4622-837f-ba675cf2293d/studio-set-women-navy-coqui-front-coqui-back.jpg",
     "set-women-navy-distressed-colour-front-aqua-helmet-back": "/__l5e/assets-v1/50e6c6e6-db79-4a03-a061-8976cf366b4c/studio-set-women-navy-distressed-colour-front-aqua-helmet-back.jpg",
     "set-women-navy-white-shield-front-distressed-colour-back": "/__l5e/assets-v1/dc718816-d25c-43c2-ae59-9f58488425ff/studio-set-women-navy-white-shield-front-distressed-colour-back.jpg"
   },
   "details": {
     "colour-gold-colour-shield-front-distressed-colour-back": [
-      "/__l5e/assets-v1/61e90f07-680a-48a2-962c-0b6797e34e03/colour-gold-colour-shield-front-distressed-colour-back-front.png",
+      "/__l5e/assets-v1/d7714529-017a-4165-8ee7-3248870b1c80/colour-shield-light.png",
       "/__l5e/assets-v1/63d429bf-5284-4a5e-b50e-1926845ea850/colour-gold-colour-shield-front-distressed-colour-back-back.png"
     ],
     "colour-gold-navy-shield-front-black-playbook-back": [
-      "/__l5e/assets-v1/d94722bb-70e5-4dfe-8347-b14fb0e59592/colour-gold-navy-shield-front-black-playbook-back-front.png",
+      "/__l5e/assets-v1/5b5f4e05-7827-44a9-a878-5b174a15090c/navy-shield.png",
       "/__l5e/assets-v1/feb68206-d982-47ad-a0e4-a876f78bbe32/colour-gold-navy-shield-front-black-playbook-back-back.png"
     ],
     "colour-heather-colour-shield-front-blue-helmet-back": [
-      "/__l5e/assets-v1/bb5a707b-82dc-490c-bf78-e6053b243a41/colour-heather-colour-shield-front-blue-helmet-back-front.png",
+      "/__l5e/assets-v1/d7714529-017a-4165-8ee7-3248870b1c80/colour-shield-light.png",
       "/__l5e/assets-v1/8cce00e2-b1c2-4126-9a43-9d7a9ed26365/colour-heather-colour-shield-front-blue-helmet-back-back.png"
     ],
     "colour-heather-navy-shield-left-chest-front-distressed-colour-back": [
-      "/__l5e/assets-v1/bc419600-aaba-42b3-81c9-6a1478f27592/colour-heather-navy-shield-left-chest-front-distressed-colour-back-front.png",
-      "/__l5e/assets-v1/9f7f7db9-924e-4461-a091-9a41ceebaf27/colour-heather-navy-shield-left-chest-front-distressed-colour-back-back.png"
+      "/__l5e/assets-v1/5b5f4e05-7827-44a9-a878-5b174a15090c/navy-shield.png",
+      "/__l5e/assets-v1/63d429bf-5284-4a5e-b50e-1926845ea850/colour-gold-colour-shield-front-distressed-colour-back-back.png"
     ],
     "colour-royal-colour-shield-front-distressed-colour-back": [
-      "/__l5e/assets-v1/d4dbe92e-b3c4-4e04-a059-c6da45f6bfae/colour-royal-colour-shield-front-distressed-colour-back-front.png",
+      "/__l5e/assets-v1/5cc225d4-5ceb-4abb-8b3a-059a8abd49d8/colour-shield-dark.png",
       "/__l5e/assets-v1/3228af49-f7cb-4d1d-9374-5d77ba00ffba/colour-royal-colour-shield-front-distressed-colour-back-back.png"
     ],
     "colour-royal-white-shield-front-white-playbook-back": [
-      "/__l5e/assets-v1/6dab1023-d132-47f3-a558-7b7f79e085e2/colour-royal-white-shield-front-white-playbook-back-front.png",
+      "/__l5e/assets-v1/7c9cae58-b6e4-4cf7-898f-f5681da39aeb/white-shield.png",
       "/__l5e/assets-v1/43331c5d-b5e6-4dda-a488-df05e6bf1192/colour-royal-white-shield-front-white-playbook-back-back.png"
     ],
     "colour-sky-colour-shield-front-black-playbook-back": [
-      "/__l5e/assets-v1/f39f0143-09d1-4c5c-9c6f-c420710146d1/colour-sky-colour-shield-front-black-playbook-back-front.png",
-      "/__l5e/assets-v1/489324fb-6f1a-4d64-a6ba-5bd7c4a22f57/colour-sky-colour-shield-front-black-playbook-back-back.png"
+      "/__l5e/assets-v1/d7714529-017a-4165-8ee7-3248870b1c80/colour-shield-light.png",
+      "/__l5e/assets-v1/feb68206-d982-47ad-a0e4-a876f78bbe32/colour-gold-navy-shield-front-black-playbook-back-back.png"
     ],
     "colour-sky-navy-shield-front-distressed-colour-back": [
-      "/__l5e/assets-v1/adc1486f-db51-4d93-9396-fe946506da53/colour-sky-navy-shield-front-distressed-colour-back-front.png",
-      "/__l5e/assets-v1/d67a594c-48d9-4522-94ec-581c65d649db/colour-sky-navy-shield-front-distressed-colour-back-back.png"
+      "/__l5e/assets-v1/5b5f4e05-7827-44a9-a878-5b174a15090c/navy-shield.png",
+      "/__l5e/assets-v1/63d429bf-5284-4a5e-b50e-1926845ea850/colour-gold-colour-shield-front-distressed-colour-back-back.png"
     ],
     "design-01-black": [
       "/__l5e/assets-v1/c358fa98-5b96-4cfd-8de5-69c3f913d82c/design-01-black-front.png"
@@ -121,16 +121,16 @@
       "/__l5e/assets-v1/764d7241-37cd-4845-b12b-d60ff46a749a/design-03-black-front.png"
     ],
     "design-04-white": [
-      "/__l5e/assets-v1/0ea277c5-1325-4e6d-9ddc-b032f67214a5/design-04-white-front.png"
+      "/__l5e/assets-v1/8cce00e2-b1c2-4126-9a43-9d7a9ed26365/colour-heather-colour-shield-front-blue-helmet-back-back.png"
     ],
     "design-06-navy": [
-      "/__l5e/assets-v1/d5b4e7a5-51b6-4c17-9f61-00e02f291018/design-06-navy-front.png"
+      "/__l5e/assets-v1/43331c5d-b5e6-4dda-a488-df05e6bf1192/colour-royal-white-shield-front-white-playbook-back-back.png"
     ],
     "design-07-white": [
-      "/__l5e/assets-v1/9a86ddcf-c54d-4b08-9080-a3a3ef366d2d/design-07-white-front.png"
+      "/__l5e/assets-v1/feb68206-d982-47ad-a0e4-a876f78bbe32/colour-gold-navy-shield-front-black-playbook-back-back.png"
     ],
     "design-11-navy": [
-      "/__l5e/assets-v1/506878e1-ba63-4f2c-89c5-b599e210c752/design-11-navy-front.png"
+      "/__l5e/assets-v1/3228af49-f7cb-4d1d-9374-5d77ba00ffba/colour-royal-colour-shield-front-distressed-colour-back-back.png"
     ],
     "design-color-shield-white": [
       "/__l5e/assets-v1/d0aaeab1-0485-47b2-841f-1c1f108be09c/design-color-shield-white-front.png"
@@ -139,84 +139,84 @@
       "/__l5e/assets-v1/3ec08863-e319-4278-aa6b-20891a7e57d0/design-dark-shield-navy-front.png"
     ],
     "distressed-kids-black": [
-      "/__l5e/assets-v1/16de0e84-c404-4c75-b6fd-a465a24d2ee8/distressed-kids-black-front.png",
-      "/__l5e/assets-v1/4bd3cfeb-cb14-4b9e-9d62-565befc48d3a/distressed-kids-black-back.png"
+      "/__l5e/assets-v1/bff50b34-5955-483e-8e84-bea55f16bd01/distressed-colour.png",
+      "/__l5e/assets-v1/3228af49-f7cb-4d1d-9374-5d77ba00ffba/colour-royal-colour-shield-front-distressed-colour-back-back.png"
     ],
     "distressed-men-charcoal": [
-      "/__l5e/assets-v1/f827b4ac-7ea9-47b1-91b2-8391aea7ef82/distressed-men-charcoal-front.png",
-      "/__l5e/assets-v1/4f37c936-98f9-4080-ab52-c654255c8450/distressed-men-charcoal-back.png"
+      "/__l5e/assets-v1/bff50b34-5955-483e-8e84-bea55f16bd01/distressed-colour.png",
+      "/__l5e/assets-v1/3228af49-f7cb-4d1d-9374-5d77ba00ffba/colour-royal-colour-shield-front-distressed-colour-back-back.png"
     ],
     "distressed-women-navy": [
-      "/__l5e/assets-v1/50384017-9086-4508-b3b9-68b67e2ef51d/distressed-women-navy-front.png",
-      "/__l5e/assets-v1/3f0caebb-6ced-4d1d-9a6f-6878d76a992f/distressed-women-navy-back.png"
+      "/__l5e/assets-v1/bff50b34-5955-483e-8e84-bea55f16bd01/distressed-colour.png",
+      "/__l5e/assets-v1/3228af49-f7cb-4d1d-9374-5d77ba00ffba/colour-royal-colour-shield-front-distressed-colour-back-back.png"
     ],
     "role-crew-charcoal": [
-      "/__l5e/assets-v1/43a3bbff-f42a-4619-9f24-a6e2fba30833/role-crew-charcoal-front.png",
-      "/__l5e/assets-v1/cf288e02-f3e0-4850-bd1c-bd663b0fc797/role-crew-charcoal-back.png"
+      "/__l5e/assets-v1/7c9cae58-b6e4-4cf7-898f-f5681da39aeb/white-shield.png",
+      "/__l5e/assets-v1/c767ba1f-b790-4daf-a548-14e864d0ca66/role-crew-charcoal-back.png"
     ],
     "role-media-white": [
-      "/__l5e/assets-v1/1b7942f6-e516-484d-b407-14473007591b/role-media-white-front.png",
-      "/__l5e/assets-v1/3b097eb2-7e39-4a54-8fc4-69df7c1321c1/role-media-white-back.png"
+      "/__l5e/assets-v1/d0fa55c5-d23e-4b22-8bb7-2c85794e7871/role-media-white-back.png",
+      "/__l5e/assets-v1/d0fa55c5-d23e-4b22-8bb7-2c85794e7871/role-media-white-back.png"
     ],
     "role-staff-navy": [
-      "/__l5e/assets-v1/5e2a8c41-cca4-4eee-92e3-5b8987e23530/role-staff-navy-front.png",
-      "/__l5e/assets-v1/9c75dc4b-29d5-47c1-ac82-047411ee857d/role-staff-navy-back.png"
+      "/__l5e/assets-v1/7c9cae58-b6e4-4cf7-898f-f5681da39aeb/white-shield.png",
+      "/__l5e/assets-v1/93cbc943-3d3e-4aeb-9d55-10f59e4dd48b/role-staff-navy-back.png"
     ],
     "role-vip-black": [
-      "/__l5e/assets-v1/bba13980-eff2-4080-8ce1-6a68067f3583/role-vip-black-front.png",
+      "/__l5e/assets-v1/5cc225d4-5ceb-4abb-8b3a-059a8abd49d8/colour-shield-dark.png",
       "/__l5e/assets-v1/5e1660ed-216f-4b81-abc7-de6539a3da92/role-vip-black-back.png"
     ],
     "role-volunteer-sky": [
-      "/__l5e/assets-v1/33888b4f-3d65-478f-afc5-0dff926ba559/role-volunteer-sky-front.png",
-      "/__l5e/assets-v1/dcb36c79-0391-4af6-b90a-cc3602e2615e/role-volunteer-sky-back.png"
+      "/__l5e/assets-v1/5b5f4e05-7827-44a9-a878-5b174a15090c/navy-shield.png",
+      "/__l5e/assets-v1/83decb9e-eaa9-42d2-b6e5-be04a8f32ad5/role-volunteer-sky-back.png"
     ],
     "set-kids-black-coqui-front-coqui-back": [
-      "/__l5e/assets-v1/2567ed19-3e21-44d8-993b-65e6fcb632af/set-kids-black-coqui-front-coqui-back-front.png",
+      "/__l5e/assets-v1/7dfcb46a-641c-47a4-b6b2-181a4b22dc2d/coqui.png",
       "/__l5e/assets-v1/a9256b8f-f934-40b1-89d7-ac37321a8106/set-kids-black-coqui-front-coqui-back-back.png"
     ],
     "set-kids-black-distressed-colour-front-aqua-helmet-back": [
-      "/__l5e/assets-v1/e91fbfab-7757-4cb9-98af-cad50b847634/set-kids-black-distressed-colour-front-aqua-helmet-back-front.png",
-      "/__l5e/assets-v1/df311dd8-db76-4507-ba62-c00bc2814e2f/set-kids-black-distressed-colour-front-aqua-helmet-back-back.png"
+      "/__l5e/assets-v1/bff50b34-5955-483e-8e84-bea55f16bd01/distressed-colour.png",
+      "/__l5e/assets-v1/764d7241-37cd-4845-b12b-d60ff46a749a/design-03-black-front.png"
     ],
     "set-kids-black-distressed-colour-front-white-playbook-back": [
-      "/__l5e/assets-v1/3c00a0c4-caff-4127-827c-e12b54704943/set-kids-black-distressed-colour-front-white-playbook-back-front.png",
-      "/__l5e/assets-v1/6d70394e-f3af-411c-a984-c7e0754cdde5/set-kids-black-distressed-colour-front-white-playbook-back-back.png"
+      "/__l5e/assets-v1/bff50b34-5955-483e-8e84-bea55f16bd01/distressed-colour.png",
+      "/__l5e/assets-v1/43331c5d-b5e6-4dda-a488-df05e6bf1192/colour-royal-white-shield-front-white-playbook-back-back.png"
     ],
     "set-men-black-colour-shield-front-aqua-helmet-back": [
-      "/__l5e/assets-v1/137d0775-3b89-4fbb-b820-8ac254154106/set-men-black-colour-shield-front-aqua-helmet-back-front.png",
-      "/__l5e/assets-v1/2b6cceb8-ef20-4219-a183-4d99e715d6b0/set-men-black-colour-shield-front-aqua-helmet-back-back.png"
+      "/__l5e/assets-v1/5cc225d4-5ceb-4abb-8b3a-059a8abd49d8/colour-shield-dark.png",
+      "/__l5e/assets-v1/764d7241-37cd-4845-b12b-d60ff46a749a/design-03-black-front.png"
     ],
     "set-men-navy-colour-shield-front-white-playbook-back": [
-      "/__l5e/assets-v1/11bb9039-6b3d-4711-a799-d240bf5a0f2b/set-men-navy-colour-shield-front-white-playbook-back-front.png",
-      "/__l5e/assets-v1/7613eb74-f239-43cd-84c5-3c7562e306e6/set-men-navy-colour-shield-front-white-playbook-back-back.png"
+      "/__l5e/assets-v1/5cc225d4-5ceb-4abb-8b3a-059a8abd49d8/colour-shield-dark.png",
+      "/__l5e/assets-v1/43331c5d-b5e6-4dda-a488-df05e6bf1192/colour-royal-white-shield-front-white-playbook-back-back.png"
     ],
     "set-men-navy-distressed-colour-front-white-shield-back": [
-      "/__l5e/assets-v1/ff40582b-8de0-4eba-a6ee-526e90c901d0/set-men-navy-distressed-colour-front-white-shield-back-front.png",
-      "/__l5e/assets-v1/5b208655-a8ec-470a-a5e8-be3f1dd13b15/set-men-navy-distressed-colour-front-white-shield-back-back.png"
+      "/__l5e/assets-v1/bff50b34-5955-483e-8e84-bea55f16bd01/distressed-colour.png",
+      "/__l5e/assets-v1/662b7bb3-3bee-4c1b-941e-0fdd4d4f527b/design-02-navy-front.png"
     ],
     "set-men-white-colour-shield-front-blue-helmet-back": [
-      "/__l5e/assets-v1/fac5afe9-95de-4f94-9c89-692c8179ae86/set-men-white-colour-shield-front-blue-helmet-back-front.png",
-      "/__l5e/assets-v1/32d92bdc-bd0c-4f14-b540-9722e3b85eb3/set-men-white-colour-shield-front-blue-helmet-back-back.png"
+      "/__l5e/assets-v1/d7714529-017a-4165-8ee7-3248870b1c80/colour-shield-light.png",
+      "/__l5e/assets-v1/8cce00e2-b1c2-4126-9a43-9d7a9ed26365/colour-heather-colour-shield-front-blue-helmet-back-back.png"
     ],
     "set-men-white-navy-shield-left-chest-front-black-playbook-back": [
-      "/__l5e/assets-v1/cca7455c-cd70-42bd-ad3b-442109998476/set-men-white-navy-shield-left-chest-front-black-playbook-back-front.png",
-      "/__l5e/assets-v1/95385300-fe8e-4bd8-8418-7b8e3f343f65/set-men-white-navy-shield-left-chest-front-black-playbook-back-back.png"
+      "/__l5e/assets-v1/5b5f4e05-7827-44a9-a878-5b174a15090c/navy-shield.png",
+      "/__l5e/assets-v1/feb68206-d982-47ad-a0e4-a876f78bbe32/colour-gold-navy-shield-front-black-playbook-back-back.png"
     ],
     "set-women-navy-colour-shield-front-white-playbook-back": [
-      "/__l5e/assets-v1/e1c4b982-6f9f-4690-b813-fdf14db21fdd/set-women-navy-colour-shield-front-white-playbook-back-front.png",
-      "/__l5e/assets-v1/5b7fe4b7-ecc0-4762-9be1-8425a76cb483/set-women-navy-colour-shield-front-white-playbook-back-back.png"
+      "/__l5e/assets-v1/5cc225d4-5ceb-4abb-8b3a-059a8abd49d8/colour-shield-dark.png",
+      "/__l5e/assets-v1/43331c5d-b5e6-4dda-a488-df05e6bf1192/colour-royal-white-shield-front-white-playbook-back-back.png"
     ],
     "set-women-navy-coqui-front-coqui-back": [
-      "/__l5e/assets-v1/28dc611d-287f-4988-9f68-e03e9e72e44e/set-women-navy-coqui-front-coqui-back-front.png",
-      "/__l5e/assets-v1/a077142e-d203-4dc1-aaa8-e8c1ff723aea/set-women-navy-coqui-front-coqui-back-back.png"
+      "/__l5e/assets-v1/7dfcb46a-641c-47a4-b6b2-181a4b22dc2d/coqui.png",
+      "/__l5e/assets-v1/a9256b8f-f934-40b1-89d7-ac37321a8106/set-kids-black-coqui-front-coqui-back-back.png"
     ],
     "set-women-navy-distressed-colour-front-aqua-helmet-back": [
-      "/__l5e/assets-v1/2f0a9878-5e67-47a0-acdb-2c69b960fd5a/set-women-navy-distressed-colour-front-aqua-helmet-back-front.png",
-      "/__l5e/assets-v1/f1271a4f-a910-4908-afa2-413409e4651d/set-women-navy-distressed-colour-front-aqua-helmet-back-back.png"
+      "/__l5e/assets-v1/bff50b34-5955-483e-8e84-bea55f16bd01/distressed-colour.png",
+      "/__l5e/assets-v1/764d7241-37cd-4845-b12b-d60ff46a749a/design-03-black-front.png"
     ],
     "set-women-navy-white-shield-front-distressed-colour-back": [
-      "/__l5e/assets-v1/5ab0a63a-e17a-4dfd-ac4b-09d24be7f2f6/set-women-navy-white-shield-front-distressed-colour-back-front.png",
-      "/__l5e/assets-v1/abfd5e44-ec41-467d-b1d4-34979ed73b6c/set-women-navy-white-shield-front-distressed-colour-back-back.png"
+      "/__l5e/assets-v1/7c9cae58-b6e4-4cf7-898f-f5681da39aeb/white-shield.png",
+      "/__l5e/assets-v1/3228af49-f7cb-4d1d-9374-5d77ba00ffba/colour-royal-colour-shield-front-distressed-colour-back-back.png"
     ]
   },
   "retired": [
@@ -240,7 +240,7 @@
         "kids": "/__l5e/assets-v1/26ac1a1a-5d16-4e09-a643-b8ba936ce0e6/matchup-navy-kids.jpg"
       },
       "studio": "/__l5e/assets-v1/3cad2957-d46e-45d9-8790-7dd81c27d78c/matchup-navy-studio.jpg",
-      "artwork": "/__l5e/assets-v1/c5e8bd23-afb6-43dd-8da8-559d2d3ed21c/matchup-navy-art.png"
+      "artwork": "/__l5e/assets-v1/6c122c22-cf3e-42c7-a154-978f18cb1fcd/matchup-charcoal-art.png"
     },
     {
       "id": "white",
@@ -309,7 +309,7 @@
       "kids": "/__l5e/assets-v1/0b7cb661-5d97-4617-8aa0-9efce929fc91/colour-sky-navy-shield-front-distressed-colour-back-kids.jpg"
     },
     "design-01-black": {
-      "men": "/__l5e/assets-v1/c5b46b88-49f8-4711-9e38-b23513f69ac8/design-01-black-men.jpg",
+      "men": "/__l5e/assets-v1/2a605f2f-9d00-4b03-8f9c-bddc3fa2bdba/design-01-black.jpg",
       "women": "/__l5e/assets-v1/04db5aa5-a1fa-41a7-ad03-354914340c03/design-01-black-women.jpg",
       "kids": "/__l5e/assets-v1/ead2efdf-9887-4008-9c36-5819ad4128aa/design-01-black-kids.jpg"
     },
@@ -369,19 +369,19 @@
       "kids": "/__l5e/assets-v1/0a8620c9-2ac4-49e0-a7a7-b0cd596d1d88/distressed-women-navy-kids.jpg"
     },
     "role-crew-charcoal": {
-      "men": "/__l5e/assets-v1/8ce8d37e-4d4d-47ca-9612-df3603ba8ce0/role-crew-charcoal-men.jpg",
-      "women": "/__l5e/assets-v1/2717df4f-650a-49b7-909a-1b5e18204adf/role-crew-charcoal-women.jpg",
-      "kids": "/__l5e/assets-v1/17382bed-868f-431c-9daa-c4d34bc74ff3/role-crew-charcoal-kids.jpg"
+      "men": "/__l5e/assets-v1/e1d73c95-3dd7-4d98-9a33-4791bfc435f7/role-crew-charcoal-men.jpg",
+      "women": "/__l5e/assets-v1/f54d468e-7714-4cd8-b51a-c700a5cbf239/role-crew-charcoal-women.jpg",
+      "kids": "/__l5e/assets-v1/44491306-e439-4edf-9939-e77915903582/role-crew-charcoal-kids.jpg"
     },
     "role-media-white": {
-      "men": "/__l5e/assets-v1/5bf11f48-4b58-4596-bbcf-61e265b87486/role-media-white-men.jpg",
-      "women": "/__l5e/assets-v1/41e4e558-388c-4a01-9066-66d60b08d2e7/role-media-white-women.jpg",
-      "kids": "/__l5e/assets-v1/424ccdce-c7f7-47a3-8441-fbebb55dbe57/role-media-white-kids.jpg"
+      "men": "/__l5e/assets-v1/8f4a3c9f-60f4-44ca-8eb2-03a30a7bbfb3/role-media-white-men.jpg",
+      "women": "/__l5e/assets-v1/4579f256-910d-4879-90ee-2f24776e95be/role-media-white-women.jpg",
+      "kids": "/__l5e/assets-v1/526e150a-dbe6-4e8a-afdc-07e8e315f595/role-media-white-kids.jpg"
     },
     "role-staff-navy": {
-      "men": "/__l5e/assets-v1/b52b38ce-eea3-430b-871d-215c600bf980/role-staff-navy-men.jpg",
-      "women": "/__l5e/assets-v1/309e2019-c45b-40fd-8db2-59d2a8309a77/role-staff-navy-women.jpg",
-      "kids": "/__l5e/assets-v1/dc3c2b2c-8e26-49e4-bbd1-01b54986d8ba/role-staff-navy-kids.jpg"
+      "men": "/__l5e/assets-v1/5398a6c2-17e7-48dc-b451-c2206a9be576/role-staff-navy-men.jpg",
+      "women": "/__l5e/assets-v1/14f78f5d-646c-408c-ae9f-6db36c423332/role-staff-navy-women.jpg",
+      "kids": "/__l5e/assets-v1/99b1e59a-ae35-4ba2-b233-bf2ca43c3f3f/role-staff-navy-kids.jpg"
     },
     "role-vip-black": {
       "men": "/__l5e/assets-v1/62a4eab6-9931-4f0b-9f29-e924d300d0b9/role-vip-black-men.jpg",
@@ -389,9 +389,9 @@
       "kids": "/__l5e/assets-v1/fd929451-fcdc-435d-91a6-dbef0a13181a/role-vip-black-kids.jpg"
     },
     "role-volunteer-sky": {
-      "men": "/__l5e/assets-v1/227d8a42-cecc-4b6e-b4dd-c2b8fa4020e0/role-volunteer-sky-men.jpg",
-      "women": "/__l5e/assets-v1/5e714b3d-1050-4429-af42-ba98fa63d6f0/role-volunteer-sky-women.jpg",
-      "kids": "/__l5e/assets-v1/2fa58584-fc5f-4014-9b3d-01fc87ad3308/role-volunteer-sky-kids.jpg"
+      "men": "/__l5e/assets-v1/38e06465-1123-4e08-9601-52546d6c164d/role-volunteer-sky-men.jpg",
+      "women": "/__l5e/assets-v1/9895958c-b3a1-47f8-8368-45a16c92aea4/role-volunteer-sky-women.jpg",
+      "kids": "/__l5e/assets-v1/b86418a7-7fbb-43c0-acea-e7bf850c10f6/role-volunteer-sky-kids.jpg"
     },
     "set-kids-black-coqui-front-coqui-back": {
       "men": "/__l5e/assets-v1/ef69d341-8330-4fa9-8b64-a1fd2fc66484/set-kids-black-coqui-front-coqui-back-men.jpg",
@@ -434,9 +434,9 @@
       "kids": "/__l5e/assets-v1/c6fb6fac-6182-48ff-95aa-dcd1c42544d0/set-men-white-navy-shield-left-chest-front-black-playbook-back-kids.jpg"
     },
     "set-women-navy-colour-shield-front-white-playbook-back": {
-      "men": "/__l5e/assets-v1/de81b4d2-2804-42a0-862f-a4adf104f84b/set-women-navy-colour-shield-front-white-playbook-back-men.jpg",
-      "women": "/__l5e/assets-v1/b3fdb344-ffae-4e13-a76d-cd7278e2f762/set-women-navy-colour-shield-front-white-playbook-back-women.jpg",
-      "kids": "/__l5e/assets-v1/0aea6e1a-2321-44dd-a8b5-7c4905698928/set-women-navy-colour-shield-front-white-playbook-back-kids.jpg"
+      "men": "/__l5e/assets-v1/cea9f6cf-62e4-4495-b2e3-197490b9ad33/set-men-navy-colour-shield-front-white-playbook-back-men.jpg",
+      "women": "/__l5e/assets-v1/b7f8bd41-bb93-4425-9415-3c59b8ee1c64/set-men-navy-colour-shield-front-white-playbook-back-women.jpg",
+      "kids": "/__l5e/assets-v1/4e93613a-a440-4ade-b5cf-f9f40072f159/set-men-navy-colour-shield-front-white-playbook-back-kids.jpg"
     },
     "set-women-navy-coqui-front-coqui-back": {
       "men": "/__l5e/assets-v1/4ca6e657-b943-463c-8e2d-92effbc1a2c0/set-women-navy-coqui-front-coqui-back-men.jpg",

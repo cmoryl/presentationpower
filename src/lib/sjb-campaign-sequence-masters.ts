@@ -1,3 +1,4 @@
+import { canonicalBowlPointers } from './sjb-asset-canonical';
 /** Saved four-page Canva asset masters: logo-only cover, post 01 headline, details, tickets. */
 export const SJB_CAMPAIGN_SEQUENCE_MASTERS = {
   set2: [{ size: "Feed · 1080×1350", id: "DAHap8_EjYI" }, { size: "Square · 1080×1080", id: "DAHap86Y_U4" }, { size: "Story · 1080×1920", id: "DAHap62e81g" }],
@@ -6,7 +7,7 @@ export const SJB_CAMPAIGN_SEQUENCE_MASTERS = {
 } as const;
 export const SJB_SEQUENCE_PAGE_ORDER = ["Logo cover", "Headline", "Details", "Tickets"] as const;
 export const sjbCanvaEditUrl = (id: string) => `https://www.canva.com/design/${id}/edit`;
-const PICTURES = import.meta.glob<{ url: string }>("../assets/sjb-sequences/*.asset.json", { eager: true, import: "default" });
+const PICTURES = canonicalBowlPointers(import.meta.glob<{ url: string }>("../assets/sjb-sequences/*.asset.json", { eager: true, import: "default" }));
 export function sjbCampaignSequencePictures(id: string) {
   const pages = [1, 2, 3, 4].map(page => PICTURES[`../assets/sjb-sequences/${id}-page-${page}.jpg.asset.json`]?.url);
   if (pages.some(page => !page)) return null;

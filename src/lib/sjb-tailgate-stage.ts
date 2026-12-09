@@ -16,7 +16,7 @@ import innerRightPng from "@/assets/sjb-tailgate-stage/tailgate-stage-strip-inne
 import pennantLeftPdf from "@/assets/sjb-tailgate-stage/tailgate-stage-pennant-left.pdf.asset.json";
 import pennantLeftPng from "@/assets/sjb-tailgate-stage/tailgate-stage-pennant-left.png.asset.json";
 import pennantRightPdf from "@/assets/sjb-tailgate-stage/tailgate-stage-pennant-right.pdf.asset.json";
-import pennantRightPng from "@/assets/sjb-tailgate-stage/tailgate-stage-pennant-right.png.asset.json";
+import pennantRightPng from "@/assets/sjb-tailgate-stage/tailgate-stage-pennant-left.png.asset.json";
 import frontPdf from "@/assets/sjb-tailgate-stage/tailgate-stage-front.pdf.asset.json";
 import frontPng from "@/assets/sjb-tailgate-stage/tailgate-stage-front.png.asset.json";
 import badgePdf from "@/assets/sjb-tailgate-stage/tailgate-stage-badge.pdf.asset.json";
