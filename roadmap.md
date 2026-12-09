@@ -1,3 +1,9 @@
+## Tailgate styled review set
+- [x] Create eight coordinated Tier 2 reviews from the supplied dimensions using the current Tailgate look and unchanged approved badge; preserve retired VIP exclusions and separate unconfirmed wall/pennant assumptions.
+- [x] Add review SVG/PDF files and PNG previews to Production, designer sources and Master Assets; verify physical PDF dimensions and outlined lettering. Visual review caught title/badge and lower-front/pennant overlap in the elevation; corrected spacing and re-rendered it.
+- [ ] Browser gallery appearance unverified: the shared Master Assets page returned an empty body during the check; saved artwork was checked directly instead.
+- [ ] Vendor print face, bleed, safe zones, cut contours and finishing still require confirmation; designer approval is pending. Signed-in Production appearance cannot be checked while test sign-in returns HTTP 500.
+
 ## Tailgate supplied dimensions (December 8)
 - [x] Preserve the supplied eight-page PDF; record entrance, barrier, photo-wall and stage dimensions in Production and designer sources, with structure/print-area distinctions and no artwork changes. Chris confirmed page 8 is the El Gran Combo tailgate stage.
 - [x] All 47 focused dimension/workstream/source/navigation tests pass; automatic build OK. No artwork added to public Master Assets: this is a dimension reference, not a new design asset.

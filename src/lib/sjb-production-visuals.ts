@@ -8,6 +8,7 @@ import coachTemplate from "@/assets/sjb-bus-wrap-references/coach-template-layou
 import cityBoard from "@/assets/sjb-bus-wrap-references/city-bus-concept-board.png.asset.json";
 import { SJB_FEATHER_FLAGS } from "./sjb-feather-flags";
 import { SJB_BUS_WINDOW_SETS } from "./sjb-bus-windows";
+import { SJB_TAILGATE_REVIEWS } from "./sjb-tailgate-reviews";
 
 export interface SjbProductionVisual {
   label: string;
@@ -40,6 +41,7 @@ function canvaVisuals(ids: readonly string[]): SjbProductionVisual[] {
 }
 
 const available: Record<string, SjbProductionVisual[]> = {
+  "tailgate-dimensions": SJB_TAILGATE_REVIEWS.map(piece => ({ label: piece.label, image: piece.image, source: `Element-made Tier 2 review · ${piece.wIn} × ${piece.hIn} in · ${piece.note} Designer and vendor approval pending.`, sourceUrl: piece.svg, download: `${piece.id}.png`, downloadLabel: "Download viewing PNG" })),
   "bus-wraps": [...SJB_BUS_WINDOW_SETS],
   "feather-flags": [...SJB_FEATHER_FLAGS],
   // Credentials: admin-only on the badges page (private storage); never listed here.

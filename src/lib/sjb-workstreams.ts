@@ -20,6 +20,7 @@ import giftPrintEs50 from "@/assets/sjb-gift-certificate/SJB-Gift-Certificate-ES
 import giftPrintEn25 from "@/assets/sjb-gift-certificate/SJB-Gift-Certificate-EN-25-Print-2up.pdf.asset.json";
 import giftPrintEs25 from "@/assets/sjb-gift-certificate/SJB-Gift-Certificate-ES-25-Print-2up.pdf.asset.json";
 import { SJB_TAILGATE_DIMENSIONS, SJB_TAILGATE_DIMENSION_SPECS } from "./sjb-tailgate-dimensions";
+import { SJB_TAILGATE_REVIEWS } from "./sjb-tailgate-reviews";
 
 export interface SjbWorkstream {
   id: string;
@@ -47,9 +48,10 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
   {
     id: "tailgate-dimensions", name: "Tailgate · Supplied signage dimensions", tier: 2, status: "in progress", updated: SJB_TAILGATE_DIMENSIONS.received,
     liveFile: { label: "Supplied dimension reference · ROTULACION_X_TRANSPERFECT_SJ_BOWL_1.pdf", url: SJB_TAILGATE_DIMENSIONS.source },
-    links: [{ label: "Download supplied dimension PDF · 8 pages", url: SJB_TAILGATE_DIMENSIONS.source }, { label: "El Gran Combo · Pre-game performance materials", url: "#el-gran-combo" }],
-    specs: [...SJB_TAILGATE_DIMENSION_SPECS],
-    direction: ["December 8: Chris supplied the Plaza de la Independencia dimension drawings and confirmed page 8 is the El Gran Combo tailgate stage, not the stadium halftime stage. Original PDF retained unchanged; source drawings are measurement references, not approved artwork or installation photography.", "Keep the latest designer artwork unchanged until it is adapted to confirmed print faces. Do not stretch artwork, replace the separate main-stage master, or restore withdrawn VIP designs."],
+    previews: SJB_TAILGATE_REVIEWS.map(piece => ({ label: `${piece.label} · Element-made review`, url: piece.image })),
+    links: [{ label: "Download supplied dimension PDF · 8 pages", url: SJB_TAILGATE_DIMENSIONS.source }, { label: "El Gran Combo · Pre-game performance materials", url: "#el-gran-combo" }, ...SJB_TAILGATE_REVIEWS.flatMap(piece => [{ label: `${piece.label} · Review SVG`, url: piece.svg }, { label: `${piece.label} · Review PDF`, url: piece.pdf }])],
+    specs: [...SJB_TAILGATE_DIMENSION_SPECS, "Eight Element-made review pieces: entrance header, barrier, narrow strip, pennant, lower front, proportional badge, structural-area photo-wall study and a separate 48 × 30 in schematic elevation. SVG/PDF lettering is outlined; PNGs are viewing previews, not print-resolution masters. No bleed or safe-zone measurements inferred."],
+    direction: ["December 8: Chris supplied the Plaza de la Independencia dimension drawings and confirmed page 8 is the El Gran Combo tailgate stage, not the stadium halftime stage. Original PDF retained unchanged; source drawings are measurement references, not approved artwork or installation photography.", "At Chris's request, coordinated Tier 2 review variations use master navy, white condensed italic lettering, gold/sky accents and the supplied white-outline badge unchanged. Newly drawn symmetric breakers interpret the badge language without copying its waves. Existing live masters remain unchanged; these are not newly saved Canva designs or approved production artwork. Retired VIP designs remain excluded."],
     open: ["Confirm whether each labelled area is finished print size or structural size; the photo-wall opening/face is not separately dimensioned.", "Confirm whether the pennants' labelled 20 ft height includes the pointed tips; confirm proportional badge width and all cut contours.", "Vendor to confirm quantities, substrate, bleed, safe zones, seams, pockets, grommets, installation and proof before production. No vendor print approval is recorded."],
   },
   {
