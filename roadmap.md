@@ -586,6 +586,11 @@
 - [x] Investigate alternatives without asking the user to collect links: browser access is blocked by Canva; connector brand-template publishing is organization-only and does not provide external copy links.
 - [ ] Add genuine copy-only Template links throughout eligible Bowl pages and public designer handoffs, and verify external access. Blocked: Canva Template links must be provided; available connector tools cannot create them or change sharing permissions.
 
+## Bowl App backgrounds (December 9)
+- [x] Add a dedicated App section with only Cover photo (800 × 512) and Splash screen (430 × 932, JPG/PNG strictly below 750 KB); app/share desktop and phone downloads verified at exact sizes.
+- [x] TransPerfect approved both corrected previews; saved two Canva files and verified page-1 exports, metadata-clean with unchanged pixels; splash 89,898 bytes. Signed-in original links registered; blank Canva page 2 is excluded from delivery.
+- [ ] Outside copy-only Template links remain unavailable through the connected tools; original edit links stay private.
+
 ## Jersey listings and performer cards (December 9)
 - [x] Remove jersey template presentation listings across Socials, Master Assets, designer handoffs, Recent updates and Production; retain source files and separate frame overlays.
 - [x] Verified existing artwork performer cards, release warnings, section links and listing removals on desktop and phone; original artist files and approval status unchanged.

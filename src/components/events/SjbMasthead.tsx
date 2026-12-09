@@ -35,7 +35,7 @@ const AREA_ICONS: Record<string, string> = {
 const SECTION: Record<string, string> = {
   "brand-kit": "Brand kit", designers: "Designer files", guide: "Brand guide", lettering: "Lettering spec",
   "single-colour": "Single-colour logos", billboards: "Digital billboards",
-  social: "Socials", "stadium-policies": "Stadium policies",
+  social: "Socials", app: "App backgrounds", "stadium-policies": "Stadium policies",
   stadium: "Stadium", badges: "Attendee badges", tshirts: "T-shirts", production: "Production register",
   "email-banners": "Email banners", tailgate: "Tailgate", "main-stage": "Main stage", "creator-zone": "Creator Zone",
 };

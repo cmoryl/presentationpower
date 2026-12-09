@@ -551,6 +551,13 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
     ],
   },
   {
+    id: "app", title: "App", summary: "Cover photo and splash screen backgrounds for the app team.",
+    tools: [
+      { label: "Cover photo", detail: "800 × 512 px · PNG review and Canva source status.", link: { to: "/events/san-juan-bowl/app", hash: "cover-photo" } },
+      { label: "Splash screen", detail: "430 × 932 px · JPG or PNG smaller than 750 KB.", link: { to: "/events/san-juan-bowl/app", hash: "splash-screen" } },
+    ],
+  },
+  {
     id: "print", title: "Print materials", summary: "Posters, flyers, tabletop pieces and napkins.",
     tools: [
       { label: "All print materials", detail: "Saved artwork previews and source files; not press-ready masters.", link: { to: "/events/san-juan-bowl/production", hash: "print-materials" } },
@@ -615,6 +622,7 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
       { label: "Public brand kit", detail: "Brand kit for partners and vendors.", link: { to: "/share/san-juan-bowl" } },
       { label: "Designer source downloads", detail: "Curated layered and original files for outside designers; Canva edit links stay private.", link: { to: "/share/san-juan-bowl", hash: "bowl-designer-live-files" } },
       { label: "Public social posts", detail: "Social posts anyone can download.", link: { to: "/share/san-juan-bowl/social" } },
+      { label: "Public app backgrounds", detail: "Cover photo and splash screen review downloads for the app team.", link: { to: "/share/san-juan-bowl/app" } },
       { label: "Public billboards", detail: "Billboard examples for the team.", link: { to: "/share/san-juan-bowl/billboards" } },
       { label: "Public master assets", detail: "Artwork gallery anyone can browse and download — individual files, whole collections or a selected-files ZIP.", link: { to: "/share/san-juan-bowl/assets" } },
     ],

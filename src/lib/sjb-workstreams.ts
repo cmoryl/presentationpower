@@ -1,4 +1,5 @@
 import { SJB_COLORS, SJB_EVENT } from "./san-juan-bowl";
+import { SJB_APP_BACKGROUNDS } from './sjb-app-backgrounds';
 import { SJB_RECENT_CANVA_ADMIN_BACKDROPS } from "./sjb-recent-canva";
 import { SJB_LANYARD_FILES } from "./sjb-lanyards";
 import { SJB_EL_GRAN_COMBO_CANVA } from "./sjb-el-gran-combo";
@@ -52,6 +53,15 @@ export interface SjbWorkstream {
 const masterColours = ["navy", "gold", "sky"].map((id) => SJB_COLORS.find((colour) => colour.id === id)?.hex).join(" / ");
 
 export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
+  {
+    id: 'app-backgrounds', name: 'App · Cover photo & splash screen', tier: 1, status: 'live', updated: '2026-12-09',
+    liveFile: { label: 'Two separate saved Canva files · Approved by TransPerfect December 9' },
+    previews: SJB_APP_BACKGROUNDS.map(output => ({ label: output.title, url: output.image })),
+    specs: SJB_APP_BACKGROUNDS.map(output => `${output.title}: ${output.width} × ${output.height} px; PNG review ${output.bytes} bytes.${output.maxBytes === null ? '' : ` JPG/PNG strictly below ${output.maxBytes} bytes.`}`),
+    direction: ['Tier 1: unchanged supplied white-outline badge, proportional and centered on master navy. TransPerfect approved both corrected previews December 9; saved Canva page-1 PNG exports are metadata-clean with unchanged pixels. Only the two requested app outputs; existing campaign artwork unchanged.'],
+    links: SJB_APP_BACKGROUNDS.map(output => ({ label: `${output.title} · Live Canva file · Page 1`, url: output.canvaUrl })),
+    open: ['Canva generated an extra blank page 2; delivered outputs export page 1 only.', 'Genuine external copy-only Template links remain unavailable through the connected Canva tools; original edit links stay signed-in only.'],
+  },
   {
     id: "tailgate-dimensions", name: "Tailgate · Dimensions & stage live layouts", tier: 2, status: "built from designer's file · awaiting TransPerfect's review", updated: SJB_TAILGATE_STAGE_SOURCE.updated,
     liveFile: { label: SJB_TAILGATE_STAGE_SOURCE.label, url: SJB_TAILGATE_STAGE_SOURCE.url },
@@ -254,6 +264,6 @@ export const SJB_PRODUCTION_GROUPS = [
   { id: "production-apparel", title: "Apparel & jerseys", workstreams: ["matchup-tee", "flag-football-jerseys"] },
   { id: "production-signage", title: "Signs, stage & transport", workstreams: ["tailgate-dimensions", "main-stage", "pennant-banners", "feather-flags", "bus-wraps", "hotel-elevators"] },
   { id: "print-materials", title: "Print materials & team tri-fold", workstreams: ["team-trifold", "gift-certificate"] },
-  { id: "production-campaigns", title: "Campaigns & screens", workstreams: ["tagline", "screen-loops"] },
+  { id: "production-campaigns", title: "Campaigns & screens", workstreams: ["tagline", "screen-loops", "app-backgrounds"] },
   { id: "production-identity", title: "Core identity", workstreams: ["logo-one-sheet", "bowl-icon"] },
 ] as const;

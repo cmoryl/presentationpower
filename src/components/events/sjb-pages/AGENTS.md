@@ -46,3 +46,5 @@
 - FresnoActionPhotos and Master Assets project sjb-fresno-action with separate lightweight previews and unchanged original downloads — why: native photo resolution, source metadata and public permission must remain consistent across galleries.
 
 - Performer cards reuse saved artist campaign previews with existing release notices; jersey source registries remain stored but are excluded from event presentation listings — why: previews must not invent approval and withdrawn listings must not delete originals.
+
+- App backgrounds share sjb-app-specs and sjb-app-backgrounds across app/share pages and Production; measured PNG delivery and Canva save state remain distinct, with original edit links signed-in only — why: exact-size handoffs must not imply an unsaved draft is a live template or bypass copy-only sharing.
