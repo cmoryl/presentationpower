@@ -67,6 +67,8 @@ describe("Shared Bowl areas", () => {
   });
   it.each(["main-stage", "creator-zone", "production"])("marks %s as coming soon and covers direct links and descendants", area => {
     expect(sjbEventAreas(false).find(group => group.id === area)?.comingSoon).toBe(true);
+    expect(sjbEventAreas(false).find(group => group.id === area)?.tools).toEqual([]);
+    expect(sjbEventAreas(true).find(group => group.id === area)?.tools.length).toBeGreaterThan(0);
     expect(sjbEventAreas(true).find(group => group.id === area)?.comingSoon).toBe(true);
     expect(isBowlComingSoonPath(`/events/san-juan-bowl/${area}`)).toBe(true);
     expect(isBowlComingSoonPath(`/events/san-juan-bowl/${area}/child#files`)).toBe(true);

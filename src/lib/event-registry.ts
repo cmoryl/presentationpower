@@ -627,9 +627,7 @@ export function sjbEventAreas(signedIn: boolean): EventAreaGroup[] {
     const comingSoon = SJB_COMING_SOON_AREAS.some(id => id === area.id);
     return { ...area, comingSoon,
       summary: comingSoon ? "Coming soon · Not open to the public." : area.summary,
-      tools: area.tools.filter(tool => signedIn || !tool.signedInOnly).map(tool =>
-        !signedIn && isBowlComingSoonPath(tool.link.to)
-          ? { ...tool, detail: "Coming soon · Not open to the public." } : tool),
+      tools: area.tools.filter(tool => signedIn || (!comingSoon && !tool.signedInOnly && !isBowlComingSoonPath(tool.link.to))),
     };
-  }).filter((area) => area.tools.length > 0);
+  }).filter((area) => area.comingSoon || area.tools.length > 0);
 }

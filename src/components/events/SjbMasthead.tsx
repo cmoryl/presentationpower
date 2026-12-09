@@ -136,7 +136,7 @@ export function SjbSiteNav({ className = "" }: { className?: string }) {
               <li key={area.id}>
                 <DropdownMenu.Root>
                   <DropdownMenu.Trigger asChild>
-                    <Button variant="ghost" aria-label={AREA_LABELS[area.id] ?? area.title}
+                    <Button variant="ghost" disabled={area.comingSoon && !userId} aria-label={AREA_LABELS[area.id] ?? area.title}
                       className="sjb-site-nav-link h-auto min-w-20 flex-col gap-2 rounded-none border-b-[3px] px-3 py-4 text-[15px] font-bold italic uppercase text-white/75 hover:bg-white/5 hover:text-white focus-visible:outline-white"
                       style={{ borderColor: active ? gold : "transparent", color: active ? gold : undefined }}>
                       <SjbSectionIcon section={AREA_ICONS[area.id] ?? "brand-kit"} className="size-6 shrink-0" />

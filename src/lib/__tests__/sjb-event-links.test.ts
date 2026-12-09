@@ -19,7 +19,7 @@ describe("Bowl event isolation", () => {
 
   it("offers built Bowl badges while keeping unbuilt signs and pillars unavailable", () => {
     expect(sjbEventAreas(false).find((area) => area.id === "event-materials")?.tools.map((t) => t.link.to)).toEqual([
-      "/events/san-juan-bowl/badges", "/events/san-juan-bowl/badges", "/events/san-juan-bowl/badges", "/events/san-juan-bowl/tshirts", "/events/san-juan-bowl/production", "/events/san-juan-bowl/production",
+      "/events/san-juan-bowl/badges", "/events/san-juan-bowl/badges", "/events/san-juan-bowl/badges", "/events/san-juan-bowl/tshirts",
     ]);
     expect(builtInEvent("san-juan-bowl")?.tabs.find((tab) => tab.id === "badges")?.tools.map((tool) => tool.link.to)).toEqual(["/events/san-juan-bowl/badges"]);
     expect(builtInEvent("san-juan-bowl")?.tabs.find((tab) => tab.id === "signage")?.tools.map((tool) => tool.link.to)).toEqual([
@@ -31,9 +31,11 @@ describe("Bowl event isolation", () => {
     expect(SJB_EVENT_AREAS.find((area) => area.id === "print")?.tools.map((tool) => tool.link.hash)).toEqual(["print-materials", "team-trifold", "print-DAHbYLnqkFo", "print-DAHcsOLENOk", "print-DAHctm9EcLg", "print-DAHcl41dccs", "gift-certificate-files"]);
     expect(SJB_EVENT_AREAS.find((area) => area.id === "signage")?.tools.map((tool) => tool.link.hash).filter(Boolean)).toEqual(["event-signs", "hotel-elevators", "feather-flags", "bus-wraps"]);
   });
-  it("offers area browsing destinations to signed-out visitors", () => {
+  it("withholds coming-soon destinations while preserving public Tailgate browsing", () => {
     const internal = (to?: string) => to === "/events/san-juan-bowl/production" || to === "/events/san-juan-bowl/creator-zone" || to === "/events/san-juan-bowl/tailgate" || to === "/events/san-juan-bowl/main-stage";
-    expect(sjbEventAreas(false).flatMap((area) => area.tools).filter((tool) => internal(tool.link.to))).toEqual(sjbEventAreas(true).flatMap((area) => area.tools).filter((tool) => internal(tool.link.to)));
+    const publicDestinations = sjbEventAreas(false).flatMap((area) => area.tools).filter((tool) => internal(tool.link.to));
+    expect(publicDestinations.length).toBeGreaterThan(0);
+    expect(publicDestinations.every(tool => tool.link.to === "/events/san-juan-bowl/tailgate")).toBe(true);
     expect(sjbEventAreas(true).flatMap((area) => area.tools).filter((tool) => tool.link.to === "/events/san-juan-bowl/creator-zone").length).toBe(5);
   });
   it("links the master assets gallery from the event home areas for everyone", () => {
@@ -45,6 +47,6 @@ describe("Bowl event isolation", () => {
     expect(sjbEventAreas(true).find((area) => area.id === "creator-zone")?.tools.map((tool) => tool.link.hash)).toEqual(["creator-zone", "creator-zone-demos", "creator-zone-kits", "live-files", "open-items"]);
     expect(sjbEventAreas(true).find((area) => area.id === "creator-references")?.tools.map((tool) => tool.link.hash)).toEqual(["bus-wrap-references"]);
     expect(sjbEventAreas(false).some((area) => area.id === "creator-zone")).toBe(true);
-    expect(sjbEventAreas(false).some((area) => area.id === "creator-references")).toBe(true);
+    expect(sjbEventAreas(false).some((area) => area.id === "creator-references")).toBe(false);
   });
 });
