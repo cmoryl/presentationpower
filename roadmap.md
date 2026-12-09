@@ -561,3 +561,6 @@
 ## Bowl attribution (December 9)
 - [x] Replace personal designer/supplier/sign-off attribution with TransPerfect across Bowl pages and registries; original artwork, source URLs and approval requirements preserved.
 - [x] 79 focused checks passed; shared guide, Master Assets, Tailgate and billboards verified on desktop/phone without personal-name text or overflow. Issued downloaded artwork and archives remain unchanged.
+
+## Clean stage examples (December 9)
+- [x] Extend mapped pennants to the allowed bottom and remove sizing lines, arrows and labels from all three example looks; preserve issued print files.

@@ -15,8 +15,8 @@ SLOTS = {
     'strip-inner-left': (456, 402, 517, 1106),
     'strip-inner-right': (1421, 402, 1482, 1106),
     'strip-outer-right': (1737, 396, 1797, 1106),
-    'pennant-left': (315, 398, 431, 795),
-    'pennant-right': (1505, 399, 1620, 795),
+    'pennant-left': (315, 398, 431, 1106),
+    'pennant-right': (1505, 399, 1620, 1106),
     'front': (517, 952, 1421, 1106),
 }
 
@@ -25,6 +25,19 @@ def build(reference, sources, output):
     original = Image.open(reference).convert('RGB')
     if original.size != (1920, 1183):
         raise ValueError('Mapping requires the exact supplied 1920 x 1183 diagram')
+    # Clean example plate: remove sizing strokes/text, preserving the screen and badge.
+    import numpy as np
+    pixels=np.array(original)
+    yy,xx=np.indices(pixels.shape[:2])
+    keep=((xx>=670)&(xx<=1270)&(yy>=475)&(yy<=830)) | ((xx>=800)&(xx<=1160)&(yy>=80)&(yy<=405))
+    structure=(pixels.max(axis=2)-pixels.min(axis=2)<8)&(pixels.min(axis=2)>180)&(pixels.max(axis=2)<240)&(yy>=195)&(yy<=404)
+    pixels[~(keep|structure)]=255
+    dark=(pixels.max(axis=2)<160)
+    red=(pixels[:,:,0]>150)&(pixels[:,:,1]<140)&(pixels[:,:,2]<140)
+    pixels[red]=255
+    # Badge callout sits above/left of the shield.
+    pixels[0:158,0:825]=255
+    original=Image.fromarray(pixels)
     receipts=[]
     for look, files in sources.items():
         scale=3
@@ -46,16 +59,20 @@ def build(reference, sources, output):
             left=x1*scale+((x2-x1)*scale-art.width)//2
             top=y1*scale
             proof.alpha_composite(art,(left,top))
-            # Original measurement strokes are retained with a white contrast halo.
-            crop=original.crop(box)
-            mask=crop.convert('RGB').point(lambda v: v)
-            import numpy as np
-            pixels=np.asarray(mask)
-            dark=Image.fromarray((pixels.max(axis=2)<100).astype('uint8')*255).resize(((x2-x1)*scale,(y2-y1)*scale),Image.Resampling.NEAREST)
-            if dark.getbbox():
-                halo=dark.filter(ImageFilter.MaxFilter(9))
-                proof.paste('white',(x1*scale,y1*scale,x2*scale,y2*scale),halo)
-                proof.paste('black',(x1*scale,y1*scale,x2*scale,y2*scale),dark)
+            # Extended pennants use an inserted plain band, not stretched logos or tips.
+            if piece.startswith('pennant'):
+                target_h=(y2-y1)*scale
+                extra=target_h-art.height
+                if extra>0:
+                    split=int(art.height*0.45)
+                    band=art.crop((0,split,art.width,split+1)).resize((art.width,extra))
+                    extended=Image.new('RGBA',(art.width,target_h))
+                    extended.paste(art.crop((0,0,art.width,split)),(0,0))
+                    extended.paste(band,(0,split))
+                    extended.paste(art.crop((0,split,art.width,art.height)),(0,split+extra))
+                    art=extended
+                    proof.alpha_composite(art,(left,top))
+            # No measurement overlays belong in clean stage examples.
             placements.append({'piece':piece,'slotPixels':box,'renderPixels':art.size,'uniformScale':ratio,'sourceSha256':hashlib.sha256(path.read_bytes()).hexdigest()})
             bitmap.close();page.close();doc.close()
         # The supplied badge and all non-placeholder pixels remain the source diagram.
@@ -64,7 +81,7 @@ def build(reference, sources, output):
         preview=output/f'sjb-tailgate-stage-{look}-none-diagram-preview.png'
         proof.convert('RGB').resize((1920,1183),Image.Resampling.LANCZOS).save(preview)
         receipts.append({'id':look,'image':preview.name,'detail':detail.name,'pixels':[5760,3549],'kind':'Mapped schematic proof, not a print master','placements':placements})
-    manifest={'referenceSha256':hashlib.sha256(Path(reference).read_bytes()).hexdigest(),'referencePixels':[1920,1183],'note':'Original screen, grey structure, badge and measurement annotations preserved. Screenshot spacing is not to scale; each artwork PDF is fitted uniformly, not stretched. Detailed images are review proofs, not new native print detail. A remains current; B and C remain tests.','looks':receipts}
+    manifest={'referenceSha256':hashlib.sha256(Path(reference).read_bytes()).hexdigest(),'referencePixels':[1920,1183],'note':'Screen, grey structure and badge preserved; sizing lines, arrows and labels removed. Pennants extend to the allowed bottom with plain-band insertion, not stretched identity artwork. Screenshot spacing is not to scale; each artwork PDF is fitted uniformly, not stretched. Detailed images are review proofs, not new native print detail. A remains current; B and C remain tests.','looks':receipts}
     (output/'manifest.json').write_text(json.dumps(manifest,indent=2))
     return manifest
 
