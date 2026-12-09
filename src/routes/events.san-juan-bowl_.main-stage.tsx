@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MainStagePage } from "@/components/events/sjb-pages/MainStagePage";
+import { SjbComingSoon } from "@/components/events/SjbComingSoon";
 
 export const Route = createFileRoute("/events/san-juan-bowl_/main-stage")({
   ssr: false,
@@ -12,5 +13,5 @@ export const Route = createFileRoute("/events/san-juan-bowl_/main-stage")({
     { name: "twitter:card", content: "summary" },
     { name: "robots", content: "noindex, nofollow" },
   ] }),
-  component: MainStagePage,
+  component: () => <SjbComingSoon title="Main stage"><MainStagePage /></SjbComingSoon>,
 });

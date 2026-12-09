@@ -1,4 +1,5 @@
 import { SJB_WORKSTREAMS } from "./sjb-workstreams";
+import { isBowlComingSoonPath } from "./sjb-coming-soon";
 
 export const SJB_MAIN_STAGE_PATH = "/events/san-juan-bowl/main-stage" as const;
 export const SJB_MAIN_STAGE_SECTIONS = [
@@ -15,7 +16,8 @@ export function mainStagePreview() {
 }
 export function mainStageOpenItems() { return [...new Set(mainStageWorkstreams().flatMap(work => work.open))]; }
 
-export function canShowBowlAreaLink(destination: string | undefined, _signedIn: boolean, share: boolean) {
+export function canShowBowlAreaLink(destination: string | undefined, signedIn: boolean, share: boolean) {
   const internal = ["/events/san-juan-bowl/tailgate", SJB_MAIN_STAGE_PATH, "/events/san-juan-bowl/creator-zone"].some(path => destination === path || destination?.startsWith(`${path}/`));
+  if (isBowlComingSoonPath(destination)) return signedIn && !share;
   return !internal || !share;
 }

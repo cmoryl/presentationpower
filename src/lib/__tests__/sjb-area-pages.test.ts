@@ -5,6 +5,7 @@ import { SJB_MAIN_STAGE_PATH, SJB_MAIN_STAGE_SECTIONS, mainStageOpenItems, mainS
 import { SJB_CREATOR_AREA_SECTIONS } from "../sjb-creator-area";
 import { requiresSignInPath, loginUrl } from "../sign-out";
 import { SJB_WORKSTREAMS } from "../sjb-workstreams";
+import { isBowlComingSoonPath } from "../sjb-coming-soon";
 
 describe("Shared Bowl areas", () => {
   it("opens every existing Bowl browsing route while leaving unrelated apps protected", () => {
@@ -58,11 +59,18 @@ describe("Shared Bowl areas", () => {
     expect(SJB_WORKSTREAMS.find(work => work.id === "main-stage")?.status).toBe("in progress");
     expect(SJB_WORKSTREAMS.find(work => work.id === "creator-zone")?.status).toBe("concept");
   });
-  it.each(["tailgate", "main-stage", "creator-zone"])("offers %s links to visitors without changing share navigation", area => {
+  it.each(["tailgate", "main-stage", "creator-zone", "production"])("withholds unreleased %s cross-links without changing share navigation", area => {
     const destination = `/events/san-juan-bowl/${area}`;
-    expect(canShowBowlAreaLink(destination, false, false)).toBe(true);
+    expect(canShowBowlAreaLink(destination, false, false)).toBe(area === "tailgate");
     expect(canShowBowlAreaLink(destination, true, true)).toBe(false);
     expect(canShowBowlAreaLink(destination, true, false)).toBe(true);
+  });
+  it.each(["main-stage", "creator-zone", "production"])("marks %s as coming soon and covers direct links and descendants", area => {
+    expect(sjbEventAreas(false).find(group => group.id === area)?.comingSoon).toBe(true);
+    expect(sjbEventAreas(true).find(group => group.id === area)?.comingSoon).toBe(true);
+    expect(isBowlComingSoonPath(`/events/san-juan-bowl/${area}`)).toBe(true);
+    expect(isBowlComingSoonPath(`/events/san-juan-bowl/${area}/child#files`)).toBe(true);
+    expect(isBowlComingSoonPath(`/events/san-juan-bowl/${area}-other`)).toBe(false);
   });
   it("keeps Main stage digital templates waiting rather than substituting campaign animations", () => {
     expect(SJB_MAIN_STAGE_SECTIONS.find(section => section.id === "screen-loops")?.status).toBe("Waiting");

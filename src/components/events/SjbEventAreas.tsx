@@ -4,6 +4,7 @@ import { ArrowRight, Palette, Megaphone, Landmark, Signpost, Share2, Printer, Ba
 import { sjbEventAreas } from "@/lib/event-registry";
 import { SJB_COLORS } from "@/lib/san-juan-bowl";
 import { useSessionUser } from "@/hooks/use-session-user";
+import { Badge } from "@/design-system/element";
 
 const ICONS = { brand: Palette, marketing: Megaphone, print: Printer, signage: Signpost, "event-materials": BadgeCheck, venue: Landmark, production: ClipboardList, share: Share2 } as const;
 const navy = SJB_COLORS.find((c) => c.id === "navy")?.hex;
@@ -34,7 +35,7 @@ export function SjbEventAreas() {
                   <Icon className="h-5 w-5" aria-hidden />
                 </span>
                 <div>
-                  <h3 className="font-semibold text-foreground">{g.title}</h3>
+                  <h3 className="flex flex-wrap items-center gap-2 font-semibold text-foreground">{g.title}{g.comingSoon && <Badge variant="secondary">Coming soon</Badge>}</h3>
                   <p className="text-[13px] text-muted-foreground">{g.summary}</p>
                 </div>
               </div>

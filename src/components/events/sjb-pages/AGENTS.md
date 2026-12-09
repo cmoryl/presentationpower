@@ -30,7 +30,7 @@
 - New Bowl download names use `sjb-<area>-<piece>-<variant>-<lang>-<size>.<ext>`; existing hosted names stay unchanged — why: predictable handoffs must not break issued links.
 - Asset filters and area counts project source registries through `sjb-asset-index`; unresolved lifecycle stays Unlabeled and public Master Assets retains its existing curated catalogue — why: organisation cannot imply approval or expand public access.
 
-- Bowl browsing routes are public; file and edit permissions remain independently enforced, and signed-out Production renders source-free register summaries — why: browsing access must not grant private artwork, artist originals or write access.
+- Bowl browsing remains public except Main stage, Creator Zone and Production working content, which mounts only after a confirmed signed-in session; their visitor pages and menus show Coming soon — why: unreleased areas must not expose content while staff retain existing tools and independent file/edit permissions.
 
 - Look B reference-match reviews use a separate versioned registry and retain original B downloads; generated grounds and original vector logos remain distinct, with native-detail limits explicit — why: visual fidelity work must not overwrite issued files or imply raster print certification.
 

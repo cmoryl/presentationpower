@@ -1,4 +1,5 @@
 import { SJB_SOCIAL_AREA_SECTIONS } from "./sjb-social-area";
+import { isBowlComingSoonPath, SJB_COMING_SOON_AREAS } from "./sjb-coming-soon";
 import { SJB_MAIN_STAGE_PATH, SJB_MAIN_STAGE_SECTIONS } from "./sjb-main-stage-area";
 import { SJB_TAILGATE_AREA_TOOLS, SJB_TAILGATE_PATH, SJB_TAILGATE_SECTIONS } from "./sjb-tailgate-area";
 // One registry of events, so every event — London, San Francisco and each one
@@ -506,7 +507,7 @@ export function readinessProgress(items: readonly ReadyItem[]): { ready: number;
 }
 
 /** San Juan Bowl event home: every area grouped by what people come to do. */
-export type EventAreaGroup = { id: string; title: string; summary: string; tools: (EventTool & { signedInOnly?: boolean })[] };
+export type EventAreaGroup = { id: string; title: string; summary: string; comingSoon?: boolean; tools: (EventTool & { signedInOnly?: boolean })[] };
 export const SJB_EVENT_AREAS: EventAreaGroup[] = [
   {
     id: "brand",
@@ -623,5 +624,13 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
 
 /** Both Bowl menus use the same visibility rules; public visitors never see internal register destinations. */
 export function sjbEventAreas(signedIn: boolean): EventAreaGroup[] {
-  return SJB_EVENT_AREAS.map((area) => ({ ...area, tools: area.tools.filter((tool) => signedIn || !tool.signedInOnly) })).filter((area) => area.tools.length > 0);
+  return SJB_EVENT_AREAS.map((area) => {
+    const comingSoon = SJB_COMING_SOON_AREAS.some(id => id === area.id);
+    return { ...area, comingSoon,
+      summary: comingSoon ? "Coming soon · Not open to the public." : area.summary,
+      tools: area.tools.filter(tool => signedIn || !tool.signedInOnly).map(tool =>
+        !signedIn && isBowlComingSoonPath(tool.link.to)
+          ? { ...tool, detail: "Coming soon · Not open to the public." } : tool),
+    };
+  }).filter((area) => area.tools.length > 0);
 }

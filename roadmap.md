@@ -535,3 +535,6 @@
 - [x] Two corrective renders completed within the approved 1.22 credits. Accepted front pebbled transition; rejected repeated football defect and masked palm crop.
 - [ ] Reference-matched pennant football/palm replacement remains blocked by failed corrective artwork and exhausted correction budget; no further renders submitted.
 - [x] Published clearly labelled partial v3, refreshed diagram/register/index/designer listing, 20 focused tests passed, 32 files byte-verified, desktop/phone and exact download checked; original A/B/C and v2 unchanged.
+
+## Coming-soon Bowl areas (December 9)
+- [x] Mark Creator Zone, Main stage and Production as Coming soon; withhold their content from public visitors while preserving signed-in access and existing artwork. Verified all three visitor pages and overview tags on desktop/phone with no overflow or page errors; 27 focused tests passed.

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ProductionPage } from "@/components/events/sjb-pages/ProductionPage";
+import { SjbComingSoon } from "@/components/events/SjbComingSoon";
 
 export const Route = createFileRoute("/events/san-juan-bowl_/production")({
   ssr: false,
@@ -12,5 +13,5 @@ export const Route = createFileRoute("/events/san-juan-bowl_/production")({
     { name: "twitter:card", content: "summary" },
     { name: "robots", content: "noindex, nofollow" },
   ] }),
-  component: ProductionPage,
+  component: () => <SjbComingSoon title="Production"><ProductionPage /></SjbComingSoon>,
 });

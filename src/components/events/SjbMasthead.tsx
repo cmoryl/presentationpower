@@ -6,7 +6,7 @@ import { useSessionUser } from "@/hooks/use-session-user";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { ChevronDown } from "lucide-react";
-import { Button } from "@/design-system/element";
+import { Badge, Button } from "@/design-system/element";
 import { sjbEventAreas } from "@/lib/event-registry";
 import "@fontsource/barlow-condensed/500.css";
 import "@fontsource/barlow-condensed/700.css";
@@ -141,6 +141,7 @@ export function SjbSiteNav({ className = "" }: { className?: string }) {
                       style={{ borderColor: active ? gold : "transparent", color: active ? gold : undefined }}>
                       <SjbSectionIcon section={AREA_ICONS[area.id] ?? "brand-kit"} className="size-6 shrink-0" />
                       <span className="flex items-center gap-1 whitespace-nowrap">{AREA_LABELS[area.id] ?? area.title}<ChevronDown className="size-3" aria-hidden /></span>
+                      {area.comingSoon && <Badge variant="secondary" className="text-xs normal-case not-italic">Coming soon</Badge>}
                     </Button>
                   </DropdownMenu.Trigger>
                   <DropdownMenu.Portal>
