@@ -6,6 +6,7 @@ import { SJB_TAILGATE_STAGE_GROUPS } from "@/lib/sjb-tailgate-stage";
 import { SJB_TAILGATE_STAGE_LOOKS, stageLookFromSearch, type TailgateStagePiece } from "@/lib/sjb-tailgate-stage-looks";
 import type { SjbProductionVisual } from "@/lib/sjb-production-visuals";
 import { ProductionVisuals } from "./ProductionVisuals";
+import { TailgateBReferenceReview } from "./TailgateBReferenceReview";
 
 export interface TailgateStageLooksProps { className?: string }
 
@@ -15,6 +16,7 @@ function pieceVisual(piece: TailgateStagePiece): SjbProductionVisual {
 
 export function TailgateStageLooks({ className }: TailgateStageLooksProps) {
   const [active, setActive] = useState<"a" | "b" | "c">("a");
+  const [bView, setBView] = useState<"reference" | "original">("reference");
   const location = useLocation();
   const id = useId();
   useEffect(() => { setActive(stageLookFromSearch(location.searchStr)); }, [location.searchStr]);
@@ -38,6 +40,8 @@ export function TailgateStageLooks({ className }: TailgateStageLooksProps) {
       <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-${active}`} className="pt-4">
         <div className="flex flex-wrap items-center gap-3"><h3 className="text-xl font-semibold">{look.label}</h3><Badge variant={look.id === "a" ? "default" : "outline"}>{look.status}</Badge></div>
         <p className="mt-2 max-w-4xl text-sm text-muted-foreground">{look.note}</p>
+        {active === "b" && <div className="my-5 flex flex-wrap gap-2" role="group" aria-label="Look B version"><Button variant={bView === "reference" ? "default" : "outline"} aria-pressed={bView === "reference"} onClick={() => setBView("reference")}>Reference-match review</Button><Button variant={bView === "original" ? "default" : "outline"} aria-pressed={bView === "original"} onClick={() => setBView("original")}>Original B files</Button></div>}
+        {active === "b" && bView === "reference" ? <TailgateBReferenceReview /> : <>
         <ProductionVisuals key={`${active}-elevation`} visuals={[{ label: `${look.label} · Complete stage elevation`, image: look.elevation, source: "Schematic elevation, not installation photography or a vendor drawing. Bleed and safe zones remain unconfirmed.", download: `tailgate-stage-elevation${active === "a" ? "" : `-${active}`}.png`, downloadLabel: "Download elevation PNG" }]} layout="wide" />
         <div className="mt-3 flex flex-wrap gap-2">
           <Button asChild size="sm"><a href={look.zip} download={`${look.filename}.zip`}><Download aria-hidden />Download this look · ZIP</a></Button>
@@ -49,6 +53,7 @@ export function TailgateStageLooks({ className }: TailgateStageLooksProps) {
             <ProductionVisuals key={`${active}-${group.id}`} visuals={look.pieces.filter(piece => piece.group === group.id).map(pieceVisual)} layout={group.id === "strips" || group.id === "pennants" ? "portrait" : group.id === "front" ? "wide" : "standard"} />
           </section>)}
         </div>
+        </>}
       </div>
     </div>
   );

@@ -31,3 +31,5 @@
 - Asset filters and area counts project source registries through `sjb-asset-index`; unresolved lifecycle stays Unlabeled and public Master Assets retains its existing curated catalogue — why: organisation cannot imply approval or expand public access.
 
 - Bowl browsing routes are public; file and edit permissions remain independently enforced, and signed-out Production renders source-free register summaries — why: browsing access must not grant private artwork, artist originals or write access.
+
+- Look B reference-match reviews use a separate versioned registry and retain original B downloads; generated grounds and original vector logos remain distinct, with native-detail limits explicit — why: visual fidelity work must not overwrite issued files or imply raster print certification.

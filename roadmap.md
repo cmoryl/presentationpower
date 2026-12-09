@@ -1,3 +1,11 @@
+## Look B · AI-render reference match (December 9)
+- [x] Compare the supplied 1920 × 1085 AI-render reference with Look B and measure existing eight PDF/PNG pieces; original layered artwork does not exist.
+- [x] Record piece-by-piece visual targets and honest full-size pixel requirements; preserve A, C and original B downloads.
+- [x] Generated eight surface drafts and one stage proof within the approved 7-credit ceiling; rejected invented logo fragments and nonmatching stage/rear/front imagery.
+- [x] 22 focused tests pass; all 24 hosted files byte-verified. Desktop/phone review switching, enlargement and real PDF download pass without overflow or page errors. Inspected all nine drafts and eight PDF pages; separately versioned B review includes two new raster-ground/vector-badge pennants, six unchanged designer pieces and two unsized header studies. Originals preserved; partial-match and native-detail limits explicit.
+- [ ] Complete closer palm placement, navy five-panel front and rear-panel artwork: generated candidates did not faithfully preserve the reference, so no full match is claimed.
+- [ ] Final print release awaits vendor finished sizes for header/rear panels, bleed, finishing and minimum effective PPI; reference photograph is not a dimension drawing.
+
 ## Bowl Socials and unified asset organisation (December 9)
 - [x] Removed calendar from menu/Recent entries, retained its route and artwork, added the parked-2027 banner and archive-only Socials link.
 - [ ] Rebuild Socials on shared area layout, preserving public scope and approvals; move gifts to Print.

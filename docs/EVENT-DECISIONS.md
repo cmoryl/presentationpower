@@ -441,3 +441,6 @@ zones are event decisions that change without touching the source.
 **Would change if:** the hotel issues new plans (re-split vectors, re-measure
 zone rectangles).
 **Applies to:** every venue map that marks event zones on supplied plans.
+
+## 2026-12-09 — Look B reference review is separately versioned
+Decision: keep A current and original B/C intact; publish a partial B reference review with original vector identity and labelled raster decorative grounds. Rejected enlarging the 1920 × 1085 screenshot as a print master and publishing generated logo fragments. Reopen full front/rear adaptation when faithful artwork and vendor face specifications are available; no production release inferred.

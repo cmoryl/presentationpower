@@ -412,3 +412,6 @@ Source: `next-london-2026-design-audit-in-depth_v4.pdf`. Grades and blocking fig
 
 ## 2026-12-07 — Retry failed Canva export signatures before lowering quality
 - Two corrected credential PNG exports returned `SignatureDoesNotMatch`; a fresh combined export produced valid full-resolution URLs. Keep the master edit, retry the export, and never substitute a small thumbnail for the 1536 × 2304 proof.
+
+## 2026-12-09 — AI stage references are not printable masters
+Look B decorative renders introduced shield fragments, sun rays and a different front-panel layout even with explicit no-logo prompts. Rejected these candidates rather than substituting generated identity artwork. Retain original vector logos/type, inspect every surface, and disclose native-detail limits; 4K and DPI metadata do not establish large-format print readiness.
