@@ -14,6 +14,7 @@ import { SjbNotForRelease } from './SjbNotForRelease';
 import { ArrowUpRight } from 'lucide-react';
 import { SJB_MYKE_TOWERS_BILLBOARDS } from '@/lib/sjb-myke-towers';
 import { SJB_MYKE_TOWERS } from '@/lib/sjb-myke-towers';
+import { SocialArchive } from './SocialArchive';
 export function SocialAreaPage() {
   const share = useSjbShare(); const user = useSessionUser();
   const hero = SJB_TEAM_ANNOUNCE_POSTS[0];
@@ -26,6 +27,6 @@ export function SocialAreaPage() {
     </div> :
     section.id === 'frame-overlays' ? <SocialFrameOverlays hideCanva /> :
     section.id === 'new-ads' ? <SjbSocialAdSizes /> :
-    <><div id="calendar" /><div id="development-imagery" /><p className="text-sm text-muted-foreground">Set 2, Set 3, Set 4, Light and Dark source campaigns and retired announcements are preserved in their existing registries; they are not current releases.</p>{!share && <Button asChild variant="outline" className="mt-4"><Link to="/events/san-juan-bowl/social-calendar">Calendar campaigns, parked for 2027</Link></Button>}<div id="gift-certificates" className="mt-4"><p className="text-sm">Gift certificates now live in Print materials.</p>{user && !share && <Button asChild variant="link"><Link to="/events/san-juan-bowl/production" hash="gift-certificate-files">Open Print materials · Gift certificates</Link></Button>}</div></>
+    <><div id="calendar" /><div id="development-imagery" /><SocialArchive /><div id="gift-certificates" className="mt-4"><p className="text-sm">Gift certificates now live in Print materials.</p>{user && !share && <Button asChild variant="link"><Link to="/events/san-juan-bowl/production" hash="gift-certificate-files">Open Print materials · Gift certificates</Link></Button>}</div></>
   }))} />;
 }

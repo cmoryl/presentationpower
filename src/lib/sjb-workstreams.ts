@@ -56,6 +56,13 @@ const masterColours = ["navy", "gold", "sky"].map((id) => SJB_COLORS.find((colou
 
 export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
   {
+    id: 'asset-organisation', name: 'Asset organisation · Source inventory', tier: 1, status: 'in progress', updated: '2026-12-09',
+    liveFile: { label: 'Existing source registries and repository asset audit' },
+    specs: ['Metadata and browsing only; artwork, approvals, issued URLs and access remain unchanged.'],
+    direction: ['December 9 sync: complete collapsed Socials archives, shared area galleries, canonical duplicate references, evidence-only lifecycle labels, orphan classification and counts-only private-storage inventory.'],
+    open: ['Complete six ordered tasks and comparative audit; uncertain statuses require TransPerfect confirmation.'],
+  },
+  {
     id: 'tailgate-illustrator-templates', name: 'Tailgate stage · Illustrator working templates', tier: 2, status: 'in progress', updated: '2026-12-09',
     liveFile: { label: '32 individual vector-editable PDFs and four eight-page master templates; native-save helper included, not executed in Illustrator' },
     previews: SJB_STAGE_ILLUSTRATOR_SETS.map(set => ({ label: `${set.title} · Source artwork`, url: set.preview })),

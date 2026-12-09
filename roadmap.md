@@ -1,3 +1,12 @@
+## Complete Bowl asset organisation from cee2759
+- [x] 1. Full collapsed Socials Archive cards; retain parked calendar and existing anchors.
+- [ ] 2. Shared index-driven galleries and per-area strips; preserve curated access and removals.
+- [ ] 3. Canonicalise 419 verified redundant URLs without deleting hosted originals; count repointed references.
+- [ ] 4. Evidence-only statuses and grouped Unlabeled review list; suggestions never applied.
+- [ ] 5. Classify 1,577 orphan candidates; private Unfiled filter only, delete nothing.
+- [ ] 6. Counts-only private bucket inventory; no access changes.
+- [ ] Rerun audit, focused tests and desktop/phone checks; report comparable before/after counts and review sizes.
+
 ## Tailgate stage Illustrator template handoff (December 9)
 - [x] Packaged 32 individual vector-editable working PDFs and four eight-page masters for A, original B, current B reference review and C, retaining continuous fronts and source path/image operators.
 - [x] Applied confirmed ½-inch bleed boxes on every edge at 1:10 working scale, with separate hidden/non-printing trim-envelope and bleed guides. Original artwork stays unchanged.
