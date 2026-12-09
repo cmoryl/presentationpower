@@ -25,4 +25,4 @@
 
 - Varsity Print styles and languages extend the existing ten-template registry; the shared frames section selects matching previews, downloads and public Canva masters, while PSD sources remain Cream-only — why: new styles must not duplicate template entries or mislabel layered files.
 
-- Internal Tailgate browsing lives on `TailgatePage` through `sjb-tailgate-area`; Production and app Stadium use `TailgateAreaSummary`, public Stadium retains `TailgateStageLooks`, and test packages never enter current artwork catalogues — why: consolidate internal browsing without changing public shares or approval boundaries.
+- Internal Tailgate, Main stage and Creator Zone use `SjbAreaPage` with existing registry content, hash-opened sections, Live files and register checklists; Production uses area summaries, public Stadium retains `TailgateStageLooks`, and Creator Zone artwork remains admin-only — why: one browsing pattern must preserve public shares, source authority and approval boundaries.

@@ -3,9 +3,10 @@ import { Button } from "@/design-system/element";
 import { SJB_CREATOR_ZONE_KITS, SJB_CREATOR_ZONE_KIT_OVERVIEWS } from "@/lib/sjb-creator-zone-kits";
 import { ProductionVisuals } from "./ProductionVisuals";
 
-export function CreatorZoneKits() {
+export interface CreatorZoneKitsProps { id?: string }
+export function CreatorZoneKits({ id = "creator-zone-kits" }: CreatorZoneKitsProps) {
   return (
-    <section id="creator-zone-kits" aria-labelledby="creator-zone-kits-heading" className="mt-8 scroll-mt-48 border-t border-border pt-6">
+    <section id={id} aria-labelledby="creator-zone-kits-heading" className="mt-8 scroll-mt-48 border-t border-border pt-6">
       <p className="mb-3 border-l-4 border-primary pl-3 text-sm font-semibold">TEST COMPS · EDITABLE SOURCES · NOT APPROVED PRINT MASTERS</p>
       <h4 id="creator-zone-kits-heading" className="text-2xl font-semibold">Creator Zone · Supplied test comps &amp; editable kits</h4>
       <p className="mt-2 text-sm text-muted-foreground">Twelve supplied concepts in Football and Fun sets. Each source pack contains the original kit board, five JPG previews, five PDF-compatible Illustrator files and five SVGs. These are supplied editable files, not a verified live Canva connection or approved print masters.</p>

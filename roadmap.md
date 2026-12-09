@@ -1,3 +1,9 @@
+## Shared Bowl area pages (December 9)
+- [x] Extracted SjbAreaPage for Tailgate, Main stage and Creator Zone with shared sticky sections, first-section default, hash opening, Live files and register checklists; artwork files/statuses and Creator Zone admin restrictions unchanged. Main stage master preview is not hosted, so Preview to follow is shown.
+- [x] Ordered Brand, Tailgate, Main stage, Creator Zone before the unchanged remaining groups; five uncovered signage tools remain. Main stage/pennant/screen register rows retain anchors and use summaries; old bar-takeovers and Creator Zone anchors stay valid. Public shares retain their artwork; public visitors receive no internal-area links.
+- [x] All 50 focused tests pass; desktop/phone signed-out redirects retain anchors; public home/share contain no internal links, overflow or page errors. Automatic build OK.
+- [ ] Signed-in Tailgate, Main stage, Creator Zone and Production summary layout checks remain blocked: the test sign-in service returns HTTP 500. Section opening/focus behavior is covered by mounted component tests; no sign-in bypass used.
+
 ## Dedicated internal Tailgate area (December 9)
 - [x] Built the signed-in Tailgate page from existing registries: current A elevation, Stage looks, eight further collapsed sections, artist originals/rules/contacts, source downloads and register-derived open items. No files re-hosted or artwork/statuses changed.
 - [x] Added seven internal home/menu tools immediately after Brand & logos, Tailgate masthead/pictogram and anchored sticky section strip. Internal Production/Stadium now use one compact summary; artist browsing moved from Event materials/Production into Tailgate; both Recent cards point to Stage. Public Stadium retains its full comparison.

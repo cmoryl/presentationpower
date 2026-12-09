@@ -1,10 +1,12 @@
 // Auto-advancing slider of the latest Bowl creations and refreshes.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight, Download, Pause, Play } from "lucide-react";
 import { Button } from "@/design-system/element";
 import { SJB_RECENT_UPDATES } from "@/lib/sjb-recent-updates";
 import { SJB_COLORS } from "@/lib/san-juan-bowl";
+import { useSessionUser } from "@/hooks/use-session-user";
+import { canShowBowlAreaLink } from "@/lib/sjb-main-stage-area";
 
 const gold = SJB_COLORS.find((c) => c.id === "gold")?.hex;
 const navy = SJB_COLORS.find((c) => c.id === "navy")?.hex;
@@ -13,11 +15,14 @@ const CARD =
 const STEP_MS = 4500;
 
 export function SjbRecentUpdates() {
+  const userId = useSessionUser();
+  const share = useRouterState({ select: state => state.location.pathname.startsWith("/share/") });
+  const updates = SJB_RECENT_UPDATES.filter(update => canShowBowlAreaLink(update.link?.to, Boolean(userId), share));
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [playing, setPlaying] = useState(true);
-  const n = SJB_RECENT_UPDATES.length;
+  const n = updates.length;
 
   const go = useCallback((idx: number) => {
     const el = track.current;
@@ -67,7 +72,7 @@ export function SjbRecentUpdates() {
         </div>
       </div>
       <div ref={track} onScroll={onScroll} className="mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 pt-1 motion-reduce:scroll-auto [scrollbar-width:none]">
-        {SJB_RECENT_UPDATES.map((u, idx) => {
+        {updates.map((u, idx) => {
           const on = idx === active;
           const body = (
             <>
@@ -98,7 +103,7 @@ export function SjbRecentUpdates() {
         })}
       </div>
       <div className="mt-2 flex justify-center gap-1.5">
-        {SJB_RECENT_UPDATES.map((u, idx) => (
+        {updates.map((u, idx) => (
           <button key={u.title} type="button" aria-label={`Go to ${u.title}`} aria-current={idx === active}
             onClick={() => go(idx)} className={`h-1.5 rounded-full transition-all ${idx === active ? "w-6 bg-primary" : "w-1.5 bg-border"}`} />
         ))}

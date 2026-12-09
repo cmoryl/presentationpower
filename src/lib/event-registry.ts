@@ -1,3 +1,4 @@
+import { SJB_MAIN_STAGE_PATH, SJB_MAIN_STAGE_SECTIONS } from "./sjb-main-stage-area";
 import { SJB_TAILGATE_AREA_TOOLS, SJB_TAILGATE_PATH, SJB_TAILGATE_SECTIONS } from "./sjb-tailgate-area";
 // One registry of events, so every event — London, San Francisco and each one
 // started from "Start a new event" — gets the same home page with the same tabs.
@@ -524,6 +525,20 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
     tools: SJB_TAILGATE_AREA_TOOLS.map(([label, hash]) => ({ label, detail: SJB_TAILGATE_SECTIONS.find(section => section.id === hash)?.sentence ?? "", signedInOnly: true, link: { to: SJB_TAILGATE_PATH, hash } })),
   },
   {
+    id: "main-stage", title: "Main stage", summary: "Stage master, pennants, saved screen loops and outstanding delivery requirements.",
+    tools: SJB_MAIN_STAGE_SECTIONS.map(section => ({ label: section.title, detail: section.sentence, signedInOnly: true, link: { to: SJB_MAIN_STAGE_PATH, hash: section.id } })),
+  },
+  {
+    id: "creator-zone", title: "Creator Zone", summary: "Social media influencer area concepts: walls, backdrops and editable test kits — not approved production artwork.",
+    tools: [
+      { label: "Creator Zone · Influencer concepts page", detail: "Designer baseline, interactive walls and open requirements.", signedInOnly: true, link: { to: "/events/san-juan-bowl/creator-zone", hash: "creator-zone" } },
+      { label: "Creator Zone · Wall & backdrop demos", detail: "Eleven saved demo references with previews and Canva sources.", signedInOnly: true, link: { to: "/events/san-juan-bowl/creator-zone", hash: "creator-zone-demos" } },
+      { label: "Creator Zone · Editable test kits", detail: "Twelve supplied Football / Fun test comps with AI and SVG source packs.", signedInOnly: true, link: { to: "/events/san-juan-bowl/creator-zone", hash: "creator-zone-kits" } },
+      { label: "Creator Zone · Live files", detail: "Existing designer locations and Canva concept links.", signedInOnly: true, link: { to: "/events/san-juan-bowl/creator-zone", hash: "live-files" } },
+      { label: "Creator Zone · Open items", detail: "Unresolved requirements from the production register.", signedInOnly: true, link: { to: "/events/san-juan-bowl/creator-zone", hash: "open-items" } },
+    ],
+  },
+  {
     id: "marketing",
     title: "Marketing & campaigns",
     summary: "Social campaigns, scheduling and email artwork.",
@@ -548,16 +563,13 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
     ],
   },
   {
-    id: "signage", title: "Signage & screens", summary: "Stage, banners, flags, bus windows and digital displays.",
+    id: "signage", title: "Signage & screens", summary: "Billboards, event signs, hotel elevators, flags and bus windows.",
     tools: [
       { label: "Digital billboards", detail: "English and Spanish artwork, downloads and examples.", link: { to: "/events/san-juan-bowl/billboards" } },
-      { label: "Main stage", detail: "Designer live-file location, direction and open vendor requirements.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "main-stage" } },
       { label: "Event signs & registration tables", detail: "Current supplied wayfinding and table-wrap files.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "event-signs" } },
       { label: "Sonesta hotel elevators", detail: "Three measured panels, guided live files and two-door Illustrator-compatible ZIP.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "hotel-elevators" } },
-      { label: "Pennant banners", detail: "Working variations and production requirements.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "pennant-banners" } },
       { label: "Feather flags", detail: "Three updated designs with previews, original PDFs and Illustrator source; vendor specifications pending.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "feather-flags" } },
       { label: "Bus window wraps", detail: "This year’s three bus-pair layouts, full-size panel package and printer release checks.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "bus-wraps" } },
-      { label: "Screen loops", detail: "Large screen and side-strip working-file references.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "screen-loops" } },
     ],
   },
   {
@@ -569,14 +581,6 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
       { label: "T-shirts", detail: "Approved matchup shirt artwork and original Illustrator download.", link: { to: "/events/san-juan-bowl/tshirts" } },
       { label: "Flag football jerseys", detail: "Sublimated proof direction and open logo confirmation.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "flag-football-jerseys" } },
       { label: "Myke Towers · Halftime performance", detail: "Halftime design assets, live Canva files and examples in six sizes.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "myke-towers" } },
-    ],
-  },
-  {
-    id: "creator-zone", title: "Creator Zone", summary: "Social media influencer area concepts: walls, backdrops and editable test kits — not approved production artwork.",
-    tools: [
-      { label: "Creator Zone · Influencer concepts page", detail: "Designer baseline, interactive walls and open requirements.", signedInOnly: true, link: { to: "/events/san-juan-bowl/creator-zone", hash: "creator-zone" } },
-      { label: "Creator Zone · Wall & backdrop demos", detail: "Eleven saved demo references with previews and Canva sources.", signedInOnly: true, link: { to: "/events/san-juan-bowl/creator-zone", hash: "creator-zone-demos" } },
-      { label: "Creator Zone · Editable test kits", detail: "Twelve supplied Football / Fun test comps with AI and SVG source packs.", signedInOnly: true, link: { to: "/events/san-juan-bowl/creator-zone", hash: "creator-zone-kits" } },
     ],
   },
   {
