@@ -1,5 +1,10 @@
 # Event lessons log
 
+### 2026-12-09 — More pixels do not correct a malformed football
+**What happened:** B v2 decorative renders had isolated oval footballs, toy-like laces and rectangular joins; an approved corrective edit repeated the football defect.
+**Rule now:** inspect reference-scale lace/edge crops before assembly; withhold failed motifs and label partial corrections rather than hiding seams with blur or claiming native print detail from larger exports.
+**Enforced by:** partial B v3 review, unchanged temporary pennants and manifest/tests.
+
 ### 2026-12-09 — Saved campaign animations are not stage templates
 **What happened:** Main stage browsing displayed campaign animations as current screen artwork.
 **Rule now:** show dedicated stage templates as Waiting until created; retain existing campaign files separately without inferring screen sizes or assignment.

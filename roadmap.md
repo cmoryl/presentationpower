@@ -530,3 +530,8 @@
 ## Tailgate concepts on supplied diagram (December 9)
 - [x] Map current A, updated B review and original C onto the December 9 supplied stage diagram, preserving screen, grey structure and dimension annotations; keep artwork proportional and original downloads unchanged.
 - [x] Show the mapped proofs in the existing stage switcher and Tailgate opening; register/index updated, 23 focused tests passed, seven hosted downloads byte-verified, original background pixels verified, desktop/phone checked.
+
+## Look B football and blending correction (December 9)
+- [x] Two corrective renders completed within the approved 1.22 credits. Accepted front pebbled transition; rejected repeated football defect and masked palm crop.
+- [ ] Reference-matched pennant football/palm replacement remains blocked by failed corrective artwork and exhausted correction budget; no further renders submitted.
+- [x] Published clearly labelled partial v3, refreshed diagram/register/index/designer listing, 20 focused tests passed, 32 files byte-verified, desktop/phone and exact download checked; original A/B/C and v2 unchanged.

@@ -1,5 +1,11 @@
 # Event design decisions
 
+### 2026-12-09 — Withhold the failed B football correction
+**Options tested:** publish the regenerated football; use a palm-only crop with edge masking; or withhold both and publish only the accepted front texture.
+**Chosen:** partial v3 with accepted front texture and unchanged A pennants clearly marked temporary.
+**Why:** the football repeated rejected lace geometry and the palm crop introduced a soft join.
+**Would change if:** a reference-faithful football/palm design passes close-up review within a newly approved correction budget or a designer supplies it.
+
 ### 2026-12-09 — Main stage digital templates remain separate
 **Options considered:** reuse saved campaign animations as stage artwork, or keep them separately labelled and show stage templates as unbuilt.
 **Chosen:** separate legacy playback; dedicated LED-screen and animated-banner templates remain Waiting.
