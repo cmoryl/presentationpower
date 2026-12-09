@@ -1,5 +1,7 @@
 # Supplied-file splitter scripts
 
+- Look B template reviews preserve the supplied manifest and elevation placements; rendering rules live in `sjb-tailgate-stage/look-b-reference/AGENTS.md` — why: previews must preserve large-page units and die-cut geometry.
+
 - Tailgate dimension-led reviews use `sjb-tailgate-reviews.py` with config exported from the Bowl colour/dimension authorities and the unchanged dark SVG badge; schematic elevation gaps and provisional wall/pennant shapes stay explicit — why: review styling must not invent vendor geometry or replace live masters.
 - Tailgate pieces from Chris's live Illustrator file are re-laid out by `sjb-tailgate-live-layouts.py` (fonts outlined with Ghostscript, vector crops of shield/lettering uniformly scaled onto the file's flat ground) — why: new dimensions must reuse the designer's live artwork without redrawing or stretching it.
 - Tailgate stage pieces come from tailgate-start.ai off-artboard art via scripts/sjb-tailgate-stage (native AI data → CMYK PDF operators, uniform scale, ground extended or plain band shortened, never stretched) — why: Chris's concepts are not on artboards, so the PDF-compatible layer only holds the banner.

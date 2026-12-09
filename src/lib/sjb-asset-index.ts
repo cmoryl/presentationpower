@@ -3,6 +3,7 @@ import { sjbMasterAssets, type SjbSelectableAsset } from './sjb-asset-selection'
 import { SJB_WORKSTREAMS } from './sjb-workstreams';
 import { SJB_DESIGNER_FILES, SJB_PUBLIC_DESIGNER_FILES } from './sjb-designer-files';
 import { SJB_TAILGATE_STAGE_LOOKS } from './sjb-tailgate-stage-looks';
+import { SJB_TAILGATE_B_TEMPLATE, SJB_TAILGATE_B_TEMPLATE_PIECES } from './sjb-tailgate-b-template';
 import { SJB_TAILGATE_LIVE_LAYOUTS, SJB_TAILGATE_SUPERSEDED_LAYOUTS } from './sjb-tailgate-live-layouts';
 import { SJB_TAILGATE_REVIEWS } from './sjb-tailgate-reviews';
 import { SJB_SCREEN_LOOPS } from './sjb-screen-loops';
@@ -106,6 +107,8 @@ for (const work of SJB_WORKSTREAMS) project(work, { area: inferBowlArea(work.id)
 project(SJB_DESIGNER_FILES, { area: 'Brand' });
 project(SJB_PUBLIC_DESIGNER_FILES, { area: 'Brand', public: true });
 for (const look of SJB_TAILGATE_STAGE_LOOKS) project(look, { area: 'Tailgate', status: look.id === 'a' ? 'Current' : 'Test' });
+project(SJB_TAILGATE_B_TEMPLATE, { area: 'Tailgate', status: 'Test', updated: SJB_TAILGATE_B_TEMPLATE.updated });
+project(SJB_TAILGATE_B_TEMPLATE_PIECES, { area: 'Tailgate', status: 'Test', updated: SJB_TAILGATE_B_TEMPLATE.updated });
 project(SJB_TAILGATE_LIVE_LAYOUTS, { area: 'Tailgate', status: 'Current' });
 project(SJB_TAILGATE_SUPERSEDED_LAYOUTS, { area: 'Tailgate', status: 'Superseded' });
 project(SJB_TAILGATE_REVIEWS, { area: 'Tailgate', status: 'Test' });

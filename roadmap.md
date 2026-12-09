@@ -1,3 +1,10 @@
+## Look B · Supplied-template high-detail revision (December 9)
+- [x] Refit reference-inspired styling to the supplied B elevation and eight exact piece sizes; original A/B/C and identity vectors preserved. No invented header/rear print faces.
+- [x] Two higher-detail decorative edits inspected and published within the approved budget (1.22 credits; cumulative estimate 6.71 of 7).
+- [x] Eight 45-PPI area renders, separate lightweight previews, measured native raster regions (41.64 PPI pennants / 59 PPI front), combined PDF and versioned review ZIP hosted.
+- [x] 24 focused tests pass; 30 hosted files byte-identical; PDF sizes, UserUnit, PNG dimensions and metadata verified. Desktop/phone review switching and real detailed PNG download pass without overflow or page errors; automatic build OK.
+- [ ] Vendor print release requires minimum effective PPI, bleed, colour handling, finishing and Chris's review; no press-ready claim.
+
 ## Main stage digital-template correction (December 9)
 - [x] Separate existing campaign billboards/animations from Main stage templates; keep legacy files and links accessible without implying stage assignment.
 - [x] Mark the digital-template section Waiting, add register open items, and remove campaign assets from the Main stage index tag.
