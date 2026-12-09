@@ -3,6 +3,7 @@ import { Download, ExternalLink, FolderOpen, Search } from 'lucide-react';
 import { Button, Input } from '@/design-system/element';
 import { useSessionUser } from '@/hooks/use-session-user';
 import { useSjbShare } from './SjbShare';
+import masterPdf from '@/assets/sjb/master-designer-downloads.pdf.asset.json';
 import { filterSjbDesignerFiles, sjbDesignerFilesForAccess } from '@/lib/sjb-designer-files';
 
 export function SjbDesignerLiveFiles() {
@@ -25,6 +26,7 @@ export function SjbDesignerLiveFiles() {
           ? 'Latest registered sources, original layered files and live Canva masters. Saved previews are snapshots, not a new Canva check. Duplicate the live master before adapting; preserve the original.'
           : 'Curated layered and original files for outside designers. Saved previews are snapshots; confirm current artwork, vendor specifications and approvals before use. Canva edit links remain available only to authorised signed-in designers.'}</p>
         <p className="mt-2 text-sm text-muted-foreground">TransPerfect authors or signs off campaign expression. Supplied badge artwork stays unchanged; printer and artist approval remain separate. Always work from a copy and preserve the original.</p>
+        <Button asChild variant="outline" className="mt-3"><a href={masterPdf.url} download><Download className="size-4" /> Master download PDF · previews + file links</a></Button>
       </header>
       <div className="relative max-w-md">
         <Search className="pointer-events-none absolute left-3 top-3 size-4 text-muted-foreground" />

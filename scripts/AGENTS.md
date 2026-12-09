@@ -36,3 +36,5 @@
 - Bowl social Illustrator downloads are rebuilt from each saved Canva design's PPTX export by `scripts/sjb-illustrator-masters.py` (one group per Canva object, live text, shield rasters matched to and replaced by the supplied vector masters, other images embedded unchanged) and listed via `src/lib/sjb-illustrator-masters.ts`; refreshes are manual — why: Canva has no native .ai/SVG export, and the shield must never ship as a resampled picture.
 
 - `sjb-asset-audit.py` reconciles the frozen Phase A cohort against current code references and exported registry metadata; inventory globs are not usage and suggestions stay docs-only — why: before/after metrics must not manufacture classification or resolve orphans by indexing them.
+
+- `scripts/sjb-master-download-pdf.py` builds the outside-designer master PDF only from `SJB_PUBLIC_DESIGNER_FILES` (dump JSON via vitest), with absolute published links; rebuild and upload under a new versioned name when that list changes — why: the PDF must never expose Canva edit links or restricted originals.
