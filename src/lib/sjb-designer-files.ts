@@ -1,5 +1,6 @@
 /** Designer handoff is a projection of existing sources, never a second artwork authority. */
-import { sjbCanvaEditable } from './sjb-canva-editable';
+import { sjbCanvaDesignId, sjbCanvaEditable } from './sjb-canva-editable';
+import { sjbIllustratorMaster } from './sjb-illustrator-masters';
 import { SJB_WORKSTREAMS } from './sjb-workstreams';
 import { SJB_STAGE_ILLUSTRATOR_SETS } from './sjb-stage-illustrator';
 import { SJB_TAILGATE_DESIGNED } from './sjb-tailgate-designed';
@@ -96,8 +97,16 @@ const SJB_DESIGNER_FILE_SOURCES: readonly SjbDesignerFile[] = [
 
 /** Jersey templates are unlisted; original sources remain retained above. */
 const withEditableExports = (file: SjbDesignerFile): SjbDesignerFile => ({ ...file, files: file.files.flatMap(link => {
-  const ex = link.kind === 'canva' ? sjbCanvaEditable(link.url) : undefined;
-  return ex ? [link, { label: `${link.label} · Editable PowerPoint (no Canva needed)`, url: ex.pptx, kind: 'source' as const }, { label: `${link.label} · PDF`, url: ex.pdf, kind: 'print' as const }] : [link];
+  if (link.kind !== 'canva') return [link];
+  const ex = sjbCanvaEditable(link.url);
+  if (!ex) return [link];
+  const illustrator = sjbIllustratorMaster(sjbCanvaDesignId(link.url) ?? '');
+  return [
+    { label: `${link.label} · Import into Canva (.pptx)`, url: ex.pptx, kind: 'source' as const },
+    ...(illustrator ? [{ label: `${link.label} · Illustrator vector package (SVG)`, url: illustrator, kind: 'source' as const }] : []),
+    { label: `${link.label} · PDF`, url: ex.pdf, kind: 'print' as const },
+    { ...link, label: `${link.label} · Original Canva (sign-in may be required)` },
+  ];
 }) });
 export const SJB_DESIGNER_FILES = SJB_DESIGNER_FILE_SOURCES.filter(file => !file.id.startsWith('varsity-')).map(withEditableExports);
 

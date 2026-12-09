@@ -4,7 +4,7 @@ import { Button, Input } from '@/design-system/element';
 import { useSessionUser } from '@/hooks/use-session-user';
 import { useSjbShare } from './SjbShare';
 import nativePdf from '@/assets/sjb/illustrator-live-files.pdf.asset.json';
-import masterPdf from '@/assets/sjb/master-designer-downloads-v11.pdf.asset.json';
+import masterPdf from '@/assets/sjb/master-designer-downloads-v12.pdf.asset.json';
 import { filterSjbDesignerFiles, sjbDesignerFilesForAccess } from '@/lib/sjb-designer-files';
 
 export function SjbDesignerLiveFiles() {
@@ -25,7 +25,7 @@ export function SjbDesignerLiveFiles() {
         <h2 id="designer-live-files-heading" className="mt-2 text-2xl font-semibold">Designer files · {internal ? 'live sources' : 'source downloads'}</h2>
         <p className="mt-2 text-sm text-muted-foreground">{internal
           ? 'Latest registered sources, original layered files and live Canva masters. Saved previews are snapshots, not a new Canva check. Duplicate the live master before adapting; preserve the original.'
-          : 'Curated layered and original files for outside designers. Saved previews are snapshots; confirm current artwork, vendor specifications and approvals before use. Canva may require sign-in; editable PowerPoint and PDF copies need no Canva account.'}</p>
+          : 'No Canva access is needed. Import a PowerPoint (.pptx) into Canva to make your own editable copy. Illustrator packages contain editable SVG vector editions, not native AI files. Saved previews are snapshots; confirm current artwork, vendor specifications and approvals before use.'}</p>
         <p className="mt-2 text-sm text-muted-foreground">TransPerfect authors or signs off campaign expression. Supplied badge artwork stays unchanged; printer and artist approval remain separate. Always work from a copy and preserve the original.</p>
         <Button asChild variant="outline" className="mt-3"><a href={masterPdf.url} download><Download className="size-4" /> Master download PDF · previews + file links</a></Button>
         <Button asChild variant="outline" className="mt-3 ml-2"><a href={nativePdf.url} download><Download className="size-4" /> Illustrator live files PDF · agency list</a></Button>

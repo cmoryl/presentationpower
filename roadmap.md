@@ -1,3 +1,8 @@
+## Outside designers without Canva access (December 9)
+- [x] Label every public PowerPoint export as a Canva-importable editable copy and explain the no-Canva workflow in the public directory and master PDF.
+- [x] Build exact Illustrator-editable SVG packages for the twelve Myke Towers and four included El Gran Combo campaign designs; lettering is outlined to avoid font substitution, embedded source images are preserved and packages are not claimed as native AI files.
+- [x] Inspect all twenty SVG pages and all 46 PDF pages; verify all sixteen hosted ZIPs byte-for-byte, a real public Illustrator download, desktop/phone presentation and seventeen focused tests. Rebuilt master PDF v12 with 261 links.
+
 ## Agency PDF performer links (December 9)
 - [x] Replace all twelve outdated Myke Towers Canva addresses with the current links returned by Canva; add direct PNG downloads beside every editable PowerPoint and PDF copy.
 - [x] Add four El Gran Combo campaign sets with visible previews, current Canva links, PNGs and editable copies; keep the original artist package private and the separately excluded large-screen design out of this PDF.

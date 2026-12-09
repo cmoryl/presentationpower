@@ -154,7 +154,10 @@ const SHORT_TO_ID: Record<string, string> = {
   'https://www.canva.com/d/liyGo8d4WbLaWd7': 'DAHctmHxKwc',
   'https://www.canva.com/d/lr-T-K5TIndCmPv': 'DAHct7mfcRU',
 };
+export function sjbCanvaDesignId(url: string): string | undefined {
+  return url.match(/\/design\/(D[\w-]{10})/)?.[1] ?? SHORT_TO_ID[url];
+}
 export function sjbCanvaEditable(url: string) {
-  const id = url.match(/\/design\/(D[\w-]{10})/)?.[1] ?? SHORT_TO_ID[url];
+  const id = sjbCanvaDesignId(url);
   return id ? SJB_CANVA_EDITABLE[id] : undefined;
 }
