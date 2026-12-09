@@ -19,16 +19,16 @@ describe("Badge and credential live sources withheld", () => {
     expect(credentials?.liveFile.url).toBeUndefined();
     expect(credentials?.status).toBe("live");
   });
-  it("offers no live-source links even to admins, retaining all private proof downloads", () => {
+  it("offers no download or live-source links even to admins", () => {
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
     const container = document.createElement("div");
     const root = createRoot(container);
     try {
       act(() => root.render(<SjbBadgesPage />));
       const links = [...container.querySelectorAll<HTMLAnchorElement>("a")];
-      expect(links.length).toBe(15); // PNG + JPG badge, printer ZIP and twelve credential PNGs.
+      expect(links.length).toBe(0);
       expect(links.some(link => /canva\.com|canva\.link/i.test(link.href))).toBe(false);
-      expect(links.every(link => link.hasAttribute("download"))).toBe(true);
+      expect(container.querySelectorAll("[download]").length).toBe(0);
     } finally { act(() => root.unmount()); vi.unstubAllGlobals(); }
   });
 });
