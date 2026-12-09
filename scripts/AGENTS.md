@@ -39,4 +39,4 @@
 
 - `scripts/sjb-master-download-pdf.py` builds the outside-designer master PDF only from `SJB_PUBLIC_DESIGNER_FILES` (dump JSON via vitest), with absolute published and live Canva links; rebuild and upload under a new versioned name when that list changes — why: the PDF must never expose Canva edit links or restricted originals.
 - The master designer PDF also gets Tailgate stage banner, pennant-flag and vector-layout pieces appended by `sjb-master-pdf-tailgate-extras.py` (skips URLs already listed) — why: the agency handoff must include every live Tailgate piece.
-- The master designer PDF drops Tailgate stage sets/links and adds the main social templates via `sjb-master-pdf-social-extras.py` (run after the tailgate extras) — why: the owner asked for an agency handoff without stages.
+- The master designer PDF drops all Tailgate-area sets (stages, banners, entrances, table wraps, registration cubes, wayfinding) and adds the main social templates via `sjb-master-pdf-social-extras.py` (run after the tailgate extras) — why: the owner asked for an agency handoff without stages.
