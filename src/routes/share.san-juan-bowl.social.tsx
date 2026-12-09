@@ -1,6 +1,6 @@
 // Public Bowl Canva collection gallery in the menu-free share frame.
 import { createFileRoute } from "@tanstack/react-router";
-import { SjbSocialStudio } from "@/components/events/sjb-pages/SocialStudioPage";
+import { SocialAreaPage } from "@/components/events/sjb-pages/SocialAreaPage";
 import { SjbShareProvider } from "@/components/events/SjbShare";
 
 export const Route = createFileRoute("/share/san-juan-bowl/social")({
@@ -23,7 +23,7 @@ export const Route = createFileRoute("/share/san-juan-bowl/social")({
   }),
   component: () => (
     <SjbShareProvider>
-      <SjbSocialStudio />
+      <SocialAreaPage />
     </SjbShareProvider>
   ),
 });

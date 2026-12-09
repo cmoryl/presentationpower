@@ -1,9 +1,12 @@
+import { useLocation } from '@tanstack/react-router';
+import { useSessionUser } from '@/hooks/use-session-user';
+import { SJB_ASSET_INDEX, SJB_ASSET_AREAS, SJB_ASSET_STATUSES, SJB_ASSET_KINDS, filterBowlAssets } from '@/lib/sjb-asset-index';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
 import { Download, ArrowLeft, Search, Maximize2, X, ArrowRight, Files, RotateCcw } from 'lucide-react';
-import { Button, Input } from '@/design-system/element';
-import { SjbShell, SjbLink } from '../SjbShare';
+import { Button, Input, Badge } from '@/design-system/element';
+import { SjbShell, SjbLink, useSjbShare } from '../SjbShare';
 import { SJB_MASTER_ASSET_ZIP, SJB_ILLUSTRATOR_PIECE_ZIP } from '@/lib/sjb-master-assets';
 import { SJB_COMPONENT_PACK } from '@/lib/san-juan-logo-construction';
 import { SJB_DEVELOPMENT_SETS } from '@/lib/sjb-development-imagery';
@@ -43,12 +46,20 @@ export function MasterAssetsPage() {
   const updateRemovals = useServerFn(updateMasterAssetRemovals);
   const [restoreBusy, setRestoreBusy] = useState(false);
   const [restoreError, setRestoreError] = useState('');
+  const location = useLocation();
+  const [area, setArea] = useState(() => new URLSearchParams(location.searchStr).get('area') ?? 'all');
+  const [status, setStatus] = useState('all');
+  const [kind, setKind] = useState('all');
+  const [language, setLanguage] = useState('all');
+  const [showArchive, setShowArchive] = useState(false);
+  const indexed = new Map(SJB_ASSET_INDEX.map(asset => [asset.url, asset]));
   const assets = useMemo(() => sjbMasterAssets(removedSet5, removedMaster), [removedSet5, removedMaster]);
   const removedAssets = useMemo(() => {
     const removed = new Set(removedMaster);
     return sjbMasterAssets(removedSet5).filter(asset => removed.has(asset.id));
   }, [removedSet5, removedMaster]);
-  const artwork = useMemo(() => groupSjbArtwork(assets), [assets]);
+  const filteredAssets = assets.filter(asset => { const row = indexed.get(asset.url); return !row || filterBowlAssets([row], { area, status, kind, language, showArchive }).length > 0; });
+  const artwork = groupSjbArtwork(filteredAssets);
   const availableGroups = useMemo(() => groups.filter(group => assets.some(asset => asset.group === group.id)), [assets]);
   const [group, setGroup] = useState('all');
   const [search, setSearch] = useState('');
@@ -93,6 +104,7 @@ export function MasterAssetsPage() {
   return <SjbShell><main className="mx-auto max-w-7xl px-5 py-6 text-foreground sm:px-8">
     <SjbLink page="kit" className="inline-flex items-center gap-2 text-sm"><ArrowLeft className="size-4" />Brand kit</SjbLink>
     <header className="my-6 flex flex-wrap items-end justify-between gap-4"><div><h1 className="text-3xl font-bold sm:text-4xl">San Juan Bowl · Master assets</h1><p className="mt-2 text-sm text-muted-foreground">Matching pictures are grouped; every source, format and resolution stays available.</p></div><Button asChild><a href={SJB_MASTER_ASSET_ZIP} download="san-juan-bowl-master-assets.zip"><Download />Core asset ZIP</a></Button></header>
+    <div className="mb-5 flex flex-wrap gap-3" aria-label="Asset filters">{([['Area', area, setArea, SJB_ASSET_AREAS], ['Status', status, setStatus, SJB_ASSET_STATUSES], ['Kind', kind, setKind, SJB_ASSET_KINDS], ['Language', language, setLanguage, ['EN', 'ES', 'Bilingual', 'none']]] as const).map(([label, value, setter, choices]) => <label key={label} className="grid gap-1 text-sm">{label}<select value={value} onChange={event => setter(event.target.value)} className="max-w-full rounded-md border border-input bg-background p-2"><option value="all">All {label.toLowerCase()}</option>{choices.map(choice => <option key={choice}>{choice}</option>)}</select></label>)}<label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showArchive} onChange={event => setShowArchive(event.target.checked)} />Show tests, superseded and archive</label></div>
     <nav aria-label="Visual asset collections" className="mb-8 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
       {collectionCards.map(({ item, collection, cover, uniqueArtwork }) => <Button key={item.id} variant="outline" onClick={() => choose(item.id)} aria-pressed={group === item.id} className={`group block h-auto min-w-0 overflow-hidden rounded-md p-0 text-left whitespace-normal ${group === item.id ? 'ring-2 ring-primary' : ''}`}>
         <span className="relative flex h-36 items-center justify-center overflow-hidden bg-muted p-3 sm:h-44">{cover && <img src={cover.preview} alt={item.name} className="h-full max-w-full object-contain transition-transform group-hover:scale-105 motion-reduce:transition-none" loading="lazy" />}</span>
@@ -107,7 +119,7 @@ export function MasterAssetsPage() {
         {!visible.length && <div className="py-16 text-center"><p>No artwork matches this selection.</p><Button variant="link" onClick={() => { setSearch(''); setFormat('all'); setGroup('all'); setLimit(60); }}>Reset filters</Button></div>}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{shown.map(item => { const asset = item.primary; return <article key={item.key} className="min-w-0 overflow-hidden rounded-md border border-border bg-background">
           <Button variant="ghost" onClick={() => setSelected(item)} aria-label={`Preview ${asset.label}`} className="relative flex h-56 w-full items-center justify-center rounded-none bg-muted p-4"><img src={asset.preview} alt={asset.label} loading="lazy" className="max-h-full max-w-full object-contain" />{item.assets.length > 1 && <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-sm bg-background px-2 py-1 text-xs font-semibold text-foreground shadow-sm"><Files className="size-3" />{item.assets.length} files</span>}<Maximize2 className="absolute right-3 bottom-3 size-4 text-foreground" /></Button>
-          <div className="p-4">{item.assets.length === 1 ? <AssetSelect id={asset.id} label={asset.label} /> : <AssetGroupSelect ids={item.assets.map(file => file.id)} label={`${asset.label} files`} />}<h3 className="break-words text-sm font-bold">{asset.label}</h3><p className="mt-1 text-xs text-muted-foreground">{extension(asset.file)} · {availableGroups.find(entry => entry.id === asset.group)?.name}</p><div className="mt-3 flex flex-wrap gap-2"><Button asChild variant="outline" size="sm"><a href={asset.url} download={asset.file}><Download />Download {extension(asset.file)}</a></Button>{item.assets.length > 1 && <Button variant="ghost" size="sm" onClick={() => setSelected(item)}>All {item.assets.length} files</Button>}</div></div>
+          <div className="p-4">{item.assets.length === 1 ? <AssetSelect id={asset.id} label={asset.label} /> : <AssetGroupSelect ids={item.assets.map(file => file.id)} label={`${asset.label} files`} />}<Badge variant="outline">{indexed.get(asset.url)?.status ?? "Unlabeled"}</Badge><h3 className="break-words text-sm font-bold">{asset.label}</h3><p className="mt-1 text-xs text-muted-foreground">{extension(asset.file)} · {availableGroups.find(entry => entry.id === asset.group)?.name}</p><div className="mt-3 flex flex-wrap gap-2"><Button asChild variant="outline" size="sm"><a href={asset.url} download={asset.file}><Download />Download {extension(asset.file)}</a></Button>{item.assets.length > 1 && <Button variant="ghost" size="sm" onClick={() => setSelected(item)}>All {item.assets.length} files</Button>}</div></div>
         </article>; })}</div>
         {shown.length < visible.length && <div className="mt-6 text-center"><Button variant="outline" onClick={() => setLimit(currentLimit => currentLimit + 60)}>Show 60 more · {visible.length - shown.length} artwork remaining</Button></div>}
       </section>

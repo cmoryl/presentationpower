@@ -1,3 +1,11 @@
+## Bowl Socials and unified asset organisation (December 9)
+- [x] Removed calendar from menu/Recent entries, retained its route and artwork, added the parked-2027 banner and archive-only Socials link.
+- [ ] Rebuild Socials on shared area layout, preserving public scope and approvals; move gifts to Print.
+- [x] Phase A repository audit: 4,372 items; 300 verified identical groups / 419 redundant URLs; 1,577 source-reference orphan candidates; 2,941 unclear statuses; six empty pointers; 71 duplicate-candidate downloads failed. None deleted: existing historical URLs must remain available. Private remote storage and runtime-only links cannot be fully enumerated from repository sources.
+- [ ] Phase B: central projected index, area counts, Master Assets filters and public safeguards.
+- [x] 28 focused tests pass; public Socials desktop/phone has no overflow, page errors, Canva edit links or calendar links. Automatic build OK.
+- [ ] Full completion remains pending: detailed archived campaign cards, approved ticket/Myke queue classification, full per-area index-driven galleries, safe duplicate URL redirects and authorized private-storage inventory. The existing register does not record artist approval; no approvals were invented. Signed-in visual checks remain blocked by the test sign-in service HTTP 500.
+
 ## Shared Bowl area pages (December 9)
 - [x] Extracted SjbAreaPage for Tailgate, Main stage and Creator Zone with shared sticky sections, first-section default, hash opening, Live files and register checklists; artwork files/statuses and Creator Zone admin restrictions unchanged. Main stage master preview is not hosted, so Preview to follow is shown.
 - [x] Ordered Brand, Tailgate, Main stage, Creator Zone before the unchanged remaining groups; five uncovered signage tools remain. Main stage/pennant/screen register rows retain anchors and use summaries; old bar-takeovers and Creator Zone anchors stay valid. Public shares retain their artwork; public visitors receive no internal-area links.

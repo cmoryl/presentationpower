@@ -7,7 +7,8 @@ type Lang = "en" | "es";
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 /** Public section: every Varsity Print Canva link (EN + ES) is open to all users, /share included (Chris 2026-12-06). */
-export function VarsityPrintFrames() {
+export interface VarsityPrintFramesProps { hideCanva?: boolean }
+export function VarsityPrintFrames({ hideCanva = false }: VarsityPrintFramesProps) {
   const [lang, setLang] = useState<Lang>("en");
   const [style, setStyle] = useState<"cream" | "white">("cream");
   const white = style === "white";
@@ -25,8 +26,8 @@ export function VarsityPrintFrames() {
     <p className="mt-2 text-sm text-muted-foreground">Same layouts in two jersey styles. White = light ground + white frame.</p>
     <div className="mt-4">
       <div className="flex flex-wrap items-center gap-2">
-        <Button asChild><a href={white ? SJB_VARSITY_CANVA_MASTER_WHITE : SJB_VARSITY_CANVA_MASTER} {...ext}><ExternalLink />Open all-in-one Canva master</a></Button>
-        <Button asChild variant="outline"><a href={white ? SJB_VARSITY_CANVA_MASTER_WHITE_ES : SJB_VARSITY_CANVA_MASTER_ES} {...ext}><ExternalLink />Abrir master en español</a></Button>
+        {!hideCanva && <Button asChild><a href={white ? SJB_VARSITY_CANVA_MASTER_WHITE : SJB_VARSITY_CANVA_MASTER} {...ext}><ExternalLink />Open all-in-one Canva master</a></Button>}
+        {!hideCanva && <Button asChild variant="outline"><a href={white ? SJB_VARSITY_CANVA_MASTER_WHITE_ES : SJB_VARSITY_CANVA_MASTER_ES} {...ext}><ExternalLink />Abrir master en español</a></Button>}
         {!white && <Button asChild variant="outline"><a href={SJB_VARSITY_ALL_PSD_URL} download={SJB_VARSITY_ALL_PSD}><Download />Download {SJB_VARSITY_TEMPLATES.length} layered PSDs (zip)</a></Button>}
       </div>
       <p className="mt-2 text-sm text-muted-foreground">{SJB_VARSITY_MASTER_LAYERS}</p>
@@ -48,10 +49,10 @@ export function VarsityPrintFrames() {
             <div className="flex flex-wrap items-center justify-end gap-2">
               <Button asChild variant="outline" size="sm"><a href={src} download={file}><Download />{es ? "Descargar" : "Download"}</a></Button>
               {!white && <Button asChild variant="outline" size="sm"><a href={t.psdUrl} download={t.psd}><Layers />Layered PSD</a></Button>}
-              <Button asChild variant="outline" size="sm"><a href={canvaUrl} {...ext}><ExternalLink />{es ? "Abrir en Canva" : "Open in Canva"}</a></Button>
+              {!hideCanva && <Button asChild variant="outline" size="sm"><a href={canvaUrl} {...ext}><ExternalLink />{es ? "Abrir en Canva" : "Open in Canva"}</a></Button>}
             </div>
           </div>
-          <p className="px-4 pb-3 text-xs"><a className="underline text-muted-foreground" href={otherCanvaUrl} {...ext}>{es ? "English Canva file" : "Archivo de Canva en español"}</a></p>
+          {!hideCanva && <p className="px-4 pb-3 text-xs"><a className="underline text-muted-foreground" href={otherCanvaUrl} {...ext}>{es ? "English Canva file" : "Archivo de Canva en español"}</a></p>}
         </li>;
       })}
     </ul>

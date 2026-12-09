@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { toast } from 'sonner';
 import { fetchCleanSjbSocialImage } from '@/lib/sjb-clean-social-image';
 import { ArrowLeft, Check, Download, ExternalLink, FolderOpen, Layers, Maximize2, Search, X } from 'lucide-react';
 import { sjbIllustratorMaster, sjbIllustratorFileName } from '@/lib/sjb-illustrator-masters';
 import { Button, Input } from '@/design-system/element';
-import { SjbLink, SjbShell } from '@/components/events/SjbShare';
+import { SjbLink, SjbShell, useSjbShare } from '@/components/events/SjbShare';
 import { SJB_EVENT } from '@/lib/san-juan-bowl';
 import { sjbCanvaSize } from '@/lib/sjb-canva-gallery';
 import { SJB_SOCIAL_STUDIO_COLLECTIONS, SJB_SOCIAL_STUDIO_DESIGNS, sjbSocialStudioSequences, filterSjbSocialStudio, type SjbSocialStudioDesign } from '@/lib/sjb-social-studio';
@@ -54,7 +54,10 @@ const SET_COVERS: Record<string, string> = {
   all: coverAll,
 };
 
-export function SjbSocialStudio() {
+export interface SjbSocialStudioProps { embedded?: boolean }
+export function SjbSocialStudio({ embedded = false }: SjbSocialStudioProps) {
+  const share = useSjbShare();
+  const Wrapper = ({ children }: { children: ReactNode }) => embedded ? <>{children}</> : <SjbShell>{children}</SjbShell>;
   const [collectionId, setCollectionId] = useState('all');
   const [size, setSize] = useState('1080×1350');
   const [expandedCollections, setExpandedCollections] = useState<Set<string>>(new Set());
@@ -77,19 +80,19 @@ export function SjbSocialStudio() {
     target?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   }, [collectionId, selectionCount]);
 
-  return <SjbShell>
+  return <Wrapper>
     <main className="mx-auto max-w-7xl px-5 pb-24 pt-8 text-foreground sm:px-8">
       <SjbLink page="kit" className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground"><ArrowLeft className="size-4" />Brand kit</SjbLink>
       <header className="mt-5 flex flex-wrap items-end justify-between gap-5 border-b border-border pb-6">
         <div><p className="text-sm text-muted-foreground">{SJB_EVENT.name}</p><h1 className="mt-1 text-3xl font-bold">Social designs</h1><p className="mt-2 text-sm text-muted-foreground">Calendar artwork · Live Canva files</p></div>
-        <Button asChild variant="outline"><a href="https://www.canva.com/folder/FAHapVESyK8" target="_blank" rel="noreferrer"><ExternalLink />Canva folder</a></Button>
+        {!share && <Button asChild variant="outline"><a href="https://www.canva.com/folder/FAHapVESyK8" target="_blank" rel="noreferrer"><ExternalLink />Canva folder</a></Button>}
       </header>
-      <SocialJumpNav />
-      <SocialSection id="team-reveals" n={1} label="Team reveals"><TeamRevealSocials /></SocialSection>
-      <SocialSection n={2} label="Jersey templates · Varsity Print"><VarsityPrintFrames /></SocialSection>
-      <SocialSection id="frame-overlays" n={3} label="Frame overlays"><SocialFrameOverlays /></SocialSection>
-      <SocialSection id="new-ads" n={4} label="New social ads"><SjbRecentCanvaWork area="social" id="bowl-new-ads" title="New social ads" /></SocialSection>
-      <SocialSection id="calendar" n={5} label="Calendar campaigns">
+      {!embedded && <SocialJumpNav />}
+      {!embedded && <SocialSection id="team-reveals" n={1} label="Team reveals"><TeamRevealSocials /></SocialSection>}
+      {!embedded && <SocialSection n={2} label="Jersey templates · Varsity Print"><VarsityPrintFrames hideCanva={share} /></SocialSection>}
+      {!embedded && <SocialSection id="frame-overlays" n={3} label="Frame overlays"><SocialFrameOverlays hideCanva={share} /></SocialSection>}
+      {!embedded && <SocialSection id="new-ads" n={4} label="New social ads"><SjbRecentCanvaWork area="social" id="bowl-new-ads" title="New social ads" /></SocialSection>}
+      <SocialSection id={embedded ? "social-ad-designs" : "calendar"} n={5} label="Reusable advertising sizes">
       <nav aria-label="Design campaigns" className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
         {[{ id: 'all', name: 'All campaigns', blurb: 'All active social designs' }, ...SJB_SOCIAL_STUDIO_COLLECTIONS].map(c => {
           const active = collectionId === c.id;
@@ -120,7 +123,7 @@ export function SjbSocialStudio() {
         if (!designs.length) return null;
         const shown = expandedCollections.has(collection.id) ? designs : designs.slice(0, 12);
         return <section key={collection.id} aria-labelledby={`collection-${collection.id}`} className="mt-10">
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3"><h2 id={`collection-${collection.id}`} className="scroll-mt-24 text-xl font-bold">{collection.name}</h2><div className="flex flex-wrap items-center gap-2">{collection.id === 'light' ? null : <Button variant="outline" size="sm" aria-expanded={assetsOpen === collection.id} onClick={() => setAssetsOpen(o => o === collection.id ? null : collection.id)}><FolderOpen />{assetsOpen === collection.id ? 'Hide design assets' : 'View design assets'}</Button>}<Button asChild variant="link" size="sm"><a href="https://www.canva.com/folder/FAHapVESyK8" target="_blank" rel="noreferrer">Open campaign folder<ExternalLink /></a></Button></div></div>
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3"><h2 id={`collection-${collection.id}`} className="scroll-mt-24 text-xl font-bold">{collection.name}</h2><div className="flex flex-wrap items-center gap-2">{collection.id === 'light' ? null : <Button variant="outline" size="sm" aria-expanded={assetsOpen === collection.id} onClick={() => setAssetsOpen(o => o === collection.id ? null : collection.id)}><FolderOpen />{assetsOpen === collection.id ? 'Hide design assets' : 'View design assets'}</Button>}{!share && <Button asChild variant="link" size="sm"><a href="https://www.canva.com/folder/FAHapVESyK8" target="_blank" rel="noreferrer">Open campaign folder<ExternalLink /></a></Button>}</div></div>
           {assetsOpen === collection.id && collection.id !== 'light' && <SjbCampaignAssets mode={collection.id as 'set2' | 'set3' | 'set4'} label={collection.name} />}
           <p className="mb-5 text-sm text-muted-foreground">Calendar artwork and reusable advertising sizes. New Canva adaptations await layout review and cleaned exports; originals remain unchanged.</p>
           {designs.some(d => d.format) && <p className="mb-5 text-sm text-muted-foreground">Heroes 1200×600 · Headers 1200×300 · Signature banners 1200×200. Intended display width: 600 px. Email artwork is saved in Canva; email sending and ticket links are not configured.</p>}
@@ -129,21 +132,21 @@ export function SjbSocialStudio() {
               <Button variant="ghost" className="relative block h-[360px] w-full rounded-none bg-muted p-3" aria-label={`Enlarge ${collection.name} ${d.name} ${sjbCanvaSize(d)}`} onClick={() => setSelected(d)}>
                 {d.previewUrl ? <img src={d.previewUrl} alt={`${collection.name} — ${d.name}, ${sjbCanvaSize(d)}`} loading="lazy" className="h-full w-full object-contain" /> : <span className="grid gap-2 text-center"><Layers className="mx-auto size-8 text-muted-foreground" /><span className="font-semibold">{d.name}</span><span className="text-sm text-muted-foreground">{sjbCanvaSize(d)} px · Canva file ready</span><span className="text-xs text-muted-foreground">Picture awaiting cleaned export</span></span>}<Maximize2 className="absolute bottom-3 right-3 rounded bg-background text-foreground" aria-hidden />
               </Button>
-              <div className="p-4"><div className="flex flex-wrap items-start justify-between gap-2"><h3 className="font-semibold">{d.name}</h3><SjbArtworkStatus status={d.status === 'draft' ? 'draft' : 'saved'} /></div><p className="mt-1 text-sm text-muted-foreground">{sjbCanvaSize(d)} px</p><div className="mt-4 flex flex-wrap gap-2"><Button variant="outline" size="sm" disabled={!d.previewUrl} onClick={() => saveSocialImage(d)} aria-label={`Save image: ${collection.name} ${d.name} ${sjbCanvaSize(d)}`}><Download />Save image</Button>{sjbIllustratorMaster(d.id) && <Button asChild variant="outline" size="sm"><a href={sjbIllustratorMaster(d.id) ?? undefined} download={sjbIllustratorFileName([collection.name, d.name, sjbCanvaSize(d)])} aria-label={`Download editable Illustrator file: ${collection.name} ${d.name} ${sjbCanvaSize(d)}`}><Layers />Illustrator file</a></Button>}<Button asChild variant="outline" size="sm"><a href={d.canvaUrl} target="_blank" rel="noreferrer"><ExternalLink />{d.status === 'draft' ? 'Open Canva original' : 'Edit in Canva'}</a></Button></div></div>
+              <div className="p-4"><div className="flex flex-wrap items-start justify-between gap-2"><h3 className="font-semibold">{d.name}</h3><SjbArtworkStatus status={d.status === 'draft' ? 'draft' : 'saved'} /></div><p className="mt-1 text-sm text-muted-foreground">{sjbCanvaSize(d)} px</p><div className="mt-4 flex flex-wrap gap-2"><Button variant="outline" size="sm" disabled={!d.previewUrl} onClick={() => saveSocialImage(d)} aria-label={`Save image: ${collection.name} ${d.name} ${sjbCanvaSize(d)}`}><Download />Save image</Button>{sjbIllustratorMaster(d.id) && <Button asChild variant="outline" size="sm"><a href={sjbIllustratorMaster(d.id) ?? undefined} download={sjbIllustratorFileName([collection.name, d.name, sjbCanvaSize(d)])} aria-label={`Download editable Illustrator file: ${collection.name} ${d.name} ${sjbCanvaSize(d)}`}><Layers />Illustrator file</a></Button>}{!share && <Button asChild variant="outline" size="sm"><a href={d.canvaUrl} target="_blank" rel="noreferrer"><ExternalLink />{d.status === 'draft' ? 'Open Canva original' : 'Edit in Canva'}</a></Button>}</div></div>
               {d.waitingOn && <p className="px-4 pb-4 text-xs text-muted-foreground">Awaiting: {d.waitingOn}</p>}
               {d.post && d.height === 1350 && <PostSequences design={d} />}
-              {d.post && d.height === 1350 && d.mode !== 'set2' && d.mode !== 'set4' && sjbSocialStudioSequences(d).length > 0 && <div className="border-t border-border px-4 py-3"><h4 className="mb-2 text-xs font-semibold">Multi-page Canva files</h4><div className="flex flex-wrap gap-2">{sjbSocialStudioSequences(d).map(sequence => <Button asChild variant="outline" size="sm" key={sequence.label}><a href={sequence.url} target="_blank" rel="noreferrer"><Layers />{sequence.label}</a></Button>)}</div></div>}
+              {!share && d.post && d.height === 1350 && d.mode !== 'set2' && d.mode !== 'set4' && sjbSocialStudioSequences(d).length > 0 && <div className="border-t border-border px-4 py-3"><h4 className="mb-2 text-xs font-semibold">Multi-page Canva files</h4><div className="flex flex-wrap gap-2">{sjbSocialStudioSequences(d).map(sequence => <Button asChild variant="outline" size="sm" key={sequence.label}><a href={sequence.url} target="_blank" rel="noreferrer"><Layers />{sequence.label}</a></Button>)}</div></div>}
             </article>)}
           </div>
           {designs.length > 12 && <Button variant="outline" className="mt-5" aria-expanded={expandedCollections.has(collection.id)} onClick={() => setExpandedCollections(current => { const next = new Set(current); if (next.has(collection.id)) next.delete(collection.id); else next.add(collection.id); return next; })}>{expandedCollections.has(collection.id) ? 'Show fewer' : `Show all ${designs.length} designs`} · {collection.name}</Button>}
         </section>;
       })}
       </SocialSection>
-      <SocialSection id="gift-certificates" n={6} label="Gift certificates"><GiftCertificateExamples /></SocialSection>
-      <SocialSection id="development-imagery" n={7} label="Development imagery"><SocialDevelopmentImagery /></SocialSection>
+
+      {!embedded && <SocialSection id="development-imagery" n={7} label="Development imagery"><SocialDevelopmentImagery /></SocialSection>}
       <dialog ref={dialog} onClose={() => setSelected(null)} onCancel={() => setSelected(null)} aria-labelledby="sjb-preview-title" className="fixed inset-0 m-auto max-h-[92dvh] w-[min(1100px,94vw)] overflow-auto rounded-lg border border-border bg-background p-5 text-foreground shadow-xl backdrop:bg-foreground/60">
-        {selected && <><div className="mb-4 flex items-start justify-between gap-3"><div><h2 id="sjb-preview-title" className="text-lg font-semibold">{SJB_SOCIAL_STUDIO_COLLECTIONS.find(c => c.id === selected.collectionId)?.name} · {selected.name}</h2><p className="text-sm text-muted-foreground">{sjbCanvaSize(selected)} px · {selected.status === 'draft' ? 'Unsaved draft' : 'Saved Canva snapshot'}</p></div><Button variant="ghost" size="icon" aria-label="Close preview" onClick={() => setSelected(null)}><X /></Button></div>{selected.previewUrl ? <img src={selected.previewUrl} alt={selected.name} className="mx-auto max-h-[68dvh] max-w-full object-contain" /> : <p className="py-16 text-center text-muted-foreground">Picture awaiting Canva export</p>}<Button variant="outline" className="mr-2 mt-4" disabled={!selected.previewUrl} onClick={() => saveSocialImage(selected)}><Download />Save image</Button>{sjbIllustratorMaster(selected.id) && <Button asChild variant="outline" className="mr-2 mt-4"><a href={sjbIllustratorMaster(selected.id) ?? undefined} download={sjbIllustratorFileName([SJB_SOCIAL_STUDIO_COLLECTIONS.find(c => c.id === selected.collectionId)?.name ?? "", selected.name, sjbCanvaSize(selected)])}><Layers />Illustrator file</a></Button>}<Button asChild variant="outline" className="mt-4"><a href={selected.canvaUrl} target="_blank" rel="noreferrer"><ExternalLink />Open in Canva</a></Button></>}
+        {selected && <><div className="mb-4 flex items-start justify-between gap-3"><div><h2 id="sjb-preview-title" className="text-lg font-semibold">{SJB_SOCIAL_STUDIO_COLLECTIONS.find(c => c.id === selected.collectionId)?.name} · {selected.name}</h2><p className="text-sm text-muted-foreground">{sjbCanvaSize(selected)} px · {selected.status === 'draft' ? 'Unsaved draft' : 'Saved Canva snapshot'}</p></div><Button variant="ghost" size="icon" aria-label="Close preview" onClick={() => setSelected(null)}><X /></Button></div>{selected.previewUrl ? <img src={selected.previewUrl} alt={selected.name} className="mx-auto max-h-[68dvh] max-w-full object-contain" /> : <p className="py-16 text-center text-muted-foreground">Picture awaiting Canva export</p>}<Button variant="outline" className="mr-2 mt-4" disabled={!selected.previewUrl} onClick={() => saveSocialImage(selected)}><Download />Save image</Button>{sjbIllustratorMaster(selected.id) && <Button asChild variant="outline" className="mr-2 mt-4"><a href={sjbIllustratorMaster(selected.id) ?? undefined} download={sjbIllustratorFileName([SJB_SOCIAL_STUDIO_COLLECTIONS.find(c => c.id === selected.collectionId)?.name ?? "", selected.name, sjbCanvaSize(selected)])}><Layers />Illustrator file</a></Button>}{!share && <Button asChild variant="outline" className="mt-4"><a href={selected.canvaUrl} target="_blank" rel="noreferrer"><ExternalLink />Open in Canva</a></Button>}</>}
       </dialog>
     </main>
-  </SjbShell>;
+  </Wrapper>;
 }

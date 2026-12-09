@@ -97,6 +97,7 @@ function CalendarPage() {
 
   return (
     <main className="mx-auto max-w-[1600px] px-4 py-8 sm:px-6">
+      <p role="status" className="mb-6 border-l-4 border-primary bg-muted p-4 text-sm font-semibold">Parked for 2027 planning. Not in use for the 2026 Bowl.</p>
       <h1 className="sr-only">San Juan Bowl social calendar</h1>
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h2 className="text-2xl font-bold">Social calendar</h2>

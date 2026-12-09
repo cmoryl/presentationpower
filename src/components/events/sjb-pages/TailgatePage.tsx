@@ -16,7 +16,7 @@ type Section = (typeof SJB_TAILGATE_SECTIONS)[number];
 export interface TailgatePageProps { className?: string }
 
 export function TailgatePage({ className = "" }: TailgatePageProps) {
-  return <SjbAreaPage className={className} title={`Tailgate · ${SJB_EVENT.tailgateVenue}`}
+  return <SjbAreaPage assetArea="Tailgate" className={className} title={`Tailgate · ${SJB_EVENT.tailgateVenue}`}
     hero={{ image: SJB_TAILGATE_STAGE_PACKAGE.elevation, label: "Current Tailgate stage · Chris's layout A" }}
     caption={`El Gran Combo pre-game stage · ${SJB_EVENT.tailgateVenue} · ${new Date(SJB_EVENT.datesLabel).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}`}
     sections={SJB_TAILGATE_SECTIONS.map(section => ({ ...section, content: <TailgateSectionContent section={section} /> }))} />;

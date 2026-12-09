@@ -18,7 +18,7 @@ export function CreatorZonePage() {
   const visuals = SJB_PRODUCTION_VISUALS.find(entry => entry.workstreamId === "creator-zone");
   const baseline = work.previews?.[0];
   const restricted = <p className="text-sm text-muted-foreground">Concept previews and kits are visible to admins only.</p>;
-  return <SjbAreaPage title="Creator Zone · Social media influencer concepts" caption="Concept designs for the influencer area · Not approved production artwork"
+  return <SjbAreaPage assetArea="Creator Zone" title="Creator Zone · Social media influencer concepts" caption="Concept designs for the influencer area · Not approved production artwork"
     {...(isAdmin && baseline ? { hero: { image: baseline.url, label: baseline.label } } : {})}
     sections={SJB_CREATOR_AREA_SECTIONS.map(section => ({ ...section, content:
       section.id === "creator-zone" ? <><SjbAreaWorkstream work={work} />{isAdmin ? <ProductionVisuals visuals={visuals?.visuals ?? []} missing={visuals?.missing ?? null} /> : restricted}</> :

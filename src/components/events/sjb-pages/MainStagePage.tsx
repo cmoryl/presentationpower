@@ -13,7 +13,7 @@ export function MainStagePage() {
   const master = works.find(work => work.id === "main-stage");
   const pennants = works.find(work => work.id === "pennant-banners");
   const preview = mainStagePreview();
-  return <SjbAreaPage title="Main stage" caption="Designer master, pennant banners and saved screen loops · Vendor specifications remain unconfirmed"
+  return <SjbAreaPage assetArea="Main stage" title="Main stage" caption="Designer master, pennant banners and saved screen loops · Vendor specifications remain unconfirmed"
     {...(preview ? { hero: { image: preview.url, label: preview.label } } : {})}
     sections={SJB_MAIN_STAGE_SECTIONS.map(section => ({ ...section, content:
       section.id === "main-stage" ? <>{master && <SjbAreaWorkstream work={master} />}<p className="mt-5 text-sm text-muted-foreground">The master location names 15 per-area files. A detailed area list and assumed master sizes are not recorded in this register; vendor drawing, LED pixel map, print method and finishing remain unconfirmed.</p></> :

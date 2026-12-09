@@ -13,7 +13,6 @@ const LABELS: Record<string, string> = {
   "single-colour": "Single-colour logos",
   billboards: "Digital billboards",
   social: "Social posts",
-  "social-calendar": "Social calendar",
   "stadium-policies": "Stadium policies",
   stadium: "Stadium",
   badges: "Badges",
@@ -32,7 +31,7 @@ export function SjbBreadcrumbs() {
       </Link>
       {parts.map((seg, i) => {
         const last = i === parts.length - 1;
-        const label = LABELS[seg] ?? seg;
+        const label = seg === "social-calendar" ? "Parked planning archive" : LABELS[seg] ?? seg;
         const href = `/events/san-juan-bowl/${parts.slice(0, i + 1).join("/")}`;
         return (
           <span key={href} className="flex items-center gap-1">

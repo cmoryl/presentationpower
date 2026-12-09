@@ -1,0 +1,4923 @@
+[
+  {
+    "path": "public/sjb-hero-favicon.svg",
+    "url": "/sjb-hero-favicon.svg",
+    "size": 5185,
+    "format": "svg",
+    "title": "sjb-hero-favicon.svg"
+  },
+  {
+    "path": "public/downloads/san-juan-bowl-logo-construction-sheet.pdf",
+    "url": "/downloads/san-juan-bowl-logo-construction-sheet.pdf",
+    "size": 1822978,
+    "format": "pdf",
+    "title": "san-juan-bowl-logo-construction-sheet.pdf"
+  },
+  {
+    "path": "public/sjb-billboards/1728x512-cyan-en.png",
+    "url": "/sjb-billboards/1728x512-cyan-en.png",
+    "size": 234821,
+    "format": "png",
+    "title": "1728x512-cyan-en.png"
+  },
+  {
+    "path": "public/sjb-billboards/1728x512-cyan-es.png",
+    "url": "/sjb-billboards/1728x512-cyan-es.png",
+    "size": 237631,
+    "format": "png",
+    "title": "1728x512-cyan-es.png"
+  },
+  {
+    "path": "public/sjb-billboards/1728x512-gold-en.png",
+    "url": "/sjb-billboards/1728x512-gold-en.png",
+    "size": 258916,
+    "format": "png",
+    "title": "1728x512-gold-en.png"
+  },
+  {
+    "path": "public/sjb-billboards/1728x512-gold-es.png",
+    "url": "/sjb-billboards/1728x512-gold-es.png",
+    "size": 259700,
+    "format": "png",
+    "title": "1728x512-gold-es.png"
+  },
+  {
+    "path": "public/sjb-billboards/1728x512-navy-en.png",
+    "url": "/sjb-billboards/1728x512-navy-en.png",
+    "size": 231014,
+    "format": "png",
+    "title": "1728x512-navy-en.png"
+  },
+  {
+    "path": "public/sjb-billboards/1728x512-navy-es.png",
+    "url": "/sjb-billboards/1728x512-navy-es.png",
+    "size": 233142,
+    "format": "png",
+    "title": "1728x512-navy-es.png"
+  },
+  {
+    "path": "public/sjb-billboards/840x400-cyan-en.png",
+    "url": "/sjb-billboards/840x400-cyan-en.png",
+    "size": 145169,
+    "format": "png",
+    "title": "840x400-cyan-en.png"
+  },
+  {
+    "path": "public/sjb-billboards/840x400-cyan-es.png",
+    "url": "/sjb-billboards/840x400-cyan-es.png",
+    "size": 148252,
+    "format": "png",
+    "title": "840x400-cyan-es.png"
+  },
+  {
+    "path": "public/sjb-billboards/840x400-gold-en.png",
+    "url": "/sjb-billboards/840x400-gold-en.png",
+    "size": 154901,
+    "format": "png",
+    "title": "840x400-gold-en.png"
+  },
+  {
+    "path": "public/sjb-billboards/840x400-gold-es.png",
+    "url": "/sjb-billboards/840x400-gold-es.png",
+    "size": 157434,
+    "format": "png",
+    "title": "840x400-gold-es.png"
+  },
+  {
+    "path": "public/sjb-billboards/840x400-navy-en.png",
+    "url": "/sjb-billboards/840x400-navy-en.png",
+    "size": 142478,
+    "format": "png",
+    "title": "840x400-navy-en.png"
+  },
+  {
+    "path": "public/sjb-billboards/840x400-navy-es.png",
+    "url": "/sjb-billboards/840x400-navy-es.png",
+    "size": 145299,
+    "format": "png",
+    "title": "840x400-navy-es.png"
+  },
+  {
+    "path": "public/sjb-brand-kit/brand-kit-v1.1-cover.png",
+    "url": "/sjb-brand-kit/brand-kit-v1.1-cover.png",
+    "size": 136428,
+    "format": "png",
+    "title": "brand-kit-v1.1-cover.png"
+  },
+  {
+    "path": "public/sjb-canva/cine-email-header.png",
+    "url": "/sjb-canva/cine-email-header.png",
+    "size": 532138,
+    "format": "png",
+    "title": "cine-email-header.png"
+  },
+  {
+    "path": "public/sjb-canva/cine-email-hero.png",
+    "url": "/sjb-canva/cine-email-hero.png",
+    "size": 630817,
+    "format": "png",
+    "title": "cine-email-hero.png"
+  },
+  {
+    "path": "public/sjb-canva/cine-email-signature.png",
+    "url": "/sjb-canva/cine-email-signature.png",
+    "size": 374595,
+    "format": "png",
+    "title": "cine-email-signature.png"
+  },
+  {
+    "path": "public/sjb-canva/cine-social-facebook.png",
+    "url": "/sjb-canva/cine-social-facebook.png",
+    "size": 381623,
+    "format": "png",
+    "title": "cine-social-facebook.png"
+  },
+  {
+    "path": "public/sjb-canva/cine-social-ig.png",
+    "url": "/sjb-canva/cine-social-ig.png",
+    "size": 486558,
+    "format": "png",
+    "title": "cine-social-ig.png"
+  },
+  {
+    "path": "public/sjb-canva/cine-social-portrait-34.png",
+    "url": "/sjb-canva/cine-social-portrait-34.png",
+    "size": 256426,
+    "format": "png",
+    "title": "cine-social-portrait-34.png"
+  },
+  {
+    "path": "public/sjb-canva/cine-social-portrait.png",
+    "url": "/sjb-canva/cine-social-portrait.png",
+    "size": 468565,
+    "format": "png",
+    "title": "cine-social-portrait.png"
+  },
+  {
+    "path": "public/sjb-canva/cine-social-story.png",
+    "url": "/sjb-canva/cine-social-story.png",
+    "size": 638475,
+    "format": "png",
+    "title": "cine-social-story.png"
+  },
+  {
+    "path": "public/sjb-canva/cine-social-wide.png",
+    "url": "/sjb-canva/cine-social-wide.png",
+    "size": 495328,
+    "format": "png",
+    "title": "cine-social-wide.png"
+  },
+  {
+    "path": "public/sjb-canva/cine-tickets-facebook.png",
+    "url": "/sjb-canva/cine-tickets-facebook.png",
+    "size": 452225,
+    "format": "png",
+    "title": "cine-tickets-facebook.png"
+  },
+  {
+    "path": "public/sjb-canva/cine-tickets-ig.png",
+    "url": "/sjb-canva/cine-tickets-ig.png",
+    "size": 619782,
+    "format": "png",
+    "title": "cine-tickets-ig.png"
+  },
+  {
+    "path": "public/sjb-canva/cine-tickets-portrait.png",
+    "url": "/sjb-canva/cine-tickets-portrait.png",
+    "size": 414895,
+    "format": "png",
+    "title": "cine-tickets-portrait.png"
+  },
+  {
+    "path": "public/sjb-canva/cine-tickets-story.png",
+    "url": "/sjb-canva/cine-tickets-story.png",
+    "size": 534563,
+    "format": "png",
+    "title": "cine-tickets-story.png"
+  },
+  {
+    "path": "public/sjb-canva/cine-tickets-wide.png",
+    "url": "/sjb-canva/cine-tickets-wide.png",
+    "size": 414246,
+    "format": "png",
+    "title": "cine-tickets-wide.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s1-160x600.png",
+    "url": "/sjb-canva/display-s1-160x600.png",
+    "size": 74061,
+    "format": "png",
+    "title": "display-s1-160x600.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s1-300x250.png",
+    "url": "/sjb-canva/display-s1-300x250.png",
+    "size": 264378,
+    "format": "png",
+    "title": "display-s1-300x250.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s1-300x600.png",
+    "url": "/sjb-canva/display-s1-300x600.png",
+    "size": 150244,
+    "format": "png",
+    "title": "display-s1-300x600.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s1-320x50.png",
+    "url": "/sjb-canva/display-s1-320x50.png",
+    "size": 188083,
+    "format": "png",
+    "title": "display-s1-320x50.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s1-728x90.png",
+    "url": "/sjb-canva/display-s1-728x90.png",
+    "size": 211801,
+    "format": "png",
+    "title": "display-s1-728x90.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s1-970x250.png",
+    "url": "/sjb-canva/display-s1-970x250.png",
+    "size": 272858,
+    "format": "png",
+    "title": "display-s1-970x250.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s2-160x600.png",
+    "url": "/sjb-canva/display-s2-160x600.png",
+    "size": 170586,
+    "format": "png",
+    "title": "display-s2-160x600.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s2-300x250.png",
+    "url": "/sjb-canva/display-s2-300x250.png",
+    "size": 163461,
+    "format": "png",
+    "title": "display-s2-300x250.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s2-300x600.png",
+    "url": "/sjb-canva/display-s2-300x600.png",
+    "size": 201037,
+    "format": "png",
+    "title": "display-s2-300x600.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s2-320x50.png",
+    "url": "/sjb-canva/display-s2-320x50.png",
+    "size": 185903,
+    "format": "png",
+    "title": "display-s2-320x50.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s2-728x90.png",
+    "url": "/sjb-canva/display-s2-728x90.png",
+    "size": 200161,
+    "format": "png",
+    "title": "display-s2-728x90.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s2-970x250.png",
+    "url": "/sjb-canva/display-s2-970x250.png",
+    "size": 64647,
+    "format": "png",
+    "title": "display-s2-970x250.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s3-160x600.png",
+    "url": "/sjb-canva/display-s3-160x600.png",
+    "size": 225687,
+    "format": "png",
+    "title": "display-s3-160x600.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s3-300x250.png",
+    "url": "/sjb-canva/display-s3-300x250.png",
+    "size": 258145,
+    "format": "png",
+    "title": "display-s3-300x250.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s3-300x600.png",
+    "url": "/sjb-canva/display-s3-300x600.png",
+    "size": 271128,
+    "format": "png",
+    "title": "display-s3-300x600.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s3-320x50.png",
+    "url": "/sjb-canva/display-s3-320x50.png",
+    "size": 176286,
+    "format": "png",
+    "title": "display-s3-320x50.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s3-728x90.png",
+    "url": "/sjb-canva/display-s3-728x90.png",
+    "size": 216966,
+    "format": "png",
+    "title": "display-s3-728x90.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s3-970x250.png",
+    "url": "/sjb-canva/display-s3-970x250.png",
+    "size": 61965,
+    "format": "png",
+    "title": "display-s3-970x250.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s4-160x600.png",
+    "url": "/sjb-canva/display-s4-160x600.png",
+    "size": 93304,
+    "format": "png",
+    "title": "display-s4-160x600.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s4-300x250.png",
+    "url": "/sjb-canva/display-s4-300x250.png",
+    "size": 283318,
+    "format": "png",
+    "title": "display-s4-300x250.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s4-300x600.png",
+    "url": "/sjb-canva/display-s4-300x600.png",
+    "size": 347006,
+    "format": "png",
+    "title": "display-s4-300x600.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s4-320x50.png",
+    "url": "/sjb-canva/display-s4-320x50.png",
+    "size": 269337,
+    "format": "png",
+    "title": "display-s4-320x50.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s4-728x90.png",
+    "url": "/sjb-canva/display-s4-728x90.png",
+    "size": 301743,
+    "format": "png",
+    "title": "display-s4-728x90.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s4-970x250.png",
+    "url": "/sjb-canva/display-s4-970x250.png",
+    "size": 319353,
+    "format": "png",
+    "title": "display-s4-970x250.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s5-160x600.png",
+    "url": "/sjb-canva/display-s5-160x600.png",
+    "size": 299300,
+    "format": "png",
+    "title": "display-s5-160x600.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s5-300x250.png",
+    "url": "/sjb-canva/display-s5-300x250.png",
+    "size": 305975,
+    "format": "png",
+    "title": "display-s5-300x250.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s5-300x600.png",
+    "url": "/sjb-canva/display-s5-300x600.png",
+    "size": 296981,
+    "format": "png",
+    "title": "display-s5-300x600.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s5-320x50.png",
+    "url": "/sjb-canva/display-s5-320x50.png",
+    "size": 101760,
+    "format": "png",
+    "title": "display-s5-320x50.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s5-728x90.png",
+    "url": "/sjb-canva/display-s5-728x90.png",
+    "size": 205408,
+    "format": "png",
+    "title": "display-s5-728x90.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s5-970x250.png",
+    "url": "/sjb-canva/display-s5-970x250.png",
+    "size": 247332,
+    "format": "png",
+    "title": "display-s5-970x250.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s6-160x600.png",
+    "url": "/sjb-canva/display-s6-160x600.png",
+    "size": 111977,
+    "format": "png",
+    "title": "display-s6-160x600.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s6-300x250.png",
+    "url": "/sjb-canva/display-s6-300x250.png",
+    "size": 123560,
+    "format": "png",
+    "title": "display-s6-300x250.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s6-300x600.png",
+    "url": "/sjb-canva/display-s6-300x600.png",
+    "size": 222509,
+    "format": "png",
+    "title": "display-s6-300x600.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s6-320x50.png",
+    "url": "/sjb-canva/display-s6-320x50.png",
+    "size": 94045,
+    "format": "png",
+    "title": "display-s6-320x50.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s6-728x90.png",
+    "url": "/sjb-canva/display-s6-728x90.png",
+    "size": 73914,
+    "format": "png",
+    "title": "display-s6-728x90.png"
+  },
+  {
+    "path": "public/sjb-canva/display-s6-970x250.png",
+    "url": "/sjb-canva/display-s6-970x250.png",
+    "size": 335419,
+    "format": "png",
+    "title": "display-s6-970x250.png"
+  },
+  {
+    "path": "public/sjb-canva/s1-countdown.png",
+    "url": "/sjb-canva/s1-countdown.png",
+    "size": 560808,
+    "format": "png",
+    "title": "s1-countdown.png"
+  },
+  {
+    "path": "public/sjb-canva/s1-final-score.png",
+    "url": "/sjb-canva/s1-final-score.png",
+    "size": 566859,
+    "format": "png",
+    "title": "s1-final-score.png"
+  },
+  {
+    "path": "public/sjb-canva/s1-game-day.png",
+    "url": "/sjb-canva/s1-game-day.png",
+    "size": 561675,
+    "format": "png",
+    "title": "s1-game-day.png"
+  },
+  {
+    "path": "public/sjb-canva/s1-matchup.png",
+    "url": "/sjb-canva/s1-matchup.png",
+    "size": 553256,
+    "format": "png",
+    "title": "s1-matchup.png"
+  },
+  {
+    "path": "public/sjb-canva/s1-quote.png",
+    "url": "/sjb-canva/s1-quote.png",
+    "size": 557887,
+    "format": "png",
+    "title": "s1-quote.png"
+  },
+  {
+    "path": "public/sjb-canva/s1-save-date.png",
+    "url": "/sjb-canva/s1-save-date.png",
+    "size": 560224,
+    "format": "png",
+    "title": "s1-save-date.png"
+  },
+  {
+    "path": "public/sjb-canva/s2-countdown.png",
+    "url": "/sjb-canva/s2-countdown.png",
+    "size": 314374,
+    "format": "png",
+    "title": "s2-countdown.png"
+  },
+  {
+    "path": "public/sjb-canva/s2-final-score.png",
+    "url": "/sjb-canva/s2-final-score.png",
+    "size": 311078,
+    "format": "png",
+    "title": "s2-final-score.png"
+  },
+  {
+    "path": "public/sjb-canva/s2-game-day.png",
+    "url": "/sjb-canva/s2-game-day.png",
+    "size": 314742,
+    "format": "png",
+    "title": "s2-game-day.png"
+  },
+  {
+    "path": "public/sjb-canva/s2-matchup.png",
+    "url": "/sjb-canva/s2-matchup.png",
+    "size": 311970,
+    "format": "png",
+    "title": "s2-matchup.png"
+  },
+  {
+    "path": "public/sjb-canva/s2-quote.png",
+    "url": "/sjb-canva/s2-quote.png",
+    "size": 314502,
+    "format": "png",
+    "title": "s2-quote.png"
+  },
+  {
+    "path": "public/sjb-canva/s2-save-date.png",
+    "url": "/sjb-canva/s2-save-date.png",
+    "size": 314257,
+    "format": "png",
+    "title": "s2-save-date.png"
+  },
+  {
+    "path": "public/sjb-canva/s3-countdown.png",
+    "url": "/sjb-canva/s3-countdown.png",
+    "size": 404905,
+    "format": "png",
+    "title": "s3-countdown.png"
+  },
+  {
+    "path": "public/sjb-canva/s3-final-score.png",
+    "url": "/sjb-canva/s3-final-score.png",
+    "size": 402484,
+    "format": "png",
+    "title": "s3-final-score.png"
+  },
+  {
+    "path": "public/sjb-canva/s3-game-day.png",
+    "url": "/sjb-canva/s3-game-day.png",
+    "size": 404484,
+    "format": "png",
+    "title": "s3-game-day.png"
+  },
+  {
+    "path": "public/sjb-canva/s3-matchup.png",
+    "url": "/sjb-canva/s3-matchup.png",
+    "size": 405517,
+    "format": "png",
+    "title": "s3-matchup.png"
+  },
+  {
+    "path": "public/sjb-canva/s3-quote.png",
+    "url": "/sjb-canva/s3-quote.png",
+    "size": 402193,
+    "format": "png",
+    "title": "s3-quote.png"
+  },
+  {
+    "path": "public/sjb-canva/s3-save-date.png",
+    "url": "/sjb-canva/s3-save-date.png",
+    "size": 405175,
+    "format": "png",
+    "title": "s3-save-date.png"
+  },
+  {
+    "path": "public/sjb-canva/s4-countdown.png",
+    "url": "/sjb-canva/s4-countdown.png",
+    "size": 336701,
+    "format": "png",
+    "title": "s4-countdown.png"
+  },
+  {
+    "path": "public/sjb-canva/s4-matchup.png",
+    "url": "/sjb-canva/s4-matchup.png",
+    "size": 390354,
+    "format": "png",
+    "title": "s4-matchup.png"
+  },
+  {
+    "path": "public/sjb-canva/s5-countdown.png",
+    "url": "/sjb-canva/s5-countdown.png",
+    "size": 467005,
+    "format": "png",
+    "title": "s5-countdown.png"
+  },
+  {
+    "path": "public/sjb-canva/s5-final-score.png",
+    "url": "/sjb-canva/s5-final-score.png",
+    "size": 463206,
+    "format": "png",
+    "title": "s5-final-score.png"
+  },
+  {
+    "path": "public/sjb-canva/s5-game-day.png",
+    "url": "/sjb-canva/s5-game-day.png",
+    "size": 466542,
+    "format": "png",
+    "title": "s5-game-day.png"
+  },
+  {
+    "path": "public/sjb-canva/s5-matchup.png",
+    "url": "/sjb-canva/s5-matchup.png",
+    "size": 461653,
+    "format": "png",
+    "title": "s5-matchup.png"
+  },
+  {
+    "path": "public/sjb-canva/s5-quote.png",
+    "url": "/sjb-canva/s5-quote.png",
+    "size": 470257,
+    "format": "png",
+    "title": "s5-quote.png"
+  },
+  {
+    "path": "public/sjb-canva/s5-save-date.png",
+    "url": "/sjb-canva/s5-save-date.png",
+    "size": 465380,
+    "format": "png",
+    "title": "s5-save-date.png"
+  },
+  {
+    "path": "public/sjb-canva/s6-accent-plate.png",
+    "url": "/sjb-canva/s6-accent-plate.png",
+    "size": 2905,
+    "format": "png",
+    "title": "s6-accent-plate.png"
+  },
+  {
+    "path": "public/sjb-canva/s6-countdown.png",
+    "url": "/sjb-canva/s6-countdown.png",
+    "size": 385655,
+    "format": "png",
+    "title": "s6-countdown.png"
+  },
+  {
+    "path": "public/sjb-canva/s6-final-score.png",
+    "url": "/sjb-canva/s6-final-score.png",
+    "size": 385112,
+    "format": "png",
+    "title": "s6-final-score.png"
+  },
+  {
+    "path": "public/sjb-canva/s6-game-day.png",
+    "url": "/sjb-canva/s6-game-day.png",
+    "size": 384898,
+    "format": "png",
+    "title": "s6-game-day.png"
+  },
+  {
+    "path": "public/sjb-canva/s6-matchup.png",
+    "url": "/sjb-canva/s6-matchup.png",
+    "size": 385437,
+    "format": "png",
+    "title": "s6-matchup.png"
+  },
+  {
+    "path": "public/sjb-canva/s6-quote.png",
+    "url": "/sjb-canva/s6-quote.png",
+    "size": 386894,
+    "format": "png",
+    "title": "s6-quote.png"
+  },
+  {
+    "path": "public/sjb-canva/s6-save-date.png",
+    "url": "/sjb-canva/s6-save-date.png",
+    "size": 385024,
+    "format": "png",
+    "title": "s6-save-date.png"
+  },
+  {
+    "path": "public/sjb-canva/stadium-lines-email-header.png",
+    "url": "/sjb-canva/stadium-lines-email-header.png",
+    "size": 230657,
+    "format": "png",
+    "title": "stadium-lines-email-header.png"
+  },
+  {
+    "path": "public/sjb-canva/stadium-lines-email-hero.png",
+    "url": "/sjb-canva/stadium-lines-email-hero.png",
+    "size": 223065,
+    "format": "png",
+    "title": "stadium-lines-email-hero.png"
+  },
+  {
+    "path": "public/sjb-canva/stadium-lines-email-signature.png",
+    "url": "/sjb-canva/stadium-lines-email-signature.png",
+    "size": 199877,
+    "format": "png",
+    "title": "stadium-lines-email-signature.png"
+  },
+  {
+    "path": "public/sjb-canva/stadium-lines-link.png",
+    "url": "/sjb-canva/stadium-lines-link.png",
+    "size": 267936,
+    "format": "png",
+    "title": "stadium-lines-link.png"
+  },
+  {
+    "path": "public/sjb-canva/stadium-lines-portrait.png",
+    "url": "/sjb-canva/stadium-lines-portrait.png",
+    "size": 240031,
+    "format": "png",
+    "title": "stadium-lines-portrait.png"
+  },
+  {
+    "path": "public/sjb-canva/stadium-lines-social-wide.png",
+    "url": "/sjb-canva/stadium-lines-social-wide.png",
+    "size": 263953,
+    "format": "png",
+    "title": "stadium-lines-social-wide.png"
+  },
+  {
+    "path": "public/sjb-canva/stadium-lines-story.png",
+    "url": "/sjb-canva/stadium-lines-story.png",
+    "size": 239194,
+    "format": "png",
+    "title": "stadium-lines-story.png"
+  },
+  {
+    "path": "public/sjb-canva/stadium-lines-tall.png",
+    "url": "/sjb-canva/stadium-lines-tall.png",
+    "size": 216396,
+    "format": "png",
+    "title": "stadium-lines-tall.png"
+  },
+  {
+    "path": "public/sjb-canva/stadium-lines-ticket-link.png",
+    "url": "/sjb-canva/stadium-lines-ticket-link.png",
+    "size": 252471,
+    "format": "png",
+    "title": "stadium-lines-ticket-link.png"
+  },
+  {
+    "path": "public/sjb-canva/stadium-lines-ticket-portrait.png",
+    "url": "/sjb-canva/stadium-lines-ticket-portrait.png",
+    "size": 226816,
+    "format": "png",
+    "title": "stadium-lines-ticket-portrait.png"
+  },
+  {
+    "path": "public/sjb-canva/stadium-lines-ticket-story.png",
+    "url": "/sjb-canva/stadium-lines-ticket-story.png",
+    "size": 248932,
+    "format": "png",
+    "title": "stadium-lines-ticket-story.png"
+  },
+  {
+    "path": "public/sjb-canva/stadium-lines-ticket-tall.png",
+    "url": "/sjb-canva/stadium-lines-ticket-tall.png",
+    "size": 221524,
+    "format": "png",
+    "title": "stadium-lines-ticket-tall.png"
+  },
+  {
+    "path": "public/sjb-canva/stadium-lines-ticket-wide.png",
+    "url": "/sjb-canva/stadium-lines-ticket-wide.png",
+    "size": 266624,
+    "format": "png",
+    "title": "stadium-lines-ticket-wide.png"
+  },
+  {
+    "path": "public/sjb-canva/stadium-lines-wide.png",
+    "url": "/sjb-canva/stadium-lines-wide.png",
+    "size": 263936,
+    "format": "png",
+    "title": "stadium-lines-wide.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-Atic_E.png",
+    "url": "/sjb-canva/live/DAHZ-Atic_E.png",
+    "size": 1539797,
+    "format": "png",
+    "title": "DAHZ-Atic_E.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-GDY4eA.png",
+    "url": "/sjb-canva/live/DAHZ-GDY4eA.png",
+    "size": 1179036,
+    "format": "png",
+    "title": "DAHZ-GDY4eA.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-JE36VU.png",
+    "url": "/sjb-canva/live/DAHZ-JE36VU.png",
+    "size": 1007131,
+    "format": "png",
+    "title": "DAHZ-JE36VU.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-KEtDD4.png",
+    "url": "/sjb-canva/live/DAHZ-KEtDD4.png",
+    "size": 687243,
+    "format": "png",
+    "title": "DAHZ-KEtDD4.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-KzmDcI.png",
+    "url": "/sjb-canva/live/DAHZ-KzmDcI.png",
+    "size": 1393123,
+    "format": "png",
+    "title": "DAHZ-KzmDcI.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-LEwyYM.png",
+    "url": "/sjb-canva/live/DAHZ-LEwyYM.png",
+    "size": 1032919,
+    "format": "png",
+    "title": "DAHZ-LEwyYM.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-N6mNgc.png",
+    "url": "/sjb-canva/live/DAHZ-N6mNgc.png",
+    "size": 1440242,
+    "format": "png",
+    "title": "DAHZ-N6mNgc.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-NF5PtA.png",
+    "url": "/sjb-canva/live/DAHZ-NF5PtA.png",
+    "size": 1515914,
+    "format": "png",
+    "title": "DAHZ-NF5PtA.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-NpZy44.png",
+    "url": "/sjb-canva/live/DAHZ-NpZy44.png",
+    "size": 1265513,
+    "format": "png",
+    "title": "DAHZ-NpZy44.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-OdHBcs.png",
+    "url": "/sjb-canva/live/DAHZ-OdHBcs.png",
+    "size": 763677,
+    "format": "png",
+    "title": "DAHZ-OdHBcs.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-Pk8fbQ.png",
+    "url": "/sjb-canva/live/DAHZ-Pk8fbQ.png",
+    "size": 1743134,
+    "format": "png",
+    "title": "DAHZ-Pk8fbQ.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-Qz7ysE.png",
+    "url": "/sjb-canva/live/DAHZ-Qz7ysE.png",
+    "size": 349527,
+    "format": "png",
+    "title": "DAHZ-Qz7ysE.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-SRV5eo.png",
+    "url": "/sjb-canva/live/DAHZ-SRV5eo.png",
+    "size": 1052477,
+    "format": "png",
+    "title": "DAHZ-SRV5eo.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-SifCjs.png",
+    "url": "/sjb-canva/live/DAHZ-SifCjs.png",
+    "size": 1792099,
+    "format": "png",
+    "title": "DAHZ-SifCjs.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-Soacj8.png",
+    "url": "/sjb-canva/live/DAHZ-Soacj8.png",
+    "size": 1898074,
+    "format": "png",
+    "title": "DAHZ-Soacj8.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-TAfRe8.png",
+    "url": "/sjb-canva/live/DAHZ-TAfRe8.png",
+    "size": 445469,
+    "format": "png",
+    "title": "DAHZ-TAfRe8.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-TTRcKU.png",
+    "url": "/sjb-canva/live/DAHZ-TTRcKU.png",
+    "size": 1818361,
+    "format": "png",
+    "title": "DAHZ-TTRcKU.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-ThB-v8.png",
+    "url": "/sjb-canva/live/DAHZ-ThB-v8.png",
+    "size": 2071935,
+    "format": "png",
+    "title": "DAHZ-ThB-v8.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-U-Ytrw.png",
+    "url": "/sjb-canva/live/DAHZ-U-Ytrw.png",
+    "size": 1069749,
+    "format": "png",
+    "title": "DAHZ-U-Ytrw.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-U87YZ4.png",
+    "url": "/sjb-canva/live/DAHZ-U87YZ4.png",
+    "size": 2207205,
+    "format": "png",
+    "title": "DAHZ-U87YZ4.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-U8rDwo.png",
+    "url": "/sjb-canva/live/DAHZ-U8rDwo.png",
+    "size": 466165,
+    "format": "png",
+    "title": "DAHZ-U8rDwo.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-UjWPds.png",
+    "url": "/sjb-canva/live/DAHZ-UjWPds.png",
+    "size": 1778013,
+    "format": "png",
+    "title": "DAHZ-UjWPds.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-VDklRg.png",
+    "url": "/sjb-canva/live/DAHZ-VDklRg.png",
+    "size": 837908,
+    "format": "png",
+    "title": "DAHZ-VDklRg.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-VP1heY.png",
+    "url": "/sjb-canva/live/DAHZ-VP1heY.png",
+    "size": 333651,
+    "format": "png",
+    "title": "DAHZ-VP1heY.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-X6Y3aQ.png",
+    "url": "/sjb-canva/live/DAHZ-X6Y3aQ.png",
+    "size": 1694161,
+    "format": "png",
+    "title": "DAHZ-X6Y3aQ.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-XiK_cw.png",
+    "url": "/sjb-canva/live/DAHZ-XiK_cw.png",
+    "size": 1886937,
+    "format": "png",
+    "title": "DAHZ-XiK_cw.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-YcI5iE.png",
+    "url": "/sjb-canva/live/DAHZ-YcI5iE.png",
+    "size": 360177,
+    "format": "png",
+    "title": "DAHZ-YcI5iE.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-Yhfmec.png",
+    "url": "/sjb-canva/live/DAHZ-Yhfmec.png",
+    "size": 830337,
+    "format": "png",
+    "title": "DAHZ-Yhfmec.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-YjfF04.png",
+    "url": "/sjb-canva/live/DAHZ-YjfF04.png",
+    "size": 1859363,
+    "format": "png",
+    "title": "DAHZ-YjfF04.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-ZUgZMI.png",
+    "url": "/sjb-canva/live/DAHZ-ZUgZMI.png",
+    "size": 330010,
+    "format": "png",
+    "title": "DAHZ-ZUgZMI.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-aJqp0I.png",
+    "url": "/sjb-canva/live/DAHZ-aJqp0I.png",
+    "size": 712325,
+    "format": "png",
+    "title": "DAHZ-aJqp0I.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-aWPdWY.png",
+    "url": "/sjb-canva/live/DAHZ-aWPdWY.png",
+    "size": 240015,
+    "format": "png",
+    "title": "DAHZ-aWPdWY.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-c_lW7M.png",
+    "url": "/sjb-canva/live/DAHZ-c_lW7M.png",
+    "size": 1808368,
+    "format": "png",
+    "title": "DAHZ-c_lW7M.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-dNZnAQ.png",
+    "url": "/sjb-canva/live/DAHZ-dNZnAQ.png",
+    "size": 1863995,
+    "format": "png",
+    "title": "DAHZ-dNZnAQ.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-dbu5-o.png",
+    "url": "/sjb-canva/live/DAHZ-dbu5-o.png",
+    "size": 2090843,
+    "format": "png",
+    "title": "DAHZ-dbu5-o.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-eY_-Lg.png",
+    "url": "/sjb-canva/live/DAHZ-eY_-Lg.png",
+    "size": 1076992,
+    "format": "png",
+    "title": "DAHZ-eY_-Lg.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-eoZTJU.png",
+    "url": "/sjb-canva/live/DAHZ-eoZTJU.png",
+    "size": 636213,
+    "format": "png",
+    "title": "DAHZ-eoZTJU.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-et9N3M.png",
+    "url": "/sjb-canva/live/DAHZ-et9N3M.png",
+    "size": 1871137,
+    "format": "png",
+    "title": "DAHZ-et9N3M.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-f35Lqw.png",
+    "url": "/sjb-canva/live/DAHZ-f35Lqw.png",
+    "size": 268741,
+    "format": "png",
+    "title": "DAHZ-f35Lqw.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ-fzb_kE.png",
+    "url": "/sjb-canva/live/DAHZ-fzb_kE.png",
+    "size": 2327351,
+    "format": "png",
+    "title": "DAHZ-fzb_kE.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ9gXp6qo.png",
+    "url": "/sjb-canva/live/DAHZ9gXp6qo.png",
+    "size": 1424187,
+    "format": "png",
+    "title": "DAHZ9gXp6qo.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ9hR5aI4.png",
+    "url": "/sjb-canva/live/DAHZ9hR5aI4.png",
+    "size": 2840,
+    "format": "png",
+    "title": "DAHZ9hR5aI4.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ9kjer6Y.png",
+    "url": "/sjb-canva/live/DAHZ9kjer6Y.png",
+    "size": 1179440,
+    "format": "png",
+    "title": "DAHZ9kjer6Y.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ9lAkSN4.png",
+    "url": "/sjb-canva/live/DAHZ9lAkSN4.png",
+    "size": 1105,
+    "format": "png",
+    "title": "DAHZ9lAkSN4.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ9lBM3mI.png",
+    "url": "/sjb-canva/live/DAHZ9lBM3mI.png",
+    "size": 1288897,
+    "format": "png",
+    "title": "DAHZ9lBM3mI.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ9ll6m0A.png",
+    "url": "/sjb-canva/live/DAHZ9ll6m0A.png",
+    "size": 2319,
+    "format": "png",
+    "title": "DAHZ9ll6m0A.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ9lwpgeY.png",
+    "url": "/sjb-canva/live/DAHZ9lwpgeY.png",
+    "size": 1530233,
+    "format": "png",
+    "title": "DAHZ9lwpgeY.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ9m49-nA.png",
+    "url": "/sjb-canva/live/DAHZ9m49-nA.png",
+    "size": 1378236,
+    "format": "png",
+    "title": "DAHZ9m49-nA.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ9mUpIQY.png",
+    "url": "/sjb-canva/live/DAHZ9mUpIQY.png",
+    "size": 125794,
+    "format": "png",
+    "title": "DAHZ9mUpIQY.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ9nPhkZ0.png",
+    "url": "/sjb-canva/live/DAHZ9nPhkZ0.png",
+    "size": 1242371,
+    "format": "png",
+    "title": "DAHZ9nPhkZ0.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ9opoks4.png",
+    "url": "/sjb-canva/live/DAHZ9opoks4.png",
+    "size": 970723,
+    "format": "png",
+    "title": "DAHZ9opoks4.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ9pe47-Q.png",
+    "url": "/sjb-canva/live/DAHZ9pe47-Q.png",
+    "size": 1945401,
+    "format": "png",
+    "title": "DAHZ9pe47-Q.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ9qKVbrI.png",
+    "url": "/sjb-canva/live/DAHZ9qKVbrI.png",
+    "size": 759414,
+    "format": "png",
+    "title": "DAHZ9qKVbrI.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ9qo9-Do.png",
+    "url": "/sjb-canva/live/DAHZ9qo9-Do.png",
+    "size": 1059159,
+    "format": "png",
+    "title": "DAHZ9qo9-Do.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ9shQ9M8.png",
+    "url": "/sjb-canva/live/DAHZ9shQ9M8.png",
+    "size": 1147961,
+    "format": "png",
+    "title": "DAHZ9shQ9M8.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ9u2WHbw.png",
+    "url": "/sjb-canva/live/DAHZ9u2WHbw.png",
+    "size": 789700,
+    "format": "png",
+    "title": "DAHZ9u2WHbw.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ9uJCTzk.png",
+    "url": "/sjb-canva/live/DAHZ9uJCTzk.png",
+    "size": 1179380,
+    "format": "png",
+    "title": "DAHZ9uJCTzk.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ9vTP7Xw.png",
+    "url": "/sjb-canva/live/DAHZ9vTP7Xw.png",
+    "size": 1669094,
+    "format": "png",
+    "title": "DAHZ9vTP7Xw.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ9vWnYJ0.png",
+    "url": "/sjb-canva/live/DAHZ9vWnYJ0.png",
+    "size": 1759804,
+    "format": "png",
+    "title": "DAHZ9vWnYJ0.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_-3jx84.png",
+    "url": "/sjb-canva/live/DAHZ_-3jx84.png",
+    "size": 34733,
+    "format": "png",
+    "title": "DAHZ_-3jx84.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_-FCMOY.png",
+    "url": "/sjb-canva/live/DAHZ_-FCMOY.png",
+    "size": 140929,
+    "format": "png",
+    "title": "DAHZ_-FCMOY.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_-WE0Ks.png",
+    "url": "/sjb-canva/live/DAHZ_-WE0Ks.png",
+    "size": 108476,
+    "format": "png",
+    "title": "DAHZ_-WE0Ks.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_-ilISA.png",
+    "url": "/sjb-canva/live/DAHZ_-ilISA.png",
+    "size": 381654,
+    "format": "png",
+    "title": "DAHZ_-ilISA.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_04cqdw.png",
+    "url": "/sjb-canva/live/DAHZ_04cqdw.png",
+    "size": 6651,
+    "format": "png",
+    "title": "DAHZ_04cqdw.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_0AFKoY.png",
+    "url": "/sjb-canva/live/DAHZ_0AFKoY.png",
+    "size": 94094,
+    "format": "png",
+    "title": "DAHZ_0AFKoY.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_1sGTtc.png",
+    "url": "/sjb-canva/live/DAHZ_1sGTtc.png",
+    "size": 205312,
+    "format": "png",
+    "title": "DAHZ_1sGTtc.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_1uCIDA.png",
+    "url": "/sjb-canva/live/DAHZ_1uCIDA.png",
+    "size": 101309,
+    "format": "png",
+    "title": "DAHZ_1uCIDA.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_2ErbF4.png",
+    "url": "/sjb-canva/live/DAHZ_2ErbF4.png",
+    "size": 96391,
+    "format": "png",
+    "title": "DAHZ_2ErbF4.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_2cEveU.png",
+    "url": "/sjb-canva/live/DAHZ_2cEveU.png",
+    "size": 100853,
+    "format": "png",
+    "title": "DAHZ_2cEveU.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_2qnCUA.png",
+    "url": "/sjb-canva/live/DAHZ_2qnCUA.png",
+    "size": 106879,
+    "format": "png",
+    "title": "DAHZ_2qnCUA.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_3323U8.png",
+    "url": "/sjb-canva/live/DAHZ_3323U8.png",
+    "size": 337416,
+    "format": "png",
+    "title": "DAHZ_3323U8.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_3CtWgc.png",
+    "url": "/sjb-canva/live/DAHZ_3CtWgc.png",
+    "size": 292093,
+    "format": "png",
+    "title": "DAHZ_3CtWgc.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_3UVsfE.png",
+    "url": "/sjb-canva/live/DAHZ_3UVsfE.png",
+    "size": 5009,
+    "format": "png",
+    "title": "DAHZ_3UVsfE.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_4ROMz4.png",
+    "url": "/sjb-canva/live/DAHZ_4ROMz4.png",
+    "size": 111245,
+    "format": "png",
+    "title": "DAHZ_4ROMz4.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_58yIR0.png",
+    "url": "/sjb-canva/live/DAHZ_58yIR0.png",
+    "size": 120558,
+    "format": "png",
+    "title": "DAHZ_58yIR0.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_5iqOQQ.png",
+    "url": "/sjb-canva/live/DAHZ_5iqOQQ.png",
+    "size": 115912,
+    "format": "png",
+    "title": "DAHZ_5iqOQQ.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_6CZhII.png",
+    "url": "/sjb-canva/live/DAHZ_6CZhII.png",
+    "size": 80167,
+    "format": "png",
+    "title": "DAHZ_6CZhII.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_6Xt4NI.png",
+    "url": "/sjb-canva/live/DAHZ_6Xt4NI.png",
+    "size": 121395,
+    "format": "png",
+    "title": "DAHZ_6Xt4NI.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_6Yz6T4.png",
+    "url": "/sjb-canva/live/DAHZ_6Yz6T4.png",
+    "size": 104461,
+    "format": "png",
+    "title": "DAHZ_6Yz6T4.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_6mN8qc.png",
+    "url": "/sjb-canva/live/DAHZ_6mN8qc.png",
+    "size": 330298,
+    "format": "png",
+    "title": "DAHZ_6mN8qc.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_7vUlm8.png",
+    "url": "/sjb-canva/live/DAHZ_7vUlm8.png",
+    "size": 183076,
+    "format": "png",
+    "title": "DAHZ_7vUlm8.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_8ahOpw.png",
+    "url": "/sjb-canva/live/DAHZ_8ahOpw.png",
+    "size": 307558,
+    "format": "png",
+    "title": "DAHZ_8ahOpw.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_9X5ZRc.png",
+    "url": "/sjb-canva/live/DAHZ_9X5ZRc.png",
+    "size": 124308,
+    "format": "png",
+    "title": "DAHZ_9X5ZRc.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_Qd7NbQ.png",
+    "url": "/sjb-canva/live/DAHZ_Qd7NbQ.png",
+    "size": 129575,
+    "format": "png",
+    "title": "DAHZ_Qd7NbQ.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_RFCog4.png",
+    "url": "/sjb-canva/live/DAHZ_RFCog4.png",
+    "size": 116245,
+    "format": "png",
+    "title": "DAHZ_RFCog4.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_UGKVpo.png",
+    "url": "/sjb-canva/live/DAHZ_UGKVpo.png",
+    "size": 114872,
+    "format": "png",
+    "title": "DAHZ_UGKVpo.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_UK3UG4.png",
+    "url": "/sjb-canva/live/DAHZ_UK3UG4.png",
+    "size": 126407,
+    "format": "png",
+    "title": "DAHZ_UK3UG4.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_VTZflI.png",
+    "url": "/sjb-canva/live/DAHZ_VTZflI.png",
+    "size": 123840,
+    "format": "png",
+    "title": "DAHZ_VTZflI.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_W5bEMo.png",
+    "url": "/sjb-canva/live/DAHZ_W5bEMo.png",
+    "size": 122463,
+    "format": "png",
+    "title": "DAHZ_W5bEMo.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_X91LAc.png",
+    "url": "/sjb-canva/live/DAHZ_X91LAc.png",
+    "size": 119273,
+    "format": "png",
+    "title": "DAHZ_X91LAc.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_Y0_hsA.png",
+    "url": "/sjb-canva/live/DAHZ_Y0_hsA.png",
+    "size": 128638,
+    "format": "png",
+    "title": "DAHZ_Y0_hsA.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_ZZxQM0.png",
+    "url": "/sjb-canva/live/DAHZ_ZZxQM0.png",
+    "size": 104779,
+    "format": "png",
+    "title": "DAHZ_ZZxQM0.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_dN1SXw.png",
+    "url": "/sjb-canva/live/DAHZ_dN1SXw.png",
+    "size": 114751,
+    "format": "png",
+    "title": "DAHZ_dN1SXw.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_dXoWZg.png",
+    "url": "/sjb-canva/live/DAHZ_dXoWZg.png",
+    "size": 54214,
+    "format": "png",
+    "title": "DAHZ_dXoWZg.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_nzeP1c.png",
+    "url": "/sjb-canva/live/DAHZ_nzeP1c.png",
+    "size": 114110,
+    "format": "png",
+    "title": "DAHZ_nzeP1c.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_qvzQss.png",
+    "url": "/sjb-canva/live/DAHZ_qvzQss.png",
+    "size": 103306,
+    "format": "png",
+    "title": "DAHZ_qvzQss.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_tVchSs.png",
+    "url": "/sjb-canva/live/DAHZ_tVchSs.png",
+    "size": 93850,
+    "format": "png",
+    "title": "DAHZ_tVchSs.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_wX5zgw.png",
+    "url": "/sjb-canva/live/DAHZ_wX5zgw.png",
+    "size": 99318,
+    "format": "png",
+    "title": "DAHZ_wX5zgw.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_xOYL64.png",
+    "url": "/sjb-canva/live/DAHZ_xOYL64.png",
+    "size": 4170,
+    "format": "png",
+    "title": "DAHZ_xOYL64.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_yMBsj4.png",
+    "url": "/sjb-canva/live/DAHZ_yMBsj4.png",
+    "size": 31484,
+    "format": "png",
+    "title": "DAHZ_yMBsj4.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_yvIMyM.png",
+    "url": "/sjb-canva/live/DAHZ_yvIMyM.png",
+    "size": 91614,
+    "format": "png",
+    "title": "DAHZ_yvIMyM.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_z0SF3Q.png",
+    "url": "/sjb-canva/live/DAHZ_z0SF3Q.png",
+    "size": 27838,
+    "format": "png",
+    "title": "DAHZ_z0SF3Q.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHZ_zHmBok.png",
+    "url": "/sjb-canva/live/DAHZ_zHmBok.png",
+    "size": 111028,
+    "format": "png",
+    "title": "DAHZ_zHmBok.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaAQYgjEI.png",
+    "url": "/sjb-canva/live/DAHaAQYgjEI.png",
+    "size": 1491727,
+    "format": "png",
+    "title": "DAHaAQYgjEI.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaAQxhkMM.png",
+    "url": "/sjb-canva/live/DAHaAQxhkMM.png",
+    "size": 99912,
+    "format": "png",
+    "title": "DAHaAQxhkMM.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaAROqkFQ.png",
+    "url": "/sjb-canva/live/DAHaAROqkFQ.png",
+    "size": 97745,
+    "format": "png",
+    "title": "DAHaAROqkFQ.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaASP78J0.png",
+    "url": "/sjb-canva/live/DAHaASP78J0.png",
+    "size": 1780994,
+    "format": "png",
+    "title": "DAHaASP78J0.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaATlAbzw.png",
+    "url": "/sjb-canva/live/DAHaATlAbzw.png",
+    "size": 1812509,
+    "format": "png",
+    "title": "DAHaATlAbzw.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaATo5ENI.png",
+    "url": "/sjb-canva/live/DAHaATo5ENI.png",
+    "size": 1496667,
+    "format": "png",
+    "title": "DAHaATo5ENI.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaATr2HHM.png",
+    "url": "/sjb-canva/live/DAHaATr2HHM.png",
+    "size": 1753408,
+    "format": "png",
+    "title": "DAHaATr2HHM.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaAUUnSJA.png",
+    "url": "/sjb-canva/live/DAHaAUUnSJA.png",
+    "size": 1804066,
+    "format": "png",
+    "title": "DAHaAUUnSJA.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaAXCumVs.png",
+    "url": "/sjb-canva/live/DAHaAXCumVs.png",
+    "size": 1483532,
+    "format": "png",
+    "title": "DAHaAXCumVs.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaAY5jVEU.png",
+    "url": "/sjb-canva/live/DAHaAY5jVEU.png",
+    "size": 97339,
+    "format": "png",
+    "title": "DAHaAY5jVEU.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaAY_hXTo.png",
+    "url": "/sjb-canva/live/DAHaAY_hXTo.png",
+    "size": 1791175,
+    "format": "png",
+    "title": "DAHaAY_hXTo.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaAYvBML0.png",
+    "url": "/sjb-canva/live/DAHaAYvBML0.png",
+    "size": 1112086,
+    "format": "png",
+    "title": "DAHaAYvBML0.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaAaAvl6o.png",
+    "url": "/sjb-canva/live/DAHaAaAvl6o.png",
+    "size": 1074060,
+    "format": "png",
+    "title": "DAHaAaAvl6o.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaAaccCco.png",
+    "url": "/sjb-canva/live/DAHaAaccCco.png",
+    "size": 128136,
+    "format": "png",
+    "title": "DAHaAaccCco.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaAadGlXs.png",
+    "url": "/sjb-canva/live/DAHaAadGlXs.png",
+    "size": 1084340,
+    "format": "png",
+    "title": "DAHaAadGlXs.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaAbJSjIo.png",
+    "url": "/sjb-canva/live/DAHaAbJSjIo.png",
+    "size": 128283,
+    "format": "png",
+    "title": "DAHaAbJSjIo.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaAbgHrjE.png",
+    "url": "/sjb-canva/live/DAHaAbgHrjE.png",
+    "size": 1074653,
+    "format": "png",
+    "title": "DAHaAbgHrjE.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaAbm6dlE.png",
+    "url": "/sjb-canva/live/DAHaAbm6dlE.png",
+    "size": 1486922,
+    "format": "png",
+    "title": "DAHaAbm6dlE.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaAc4VgKY.png",
+    "url": "/sjb-canva/live/DAHaAc4VgKY.png",
+    "size": 96479,
+    "format": "png",
+    "title": "DAHaAc4VgKY.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaAcCOWrY.png",
+    "url": "/sjb-canva/live/DAHaAcCOWrY.png",
+    "size": 1081655,
+    "format": "png",
+    "title": "DAHaAcCOWrY.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaAcQDuto.png",
+    "url": "/sjb-canva/live/DAHaAcQDuto.png",
+    "size": 97189,
+    "format": "png",
+    "title": "DAHaAcQDuto.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaAcSZssU.png",
+    "url": "/sjb-canva/live/DAHaAcSZssU.png",
+    "size": 130586,
+    "format": "png",
+    "title": "DAHaAcSZssU.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaAd7xMwY.png",
+    "url": "/sjb-canva/live/DAHaAd7xMwY.png",
+    "size": 1086756,
+    "format": "png",
+    "title": "DAHaAd7xMwY.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaAe7f-dw.png",
+    "url": "/sjb-canva/live/DAHaAe7f-dw.png",
+    "size": 129379,
+    "format": "png",
+    "title": "DAHaAe7f-dw.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaAeOCr8A.png",
+    "url": "/sjb-canva/live/DAHaAeOCr8A.png",
+    "size": 96408,
+    "format": "png",
+    "title": "DAHaAeOCr8A.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaAe_aPQA.png",
+    "url": "/sjb-canva/live/DAHaAe_aPQA.png",
+    "size": 124795,
+    "format": "png",
+    "title": "DAHaAe_aPQA.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaAfCgcSQ.png",
+    "url": "/sjb-canva/live/DAHaAfCgcSQ.png",
+    "size": 1494237,
+    "format": "png",
+    "title": "DAHaAfCgcSQ.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaAfb57UU.png",
+    "url": "/sjb-canva/live/DAHaAfb57UU.png",
+    "size": 1817484,
+    "format": "png",
+    "title": "DAHaAfb57UU.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaAfcGqx8.png",
+    "url": "/sjb-canva/live/DAHaAfcGqx8.png",
+    "size": 1494451,
+    "format": "png",
+    "title": "DAHaAfcGqx8.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaAfijFUE.png",
+    "url": "/sjb-canva/live/DAHaAfijFUE.png",
+    "size": 128877,
+    "format": "png",
+    "title": "DAHaAfijFUE.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaD3KaDEU.png",
+    "url": "/sjb-canva/live/DAHaD3KaDEU.png",
+    "size": 386742,
+    "format": "png",
+    "title": "DAHaD3KaDEU.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaDp-Fwv0.png",
+    "url": "/sjb-canva/live/DAHaDp-Fwv0.png",
+    "size": 154901,
+    "format": "png",
+    "title": "DAHaDp-Fwv0.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaEObQVkg.png",
+    "url": "/sjb-canva/live/DAHaEObQVkg.png",
+    "size": 680409,
+    "format": "png",
+    "title": "DAHaEObQVkg.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaEYiz_60.png",
+    "url": "/sjb-canva/live/DAHaEYiz_60.png",
+    "size": 157434,
+    "format": "png",
+    "title": "DAHaEYiz_60.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaEa7pev4.png",
+    "url": "/sjb-canva/live/DAHaEa7pev4.png",
+    "size": 259700,
+    "format": "png",
+    "title": "DAHaEa7pev4.png"
+  },
+  {
+    "path": "public/sjb-canva/live/DAHaEdR5C0I.png",
+    "url": "/sjb-canva/live/DAHaEdR5C0I.png",
+    "size": 258916,
+    "format": "png",
+    "title": "DAHaEdR5C0I.png"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/1728x512-cyan-en-day.jpg",
+    "url": "/sjb-billboards/scenes/1728x512-cyan-en-day.jpg",
+    "size": 364958,
+    "format": "jpg",
+    "title": "1728x512-cyan-en-day.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/1728x512-cyan-en-dusk.jpg",
+    "url": "/sjb-billboards/scenes/1728x512-cyan-en-dusk.jpg",
+    "size": 292105,
+    "format": "jpg",
+    "title": "1728x512-cyan-en-dusk.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/1728x512-cyan-es-day.jpg",
+    "url": "/sjb-billboards/scenes/1728x512-cyan-es-day.jpg",
+    "size": 365430,
+    "format": "jpg",
+    "title": "1728x512-cyan-es-day.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/1728x512-cyan-es-dusk.jpg",
+    "url": "/sjb-billboards/scenes/1728x512-cyan-es-dusk.jpg",
+    "size": 293113,
+    "format": "jpg",
+    "title": "1728x512-cyan-es-dusk.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/1728x512-gold-en-day.jpg",
+    "url": "/sjb-billboards/scenes/1728x512-gold-en-day.jpg",
+    "size": 357678,
+    "format": "jpg",
+    "title": "1728x512-gold-en-day.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/1728x512-gold-en-dusk.jpg",
+    "url": "/sjb-billboards/scenes/1728x512-gold-en-dusk.jpg",
+    "size": 280998,
+    "format": "jpg",
+    "title": "1728x512-gold-en-dusk.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/1728x512-gold-es-day.jpg",
+    "url": "/sjb-billboards/scenes/1728x512-gold-es-day.jpg",
+    "size": 357776,
+    "format": "jpg",
+    "title": "1728x512-gold-es-day.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/1728x512-gold-es-dusk.jpg",
+    "url": "/sjb-billboards/scenes/1728x512-gold-es-dusk.jpg",
+    "size": 281402,
+    "format": "jpg",
+    "title": "1728x512-gold-es-dusk.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/1728x512-navy-en-day.jpg",
+    "url": "/sjb-billboards/scenes/1728x512-navy-en-day.jpg",
+    "size": 362609,
+    "format": "jpg",
+    "title": "1728x512-navy-en-day.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/1728x512-navy-en-dusk.jpg",
+    "url": "/sjb-billboards/scenes/1728x512-navy-en-dusk.jpg",
+    "size": 290465,
+    "format": "jpg",
+    "title": "1728x512-navy-en-dusk.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/1728x512-navy-es-day.jpg",
+    "url": "/sjb-billboards/scenes/1728x512-navy-es-day.jpg",
+    "size": 364233,
+    "format": "jpg",
+    "title": "1728x512-navy-es-day.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/1728x512-navy-es-dusk.jpg",
+    "url": "/sjb-billboards/scenes/1728x512-navy-es-dusk.jpg",
+    "size": 292667,
+    "format": "jpg",
+    "title": "1728x512-navy-es-dusk.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/840x400-cyan-en-day.jpg",
+    "url": "/sjb-billboards/scenes/840x400-cyan-en-day.jpg",
+    "size": 271501,
+    "format": "jpg",
+    "title": "840x400-cyan-en-day.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/840x400-cyan-en-dusk.jpg",
+    "url": "/sjb-billboards/scenes/840x400-cyan-en-dusk.jpg",
+    "size": 237059,
+    "format": "jpg",
+    "title": "840x400-cyan-en-dusk.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/840x400-cyan-es-day.jpg",
+    "url": "/sjb-billboards/scenes/840x400-cyan-es-day.jpg",
+    "size": 272370,
+    "format": "jpg",
+    "title": "840x400-cyan-es-day.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/840x400-cyan-es-dusk.jpg",
+    "url": "/sjb-billboards/scenes/840x400-cyan-es-dusk.jpg",
+    "size": 237641,
+    "format": "jpg",
+    "title": "840x400-cyan-es-dusk.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/840x400-gold-en-day.jpg",
+    "url": "/sjb-billboards/scenes/840x400-gold-en-day.jpg",
+    "size": 270872,
+    "format": "jpg",
+    "title": "840x400-gold-en-day.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/840x400-gold-en-dusk.jpg",
+    "url": "/sjb-billboards/scenes/840x400-gold-en-dusk.jpg",
+    "size": 235647,
+    "format": "jpg",
+    "title": "840x400-gold-en-dusk.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/840x400-gold-es-day.jpg",
+    "url": "/sjb-billboards/scenes/840x400-gold-es-day.jpg",
+    "size": 271879,
+    "format": "jpg",
+    "title": "840x400-gold-es-day.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/840x400-gold-es-dusk.jpg",
+    "url": "/sjb-billboards/scenes/840x400-gold-es-dusk.jpg",
+    "size": 236397,
+    "format": "jpg",
+    "title": "840x400-gold-es-dusk.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/840x400-navy-en-day.jpg",
+    "url": "/sjb-billboards/scenes/840x400-navy-en-day.jpg",
+    "size": 268438,
+    "format": "jpg",
+    "title": "840x400-navy-en-day.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/840x400-navy-en-dusk.jpg",
+    "url": "/sjb-billboards/scenes/840x400-navy-en-dusk.jpg",
+    "size": 235314,
+    "format": "jpg",
+    "title": "840x400-navy-en-dusk.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/840x400-navy-es-day.jpg",
+    "url": "/sjb-billboards/scenes/840x400-navy-es-day.jpg",
+    "size": 269926,
+    "format": "jpg",
+    "title": "840x400-navy-es-day.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/840x400-navy-es-dusk.jpg",
+    "url": "/sjb-billboards/scenes/840x400-navy-es-dusk.jpg",
+    "size": 236477,
+    "format": "jpg",
+    "title": "840x400-navy-es-dusk.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/DAHaD3KaDEU-day.jpg",
+    "url": "/sjb-billboards/scenes/DAHaD3KaDEU-day.jpg",
+    "size": 270116,
+    "format": "jpg",
+    "title": "DAHaD3KaDEU-day.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/DAHaD3KaDEU-dusk.jpg",
+    "url": "/sjb-billboards/scenes/DAHaD3KaDEU-dusk.jpg",
+    "size": 234809,
+    "format": "jpg",
+    "title": "DAHaD3KaDEU-dusk.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/DAHaEObQVkg-day.jpg",
+    "url": "/sjb-billboards/scenes/DAHaEObQVkg-day.jpg",
+    "size": 361828,
+    "format": "jpg",
+    "title": "DAHaEObQVkg-day.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/DAHaEObQVkg-dusk.jpg",
+    "url": "/sjb-billboards/scenes/DAHaEObQVkg-dusk.jpg",
+    "size": 287511,
+    "format": "jpg",
+    "title": "DAHaEObQVkg-dusk.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/team-DAHaD3Csysc-day.jpg",
+    "url": "/sjb-billboards/scenes/team-DAHaD3Csysc-day.jpg",
+    "size": 358393,
+    "format": "jpg",
+    "title": "team-DAHaD3Csysc-day.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/team-DAHaD3Csysc-dusk.jpg",
+    "url": "/sjb-billboards/scenes/team-DAHaD3Csysc-dusk.jpg",
+    "size": 284054,
+    "format": "jpg",
+    "title": "team-DAHaD3Csysc-dusk.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/team-DAHaD3KaDEU-day.jpg",
+    "url": "/sjb-billboards/scenes/team-DAHaD3KaDEU-day.jpg",
+    "size": 270116,
+    "format": "jpg",
+    "title": "team-DAHaD3KaDEU-day.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/team-DAHaD3KaDEU-dusk.jpg",
+    "url": "/sjb-billboards/scenes/team-DAHaD3KaDEU-dusk.jpg",
+    "size": 234809,
+    "format": "jpg",
+    "title": "team-DAHaD3KaDEU-dusk.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/team-DAHaD4uCFFg-day.jpg",
+    "url": "/sjb-billboards/scenes/team-DAHaD4uCFFg-day.jpg",
+    "size": 274805,
+    "format": "jpg",
+    "title": "team-DAHaD4uCFFg-day.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/team-DAHaD4uCFFg-dusk.jpg",
+    "url": "/sjb-billboards/scenes/team-DAHaD4uCFFg-dusk.jpg",
+    "size": 238726,
+    "format": "jpg",
+    "title": "team-DAHaD4uCFFg-dusk.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/team-DAHaDpOPHhU-day.jpg",
+    "url": "/sjb-billboards/scenes/team-DAHaDpOPHhU-day.jpg",
+    "size": 267550,
+    "format": "jpg",
+    "title": "team-DAHaDpOPHhU-day.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/team-DAHaDpOPHhU-dusk.jpg",
+    "url": "/sjb-billboards/scenes/team-DAHaDpOPHhU-dusk.jpg",
+    "size": 234666,
+    "format": "jpg",
+    "title": "team-DAHaDpOPHhU-dusk.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/team-DAHaDy67sTs-day.jpg",
+    "url": "/sjb-billboards/scenes/team-DAHaDy67sTs-day.jpg",
+    "size": 264479,
+    "format": "jpg",
+    "title": "team-DAHaDy67sTs-day.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/team-DAHaDy67sTs-dusk.jpg",
+    "url": "/sjb-billboards/scenes/team-DAHaDy67sTs-dusk.jpg",
+    "size": 232666,
+    "format": "jpg",
+    "title": "team-DAHaDy67sTs-dusk.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/team-DAHaDyiqbIE-day.jpg",
+    "url": "/sjb-billboards/scenes/team-DAHaDyiqbIE-day.jpg",
+    "size": 357115,
+    "format": "jpg",
+    "title": "team-DAHaDyiqbIE-day.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/team-DAHaDyiqbIE-dusk.jpg",
+    "url": "/sjb-billboards/scenes/team-DAHaDyiqbIE-dusk.jpg",
+    "size": 282188,
+    "format": "jpg",
+    "title": "team-DAHaDyiqbIE-dusk.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/team-DAHaECnriyo-day.jpg",
+    "url": "/sjb-billboards/scenes/team-DAHaECnriyo-day.jpg",
+    "size": 369422,
+    "format": "jpg",
+    "title": "team-DAHaECnriyo-day.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/team-DAHaECnriyo-dusk.jpg",
+    "url": "/sjb-billboards/scenes/team-DAHaECnriyo-dusk.jpg",
+    "size": 299702,
+    "format": "jpg",
+    "title": "team-DAHaECnriyo-dusk.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/team-DAHaEObQVkg-day.jpg",
+    "url": "/sjb-billboards/scenes/team-DAHaEObQVkg-day.jpg",
+    "size": 361793,
+    "format": "jpg",
+    "title": "team-DAHaEObQVkg-day.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/team-DAHaEObQVkg-dusk.jpg",
+    "url": "/sjb-billboards/scenes/team-DAHaEObQVkg-dusk.jpg",
+    "size": 287611,
+    "format": "jpg",
+    "title": "team-DAHaEObQVkg-dusk.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/vector/DAHaD3Csysc.png",
+    "url": "/sjb-billboards/vector/DAHaD3Csysc.png",
+    "size": 213663,
+    "format": "png",
+    "title": "DAHaD3Csysc.png"
+  },
+  {
+    "path": "public/sjb-billboards/vector/DAHaD3KaDEU.png",
+    "url": "/sjb-billboards/vector/DAHaD3KaDEU.png",
+    "size": 386742,
+    "format": "png",
+    "title": "DAHaD3KaDEU.png"
+  },
+  {
+    "path": "public/sjb-billboards/vector/DAHaD4uCFFg.png",
+    "url": "/sjb-billboards/vector/DAHaD4uCFFg.png",
+    "size": 436742,
+    "format": "png",
+    "title": "DAHaD4uCFFg.png"
+  },
+  {
+    "path": "public/sjb-billboards/vector/DAHaDpOPHhU.png",
+    "url": "/sjb-billboards/vector/DAHaDpOPHhU.png",
+    "size": 137610,
+    "format": "png",
+    "title": "DAHaDpOPHhU.png"
+  },
+  {
+    "path": "public/sjb-billboards/vector/DAHaDy67sTs.png",
+    "url": "/sjb-billboards/vector/DAHaDy67sTs.png",
+    "size": 131819,
+    "format": "png",
+    "title": "DAHaDy67sTs.png"
+  },
+  {
+    "path": "public/sjb-billboards/vector/DAHaDyiqbIE.png",
+    "url": "/sjb-billboards/vector/DAHaDyiqbIE.png",
+    "size": 211140,
+    "format": "png",
+    "title": "DAHaDyiqbIE.png"
+  },
+  {
+    "path": "public/sjb-billboards/vector/DAHaECnriyo.png",
+    "url": "/sjb-billboards/vector/DAHaECnriyo.png",
+    "size": 808073,
+    "format": "png",
+    "title": "DAHaECnriyo.png"
+  },
+  {
+    "path": "public/sjb-billboards/vector/DAHaEObQVkg.png",
+    "url": "/sjb-billboards/vector/DAHaEObQVkg.png",
+    "size": 680409,
+    "format": "png",
+    "title": "DAHaEObQVkg.png"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/blank/m.jpg",
+    "url": "/sjb-billboards/scenes/blank/m.jpg",
+    "size": 309348,
+    "format": "jpg",
+    "title": "m.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/blank/scene-1728-day.jpg",
+    "url": "/sjb-billboards/scenes/blank/scene-1728-day.jpg",
+    "size": 266040,
+    "format": "jpg",
+    "title": "scene-1728-day.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/blank/scene-1728-dusk.jpg",
+    "url": "/sjb-billboards/scenes/blank/scene-1728-dusk.jpg",
+    "size": 196192,
+    "format": "jpg",
+    "title": "scene-1728-dusk.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/blank/scene-840-day.jpg",
+    "url": "/sjb-billboards/scenes/blank/scene-840-day.jpg",
+    "size": 194396,
+    "format": "jpg",
+    "title": "scene-840-day.jpg"
+  },
+  {
+    "path": "public/sjb-billboards/scenes/blank/scene-840-dusk.jpg",
+    "url": "/sjb-billboards/scenes/blank/scene-840-dusk.jpg",
+    "size": 172815,
+    "format": "jpg",
+    "title": "scene-840-dusk.jpg"
+  },
+  {
+    "path": "public/downloads/brand-kits/san-juan-bowl-brand-kit-v1.0.pdf",
+    "url": "/downloads/brand-kits/san-juan-bowl-brand-kit-v1.0.pdf",
+    "size": 3240565,
+    "format": "pdf",
+    "title": "san-juan-bowl-brand-kit-v1.0.pdf"
+  },
+  {
+    "path": "public/downloads/legal-next-signage/divsign-sjb-first-flyer-native.pdf",
+    "url": "/downloads/legal-next-signage/divsign-sjb-first-flyer-native.pdf",
+    "size": 1041749,
+    "format": "pdf",
+    "title": "divsign-sjb-first-flyer-native.pdf"
+  },
+  {
+    "path": "public/downloads/legal-next-signage/divsign-sjb-first-flyer-native.svg",
+    "url": "/downloads/legal-next-signage/divsign-sjb-first-flyer-native.svg",
+    "size": 1303925,
+    "format": "svg",
+    "title": "divsign-sjb-first-flyer-native.svg"
+  },
+  {
+    "path": "public/downloads/sjb-flyer/bg-abs-arc.jpg",
+    "url": "/downloads/sjb-flyer/bg-abs-arc.jpg",
+    "size": 490608,
+    "format": "jpg",
+    "title": "bg-abs-arc.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-flyer/bg-abs-cutout.jpg",
+    "url": "/downloads/sjb-flyer/bg-abs-cutout.jpg",
+    "size": 323508,
+    "format": "jpg",
+    "title": "bg-abs-cutout.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-flyer/bg-abs-fluid.jpg",
+    "url": "/downloads/sjb-flyer/bg-abs-fluid.jpg",
+    "size": 446300,
+    "format": "jpg",
+    "title": "bg-abs-fluid.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-flyer/bg-abs-speed.jpg",
+    "url": "/downloads/sjb-flyer/bg-abs-speed.jpg",
+    "size": 240709,
+    "format": "jpg",
+    "title": "bg-abs-speed.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-flyer/bg-artdeco.jpg",
+    "url": "/downloads/sjb-flyer/bg-artdeco.jpg",
+    "size": 403548,
+    "format": "jpg",
+    "title": "bg-artdeco.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-flyer/bg-collage-catch.jpg",
+    "url": "/downloads/sjb-flyer/bg-collage-catch.jpg",
+    "size": 573482,
+    "format": "jpg",
+    "title": "bg-collage-catch.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-flyer/bg-collage-gameday.jpg",
+    "url": "/downloads/sjb-flyer/bg-collage-gameday.jpg",
+    "size": 547369,
+    "format": "jpg",
+    "title": "bg-collage-gameday.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-flyer/bg-collage-kick.jpg",
+    "url": "/downloads/sjb-flyer/bg-collage-kick.jpg",
+    "size": 445452,
+    "format": "jpg",
+    "title": "bg-collage-kick.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-flyer/bg-collage-line.jpg",
+    "url": "/downloads/sjb-flyer/bg-collage-line.jpg",
+    "size": 552292,
+    "format": "jpg",
+    "title": "bg-collage-line.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-flyer/bg-collage-oldsj.jpg",
+    "url": "/downloads/sjb-flyer/bg-collage-oldsj.jpg",
+    "size": 494225,
+    "format": "jpg",
+    "title": "bg-collage-oldsj.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-flyer/bg-collage-qb.jpg",
+    "url": "/downloads/sjb-flyer/bg-collage-qb.jpg",
+    "size": 544040,
+    "format": "jpg",
+    "title": "bg-collage-qb.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-flyer/bg-collage-spirit.jpg",
+    "url": "/downloads/sjb-flyer/bg-collage-spirit.jpg",
+    "size": 526623,
+    "format": "jpg",
+    "title": "bg-collage-spirit.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-flyer/bg-collage-trophy.jpg",
+    "url": "/downloads/sjb-flyer/bg-collage-trophy.jpg",
+    "size": 509503,
+    "format": "jpg",
+    "title": "bg-collage-trophy.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-flyer/bg-collage.jpg",
+    "url": "/downloads/sjb-flyer/bg-collage.jpg",
+    "size": 754903,
+    "format": "jpg",
+    "title": "bg-collage.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-flyer/bg-el-morro.jpg",
+    "url": "/downloads/sjb-flyer/bg-el-morro.jpg",
+    "size": 365776,
+    "format": "jpg",
+    "title": "bg-el-morro.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-flyer/bg-gouache.jpg",
+    "url": "/downloads/sjb-flyer/bg-gouache.jpg",
+    "size": 630709,
+    "format": "jpg",
+    "title": "bg-gouache.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-flyer/bg-kickoff.jpg",
+    "url": "/downloads/sjb-flyer/bg-kickoff.jpg",
+    "size": 391759,
+    "format": "jpg",
+    "title": "bg-kickoff.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-flyer/bg-light-beach.jpg",
+    "url": "/downloads/sjb-flyer/bg-light-beach.jpg",
+    "size": 255329,
+    "format": "jpg",
+    "title": "bg-light-beach.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-flyer/bg-light-memphis.jpg",
+    "url": "/downloads/sjb-flyer/bg-light-memphis.jpg",
+    "size": 116179,
+    "format": "jpg",
+    "title": "bg-light-memphis.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-flyer/bg-light-swiss.jpg",
+    "url": "/downloads/sjb-flyer/bg-light-swiss.jpg",
+    "size": 114592,
+    "format": "jpg",
+    "title": "bg-light-swiss.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-flyer/bg-light-turf.jpg",
+    "url": "/downloads/sjb-flyer/bg-light-turf.jpg",
+    "size": 792829,
+    "format": "jpg",
+    "title": "bg-light-turf.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-flyer/bg-mural.jpg",
+    "url": "/downloads/sjb-flyer/bg-mural.jpg",
+    "size": 635027,
+    "format": "jpg",
+    "title": "bg-mural.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-flyer/bg-neon.jpg",
+    "url": "/downloads/sjb-flyer/bg-neon.jpg",
+    "size": 560130,
+    "format": "jpg",
+    "title": "bg-neon.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-flyer/bg-popart.jpg",
+    "url": "/downloads/sjb-flyer/bg-popart.jpg",
+    "size": 714392,
+    "format": "jpg",
+    "title": "bg-popart.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-flyer/bg-retro.jpg",
+    "url": "/downloads/sjb-flyer/bg-retro.jpg",
+    "size": 504693,
+    "format": "jpg",
+    "title": "bg-retro.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-flyer/bg-stadium-night.jpg",
+    "url": "/downloads/sjb-flyer/bg-stadium-night.jpg",
+    "size": 454686,
+    "format": "jpg",
+    "title": "bg-stadium-night.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-gift-certificate/SJB-Gift-Certificate-EN-25-Layered.svg",
+    "url": "/downloads/sjb-gift-certificate/SJB-Gift-Certificate-EN-25-Layered.svg",
+    "size": 2216511,
+    "format": "svg",
+    "title": "SJB-Gift-Certificate-EN-25-Layered.svg"
+  },
+  {
+    "path": "public/downloads/sjb-gift-certificate/SJB-Gift-Certificate-EN-25-Preview.png",
+    "url": "/downloads/sjb-gift-certificate/SJB-Gift-Certificate-EN-25-Preview.png",
+    "size": 610052,
+    "format": "png",
+    "title": "SJB-Gift-Certificate-EN-25-Preview.png"
+  },
+  {
+    "path": "public/downloads/sjb-gift-certificate/SJB-Gift-Certificate-EN-50-Layered.svg",
+    "url": "/downloads/sjb-gift-certificate/SJB-Gift-Certificate-EN-50-Layered.svg",
+    "size": 2216511,
+    "format": "svg",
+    "title": "SJB-Gift-Certificate-EN-50-Layered.svg"
+  },
+  {
+    "path": "public/downloads/sjb-gift-certificate/SJB-Gift-Certificate-EN-50-Preview.png",
+    "url": "/downloads/sjb-gift-certificate/SJB-Gift-Certificate-EN-50-Preview.png",
+    "size": 607731,
+    "format": "png",
+    "title": "SJB-Gift-Certificate-EN-50-Preview.png"
+  },
+  {
+    "path": "public/downloads/sjb-gift-certificate/SJB-Gift-Certificate-EN-Layered.svg",
+    "url": "/downloads/sjb-gift-certificate/SJB-Gift-Certificate-EN-Layered.svg",
+    "size": 2216060,
+    "format": "svg",
+    "title": "SJB-Gift-Certificate-EN-Layered.svg"
+  },
+  {
+    "path": "public/downloads/sjb-gift-certificate/SJB-Gift-Certificate-EN-Preview.png",
+    "url": "/downloads/sjb-gift-certificate/SJB-Gift-Certificate-EN-Preview.png",
+    "size": 600007,
+    "format": "png",
+    "title": "SJB-Gift-Certificate-EN-Preview.png"
+  },
+  {
+    "path": "public/downloads/sjb-gift-certificate/SJB-Gift-Certificate-ES-25-Layered.svg",
+    "url": "/downloads/sjb-gift-certificate/SJB-Gift-Certificate-ES-25-Layered.svg",
+    "size": 2212704,
+    "format": "svg",
+    "title": "SJB-Gift-Certificate-ES-25-Layered.svg"
+  },
+  {
+    "path": "public/downloads/sjb-gift-certificate/SJB-Gift-Certificate-ES-25-Preview.png",
+    "url": "/downloads/sjb-gift-certificate/SJB-Gift-Certificate-ES-25-Preview.png",
+    "size": 607980,
+    "format": "png",
+    "title": "SJB-Gift-Certificate-ES-25-Preview.png"
+  },
+  {
+    "path": "public/downloads/sjb-gift-certificate/SJB-Gift-Certificate-ES-50-Layered.svg",
+    "url": "/downloads/sjb-gift-certificate/SJB-Gift-Certificate-ES-50-Layered.svg",
+    "size": 2212704,
+    "format": "svg",
+    "title": "SJB-Gift-Certificate-ES-50-Layered.svg"
+  },
+  {
+    "path": "public/downloads/sjb-gift-certificate/SJB-Gift-Certificate-ES-50-Preview.png",
+    "url": "/downloads/sjb-gift-certificate/SJB-Gift-Certificate-ES-50-Preview.png",
+    "size": 606296,
+    "format": "png",
+    "title": "SJB-Gift-Certificate-ES-50-Preview.png"
+  },
+  {
+    "path": "public/downloads/sjb-gift-certificate/SJB-Gift-Certificate-ES-Layered.svg",
+    "url": "/downloads/sjb-gift-certificate/SJB-Gift-Certificate-ES-Layered.svg",
+    "size": 2212225,
+    "format": "svg",
+    "title": "SJB-Gift-Certificate-ES-Layered.svg"
+  },
+  {
+    "path": "public/downloads/sjb-gift-certificate/SJB-Gift-Certificate-ES-Preview.png",
+    "url": "/downloads/sjb-gift-certificate/SJB-Gift-Certificate-ES-Preview.png",
+    "size": 599252,
+    "format": "png",
+    "title": "SJB-Gift-Certificate-ES-Preview.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/sjb-lettering-exact-1200.png",
+    "url": "/downloads/sjb-lettering/sjb-lettering-exact-1200.png",
+    "size": 17634,
+    "format": "png",
+    "title": "sjb-lettering-exact-1200.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/sjb-lettering-exact-2400.png",
+    "url": "/downloads/sjb-lettering/sjb-lettering-exact-2400.png",
+    "size": 33355,
+    "format": "png",
+    "title": "sjb-lettering-exact-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/sjb-lettering-exact-4800.png",
+    "url": "/downloads/sjb-lettering/sjb-lettering-exact-4800.png",
+    "size": 72871,
+    "format": "png",
+    "title": "sjb-lettering-exact-4800.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/sjb-lettering-exact-navy-1200.png",
+    "url": "/downloads/sjb-lettering/sjb-lettering-exact-navy-1200.png",
+    "size": 17893,
+    "format": "png",
+    "title": "sjb-lettering-exact-navy-1200.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/sjb-lettering-exact-navy-2400.png",
+    "url": "/downloads/sjb-lettering/sjb-lettering-exact-navy-2400.png",
+    "size": 33922,
+    "format": "png",
+    "title": "sjb-lettering-exact-navy-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/sjb-lettering-exact-navy-4800.png",
+    "url": "/downloads/sjb-lettering/sjb-lettering-exact-navy-4800.png",
+    "size": 73542,
+    "format": "png",
+    "title": "sjb-lettering-exact-navy-4800.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/sjb-lettering-exact-navy-white-1200.png",
+    "url": "/downloads/sjb-lettering/sjb-lettering-exact-navy-white-1200.png",
+    "size": 17745,
+    "format": "png",
+    "title": "sjb-lettering-exact-navy-white-1200.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/sjb-lettering-exact-navy-white-2400.png",
+    "url": "/downloads/sjb-lettering/sjb-lettering-exact-navy-white-2400.png",
+    "size": 33902,
+    "format": "png",
+    "title": "sjb-lettering-exact-navy-white-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/sjb-lettering-exact-navy-white-4800.png",
+    "url": "/downloads/sjb-lettering/sjb-lettering-exact-navy-white-4800.png",
+    "size": 74033,
+    "format": "png",
+    "title": "sjb-lettering-exact-navy-white-4800.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/sjb-lettering-exact-navy-white.svg",
+    "url": "/downloads/sjb-lettering/sjb-lettering-exact-navy-white.svg",
+    "size": 10116,
+    "format": "svg",
+    "title": "sjb-lettering-exact-navy-white.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/sjb-lettering-exact-navy.svg",
+    "url": "/downloads/sjb-lettering/sjb-lettering-exact-navy.svg",
+    "size": 10116,
+    "format": "svg",
+    "title": "sjb-lettering-exact-navy.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/sjb-lettering-exact.svg",
+    "url": "/downloads/sjb-lettering/sjb-lettering-exact.svg",
+    "size": 10116,
+    "format": "svg",
+    "title": "sjb-lettering-exact.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/sjb-lettering-spec.pdf",
+    "url": "/downloads/sjb-lettering/sjb-lettering-spec.pdf",
+    "size": 293037,
+    "format": "pdf",
+    "title": "sjb-lettering-spec.pdf"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/spec-page-01.jpg",
+    "url": "/downloads/sjb-lettering/spec-page-01.jpg",
+    "size": 202116,
+    "format": "jpg",
+    "title": "spec-page-01.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/spec-page-02.jpg",
+    "url": "/downloads/sjb-lettering/spec-page-02.jpg",
+    "size": 148719,
+    "format": "jpg",
+    "title": "spec-page-02.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/spec-page-03.jpg",
+    "url": "/downloads/sjb-lettering/spec-page-03.jpg",
+    "size": 131393,
+    "format": "jpg",
+    "title": "spec-page-03.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/spec-page-04.jpg",
+    "url": "/downloads/sjb-lettering/spec-page-04.jpg",
+    "size": 134408,
+    "format": "jpg",
+    "title": "spec-page-04.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/spec-page-05.jpg",
+    "url": "/downloads/sjb-lettering/spec-page-05.jpg",
+    "size": 117357,
+    "format": "jpg",
+    "title": "spec-page-05.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/spec-page-06.jpg",
+    "url": "/downloads/sjb-lettering/spec-page-06.jpg",
+    "size": 135892,
+    "format": "jpg",
+    "title": "spec-page-06.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/spec-page-07.jpg",
+    "url": "/downloads/sjb-lettering/spec-page-07.jpg",
+    "size": 155756,
+    "format": "jpg",
+    "title": "spec-page-07.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/spec-page-08.jpg",
+    "url": "/downloads/sjb-lettering/spec-page-08.jpg",
+    "size": 67074,
+    "format": "jpg",
+    "title": "spec-page-08.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/spec-page-09.jpg",
+    "url": "/downloads/sjb-lettering/spec-page-09.jpg",
+    "size": 150163,
+    "format": "jpg",
+    "title": "spec-page-09.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/spec-page-10.jpg",
+    "url": "/downloads/sjb-lettering/spec-page-10.jpg",
+    "size": 124714,
+    "format": "jpg",
+    "title": "spec-page-10.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-lockups/sjb-lockup-official-partner-on-navy-1200.png",
+    "url": "/downloads/sjb-lockups/sjb-lockup-official-partner-on-navy-1200.png",
+    "size": 134242,
+    "format": "png",
+    "title": "sjb-lockup-official-partner-on-navy-1200.png"
+  },
+  {
+    "path": "public/downloads/sjb-lockups/sjb-lockup-official-partner-on-navy-2400.png",
+    "url": "/downloads/sjb-lockups/sjb-lockup-official-partner-on-navy-2400.png",
+    "size": 315963,
+    "format": "png",
+    "title": "sjb-lockup-official-partner-on-navy-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-lockups/sjb-lockup-official-partner-on-navy.svg",
+    "url": "/downloads/sjb-lockups/sjb-lockup-official-partner-on-navy.svg",
+    "size": 120236,
+    "format": "svg",
+    "title": "sjb-lockup-official-partner-on-navy.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lockups/sjb-lockup-official-partner-on-white-1200.png",
+    "url": "/downloads/sjb-lockups/sjb-lockup-official-partner-on-white-1200.png",
+    "size": 124256,
+    "format": "png",
+    "title": "sjb-lockup-official-partner-on-white-1200.png"
+  },
+  {
+    "path": "public/downloads/sjb-lockups/sjb-lockup-official-partner-on-white-2400.png",
+    "url": "/downloads/sjb-lockups/sjb-lockup-official-partner-on-white-2400.png",
+    "size": 292341,
+    "format": "png",
+    "title": "sjb-lockup-official-partner-on-white-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-lockups/sjb-lockup-official-partner-on-white.svg",
+    "url": "/downloads/sjb-lockups/sjb-lockup-official-partner-on-white.svg",
+    "size": 109938,
+    "format": "svg",
+    "title": "sjb-lockup-official-partner-on-white.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lockups/sjb-lockup-team-matchup-on-navy-1200.png",
+    "url": "/downloads/sjb-lockups/sjb-lockup-team-matchup-on-navy-1200.png",
+    "size": 123819,
+    "format": "png",
+    "title": "sjb-lockup-team-matchup-on-navy-1200.png"
+  },
+  {
+    "path": "public/downloads/sjb-lockups/sjb-lockup-team-matchup-on-navy-2400.png",
+    "url": "/downloads/sjb-lockups/sjb-lockup-team-matchup-on-navy-2400.png",
+    "size": 266587,
+    "format": "png",
+    "title": "sjb-lockup-team-matchup-on-navy-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-lockups/sjb-lockup-team-matchup-on-navy.svg",
+    "url": "/downloads/sjb-lockups/sjb-lockup-team-matchup-on-navy.svg",
+    "size": 121165,
+    "format": "svg",
+    "title": "sjb-lockup-team-matchup-on-navy.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lockups/sjb-lockup-team-matchup-on-white-1200.png",
+    "url": "/downloads/sjb-lockups/sjb-lockup-team-matchup-on-white-1200.png",
+    "size": 115281,
+    "format": "png",
+    "title": "sjb-lockup-team-matchup-on-white-1200.png"
+  },
+  {
+    "path": "public/downloads/sjb-lockups/sjb-lockup-team-matchup-on-white-2400.png",
+    "url": "/downloads/sjb-lockups/sjb-lockup-team-matchup-on-white-2400.png",
+    "size": 248146,
+    "format": "png",
+    "title": "sjb-lockup-team-matchup-on-white-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-lockups/sjb-lockup-team-matchup-on-white.svg",
+    "url": "/downloads/sjb-lockups/sjb-lockup-team-matchup-on-white.svg",
+    "size": 110867,
+    "format": "svg",
+    "title": "sjb-lockup-team-matchup-on-white.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lockups/sjb-lockup-venue-date-on-navy-1200.png",
+    "url": "/downloads/sjb-lockups/sjb-lockup-venue-date-on-navy-1200.png",
+    "size": 167549,
+    "format": "png",
+    "title": "sjb-lockup-venue-date-on-navy-1200.png"
+  },
+  {
+    "path": "public/downloads/sjb-lockups/sjb-lockup-venue-date-on-navy-2400.png",
+    "url": "/downloads/sjb-lockups/sjb-lockup-venue-date-on-navy-2400.png",
+    "size": 395050,
+    "format": "png",
+    "title": "sjb-lockup-venue-date-on-navy-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-lockups/sjb-lockup-venue-date-on-navy.svg",
+    "url": "/downloads/sjb-lockups/sjb-lockup-venue-date-on-navy.svg",
+    "size": 120050,
+    "format": "svg",
+    "title": "sjb-lockup-venue-date-on-navy.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lockups/sjb-lockup-venue-date-on-white-1200.png",
+    "url": "/downloads/sjb-lockups/sjb-lockup-venue-date-on-white-1200.png",
+    "size": 155193,
+    "format": "png",
+    "title": "sjb-lockup-venue-date-on-white-1200.png"
+  },
+  {
+    "path": "public/downloads/sjb-lockups/sjb-lockup-venue-date-on-white-2400.png",
+    "url": "/downloads/sjb-lockups/sjb-lockup-venue-date-on-white-2400.png",
+    "size": 367803,
+    "format": "png",
+    "title": "sjb-lockup-venue-date-on-white-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-lockups/sjb-lockup-venue-date-on-white.svg",
+    "url": "/downloads/sjb-lockups/sjb-lockup-venue-date-on-white.svg",
+    "size": 109752,
+    "format": "svg",
+    "title": "sjb-lockup-venue-date-on-white.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lockups/sjb-lockups-pack.zip",
+    "url": "/downloads/sjb-lockups/sjb-lockups-pack.zip",
+    "size": 2834602,
+    "format": "zip",
+    "title": "sjb-lockups-pack.zip"
+  },
+  {
+    "path": "public/downloads/sjb-logo/sjb-logo-color.svg",
+    "url": "/downloads/sjb-logo/sjb-logo-color.svg",
+    "size": 108439,
+    "format": "svg",
+    "title": "sjb-logo-color.svg"
+  },
+  {
+    "path": "public/downloads/sjb-logo/sjb-logo-dark.svg",
+    "url": "/downloads/sjb-logo/sjb-logo-dark.svg",
+    "size": 118731,
+    "format": "svg",
+    "title": "sjb-logo-dark.svg"
+  },
+  {
+    "path": "public/downloads/sjb-logo/sjb-logo-print-masters.zip",
+    "url": "/downloads/sjb-logo/sjb-logo-print-masters.zip",
+    "size": 325290,
+    "format": "zip",
+    "title": "sjb-logo-print-masters.zip"
+  },
+  {
+    "path": "public/downloads/sjb-mark/sjb-mark-apple-touch-icon-180.png",
+    "url": "/downloads/sjb-mark/sjb-mark-apple-touch-icon-180.png",
+    "size": 26692,
+    "format": "png",
+    "title": "sjb-mark-apple-touch-icon-180.png"
+  },
+  {
+    "path": "public/downloads/sjb-mark/sjb-mark-avatar-1080.png",
+    "url": "/downloads/sjb-mark/sjb-mark-avatar-1080.png",
+    "size": 214561,
+    "format": "png",
+    "title": "sjb-mark-avatar-1080.png"
+  },
+  {
+    "path": "public/downloads/sjb-mark/sjb-mark-icon-192.png",
+    "url": "/downloads/sjb-mark/sjb-mark-icon-192.png",
+    "size": 28989,
+    "format": "png",
+    "title": "sjb-mark-icon-192.png"
+  },
+  {
+    "path": "public/downloads/sjb-mark/sjb-mark-icon-512.png",
+    "url": "/downloads/sjb-mark/sjb-mark-icon-512.png",
+    "size": 94774,
+    "format": "png",
+    "title": "sjb-mark-icon-512.png"
+  },
+  {
+    "path": "public/downloads/sjb-mark/sjb-mark-pack.zip",
+    "url": "/downloads/sjb-mark/sjb-mark-pack.zip",
+    "size": 1075184,
+    "format": "zip",
+    "title": "sjb-mark-pack.zip"
+  },
+  {
+    "path": "public/downloads/sjb-mark/sjb-mark-shield-1024.png",
+    "url": "/downloads/sjb-mark/sjb-mark-shield-1024.png",
+    "size": 287488,
+    "format": "png",
+    "title": "sjb-mark-shield-1024.png"
+  },
+  {
+    "path": "public/downloads/sjb-mark/sjb-mark-shield-128.png",
+    "url": "/downloads/sjb-mark/sjb-mark-shield-128.png",
+    "size": 26155,
+    "format": "png",
+    "title": "sjb-mark-shield-128.png"
+  },
+  {
+    "path": "public/downloads/sjb-mark/sjb-mark-shield-160.png",
+    "url": "/downloads/sjb-mark/sjb-mark-shield-160.png",
+    "size": 35007,
+    "format": "png",
+    "title": "sjb-mark-shield-160.png"
+  },
+  {
+    "path": "public/downloads/sjb-mark/sjb-mark-shield-256.png",
+    "url": "/downloads/sjb-mark/sjb-mark-shield-256.png",
+    "size": 61803,
+    "format": "png",
+    "title": "sjb-mark-shield-256.png"
+  },
+  {
+    "path": "public/downloads/sjb-mark/sjb-mark-shield-48.png",
+    "url": "/downloads/sjb-mark/sjb-mark-shield-48.png",
+    "size": 6056,
+    "format": "png",
+    "title": "sjb-mark-shield-48.png"
+  },
+  {
+    "path": "public/downloads/sjb-mark/sjb-mark-shield-512.png",
+    "url": "/downloads/sjb-mark/sjb-mark-shield-512.png",
+    "size": 134505,
+    "format": "png",
+    "title": "sjb-mark-shield-512.png"
+  },
+  {
+    "path": "public/downloads/sjb-mark/sjb-mark-shield-64.png",
+    "url": "/downloads/sjb-mark/sjb-mark-shield-64.png",
+    "size": 9572,
+    "format": "png",
+    "title": "sjb-mark-shield-64.png"
+  },
+  {
+    "path": "public/downloads/sjb-mark/sjb-mark-shield-96.png",
+    "url": "/downloads/sjb-mark/sjb-mark-shield-96.png",
+    "size": 17640,
+    "format": "png",
+    "title": "sjb-mark-shield-96.png"
+  },
+  {
+    "path": "public/downloads/sjb-mark/sjb-mark-shield.svg",
+    "url": "/downloads/sjb-mark/sjb-mark-shield.svg",
+    "size": 108461,
+    "format": "svg",
+    "title": "sjb-mark-shield.svg"
+  },
+  {
+    "path": "public/downloads/sjb-palms/sjb-palm-left-2400.png",
+    "url": "/downloads/sjb-palms/sjb-palm-left-2400.png",
+    "size": 206118,
+    "format": "png",
+    "title": "sjb-palm-left-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-palms/sjb-palm-left.svg",
+    "url": "/downloads/sjb-palms/sjb-palm-left.svg",
+    "size": 10319,
+    "format": "svg",
+    "title": "sjb-palm-left.svg"
+  },
+  {
+    "path": "public/downloads/sjb-palms/sjb-palm-right-2400.png",
+    "url": "/downloads/sjb-palms/sjb-palm-right-2400.png",
+    "size": 210387,
+    "format": "png",
+    "title": "sjb-palm-right-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-palms/sjb-palm-right.svg",
+    "url": "/downloads/sjb-palms/sjb-palm-right.svg",
+    "size": 10338,
+    "format": "svg",
+    "title": "sjb-palm-right.svg"
+  },
+  {
+    "path": "public/downloads/sjb-palms/sjb-palms-pair-1color-2400.png",
+    "url": "/downloads/sjb-palms/sjb-palms-pair-1color-2400.png",
+    "size": 86781,
+    "format": "png",
+    "title": "sjb-palms-pair-1color-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-palms/sjb-palms-pair-1color.svg",
+    "url": "/downloads/sjb-palms/sjb-palms-pair-1color.svg",
+    "size": 20281,
+    "format": "svg",
+    "title": "sjb-palms-pair-1color.svg"
+  },
+  {
+    "path": "public/downloads/sjb-palms/sjb-palms-pair-2400.png",
+    "url": "/downloads/sjb-palms/sjb-palms-pair-2400.png",
+    "size": 127003,
+    "format": "png",
+    "title": "sjb-palms-pair-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-palms/sjb-palms-pair.svg",
+    "url": "/downloads/sjb-palms/sjb-palms-pair.svg",
+    "size": 21150,
+    "format": "svg",
+    "title": "sjb-palms-pair.svg"
+  },
+  {
+    "path": "public/downloads/sjb-social-frames/SJB-Frame-White-1080x1080.png",
+    "url": "/downloads/sjb-social-frames/SJB-Frame-White-1080x1080.png",
+    "size": 175364,
+    "format": "png",
+    "title": "SJB-Frame-White-1080x1080.png"
+  },
+  {
+    "path": "public/downloads/sjb-social-frames/SJB-Frame-White-1080x1080@2x.png",
+    "url": "/downloads/sjb-social-frames/SJB-Frame-White-1080x1080@2x.png",
+    "size": 577350,
+    "format": "png",
+    "title": "SJB-Frame-White-1080x1080@2x.png"
+  },
+  {
+    "path": "public/downloads/sjb-social-reveal/reveal-action-EN.jpg",
+    "url": "/downloads/sjb-social-reveal/reveal-action-EN.jpg",
+    "size": 354445,
+    "format": "jpg",
+    "title": "reveal-action-EN.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-reveal/reveal-action-ES.jpg",
+    "url": "/downloads/sjb-social-reveal/reveal-action-ES.jpg",
+    "size": 357757,
+    "format": "jpg",
+    "title": "reveal-action-ES.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-reveal/reveal-field-announced-EN.jpg",
+    "url": "/downloads/sjb-social-reveal/reveal-field-announced-EN.jpg",
+    "size": 346392,
+    "format": "jpg",
+    "title": "reveal-field-announced-EN.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-reveal/reveal-field-announced-ES.jpg",
+    "url": "/downloads/sjb-social-reveal/reveal-field-announced-ES.jpg",
+    "size": 334931,
+    "format": "jpg",
+    "title": "reveal-field-announced-ES.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-reveal/reveal-field-teams-EN.jpg",
+    "url": "/downloads/sjb-social-reveal/reveal-field-teams-EN.jpg",
+    "size": 347888,
+    "format": "jpg",
+    "title": "reveal-field-teams-EN.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-reveal/reveal-field-teams-ES.jpg",
+    "url": "/downloads/sjb-social-reveal/reveal-field-teams-ES.jpg",
+    "size": 345637,
+    "format": "jpg",
+    "title": "reveal-field-teams-ES.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-reveal/reveal-helmets-EN.jpg",
+    "url": "/downloads/sjb-social-reveal/reveal-helmets-EN.jpg",
+    "size": 322909,
+    "format": "jpg",
+    "title": "reveal-helmets-EN.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-reveal/reveal-helmets-ES.jpg",
+    "url": "/downloads/sjb-social-reveal/reveal-helmets-ES.jpg",
+    "size": 316791,
+    "format": "jpg",
+    "title": "reveal-helmets-ES.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-reveal/reveal-light-EN.jpg",
+    "url": "/downloads/sjb-social-reveal/reveal-light-EN.jpg",
+    "size": 344608,
+    "format": "jpg",
+    "title": "reveal-light-EN.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-reveal/reveal-light-ES.jpg",
+    "url": "/downloads/sjb-social-reveal/reveal-light-ES.jpg",
+    "size": 352234,
+    "format": "jpg",
+    "title": "reveal-light-ES.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-reveal/reveal-stadium-EN.jpg",
+    "url": "/downloads/sjb-social-reveal/reveal-stadium-EN.jpg",
+    "size": 329862,
+    "format": "jpg",
+    "title": "reveal-stadium-EN.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-reveal/reveal-stadium-ES.jpg",
+    "url": "/downloads/sjb-social-reveal/reveal-stadium-ES.jpg",
+    "size": 322957,
+    "format": "jpg",
+    "title": "reveal-stadium-ES.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-reveal/reveal-vs-EN.jpg",
+    "url": "/downloads/sjb-social-reveal/reveal-vs-EN.jpg",
+    "size": 351931,
+    "format": "jpg",
+    "title": "reveal-vs-EN.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-reveal/reveal-vs-ES.jpg",
+    "url": "/downloads/sjb-social-reveal/reveal-vs-ES.jpg",
+    "size": 353509,
+    "format": "jpg",
+    "title": "reveal-vs-ES.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Header-ES.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Header-ES.jpg",
+    "size": 320527,
+    "format": "jpg",
+    "title": "template-Header-ES.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Header-WHITE-ES.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Header-WHITE-ES.jpg",
+    "size": 252992,
+    "format": "jpg",
+    "title": "template-Header-WHITE-ES.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Header-WHITE.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Header-WHITE.jpg",
+    "size": 252660,
+    "format": "jpg",
+    "title": "template-Header-WHITE.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Header.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Header.jpg",
+    "size": 358492,
+    "format": "jpg",
+    "title": "template-Header.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Hero-ES.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Hero-ES.jpg",
+    "size": 432068,
+    "format": "jpg",
+    "title": "template-Hero-ES.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Hero-WHITE-ES.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Hero-WHITE-ES.jpg",
+    "size": 347560,
+    "format": "jpg",
+    "title": "template-Hero-WHITE-ES.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Hero-WHITE.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Hero-WHITE.jpg",
+    "size": 346918,
+    "format": "jpg",
+    "title": "template-Hero-WHITE.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Hero.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Hero.jpg",
+    "size": 540149,
+    "format": "jpg",
+    "title": "template-Hero.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Leaderboard-ES.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Leaderboard-ES.jpg",
+    "size": 38251,
+    "format": "jpg",
+    "title": "template-Leaderboard-ES.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Leaderboard-WHITE-ES.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Leaderboard-WHITE-ES.jpg",
+    "size": 28814,
+    "format": "jpg",
+    "title": "template-Leaderboard-WHITE-ES.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Leaderboard-WHITE.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Leaderboard-WHITE.jpg",
+    "size": 29345,
+    "format": "jpg",
+    "title": "template-Leaderboard-WHITE.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Leaderboard.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Leaderboard.jpg",
+    "size": 40784,
+    "format": "jpg",
+    "title": "template-Leaderboard.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Link-ES.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Link-ES.jpg",
+    "size": 307357,
+    "format": "jpg",
+    "title": "template-Link-ES.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Link-WHITE-ES.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Link-WHITE-ES.jpg",
+    "size": 240785,
+    "format": "jpg",
+    "title": "template-Link-WHITE-ES.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Link-WHITE.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Link-WHITE.jpg",
+    "size": 241775,
+    "format": "jpg",
+    "title": "template-Link-WHITE.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Link.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Link.jpg",
+    "size": 348468,
+    "format": "jpg",
+    "title": "template-Link.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Main-ES.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Main-ES.jpg",
+    "size": 364365,
+    "format": "jpg",
+    "title": "template-Main-ES.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Main-WHITE-ES.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Main-WHITE-ES.jpg",
+    "size": 273657,
+    "format": "jpg",
+    "title": "template-Main-WHITE-ES.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Main-WHITE.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Main-WHITE.jpg",
+    "size": 276190,
+    "format": "jpg",
+    "title": "template-Main-WHITE.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Main.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Main.jpg",
+    "size": 405102,
+    "format": "jpg",
+    "title": "template-Main.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Portrait-ES.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Portrait-ES.jpg",
+    "size": 424264,
+    "format": "jpg",
+    "title": "template-Portrait-ES.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Portrait-WHITE-ES.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Portrait-WHITE-ES.jpg",
+    "size": 322524,
+    "format": "jpg",
+    "title": "template-Portrait-WHITE-ES.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Portrait-WHITE.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Portrait-WHITE.jpg",
+    "size": 326598,
+    "format": "jpg",
+    "title": "template-Portrait-WHITE.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Portrait.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Portrait.jpg",
+    "size": 477497,
+    "format": "jpg",
+    "title": "template-Portrait.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Story-ES.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Story-ES.jpg",
+    "size": 494716,
+    "format": "jpg",
+    "title": "template-Story-ES.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Story-WHITE-ES.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Story-WHITE-ES.jpg",
+    "size": 376538,
+    "format": "jpg",
+    "title": "template-Story-WHITE-ES.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Story-WHITE.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Story-WHITE.jpg",
+    "size": 385971,
+    "format": "jpg",
+    "title": "template-Story-WHITE.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Story.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Story.jpg",
+    "size": 635983,
+    "format": "jpg",
+    "title": "template-Story.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Tall-ES.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Tall-ES.jpg",
+    "size": 451628,
+    "format": "jpg",
+    "title": "template-Tall-ES.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Tall-WHITE-ES.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Tall-WHITE-ES.jpg",
+    "size": 343273,
+    "format": "jpg",
+    "title": "template-Tall-WHITE-ES.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Tall-WHITE.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Tall-WHITE.jpg",
+    "size": 346672,
+    "format": "jpg",
+    "title": "template-Tall-WHITE.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Tall.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Tall.jpg",
+    "size": 507726,
+    "format": "jpg",
+    "title": "template-Tall.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-VS-Teams-ES.jpg",
+    "url": "/downloads/sjb-social-varsity/template-VS-Teams-ES.jpg",
+    "size": 278639,
+    "format": "jpg",
+    "title": "template-VS-Teams-ES.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-VS-Teams-WHITE-ES.jpg",
+    "url": "/downloads/sjb-social-varsity/template-VS-Teams-WHITE-ES.jpg",
+    "size": 268639,
+    "format": "jpg",
+    "title": "template-VS-Teams-WHITE-ES.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-VS-Teams-WHITE.jpg",
+    "url": "/downloads/sjb-social-varsity/template-VS-Teams-WHITE.jpg",
+    "size": 265655,
+    "format": "jpg",
+    "title": "template-VS-Teams-WHITE.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-VS-Teams.jpg",
+    "url": "/downloads/sjb-social-varsity/template-VS-Teams.jpg",
+    "size": 275718,
+    "format": "jpg",
+    "title": "template-VS-Teams.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Video-ES.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Video-ES.jpg",
+    "size": 612486,
+    "format": "jpg",
+    "title": "template-Video-ES.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Video-WHITE-ES.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Video-WHITE-ES.jpg",
+    "size": 491098,
+    "format": "jpg",
+    "title": "template-Video-WHITE-ES.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Video-WHITE.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Video-WHITE.jpg",
+    "size": 492514,
+    "format": "jpg",
+    "title": "template-Video-WHITE.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/template-Video.jpg",
+    "url": "/downloads/sjb-social-varsity/template-Video.jpg",
+    "size": 813187,
+    "format": "jpg",
+    "title": "template-Video.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-team-brand/south-alabama/guide-cover.jpg",
+    "url": "/downloads/sjb-team-brand/south-alabama/guide-cover.jpg",
+    "size": 160937,
+    "format": "jpg",
+    "title": "guide-cover.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/animated/SJB-Varsity-Header-1500x500-animated.mp4",
+    "url": "/downloads/sjb-social-varsity/animated/SJB-Varsity-Header-1500x500-animated.mp4",
+    "size": 2466626,
+    "format": "mp4",
+    "title": "SJB-Varsity-Header-1500x500-animated.mp4"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/animated/SJB-Varsity-Hero-1920x600-animated.mp4",
+    "url": "/downloads/sjb-social-varsity/animated/SJB-Varsity-Hero-1920x600-animated.mp4",
+    "size": 3653759,
+    "format": "mp4",
+    "title": "SJB-Varsity-Hero-1920x600-animated.mp4"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/animated/SJB-Varsity-Leaderboard-728x90-animated.mp4",
+    "url": "/downloads/sjb-social-varsity/animated/SJB-Varsity-Leaderboard-728x90-animated.mp4",
+    "size": 173046,
+    "format": "mp4",
+    "title": "SJB-Varsity-Leaderboard-728x90-animated.mp4"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/animated/SJB-Varsity-Link-1200x628-animated.mp4",
+    "url": "/downloads/sjb-social-varsity/animated/SJB-Varsity-Link-1200x628-animated.mp4",
+    "size": 2832667,
+    "format": "mp4",
+    "title": "SJB-Varsity-Link-1200x628-animated.mp4"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/animated/SJB-Varsity-Main-1080x1080-animated.mp4",
+    "url": "/downloads/sjb-social-varsity/animated/SJB-Varsity-Main-1080x1080-animated.mp4",
+    "size": 3968705,
+    "format": "mp4",
+    "title": "SJB-Varsity-Main-1080x1080-animated.mp4"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/animated/SJB-Varsity-Portrait-1080x1350-animated.mp4",
+    "url": "/downloads/sjb-social-varsity/animated/SJB-Varsity-Portrait-1080x1350-animated.mp4",
+    "size": 4186528,
+    "format": "mp4",
+    "title": "SJB-Varsity-Portrait-1080x1350-animated.mp4"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/animated/SJB-Varsity-Story-1080x1920-animated.mp4",
+    "url": "/downloads/sjb-social-varsity/animated/SJB-Varsity-Story-1080x1920-animated.mp4",
+    "size": 5173723,
+    "format": "mp4",
+    "title": "SJB-Varsity-Story-1080x1920-animated.mp4"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/animated/SJB-Varsity-Tall-1080x1440-animated.mp4",
+    "url": "/downloads/sjb-social-varsity/animated/SJB-Varsity-Tall-1080x1440-animated.mp4",
+    "size": 4677878,
+    "format": "mp4",
+    "title": "SJB-Varsity-Tall-1080x1440-animated.mp4"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/animated/SJB-Varsity-VS-Teams-1080x1080-animated.mp4",
+    "url": "/downloads/sjb-social-varsity/animated/SJB-Varsity-VS-Teams-1080x1080-animated.mp4",
+    "size": 3665649,
+    "format": "mp4",
+    "title": "SJB-Varsity-VS-Teams-1080x1080-animated.mp4"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/animated/SJB-Varsity-Video-1920x1080-animated.mp4",
+    "url": "/downloads/sjb-social-varsity/animated/SJB-Varsity-Video-1920x1080-animated.mp4",
+    "size": 7118891,
+    "format": "mp4",
+    "title": "SJB-Varsity-Video-1920x1080-animated.mp4"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/psd/SJB-Varsity-Header-1500x500-layered.zip",
+    "url": "/downloads/sjb-social-varsity/psd/SJB-Varsity-Header-1500x500-layered.zip",
+    "size": 1597900,
+    "format": "zip",
+    "title": "SJB-Varsity-Header-1500x500-layered.zip"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/psd/SJB-Varsity-Hero-1920x600-layered.zip",
+    "url": "/downloads/sjb-social-varsity/psd/SJB-Varsity-Hero-1920x600-layered.zip",
+    "size": 2835480,
+    "format": "zip",
+    "title": "SJB-Varsity-Hero-1920x600-layered.zip"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/psd/SJB-Varsity-Leaderboard-728x90-layered.zip",
+    "url": "/downloads/sjb-social-varsity/psd/SJB-Varsity-Leaderboard-728x90-layered.zip",
+    "size": 271437,
+    "format": "zip",
+    "title": "SJB-Varsity-Leaderboard-728x90-layered.zip"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/psd/SJB-Varsity-Link-1200x628-layered.zip",
+    "url": "/downloads/sjb-social-varsity/psd/SJB-Varsity-Link-1200x628-layered.zip",
+    "size": 2409938,
+    "format": "zip",
+    "title": "SJB-Varsity-Link-1200x628-layered.zip"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/psd/SJB-Varsity-Main-1080x1080-layered.zip",
+    "url": "/downloads/sjb-social-varsity/psd/SJB-Varsity-Main-1080x1080-layered.zip",
+    "size": 2998560,
+    "format": "zip",
+    "title": "SJB-Varsity-Main-1080x1080-layered.zip"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/psd/SJB-Varsity-Portrait-1080x1350-layered.zip",
+    "url": "/downloads/sjb-social-varsity/psd/SJB-Varsity-Portrait-1080x1350-layered.zip",
+    "size": 3987056,
+    "format": "zip",
+    "title": "SJB-Varsity-Portrait-1080x1350-layered.zip"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/psd/SJB-Varsity-Story-1080x1920-layered.zip",
+    "url": "/downloads/sjb-social-varsity/psd/SJB-Varsity-Story-1080x1920-layered.zip",
+    "size": 4534570,
+    "format": "zip",
+    "title": "SJB-Varsity-Story-1080x1920-layered.zip"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/psd/SJB-Varsity-Tall-1080x1440-layered.zip",
+    "url": "/downloads/sjb-social-varsity/psd/SJB-Varsity-Tall-1080x1440-layered.zip",
+    "size": 3898338,
+    "format": "zip",
+    "title": "SJB-Varsity-Tall-1080x1440-layered.zip"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/psd/SJB-Varsity-VS-Teams-1080x1080-layered.zip",
+    "url": "/downloads/sjb-social-varsity/psd/SJB-Varsity-VS-Teams-1080x1080-layered.zip",
+    "size": 2924405,
+    "format": "zip",
+    "title": "SJB-Varsity-VS-Teams-1080x1080-layered.zip"
+  },
+  {
+    "path": "public/downloads/sjb-social-varsity/psd/SJB-Varsity-Video-1920x1080-layered.zip",
+    "url": "/downloads/sjb-social-varsity/psd/SJB-Varsity-Video-1920x1080-layered.zip",
+    "size": 4035638,
+    "format": "zip",
+    "title": "SJB-Varsity-Video-1920x1080-layered.zip"
+  },
+  {
+    "path": "public/downloads/sjb-logo/print/sjb-logo-color-cmyk-illustrator.ai",
+    "url": "/downloads/sjb-logo/print/sjb-logo-color-cmyk-illustrator.ai",
+    "size": 51333,
+    "format": "ai",
+    "title": "sjb-logo-color-cmyk-illustrator.ai"
+  },
+  {
+    "path": "public/downloads/sjb-logo/print/sjb-logo-color-cmyk.pdf",
+    "url": "/downloads/sjb-logo/print/sjb-logo-color-cmyk.pdf",
+    "size": 51333,
+    "format": "pdf",
+    "title": "sjb-logo-color-cmyk.pdf"
+  },
+  {
+    "path": "public/downloads/sjb-logo/print/sjb-logo-dark-cmyk-illustrator.ai",
+    "url": "/downloads/sjb-logo/print/sjb-logo-dark-cmyk-illustrator.ai",
+    "size": 57162,
+    "format": "ai",
+    "title": "sjb-logo-dark-cmyk-illustrator.ai"
+  },
+  {
+    "path": "public/downloads/sjb-logo/print/sjb-logo-dark-cmyk.pdf",
+    "url": "/downloads/sjb-logo/print/sjb-logo-dark-cmyk.pdf",
+    "size": 57162,
+    "format": "pdf",
+    "title": "sjb-logo-dark-cmyk.pdf"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/spec/sjb-lettering-spec-clearance-a-foot.svg",
+    "url": "/downloads/sjb-lettering/spec/sjb-lettering-spec-clearance-a-foot.svg",
+    "size": 5815,
+    "format": "svg",
+    "title": "sjb-lettering-spec-clearance-a-foot.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/spec/sjb-lettering-spec-clearance-u-opening.svg",
+    "url": "/downloads/sjb-lettering/spec/sjb-lettering-spec-clearance-u-opening.svg",
+    "size": 5383,
+    "format": "svg",
+    "title": "sjb-lettering-spec-clearance-u-opening.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/spec/sjb-lettering-spec-lean-7-24.svg",
+    "url": "/downloads/sjb-lettering/spec/sjb-lettering-spec-lean-7-24.svg",
+    "size": 1786,
+    "format": "svg",
+    "title": "sjb-lettering-spec-lean-7-24.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/spec/sjb-lettering-spec-letter-A.svg",
+    "url": "/downloads/sjb-lettering/spec/sjb-lettering-spec-letter-A.svg",
+    "size": 4579,
+    "format": "svg",
+    "title": "sjb-lettering-spec-letter-A.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/spec/sjb-lettering-spec-letter-B.svg",
+    "url": "/downloads/sjb-lettering/spec/sjb-lettering-spec-letter-B.svg",
+    "size": 4518,
+    "format": "svg",
+    "title": "sjb-lettering-spec-letter-B.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/spec/sjb-lettering-spec-letter-J.svg",
+    "url": "/downloads/sjb-lettering/spec/sjb-lettering-spec-letter-J.svg",
+    "size": 3826,
+    "format": "svg",
+    "title": "sjb-lettering-spec-letter-J.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/spec/sjb-lettering-spec-letter-L.svg",
+    "url": "/downloads/sjb-lettering/spec/sjb-lettering-spec-letter-L.svg",
+    "size": 3645,
+    "format": "svg",
+    "title": "sjb-lettering-spec-letter-L.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/spec/sjb-lettering-spec-letter-N.svg",
+    "url": "/downloads/sjb-lettering/spec/sjb-lettering-spec-letter-N.svg",
+    "size": 4564,
+    "format": "svg",
+    "title": "sjb-lettering-spec-letter-N.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/spec/sjb-lettering-spec-letter-O.svg",
+    "url": "/downloads/sjb-lettering/spec/sjb-lettering-spec-letter-O.svg",
+    "size": 3396,
+    "format": "svg",
+    "title": "sjb-lettering-spec-letter-O.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/spec/sjb-lettering-spec-letter-S.svg",
+    "url": "/downloads/sjb-lettering/spec/sjb-lettering-spec-letter-S.svg",
+    "size": 4429,
+    "format": "svg",
+    "title": "sjb-lettering-spec-letter-S.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/spec/sjb-lettering-spec-letter-U.svg",
+    "url": "/downloads/sjb-lettering/spec/sjb-lettering-spec-letter-U.svg",
+    "size": 4246,
+    "format": "svg",
+    "title": "sjb-lettering-spec-letter-U.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/spec/sjb-lettering-spec-letter-W.svg",
+    "url": "/downloads/sjb-lettering/spec/sjb-lettering-spec-letter-W.svg",
+    "size": 4446,
+    "format": "svg",
+    "title": "sjb-lettering-spec-letter-W.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/spec/sjb-lettering-spec-shadow-sweep.svg",
+    "url": "/downloads/sjb-lettering/spec/sjb-lettering-spec-shadow-sweep.svg",
+    "size": 3735,
+    "format": "svg",
+    "title": "sjb-lettering-spec-shadow-sweep.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/spec/sjb-lettering-spec-wordmark-horizons.svg",
+    "url": "/downloads/sjb-lettering/spec/sjb-lettering-spec-wordmark-horizons.svg",
+    "size": 14356,
+    "format": "svg",
+    "title": "sjb-lettering-spec-wordmark-horizons.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-1200.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-1200.png",
+    "size": 28782,
+    "format": "png",
+    "title": "sjb-lettering-stacked-2-line-1200.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-2400.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-2400.png",
+    "size": 56463,
+    "format": "png",
+    "title": "sjb-lettering-stacked-2-line-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-4800.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-4800.png",
+    "size": 134414,
+    "format": "png",
+    "title": "sjb-lettering-stacked-2-line-4800.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-left-1200.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-left-1200.png",
+    "size": 28850,
+    "format": "png",
+    "title": "sjb-lettering-stacked-2-line-left-1200.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-left-2400.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-left-2400.png",
+    "size": 56600,
+    "format": "png",
+    "title": "sjb-lettering-stacked-2-line-left-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-left-4800.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-left-4800.png",
+    "size": 134617,
+    "format": "png",
+    "title": "sjb-lettering-stacked-2-line-left-4800.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-left-navy-1200.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-left-navy-1200.png",
+    "size": 29110,
+    "format": "png",
+    "title": "sjb-lettering-stacked-2-line-left-navy-1200.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-left-navy-2400.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-left-navy-2400.png",
+    "size": 57185,
+    "format": "png",
+    "title": "sjb-lettering-stacked-2-line-left-navy-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-left-navy-4800.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-left-navy-4800.png",
+    "size": 135547,
+    "format": "png",
+    "title": "sjb-lettering-stacked-2-line-left-navy-4800.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-left-navy-white-1200.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-left-navy-white-1200.png",
+    "size": 29407,
+    "format": "png",
+    "title": "sjb-lettering-stacked-2-line-left-navy-white-1200.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-left-navy-white-2400.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-left-navy-white-2400.png",
+    "size": 57290,
+    "format": "png",
+    "title": "sjb-lettering-stacked-2-line-left-navy-white-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-left-navy-white-4800.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-left-navy-white-4800.png",
+    "size": 135661,
+    "format": "png",
+    "title": "sjb-lettering-stacked-2-line-left-navy-white-4800.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-left-navy-white.svg",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-left-navy-white.svg",
+    "size": 9761,
+    "format": "svg",
+    "title": "sjb-lettering-stacked-2-line-left-navy-white.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-left-navy.svg",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-left-navy.svg",
+    "size": 9762,
+    "format": "svg",
+    "title": "sjb-lettering-stacked-2-line-left-navy.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-left.svg",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-left.svg",
+    "size": 9762,
+    "format": "svg",
+    "title": "sjb-lettering-stacked-2-line-left.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-navy-1200.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-navy-1200.png",
+    "size": 29118,
+    "format": "png",
+    "title": "sjb-lettering-stacked-2-line-navy-1200.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-navy-2400.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-navy-2400.png",
+    "size": 57129,
+    "format": "png",
+    "title": "sjb-lettering-stacked-2-line-navy-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-navy-4800.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-navy-4800.png",
+    "size": 135351,
+    "format": "png",
+    "title": "sjb-lettering-stacked-2-line-navy-4800.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-navy-white-1200.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-navy-white-1200.png",
+    "size": 29421,
+    "format": "png",
+    "title": "sjb-lettering-stacked-2-line-navy-white-1200.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-navy-white-2400.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-navy-white-2400.png",
+    "size": 57146,
+    "format": "png",
+    "title": "sjb-lettering-stacked-2-line-navy-white-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-navy-white-4800.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-navy-white-4800.png",
+    "size": 135336,
+    "format": "png",
+    "title": "sjb-lettering-stacked-2-line-navy-white-4800.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-navy-white.svg",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-navy-white.svg",
+    "size": 10075,
+    "format": "svg",
+    "title": "sjb-lettering-stacked-2-line-navy-white.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-navy.svg",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-navy.svg",
+    "size": 10076,
+    "format": "svg",
+    "title": "sjb-lettering-stacked-2-line-navy.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-right-1200.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-right-1200.png",
+    "size": 28863,
+    "format": "png",
+    "title": "sjb-lettering-stacked-2-line-right-1200.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-right-2400.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-right-2400.png",
+    "size": 56609,
+    "format": "png",
+    "title": "sjb-lettering-stacked-2-line-right-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-right-4800.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-right-4800.png",
+    "size": 134455,
+    "format": "png",
+    "title": "sjb-lettering-stacked-2-line-right-4800.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-right-navy-1200.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-right-navy-1200.png",
+    "size": 29183,
+    "format": "png",
+    "title": "sjb-lettering-stacked-2-line-right-navy-1200.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-right-navy-2400.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-right-navy-2400.png",
+    "size": 57178,
+    "format": "png",
+    "title": "sjb-lettering-stacked-2-line-right-navy-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-right-navy-4800.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-right-navy-4800.png",
+    "size": 135457,
+    "format": "png",
+    "title": "sjb-lettering-stacked-2-line-right-navy-4800.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-right-navy-white-1200.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-right-navy-white-1200.png",
+    "size": 29406,
+    "format": "png",
+    "title": "sjb-lettering-stacked-2-line-right-navy-white-1200.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-right-navy-white-2400.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-right-navy-white-2400.png",
+    "size": 57185,
+    "format": "png",
+    "title": "sjb-lettering-stacked-2-line-right-navy-white-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-right-navy-white-4800.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-right-navy-white-4800.png",
+    "size": 135353,
+    "format": "png",
+    "title": "sjb-lettering-stacked-2-line-right-navy-white-4800.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-right-navy-white.svg",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-right-navy-white.svg",
+    "size": 9832,
+    "format": "svg",
+    "title": "sjb-lettering-stacked-2-line-right-navy-white.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-right-navy.svg",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-right-navy.svg",
+    "size": 9833,
+    "format": "svg",
+    "title": "sjb-lettering-stacked-2-line-right-navy.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-right.svg",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line-right.svg",
+    "size": 9833,
+    "format": "svg",
+    "title": "sjb-lettering-stacked-2-line-right.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line.svg",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-2-line.svg",
+    "size": 10076,
+    "format": "svg",
+    "title": "sjb-lettering-stacked-2-line.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-1200.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-1200.png",
+    "size": 45356,
+    "format": "png",
+    "title": "sjb-lettering-stacked-3-line-1200.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-2400.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-2400.png",
+    "size": 94569,
+    "format": "png",
+    "title": "sjb-lettering-stacked-3-line-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-4800.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-4800.png",
+    "size": 240498,
+    "format": "png",
+    "title": "sjb-lettering-stacked-3-line-4800.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-left-1200.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-left-1200.png",
+    "size": 45415,
+    "format": "png",
+    "title": "sjb-lettering-stacked-3-line-left-1200.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-left-2400.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-left-2400.png",
+    "size": 94616,
+    "format": "png",
+    "title": "sjb-lettering-stacked-3-line-left-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-left-4800.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-left-4800.png",
+    "size": 240763,
+    "format": "png",
+    "title": "sjb-lettering-stacked-3-line-left-4800.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-left-navy-1200.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-left-navy-1200.png",
+    "size": 45795,
+    "format": "png",
+    "title": "sjb-lettering-stacked-3-line-left-navy-1200.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-left-navy-2400.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-left-navy-2400.png",
+    "size": 95681,
+    "format": "png",
+    "title": "sjb-lettering-stacked-3-line-left-navy-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-left-navy-4800.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-left-navy-4800.png",
+    "size": 242336,
+    "format": "png",
+    "title": "sjb-lettering-stacked-3-line-left-navy-4800.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-left-navy-white-1200.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-left-navy-white-1200.png",
+    "size": 46142,
+    "format": "png",
+    "title": "sjb-lettering-stacked-3-line-left-navy-white-1200.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-left-navy-white-2400.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-left-navy-white-2400.png",
+    "size": 95826,
+    "format": "png",
+    "title": "sjb-lettering-stacked-3-line-left-navy-white-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-left-navy-white-4800.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-left-navy-white-4800.png",
+    "size": 242344,
+    "format": "png",
+    "title": "sjb-lettering-stacked-3-line-left-navy-white-4800.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-left-navy-white.svg",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-left-navy-white.svg",
+    "size": 9785,
+    "format": "svg",
+    "title": "sjb-lettering-stacked-3-line-left-navy-white.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-left-navy.svg",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-left-navy.svg",
+    "size": 9786,
+    "format": "svg",
+    "title": "sjb-lettering-stacked-3-line-left-navy.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-left.svg",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-left.svg",
+    "size": 9786,
+    "format": "svg",
+    "title": "sjb-lettering-stacked-3-line-left.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-navy-1200.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-navy-1200.png",
+    "size": 45837,
+    "format": "png",
+    "title": "sjb-lettering-stacked-3-line-navy-1200.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-navy-2400.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-navy-2400.png",
+    "size": 95377,
+    "format": "png",
+    "title": "sjb-lettering-stacked-3-line-navy-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-navy-4800.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-navy-4800.png",
+    "size": 241944,
+    "format": "png",
+    "title": "sjb-lettering-stacked-3-line-navy-4800.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-navy-white-1200.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-navy-white-1200.png",
+    "size": 46017,
+    "format": "png",
+    "title": "sjb-lettering-stacked-3-line-navy-white-1200.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-navy-white-2400.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-navy-white-2400.png",
+    "size": 95562,
+    "format": "png",
+    "title": "sjb-lettering-stacked-3-line-navy-white-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-navy-white-4800.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-navy-white-4800.png",
+    "size": 242142,
+    "format": "png",
+    "title": "sjb-lettering-stacked-3-line-navy-white-4800.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-navy-white.svg",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-navy-white.svg",
+    "size": 10237,
+    "format": "svg",
+    "title": "sjb-lettering-stacked-3-line-navy-white.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-navy.svg",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-navy.svg",
+    "size": 10238,
+    "format": "svg",
+    "title": "sjb-lettering-stacked-3-line-navy.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-right-1200.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-right-1200.png",
+    "size": 45444,
+    "format": "png",
+    "title": "sjb-lettering-stacked-3-line-right-1200.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-right-2400.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-right-2400.png",
+    "size": 94396,
+    "format": "png",
+    "title": "sjb-lettering-stacked-3-line-right-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-right-4800.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-right-4800.png",
+    "size": 240280,
+    "format": "png",
+    "title": "sjb-lettering-stacked-3-line-right-4800.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-right-navy-1200.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-right-navy-1200.png",
+    "size": 45883,
+    "format": "png",
+    "title": "sjb-lettering-stacked-3-line-right-navy-1200.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-right-navy-2400.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-right-navy-2400.png",
+    "size": 95534,
+    "format": "png",
+    "title": "sjb-lettering-stacked-3-line-right-navy-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-right-navy-4800.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-right-navy-4800.png",
+    "size": 242715,
+    "format": "png",
+    "title": "sjb-lettering-stacked-3-line-right-navy-4800.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-right-navy-white-1200.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-right-navy-white-1200.png",
+    "size": 46065,
+    "format": "png",
+    "title": "sjb-lettering-stacked-3-line-right-navy-white-1200.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-right-navy-white-2400.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-right-navy-white-2400.png",
+    "size": 95618,
+    "format": "png",
+    "title": "sjb-lettering-stacked-3-line-right-navy-white-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-right-navy-white-4800.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-right-navy-white-4800.png",
+    "size": 242500,
+    "format": "png",
+    "title": "sjb-lettering-stacked-3-line-right-navy-white-4800.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-right-navy-white.svg",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-right-navy-white.svg",
+    "size": 9952,
+    "format": "svg",
+    "title": "sjb-lettering-stacked-3-line-right-navy-white.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-right-navy.svg",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-right-navy.svg",
+    "size": 9953,
+    "format": "svg",
+    "title": "sjb-lettering-stacked-3-line-right-navy.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-right.svg",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line-right.svg",
+    "size": 9953,
+    "format": "svg",
+    "title": "sjb-lettering-stacked-3-line-right.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line.svg",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-3-line.svg",
+    "size": 10238,
+    "format": "svg",
+    "title": "sjb-lettering-stacked-3-line.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-full-width-bowl-1200.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-full-width-bowl-1200.png",
+    "size": 35032,
+    "format": "png",
+    "title": "sjb-lettering-stacked-full-width-bowl-1200.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-full-width-bowl-2400.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-full-width-bowl-2400.png",
+    "size": 67746,
+    "format": "png",
+    "title": "sjb-lettering-stacked-full-width-bowl-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-pack.zip",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-pack.zip",
+    "size": 4616111,
+    "format": "zip",
+    "title": "sjb-lettering-stacked-pack.zip"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-full-width-bowl-4800.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-full-width-bowl-4800.png",
+    "size": 166825,
+    "format": "png",
+    "title": "sjb-lettering-stacked-full-width-bowl-4800.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-full-width-bowl-navy-1200.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-full-width-bowl-navy-1200.png",
+    "size": 35511,
+    "format": "png",
+    "title": "sjb-lettering-stacked-full-width-bowl-navy-1200.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-full-width-bowl-navy-2400.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-full-width-bowl-navy-2400.png",
+    "size": 68913,
+    "format": "png",
+    "title": "sjb-lettering-stacked-full-width-bowl-navy-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-full-width-bowl-navy-4800.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-full-width-bowl-navy-4800.png",
+    "size": 168194,
+    "format": "png",
+    "title": "sjb-lettering-stacked-full-width-bowl-navy-4800.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-full-width-bowl-navy-white-1200.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-full-width-bowl-navy-white-1200.png",
+    "size": 35684,
+    "format": "png",
+    "title": "sjb-lettering-stacked-full-width-bowl-navy-white-1200.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-full-width-bowl-navy-white-2400.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-full-width-bowl-navy-white-2400.png",
+    "size": 69348,
+    "format": "png",
+    "title": "sjb-lettering-stacked-full-width-bowl-navy-white-2400.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-full-width-bowl-navy-white-4800.png",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-full-width-bowl-navy-white-4800.png",
+    "size": 169282,
+    "format": "png",
+    "title": "sjb-lettering-stacked-full-width-bowl-navy-white-4800.png"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-full-width-bowl-navy-white.svg",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-full-width-bowl-navy-white.svg",
+    "size": 10652,
+    "format": "svg",
+    "title": "sjb-lettering-stacked-full-width-bowl-navy-white.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-full-width-bowl-navy.svg",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-full-width-bowl-navy.svg",
+    "size": 10653,
+    "format": "svg",
+    "title": "sjb-lettering-stacked-full-width-bowl-navy.svg"
+  },
+  {
+    "path": "public/downloads/sjb-lettering/stacked/sjb-lettering-stacked-full-width-bowl.svg",
+    "url": "/downloads/sjb-lettering/stacked/sjb-lettering-stacked-full-width-bowl.svg",
+    "size": 10653,
+    "format": "svg",
+    "title": "sjb-lettering-stacked-full-width-bowl.svg"
+  },
+  {
+    "path": "public/downloads/sjb-gift-certificate/examples/SJB-Gift-Certificate-EN-25-VOID-Example.jpg",
+    "url": "/downloads/sjb-gift-certificate/examples/SJB-Gift-Certificate-EN-25-VOID-Example.jpg",
+    "size": 546253,
+    "format": "jpg",
+    "title": "SJB-Gift-Certificate-EN-25-VOID-Example.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-gift-certificate/examples/SJB-Gift-Certificate-EN-50-VOID-Example.jpg",
+    "url": "/downloads/sjb-gift-certificate/examples/SJB-Gift-Certificate-EN-50-VOID-Example.jpg",
+    "size": 545326,
+    "format": "jpg",
+    "title": "SJB-Gift-Certificate-EN-50-VOID-Example.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-gift-certificate/examples/SJB-Gift-Certificate-EN-VOID-Example.jpg",
+    "url": "/downloads/sjb-gift-certificate/examples/SJB-Gift-Certificate-EN-VOID-Example.jpg",
+    "size": 545610,
+    "format": "jpg",
+    "title": "SJB-Gift-Certificate-EN-VOID-Example.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-gift-certificate/examples/SJB-Gift-Certificate-ES-25-VOID-Example.jpg",
+    "url": "/downloads/sjb-gift-certificate/examples/SJB-Gift-Certificate-ES-25-VOID-Example.jpg",
+    "size": 544781,
+    "format": "jpg",
+    "title": "SJB-Gift-Certificate-ES-25-VOID-Example.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-gift-certificate/examples/SJB-Gift-Certificate-ES-50-VOID-Example.jpg",
+    "url": "/downloads/sjb-gift-certificate/examples/SJB-Gift-Certificate-ES-50-VOID-Example.jpg",
+    "size": 543564,
+    "format": "jpg",
+    "title": "SJB-Gift-Certificate-ES-50-VOID-Example.jpg"
+  },
+  {
+    "path": "public/downloads/sjb-gift-certificate/examples/SJB-Gift-Certificate-ES-VOID-Example.jpg",
+    "url": "/downloads/sjb-gift-certificate/examples/SJB-Gift-Certificate-ES-VOID-Example.jpg",
+    "size": 544116,
+    "format": "jpg",
+    "title": "SJB-Gift-Certificate-ES-VOID-Example.jpg"
+  },
+  {
+    "path": "src/assets/san-juan-bowl/stadium-aerial-concept.jpg",
+    "url": "src/assets/san-juan-bowl/stadium-aerial-concept.jpg",
+    "size": 486837,
+    "format": "jpg",
+    "title": "stadium-aerial-concept.jpg"
+  },
+  {
+    "path": "src/assets/san-juan-bowl/stadium-aerial-football-concept.jpg",
+    "url": "src/assets/san-juan-bowl/stadium-aerial-football-concept.jpg",
+    "size": 435948,
+    "format": "jpg",
+    "title": "stadium-aerial-football-concept.jpg"
+  },
+  {
+    "path": "src/assets/san-juan-bowl/stadium-aerial-styled-concept.jpg",
+    "url": "src/assets/san-juan-bowl/stadium-aerial-styled-concept.jpg",
+    "size": 615407,
+    "format": "jpg",
+    "title": "stadium-aerial-styled-concept.jpg"
+  },
+  {
+    "path": "src/assets/san-juan-bowl/stadium-pregame-concept.jpg",
+    "url": "src/assets/san-juan-bowl/stadium-pregame-concept.jpg",
+    "size": 470202,
+    "format": "jpg",
+    "title": "stadium-pregame-concept.jpg"
+  },
+  {
+    "path": "src/assets/san-juan-bowl/stadium-pregame-football-concept.jpg",
+    "url": "src/assets/san-juan-bowl/stadium-pregame-football-concept.jpg",
+    "size": 433318,
+    "format": "jpg",
+    "title": "stadium-pregame-football-concept.jpg"
+  },
+  {
+    "path": "src/assets/san-juan-bowl/stadium-pregame-styled-concept.jpg",
+    "url": "src/assets/san-juan-bowl/stadium-pregame-styled-concept.jpg",
+    "size": 462575,
+    "format": "jpg",
+    "title": "stadium-pregame-styled-concept.jpg"
+  },
+  {
+    "path": "src/assets/sjb-card-covers/all.jpg",
+    "url": "src/assets/sjb-card-covers/all.jpg",
+    "size": 76069,
+    "format": "jpg",
+    "title": "all.jpg"
+  },
+  {
+    "path": "src/assets/sjb-card-covers/set-1.jpg",
+    "url": "src/assets/sjb-card-covers/set-1.jpg",
+    "size": 136909,
+    "format": "jpg",
+    "title": "set-1.jpg"
+  },
+  {
+    "path": "src/assets/sjb-card-covers/set-2.jpg",
+    "url": "src/assets/sjb-card-covers/set-2.jpg",
+    "size": 114475,
+    "format": "jpg",
+    "title": "set-2.jpg"
+  },
+  {
+    "path": "src/assets/sjb-card-covers/set-3.jpg",
+    "url": "src/assets/sjb-card-covers/set-3.jpg",
+    "size": 55397,
+    "format": "jpg",
+    "title": "set-3.jpg"
+  },
+  {
+    "path": "src/assets/sjb-card-covers/set-4.jpg",
+    "url": "src/assets/sjb-card-covers/set-4.jpg",
+    "size": 138176,
+    "format": "jpg",
+    "title": "set-4.jpg"
+  },
+  {
+    "path": "src/assets/sjb-card-covers/set-5.jpg",
+    "url": "src/assets/sjb-card-covers/set-5.jpg",
+    "size": 107147,
+    "format": "jpg",
+    "title": "set-5.jpg"
+  },
+  {
+    "path": "src/assets/sjb-card-covers/set-6.jpg",
+    "url": "src/assets/sjb-card-covers/set-6.jpg",
+    "size": 176714,
+    "format": "jpg",
+    "title": "set-6.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-hiram-bowl-electric.jpg",
+    "url": "src/assets/sjb-flyer/bg-hiram-bowl-electric.jpg",
+    "size": 344082,
+    "format": "jpg",
+    "title": "bg-hiram-bowl-electric.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-hiram-bowl-goldrush.jpg",
+    "url": "src/assets/sjb-flyer/bg-hiram-bowl-goldrush.jpg",
+    "size": 384734,
+    "format": "jpg",
+    "title": "bg-hiram-bowl-goldrush.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-hiram-bowl-roar.jpg",
+    "url": "src/assets/sjb-flyer/bg-hiram-bowl-roar.jpg",
+    "size": 360397,
+    "format": "jpg",
+    "title": "bg-hiram-bowl-roar.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-hiram-left-callouts-crowd.jpg",
+    "url": "src/assets/sjb-flyer/bg-hiram-left-callouts-crowd.jpg",
+    "size": 248862,
+    "format": "jpg",
+    "title": "bg-hiram-left-callouts-crowd.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-hiram-left-callouts.jpg",
+    "url": "src/assets/sjb-flyer/bg-hiram-left-callouts.jpg",
+    "size": 248978,
+    "format": "jpg",
+    "title": "bg-hiram-left-callouts.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-hiram-lower-space-crowd.jpg",
+    "url": "src/assets/sjb-flyer/bg-hiram-lower-space-crowd.jpg",
+    "size": 249328,
+    "format": "jpg",
+    "title": "bg-hiram-lower-space-crowd.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-hiram-lower-space.jpg",
+    "url": "src/assets/sjb-flyer/bg-hiram-lower-space.jpg",
+    "size": 223848,
+    "format": "jpg",
+    "title": "bg-hiram-lower-space.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-hiram-midband-footer-crowd.jpg",
+    "url": "src/assets/sjb-flyer/bg-hiram-midband-footer-crowd.jpg",
+    "size": 261268,
+    "format": "jpg",
+    "title": "bg-hiram-midband-footer-crowd.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-hiram-midband-footer.jpg",
+    "url": "src/assets/sjb-flyer/bg-hiram-midband-footer.jpg",
+    "size": 236169,
+    "format": "jpg",
+    "title": "bg-hiram-midband-footer.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-hiram-right-callouts-crowd.jpg",
+    "url": "src/assets/sjb-flyer/bg-hiram-right-callouts-crowd.jpg",
+    "size": 260682,
+    "format": "jpg",
+    "title": "bg-hiram-right-callouts-crowd.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-hiram-right-callouts.jpg",
+    "url": "src/assets/sjb-flyer/bg-hiram-right-callouts.jpg",
+    "size": 227802,
+    "format": "jpg",
+    "title": "bg-hiram-right-callouts.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-hiram-roofline-crowd.jpg",
+    "url": "src/assets/sjb-flyer/bg-hiram-roofline-crowd.jpg",
+    "size": 322391,
+    "format": "jpg",
+    "title": "bg-hiram-roofline-crowd.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-hiram-roofline-v1.jpg",
+    "url": "src/assets/sjb-flyer/bg-hiram-roofline-v1.jpg",
+    "size": 552073,
+    "format": "jpg",
+    "title": "bg-hiram-roofline-v1.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-sjb-badge-beams.jpg",
+    "url": "src/assets/sjb-flyer/bg-sjb-badge-beams.jpg",
+    "size": 320336,
+    "format": "jpg",
+    "title": "bg-sjb-badge-beams.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-sjb-badge-dusk.jpg",
+    "url": "src/assets/sjb-flyer/bg-sjb-badge-dusk.jpg",
+    "size": 242913,
+    "format": "jpg",
+    "title": "bg-sjb-badge-dusk.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-sjb-badge-fireworks.jpg",
+    "url": "src/assets/sjb-flyer/bg-sjb-badge-fireworks.jpg",
+    "size": 331155,
+    "format": "jpg",
+    "title": "bg-sjb-badge-fireworks.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-sjb-badge-night.jpg",
+    "url": "src/assets/sjb-flyer/bg-sjb-badge-night.jpg",
+    "size": 283833,
+    "format": "jpg",
+    "title": "bg-sjb-badge-night.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-sjb-coastal-wide.jpg",
+    "url": "src/assets/sjb-flyer/bg-sjb-coastal-wide.jpg",
+    "size": 300495,
+    "format": "jpg",
+    "title": "bg-sjb-coastal-wide.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-sjb-confetti-blast.jpg",
+    "url": "src/assets/sjb-flyer/bg-sjb-confetti-blast.jpg",
+    "size": 433642,
+    "format": "jpg",
+    "title": "bg-sjb-confetti-blast.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-sjb-fireworks.jpg",
+    "url": "src/assets/sjb-flyer/bg-sjb-fireworks.jpg",
+    "size": 377312,
+    "format": "jpg",
+    "title": "bg-sjb-fireworks.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-sjb-fore-helmet.jpg",
+    "url": "src/assets/sjb-flyer/bg-sjb-fore-helmet.jpg",
+    "size": 376481,
+    "format": "jpg",
+    "title": "bg-sjb-fore-helmet.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-sjb-fore-palms.jpg",
+    "url": "src/assets/sjb-flyer/bg-sjb-fore-palms.jpg",
+    "size": 391026,
+    "format": "jpg",
+    "title": "bg-sjb-fore-palms.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-sjb-fore-spirit.jpg",
+    "url": "src/assets/sjb-flyer/bg-sjb-fore-spirit.jpg",
+    "size": 412610,
+    "format": "jpg",
+    "title": "bg-sjb-fore-spirit.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-sjb-fore-trophy.jpg",
+    "url": "src/assets/sjb-flyer/bg-sjb-fore-trophy.jpg",
+    "size": 497413,
+    "format": "jpg",
+    "title": "bg-sjb-fore-trophy.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-sjb-golden-hour.jpg",
+    "url": "src/assets/sjb-flyer/bg-sjb-golden-hour.jpg",
+    "size": 255065,
+    "format": "jpg",
+    "title": "bg-sjb-golden-hour.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-sjb-harbor-night.jpg",
+    "url": "src/assets/sjb-flyer/bg-sjb-harbor-night.jpg",
+    "size": 320889,
+    "format": "jpg",
+    "title": "bg-sjb-harbor-night.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-sjb-light-storm.jpg",
+    "url": "src/assets/sjb-flyer/bg-sjb-light-storm.jpg",
+    "size": 450404,
+    "format": "jpg",
+    "title": "bg-sjb-light-storm.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-sjb-neon-bowl.jpg",
+    "url": "src/assets/sjb-flyer/bg-sjb-neon-bowl.jpg",
+    "size": 474433,
+    "format": "jpg",
+    "title": "bg-sjb-neon-bowl.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-sjb-prime-time.jpg",
+    "url": "src/assets/sjb-flyer/bg-sjb-prime-time.jpg",
+    "size": 416013,
+    "format": "jpg",
+    "title": "bg-sjb-prime-time.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-sjb-straighton-dusk.jpg",
+    "url": "src/assets/sjb-flyer/bg-sjb-straighton-dusk.jpg",
+    "size": 365500,
+    "format": "jpg",
+    "title": "bg-sjb-straighton-dusk.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-sjb-straighton-fireworks.jpg",
+    "url": "src/assets/sjb-flyer/bg-sjb-straighton-fireworks.jpg",
+    "size": 460800,
+    "format": "jpg",
+    "title": "bg-sjb-straighton-fireworks.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-sjb-straighton-night.jpg",
+    "url": "src/assets/sjb-flyer/bg-sjb-straighton-night.jpg",
+    "size": 376494,
+    "format": "jpg",
+    "title": "bg-sjb-straighton-night.jpg"
+  },
+  {
+    "path": "src/assets/sjb-flyer/bg-sjb-straighton-wide.jpg",
+    "url": "src/assets/sjb-flyer/bg-sjb-straighton-wide.jpg",
+    "size": 310713,
+    "format": "jpg",
+    "title": "bg-sjb-straighton-wide.jpg"
+  },
+  {
+    "path": "src/assets/sjb-sequence/dark-panels.jpg",
+    "url": "src/assets/sjb-sequence/dark-panels.jpg",
+    "size": 305152,
+    "format": "jpg",
+    "title": "dark-panels.jpg"
+  },
+  {
+    "path": "src/assets/sjb-sequence/dark-v2-panels.jpg",
+    "url": "src/assets/sjb-sequence/dark-v2-panels.jpg",
+    "size": 320775,
+    "format": "jpg",
+    "title": "dark-v2-panels.jpg"
+  },
+  {
+    "path": "src/assets/sjb-sequence/light-panels.jpg",
+    "url": "src/assets/sjb-sequence/light-panels.jpg",
+    "size": 242331,
+    "format": "jpg",
+    "title": "light-panels.jpg"
+  },
+  {
+    "path": "src/assets/sjb-sequence/light-v2-panels.jpg",
+    "url": "src/assets/sjb-sequence/light-v2-panels.jpg",
+    "size": 276110,
+    "format": "jpg",
+    "title": "light-v2-panels.jpg"
+  },
+  {
+    "path": "src/assets/sjb-sequence/set2-panels.jpg",
+    "url": "src/assets/sjb-sequence/set2-panels.jpg",
+    "size": 128748,
+    "format": "jpg",
+    "title": "set2-panels.jpg"
+  },
+  {
+    "path": "src/assets/sjb-sequence/set2-v2-panels.jpg",
+    "url": "src/assets/sjb-sequence/set2-v2-panels.jpg",
+    "size": 190872,
+    "format": "jpg",
+    "title": "set2-v2-panels.jpg"
+  },
+  {
+    "path": "src/assets/sjb-sequence/set3-panels.jpg",
+    "url": "src/assets/sjb-sequence/set3-panels.jpg",
+    "size": 176914,
+    "format": "jpg",
+    "title": "set3-panels.jpg"
+  },
+  {
+    "path": "src/assets/sjb-sequence/set3-v2-panels.jpg",
+    "url": "src/assets/sjb-sequence/set3-v2-panels.jpg",
+    "size": 174380,
+    "format": "jpg",
+    "title": "set3-v2-panels.jpg"
+  },
+  {
+    "path": "src/assets/sjb-sequence/set4-panels.jpg",
+    "url": "src/assets/sjb-sequence/set4-panels.jpg",
+    "size": 281645,
+    "format": "jpg",
+    "title": "set4-panels.jpg"
+  },
+  {
+    "path": "src/assets/sjb-sequence/set4-v2-panels.jpg",
+    "url": "src/assets/sjb-sequence/set4-v2-panels.jpg",
+    "size": 320205,
+    "format": "jpg",
+    "title": "set4-v2-panels.jpg"
+  },
+  {
+    "path": "src/assets/sjb-set5-hires/email-detail-rebuild.jpg",
+    "url": "src/assets/sjb-set5-hires/email-detail-rebuild.jpg",
+    "size": 220226,
+    "format": "jpg",
+    "title": "email-detail-rebuild.jpg"
+  },
+  {
+    "path": "src/assets/sjb-set5-hires/portrait-detail-rebuild.jpg",
+    "url": "src/assets/sjb-set5-hires/portrait-detail-rebuild.jpg",
+    "size": 395765,
+    "format": "jpg",
+    "title": "portrait-detail-rebuild.jpg"
+  },
+  {
+    "path": "src/assets/sjb-set5-hires/story-detail-rebuild.jpg",
+    "url": "src/assets/sjb-set5-hires/story-detail-rebuild.jpg",
+    "size": 274976,
+    "format": "jpg",
+    "title": "story-detail-rebuild.jpg"
+  },
+  {
+    "path": "src/assets/sjb-set5-hires/wide-detail-rebuild.jpg",
+    "url": "src/assets/sjb-set5-hires/wide-detail-rebuild.jpg",
+    "size": 283015,
+    "format": "jpg",
+    "title": "wide-detail-rebuild.jpg"
+  },
+  {
+    "path": "src/assets/sjb-set5-variety/leather-end-on.png",
+    "url": "src/assets/sjb-set5-variety/leather-end-on.png",
+    "size": 2972742,
+    "format": "png",
+    "title": "leather-end-on.png"
+  },
+  {
+    "path": "src/assets/sjb-set5-variety/leather-three-quarter.png",
+    "url": "src/assets/sjb-set5-variety/leather-three-quarter.png",
+    "size": 3446719,
+    "format": "png",
+    "title": "leather-three-quarter.png"
+  },
+  {
+    "path": "src/assets/sjb-set5-variety/left-flight.jpg",
+    "url": "src/assets/sjb-set5-variety/left-flight.jpg",
+    "size": 249391,
+    "format": "jpg",
+    "title": "left-flight.jpg"
+  },
+  {
+    "path": "src/assets/sjb-set5-variety/motion-border.jpg",
+    "url": "src/assets/sjb-set5-variety/motion-border.jpg",
+    "size": 145868,
+    "format": "jpg",
+    "title": "motion-border.jpg"
+  },
+  {
+    "path": "src/assets/sjb-set5-variety/navy-ascending.png",
+    "url": "src/assets/sjb-set5-variety/navy-ascending.png",
+    "size": 3361090,
+    "format": "png",
+    "title": "navy-ascending.png"
+  },
+  {
+    "path": "src/assets/sjb-set5-variety/palm-frame.jpg",
+    "url": "src/assets/sjb-set5-variety/palm-frame.jpg",
+    "size": 334682,
+    "format": "jpg",
+    "title": "palm-frame.jpg"
+  },
+  {
+    "path": "src/assets/sjb-set5-variety/palm-fronds.png",
+    "url": "src/assets/sjb-set5-variety/palm-fronds.png",
+    "size": 5342008,
+    "format": "png",
+    "title": "palm-fronds.png"
+  },
+  {
+    "path": "src/assets/sjb-set5-variety/panoramic-flight.jpg",
+    "url": "src/assets/sjb-set5-variety/panoramic-flight.jpg",
+    "size": 217099,
+    "format": "jpg",
+    "title": "panoramic-flight.jpg"
+  },
+  {
+    "path": "src/assets/sjb-set5-variety/portrait-sweep.jpg",
+    "url": "src/assets/sjb-set5-variety/portrait-sweep.jpg",
+    "size": 417454,
+    "format": "jpg",
+    "title": "portrait-sweep.jpg"
+  },
+  {
+    "path": "src/assets/sjb-set5-variety/power-burst-center.jpg",
+    "url": "src/assets/sjb-set5-variety/power-burst-center.jpg",
+    "size": 300031,
+    "format": "jpg",
+    "title": "power-burst-center.jpg"
+  },
+  {
+    "path": "src/assets/sjb-set5-variety/power-email-closeup.jpg",
+    "url": "src/assets/sjb-set5-variety/power-email-closeup.jpg",
+    "size": 276406,
+    "format": "jpg",
+    "title": "power-email-closeup.jpg"
+  },
+  {
+    "path": "src/assets/sjb-set5-variety/power-football-comet.png",
+    "url": "src/assets/sjb-set5-variety/power-football-comet.png",
+    "size": 2679638,
+    "format": "png",
+    "title": "power-football-comet.png"
+  },
+  {
+    "path": "src/assets/sjb-set5-variety/power-light-horizon.jpg",
+    "url": "src/assets/sjb-set5-variety/power-light-horizon.jpg",
+    "size": 168349,
+    "format": "jpg",
+    "title": "power-light-horizon.jpg"
+  },
+  {
+    "path": "src/assets/sjb-set5-variety/power-portrait.jpg",
+    "url": "src/assets/sjb-set5-variety/power-portrait.jpg",
+    "size": 470042,
+    "format": "jpg",
+    "title": "power-portrait.jpg"
+  },
+  {
+    "path": "src/assets/sjb-set5-variety/power-square.jpg",
+    "url": "src/assets/sjb-set5-variety/power-square.jpg",
+    "size": 590400,
+    "format": "jpg",
+    "title": "power-square.jpg"
+  },
+  {
+    "path": "src/assets/sjb-set5-variety/power-story.jpg",
+    "url": "src/assets/sjb-set5-variety/power-story.jpg",
+    "size": 229151,
+    "format": "jpg",
+    "title": "power-story.jpg"
+  },
+  {
+    "path": "src/assets/sjb-set5-variety/power-ultrawide.jpg",
+    "url": "src/assets/sjb-set5-variety/power-ultrawide.jpg",
+    "size": 201064,
+    "format": "jpg",
+    "title": "power-ultrawide.jpg"
+  },
+  {
+    "path": "src/assets/sjb-set5-variety/power-wide.jpg",
+    "url": "src/assets/sjb-set5-variety/power-wide.jpg",
+    "size": 362622,
+    "format": "jpg",
+    "title": "power-wide.jpg"
+  },
+  {
+    "path": "src/assets/sjb-set5-variety/square-lift.jpg",
+    "url": "src/assets/sjb-set5-variety/square-lift.jpg",
+    "size": 512279,
+    "format": "jpg",
+    "title": "square-lift.jpg"
+  },
+  {
+    "path": "src/assets/sjb-set5-variety/stadium-clean.jpg",
+    "url": "src/assets/sjb-set5-variety/stadium-clean.jpg",
+    "size": 204391,
+    "format": "jpg",
+    "title": "stadium-clean.jpg"
+  },
+  {
+    "path": "src/assets/sjb-set5-variety/story-rise.jpg",
+    "url": "src/assets/sjb-set5-variety/story-rise.jpg",
+    "size": 237731,
+    "format": "jpg",
+    "title": "story-rise.jpg"
+  },
+  {
+    "path": "src/assets/sjb-set6-bg/bg-banner-2x1.jpg",
+    "url": "src/assets/sjb-set6-bg/bg-banner-2x1.jpg",
+    "size": 127463,
+    "format": "jpg",
+    "title": "bg-banner-2x1.jpg"
+  },
+  {
+    "path": "src/assets/sjb-set6-bg/bg-portrait-4x5.jpg",
+    "url": "src/assets/sjb-set6-bg/bg-portrait-4x5.jpg",
+    "size": 163963,
+    "format": "jpg",
+    "title": "bg-portrait-4x5.jpg"
+  },
+  {
+    "path": "src/assets/sjb-set6-bg/bg-story-9x16.jpg",
+    "url": "src/assets/sjb-set6-bg/bg-story-9x16.jpg",
+    "size": 221893,
+    "format": "jpg",
+    "title": "bg-story-9x16.jpg"
+  },
+  {
+    "path": "src/assets/sjb-set6-bg/bg-wide-16x9.jpg",
+    "url": "src/assets/sjb-set6-bg/bg-wide-16x9.jpg",
+    "size": 190279,
+    "format": "jpg",
+    "title": "bg-wide-16x9.jpg"
+  },
+  {
+    "path": "src/assets/sjb-set6-bg/light-banner-2x1.jpg",
+    "url": "src/assets/sjb-set6-bg/light-banner-2x1.jpg",
+    "size": 225244,
+    "format": "jpg",
+    "title": "light-banner-2x1.jpg"
+  },
+  {
+    "path": "src/assets/sjb-set6-bg/light-portrait-4x5.jpg",
+    "url": "src/assets/sjb-set6-bg/light-portrait-4x5.jpg",
+    "size": 258428,
+    "format": "jpg",
+    "title": "light-portrait-4x5.jpg"
+  },
+  {
+    "path": "src/assets/sjb-set6-bg/light-story-9x16.jpg",
+    "url": "src/assets/sjb-set6-bg/light-story-9x16.jpg",
+    "size": 335110,
+    "format": "jpg",
+    "title": "light-story-9x16.jpg"
+  },
+  {
+    "path": "src/assets/sjb-set6-bg/light-wide-16x9.jpg",
+    "url": "src/assets/sjb-set6-bg/light-wide-16x9.jpg",
+    "size": 264914,
+    "format": "jpg",
+    "title": "light-wide-16x9.jpg"
+  },
+  {
+    "path": "src/assets/sjb-stadium/stadium-night-pano-2x1.jpg",
+    "url": "src/assets/sjb-stadium/stadium-night-pano-2x1.jpg",
+    "size": 329349,
+    "format": "jpg",
+    "title": "stadium-night-pano-2x1.jpg"
+  },
+  {
+    "path": "src/assets/sjb-stadium/stadium-night-portrait-3x4.jpg",
+    "url": "src/assets/sjb-stadium/stadium-night-portrait-3x4.jpg",
+    "size": 422325,
+    "format": "jpg",
+    "title": "stadium-night-portrait-3x4.jpg"
+  },
+  {
+    "path": "src/assets/sjb-stadium/stadium-night-portrait-4x5.jpg",
+    "url": "src/assets/sjb-stadium/stadium-night-portrait-4x5.jpg",
+    "size": 401152,
+    "format": "jpg",
+    "title": "stadium-night-portrait-4x5.jpg"
+  },
+  {
+    "path": "src/assets/sjb-stadium/stadium-night-square-1x1.jpg",
+    "url": "src/assets/sjb-stadium/stadium-night-square-1x1.jpg",
+    "size": 557280,
+    "format": "jpg",
+    "title": "stadium-night-square-1x1.jpg"
+  },
+  {
+    "path": "src/assets/sjb-stadium/stadium-night-story-9x16.jpg",
+    "url": "src/assets/sjb-stadium/stadium-night-story-9x16.jpg",
+    "size": 386035,
+    "format": "jpg",
+    "title": "stadium-night-story-9x16.jpg"
+  },
+  {
+    "path": "src/assets/sjb-stadium/stadium-night-wide-16x9.jpg",
+    "url": "src/assets/sjb-stadium/stadium-night-wide-16x9.jpg",
+    "size": 346493,
+    "format": "jpg",
+    "title": "stadium-night-wide-16x9.jpg"
+  },
+  {
+    "path": "src/assets/sjb-venue-plates/plate-16x9.jpg",
+    "url": "src/assets/sjb-venue-plates/plate-16x9.jpg",
+    "size": 350868,
+    "format": "jpg",
+    "title": "plate-16x9.jpg"
+  },
+  {
+    "path": "src/assets/sjb-venue-plates/plate-1x1.jpg",
+    "url": "src/assets/sjb-venue-plates/plate-1x1.jpg",
+    "size": 517900,
+    "format": "jpg",
+    "title": "plate-1x1.jpg"
+  },
+  {
+    "path": "src/assets/sjb-venue-plates/plate-2x1.jpg",
+    "url": "src/assets/sjb-venue-plates/plate-2x1.jpg",
+    "size": 302100,
+    "format": "jpg",
+    "title": "plate-2x1.jpg"
+  },
+  {
+    "path": "src/assets/sjb-venue-plates/plate-3x4.jpg",
+    "url": "src/assets/sjb-venue-plates/plate-3x4.jpg",
+    "size": 389947,
+    "format": "jpg",
+    "title": "plate-3x4.jpg"
+  },
+  {
+    "path": "src/assets/sjb-venue-plates/plate-4x5.jpg",
+    "url": "src/assets/sjb-venue-plates/plate-4x5.jpg",
+    "size": 377829,
+    "format": "jpg",
+    "title": "plate-4x5.jpg"
+  },
+  {
+    "path": "src/assets/sjb-venue-plates/plate-9x16.jpg",
+    "url": "src/assets/sjb-venue-plates/plate-9x16.jpg",
+    "size": 316924,
+    "format": "jpg",
+    "title": "plate-9x16.jpg"
+  }
+]

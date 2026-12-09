@@ -4,6 +4,8 @@ import { Badge, Button } from "@/design-system/element";
 import { SjbShell } from "@/components/events/SjbShare";
 import { SjbSectionIcon } from "@/components/events/SjbSectionIcon";
 import { PlanZoomFrame } from "@/components/events/PlanZoomFrame";
+import { AreaAssetStrip } from './AreaAssetStrip';
+import type { SjbAssetArea } from '@/lib/sjb-asset-index';
 
 export type SjbAreaStatus = "Current" | "In progress" | "Test" | "Retired" | "Waiting";
 export interface SjbAreaSection {
@@ -20,13 +22,14 @@ export interface SjbAreaPageProps {
   hero?: { image: string; label: string };
   sections: readonly SjbAreaSection[];
   className?: string;
+  assetArea?: SjbAssetArea;
 }
 
 export function areaInitialOpen(firstId: string | undefined, hash: string, ids: readonly string[]) {
   return new Set([...(firstId ? [firstId] : []), ...(ids.includes(hash) ? [hash] : [])]);
 }
 
-export function SjbAreaPage({ title, caption, hero, sections, className = "" }: SjbAreaPageProps) {
+export function SjbAreaPage({ title, caption, hero, sections, className = "", assetArea }: SjbAreaPageProps) {
   const location = useLocation();
   const nav = useRef<HTMLElement>(null);
   const sectionsRef = useRef(sections);
@@ -64,6 +67,7 @@ export function SjbAreaPage({ title, caption, hero, sections, className = "" }: 
     <h1 className="mb-4 text-2xl font-semibold">{title}</h1>
     {hero ? <PlanZoomFrame label={hero.label}><img src={hero.image} alt={hero.label} className="h-auto w-full" /></PlanZoomFrame> : <div className="flex min-h-40 items-center justify-center border border-dashed border-border bg-muted text-sm text-muted-foreground">Preview to follow</div>}
     <p className="mt-3 text-sm text-muted-foreground">{caption}</p>
+    {assetArea && <AreaAssetStrip area={assetArea} />}
     <nav ref={nav} aria-label={`${title.split(" · ")[0]} sections`} className="sticky top-[var(--sjb-area-nav-top,0px)] z-10 mt-6 overflow-x-auto border-y border-border bg-background shadow-sm">
       <div className="flex w-max min-w-full">{sections.map(section => <Button asChild key={section.id} variant="ghost" className="h-auto min-h-20 w-32 shrink-0 flex-col gap-2 whitespace-normal rounded-none px-3 py-3 text-xs">
         <a href={`#${section.id}`} onClick={event => {

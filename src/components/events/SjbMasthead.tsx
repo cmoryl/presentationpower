@@ -24,7 +24,7 @@ const hex = (id: string) => SJB_COLORS.find((c) => c.id === id)?.hex ?? "#000";
 const PLATE = SJB_STADIUM_RENDERS.find((r) => r.ratio === "2:1") ?? SJB_STADIUM_RENDERS[0];
 
 const AREA_LABELS: Record<string, string> = {
-  brand: "Brand", tailgate: "Tailgate", "main-stage": "Main stage", marketing: "Marketing", print: "Print", signage: "Signage",
+  brand: "Brand", tailgate: "Tailgate", "main-stage": "Main stage", marketing: "Socials", print: "Print", signage: "Signage",
   "event-materials": "Event materials", "creator-zone": "Creator Zone", venue: "Game day", production: "Production", share: "Share",
 };
 const AREA_ICONS: Record<string, string> = {
@@ -35,7 +35,7 @@ const AREA_ICONS: Record<string, string> = {
 const SECTION: Record<string, string> = {
   "brand-kit": "Brand kit", designers: "Designer files", guide: "Brand guide", lettering: "Lettering spec",
   "single-colour": "Single-colour logos", billboards: "Digital billboards",
-  social: "Social posts", "social-calendar": "Social calendar", "stadium-policies": "Stadium policies",
+  social: "Socials", "stadium-policies": "Stadium policies",
   stadium: "Stadium", badges: "Attendee badges", tshirts: "T-shirts", production: "Production register",
   "email-banners": "Email banners", tailgate: "Tailgate", "main-stage": "Main stage", "creator-zone": "Creator Zone",
 };

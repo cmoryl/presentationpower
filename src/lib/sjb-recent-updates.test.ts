@@ -8,7 +8,7 @@ describe("Bowl recent updates bar", () => {
     expect(links.some((l) => l.includes("/events/san-juan-bowl/billboards"))).toBe(true);
     expect(links.some((l) => l.includes("/events/san-juan-bowl/tshirts"))).toBe(false);
     expect(links.some((l) => l.includes("/events/san-juan-bowl/badges"))).toBe(false);
-    expect(links.some((l) => l.includes("/events/san-juan-bowl/social-calendar"))).toBe(true);
+    expect(links.some((l) => l.includes("/events/san-juan-bowl/social-calendar"))).toBe(false);
     expect(links.some((l) => l.includes("san-juan-bowl") && l.includes("$eventId"))).toBe(true);
   });
 

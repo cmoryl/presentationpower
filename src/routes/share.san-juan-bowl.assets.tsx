@@ -4,6 +4,7 @@ import { SjbShareProvider } from '@/components/events/SjbShare';
 import { set5RemovalsOptions } from '@/lib/sjb-set5-availability';
 import { masterAssetRemovalsOptions } from '@/lib/sjb-master-asset-availability';
 export const Route = createFileRoute('/share/san-juan-bowl/assets')({
+  validateSearch: (s: Record<string, unknown>): { area?: string } => typeof s["area"] === "string" ? { area: s["area"] } : {},
   loader: ({ context }) => Promise.all([
     context.queryClient.ensureQueryData(set5RemovalsOptions),
     context.queryClient.ensureQueryData(masterAssetRemovalsOptions),

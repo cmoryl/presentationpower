@@ -2,7 +2,6 @@
 // here whenever a Bowl page or artwork is created or refreshed.
 import type { LinkOptions } from "@tanstack/react-router";
 import policiesEn from "@/assets/san-juan-bowl/policies/policies-en.png.asset.json";
-import calendarGround from "@/assets/sjb-calendar-style/light-ground.jpg.asset.json";
 import socialPosts from "@/assets/sjb-canva/light-tickets-ig.png.asset.json";
 import stadiumHome from "@/assets/sjb-stadium/stadium-night-wide-16x9.jpg";
 import { KIT_RELEASES } from "./brand-kit-releases";
@@ -88,13 +87,6 @@ export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
     date: "Nov 15, 2026",
     image: animationPreview.url,
     link: { to: "/events/san-juan-bowl/brand-kit", hash: "animations" },
-  },
-  {
-    title: "Social calendar",
-    detail: "Interactive month view with look filters, a live today marker and a day panel.",
-    date: "Nov 12, 2026",
-    image: calendarGround.url,
-    link: { to: "/events/san-juan-bowl/social-calendar" },
   },
   {
     title: "Event home",
