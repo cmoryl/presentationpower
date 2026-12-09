@@ -2,7 +2,7 @@ import fresno from "@/assets/sjb-team-helmets/helmet-fresno-state.png.asset.json
 import south from "@/assets/sjb-team-helmets/helmet-south-alabama.png.asset.json";
 import pair from "@/assets/sjb-team-helmets/helmets-two-teams.png.asset.json";
 
-/** Transparent helmet cut-outs supplied by Chris 2026-12-08, metadata-stripped, pixels unchanged.
+/** Transparent helmet cut-outs supplied by TransPerfect 2026-12-08, metadata-stripped, pixels unchanged.
  * Illustrative helmet artwork: not team-issued equipment photography and no separate school approval recorded. */
 export interface SjbTeamHelmet { id: string; team: "home" | "away" | "both"; nameEn: string; nameEs: string; url: string; file: string; w: number; h: number }
 export const SJB_TEAM_HELMETS: readonly SjbTeamHelmet[] = [

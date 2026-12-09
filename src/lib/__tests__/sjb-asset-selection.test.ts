@@ -80,7 +80,7 @@ describe('Bowl selected asset ZIP', () => {
     expect(sources.filter(asset => asset.id.startsWith('team-logo-legacy-')).map(asset => asset.file)).toEqual(['fs.png', 'ja.png']);
     expect(sources.every(asset => !asset.file.includes('brand-guidelines'))).toBe(true);
   });
-  it('includes the Chris-approved Myke Towers source as one public unchanged JPEG', () => {
+  it('includes the TransPerfect-approved Myke Towers source as one public unchanged JPEG', () => {
     const sources = SJB_SELECTABLE_ASSETS.filter(asset => asset.group === 'Marketing-myke-towers' && asset.id === 'myke-towers-halftime-source');
     expect(sources).toHaveLength(1);
     expect(sources[0]?.file).toBe('myke-towers-halftime-original.jpeg');

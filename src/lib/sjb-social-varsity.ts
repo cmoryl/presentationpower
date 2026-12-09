@@ -1,11 +1,11 @@
-/** Varsity Print social frames (Chris approved 2026-12-05). JPGs carry placeholder example content. */
+/** Varsity Print social frames (TransPerfect approved 2026-12-05). JPGs carry placeholder example content. */
 import allPsd from "@/assets/sjb-varsity-active-layered-psd.zip.asset.json";
 import { sjbVarsityTemplateRetired } from "./sjb-retired-announcements";
 
 export const SJB_VARSITY_CANVA_MASTER = "https://www.canva.com/d/BmC1NGhwDv8E5EO";
 /** Spanish all-in-one Canva master (10 pages). */
 export const SJB_VARSITY_CANVA_MASTER_ES = "https://www.canva.com/d/BvEMKDoyPZsTGTu";
-/** White set = same layout/layers as cream; white + faint navy grain background and white frame layer swapped in (Chris requested 2026-12-06). */
+/** White set = same layout/layers as cream; white + faint navy grain background and white frame layer swapped in (TransPerfect requested 2026-12-06). */
 export const SJB_VARSITY_CANVA_MASTER_WHITE = "https://www.canva.com/d/2EF6GecWiyHi0lq";
 export const SJB_VARSITY_CANVA_MASTER_WHITE_ES = "https://www.canva.com/d/7Snd79OrZE_nb_f";
 const dir = "/downloads/sjb-social-varsity";
@@ -48,7 +48,7 @@ export const SJB_VARSITY_TEMPLATE_SOURCES = [
   mp4Url: `${SJB_VARSITY_ANIM_DIR}/${mp4}`,
   gif,
   gifUrl: `${SJB_VARSITY_ANIM_DIR}/${gif}`,
-  /** Per-template layered Canva masters (EN + ES). PUBLIC for all users, /share included (Chris 2026-12-06). */
+  /** Per-template layered Canva masters (EN + ES). PUBLIC for all users, /share included (TransPerfect 2026-12-06). */
   canvaUrl: canvaUrl as string,
   esFile,
   esUrl: `${dir}/${esFile}`,

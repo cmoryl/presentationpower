@@ -40,7 +40,7 @@ function TailgateSectionContent({ section }: { section: Section }) {
   if (section.id === "el-gran-combo") return userId ? <ElGranComboMaterials id="tailgate-artist-originals" /> : <p className="text-sm text-muted-foreground">El Gran Combo pre-game performance · Artist originals and approval contacts remain restricted to authorised staff.</p>;
   if (section.id === "signs") return <>
     <ProductionVisuals layout="wide" visuals={[
-      { label: SJB_TAILGATE_LIVE_FILE.title, image: SJB_TAILGATE_LIVE_FILE.png, source: "Chris's supplied TAILGATE/PORTÓN banner; unchanged live source.", files: [{ label: "Illustrator source", url: SJB_TAILGATE_LIVE_FILE.ai, download: "tailgate_start2.ai" }] },
+      { label: SJB_TAILGATE_LIVE_FILE.title, image: SJB_TAILGATE_LIVE_FILE.png, source: "TransPerfect's supplied TAILGATE/PORTÓN banner; unchanged live source.", files: [{ label: "Illustrator source", url: SJB_TAILGATE_LIVE_FILE.ai, download: "tailgate_start2.ai" }] },
       { label: SJB_TAILGATE_WHITE_BANNER.title, image: SJB_TAILGATE_WHITE_BANNER.png, source: "Separate white table-wrap review; not approved for print.", files: [{ label: "Review PDF", url: SJB_TAILGATE_WHITE_BANNER.pdf, download: `${SJB_TAILGATE_WHITE_BANNER.file}.pdf` }] },
     ]} />
     <p className="mt-4 text-sm text-muted-foreground">{SJB_FOOTBALL_WAYFINDING.length} supplied football wayfinding colourways and {SJB_REGISTRATION_TABLE_WRAPS.length} registration table-face versions remain in the full Event signs set.</p>

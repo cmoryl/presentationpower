@@ -1,12 +1,12 @@
 // San Juan Bowl — the one-sheet logo guide.
 //
-// Four supplied files, four rules, nothing else. Chris set these rules on
+// Four supplied files, four rules, nothing else. TransPerfect set these rules on
 // 2026-12-07: light ground takes the regular logo, dark ground takes the white
 // outlined logo, and when a job prints in one colour only the ink flips —
 // dark against light, light against dark.
 //
 // Every file listed here is served byte-for-byte as supplied; the hashes below
-// are the SHA-256 of the files Chris sent in "For_Team_SJB_Logo_Set.zip".
+// are the SHA-256 of the files TransPerfect sent in "For_Team_SJB_Logo_Set.zip".
 
 import colorPng from "@/assets/san-juan-bowl/sjb-logo-color.png.asset.json";
 import colorSvg from "@/assets/san-juan-bowl/sjb-logo-color.svg.asset.json";

@@ -19,7 +19,7 @@ describe("Tailgate comparison without changing current artwork", () => {
     expect(a?.combinedPdf).toBe(SJB_TAILGATE_STAGE_PACKAGE.combinedPdf);
     expect(a?.zip).toBe(SJB_TAILGATE_STAGE_PACKAGE.zip);
     expect(SJB_TAILGATE_STAGE_LOOKS.filter(look => look.status === "Current").map(look => look.id)).toEqual(["a"]);
-    expect(SJB_WORKSTREAMS.find(work => work.id === "tailgate-dimensions")?.status).toBe("built from designer's file · awaiting Chris's review");
+    expect(SJB_WORKSTREAMS.find(work => work.id === "tailgate-dimensions")?.status).toBe("built from designer's file · awaiting TransPerfect's review");
   });
   for (const id of ["b", "c"] as const) {
     it(`${id.toUpperCase()} has four strips, two pennants, front and badge at supplied sizes`, () => {

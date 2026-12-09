@@ -9,11 +9,11 @@ export function MarketingImages() {
     <section id="bowl-marketing-images" aria-labelledby="bowl-marketing-images-heading" className="scroll-mt-48 border-t border-border pt-6 text-foreground" data-export-ignore="true">
       <h2 id="bowl-marketing-images-heading" className="text-2xl font-semibold">Marketing images · Designer originals</h2>
       <p className="mt-2 text-sm text-muted-foreground">Six supplied Shutterstock images, licensed for San Juan Bowl marketing use as confirmed by the user. Original JPGs are unchanged; these are stock images, not photographs of Bowl participants.</p>
-      <p className="mt-2 text-sm text-muted-foreground">Tier 3 · Campaign imagery. Finished designs still require Chris’s authorship or sign-off; image licensing does not imply campaign approval.</p>
+      <p className="mt-2 text-sm text-muted-foreground">Tier 3 · Campaign imagery. Finished designs still require TransPerfect’s authorship or sign-off; image licensing does not imply campaign approval.</p>
       <ProductionVisuals visuals={SJB_MARKETING_IMAGES} />
       <div className="mt-6 border-t border-border pt-6">
         <h3 className="text-xl font-semibold">Myke Towers · Halftime campaign</h3>
-        <p className="mt-2 text-sm text-muted-foreground">Chris supplied this performer photograph on December 8. The 800 × 1128 original is unchanged and retained for coordinated halftime billboards and new campaign artwork.</p>
+        <p className="mt-2 text-sm text-muted-foreground">TransPerfect supplied this performer photograph on December 8. The 800 × 1128 original is unchanged and retained for coordinated halftime billboards and new campaign artwork.</p>
         <p className="mt-2 text-sm text-muted-foreground">Performance time, duration, set list and promotional approval are not recorded. This source photograph does not establish approval of a finished promotion.</p>
         <ProductionVisuals visuals={[SJB_MYKE_TOWERS_IMAGE]} />
       </div>

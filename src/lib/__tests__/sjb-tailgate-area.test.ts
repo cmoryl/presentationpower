@@ -51,8 +51,8 @@ describe("One internal Tailgate area", () => {
     const work = SJB_WORKSTREAMS.find(item => item.id === "tailgate-dimensions");
     expect(tailgateOpenItems()).toBe(work?.open);
     expect(tailgateOpenItems()).toContain("Confirm the second entrance header dimensions and artwork requirements.");
-    expect(tailgateOpenItems()).toContain("Chris to decide on test looks B and C; neither is approved or replaces current A.");
-    expect(work?.status).toBe("built from designer's file · awaiting Chris's review");
+    expect(tailgateOpenItems()).toContain("TransPerfect to decide on test looks B and C; neither is approved or replaces current A.");
+    expect(work?.status).toBe("built from designer's file · awaiting TransPerfect's review");
   });
   it("points both Tailgate update cards at the same Stage section", () => {
     const cards = SJB_RECENT_UPDATES.filter(update => update.title.startsWith("Tailgate stage"));

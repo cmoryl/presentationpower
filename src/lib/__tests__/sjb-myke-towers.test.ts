@@ -53,7 +53,7 @@ describe("Myke Towers halftime source", () => {
     }
   });
 
-  it("includes the Chris-approved original in internal and public designer source downloads", () => {
+  it("includes the TransPerfect-approved original in internal and public designer source downloads", () => {
     expect(SJB_DESIGNER_FILES.some((file) => file.id === "artist-myke-towers-original")).toBe(true);
     const publicSource = SJB_PUBLIC_DESIGNER_FILES.find((file) => file.id === "artist-myke-towers-original");
     expect(publicSource?.files).toEqual([{ label: "Unchanged original JPEG", url: SJB_MYKE_TOWERS_IMAGE.image, kind: "source" }]);

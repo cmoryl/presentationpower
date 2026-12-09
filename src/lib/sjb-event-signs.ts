@@ -1,4 +1,4 @@
-// San Juan Bowl event signs. Current look = Chris's Tailgate/Portón live file (2026-12-07):
+// San Juan Bowl event signs. Current look = TransPerfect's Tailgate/Portón live file (2026-12-07):
 // flat navy, supplied dark-ground shield unchanged, Barlow Condensed Bold Italic caps (Bowl heading face), English/Spanish.
 // Built by scripts/sjb-signs-tailgate-style.py. Earlier Varsity/Canva versions stay in
 // src/assets/sjb-event-signs*/ and in Canva but are no longer shown.
@@ -17,21 +17,21 @@ export const SJB_EVENT_SIGN_TITLES: Record<string, string> = {
   "football-wayfinding-sky": "Wayfinding sign · 3 × 4 ft · Logo only",
   "vip-entrance-arch": "VIP entrance arch · VIP Entrance / Entrada VIP",
   "vip-exit-arch": "VIP exit arch · Exit / Salida",
-  "table-wrap-main-front": "Table wrap · Main table front (Chris’s updated file)",
-  "table-wrap-side-cube": "Table wrap · Side table face · Welcome (Chris’s updated file)",
+  "table-wrap-main-front": "Table wrap · Main table front (TransPerfect’s updated file)",
+  "table-wrap-side-cube": "Table wrap · Side table face · Welcome (TransPerfect’s updated file)",
   "wayfinding-arrow-vip-entrance": "Wayfinding arrow · VIP Entrance / Entrada VIP",
   "wayfinding-arrow-exit": "Wayfinding arrow · Exit / Salida",
 };
 
-/** Chris's supplied live Illustrator file that sets the signage look going forward. */
+/** TransPerfect's supplied live Illustrator file that sets the signage look going forward. */
 export const SJB_TAILGATE_LIVE_FILE = {
-  title: "Tailgate / Portón banner · Chris's live file",
+  title: "Tailgate / Portón banner · TransPerfect's live file",
   wIn: 72, hIn: 12.25,
   ai: liveAi.url,
   png: livePreview.url,
 };
 
-/** Separate review adaptation; never replaces Chris's supplied Illustrator source. */
+/** Separate review adaptation; never replaces TransPerfect's supplied Illustrator source. */
 export const SJB_TAILGATE_WHITE_BANNER = {
   title: "Tailgate / Portón banner · White table-wrap look",
   wIn: SJB_TAILGATE_LIVE_FILE.wIn,
@@ -42,13 +42,13 @@ export const SJB_TAILGATE_WHITE_BANNER = {
   file: "tailgate-banner-white-wrap-review",
 };
 
-/** "flag" = the feather-flag look (Chris's Dec 4 flags): flag sky ground, full-colour shield, white lettering, white + gold diagonal stripes over a navy corner. */
+/** "flag" = the feather-flag look (TransPerfect's Dec 4 flags): flag sky ground, full-colour shield, white lettering, white + gold diagonal stripes over a navy corner. */
 export type SjbSignGround = "dark" | "light" | "flag";
 
-/** Slugs where Chris's own supplied file replaces every generated look (2026-12-07). */
+/** Slugs where TransPerfect's own supplied file replaces every generated look (2026-12-07). */
 const SUPPLIED_SIGNS = new Set(["table-wrap-main-front", "table-wrap-side-cube"]);
 
-/** Chris's latest live football wayfinding files (2026-12-08): lblue-3.pdf, navy-3.pdf and yellow-3.pdf, unchanged. Earlier supplied copies stay archived. */
+/** TransPerfect's latest live football wayfinding files (2026-12-08): lblue-3.pdf, navy-3.pdf and yellow-3.pdf, unchanged. Earlier supplied copies stay archived. */
 export const SJB_FOOTBALL_WAYFINDING = [
   { colour: "sky", title: "Football wayfinding sign · Sky blue" },
   { colour: "dark", title: "Football wayfinding sign · Navy" },
@@ -58,7 +58,7 @@ export const SJB_FOOTBALL_WAYFINDING = [
   return { ...w, file, wIn: 36, hIn: 48, png: url(file, "png"), pdf: url(file, "pdf") };
 });
 
-/** Chris's Registration side-table face versions (2026-12-08), 30 × 30 in, supplied PDFs unchanged. */
+/** TransPerfect's Registration side-table face versions (2026-12-08), 30 × 30 in, supplied PDFs unchanged. */
 export const SJB_REGISTRATION_TABLE_WRAPS = [
   { colour: "white", title: "Registration table face · White with waves" },
   { colour: "sky", title: "Registration table face · Sky blue" },
@@ -76,7 +76,7 @@ export const SJB_EVENT_SIGNS = manifest.filter((p) => p.slug !== "football-wayfi
   svg: url(p.slug, "svg"),
   /** Dark/light ground, with or without the footer frame (gold keyline, CBS mark, SANJUANBOWL.COM). */
   look: (ground: SjbSignGround, footer: boolean) => {
-    // Chris supplied the final table-wrap faces (2026-12-07); they replace every generated look.
+    // TransPerfect supplied the final table-wrap faces (2026-12-07); they replace every generated look.
     if (SUPPLIED_SIGNS.has(p.slug)) {
       const v = `${p.slug}-supplied`;
       return { file: v, png: url(v, "png"), pdf: url(v, "pdf"), svg: "", supplied: true };

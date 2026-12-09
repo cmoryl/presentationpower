@@ -6,7 +6,7 @@ import { SJB_RECREATED_FRAMES } from "@/lib/sjb-recreated-frames";
 
 const checker = { backgroundImage: "repeating-conic-gradient(var(--color-muted) 0 25%, var(--color-background) 0 50%)", backgroundSize: "20px 20px" } as const;
 
-/** Transparent-centre frame overlays; Canva links are public view-only (Chris 2026-12-06). */
+/** Transparent-centre frame overlays; Canva links are public view-only (TransPerfect 2026-12-06). */
 export interface SocialFrameOverlaysProps { hideCanva?: boolean }
 export function SocialFrameOverlays({ hideCanva = false }: SocialFrameOverlaysProps) {
   const [style, setStyle] = useState('full');
@@ -42,7 +42,7 @@ export function SocialFrameOverlays({ hideCanva = false }: SocialFrameOverlaysPr
           <h3 className="font-semibold">{f.name}</h3>
           <p className="text-sm text-muted-foreground" lang="es">{f.nameEs}</p>
           <p className="text-sm text-muted-foreground">{f.width}×{f.height} px · transparent centre</p>
-          <p className="mt-1 text-xs text-muted-foreground">{f.adapted ? 'Aspect-ratio adaptation · Original Canva source below' : 'Chris’s supplied square original'}</p>
+          <p className="mt-1 text-xs text-muted-foreground">{f.adapted ? 'Aspect-ratio adaptation · Original Canva source below' : 'TransPerfect’s supplied square original'}</p>
           <div className="mt-3 flex flex-wrap gap-2">
             <Button asChild variant="outline" size="sm"><a href={f.url} download={f.file}><Download />Download PNG</a></Button>
             <Button asChild variant="outline" size="sm"><a href={f.url2x} download={f.file2x}><Download />Download PNG @2x</a></Button>

@@ -20,7 +20,7 @@ import f6svg from '@/assets/sjb-tailgate-live/tailgate-live-photo-wall.svg.asset
 import f6pdf from '@/assets/sjb-tailgate-live/tailgate-live-photo-wall.pdf.asset.json';
 import f6png from '@/assets/sjb-tailgate-live/tailgate-live-photo-wall.png.asset.json';
 
-/** Current non-stage pieces from Chris's earlier Tailgate banner file. Stage artwork now comes from tailgate-start.ai. */
+/** Current non-stage pieces from TransPerfect's earlier Tailgate banner file. Stage artwork now comes from tailgate-start.ai. */
 export const SJB_TAILGATE_LIVE_LAYOUTS = [
   { id: "tailgate-live-stadium-header", label: "Stadium entrance header", wIn: 480, hIn: 48, count: 1, svg: f0svg.url, pdf: f0pdf.url, image: f0png.url },
   { id: "tailgate-live-barrier", label: "Lightweight barrier", wIn: 90, hIn: 36, count: 1, svg: f1svg.url, pdf: f1pdf.url, image: f1png.url },

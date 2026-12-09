@@ -5,7 +5,7 @@ import { SJB_DESIGNER_FILES, SJB_PUBLIC_DESIGNER_FILES } from "../sjb-designer-f
 import { SJB_WORKSTREAMS } from "../sjb-workstreams";
 import { SJB_RECENT_UPDATES } from "../sjb-recent-updates";
 
-describe("Chris's native Tailgate stage package", () => {
+describe("TransPerfect's native Tailgate stage package", () => {
   it("records every supplied piece at the exact dimensions", () => {
     expect(SJB_TAILGATE_STAGE_PIECES.map(p => [p.id, p.wIn, p.hIn])).toEqual([
       ["tailgate-stage-strip-outer-left", 20, 240],
@@ -20,12 +20,12 @@ describe("Chris's native Tailgate stage package", () => {
     expect(SJB_TAILGATE_STAGE_GROUPS.map(g => [g.id, g.count])).toEqual([["strips", 4], ["pennants", 2], ["front", 1], ["badge", 1]]);
   });
   it("keeps the native source, combined PDF, ZIP and elevation on hosted asset URLs", () => {
-    expect(SJB_TAILGATE_STAGE_SOURCE.label).toBe("Chris's live Illustrator file (tailgate-start.ai)");
+    expect(SJB_TAILGATE_STAGE_SOURCE.label).toBe("TransPerfect's live Illustrator file (tailgate-start.ai)");
     for (const url of [SJB_TAILGATE_STAGE_SOURCE.url, ...Object.values(SJB_TAILGATE_STAGE_PACKAGE)]) expect(url).toMatch(/^\/__l5e\/assets-v1\//);
   });
   it("makes the native stage current in Production, Master Assets and Designer files", () => {
     const work = SJB_WORKSTREAMS.find(w => w.id === "tailgate-dimensions");
-    expect(work?.status).toBe("built from designer's file · awaiting Chris's review");
+    expect(work?.status).toBe("built from designer's file · awaiting TransPerfect's review");
     expect(work?.liveFile.url).toBe(SJB_TAILGATE_STAGE_SOURCE.url);
     expect(work?.previews?.[0]?.url).toBe(SJB_TAILGATE_STAGE_PACKAGE.elevation);
     expect(work?.open).toEqual(expect.arrayContaining([...SJB_TAILGATE_STAGE_OPEN_ITEMS]));
@@ -44,8 +44,8 @@ describe("Chris's native Tailgate stage package", () => {
     expect(designer?.files.filter(f => f.url.endsWith(".svg"))).toEqual([]);
   });
   it("puts the elevation first in Recent updates with a direct Tailgate link", () => {
-    expect(SJB_RECENT_UPDATES.find(update => update.title === "Tailgate stage · Chris's live layouts")).toMatchObject({
-      title: "Tailgate stage · Chris's live layouts",
+    expect(SJB_RECENT_UPDATES.find(update => update.title === "Tailgate stage · TransPerfect's live layouts")).toMatchObject({
+      title: "Tailgate stage · TransPerfect's live layouts",
       date: "Dec 9, 2026",
       image: SJB_TAILGATE_STAGE_PACKAGE.elevation,
       link: { to: "/events/san-juan-bowl/tailgate", hash: "stage" },

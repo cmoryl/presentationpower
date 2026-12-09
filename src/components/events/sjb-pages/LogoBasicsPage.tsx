@@ -1,6 +1,6 @@
 // /events/san-juan-bowl/brand-kit/logo-basics — the one-sheet logo guide.
 //
-// Four supplied files, four rules, one screen. Chris set these rules on
+// Four supplied files, four rules, one screen. TransPerfect set these rules on
 // 2026-12-07 and asked for them kept simple: light ground takes the regular
 // logo, dark ground takes the white outlined logo, and one-colour jobs flip the
 // ink — dark against light, light against dark.
@@ -130,7 +130,7 @@ export function LogoBasicsPage() {
         </section>
 
         <p className="text-xs text-muted-foreground">
-          Files are served exactly as supplied by Chris on {SJB_LOGO_SET.supplied}
+          Files are served exactly as supplied by TransPerfect on {SJB_LOGO_SET.supplied}
           {" "}({SJB_LOGO_SET.source}). Clear space and minimum sizes live in the brand kit.
         </p>
       </div>

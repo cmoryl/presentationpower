@@ -73,7 +73,7 @@ export const SJB_EL_GRAN_COMBO_RULES: readonly SjbArtistUsageRule[] = [
   ] },
   { id: "approval", title: "Mandatory artist approval", sourcePages: [3, 4], items: [
     "Every promotion must be approved by EGC, Corp. These are mandatory 2026 artist guidelines; non-compliance may affect approval.",
-    "No approval of a Bowl promotion is recorded in this package. Artist approval is additional to Chris’s Bowl design authorship or sign-off.",
+    "No approval of a Bowl promotion is recorded in this package. Artist approval is additional to TransPerfect’s Bowl design authorship or sign-off.",
   ] },
 ];
 

@@ -15,11 +15,11 @@ import type { SjbProductionVisual } from "./sjb-production-visuals";
 
 export const SJB_MYKE_TOWERS_RELEASE = { status: "In progress", forRelease: false, label: "In progress · Not for release" } as const;
 
-/** Chris supplied the performer identity and source photograph on 2026-12-08. */
+/** TransPerfect supplied the performer identity and source photograph on 2026-12-08. */
 export const SJB_MYKE_TOWERS = {
   artist: "Myke Towers",
   phase: "Halftime",
-  contextSource: "Chris · 2026-12-08",
+  contextSource: "TransPerfect · 2026-12-08",
   startTime: null,
   duration: null,
   setList: null,
@@ -35,7 +35,7 @@ export const SJB_MYKE_TOWERS_IMAGE = {
   width: 800,
   height: 1128,
   tier: 3,
-  source: "Chris-supplied performer photograph · 800 × 1128 px · Unchanged JPEG · December 8, 2026 · No EXIF metadata; ICC profile retained",
+  source: "TransPerfect-supplied performer photograph · 800 × 1128 px · Unchanged JPEG · December 8, 2026 · No EXIF metadata; ICC profile retained",
 } as const satisfies SjbProductionVisual & {
   width: number;
   height: number;
@@ -58,7 +58,7 @@ export interface SjbMykeTowersBillboard {
   edit: string;
 }
 
-/** Chris's "MT 1080x1080" Canva template look (2026-12-08), adapted into six sizes × English/Spanish; metadata-cleaned exports.
+/** TransPerfect's "MT 1080x1080" Canva template look (2026-12-08), adapted into six sizes × English/Spanish; metadata-cleaned exports.
  * The earlier four portrait billboards stay archived as unreferenced asset pointers. */
 export const SJB_MYKE_TOWERS_BILLBOARDS: readonly SjbMykeTowersBillboard[] = [
   { id: "DAHdKQUr9hs", label: "Square post · 1,080 × 1,080", lang: "en", w: 1080, h: 1080, image: t1080x1080en.url, download: "myke-towers-halftime-1080x1080-en.png", edit: "https://www.canva.com/d/0AdVCkj-bnescpz" },

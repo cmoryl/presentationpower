@@ -3,7 +3,7 @@ import { SJB_WORKSTREAMS } from "./sjb-workstreams";
 
 export const SJB_TAILGATE_PATH = "/events/san-juan-bowl/tailgate" as const;
 export const SJB_TAILGATE_SECTIONS = [
-  { id: "stage", title: "Stage", icon: "stadium", status: "Current", sentence: "Chris's kept layout A, with B and C available as unapproved test looks." },
+  { id: "stage", title: "Stage", icon: "stadium", status: "Current", sentence: "TransPerfect's kept layout A, with B and C available as unapproved test looks." },
   { id: "entrance-portal", title: "Stadium entrance portal", icon: "stadium", status: "Current", sentence: "The supplied header artwork sits within the separately measured entrance structure.", pieceId: "tailgate-live-stadium-header" },
   { id: "barriers", title: "Lightweight barriers", icon: "billboards", status: "Current", sentence: "The existing barrier artwork remains unchanged at its supplied dimensions.", pieceId: "tailgate-live-barrier" },
   { id: "photo-wall", title: "Entry photo wall", icon: "billboards", status: "Waiting", sentence: "The existing structural-area study does not establish a confirmed printable face.", pieceId: "tailgate-live-photo-wall" },

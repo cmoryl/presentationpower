@@ -17,7 +17,7 @@ export function MykeTowersBillboards({ language }: MykeTowersBillboardsProps) {
     <div className="space-y-2">
       <Badge variant="outline">{SJB_MYKE_TOWERS_RELEASE.label}</Badge>
       <h2 id="myke-billboards-heading" className="text-xl font-semibold">Myke Towers · Halftime set</h2>
-      <p className="text-sm text-muted-foreground">Chris’s halftime template look in six sizes, English and Spanish: square, feed, story, widescreen and two billboard sizes. Each one is its own Canva file. Digital-display files, not print masters; promotional approval remains separate.</p>
+      <p className="text-sm text-muted-foreground">TransPerfect’s halftime template look in six sizes, English and Spanish: square, feed, story, widescreen and two billboard sizes. Each one is its own Canva file. Digital-display files, not print masters; promotional approval remains separate.</p>
     </div>
     <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">{boards.map((board) => {
       const image = synced(board.id, board.image);

@@ -6,7 +6,7 @@ import { SJB_VARSITY_ALL_PSD, SJB_VARSITY_ALL_PSD_URL, SJB_VARSITY_CANVA_MASTER,
 type Lang = "en" | "es";
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
-/** Public section: every Varsity Print Canva link (EN + ES) is open to all users, /share included (Chris 2026-12-06). */
+/** Public section: every Varsity Print Canva link (EN + ES) is open to all users, /share included (TransPerfect 2026-12-06). */
 export interface VarsityPrintFramesProps { hideCanva?: boolean }
 export function VarsityPrintFrames({ hideCanva = false }: VarsityPrintFramesProps) {
   const [lang, setLang] = useState<Lang>("en");

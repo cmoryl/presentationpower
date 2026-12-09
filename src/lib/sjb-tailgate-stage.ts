@@ -23,7 +23,7 @@ import badgePdf from "@/assets/sjb-tailgate-stage/tailgate-stage-badge.pdf.asset
 import badgePng from "@/assets/sjb-tailgate-stage/tailgate-stage-badge.png.asset.json";
 
 export const SJB_TAILGATE_STAGE_SOURCE = {
-  label: "Chris's live Illustrator file (tailgate-start.ai)",
+  label: "TransPerfect's live Illustrator file (tailgate-start.ai)",
   url: sourceAi.url,
   updated: "2026-12-09",
 } as const;
@@ -55,11 +55,11 @@ export const SJB_TAILGATE_STAGE_GROUPS = [
   { id: "badge", title: "Badge", count: 1 },
 ] as const;
 
-export const SJB_TAILGATE_STAGE_PROVENANCE = "Built December 9 from Chris's tailgate-start.ai. Off-artboard native Illustrator data was copied operator-for-operator into 1:1 CMYK vector PDFs: paths, CMYK fills/strokes, clip groups and compound paths. Nothing traced, redrawn or recoloured; one uniform scale per piece, with flat grounds extended or a plain band shortened rather than stretched. PNG files are RGB previews. Rev 2, 9 Dec: UserUnit for large pages; preview seams fixed. Use the PDFs; stage SVGs are not included in this revision.";
+export const SJB_TAILGATE_STAGE_PROVENANCE = "Built December 9 from TransPerfect's tailgate-start.ai. Off-artboard native Illustrator data was copied operator-for-operator into 1:1 CMYK vector PDFs: paths, CMYK fills/strokes, clip groups and compound paths. Nothing traced, redrawn or recoloured; one uniform scale per piece, with flat grounds extended or a plain band shortened rather than stretched. PNG files are RGB previews. Rev 2, 9 Dec: UserUnit for large pages; preview seams fixed. Use the PDFs; stage SVGs are not included in this revision.";
 
 export const SJB_TAILGATE_STAGE_OPEN_ITEMS = [
   "No bleed or safe zone yet; the vendor specification is unknown.",
   "Pennant 20 ft is assumed to include the point.",
-  "Lower-front ground is white as in Chris's file.",
+  "Lower-front ground is white as in TransPerfect's file.",
   "Both pennants use the first navy concept; a second navy version and a sky/white version remain in the source file.",
 ] as const;

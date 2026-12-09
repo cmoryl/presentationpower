@@ -40,8 +40,8 @@ export const SJB_TEAM_LOGO_LIBRARY: readonly SjbTeamLogoEntry[] = [
   {
     id: 'fresno-primary', team: 'home', primary: true,
     nameEn: 'Fresno State · Primary Bulldog logo', nameEs: 'Fresno State · Logo principal del Bulldog',
-    noteEn: 'Chris’s December 8 replacement · transparent PNG and editable SVG · Bulldog faces left',
-    noteEs: 'Reemplazo suministrado por Chris el 8 de diciembre · PNG transparente y SVG editable · el Bulldog mira a la izquierda',
+    noteEn: 'TransPerfect’s December 8 replacement · transparent PNG and editable SVG · Bulldog faces left',
+    noteEs: 'Reemplazo suministrado por TransPerfect el 8 de diciembre · PNG transparente y SVG editable · el Bulldog mira a la izquierda',
     preview: SJB_EVENT.home.logo.url, width: 2500, height: 1807,
     files: [
       logoFile('PNG · 2500 × 1807', SJB_EVENT.home.logo.filename, SJB_EVENT.home.logo.url, 'PNG', SJB_EVENT.home.logo.sha256),
@@ -51,8 +51,8 @@ export const SJB_TEAM_LOGO_LIBRARY: readonly SjbTeamLogoEntry[] = [
   {
     id: 'south-primary', team: 'away', primary: true,
     nameEn: 'South Alabama · Primary Jaguars lockup', nameEs: 'South Alabama · Logotipo principal de Jaguars',
-    noteEn: 'Chris’s December 8 replacement · full Jaguar and wordmark lockup · editable sources included',
-    noteEs: 'Reemplazo suministrado por Chris el 8 de diciembre · Jaguar y wordmark completos · fuentes editables incluidas',
+    noteEn: 'TransPerfect’s December 8 replacement · full Jaguar and wordmark lockup · editable sources included',
+    noteEs: 'Reemplazo suministrado por TransPerfect el 8 de diciembre · Jaguar y wordmark completos · fuentes editables incluidas',
     preview: SJB_EVENT.away.logo.url, width: 2000, height: 1584,
     files: [
       logoFile('PNG · 2000 × 1584', SJB_EVENT.away.logo.filename, SJB_EVENT.away.logo.url, 'PNG', SJB_EVENT.away.logo.sha256),
@@ -101,19 +101,19 @@ const legacyDownloads: readonly SjbTeamLogoDownload[] = [
     id: 'team-logo-legacy-fresno-png', team: 'home', entryLabel: 'Fresno State · Earlier fs.png',
     label: 'Earlier supplied PNG · 500 × 500', filename: 'fs.png', url: legacyFresno.url, format: 'PNG',
     sha256: 'f894c93818d0b48b94adcb60a623195176e5bb1e2eef43bf426bb614294f347a', preview: legacyFresno.url, current: 'legacy',
-    note: 'Chris’s original December 6 PNG, retained unchanged as an earlier source; not the current primary logo.',
+    note: 'TransPerfect’s original December 6 PNG, retained unchanged as an earlier source; not the current primary logo.',
   },
   {
     id: 'team-logo-legacy-south-png', team: 'away', entryLabel: 'South Alabama · Earlier ja.png',
     label: 'Earlier supplied PNG · 500 × 500', filename: 'ja.png', url: legacySouthAlabama.url, format: 'PNG',
     sha256: 'd973c59312fac23c9bf93adc86f2afc7817efe72a32d2133fb53ca29fbc26e77', preview: legacySouthAlabama.url, current: 'legacy',
-    note: 'Chris’s original December 6 Jaguar PNG, retained unchanged as an earlier source; not the current primary lockup.',
+    note: 'TransPerfect’s original December 6 Jaguar PNG, retained unchanged as an earlier source; not the current primary lockup.',
   },
 ];
 
 export const SJB_TEAM_LOGO_DOWNLOADS: readonly SjbTeamLogoDownload[] = [...currentDownloads, ...legacyDownloads];
 
-/** Separate institutional guide: staff-only until Chris explicitly approves public distribution. */
+/** Separate institutional guide: staff-only until TransPerfect explicitly approves public distribution. */
 export const SJB_TEAM_UNIVERSITY_GUIDE = {
   title: 'University of South Alabama Brand Guidelines · Version 3.0',
   filename: 'usa-brand-guidelines.pdf',
@@ -121,7 +121,7 @@ export const SJB_TEAM_UNIVERSITY_GUIDE = {
   pages: 97,
   bytes: 15043350,
   sha256: '4161f7b75bbf38f63c8e2ed6b26a36a542cd6fb2062c1c4df787742025f7d54f',
-  suppliedBy: 'Chris',
+  suppliedBy: 'TransPerfect',
   supplied: '2026-12-08',
   note: 'General institutional identity reference. Page 46 reserves athletics marks for athletics use under Department of Athletics supervision and approval; this guide does not replace the 2026 athletics toolkit or record separate school approval.',
 } as const;

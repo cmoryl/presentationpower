@@ -24,7 +24,7 @@ export function SjbDesignerLiveFiles() {
         <p className="mt-2 text-sm text-muted-foreground">{internal
           ? 'Latest registered sources, original layered files and live Canva masters. Saved previews are snapshots, not a new Canva check. Duplicate the live master before adapting; preserve the original.'
           : 'Curated layered and original files for outside designers. Saved previews are snapshots; confirm current artwork, vendor specifications and approvals before use. Canva edit links remain available only to authorised signed-in designers.'}</p>
-        <p className="mt-2 text-sm text-muted-foreground">Chris authors or signs off campaign expression. Supplied badge artwork stays unchanged; printer and artist approval remain separate. Always work from a copy and preserve the original.</p>
+        <p className="mt-2 text-sm text-muted-foreground">TransPerfect authors or signs off campaign expression. Supplied badge artwork stays unchanged; printer and artist approval remain separate. Always work from a copy and preserve the original.</p>
       </header>
       <div className="relative max-w-md">
         <Search className="pointer-events-none absolute left-3 top-3 size-4 text-muted-foreground" />

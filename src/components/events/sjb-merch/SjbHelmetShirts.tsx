@@ -9,7 +9,7 @@ export function SjbHelmetShirts({ fit }: SjbHelmetShirtsProps) {
   return (
     <section id="sjb-helmet-shirts" aria-labelledby="sjb-helmet-shirts-title">
       <h2 id="sjb-helmet-shirts-title" className="text-xl font-semibold text-foreground">Helmet campaign · More in this style</h2>
-      <p className="mt-2 max-w-3xl text-sm text-muted-foreground">Four review treatments using Chris’s supplied campaign lettering, fortress and palms, with {SJB_EVENT.home.name} left and {SJB_EVENT.away.name} right. Original supplied team marks are integrated into illustrative helmet shells.</p>
+      <p className="mt-2 max-w-3xl text-sm text-muted-foreground">Four review treatments using TransPerfect’s supplied campaign lettering, fortress and palms, with {SJB_EVENT.home.name} left and {SJB_EVENT.away.name} right. Original supplied team marks are integrated into illustrative helmet shells.</p>
       <p className="mt-1 max-w-3xl text-xs text-muted-foreground">Tier 3 · Review studies, not approved helmet specifications, photographed garments or print masters. Designer and printer sign-off remain pending; the live designer file is unchanged.</p>
       <figure id="sjb-vintage-shirt-comp" className="mt-6 border-b border-border pb-6">
         <h3 className="mb-3 text-lg font-semibold text-foreground">Vintage football · Supplied comp</h3>

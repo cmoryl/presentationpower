@@ -15,9 +15,9 @@ describe("White Tailgate banner source preservation", () => {
   });
 });
 
-describe("Chris's supplied table-wrap files", () => {
+describe("TransPerfect's supplied table-wrap files", () => {
   for (const slug of ["table-wrap-main-front", "table-wrap-side-cube"]) {
-    it(`${slug} serves Chris's file for every ground and footer option`, () => {
+    it(`${slug} serves TransPerfect's file for every ground and footer option`, () => {
       const s = sign(slug);
       expect(s).toBeDefined();
       const pdfs = new Set<string>();
@@ -33,20 +33,20 @@ describe("Chris's supplied table-wrap files", () => {
         pdfs.add(look.pdf);
         pngs.add(look.png);
       }
-      // One file for all four looks: the ground/footer switches must not swap Chris's artwork.
+      // One file for all four looks: the ground/footer switches must not swap TransPerfect's artwork.
       expect(pdfs.size).toBe(1);
       expect(pngs.size).toBe(1);
     });
   }
 
-  it("the main front wrap keeps the 72 × 30 in size of the file Chris supplied", () => {
+  it("the main front wrap keeps the 72 × 30 in size of the file TransPerfect supplied", () => {
     const s = sign("table-wrap-main-front");
     expect(s?.wIn).toBe(72);
     expect(s?.hIn).toBe(30);
-    expect(s?.title).toBe("Table wrap · Main table front (Chris’s updated file)");
+    expect(s?.title).toBe("Table wrap · Main table front (TransPerfect’s updated file)");
   });
 
-  it("every active sign serves Chris's supplied file", () => {
+  it("every active sign serves TransPerfect's supplied file", () => {
     for (const s of SJB_EVENT_SIGNS) {
       const look = s.look("dark", false);
       expect("supplied" in look && look.supplied).toBe(true);
@@ -72,7 +72,7 @@ describe("Retired VIP arches and wayfinding arrows", () => {
   });
 });
 
-describe("Chris's football wayfinding signs", () => {
+describe("TransPerfect's football wayfinding signs", () => {
   it("uses the December 8 updated live files for all three colours", async () => {
     const { SJB_FOOTBALL_WAYFINDING } = await import("./sjb-event-signs");
     expect(SJB_FOOTBALL_WAYFINDING.map((w) => w.file)).toEqual([

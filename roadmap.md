@@ -551,3 +551,7 @@
 ## Myke Towers release status (December 9)
 - [x] Mark all halftime billboard/social/source assets In progress · Not for release across billboard pages, Master Assets, designer handoffs, Socials and Recent updates; preserve files and links.
 - [x] Verified all thirteen assets are In progress and excluded from Current-only browsing; twelve billboard captions and review-gallery labels checked on desktop and phone without overflow.
+
+## Bowl attribution (December 9)
+- [x] Replace personal designer/supplier/sign-off attribution with TransPerfect across Bowl pages and registries; original artwork, source URLs and approval requirements preserved.
+- [x] 79 focused checks passed; shared guide, Master Assets, Tailgate and billboards verified on desktop/phone without personal-name text or overflow. Issued downloaded artwork and archives remain unchanged.

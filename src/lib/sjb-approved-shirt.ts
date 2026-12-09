@@ -8,5 +8,5 @@ export const SJB_APPROVED_SHIRT = {
   original: original.url,
   preview: preview.url,
   filename: 'san-juan-bowl-approved-matchup-tee.ai',
-  note: 'Design approved by Chris on December 8, 2026. Supplied Illustrator artwork preserved unchanged; garment, ink and vendor print checks remain separate.',
+  note: 'Design approved by TransPerfect on December 8, 2026. Supplied Illustrator artwork preserved unchanged; garment, ink and vendor print checks remain separate.',
 } as const;

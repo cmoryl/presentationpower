@@ -8,7 +8,7 @@ import {
 } from "./sjb-logo-basics";
 
 describe("San Juan Bowl logo one-sheet", () => {
-  it("carries exactly the four rules Chris set on 2026-12-07, in sheet order", () => {
+  it("carries exactly the four rules TransPerfect set on 2026-12-07, in sheet order", () => {
     expect(SJB_LOGO_RULES.map((r) => r.id)).toEqual([
       "color-light",
       "outline-dark",

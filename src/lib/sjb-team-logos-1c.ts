@@ -5,7 +5,7 @@ import saNavy from "@/assets/sjb-team-brand/single-colour/south-alabama-jaguars-
 import saWhite from "@/assets/sjb-team-brand/single-colour/south-alabama-jaguars-1c-white.png.asset.json";
 import saBlack from "@/assets/sjb-team-brand/single-colour/south-alabama-jaguars-1c-black.png.asset.json";
 
-/** One-ink team marks made by Element (2026-12-07, at Chris's request — no school single-colour files exist in the build).
+/** One-ink team marks made by Element (2026-12-07, at TransPerfect's request — no school single-colour files exist in the build).
  * Derived from the earlier supplied full-colour PNGs: light interior detail knocks out to the garment, everything else prints in one ink.
  * Not school-approved; originals stay unchanged. Bulldog still faces left. The December 8 full-colour primary replacements are separate. */
 export type SjbOneInk = "navy" | "white" | "black";

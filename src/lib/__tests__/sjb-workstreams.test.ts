@@ -26,7 +26,7 @@ describe("Bowl design-session governance", () => {
   });
   it("keeps the registered workstreams and their tier/status assignments", () => {
     expect(SJB_WORKSTREAMS.map((w) => [w.id, w.tier, w.status])).toEqual([
-      ["tailgate-dimensions", 2, "built from designer's file · awaiting Chris's review"],
+      ["tailgate-dimensions", 2, "built from designer's file · awaiting TransPerfect's review"],
       ["hotel-elevators", 2, "in progress"],
       ["logo-one-sheet", 1, "live"],
       ["credentials", 2, "live"], ["matchup-tee", 3, "live"], ["team-trifold", 2, "in progress"], ["main-stage", 2, "in progress"],

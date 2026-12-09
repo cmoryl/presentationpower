@@ -7,7 +7,7 @@ import fresnoDogAi from "../../assets/sjb-team-brand/fresno-state-bulldogs.ai.as
 import jaguar from "../../assets/sjb-team-brand/2026-12-08/south-alabama-jaguars-primary.png.asset.json";
 import jaguarHead from "../../assets/sjb-team-brand/2026-12-08/south-alabama-jaguar-head.png.asset.json";
 
-describe("Chris's supplied Bowl team logos", () => {
+describe("TransPerfect's supplied Bowl team logos", () => {
   it("uses the December 8 full Fresno State Bulldog as primary home/left artwork", () => {
     expect(SJB_EVENT.home.name).toBe("Fresno State");
     expect(SJB_EVENT.home.logo.filename).toBe("fresno-state-bulldogs.png");
@@ -15,7 +15,7 @@ describe("Chris's supplied Bowl team logos", () => {
     expect(SJB_EVENT.home.logo.sha256).toBe("e999c14ba465815b7ce55a957810e1faeb640b980bbebf8157af028eee101145");
     expect(SJB_EVENT.home.logo.vectorUrl).toBe(fresnoSvg.url);
     expect([SJB_EVENT.home.logo.width, SJB_EVENT.home.logo.height]).toEqual([2500, 1807]);
-    expect(SJB_EVENT.home.logo.suppliedBy).toBe("Chris");
+    expect(SJB_EVENT.home.logo.suppliedBy).toBe("TransPerfect");
     expect(SJB_EVENT.home.logoStatus).toContain("must always face left");
   });
   it("retains DOG separately as alternate artwork with its vector master", () => {
@@ -38,7 +38,7 @@ describe("Chris's supplied Bowl team logos", () => {
     expect(SJB_EVENT.away.logo.url).toBe(jaguar.url);
     expect(SJB_EVENT.away.logo.sha256).toBe("80fd3f22c0dbfc4068ac1a4fe2f7f10adb6e885059b2ae3a63d45fdf8f0c030a");
     expect([SJB_EVENT.away.logo.width, SJB_EVENT.away.logo.height]).toEqual([2000, 1584]);
-    expect(SJB_EVENT.away.logo.suppliedBy).toBe("Chris");
+    expect(SJB_EVENT.away.logo.suppliedBy).toBe("TransPerfect");
   });
   it("keeps the supplied Jaguar-only mark as an editable alternate", () => {
     expect(SJB_EVENT.away.alternateLogos).toEqual([SJB_SOUTH_ALABAMA_JAGUAR_LOGO]);

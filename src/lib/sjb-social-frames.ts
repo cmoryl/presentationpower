@@ -17,7 +17,7 @@ export const SJB_SOCIAL_FRAMES: readonly SjbSocialFrame[] = [
   { id: "white-square", name: "White frame · Square", nameEs: "Marco blanco · Cuadrado", width: 1080, height: 1080,
     file: "SJB-Frame-White-1080x1080.png", url: `${dir}/SJB-Frame-White-1080x1080.png`,
     file2x: "SJB-Frame-White-1080x1080@2x.png", url2x: `${dir}/SJB-Frame-White-1080x1080@2x.png`,
-    canvaUrl: "https://www.canva.com/d/y9p6u5ZR2HKZYtr", madeBy: "Chris", date: "2026-12-06" },
+    canvaUrl: "https://www.canva.com/d/y9p6u5ZR2HKZYtr", madeBy: "TransPerfect", date: "2026-12-06" },
   ...adaptationSizes.map(([id, name, nameEs, width, height]) => {
     const basename = `white-frame-${width}x${height}`;
     const url = pointers[`../assets/sjb-social-frames/${basename}.png.asset.json`]?.url;
@@ -26,6 +26,6 @@ export const SJB_SOCIAL_FRAMES: readonly SjbSocialFrame[] = [
     return { id: `white-${id}`, name: `White frame · ${name}`, nameEs: `Marco blanco · ${nameEs}`, width, height,
       file: `SJB-Frame-White-${width}x${height}.png`, url,
       file2x: `SJB-Frame-White-${width}x${height}@2x.png`, url2x,
-      canvaUrl: 'https://www.canva.com/d/y9p6u5ZR2HKZYtr', madeBy: 'Adapted from Chris’s supplied frame', date: '2026-12-08', adapted: true };
+      canvaUrl: 'https://www.canva.com/d/y9p6u5ZR2HKZYtr', madeBy: 'Adapted from TransPerfect’s supplied frame', date: '2026-12-08', adapted: true };
   }),
 ];
