@@ -44,3 +44,5 @@
 - Socials ad-size navigation projects the selected billboard registry through sjb-social-ad-sizes, not parked calendar templates; performer cards link to existing sections without copying restricted artwork — why: active sizes and public access must agree with the source registries.
 
 - FresnoActionPhotos and Master Assets project sjb-fresno-action with separate lightweight previews and unchanged original downloads — why: native photo resolution, source metadata and public permission must remain consistent across galleries.
+
+- Performer cards reuse saved artist campaign previews with existing release notices; jersey source registries remain stored but are excluded from event presentation listings — why: previews must not invent approval and withdrawn listings must not delete originals.

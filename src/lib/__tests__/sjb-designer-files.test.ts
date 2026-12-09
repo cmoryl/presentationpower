@@ -7,7 +7,7 @@ describe('Bowl designer live-source handoff', () => {
     expect(sjbDesignerFilesForAccess(true, 'designer')).toBe(SJB_PUBLIC_DESIGNER_FILES);
     expect(sjbDesignerFilesForAccess(false, undefined)).toBe(SJB_PUBLIC_DESIGNER_FILES);
     expect(sjbDesignerFilesForAccess(false, null)).toBe(SJB_PUBLIC_DESIGNER_FILES);
-    expect(SJB_PUBLIC_DESIGNER_FILES).toHaveLength(27);
+    expect(SJB_PUBLIC_DESIGNER_FILES).toHaveLength(17);
     for (const id of ['tailgate-current-banner', 'tailgate-white-banner-review', 'football-wayfinding']) expect(SJB_PUBLIC_DESIGNER_FILES.some(file => file.id === id)).toBe(true);
     expect(SJB_PUBLIC_DESIGNER_FILES.flatMap(file => file.files).every(link => link.kind !== 'canva' && link.url.startsWith('/'))).toBe(true);
     expect(SJB_PUBLIC_DESIGNER_FILES.some(file => file.id === 'artist-originals' || file.id.startsWith('artist-DAH') || file.id.startsWith('stock-'))).toBe(false);
@@ -23,12 +23,10 @@ describe('Bowl designer live-source handoff', () => {
     expect(SJB_DESIGNER_FILES.flatMap(file => file.files).some(link => link.kind === 'canva')).toBe(true);
     expect(SJB_PUBLIC_DESIGNER_FILES.flatMap(file => file.files).some(link => link.kind === 'canva')).toBe(false);
   });
-  it('includes each of the nine active layered masters without unfinished animation downloads', () => {
-    for (const template of SJB_VARSITY_TEMPLATES) {
-      const file = SJB_DESIGNER_FILES.find(item => item.id === `varsity-${template.file}`);
-      expect(file?.files.map(link => link.url)).toEqual([template.psdUrl, template.canvaUrl]);
-    }
-    expect(SJB_DESIGNER_FILES.flatMap(file => file.files).some(link => /animated|booth.*log|redemption.*log/i.test(link.url))).toBe(false);
+  it('withholds all jersey template masters while retaining original template sources', () => {
+    expect(SJB_VARSITY_TEMPLATES).toHaveLength(9);
+    expect(SJB_DESIGNER_FILES.some(file => file.id.startsWith('varsity-'))).toBe(false);
+    expect(SJB_PUBLIC_DESIGNER_FILES.some(file => file.id.startsWith('varsity-'))).toBe(false);
   });
   it('withholds giveaway live files from both handoffs and preserves private Creator Zone exclusions', () => {
     expect(SJB_DESIGNER_FILES.some(file => file.id === 'gift-certificate')).toBe(false);

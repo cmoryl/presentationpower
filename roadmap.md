@@ -585,3 +585,7 @@
 - [x] Check Canva’s official sharing requirements: genuine Template links are created in Canva Share, not by rewriting edit URLs; recipients need Canva sign-in.
 - [x] Investigate alternatives without asking the user to collect links: browser access is blocked by Canva; connector brand-template publishing is organization-only and does not provide external copy links.
 - [ ] Add genuine copy-only Template links throughout eligible Bowl pages and public designer handoffs, and verify external access. Blocked: Canva Template links must be provided; available connector tools cannot create them or change sharing permissions.
+
+## Jersey listings and performer cards (December 9)
+- [x] Remove jersey template presentation listings across Socials, Master Assets, designer handoffs, Recent updates and Production; retain source files and separate frame overlays.
+- [x] Verified existing artwork performer cards, release warnings, section links and listing removals on desktop and phone; original artist files and approval status unchanged.

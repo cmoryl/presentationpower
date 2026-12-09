@@ -68,13 +68,6 @@ export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
     link: { to: "/events/san-juan-bowl/social", hash: "gift-certificate-examples" },
   },
   {
-    title: "Varsity Print social frames",
-    detail: "Nine active frame templates in English and Spanish, with layered PSDs and live Canva files for every size.",
-    date: "Dec 6, 2026",
-    image: "/downloads/sjb-social-varsity/template-Main-ES.jpg",
-    link: { to: "/events/san-juan-bowl/social", hash: "varsity-print" },
-  },
-  {
     title: "Email banners",
     detail: "Twelve current Canva banners, including new gold-player artwork, with English and Spanish designs and full-size PNG downloads.",
     date: "Dec 4, 2026",

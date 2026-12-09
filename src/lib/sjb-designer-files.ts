@@ -42,7 +42,7 @@ const teamDesignerFile = (team: 'home' | 'away'): SjbDesignerFile => {
     files: SJB_TEAM_LOGO_DOWNLOADS.filter(file => file.team === team).map(file => ({ label: `${file.entryLabel} · ${file.label}`, url: file.url, kind: 'source' })),
   };
 };
-export const SJB_DESIGNER_FILES: readonly SjbDesignerFile[] = [
+const SJB_DESIGNER_FILE_SOURCES: readonly SjbDesignerFile[] = [
   { id: 'tailgate-current-banner', title: SJB_TAILGATE_LIVE_FILE.title, area: 'Signage', state: 'Current supplied original', image: SJB_TAILGATE_LIVE_FILE.png, note: `${SJB_TAILGATE_LIVE_FILE.wIn} × ${SJB_TAILGATE_LIVE_FILE.hIn} in. Existing designer artwork unchanged; vendor print release remains separate.`, files: [{ label: 'Supplied Illustrator original', url: SJB_TAILGATE_LIVE_FILE.ai, kind: 'source' }] },
   { id: 'tailgate-white-banner-review', title: SJB_TAILGATE_WHITE_BANNER.title, area: 'Signage', state: 'Test review · approval pending', image: SJB_TAILGATE_WHITE_BANNER.png, note: 'Existing separate white review; never replaces the supplied current dark source or implies print approval.', files: [{ label: 'Existing white review · PDF', url: SJB_TAILGATE_WHITE_BANNER.pdf, kind: 'print' }, { label: 'Existing white review · SVG', url: SJB_TAILGATE_WHITE_BANNER.svg, kind: 'source' }] },
   { id: 'tailgate-b-correction-review', title: SJB_TAILGATE_B_CORRECTION.revision, area: 'Signage', state: SJB_TAILGATE_B_CORRECTION.status, updated: SJB_TAILGATE_B_CORRECTION.updated, image: SJB_TAILGATE_B_CORRECTION.diagram, note: 'Partial correction only: front pebbled field rebuilt; failed football withheld and unchanged A pennants used temporarily. Reference-match football and palms remain unfinished. Not a press master.', files: [{ label: 'Partial corrected review · ZIP', url: SJB_TAILGATE_B_CORRECTION.zip, kind: 'source' }, { label: 'Partial corrected review · PDF', url: SJB_TAILGATE_B_CORRECTION.combined, kind: 'print' }, ...SJB_TAILGATE_B_CORRECTION_PIECES.map(piece => ({ label: `${piece.title} · Detailed PNG`, url: piece.detail, kind: 'source' as const }))] },
@@ -85,6 +85,9 @@ export const SJB_DESIGNER_FILES: readonly SjbDesignerFile[] = [
   ...SJB_MARKETING_IMAGES.map(image => ({ id: `stock-${image.stockId}`, title: image.label, area: 'Artist & image originals' as const, state: 'Licensed source image · not layered', image: image.image, note: image.source, files: [{ label: 'Original JPG', url: image.image, kind: 'source' as const }] })),
   { id: 'artist-myke-towers-original', title: 'Myke Towers · Halftime source photograph', area: 'Artist & image originals', state: SJB_MYKE_TOWERS_RELEASE.label, image: SJB_MYKE_TOWERS_IMAGE.image, note: `${SJB_MYKE_TOWERS_RELEASE.label}. ${SJB_MYKE_TOWERS_IMAGE.source}`, files: [{ label: 'Unchanged original JPEG', url: SJB_MYKE_TOWERS_IMAGE.image, kind: 'source' }] },
 ];
+
+/** Jersey templates are unlisted; original sources remain retained above. */
+export const SJB_DESIGNER_FILES = SJB_DESIGNER_FILE_SOURCES.filter(file => !file.id.startsWith('varsity-'));
 
 const PUBLIC_SOURCE_IDS = new Set([
   'team-logos-home',

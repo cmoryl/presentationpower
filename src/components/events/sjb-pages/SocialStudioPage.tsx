@@ -17,7 +17,6 @@ import shieldLight from '@/assets/san-juan-bowl/sjb-logo-color.svg.asset.json';
 import { SjbSavedSequence } from '../SjbSavedSequence';
 import { SJB_CALENDAR_FORMATS, sjbCalendarSequence, type SjbCalendarFormat } from '@/lib/sjb-calendar-formats';
 import { SjbArtworkStatus } from './SjbArtworkStatus';
-import { VarsityPrintFrames } from './VarsityPrintFrames';
 import { TeamRevealSocials } from './TeamRevealSocials';
 import { GiftCertificateExamples } from './GiftCertificateExamples';
 import { SocialFrameOverlays } from './SocialFrameOverlays';
@@ -89,7 +88,6 @@ export function SjbSocialStudio({ embedded = false }: SjbSocialStudioProps) {
       </header>
       {!embedded && <SocialJumpNav />}
       {!embedded && <SocialSection id="team-reveals" n={1} label="Team reveals"><TeamRevealSocials /></SocialSection>}
-      {!embedded && <SocialSection n={2} label="Jersey templates · Varsity Print"><VarsityPrintFrames hideCanva={share} /></SocialSection>}
       {!embedded && <SocialSection id="frame-overlays" n={3} label="Frame overlays"><SocialFrameOverlays hideCanva={share} /></SocialSection>}
       {!embedded && <SocialSection id="new-ads" n={4} label="New social ads"><SjbRecentCanvaWork area="social" id="bowl-new-ads" title="New social ads" /></SocialSection>}
       <SocialSection id={embedded ? "social-ad-designs" : "calendar"} n={5} label="Reusable advertising sizes">

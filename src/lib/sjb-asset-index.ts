@@ -15,7 +15,6 @@ import { SJB_TEAM_ANNOUNCE_POSTS, SJB_TEAM_ANNOUNCE_LIVE, SJB_REVEAL_RETIRED_MAT
 import { SJB_MYKE_TOWERS_BILLBOARDS, SJB_MYKE_TOWERS_IMAGE, SJB_MYKE_TOWERS_RELEASE } from './sjb-myke-towers';
 import { SJB_RECENT_CANVA } from './sjb-recent-canva';
 import { SJB_SOCIAL_STUDIO_DESIGNS } from './sjb-social-studio';
-import { SJB_VARSITY_TEMPLATES } from './sjb-social-varsity';
 import { SJB_SOCIAL_FRAMES } from './sjb-social-frames';
 import { SJB_RECREATED_FRAMES } from './sjb-recreated-frames';
 import { SJB_EMAIL_BANNERS } from './sjb-email-banners';
@@ -125,7 +124,6 @@ project(SJB_SCREEN_LOOPS, { area: 'Billboards', status: 'Current' });
 project(SJB_CREATOR_ZONE_DEMOS, { area: 'Creator Zone', status: 'Test', adminOnly: true });
 project(SJB_CREATOR_ZONE_KITS, { area: 'Creator Zone', status: 'Test', adminOnly: true });
 project(SJB_SOCIAL_STUDIO_DESIGNS, { area: 'Socials', status: 'Parked', public: true });
-project(SJB_VARSITY_TEMPLATES, { area: 'Socials', status: 'Current', public: true });
 project(SJB_SOCIAL_FRAMES, { area: 'Socials', status: 'Current', public: true });
 project(SJB_RECREATED_FRAMES, { area: 'Socials', status: 'Test', public: true });
 project(SJB_REVEAL_RETIRED_MATCHUP, { area: 'Socials', status: 'Retired' });

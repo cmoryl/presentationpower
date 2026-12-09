@@ -9,7 +9,6 @@ import { SJB_SELECTED_BILLBOARDS, selectedBillboardArtwork } from './sjb-selecte
 import { SJB_EMAIL_BANNERS } from './sjb-email-banners';
 import { SJB_SET5_ASSETS, type SjbSet5Asset } from './sjb-set5-assets';
 import { availableSet5Assets } from './sjb-set5-availability';
-import { SJB_VARSITY_ALL_PSD, SJB_VARSITY_ALL_PSD_URL, SJB_VARSITY_TEMPLATES } from './sjb-social-varsity';
 import { SJB_GIFT_EXAMPLES, SJB_GIFT_AVAILABILITY } from './sjb-gift-examples';
 import { SJB_MYKE_TOWERS_BILLBOARDS, SJB_MYKE_TOWERS_IMAGE, SJB_MYKE_TOWERS_RELEASE } from './sjb-myke-towers';
 import flags from '@/assets/sjb-feather-flags/three-flags.ai.asset.json';
@@ -57,20 +56,6 @@ const GIFT_EXAMPLE_ASSETS: readonly SjbSelectableAsset[] = SJB_GIFT_EXAMPLES.fla
   source: 'Existing VOID-stamped example · not redeemable',
   note: SJB_GIFT_AVAILABILITY,
 })));
-
-const VARSITY_SOURCE_ASSETS: readonly SjbSelectableAsset[] = [
-  {
-    id: 'varsity-source-complete', label: 'Varsity Print · Nine active layered PSD masters', file: SJB_VARSITY_ALL_PSD,
-    url: SJB_VARSITY_ALL_PSD_URL, preview: SJB_VARSITY_TEMPLATES[0]?.url ?? '', group: 'Marketing-varsity-sources',
-    source: 'TransPerfect · supplied layered Photoshop sources', note: 'Complete Cream set. Example copy must be replaced; White uses its public Canva masters and has no supplied PSD set.',
-  },
-  ...SJB_VARSITY_TEMPLATES.map(template => ({
-    id: `varsity-source-${template.psd}`, label: `Varsity Print · ${template.name} · Layered PSD`,
-    file: template.psd, url: template.psdUrl, preview: template.url, group: 'Marketing-varsity-sources',
-    source: `TransPerfect · supplied layered Photoshop source · ${template.width} × ${template.height} px`,
-    note: 'Cream template ZIP with an unchanged layered PSD. Replace example copy before use; frame, date lockup and partner footer remain fixed.',
-  })),
-];
 
 const RECENT_MARKETING_ASSETS: readonly SjbSelectableAsset[] = SJB_RECENT_CANVA.flatMap(design => design.pages.map((page, index) => ({
   id: `recent-${design.id}-${index + 1}`,
@@ -192,7 +177,6 @@ export const SJB_SELECTABLE_CORE_ASSETS: readonly SjbSelectableAsset[] = [
   ...TEAM_LOGO_SOURCE_ASSETS,
   ...SJB_SELECTABLE_ORIGINALS,
   ...GIFT_EXAMPLE_ASSETS,
-  ...VARSITY_SOURCE_ASSETS,
   ...SJB_ILLUSTRATOR_PIECES.map(piece => ({ id: piece.id, label: piece.label, file: piece.svg, url: piece.url, preview: piece.image, group: 'Illustrator-extracts', source: piece.source, note: piece.note })),
   ...SJB_COMPONENTS.map(piece => ({ id: `logo-${piece.id}`, label: piece.definition?.role ?? piece.id, file: `${piece.id}.svg`, url: piece.url, preview: piece.url, group: 'Logo-reference', source: 'Supplied master · exact source shapes', note: piece.definition?.rule ?? 'Reference only' })),
   ...SJB_DEVELOPMENT_SETS.flatMap(set => set.images.map(image => ({ id: `${set.id}/${image.file}`, label: image.label, file: image.file, url: image.url, preview: image.preview, group: `Social-${set.id}`, source: image.source, note: image.note }))),

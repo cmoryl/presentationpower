@@ -51,11 +51,9 @@ describe('Bowl selected asset ZIP', () => {
     expect(SJB_SELECTABLE_ASSETS.filter(asset => asset.group === 'Marketing-gift-sources')).toEqual([]);
     expect(selectedBowlAssets(['gift-source-SJB-Gift-Certificate-EN-Layered.svg'])).toEqual([]);
   });
-  it('includes nine individual Varsity PSD packages plus the complete active set, with no withdrawn VS package', () => {
-    const sources = SJB_SELECTABLE_ASSETS.filter(asset => asset.group === 'Marketing-varsity-sources');
-    expect(sources).toHaveLength(10);
-    for (const template of SJB_VARSITY_TEMPLATES) expect(sources.some(asset => asset.url === template.psdUrl && asset.preview === template.url)).toBe(true);
-    expect(sources.some(asset => /VS-Teams|Teams Announced · VS/i.test(`${asset.file} ${asset.label}`))).toBe(false);
+  it('withholds jersey PSD packages without deleting the source registry', () => {
+    expect(SJB_SELECTABLE_ASSETS.filter(asset => asset.group === 'Marketing-varsity-sources')).toEqual([]);
+    expect(SJB_VARSITY_TEMPLATES).toHaveLength(9);
   });
   it('includes only active recent marketing pages as cleaned flattened downloads, never Canva edit links', () => {
     const pages = SJB_RECENT_CANVA.flatMap(design => design.pages);
@@ -109,9 +107,9 @@ describe('Bowl selected asset ZIP', () => {
 });
 
 describe('Bowl matching-artwork gallery groups', () => {
-  it('condenses all 154 repeated previews without losing a downloadable file', () => {
+  it('condenses all 153 repeated previews without losing a downloadable file', () => {
     const grouped = groupSjbArtwork(SJB_SELECTABLE_ASSETS);
-    expect(grouped).toHaveLength(SJB_SELECTABLE_ASSETS.length - 154);
+    expect(grouped).toHaveLength(SJB_SELECTABLE_ASSETS.length - 153);
     expect(grouped.flatMap(item => item.assets.map(asset => asset.id)).sort()).toEqual(SJB_SELECTABLE_ASSETS.map(asset => asset.id).sort());
     expect(new Set(grouped.flatMap(item => item.assets.map(asset => asset.id))).size).toBe(SJB_SELECTABLE_ASSETS.length);
   });

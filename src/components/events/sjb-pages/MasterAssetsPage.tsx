@@ -16,7 +16,6 @@ import { set5RemovalsOptions } from '@/lib/sjb-set5-availability';
 import { masterAssetRemovalsOptions } from '@/lib/sjb-master-asset-availability';
 import { updateMasterAssetRemovals } from '@/lib/sjb-master-asset-removals.functions';
 import { useIsAdmin } from '@/hooks/use-is-admin';
-import { SJB_VARSITY_ALL_PSD_URL } from '@/lib/sjb-social-varsity';
 import { SjbNotForRelease } from './SjbNotForRelease';
 import { SJB_FRESNO_ACTION_ZIP, SJB_FRESNO_ACTION_PERMISSION } from '@/lib/sjb-fresno-action';
 import { AssetSelectionProvider, AssetSelect, AssetGroupSelect } from './AssetSelection';
@@ -36,7 +35,6 @@ const groups = [
   { id: 'Team-logo-sources', name: 'Team logos · Current & alternates', note: 'TransPerfect’s December 8 primary Fresno State Bulldog and full South Alabama Jaguars lockup, editable vectors, supplied alternates and clearly labelled earlier originals. No separate school approval is recorded.', zip: '' },
   { id: 'Illustrator-originals', name: 'Illustrator originals', note: 'The supplied live files', zip: '' },
   { id: 'Marketing-gift-examples', name: 'Giveaway cards · VOID examples', note: 'Examples only — not redeemable. Live files are not available on request. Editable sources, print PDFs, booth records and redemption logs are excluded.', zip: '' },
-  { id: 'Marketing-varsity-sources', name: 'Varsity Print · Layered sources', note: 'The nine-template Cream PSD set and nine individual source packages. White has public Canva masters but no supplied PSD set.', zip: SJB_VARSITY_ALL_PSD_URL },
   { id: 'Marketing-set5', name: 'Set 5 · Reusable marketing artwork', note: `Finished designs, backgrounds, movable objects, motion effects and layered artwork. Persisted deletions stay excluded. Existing packs: ${SJB_SET5_PACKS.map(pack => pack.title).join('; ')}.`, zip: '' },
   { id: 'Marketing-myke-towers', name: 'Myke Towers · In progress · Not for release', note: 'In progress · Not for release. Source photograph and twelve halftime adaptations are review assets, not released campaign artwork.', zip: '' },
   { id: 'Marketing-selected-billboards', name: 'Selected digital billboards', note: 'The seven active screenshot-selected campaign designs. Cleaned PNG artwork only; no Canva edit links, roadside mockups or legacy placeholder designs.', zip: '' },
