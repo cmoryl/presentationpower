@@ -2,7 +2,7 @@
 (team announcement posts + white frame set, dumped to /tmp/mpdf/social.json)."""
 import json, re
 files = json.load(open('/tmp/mpdf/files.json')); o = json.load(open('/tmp/mpdf/social.json'))
-stage = lambda f: re.search(r'tailgate|vip entrance|entrances|table wrap|registration|football wayfinding|stage|illustrator working templates|designed b|look b ', f['title'], re.I)
+stage = lambda f: re.search(r'stadium large screen|stadium side strip|tailgate|vip entrance|entrances|table wrap|registration|football wayfinding|stage|illustrator working templates|designed b|look b ', f['title'], re.I)
 files = [f for f in files if not stage(f)]
 for f in files: f['files'] = [l for l in f['files'] if not re.search(r'stage', l['label'], re.I)]
 files = [f for f in files if f['files']]
