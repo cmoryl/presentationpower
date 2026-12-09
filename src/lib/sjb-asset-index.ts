@@ -148,7 +148,10 @@ project(SJB_MYKE_TOWERS_BILLBOARDS, { area: 'Socials', status: SJB_MYKE_TOWERS_R
 project(SJB_MYKE_TOWERS_IMAGE, { area: 'Socials', status: SJB_MYKE_TOWERS_RELEASE.status });
 project(SJB_EMAIL_BANNERS, { area: 'Email', status: 'Current', public: true });
 project(SJB_EVENT_SIGNS, { area: 'Signage', status: 'Current' });
-project(SJB_REGISTRATION_TABLE_WRAPS, { area: 'Signage', status: 'Current' });
+for (const face of SJB_REGISTRATION_TABLE_WRAPS) {
+  project(face, { area: 'Signage', status: face.supplied ? 'Current' : 'In progress', public: true });
+  project(face, { area: 'Tailgate', status: face.supplied ? 'Current' : 'In progress', public: true });
+}
 project(SJB_FOOTBALL_WAYFINDING, { area: 'Signage', status: 'Current', public: true });
 project(SJB_FEATHER_FLAGS, { area: 'Signage', status: 'Current', public: true });
 project(SJB_BUS_WINDOW_SETS, { area: 'Signage', status: 'Current', public: true });

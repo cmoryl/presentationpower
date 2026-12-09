@@ -12,15 +12,15 @@ describe('Tailgate source access', () => {
   });
   it('includes each existing entrance, barrier and photo-wall editable source', () => {
     for (const piece of SJB_TAILGATE_LIVE_LAYOUTS) expect(SJB_TAILGATE_SOURCES.find(source => source.id === piece.id)?.url).toBe(piece.svg);
-    expect(SJB_TAILGATE_SOURCES.filter(source => source.format === 'SVG')).toHaveLength(5);
+    expect(SJB_TAILGATE_SOURCES.filter(source => source.format === 'SVG')).toHaveLength(7);
   });
   it('keeps six PDF-only wayfinding and registration sources as PDF', () => {
-    const expected = [...SJB_FOOTBALL_WAYFINDING, ...SJB_REGISTRATION_TABLE_WRAPS];
+    const expected = [...SJB_FOOTBALL_WAYFINDING, ...SJB_REGISTRATION_TABLE_WRAPS.filter(piece => piece.supplied)];
     expect(SJB_TAILGATE_SOURCES.filter(source => source.format === 'PDF').map(source => source.url)).toEqual(expected.map(piece => piece.pdf));
     expect(expected).toHaveLength(6);
   });
   it('offers no private artist originals, retired artwork or external edit links', () => {
-    expect(SJB_TAILGATE_SOURCES).toHaveLength(13);
+    expect(SJB_TAILGATE_SOURCES).toHaveLength(15);
     expect(SJB_TAILGATE_SOURCES.every(source => source.url.startsWith('/__l5e/'))).toBe(true);
     expect(SJB_TAILGATE_SOURCES.some(source => /artist|superseded|credential|retired/.test(source.id))).toBe(false);
   });

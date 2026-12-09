@@ -29,9 +29,21 @@ describe('Bowl asset organisation', () => {
     const visible = filterBowlAssets(bowlAssetsForAccess(false, true));
     expect(SJB_FOOTBALL_WAYFINDING).toHaveLength(3);
     expect(SJB_FEATHER_FLAGS).toHaveLength(3);
-    for (const url of [...SJB_FOOTBALL_WAYFINDING.map(sign => sign.pdf), ...SJB_FEATHER_FLAGS.map(flag => flag.pdf), ...SJB_REGISTRATION_TABLE_WRAPS.map(wrap => wrap.pdf), SJB_TAILGATE_LIVE_FILE.png]) {
+    for (const url of [...SJB_FOOTBALL_WAYFINDING.map(sign => sign.pdf), ...SJB_FEATHER_FLAGS.map(flag => flag.pdf), ...SJB_REGISTRATION_TABLE_WRAPS.filter(wrap => wrap.supplied).map(wrap => wrap.pdf), SJB_TAILGATE_LIVE_FILE.png]) {
       expect(catalogue.some(asset => asset.url === url)).toBe(true);
       expect(visible.find(asset => asset.url === url)?.areas).toContain('Signage');
+    }
+  });
+  it('adds exactly two editable diagonal reviews without changing the three current originals', () => {
+    expect(SJB_REGISTRATION_TABLE_WRAPS).toHaveLength(5);
+    const reviews = SJB_REGISTRATION_TABLE_WRAPS.filter(face => !face.supplied);
+    expect(reviews.map(face => face.colour)).toEqual(['sky', 'gold']);
+    expect(SJB_REGISTRATION_TABLE_WRAPS.filter(face => face.supplied)).toHaveLength(3);
+    for (const face of reviews) {
+      expect(face.wIn).toBe(30); expect(face.hIn).toBe(30);
+      expect(face.svg).toMatch(/\/table-wrap-side-cube-registration-(sky|gold)-diagonal-review\.svg$/);
+      expect(SJB_ASSET_INDEX.find(asset => asset.url === face.pdf)?.status).toBe('In progress');
+      expect(sjbMasterAssets().some(asset => asset.url === face.svg)).toBe(true);
     }
   });
   it('keeps the white banner review available only with tests enabled, not relabelled Current', () => {

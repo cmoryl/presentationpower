@@ -15,7 +15,7 @@ import { SJB_MARKETING_IMAGES } from './sjb-marketing-images';
 import { SJB_MYKE_TOWERS_BILLBOARDS, SJB_MYKE_TOWERS_IMAGE, SJB_MYKE_TOWERS_RELEASE } from './sjb-myke-towers';
 import { SJB_TEAM_BILLBOARDS } from './sjb-team-billboards';
 import { SJB_RECREATED_FRAMES, SJB_RECREATED_FRAME_SOURCE } from './sjb-recreated-frames';
-import { SJB_FOOTBALL_WAYFINDING, SJB_REGISTRATION_TABLE_WRAPS, SJB_TAILGATE_LIVE_FILE, SJB_TAILGATE_WHITE_BANNER } from './sjb-event-signs';
+import { SJB_REGISTRATION_CUBE_REVIEW_ZIP, SJB_FOOTBALL_WAYFINDING, SJB_REGISTRATION_TABLE_WRAPS, SJB_TAILGATE_LIVE_FILE, SJB_TAILGATE_WHITE_BANNER } from './sjb-event-signs';
 import { SJB_APPROVED_SHIRT } from './sjb-approved-shirt';
 import { SJB_TEAM_LOGO_DOWNLOADS, SJB_TEAM_LOGO_LIBRARY, SJB_TEAM_UNIVERSITY_GUIDE } from './sjb-team-logo-sources';
 import { SJB_TAILGATE_LIVE_LAYOUTS, SJB_TAILGATE_SUPERSEDED_LAYOUTS, SJB_TAILGATE_SUPERSEDED_NOTE } from './sjb-tailgate-live-layouts';
@@ -79,8 +79,8 @@ const SJB_DESIGNER_FILE_SOURCES: readonly SjbDesignerFile[] = [
     files: [{ label: 'Original Illustrator file', url: SJB_APPROVED_SHIRT.original, kind: 'source' }] },
   { id: 'football-wayfinding', title: 'Football wayfinding signs · three colourways', area: 'Signage', state: 'Supplied live file · third revision', updated: '2026-12-08', image: SJB_FOOTBALL_WAYFINDING[0]?.png,
     note: 'TransPerfect\'s supplied PDFs, unchanged.', files: SJB_FOOTBALL_WAYFINDING.map(w => ({ label: `${w.title} · PDF`, url: w.pdf, kind: 'print' as const })) },
-  { id: 'registration-table-wraps', title: 'Registration table faces · three colourways', area: 'Signage', state: 'Supplied live file', updated: '2026-12-08', image: SJB_REGISTRATION_TABLE_WRAPS[0]?.png,
-    note: '30 × 30 in. TransPerfect\'s supplied PDFs, unchanged.', files: SJB_REGISTRATION_TABLE_WRAPS.map(w => ({ label: `${w.title} · PDF`, url: w.pdf, kind: 'print' as const })) },
+  { id: 'registration-table-wraps', title: 'Registration cubes · Five styles', area: 'Signage', state: 'Three supplied originals + two in-progress reviews', updated: '2026-12-09', image: SJB_REGISTRATION_TABLE_WRAPS[0]?.png,
+    note: '30 × 30 in. Original PDFs unchanged; two screenshot-led vector reviews are In progress · Not for release, not native AI or approved press masters.', files: [...SJB_REGISTRATION_TABLE_WRAPS.flatMap(w => [{ label: `${w.title} · PDF`, url: w.pdf, kind: 'print' as const }, ...(w.svg ? [{ label: `${w.title} · Live editable SVG`, url: w.svg, kind: 'source' as const }] : [])]), { label: 'Two new styles · Editable source package', url: SJB_REGISTRATION_CUBE_REVIEW_ZIP, kind: 'source' }] },
   ...SJB_WORKSTREAMS.filter(w => w.id === 'hotel-elevators' || w.id === 'team-trifold').map(w => ({ id: w.id, title: w.name, area: 'Print & event materials' as const, state: w.id === 'hotel-elevators' ? 'Element-made review files · print approval pending' : 'Live Canva · VOID review renders in Production', updated: w.updated, image: w.previews?.find(p => !p.url.startsWith('private:'))?.url,
     note: w.liveFile.label, files: [...(w.liveFile.url ? [{ label: 'Live file · Canva', url: w.liveFile.url, kind: 'canva' as const }] : []), ...(w.links ?? []).filter(l => l.url.startsWith('/__l5e/') || l.url.startsWith('https://')).map(l => ({ label: l.label, url: l.url, kind: (l.url.includes('canva.com') ? 'canva' : 'print') as 'canva' | 'print' }))] })),
   ...SJB_SELECTED_BILLBOARDS.map(d => ({ id: `billboard-${d.id}`, title: `Billboard · ${d.label} · ${d.lang.toUpperCase()}`, area: 'Social & digital' as const, state: 'Live Canva · saved preview', image: selectedBillboardArtwork(d.id), note: `${d.w} × ${d.h} px. Review the live file before export; preview is the saved artwork.`, files: [{ label: 'Open live Canva design', url: d.edit, kind: 'canva' as const }] })),

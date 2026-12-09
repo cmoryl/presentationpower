@@ -62,3 +62,5 @@
 - Unfiled source-reference findings appear only through the explicit signed-in admin filter, never public/share or default galleries, with no download controls — why: uncertain provenance cannot create new release or public access.
 
 - On-field screen requirements share sjb-on-field-screens between the stage page and register; supplied display pixels remain separate from video raster and other stage LEDs — why: mismatched aspect ratios require vendor mapping, not stretched artwork.
+
+- Registration cube additions share SJB_REGISTRATION_TABLE_WRAPS across area previews, sources and Master Assets; screenshot-led SVG/PDF reviews remain distinct from unchanged supplied PDFs and native AI — why: previews and editable links must agree without implying production approval.

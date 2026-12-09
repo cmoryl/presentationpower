@@ -52,6 +52,7 @@ function TailgateSectionContent({ section }: { section: Section }) {
       { label: SJB_TAILGATE_LIVE_FILE.title, image: SJB_TAILGATE_LIVE_FILE.png, source: "TransPerfect's supplied TAILGATE/PORTÓN banner; unchanged live source.", files: [{ label: "Illustrator source", url: SJB_TAILGATE_LIVE_FILE.ai, download: "tailgate_start2.ai" }] },
       { label: SJB_TAILGATE_WHITE_BANNER.title, image: SJB_TAILGATE_WHITE_BANNER.png, source: "Separate white table-wrap review; not approved for print.", files: [{ label: "Review PDF", url: SJB_TAILGATE_WHITE_BANNER.pdf, download: `${SJB_TAILGATE_WHITE_BANNER.file}.pdf` }] },
     ]} />
+    <ProductionVisuals notForRelease="In progress · Not for release" visuals={SJB_REGISTRATION_TABLE_WRAPS.filter(face => !face.supplied).map(face => ({ label: face.title, image: face.png, source: '30 × 30 in · Screenshot-led vector review. Not a native Illustrator master; bleed and finishing await confirmation.', files: [{ label: 'Live editable SVG', url: face.svg, download: `${face.file}.svg` }, { label: 'Illustrator review PDF', url: face.pdf, download: `${face.file}.pdf` }] }))} />
     <p className="mt-4 text-sm text-muted-foreground">{SJB_FOOTBALL_WAYFINDING.length} supplied football wayfinding colourways and {SJB_REGISTRATION_TABLE_WRAPS.length} registration table-face versions remain in the full Event signs set.</p>
     <Button asChild variant="outline" className="mt-3"><Link to="/events/san-juan-bowl/production" hash="event-signs">View Event signs · Wayfinding and table wraps<ExternalLink aria-hidden /></Link></Button>
   </>;

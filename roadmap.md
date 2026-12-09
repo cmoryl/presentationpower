@@ -1,3 +1,9 @@
+## Registration cubes · Two diagonal styles (December 9)
+- [x] Add blue and yellow screenshot-led 30 × 30 in vector reviews alongside the three originals, with editable SVGs, review PDFs and source ZIP.
+- [x] Update Tailgate, Event signs, Master Assets, designer sources and production register; retain original files and review status.
+- [x] 41 focused tests pass; desktop/440px phone review filters show both previews, four PDF/SVG files and clear warnings without overflow or page errors. All six hosted outputs byte-verified; PDF dimensions are 30 × 30 in, SVGs contain vector-only outlined copy. Automatic build OK.
+- [ ] Native .ai saving and vendor bleed/finishing require Illustrator and printer confirmation; editable SVGs delivered instead.
+
 ## Tailgate designed B example (December 9)
 - [x] Add a separate palm/football B example using existing native B pieces and the continuous front; retain A/current, partial correction and every original.
 - [x] Match preview, piece links and package; update register and signed-in source/gallery listings without expanding public access.

@@ -60,14 +60,25 @@ export const SJB_FOOTBALL_WAYFINDING = [
 });
 
 /** TransPerfect's Registration side-table face versions (2026-12-08), 30 × 30 in, supplied PDFs unchanged. */
-export const SJB_REGISTRATION_TABLE_WRAPS = [
+const SJB_SUPPLIED_REGISTRATION_TABLE_WRAPS = [
   { colour: "white", title: "Registration table face · White with waves" },
   { colour: "sky", title: "Registration table face · Sky blue" },
   { colour: "gold", title: "Registration table face · Gold" },
 ].map((w) => {
   const file = `table-wrap-side-cube-registration-${w.colour}`;
-  return { ...w, file, wIn: 30, hIn: 30, png: url(file, "png"), pdf: url(file, "pdf") };
+  return { ...w, file, wIn: 30, hIn: 30, png: url(file, "png"), pdf: url(file, "pdf"), svg: "", supplied: true, status: "Current supplied original" };
 });
+
+/** Screenshot-led additions; supplied originals and approval states remain unchanged. */
+export const SJB_REGISTRATION_CUBE_REVIEWS = [
+  { colour: "sky", title: "Registration cube · Blue diagonal style" },
+  { colour: "gold", title: "Registration cube · Yellow diagonal style" },
+].map(w => {
+  const file = `table-wrap-side-cube-registration-${w.colour}-diagonal-review`;
+  return { ...w, file, wIn: 30, hIn: 30, png: url(file, "png"), pdf: url(file, "pdf"), svg: url(file, "svg"), supplied: false, status: "In progress · Not for release" };
+});
+export const SJB_REGISTRATION_CUBE_REVIEW_ZIP = url("registration-diagonal-review-sources", "zip");
+export const SJB_REGISTRATION_TABLE_WRAPS = [...SJB_SUPPLIED_REGISTRATION_TABLE_WRAPS, ...SJB_REGISTRATION_CUBE_REVIEWS];
 
 export const SJB_EVENT_SIGNS = manifest.filter((p) => p.slug !== "football-wayfinding-sky" && !sjbSignRetired(p.slug)).map((p) => ({
   ...p,
