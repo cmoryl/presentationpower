@@ -20,6 +20,7 @@ import { SJB_TEAM_LOGO_DOWNLOADS } from './sjb-team-logo-sources';
 import { SJB_APPROVED_SHIRT } from './sjb-approved-shirt';
 import { SJB_EVENT_SIGNS, SJB_REGISTRATION_TABLE_WRAPS } from './sjb-event-signs';
 import { SJB_TAILGATE_REVIEWS } from './sjb-tailgate-reviews';
+import { SJB_TAILGATE_LIVE_LAYOUTS } from './sjb-tailgate-live-layouts';
 
 export interface SjbSelectableAsset {
   id: string;
@@ -179,6 +180,7 @@ const TEAM_LOGO_SOURCE_ASSETS: readonly SjbSelectableAsset[] = SJB_TEAM_LOGO_DOW
 
 /** Everything except availability-dependent Set 5 artwork. */
 export const SJB_SELECTABLE_CORE_ASSETS: readonly SjbSelectableAsset[] = [
+  ...SJB_TAILGATE_LIVE_LAYOUTS.flatMap(piece => (['svg', 'pdf'] as const).map(format => ({ id: `${piece.id}-${format}`, label: `${piece.label} · ${format.toUpperCase()}`, file: `${piece.id}.${format}`, url: piece[format], preview: piece.image, group: 'Tailgate-live-layouts', source: "Chris's live Tailgate Illustrator file · re-laid out at supplied dimensions", note: `${piece.wIn} × ${piece.hIn} in${piece.count > 1 ? ` · ×${piece.count}` : ''}. Review pending Chris's approval; bleed, safe zones and finishing not confirmed.` }))),
   ...SJB_TAILGATE_REVIEWS.flatMap(piece => (['svg', 'pdf'] as const).map(format => ({ id: `${piece.id}-${format}`, label: `${piece.label} · ${format.toUpperCase()}`, file: `${piece.id}.${format}`, url: piece[format], preview: piece.image, group: 'Tailgate-review-set', source: 'Element-made Tier 2 review · unchanged approved badge', note: `${piece.wIn} × ${piece.hIn} in. ${piece.note} Review only: designer/vendor approval, print face, bleed and finishing pending. Original live masters are unchanged.` }))),
   { id: 'approved-matchup-tee', label: SJB_APPROVED_SHIRT.title, file: SJB_APPROVED_SHIRT.filename, url: SJB_APPROVED_SHIRT.original, preview: SJB_APPROVED_SHIRT.preview, group: 'Approved-apparel', source: 'Chris · approved supplied Illustrator original', note: SJB_APPROVED_SHIRT.note },
   ...SJB_EVENT_SIGNS.map(sign => ({ sign, look: sign.look('dark', false) })).filter(({ look }) => 'supplied' in look && look.supplied).map(({ sign, look }) => ({ id: `table-wrap/${sign.slug}`, label: sign.title, file: `${look.file}.pdf`, url: look.pdf, preview: look.png, group: 'Table-wraps', source: 'Chris · supplied PDF, unchanged', note: `${sign.wIn} × ${sign.hIn} in.` })),

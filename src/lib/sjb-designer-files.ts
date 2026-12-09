@@ -15,6 +15,7 @@ import { SJB_RECREATED_FRAMES, SJB_RECREATED_FRAME_SOURCE } from './sjb-recreate
 import { SJB_FOOTBALL_WAYFINDING, SJB_REGISTRATION_TABLE_WRAPS } from './sjb-event-signs';
 import { SJB_APPROVED_SHIRT } from './sjb-approved-shirt';
 import { SJB_TEAM_LOGO_DOWNLOADS, SJB_TEAM_LOGO_LIBRARY, SJB_TEAM_UNIVERSITY_GUIDE } from './sjb-team-logo-sources';
+import { SJB_TAILGATE_LIVE_LAYOUTS } from './sjb-tailgate-live-layouts';
 import { SJB_TAILGATE_REVIEWS } from './sjb-tailgate-reviews';
 
 export interface SjbDesignerFileLink { label: string; url: string; kind: 'canva' | 'source' | 'print' }
@@ -39,6 +40,7 @@ const teamDesignerFile = (team: 'home' | 'away'): SjbDesignerFile => {
   };
 };
 export const SJB_DESIGNER_FILES: readonly SjbDesignerFile[] = [
+  { id: 'tailgate-live-layouts', title: 'Tailgate · Live file at new dimensions', area: 'Signage', state: 'From live Illustrator file · approval pending', updated: '2026-12-08', image: SJB_TAILGATE_LIVE_LAYOUTS[0].image, note: "Chris's live Tailgate artwork re-laid out at the supplied tailgate sizes; vector, outlined lettering, nothing redrawn or stretched. Pending Chris's approval.", files: SJB_TAILGATE_LIVE_LAYOUTS.flatMap(piece => [{ label: `${piece.label} · SVG`, url: piece.svg, kind: 'source' as const }, { label: `${piece.label} · PDF`, url: piece.pdf, kind: 'source' as const }]) },
   { id: 'tailgate-review-set', title: 'Tailgate · Coordinated signage reviews', area: 'Signage', state: 'Element-made review variations · approval pending', updated: '2026-12-08', image: SJB_TAILGATE_REVIEWS.find(piece => piece.id === 'tailgate-stage-elevation-review')?.image, note: 'Eight dimension-led reviews in the current Bowl look; unchanged supplied badge and outlined lettering. Photo-wall face, pennant tip inclusion, structural gaps, bleed and finishing remain unconfirmed. Original live masters and retired VIP exclusions remain unchanged; no new Canva file is claimed.', files: SJB_TAILGATE_REVIEWS.flatMap(piece => [{ label: `${piece.label} · SVG`, url: piece.svg, kind: 'source' as const }, { label: `${piece.label} · Review PDF`, url: piece.pdf, kind: 'print' as const }]) },
   ...SJB_WORKSTREAMS.filter(w => w.id === 'tailgate-dimensions').map(w => ({ id: w.id, title: w.name, area: 'Signage' as const, state: 'Supplied measurement reference · not artwork', updated: w.updated, note: [...w.specs, ...w.open].join(' '), files: w.liveFile.url ? [{ label: 'Unchanged supplied dimension PDF', url: w.liveFile.url, kind: 'source' as const }] : [] })),
   teamDesignerFile('home'),
@@ -91,6 +93,7 @@ const PUBLIC_SOURCE_IDS = new Set([
   'approved-shirt',
   'registration-table-wraps',
   'tailgate-review-set',
+  'tailgate-live-layouts',
 ]);
 
 /** Curated source handoff: no edit links, restricted artist originals or standalone stock images. */

@@ -466,3 +466,4 @@
 - [x] Creator Zone influencer concepts moved to own signed-in page
 - [x] Designer live sources updated with Dec 8 additions
 - [x] VOID review renders for credentials and team tri-fold in Production
+- [x] Tailgate live-file artwork re-laid out at the supplied dimensions (pending Chris's approval)

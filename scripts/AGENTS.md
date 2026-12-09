@@ -1,6 +1,7 @@
 # Supplied-file splitter scripts
 
 - Tailgate dimension-led reviews use `sjb-tailgate-reviews.py` with config exported from the Bowl colour/dimension authorities and the unchanged dark SVG badge; schematic elevation gaps and provisional wall/pennant shapes stay explicit — why: review styling must not invent vendor geometry or replace live masters.
+- Tailgate pieces from Chris's live Illustrator file are re-laid out by `sjb-tailgate-live-layouts.py` (fonts outlined with Ghostscript, vector crops of shield/lettering uniformly scaled onto the file's flat ground) — why: new dimensions must reuse the designer's live artwork without redrawing or stretching it.
 
 - Recreated social overlays extract only source frame groups through `sjb-recreated-frames.py`; `sjb-dark-frames.py` derives dark counterparts from saved light SVGs using master colours without changing geometry; edge extensions preserve corner scale and centre ticks, with manifest provenance and earlier overlays separate — why: frame variations must never include campaign content or claim newly saved Canva masters.
 

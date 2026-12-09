@@ -22,6 +22,6 @@ describe('dimension-led tailgate reviews', () => {
     const assets = SJB_SELECTABLE_CORE_ASSETS.filter(a => a.group === 'Tailgate-review-set');
     expect(assets.map(a => a.url)).toEqual(SJB_TAILGATE_REVIEWS.flatMap(p => [p.svg, p.pdf]));
     expect(SJB_PUBLIC_DESIGNER_FILES.find(f => f.id === 'tailgate-review-set')?.files.map(f => f.url)).toEqual(assets.map(a => a.url));
-    expect(SJB_PRODUCTION_VISUALS.find(v => v.workstreamId === 'tailgate-dimensions')?.visuals.map(v => v.image)).toEqual(SJB_TAILGATE_REVIEWS.map(p => p.image));
+    expect(SJB_PRODUCTION_VISUALS.find(v => v.workstreamId === 'tailgate-dimensions')?.visuals.map(v => v.image).slice(-SJB_TAILGATE_REVIEWS.length)).toEqual(SJB_TAILGATE_REVIEWS.map(p => p.image));
   });
 });
