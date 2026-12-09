@@ -1,4 +1,5 @@
 import { SJB_TEAM_HELMETS, SJB_TEAM_HELMET_NOTE } from "@/lib/sjb-team-helmets";
+import { SJB_FRESNO_ACTION_PHOTOS, SJB_FRESNO_ACTION_PERMISSION } from './sjb-fresno-action';
 import { SJB_ILLUSTRATOR_PIECES } from './sjb-master-assets';
 import { SJB_COMPONENTS } from './san-juan-logo-construction';
 import { SJB_DEVELOPMENT_SETS } from './sjb-development-imagery';
@@ -198,6 +199,7 @@ export const SJB_SELECTABLE_CORE_ASSETS: readonly SjbSelectableAsset[] = [
   ...SELECTED_BILLBOARD_ASSETS,
   MYKE_TOWERS_SOURCE_ASSET,
   ...TEAM_HELMET_ASSETS,
+  ...SJB_FRESNO_ACTION_PHOTOS.map(photo => ({ id: photo.id, label: photo.label, file: photo.file, url: photo.image, preview: photo.preview, group: 'Team-fresno-action', source: `TransPerfect-supplied original JPG · ${photo.width} × ${photo.height} px`, note: SJB_FRESNO_ACTION_PERMISSION.note })),
   ...MYKE_TOWERS_BILLBOARD_ASSETS,
   ...EMAIL_BANNER_ASSETS,
 ];

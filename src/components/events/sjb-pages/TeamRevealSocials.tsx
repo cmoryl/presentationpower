@@ -8,6 +8,7 @@ import { SouthAlabamaBrandGuide } from "./SouthAlabamaBrandGuide";
 import { SJB_TEAM_HELMETS, SJB_TEAM_HELMET_NOTE } from "@/lib/sjb-team-helmets";
 import { useSjbShare } from "@/components/events/SjbShare";
 import { SJB_ONE_INK_NOTE, SJB_TEAM_LOGOS_1C } from "@/lib/sjb-team-logos-1c";
+import { FresnoActionPhotos } from './FresnoActionPhotos';
 
 type Lang = "en" | "es";
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -95,6 +96,7 @@ export function TeamRevealSocials() {
       </article>)}
     </div>
     <p className="mt-2 text-xs text-muted-foreground">{SJB_ONE_INK_NOTE}</p>
+    <FresnoActionPhotos />
     <SouthAlabamaBrandGuide es={es} />
   </section>;
 }

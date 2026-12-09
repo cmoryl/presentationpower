@@ -18,10 +18,12 @@ import { updateMasterAssetRemovals } from '@/lib/sjb-master-asset-removals.funct
 import { useIsAdmin } from '@/hooks/use-is-admin';
 import { SJB_VARSITY_ALL_PSD_URL } from '@/lib/sjb-social-varsity';
 import { SjbNotForRelease } from './SjbNotForRelease';
+import { SJB_FRESNO_ACTION_ZIP, SJB_FRESNO_ACTION_PERMISSION } from '@/lib/sjb-fresno-action';
 import { AssetSelectionProvider, AssetSelect, AssetGroupSelect } from './AssetSelection';
 import { groupSjbArtwork, sjbMasterAssets, type SjbArtworkGroup } from '@/lib/sjb-asset-selection';
 
 const groups = [
+  { id: 'Team-fresno-action', name: 'Fresno State · Player action photos', note: SJB_FRESNO_ACTION_PERMISSION.note, zip: SJB_FRESNO_ACTION_ZIP },
   { id: 'Tailgate-stage-live', name: 'Tailgate stage · Current banners', note: 'Current A: eight supplied pieces, combined PDF, complete package and elevation. Original designer artwork is unchanged; vendor release checks remain open.', zip: '' },
   { id: 'Tailgate-live-layouts', name: 'Tailgate · Entrance, barriers & photo wall', note: 'Existing non-stage layouts at their supplied dimensions; finishing and print approval remain unconfirmed.', zip: '' },
   { id: 'Signage-current', name: 'Signage · Current banners, flags & wayfinding', note: 'Current supplied banner, December 8 football wayfinding PDFs, feather flags and bus-window proofs/package. Original files are unchanged; no new print approval implied.', zip: '' },

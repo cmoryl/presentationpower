@@ -42,3 +42,5 @@
 - Unfinished creative uses SjbNotForRelease banners and preview ribbons across galleries, recent updates and enlarged views; original downloads stay unchanged — why: review status must remain obvious without altering artwork or approvals.
 
 - Socials ad-size navigation projects the selected billboard registry through sjb-social-ad-sizes, not parked calendar templates; performer cards link to existing sections without copying restricted artwork — why: active sizes and public access must agree with the source registries.
+
+- FresnoActionPhotos and Master Assets project sjb-fresno-action with separate lightweight previews and unchanged original downloads — why: native photo resolution, source metadata and public permission must remain consistent across galleries.

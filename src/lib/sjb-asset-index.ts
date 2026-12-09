@@ -24,6 +24,7 @@ import { SJB_FOOTBALL_WAYFINDING, SJB_TAILGATE_LIVE_FILE, SJB_TAILGATE_WHITE_BAN
 import { SJB_FEATHER_FLAGS } from './sjb-feather-flags';
 import { SJB_BUS_WINDOW_SETS, SJB_BUS_WINDOW_PACKAGE } from './sjb-bus-windows';
 import { SJB_EL_GRAN_COMBO_CANVA } from './sjb-el-gran-combo';
+import { SJB_FRESNO_ACTION_PHOTOS, SJB_FRESNO_ACTION_PERMISSION } from './sjb-fresno-action';
 
 export const SJB_ASSET_AREAS = ['Brand', 'Tailgate', 'Main stage', 'Creator Zone', 'Socials', 'Print', 'Signage', 'Event materials', 'Stadium', 'Billboards', 'Email', 'Credentials', 'Apparel'] as const;
 export type SjbAssetArea = typeof SJB_ASSET_AREAS[number];
@@ -146,6 +147,9 @@ project(SJB_EL_GRAN_COMBO_CANVA, { area: 'Tailgate', status: 'In progress' });
 for (const original of sjbMasterAssets()) {
   const prior = rows.get(original.url);
   add(original.url, { id: original.id, title: original.label, area: inferBowlArea(`${original.group} ${original.label}`), status: prior?.status !== 'Unlabeled' && prior?.status ? prior.status : classifyBowlAsset(`${original.group} ${original.label} ${original.note}`), public: true, registered: true, original, preview: original.preview, file: original.file, kind: /reference|construction/i.test(original.group) ? 'reference' : /\.ai$|\.psd$|\.zip$/i.test(original.file) ? 'live source' : 'artwork', sourceLiveFile: prior?.sourceLiveFile ?? original.source, language: language(`${original.label} ${original.file}`) });
+}
+for (const photo of SJB_FRESNO_ACTION_PHOTOS) {
+  add(photo.image, { id: photo.id, title: photo.label, area: 'Socials', areas: ['Socials', 'Billboards'], status: 'Current', kind: 'artwork', public: SJB_FRESNO_ACTION_PERMISSION.public, registered: true, preview: photo.preview, file: photo.file, sizeLabel: `${photo.width} × ${photo.height} px`, bytes: photo.bytes, sourceLiveFile: 'TransPerfect-supplied Fresno State action-photo originals', updated: SJB_FRESNO_ACTION_PERMISSION.confirmed });
 }
 export const SJB_ASSET_INDEX: readonly SjbIndexedAsset[] = [...rows.values()];
 export interface SjbAssetFilters { area?: string; status?: string; kind?: string; language?: string; showArchive?: boolean }

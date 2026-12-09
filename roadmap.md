@@ -571,3 +571,7 @@
 ## Socials performers and used ad sizes (December 9)
 - [x] Add named performer cards and existing section links for visitors; keep artist restrictions and Myke review notices.
 - [x] Replace parked adaptation gallery with the sizes backed by the seven selected campaign designs; preserve original registries and artwork.
+
+## Fresno State action photos (December 9)
+- [x] Host fourteen unchanged 4000 × 2667 originals, lightweight clean previews and original-photo ZIP; public promotion/download permission confirmed.
+- [x] Add one shared registry to Master Assets and Team reveals; tag Socials/Billboards; preserve source metadata and keep Dropbox private. Ten focused tests passed; desktop/phone galleries and enlargement verified, all fourteen original downloads byte-identical.
