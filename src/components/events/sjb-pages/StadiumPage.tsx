@@ -13,6 +13,7 @@ import { SjbStadiumNav } from "@/components/events/SjbStadiumNav";
 import { SjbStadiumViewer } from "@/components/events/SjbStadiumViewer";
 import { SJB_STADIUM_EVIDENCE } from "@/lib/sjb-stadium-evidence";
 import { TailgateStageLooks } from "./TailgateStageLooks";
+import { TailgateAreaSummary } from "./TailgateAreaSummary";
 
 const aerialConcept = aerialAsset.url;
 const pregameConcept = pregameAsset.url;
@@ -51,7 +52,7 @@ export function StadiumPage() {
         </section>
         <section id="tailgate-stage-layouts" tabIndex={-1} aria-labelledby="sjb-tailgate-stage-title" className="scroll-mt-80 space-y-3 border-b pb-6">
           <h2 id="sjb-tailgate-stage-title" className="text-2xl font-semibold">Tailgate stage · Stage looks</h2>
-          <TailgateStageLooks />
+          {share ? <TailgateStageLooks /> : <TailgateAreaSummary />}
         </section>
         <section id="stadium-area" tabIndex={-1} aria-labelledby="sjb-aerial-title" className="space-y-3 pb-6">
           <div className="flex flex-wrap items-end justify-between gap-3">

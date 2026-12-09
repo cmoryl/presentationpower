@@ -38,14 +38,14 @@ export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
     detail: "Compare B and C beside Chris's kept stage layout. Both are test looks under review, not approved; A stays current.",
     date: "Dec 9, 2026",
     image: SJB_TAILGATE_STAGE_LOOKS.find(look => look.id === "b")?.elevation ?? SJB_TAILGATE_STAGE_PACKAGE.elevation,
-    link: { to: "/events/san-juan-bowl/stadium", search: { stageLook: "b" }, hash: "tailgate-stage-layouts" },
+    link: { to: "/events/san-juan-bowl/tailgate", search: { stageLook: "b" }, hash: "stage" },
   },
   {
     title: "Tailgate stage · Chris's live layouts",
     detail: "See the complete stage elevation and eight native vector pieces at the supplied sizes, with the combined PDF and full source package.",
     date: "Dec 9, 2026",
     image: SJB_TAILGATE_STAGE_PACKAGE.elevation,
-    link: { to: "/events/san-juan-bowl/production", hash: "tailgate-dimensions" },
+    link: { to: "/events/san-juan-bowl/tailgate", hash: "stage" },
   },
   {
     title: "Myke Towers · Halftime billboards",

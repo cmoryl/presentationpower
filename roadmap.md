@@ -1,3 +1,9 @@
+## Dedicated internal Tailgate area (December 9)
+- [x] Built the signed-in Tailgate page from existing registries: current A elevation, Stage looks, eight further collapsed sections, artist originals/rules/contacts, source downloads and register-derived open items. No files re-hosted or artwork/statuses changed.
+- [x] Added seven internal home/menu tools immediately after Brand & logos, Tailgate masthead/pictogram and anchored sticky section strip. Internal Production/Stadium now use one compact summary; artist browsing moved from Event materials/Production into Tailgate; both Recent cards point to Stage. Public Stadium retains its full comparison.
+- [x] All 47 focused tests pass. Desktop/phone signed-out checks redirect to sign-in with the exact return path, expose no private page images/menu, preserve public-share eight-piece comparison and show no overflow/page errors. Automatic build OK.
+- [ ] Signed-in Tailgate layout, section interactions and Production summary remain unverified: temporary test-user creation returns HTTP 500. No sign-in protection bypassed.
+
 ## Tailgate stage looks A / B / C (December 9)
 - [x] Hosted all 44 supplied B/C files, metadata-clean PNGs with no byte changes; every hosted file and browser-downloaded PDF/ZIP matches the originals. Supplied scripts copied unchanged; A files/status preserved.
 - [x] Shared Stage looks switcher on Stadium and Production; A default/current, B/C tests only in the register, absent from Master Assets/Designer files. New Recent update opens Stadium with B selected. Event signs shows no stage artwork and is unchanged. C lower front uses its supplied script description because the manifest omits it.

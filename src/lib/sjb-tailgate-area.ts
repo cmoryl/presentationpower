@@ -1,0 +1,23 @@
+import { SJB_TAILGATE_LIVE_LAYOUTS } from "./sjb-tailgate-live-layouts";
+import { SJB_WORKSTREAMS } from "./sjb-workstreams";
+
+export const SJB_TAILGATE_PATH = "/events/san-juan-bowl/tailgate" as const;
+export const SJB_TAILGATE_SECTIONS = [
+  { id: "stage", title: "Stage", icon: "stadium", status: "Current", sentence: "Chris's kept layout A, with B and C available as unapproved test looks." },
+  { id: "entrance-portal", title: "Stadium entrance portal", icon: "stadium", status: "Current", sentence: "The supplied header artwork sits within the separately measured entrance structure.", pieceId: "tailgate-live-stadium-header" },
+  { id: "barriers", title: "Lightweight barriers", icon: "billboards", status: "Current", sentence: "The existing barrier artwork remains unchanged at its supplied dimensions.", pieceId: "tailgate-live-barrier" },
+  { id: "photo-wall", title: "Entry photo wall", icon: "billboards", status: "Waiting", sentence: "The existing structural-area study does not establish a confirmed printable face.", pieceId: "tailgate-live-photo-wall" },
+  { id: "vip-entrance", title: "VIP entrance", icon: "stadium", status: "Retired", sentence: "Dimensions remain available; the withdrawn VIP artwork stays retired." },
+  { id: "signs", title: "Tailgate signs", icon: "billboards", status: "Current", sentence: "The supplied banner, separate white review and existing wayfinding and table-wrap files retain their own approval limits." },
+  { id: "el-gran-combo", title: "El Gran Combo performance", icon: "social", status: "Waiting", sentence: "Official artist originals, usage rules, approval contacts and existing Canva designs stay together." },
+  { id: "live-files", title: "Live files and dimensions", icon: "production", status: "Current", sentence: "Unchanged designer sources and supplied measurements remain separate from print approval." },
+  { id: "open-items", title: "Open items", icon: "production", status: "Waiting", sentence: "Outstanding designer decisions and vendor specifications from the production register." },
+] as const;
+
+export const SJB_TAILGATE_AREA_TOOLS = [
+  ["Stage", "stage"], ["Entrance portal", "entrance-portal"], ["Barriers", "barriers"],
+  ["Photo wall", "photo-wall"], ["Signs", "signs"], ["El Gran Combo", "el-gran-combo"], ["Live files", "live-files"],
+] as const;
+
+export function tailgateAreaPiece(id: string) { return SJB_TAILGATE_LIVE_LAYOUTS.find(piece => piece.id === id); }
+export function tailgateOpenItems() { return SJB_WORKSTREAMS.find(work => work.id === "tailgate-dimensions")?.open ?? []; }

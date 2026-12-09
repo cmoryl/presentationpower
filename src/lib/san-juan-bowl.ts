@@ -34,6 +34,8 @@ export const SJB_EVENT = {
   city: "San Juan, Puerto Rico",
   /** Confirmed by the official Sun Belt Conference announcement. */
   venue: "Hiram Bithorn Stadium",
+  /** Tailgate precinct confirmed by Chris and the supplied dimension drawings. */
+  tailgateVenue: "Plaza de la Independencia",
   datesLabel: "December 16, 2026",
   kickoffLabel: "7:30 p.m. ET / 6:30 p.m. CT",
   localKickoffLabel: "8:30 p.m. AST · San Juan time",

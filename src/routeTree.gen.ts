@@ -210,6 +210,7 @@ import { Route as EventsSanJuanBowlSocialRouteImport } from './routes/events.san
 import { Route as EventsSanJuanBowlSocialCalendarRouteImport } from './routes/events.san-juan-bowl_.social-calendar'
 import { Route as EventsSanJuanBowlStadiumRouteImport } from './routes/events.san-juan-bowl_.stadium'
 import { Route as EventsSanJuanBowlStadiumPoliciesRouteImport } from './routes/events.san-juan-bowl_.stadium-policies'
+import { Route as EventsSanJuanBowlTailgateRouteImport } from './routes/events.san-juan-bowl_.tailgate'
 import { Route as EventsSanJuanBowlTshirtsRouteImport } from './routes/events.san-juan-bowl_.tshirts'
 import { Route as EventsVenuesIndexRouteImport } from './routes/events.venues.index'
 import { Route as EventsVenuesSlugRouteImport } from './routes/events.venues.$slug'
@@ -1292,6 +1293,12 @@ const EventsSanJuanBowlStadiumPoliciesRoute =
     path: '/san-juan-bowl/stadium-policies',
     getParentRoute: () => EventsRoute,
   } as any)
+const EventsSanJuanBowlTailgateRoute =
+  EventsSanJuanBowlTailgateRouteImport.update({
+    id: '/san-juan-bowl_/tailgate',
+    path: '/san-juan-bowl/tailgate',
+    getParentRoute: () => EventsRoute,
+  } as any)
 const EventsSanJuanBowlTshirtsRoute =
   EventsSanJuanBowlTshirtsRouteImport.update({
     id: '/san-juan-bowl_/tshirts',
@@ -1829,6 +1836,7 @@ export interface FileRoutesByFullPath {
   '/events/san-juan-bowl/social-calendar': typeof EventsSanJuanBowlSocialCalendarRoute
   '/events/san-juan-bowl/stadium': typeof EventsSanJuanBowlStadiumRoute
   '/events/san-juan-bowl/stadium-policies': typeof EventsSanJuanBowlStadiumPoliciesRoute
+  '/events/san-juan-bowl/tailgate': typeof EventsSanJuanBowlTailgateRoute
   '/events/san-juan-bowl/tshirts': typeof EventsSanJuanBowlTshirtsRoute
   '/events/venues/$slug': typeof EventsVenuesSlugRoute
   '/knowledge/brand-guides/$slug': typeof KnowledgeBrandGuidesSlugRoute
@@ -2089,6 +2097,7 @@ export interface FileRoutesByTo {
   '/events/san-juan-bowl/social-calendar': typeof EventsSanJuanBowlSocialCalendarRoute
   '/events/san-juan-bowl/stadium': typeof EventsSanJuanBowlStadiumRoute
   '/events/san-juan-bowl/stadium-policies': typeof EventsSanJuanBowlStadiumPoliciesRoute
+  '/events/san-juan-bowl/tailgate': typeof EventsSanJuanBowlTailgateRoute
   '/events/san-juan-bowl/tshirts': typeof EventsSanJuanBowlTshirtsRoute
   '/events/venues/$slug': typeof EventsVenuesSlugRoute
   '/knowledge/brand-guides/$slug': typeof KnowledgeBrandGuidesSlugRoute
@@ -2354,6 +2363,7 @@ export interface FileRoutesById {
   '/events/san-juan-bowl_/social-calendar': typeof EventsSanJuanBowlSocialCalendarRoute
   '/events/san-juan-bowl_/stadium': typeof EventsSanJuanBowlStadiumRoute
   '/events/san-juan-bowl_/stadium-policies': typeof EventsSanJuanBowlStadiumPoliciesRoute
+  '/events/san-juan-bowl_/tailgate': typeof EventsSanJuanBowlTailgateRoute
   '/events/san-juan-bowl_/tshirts': typeof EventsSanJuanBowlTshirtsRoute
   '/events/venues/$slug': typeof EventsVenuesSlugRoute
   '/knowledge/brand-guides/$slug': typeof KnowledgeBrandGuidesSlugRoute
@@ -2620,6 +2630,7 @@ export interface FileRouteTypes {
     | '/events/san-juan-bowl/social-calendar'
     | '/events/san-juan-bowl/stadium'
     | '/events/san-juan-bowl/stadium-policies'
+    | '/events/san-juan-bowl/tailgate'
     | '/events/san-juan-bowl/tshirts'
     | '/events/venues/$slug'
     | '/knowledge/brand-guides/$slug'
@@ -2880,6 +2891,7 @@ export interface FileRouteTypes {
     | '/events/san-juan-bowl/social-calendar'
     | '/events/san-juan-bowl/stadium'
     | '/events/san-juan-bowl/stadium-policies'
+    | '/events/san-juan-bowl/tailgate'
     | '/events/san-juan-bowl/tshirts'
     | '/events/venues/$slug'
     | '/knowledge/brand-guides/$slug'
@@ -3144,6 +3156,7 @@ export interface FileRouteTypes {
     | '/events/san-juan-bowl_/social-calendar'
     | '/events/san-juan-bowl_/stadium'
     | '/events/san-juan-bowl_/stadium-policies'
+    | '/events/san-juan-bowl_/tailgate'
     | '/events/san-juan-bowl_/tshirts'
     | '/events/venues/$slug'
     | '/knowledge/brand-guides/$slug'
@@ -4749,6 +4762,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventsSanJuanBowlStadiumPoliciesRouteImport
       parentRoute: typeof EventsRoute
     }
+    '/events/san-juan-bowl_/tailgate': {
+      id: '/events/san-juan-bowl_/tailgate'
+      path: '/san-juan-bowl/tailgate'
+      fullPath: '/events/san-juan-bowl/tailgate'
+      preLoaderRoute: typeof EventsSanJuanBowlTailgateRouteImport
+      parentRoute: typeof EventsRoute
+    }
     '/events/san-juan-bowl_/tshirts': {
       id: '/events/san-juan-bowl_/tshirts'
       path: '/san-juan-bowl/tshirts'
@@ -5309,6 +5329,7 @@ interface EventsRouteChildren {
   EventsSanJuanBowlSocialCalendarRoute: typeof EventsSanJuanBowlSocialCalendarRoute
   EventsSanJuanBowlStadiumRoute: typeof EventsSanJuanBowlStadiumRoute
   EventsSanJuanBowlStadiumPoliciesRoute: typeof EventsSanJuanBowlStadiumPoliciesRoute
+  EventsSanJuanBowlTailgateRoute: typeof EventsSanJuanBowlTailgateRoute
   EventsSanJuanBowlTshirtsRoute: typeof EventsSanJuanBowlTshirtsRoute
   EventsVenuesSlugRoute: typeof EventsVenuesSlugRoute
   EventsVenuesIndexRoute: typeof EventsVenuesIndexRoute
@@ -5383,6 +5404,7 @@ const EventsRouteChildren: EventsRouteChildren = {
   EventsSanJuanBowlSocialCalendarRoute: EventsSanJuanBowlSocialCalendarRoute,
   EventsSanJuanBowlStadiumRoute: EventsSanJuanBowlStadiumRoute,
   EventsSanJuanBowlStadiumPoliciesRoute: EventsSanJuanBowlStadiumPoliciesRoute,
+  EventsSanJuanBowlTailgateRoute: EventsSanJuanBowlTailgateRoute,
   EventsSanJuanBowlTshirtsRoute: EventsSanJuanBowlTshirtsRoute,
   EventsVenuesSlugRoute: EventsVenuesSlugRoute,
   EventsVenuesIndexRoute: EventsVenuesIndexRoute,

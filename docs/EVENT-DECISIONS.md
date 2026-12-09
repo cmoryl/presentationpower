@@ -1,5 +1,12 @@
 # Event design decisions
 
+### 2026-12-09 — Tailgate materials share one internal area
+**Area:** Bowl Tailgate navigation and material browsing.
+**Options considered:** keep full galleries scattered across Production/Stadium/Event materials, or use a dedicated area with collapsed source-based sections and compact links elsewhere.
+**Chosen:** internal Tailgate page, Stage open by default, other sections collapsed; one home/menu group; existing source registries and public-share galleries unchanged.
+**Why:** Chris found the scattered material overwhelming; this reduces competing browsing paths without deleting files, changing artwork statuses or publishing artist originals.
+**Would change if:** Chris requests another area breakdown or approves new public-sharing scope.
+
 ### 2026-12-07 — Bowl credentials retain full-size access-zone boxes
 **Area:** All eleven Bowl credential fronts with the added Influencers I zone.
 **Options tested:** shrink every 40 px zone box to 34 px and refit its image crop, or retain the original 40 px boxes and reduce the gaps to 2 px.

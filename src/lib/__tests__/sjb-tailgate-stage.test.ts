@@ -43,12 +43,12 @@ describe("Chris's native Tailgate stage package", () => {
     const designer = SJB_DESIGNER_FILES.find(f => f.id === "tailgate-stage-live");
     expect(designer?.files.filter(f => f.url.endsWith(".svg"))).toEqual([]);
   });
-  it("puts the elevation first in Recent updates with a direct Production link", () => {
-    expect(SJB_RECENT_UPDATES.find(update => update.link?.to === "/events/san-juan-bowl/production")).toMatchObject({
+  it("puts the elevation first in Recent updates with a direct Tailgate link", () => {
+    expect(SJB_RECENT_UPDATES.find(update => update.title === "Tailgate stage · Chris's live layouts")).toMatchObject({
       title: "Tailgate stage · Chris's live layouts",
       date: "Dec 9, 2026",
       image: SJB_TAILGATE_STAGE_PACKAGE.elevation,
-      link: { to: "/events/san-juan-bowl/production", hash: "tailgate-dimensions" },
+      link: { to: "/events/san-juan-bowl/tailgate", hash: "stage" },
     });
   });
 });

@@ -1,7 +1,7 @@
 import { useSjbIsAdmin, isSjbPrivateUrl } from "@/components/events/SjbPrivateAssets";
 import { ArrowDown, Download, ExternalLink } from "lucide-react";
 import { useEffect } from "react";
-import { useRouterState } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { Button } from "@/design-system/element";
 import { SjbShell } from "@/components/events/SjbShare";
 import { SJB_PRODUCTION_GROUPS, sjbProductionWorkstreams } from "@/lib/sjb-workstreams";
@@ -9,7 +9,6 @@ import { useSessionUser } from "@/hooks/use-session-user";
 import { SJB_BUS_WRAP_REFERENCES, SJB_PRODUCTION_PRINT_MATERIALS, SJB_PRODUCTION_VISUALS } from "@/lib/sjb-production-visuals";
 import { ProductionVisuals } from "./ProductionVisuals";
 import { MarketingImages } from "./MarketingImages";
-import { ElGranComboMaterials } from "./ElGranComboMaterials";
 import { MykeTowersMaterials } from "./MykeTowersMaterials";
 import { SJB_BUS_WINDOW_PACKAGE } from "@/lib/sjb-bus-windows";
 import { BarTakeoverVideos, ScreenLoopAnimations } from "./ScreenLoopAnimations";
@@ -45,7 +44,7 @@ export function ProductionPage() {
           <Button asChild variant="outline" size="sm"><a href="#creator-zone-references">Next-year references</a></Button>
           <Button asChild variant="outline" size="sm"><a href="/events/san-juan-bowl/creator-zone">Creator Zone · Influencer concepts</a></Button>
           <Button asChild variant="outline" size="sm"><a href="#bowl-marketing-images">Marketing images</a></Button>
-          <Button asChild variant="outline" size="sm"><a href="#el-gran-combo">El Gran Combo · Pre-game</a></Button>
+          <Button asChild variant="outline" size="sm"><Link to="/events/san-juan-bowl/tailgate" hash="el-gran-combo">El Gran Combo · Pre-game</Link></Button>
           <Button asChild variant="outline" size="sm"><a href="#myke-towers">Myke Towers · Halftime</a></Button>
         </nav>
         {SJB_PRODUCTION_GROUPS.map((group) => (
@@ -59,8 +58,8 @@ export function ProductionPage() {
                     <div className="flex flex-wrap items-center gap-2"><SjbArtworkStatus status={work.status} /><time className="text-sm text-muted-foreground" dateTime={work.updated}>{work.updated}</time></div>
                   </div>
                   <p className="mt-2 break-words text-sm text-muted-foreground">{work.liveFile.label}</p>
-                  {work.liveFile.url && <Button asChild variant="outline" size="sm" className="mt-2"><a href={work.liveFile.url} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Open live file</a></Button>}
-                  {work.links?.length ? <div className="mt-3 flex flex-wrap gap-2">{work.links.map((link) => <Button key={link.url} asChild variant="outline" size="sm"><a href={link.url} {...(link.url.startsWith("https://") ? { target: "_blank", rel: "noreferrer" } : {})}><ExternalLink aria-hidden />{link.label}</a></Button>)}</div> : null}
+                  {work.id !== "tailgate-dimensions" && work.liveFile.url && <Button asChild variant="outline" size="sm" className="mt-2"><a href={work.liveFile.url} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Open live file</a></Button>}
+                  {work.id !== "tailgate-dimensions" && work.links?.length ? <div className="mt-3 flex flex-wrap gap-2">{work.links.map((link) => <Button key={link.url} asChild variant="outline" size="sm"><a href={link.url} {...(link.url.startsWith("https://") ? { target: "_blank", rel: "noreferrer" } : {})}><ExternalLink aria-hidden />{link.label}</a></Button>)}</div> : null}
                   {work.id === "bus-wraps" && <div className="mt-4"><Button asChild variant="outline" size="sm"><a href={SJB_BUS_WINDOW_PACKAGE.url} download={SJB_BUS_WINDOW_PACKAGE.filename}><Download aria-hidden />Download current bus-window package · ZIP</a></Button><p className="mt-2 text-sm text-muted-foreground">This year’s supplied package: three bus-pair layouts, 49 full-size panel PDFs and printer instructions. Originals unchanged; review the open release checks below before printing.</p></div>}
                   {work.id === "tailgate-dimensions" ? <TailgateStageArtwork /> : work.id === "hotel-elevators" ? <HotelElevators /> : work.id === "screen-loops" ? <><ScreenLoopAnimations /><BarTakeoverVideos /></> : <ProductionVisuals layout={work.id === "feather-flags" ? "portrait" : work.id === "bus-wraps" ? "wide" : "standard"} visuals={(SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === work.id)?.visuals ?? []).filter((v) => isAdmin || (work.id !== "creator-zone" && !isSjbPrivateUrl(v.image)))} missing={SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === work.id)?.missing ?? null} />}
                   {work.id === "bus-wraps" && <section id="bus-wrap-references" aria-labelledby="bus-wrap-references-heading" className="mt-8 scroll-mt-48 border-t border-border pt-6">
@@ -71,11 +70,11 @@ export function ProductionPage() {
                     <p className="mt-2 text-sm font-medium">Download the unchanged reference images individually below or from each enlarged preview.</p>
                     <ProductionVisuals visuals={SJB_BUS_WRAP_REFERENCES} layout="wide" />
                   </section>}
-                  <div className="mt-4 grid gap-5 md:grid-cols-3">
+                  {work.id !== "tailgate-dimensions" && <div className="mt-4 grid gap-5 md:grid-cols-3">
                     <WorkItems title="Specifications" items={work.specs} />
                     <WorkItems title="Designer direction" items={work.direction} />
                     <WorkItems title="Open items" items={work.open} />
-                  </div>
+                  </div>}
                 </article>
               ))}
             </div>
@@ -97,7 +96,7 @@ export function ProductionPage() {
         ))}
         <section id="performance-materials" aria-labelledby="performance-materials-heading" className="mt-12 scroll-mt-48">
           <h2 id="performance-materials-heading" className="text-2xl font-semibold">Pre-game &amp; halftime performances</h2>
-          <div className="mt-6"><ElGranComboMaterials /></div>
+          <div id="el-gran-combo" className="mt-6 scroll-mt-48"><Button asChild variant="outline"><Link to="/events/san-juan-bowl/tailgate" hash="el-gran-combo">El Gran Combo materials · Open Tailgate area<ExternalLink aria-hidden /></Link></Button></div>
           <div className="mt-10"><MykeTowersMaterials /></div>
         </section>
         <div className="mt-10"><MarketingImages /></div>

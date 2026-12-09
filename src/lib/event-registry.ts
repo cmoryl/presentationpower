@@ -1,3 +1,4 @@
+import { SJB_TAILGATE_AREA_TOOLS, SJB_TAILGATE_PATH, SJB_TAILGATE_SECTIONS } from "./sjb-tailgate-area";
 // One registry of events, so every event — London, San Francisco and each one
 // started from "Start a new event" — gets the same home page with the same tabs.
 // Facts come only from NEXT_EVENT, SF_VENUE and the started event's own record;
@@ -519,6 +520,10 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
     ],
   },
   {
+    id: "tailgate", title: "Tailgate", summary: "Stage, entrances, barriers, signs, artist materials and designer live files.",
+    tools: SJB_TAILGATE_AREA_TOOLS.map(([label, hash]) => ({ label, detail: SJB_TAILGATE_SECTIONS.find(section => section.id === hash)?.sentence ?? "", signedInOnly: true, link: { to: SJB_TAILGATE_PATH, hash } })),
+  },
+  {
     id: "marketing",
     title: "Marketing & campaigns",
     summary: "Social campaigns, scheduling and email artwork.",
@@ -563,7 +568,6 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
       { label: "Lanyards", detail: "Supplied vector template and five colourways.", link: { to: "/events/san-juan-bowl/badges", hash: "bowl-lanyards" } },
       { label: "T-shirts", detail: "Approved matchup shirt artwork and original Illustrator download.", link: { to: "/events/san-juan-bowl/tshirts" } },
       { label: "Flag football jerseys", detail: "Sublimated proof direction and open logo confirmation.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "flag-football-jerseys" } },
-      { label: "El Gran Combo · Pre-game performance", detail: "Tailgate stage artist originals, mandatory promotional rules and approval contacts.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "el-gran-combo" } },
       { label: "Myke Towers · Halftime performance", detail: "Halftime design assets, live Canva files and examples in six sizes.", signedInOnly: true, link: { to: "/events/san-juan-bowl/production", hash: "myke-towers" } },
     ],
   },

@@ -13,7 +13,7 @@ describe("Bowl recent updates bar", () => {
   });
 
   it("shows the newest work first and every card has artwork", () => {
-    expect(SJB_RECENT_UPDATES[0]?.link).toMatchObject({ to: "/events/san-juan-bowl/stadium", search: { stageLook: "b" }, hash: "tailgate-stage-layouts" });
+    expect(SJB_RECENT_UPDATES[0]?.link).toMatchObject({ to: "/events/san-juan-bowl/tailgate", search: { stageLook: "b" }, hash: "stage" });
     const dated = SJB_RECENT_UPDATES.filter((u) => u.date).map((u) => Date.parse(u.date ?? ""));
     expect(dated.length).toBeGreaterThan(3);
     dated.forEach((time, i) => {

@@ -7,9 +7,11 @@ import {
 } from "@/lib/sjb-el-gran-combo";
 import { ProductionVisuals } from "./ProductionVisuals";
 
-export function ElGranComboMaterials() {
+export interface ElGranComboMaterialsProps { id?: string }
+
+export function ElGranComboMaterials({ id = "el-gran-combo" }: ElGranComboMaterialsProps = {}) {
   return (
-    <section id="el-gran-combo" aria-labelledby="el-gran-combo-heading" className="scroll-mt-48 border-t border-border pt-6 text-foreground" data-export-ignore="true">
+    <section id={id} aria-labelledby="el-gran-combo-heading" className="scroll-mt-48 border-t border-border pt-6 text-foreground" data-export-ignore="true">
       <p className="text-sm font-medium text-muted-foreground">Pre-game performance · Tailgate stage area</p>
       <h2 id="el-gran-combo-heading" className="mt-2 text-2xl font-semibold">{SJB_EL_GRAN_COMBO.artist}</h2>
       <p className="mt-2 text-sm text-muted-foreground">Performance context supplied by the Bowl team. Start time, duration, stage plan and technical requirements have not been supplied.</p>
