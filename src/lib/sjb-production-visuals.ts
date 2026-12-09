@@ -46,7 +46,7 @@ function canvaVisuals(ids: readonly string[]): SjbProductionVisual[] {
 const available: Record<string, SjbProductionVisual[]> = {
   "tailgate-dimensions": [
     { label: "Complete tailgate stage · Schematic elevation", image: SJB_TAILGATE_STAGE_PACKAGE.elevation, source: "Current native stage pieces in place; spacing is schematic, not a vendor drawing.", download: "tailgate-stage-elevation.png", downloadLabel: "Download elevation PNG" },
-    ...SJB_TAILGATE_STAGE_PIECES.map(piece => ({ label: piece.label, image: piece.image, source: `Chris's native stage layout · ${piece.wIn} × ${piece.hIn} in · ${piece.note}`, sourceUrl: piece.svg, files: [{ label: "PDF · CMYK vector", url: piece.pdf, download: `${piece.id}.pdf` }, { label: "SVG · RGB preview", url: piece.svg, download: `${piece.id}.svg` }] })),
+    ...SJB_TAILGATE_STAGE_PIECES.map(piece => ({ label: piece.label, image: piece.image, source: `Chris's native stage layout · ${piece.wIn} × ${piece.hIn} in · ${piece.note}`, sourceUrl: piece.pdf, files: [{ label: "PDF · CMYK vector", url: piece.pdf, download: `${piece.id}.pdf` }] })),
     ...SJB_TAILGATE_LIVE_LAYOUTS.map(piece => ({ label: piece.label, image: piece.image, source: `Current non-stage layout · ${piece.wIn} × ${piece.hIn} in · unchanged.`, sourceUrl: piece.svg })),
     ...SJB_TAILGATE_REVIEWS.map(piece => ({ label: piece.label, image: piece.image, source: `Earlier Element-made Tier 2 review · ${piece.wIn} × ${piece.hIn} in · ${piece.note} Designer and vendor approval pending.`, sourceUrl: piece.svg, download: `${piece.id}.png`, downloadLabel: "Download viewing PNG" })),
   ],

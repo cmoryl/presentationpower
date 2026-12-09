@@ -31,10 +31,17 @@ describe("Chris's native Tailgate stage package", () => {
     expect(work?.open).toEqual(expect.arrayContaining([...SJB_TAILGATE_STAGE_OPEN_ITEMS]));
     for (const piece of SJB_TAILGATE_STAGE_PIECES) {
       expect(SJB_SELECTABLE_ASSETS.some(a => a.url === piece.pdf && a.group === "Tailgate-stage-live")).toBe(true);
-      expect(SJB_SELECTABLE_ASSETS.some(a => a.url === piece.svg && a.group === "Tailgate-stage-live")).toBe(true);
+
     }
     expect(SJB_DESIGNER_FILES.find(f => f.id === "tailgate-stage-live")?.files.some(f => f.url === SJB_TAILGATE_STAGE_SOURCE.url)).toBe(true);
     expect(SJB_PUBLIC_DESIGNER_FILES.some(f => f.id === "tailgate-stage-live")).toBe(true);
+  });
+  it("offers only PDFs for the eight revision 2 vector pieces", () => {
+    const files = SJB_SELECTABLE_ASSETS.filter(a => a.group === "Tailgate-stage-live" && SJB_TAILGATE_STAGE_PIECES.some(p => a.id.startsWith(`${p.id}-`)));
+    expect(files.map(a => a.id)).toEqual(SJB_TAILGATE_STAGE_PIECES.map(p => `${p.id}-pdf`));
+    expect(files.every(a => a.file.endsWith(".pdf"))).toBe(true);
+    const designer = SJB_DESIGNER_FILES.find(f => f.id === "tailgate-stage-live");
+    expect(designer?.files.filter(f => f.url.endsWith(".svg"))).toEqual([]);
   });
   it("puts the elevation first in Recent updates with a direct Production link", () => {
     expect(SJB_RECENT_UPDATES[0]).toMatchObject({

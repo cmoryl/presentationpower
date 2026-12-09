@@ -18,7 +18,6 @@ function stageVisual(piece: StagePiece): SjbProductionVisual {
     downloadLabel: "PNG preview",
     files: [
       { label: "PDF · CMYK vector", url: piece.pdf, download: `${piece.id}.pdf` },
-      { label: "SVG · RGB preview", url: piece.svg, download: `${piece.id}.svg` },
     ],
   };
 }
