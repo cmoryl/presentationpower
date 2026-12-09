@@ -24,3 +24,5 @@
 - Recent Bowl Canva work (social ads, posters, flyers, napkins, backdrops, stadium screens) is listed once in `src/lib/sjb-recent-canva.ts` and shown by `SjbRecentCanvaWork` on the Social page and brand kit — why: one registry of cleaned Canva page exports with live links.
 
 - Varsity Print styles and languages extend the existing ten-template registry; the shared frames section selects matching previews, downloads and public Canva masters, while PSD sources remain Cream-only — why: new styles must not duplicate template entries or mislabel layered files.
+
+- Tailgate Stage looks share `TailgateStageLooks` and `sjb-tailgate-stage-looks` on Stadium and Production; test packages never enter the current artwork catalogues — why: comparison must preserve the kept designer version and approval boundaries.

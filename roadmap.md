@@ -1,3 +1,9 @@
+## Tailgate stage looks A / B / C (December 9)
+- [x] Hosted all 44 supplied B/C files, metadata-clean PNGs with no byte changes; every hosted file and browser-downloaded PDF/ZIP matches the originals. Supplied scripts copied unchanged; A files/status preserved.
+- [x] Shared Stage looks switcher on Stadium and Production; A default/current, B/C tests only in the register, absent from Master Assets/Designer files. New Recent update opens Stadium with B selected. Event signs shows no stage artwork and is unchanged. C lower front uses its supplied script description because the manifest omits it.
+- [x] All 34 focused tests pass; app/share switching, enlargement, Recent update and PDF/ZIP downloads verified; desktop/phone have no overflow or page errors. Corrected section jump clearance below fixed menus. Automatic build OK.
+- [ ] Signed-in Production appearance remains unverified: temporary test-user creation returns HTTP 500. Shared comparison verified through public Stadium.
+
 ## Tailgate stage revision 2 (December 9)
 - [x] Replace stage PDFs/PNGs, elevation, combined PDF and ZIP with rev 2; all 21 hosted revision files are byte-identical, seven oversized pieces and the combined PDF carry the correct UserUnit, and supplied scripts match exactly. Current stage SVG links removed; IDs, labels, other Tailgate pieces and unapproved test looks unchanged. All 64 focused tests pass; public source card and real combined-PDF download verified.
 

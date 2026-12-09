@@ -4,6 +4,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { StadiumPage } from "@/components/events/sjb-pages/StadiumPage";
 
 export const Route = createFileRoute("/events/san-juan-bowl_/stadium")({
+  validateSearch: (search: Record<string, unknown>): { stageLook?: "b" | "c" } => search["stageLook"] === "b" || search["stageLook"] === "c" ? { stageLook: search["stageLook"] } : {},
   head: () => ({
     meta: [
       { title: "San Juan Bowl interactive stadium & football concept · TransPerfect Element" },

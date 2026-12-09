@@ -44,7 +44,7 @@ describe("Chris's native Tailgate stage package", () => {
     expect(designer?.files.filter(f => f.url.endsWith(".svg"))).toEqual([]);
   });
   it("puts the elevation first in Recent updates with a direct Production link", () => {
-    expect(SJB_RECENT_UPDATES[0]).toMatchObject({
+    expect(SJB_RECENT_UPDATES.find(update => update.link?.to === "/events/san-juan-bowl/production")).toMatchObject({
       title: "Tailgate stage · Chris's live layouts",
       date: "Dec 9, 2026",
       image: SJB_TAILGATE_STAGE_PACKAGE.elevation,

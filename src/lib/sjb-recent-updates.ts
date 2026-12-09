@@ -10,6 +10,7 @@ import { selectedBillboardArtwork } from "./sjb-selected-billboards";
 import { SJB_MYKE_TOWERS_BILLBOARDS } from "./sjb-myke-towers";
 import animationPreview from "@/assets/san-juan-bowl/bowl-logo-animation-preview.jpg.asset.json";
 import emailBanner from "@/assets/sjb/email-dec04-page-01.png.asset.json";
+import { SJB_TAILGATE_STAGE_LOOKS } from "./sjb-tailgate-stage-looks";
 import { SJB_TAILGATE_STAGE_PACKAGE } from "./sjb-tailgate-stage";
 
 export interface SjbRecentUpdate {
@@ -32,6 +33,13 @@ const bowlKitDate = new Date(`${bowlKit.released}T00:00:00Z`).toLocaleDateString
 });
 
 export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
+  {
+    title: "Tailgate stage: two test looks to compare",
+    detail: "Compare B and C beside Chris's kept stage layout. Both are test looks under review, not approved; A stays current.",
+    date: "Dec 9, 2026",
+    image: SJB_TAILGATE_STAGE_LOOKS.find(look => look.id === "b")?.elevation ?? SJB_TAILGATE_STAGE_PACKAGE.elevation,
+    link: { to: "/events/san-juan-bowl/stadium", search: { stageLook: "b" }, hash: "tailgate-stage-layouts" },
+  },
   {
     title: "Tailgate stage · Chris's live layouts",
     detail: "See the complete stage elevation and eight native vector pieces at the supplied sizes, with the combined PDF and full source package.",

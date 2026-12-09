@@ -4,6 +4,7 @@ import { SjbShareProvider } from "@/components/events/SjbShare";
 import { StadiumPage } from "@/components/events/sjb-pages/StadiumPage";
 
 export const Route = createFileRoute("/share/san-juan-bowl/stadium")({
+  validateSearch: (search: Record<string, unknown>): { stageLook?: "b" | "c" } => search["stageLook"] === "b" || search["stageLook"] === "c" ? { stageLook: search["stageLook"] } : {},
   head: () => ({
     meta: [
       { title: "San Juan Bowl 3D stadium & football field · Public view" },
