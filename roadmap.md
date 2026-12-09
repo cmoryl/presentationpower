@@ -1,3 +1,9 @@
+## Tailgate supplied dimensions (December 8)
+- [x] Preserve the supplied eight-page PDF; record entrance, barrier, photo-wall and stage dimensions in Production and designer sources, with structure/print-area distinctions and no artwork changes. Chris confirmed page 8 is the El Gran Combo tailgate stage.
+- [x] All 47 focused dimension/workstream/source/navigation tests pass; automatic build OK. No artwork added to public Master Assets: this is a dimension reference, not a new design asset.
+- [ ] Signed-in Production appearance remains unverified: no matching requester account; temporary test-user creation returned HTTP 500.
+- [ ] Confirm photo-wall print face, pennant tip inclusion, proportional badge width and vendor finishing/print requirements before adaptation.
+
 ## Bowl Production section organization (December 8)
 - [x] Group existing records by material, retain tier/status/source/privacy rules, place print and signs with their records, and add tri-fold/elevator/table navigation. Creator Zone stays on its separate internal page.
 - [x] All 21 focused workstream/navigation/preview tests pass; automatic preview build OK.

@@ -19,6 +19,7 @@ import giftPrintEn50 from "@/assets/sjb-gift-certificate/SJB-Gift-Certificate-EN
 import giftPrintEs50 from "@/assets/sjb-gift-certificate/SJB-Gift-Certificate-ES-50-Print-2up.pdf.asset.json";
 import giftPrintEn25 from "@/assets/sjb-gift-certificate/SJB-Gift-Certificate-EN-25-Print-2up.pdf.asset.json";
 import giftPrintEs25 from "@/assets/sjb-gift-certificate/SJB-Gift-Certificate-ES-25-Print-2up.pdf.asset.json";
+import { SJB_TAILGATE_DIMENSIONS, SJB_TAILGATE_DIMENSION_SPECS } from "./sjb-tailgate-dimensions";
 
 export interface SjbWorkstream {
   id: string;
@@ -43,6 +44,14 @@ export interface SjbWorkstream {
 const masterColours = ["navy", "gold", "sky"].map((id) => SJB_COLORS.find((colour) => colour.id === id)?.hex).join(" / ");
 
 export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
+  {
+    id: "tailgate-dimensions", name: "Tailgate · Supplied signage dimensions", tier: 2, status: "in progress", updated: SJB_TAILGATE_DIMENSIONS.received,
+    liveFile: { label: "Supplied dimension reference · ROTULACION_X_TRANSPERFECT_SJ_BOWL_1.pdf", url: SJB_TAILGATE_DIMENSIONS.source },
+    links: [{ label: "Download supplied dimension PDF · 8 pages", url: SJB_TAILGATE_DIMENSIONS.source }, { label: "El Gran Combo · Pre-game performance materials", url: "#el-gran-combo" }],
+    specs: [...SJB_TAILGATE_DIMENSION_SPECS],
+    direction: ["December 8: Chris supplied the Plaza de la Independencia dimension drawings and confirmed page 8 is the El Gran Combo tailgate stage, not the stadium halftime stage. Original PDF retained unchanged; source drawings are measurement references, not approved artwork or installation photography.", "Keep the latest designer artwork unchanged until it is adapted to confirmed print faces. Do not stretch artwork, replace the separate main-stage master, or restore withdrawn VIP designs."],
+    open: ["Confirm whether each labelled area is finished print size or structural size; the photo-wall opening/face is not separately dimensioned.", "Confirm whether the pennants' labelled 20 ft height includes the pointed tips; confirm proportional badge width and all cut contours.", "Vendor to confirm quantities, substrate, bleed, safe zones, seams, pockets, grommets, installation and proof before production. No vendor print approval is recorded."],
+  },
   {
     id: "hotel-elevators", name: "Sonesta · Hotel elevators", tier: 2, status: "in progress", updated: "2026-12-08",
     liveFile: { label: "Element-made bilingual welcome reviews · Three separate full-size vector PDF/SVG files; no supplied hotel master or Canva file." },
@@ -232,7 +241,7 @@ export function sjbProductionWorkstreams(isAdmin: boolean): readonly SjbWorkstre
 export const SJB_PRODUCTION_GROUPS = [
   { id: "production-access", title: "Badges, credentials & lanyards", workstreams: ["credentials", "lanyards"] },
   { id: "production-apparel", title: "Apparel & jerseys", workstreams: ["matchup-tee", "flag-football-jerseys"] },
-  { id: "production-signage", title: "Signs, stage & transport", workstreams: ["main-stage", "pennant-banners", "feather-flags", "bus-wraps", "hotel-elevators"] },
+  { id: "production-signage", title: "Signs, stage & transport", workstreams: ["tailgate-dimensions", "main-stage", "pennant-banners", "feather-flags", "bus-wraps", "hotel-elevators"] },
   { id: "print-materials", title: "Print materials & team tri-fold", workstreams: ["team-trifold", "gift-certificate"] },
   { id: "production-campaigns", title: "Campaigns & screens", workstreams: ["social-varsity-print", "tagline", "screen-loops"] },
   { id: "production-identity", title: "Core identity", workstreams: ["logo-one-sheet", "bowl-icon"] },

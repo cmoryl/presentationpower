@@ -38,6 +38,7 @@ const teamDesignerFile = (team: 'home' | 'away'): SjbDesignerFile => {
   };
 };
 export const SJB_DESIGNER_FILES: readonly SjbDesignerFile[] = [
+  ...SJB_WORKSTREAMS.filter(w => w.id === 'tailgate-dimensions').map(w => ({ id: w.id, title: w.name, area: 'Signage' as const, state: 'Supplied measurement reference · not artwork', updated: w.updated, note: [...w.specs, ...w.open].join(' '), files: w.liveFile.url ? [{ label: 'Unchanged supplied dimension PDF', url: w.liveFile.url, kind: 'source' as const }] : [] })),
   teamDesignerFile('home'),
   teamDesignerFile('away'),
   { id: 'south-alabama-university-guide', title: SJB_TEAM_UNIVERSITY_GUIDE.title, area: 'Team brand sources', state: 'Supplied institutional reference · staff only', updated: '2026-12-08', image: SJB_TEAM_LOGO_LIBRARY.find(entry => entry.id === 'south-primary')?.preview, note: SJB_TEAM_UNIVERSITY_GUIDE.note, files: [{ label: `Unchanged original PDF · ${SJB_TEAM_UNIVERSITY_GUIDE.pages} pages`, url: SJB_TEAM_UNIVERSITY_GUIDE.url, kind: 'source' }] },

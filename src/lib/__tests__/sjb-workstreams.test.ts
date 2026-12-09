@@ -26,6 +26,7 @@ describe("Bowl design-session governance", () => {
   });
   it("keeps the registered workstreams and their tier/status assignments", () => {
     expect(SJB_WORKSTREAMS.map((w) => [w.id, w.tier, w.status])).toEqual([
+      ["tailgate-dimensions", 2, "in progress"],
       ["hotel-elevators", 2, "in progress"],
       ["logo-one-sheet", 1, "live"],
       ["credentials", 2, "live"], ["matchup-tee", 3, "live"], ["team-trifold", 2, "in progress"], ["main-stage", 2, "in progress"],
@@ -46,6 +47,7 @@ describe("Bowl design-session governance", () => {
   });
   it("retains supplied date precision instead of inventing days", () => {
     expect(SJB_WORKSTREAMS.map((w) => w.updated)).toEqual([
+      "2026-12-08",
       "2026-12-08",
       "2026-12-07", "2026-12-08", "2026-12-08", "2026-12-08", "2026-12-08", "2026-12-02", "2026-12-03", "2026-12-04",
       "2026-12-02", "2026-12-04", "2026-11", "2026-12-04", "2026-11", "2026-10-26", "2026-12-05", "2026-12-08",
