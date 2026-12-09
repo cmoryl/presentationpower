@@ -112,22 +112,22 @@ export interface SjbArtistCanvaDesign {
 }
 
 export const SJB_EL_GRAN_COMBO_CANVA: readonly SjbArtistCanvaDesign[] = [
-  { id: "DAHcrvCO2xU", label: "El Gran Combo · Social post", detail: "English and Spanish · 2 pages", url: "https://www.canva.com/d/675jGVYBeae2YT8", layout: "standard", previews: [
+  { id: "DAHcrvCO2xU", label: "El Gran Combo · Social post", detail: "English and Spanish · 2 pages", url: "https://www.canva.com/d/lp2rZyOWoUZdTHE", layout: "standard", previews: [
     { page: 1, label: "Social post · English", image: socialEn.url, download: "el-gran-combo-social-en.png", width: 1080, height: 1080, source: "Saved Canva artwork · Page 1 · 1080 × 1080 px · December 4 snapshot" },
     { page: 2, label: "Social post · Spanish", image: socialEs.url, download: "el-gran-combo-social-es.png", width: 1080, height: 1080, source: "Saved Canva artwork · Page 2 · 1080 × 1080 px · December 4 snapshot" },
   ] },
-  { id: "DAHcyktT4bA", label: "El Gran Combo · 840 × 720 px", detail: "English and Spanish · 2 pages", url: "https://www.canva.com/d/e4DdDlVqyZJnmcP", layout: "standard", previews: [
+  { id: "DAHcyktT4bA", label: "El Gran Combo · 840 × 720 px", detail: "English and Spanish · 2 pages", url: "https://www.canva.com/d/lY1l-T7Dr0H77ky", layout: "standard", previews: [
     { page: 1, label: "840 × 720 · English", image: compactEn.url, download: "el-gran-combo-840-720-en.png", width: 840, height: 720, source: "Saved Canva artwork · Page 1 · 840 × 720 px · December 4 snapshot" },
     { page: 2, label: "840 × 720 · Spanish", image: compactEs.url, download: "el-gran-combo-840-720-es.png", width: 840, height: 720, source: "Saved Canva artwork · Page 2 · 840 × 720 px · December 4 snapshot" },
   ] },
-  { id: "DAHcyt-6Qy4", label: "El Gran Combo · 1472 × 1280 px", detail: "English and Spanish · 2 pages", url: "https://www.canva.com/d/q4egkhtlWAH1Pc5", layout: "standard", previews: [
+  { id: "DAHcyt-6Qy4", label: "El Gran Combo · 1472 × 1280 px", detail: "English and Spanish · 2 pages", url: "https://www.canva.com/d/jOFuTzDy3Xis0BF", layout: "standard", previews: [
     { page: 1, label: "1472 × 1280 · English", image: largeEn.url, download: "el-gran-combo-1472-1280-en.png", width: 1472, height: 1280, source: "Saved Canva artwork · Page 1 · 1472 × 1280 px · December 4 snapshot" },
     { page: 2, label: "1472 × 1280 · Spanish", image: largeEs.url, download: "el-gran-combo-1472-1280-es.png", width: 1472, height: 1280, source: "Saved Canva artwork · Page 2 · 1472 × 1280 px · December 4 snapshot" },
   ] },
-  { id: "DAHctmHxKwc", label: "El Gran Combo · Date strip", detail: "Pre-game artwork on page 2 · Game artwork on page 1", url: "https://www.canva.com/d/tCW5rLpRZ6_dSKx", layout: "wide", previews: [
+  { id: "DAHctmHxKwc", label: "El Gran Combo · Date strip", detail: "Pre-game artwork on page 2 · Game artwork on page 1", url: "https://www.canva.com/d/liyGo8d4WbLaWd7", layout: "wide", previews: [
     { page: 2, label: "Date strip · Spanish pre-game artwork", image: dateStrip.url, download: "el-gran-combo-date-strip-es.png", width: 1280, height: 200, source: "Saved Canva artwork · Page 2 only · 1280 × 200 px · December 4 snapshot" },
   ] },
-  { id: "DAHct7mfcRU", label: "El Gran Combo · Large-screen animation", detail: "Spanish pre-game artwork · 1 page", url: "https://www.canva.com/d/OL2dtDbOrBpktNU", layout: "wide", previews: [
+  { id: "DAHct7mfcRU", label: "El Gran Combo · Large-screen animation", detail: "Spanish pre-game artwork · 1 page", url: "https://www.canva.com/d/lr-T-K5TIndCmPv", layout: "wide", previews: [
     { page: 1, label: "Large-screen animation · Static Spanish reference", image: screen.url, download: "el-gran-combo-large-screen-static-es.png", width: 3840, height: 960, source: "Saved Canva artwork · Static PNG, not animation playback · 3840 × 960 px · December 4 snapshot" },
   ] },
 ];

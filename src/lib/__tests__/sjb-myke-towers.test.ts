@@ -43,6 +43,18 @@ describe("Myke Towers halftime source", () => {
     expect(billboardWordCount(SJB_MYKE_TOWERS_COPY.en)).toBeLessThanOrEqual(7);
     expect(billboardWordCount(SJB_MYKE_TOWERS_COPY.es)).toBeLessThanOrEqual(7);
     expect(SJB_MYKE_TOWERS_BILLBOARDS.every((board) => board.image.startsWith("/__l5e/") && board.download.endsWith(".png"))).toBe(true);
+    expect(SJB_MYKE_TOWERS_BILLBOARDS.map(board => board.edit)).toEqual([
+      "https://www.canva.com/d/ErAZUvcBfyw_S3I", "https://www.canva.com/d/LUfgUJpEEBNfgDW",
+      "https://www.canva.com/d/ZzmLubJHoGcvY24", "https://www.canva.com/d/4Qz2nS_AoCTnITs",
+      "https://www.canva.com/d/phbyrv8Wf_J4SHC", "https://www.canva.com/d/247u73qxjYoPAq6",
+      "https://www.canva.com/d/3YBL9Topy1-ZrzQ", "https://www.canva.com/d/zt46Q5fiE0YZF5V",
+      "https://www.canva.com/d/0-I0dnN2w69rmmM", "https://www.canva.com/d/K-Imf_GDWLmYBhr",
+      "https://www.canva.com/d/ezJr4i0jez3mSIi", "https://www.canva.com/d/xHrHMrIRrySjzRG",
+    ]);
+    for (const board of SJB_MYKE_TOWERS_BILLBOARDS) {
+      const handoff = SJB_PUBLIC_DESIGNER_FILES.find(file => file.id === `myke-billboard-${board.id}`);
+      expect(handoff?.files.some(link => link.url === board.image && link.label.endsWith('PNG'))).toBe(true);
+    }
   });
 
   it("watches every live Canva design in the set in the existing billboard picture sync", () => {

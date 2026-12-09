@@ -1,6 +1,6 @@
 # San Juan Bowl event pages and assets
 
-- Bowl designer handoffs project existing source registries through `sjb-designer-files` in the merged brand kit: everyone (including `/share`) sees live Canva and source links, excluding admin-only credentials, the staff-only university guide, El Gran Combo restricted assets and standalone stock images — why: owner asked that outside designers reach every live file (December 9).
+- Bowl designer handoffs project existing source registries through `sjb-designer-files` in the merged brand kit: everyone (including `/share`) sees live Canva and source links, excluding admin-only credentials, the staff-only university guide, El Gran Combo's restricted original artist package and standalone stock images; saved El Gran Combo campaign designs and editable copies are agency-review assets, never evidence of artist approval — why: owner asked that outside designers reach every live file and explicitly added El Gran Combo campaign assets to the agency PDF (December 9).
 
 - Calendar artwork, month and day views share `sjb-calendar-view` filters and the existing post registry; reviews open the same post sizes/captions and synced Canva artwork without changing dates or approval state — why: browsing and inspection must agree while updates stay in the existing Canva workflow.
 

@@ -68,6 +68,12 @@ import p33 from '@/assets/sjb-canva-editable/email-banners-twelve-pages-6xciw.pp
 import d33 from '@/assets/sjb-canva-editable/email-banners-twelve-pages-6xciw.pdf.asset.json';
 import p34 from '@/assets/sjb-canva-editable/screen-loops-mfcru.pptx.asset.json';
 import d34 from '@/assets/sjb-canva-editable/screen-loops-mfcru.pdf.asset.json';
+import p35 from '@/assets/sjb-canva-editable/el-gran-combo-social-rvco2.pptx.asset.json';
+import d35 from '@/assets/sjb-canva-editable/el-gran-combo-social-rvco2.pdf.asset.json';
+import p36 from '@/assets/sjb-canva-editable/el-gran-combo-840-720-ktt4b.pptx.asset.json';
+import d36 from '@/assets/sjb-canva-editable/el-gran-combo-840-720-ktt4b.pdf.asset.json';
+import p37 from '@/assets/sjb-canva-editable/el-gran-combo-1472-1280-t6qy4.pptx.asset.json';
+import d37 from '@/assets/sjb-canva-editable/el-gran-combo-1472-1280-t6qy4.pdf.asset.json';
 
 /** Public editable exports (PowerPoint + PDF) of every public Bowl Canva design, so anyone can edit without Canva access. Exported December 9, 2026, metadata stripped. */
 export const SJB_CANVA_EDITABLE: Record<string, { pptx: string; pdf: string }> = {
@@ -106,6 +112,9 @@ export const SJB_CANVA_EDITABLE: Record<string, { pptx: string; pdf: string }> =
   'DAHdL9w7Xb8': { pptx: p32.url, pdf: d32.url },
   'DAHb866XCIw': { pptx: p33.url, pdf: d33.url },
   'DAHct7mfcRU': { pptx: p34.url, pdf: d34.url },
+  'DAHcrvCO2xU': { pptx: p35.url, pdf: d35.url },
+  'DAHcyktT4bA': { pptx: p36.url, pdf: d36.url },
+  'DAHcyt-6Qy4': { pptx: p37.url, pdf: d37.url },
 };
 const SHORT_TO_ID: Record<string, string> = {
   'https://www.canva.com/d/HIqhmqMOJ0W6-tW': 'DAHch0uZhy0',
@@ -127,18 +136,23 @@ const SHORT_TO_ID: Record<string, string> = {
   'https://www.canva.com/d/ld7OjPwr714nCdA': 'DAHaKum2isE',
   'https://www.canva.com/d/MOgKnFmsXuVuoyS': 'DAHaJ1QyNFY',
   'https://www.canva.com/d/MmF0zA8yjgUftKf': 'DAHaJ7fcT5k',
-  'https://www.canva.com/d/0AdVCkj-bnescpz': 'DAHdKQUr9hs',
-  'https://www.canva.com/d/D-tHbYnT-8ogkMX': 'DAHdLzKyrsI',
-  'https://www.canva.com/d/YRX56ihPYQvtWao': 'DAHdL-wOhdA',
-  'https://www.canva.com/d/1c_GID0HmFUydU4': 'DAHdL0OfcGw',
-  'https://www.canva.com/d/AITpdg22ScX7Ftm': 'DAHdL6LXOU8',
-  'https://www.canva.com/d/K8kfHFAYLgKCg2W': 'DAHdLynN9q0',
-  'https://www.canva.com/d/ysXp3egcOHwpd-X': 'DAHdL8RoXZo',
-  'https://www.canva.com/d/fOgqPPFF4_ZmI-8': 'DAHdL1GNliI',
-  'https://www.canva.com/d/3uzSVLhg-fQjr_1': 'DAHdLyR18YA',
-  'https://www.canva.com/d/VJb3WmExf8qnQky': 'DAHdL94OE6Y',
-  'https://www.canva.com/d/O6tkcP1Rk6Cdvbm': 'DAHdL2Ij0Wg',
-  'https://www.canva.com/d/II4C-LrN_XkGZF_': 'DAHdL9w7Xb8',
+  'https://www.canva.com/d/ErAZUvcBfyw_S3I': 'DAHdKQUr9hs',
+  'https://www.canva.com/d/LUfgUJpEEBNfgDW': 'DAHdLzKyrsI',
+  'https://www.canva.com/d/ZzmLubJHoGcvY24': 'DAHdL-wOhdA',
+  'https://www.canva.com/d/4Qz2nS_AoCTnITs': 'DAHdL0OfcGw',
+  'https://www.canva.com/d/phbyrv8Wf_J4SHC': 'DAHdL6LXOU8',
+  'https://www.canva.com/d/247u73qxjYoPAq6': 'DAHdLynN9q0',
+  'https://www.canva.com/d/3YBL9Topy1-ZrzQ': 'DAHdL8RoXZo',
+  'https://www.canva.com/d/zt46Q5fiE0YZF5V': 'DAHdL1GNliI',
+  'https://www.canva.com/d/0-I0dnN2w69rmmM': 'DAHdLyR18YA',
+  'https://www.canva.com/d/K-Imf_GDWLmYBhr': 'DAHdL94OE6Y',
+  'https://www.canva.com/d/ezJr4i0jez3mSIi': 'DAHdL2Ij0Wg',
+  'https://www.canva.com/d/xHrHMrIRrySjzRG': 'DAHdL9w7Xb8',
+  'https://www.canva.com/d/lp2rZyOWoUZdTHE': 'DAHcrvCO2xU',
+  'https://www.canva.com/d/lY1l-T7Dr0H77ky': 'DAHcyktT4bA',
+  'https://www.canva.com/d/jOFuTzDy3Xis0BF': 'DAHcyt-6Qy4',
+  'https://www.canva.com/d/liyGo8d4WbLaWd7': 'DAHctmHxKwc',
+  'https://www.canva.com/d/lr-T-K5TIndCmPv': 'DAHct7mfcRU',
 };
 export function sjbCanvaEditable(url: string) {
   const id = url.match(/\/design\/(D[\w-]{10})/)?.[1] ?? SHORT_TO_ID[url];

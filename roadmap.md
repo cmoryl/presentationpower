@@ -1,3 +1,8 @@
+## Agency PDF performer links (December 9)
+- [x] Replace all twelve outdated Myke Towers Canva addresses with the current links returned by Canva; add direct PNG downloads beside every editable PowerPoint and PDF copy.
+- [x] Add four El Gran Combo campaign sets with visible previews, current Canva links, PNGs and editable copies; keep the original artist package private and the separately excluded large-screen design out of this PDF.
+- [x] Rebuild the 46-page v11 PDF, inspect every page, verify all 54 performer download URLs and all sixteen current Canva links, and run sixteen focused tests. Public desktop/phone search and the v11 download button pass without overflow or runtime errors.
+
 ## Registration cubes · Two diagonal styles (December 9)
 - [x] Add blue and yellow screenshot-led 30 × 30 in vector reviews alongside the three originals, with editable SVGs, review PDFs and source ZIP.
 - [x] Update Tailgate, Event signs, Master Assets, designer sources and production register; retain original files and review status.
