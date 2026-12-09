@@ -538,3 +538,8 @@
 
 ## Coming-soon Bowl areas (December 9)
 - [x] Mark Creator Zone, Main stage and Production as Coming soon; withhold their content from public visitors while preserving signed-in access and existing artwork. Verified all three visitor pages and overview tags on desktop/phone with no overflow or page errors; 27 focused tests passed.
+
+
+## Master Assets banners and signage (December 9)
+- [x] Add current Tailgate/banner collections and existing public football signs, flag PDFs, bus proofs/package and table-wrap navigation; preserve review/archive labels, originals, removals and private exclusions.
+- [x] Keep designer handoff aligned; verify public desktop/phone gallery, enlargement and latest PDF download without overflow or Canva links.

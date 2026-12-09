@@ -7,7 +7,8 @@ describe('Bowl designer live-source handoff', () => {
     expect(sjbDesignerFilesForAccess(true, 'designer')).toBe(SJB_PUBLIC_DESIGNER_FILES);
     expect(sjbDesignerFilesForAccess(false, undefined)).toBe(SJB_PUBLIC_DESIGNER_FILES);
     expect(sjbDesignerFilesForAccess(false, null)).toBe(SJB_PUBLIC_DESIGNER_FILES);
-    expect(SJB_PUBLIC_DESIGNER_FILES).toHaveLength(25);
+    expect(SJB_PUBLIC_DESIGNER_FILES).toHaveLength(28);
+    for (const id of ['tailgate-current-banner', 'tailgate-white-banner-review', 'football-wayfinding']) expect(SJB_PUBLIC_DESIGNER_FILES.some(file => file.id === id)).toBe(true);
     expect(SJB_PUBLIC_DESIGNER_FILES.flatMap(file => file.files).every(link => link.kind !== 'canva' && link.url.startsWith('/'))).toBe(true);
     expect(SJB_PUBLIC_DESIGNER_FILES.some(file => file.id === 'artist-originals' || file.id.startsWith('artist-DAH') || file.id.startsWith('stock-'))).toBe(false);
     expect(SJB_PUBLIC_DESIGNER_FILES.some(file => file.id === 'artist-myke-towers-original')).toBe(true);

@@ -21,6 +21,13 @@ import { AssetSelectionProvider, AssetSelect, AssetGroupSelect } from './AssetSe
 import { groupSjbArtwork, sjbMasterAssets, type SjbArtworkGroup } from '@/lib/sjb-asset-selection';
 
 const groups = [
+  { id: 'Tailgate-stage-live', name: 'Tailgate stage · Current banners', note: 'Current A: eight supplied pieces, combined PDF, complete package and elevation. Original designer artwork is unchanged; vendor release checks remain open.', zip: '' },
+  { id: 'Tailgate-live-layouts', name: 'Tailgate · Entrance, barriers & photo wall', note: 'Existing non-stage layouts at their supplied dimensions; finishing and print approval remain unconfirmed.', zip: '' },
+  { id: 'Signage-current', name: 'Signage · Current banners, flags & wayfinding', note: 'Current supplied banner, December 8 football wayfinding PDFs, feather flags and bus-window proofs/package. Original files are unchanged; no new print approval implied.', zip: '' },
+  { id: 'Table-wraps', name: 'Signage · Tables & registration', note: 'Current supplied main/side table wraps and three registration faces. Original PDFs unchanged.', zip: '' },
+  { id: 'Signage-review', name: 'Signage · White banner review', note: 'Separate test adaptation; not approved production artwork. Enable Show tests, superseded and archive to inspect it.', zip: '' },
+  { id: 'Tailgate-review-set', name: 'Tailgate · Signage reviews', note: 'Earlier coordinated review set, separate from current supplied artwork. Enable Show tests, superseded and archive to inspect it.', zip: '' },
+  { id: 'Tailgate-superseded-2026-12-09', name: 'Tailgate · Superseded stage layouts', note: 'Earlier shield-and-lettering-only layouts, retained as archives, not current stage artwork.', zip: '' },
   { id: 'Team-helmets', name: 'Team helmets · Cut-outs', note: 'Transparent Fresno State and South Alabama helmet PNGs supplied December 8, plus a two-helmet pair. Illustrative artwork; no separate school approval is recorded.', zip: '' },
   { id: 'Team-logo-sources', name: 'Team logos · Current & alternates', note: 'Chris’s December 8 primary Fresno State Bulldog and full South Alabama Jaguars lockup, editable vectors, supplied alternates and clearly labelled earlier originals. No separate school approval is recorded.', zip: '' },
   { id: 'Illustrator-originals', name: 'Illustrator originals', note: 'The supplied live files', zip: '' },

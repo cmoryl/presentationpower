@@ -3,7 +3,26 @@ import { SJB_ASSET_INDEX, filterBowlAssets, bowlAssetsForAccess, newBowlDownload
 import { SJB_EVENT_AREAS } from '../event-registry';
 import { SJB_RECENT_UPDATES } from '../sjb-recent-updates';
 import { SJB_SCREEN_LOOPS } from '../sjb-screen-loops';
+import { sjbMasterAssets } from '../sjb-asset-selection';
+import { SJB_FOOTBALL_WAYFINDING, SJB_TAILGATE_LIVE_FILE, SJB_TAILGATE_WHITE_BANNER, SJB_REGISTRATION_TABLE_WRAPS } from '../sjb-event-signs';
+import { SJB_FEATHER_FLAGS } from '../sjb-feather-flags';
 describe('Bowl asset organisation', () => {
+  it('includes all three updated football signs and all three full flag PDFs in the public current gallery', () => {
+    const catalogue = sjbMasterAssets();
+    const visible = filterBowlAssets(bowlAssetsForAccess(false, true));
+    expect(SJB_FOOTBALL_WAYFINDING).toHaveLength(3);
+    expect(SJB_FEATHER_FLAGS).toHaveLength(3);
+    for (const url of [...SJB_FOOTBALL_WAYFINDING.map(sign => sign.pdf), ...SJB_FEATHER_FLAGS.map(flag => flag.pdf), ...SJB_REGISTRATION_TABLE_WRAPS.map(wrap => wrap.pdf), SJB_TAILGATE_LIVE_FILE.png]) {
+      expect(catalogue.some(asset => asset.url === url)).toBe(true);
+      expect(visible.find(asset => asset.url === url)?.areas).toContain('Signage');
+    }
+  });
+  it('keeps the white banner review available only with tests enabled, not relabelled Current', () => {
+    const row = SJB_ASSET_INDEX.find(asset => asset.url === SJB_TAILGATE_WHITE_BANNER.pdf);
+    expect(row?.status).toBe('Test');
+    expect(filterBowlAssets(bowlAssetsForAccess(false, true)).some(asset => asset.url === SJB_TAILGATE_WHITE_BANNER.pdf)).toBe(false);
+    expect(filterBowlAssets(bowlAssetsForAccess(false, true), { showArchive: true }).some(asset => asset.url === SJB_TAILGATE_WHITE_BANNER.pdf)).toBe(true);
+  });
   it('gives every indexed file a unique id, area and explicit lifecycle', () => {
     expect(SJB_ASSET_INDEX.length).toBeGreaterThan(3000);
     expect(new Set(SJB_ASSET_INDEX.map(a => a.id)).size).toBe(SJB_ASSET_INDEX.length);

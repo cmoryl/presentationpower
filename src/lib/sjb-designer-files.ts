@@ -12,7 +12,7 @@ import { SJB_MARKETING_IMAGES } from './sjb-marketing-images';
 import { SJB_MYKE_TOWERS_BILLBOARDS, SJB_MYKE_TOWERS_IMAGE } from './sjb-myke-towers';
 import { SJB_TEAM_BILLBOARDS } from './sjb-team-billboards';
 import { SJB_RECREATED_FRAMES, SJB_RECREATED_FRAME_SOURCE } from './sjb-recreated-frames';
-import { SJB_FOOTBALL_WAYFINDING, SJB_REGISTRATION_TABLE_WRAPS } from './sjb-event-signs';
+import { SJB_FOOTBALL_WAYFINDING, SJB_REGISTRATION_TABLE_WRAPS, SJB_TAILGATE_LIVE_FILE, SJB_TAILGATE_WHITE_BANNER } from './sjb-event-signs';
 import { SJB_APPROVED_SHIRT } from './sjb-approved-shirt';
 import { SJB_TEAM_LOGO_DOWNLOADS, SJB_TEAM_LOGO_LIBRARY, SJB_TEAM_UNIVERSITY_GUIDE } from './sjb-team-logo-sources';
 import { SJB_TAILGATE_LIVE_LAYOUTS, SJB_TAILGATE_SUPERSEDED_LAYOUTS, SJB_TAILGATE_SUPERSEDED_NOTE } from './sjb-tailgate-live-layouts';
@@ -44,6 +44,8 @@ const teamDesignerFile = (team: 'home' | 'away'): SjbDesignerFile => {
   };
 };
 export const SJB_DESIGNER_FILES: readonly SjbDesignerFile[] = [
+  { id: 'tailgate-current-banner', title: SJB_TAILGATE_LIVE_FILE.title, area: 'Signage', state: 'Current supplied original', image: SJB_TAILGATE_LIVE_FILE.png, note: `${SJB_TAILGATE_LIVE_FILE.wIn} × ${SJB_TAILGATE_LIVE_FILE.hIn} in. Existing designer artwork unchanged; vendor print release remains separate.`, files: [{ label: 'Supplied Illustrator original', url: SJB_TAILGATE_LIVE_FILE.ai, kind: 'source' }] },
+  { id: 'tailgate-white-banner-review', title: SJB_TAILGATE_WHITE_BANNER.title, area: 'Signage', state: 'Test review · approval pending', image: SJB_TAILGATE_WHITE_BANNER.png, note: 'Existing separate white review; never replaces the supplied current dark source or implies print approval.', files: [{ label: 'Existing white review · PDF', url: SJB_TAILGATE_WHITE_BANNER.pdf, kind: 'print' }, { label: 'Existing white review · SVG', url: SJB_TAILGATE_WHITE_BANNER.svg, kind: 'source' }] },
   { id: 'tailgate-b-correction-review', title: SJB_TAILGATE_B_CORRECTION.revision, area: 'Signage', state: SJB_TAILGATE_B_CORRECTION.status, updated: SJB_TAILGATE_B_CORRECTION.updated, image: SJB_TAILGATE_B_CORRECTION.diagram, note: 'Partial correction only: front pebbled field rebuilt; failed football withheld and unchanged A pennants used temporarily. Reference-match football and palms remain unfinished. Not a press master.', files: [{ label: 'Partial corrected review · ZIP', url: SJB_TAILGATE_B_CORRECTION.zip, kind: 'source' }, { label: 'Partial corrected review · PDF', url: SJB_TAILGATE_B_CORRECTION.combined, kind: 'print' }, ...SJB_TAILGATE_B_CORRECTION_PIECES.map(piece => ({ label: `${piece.title} · Detailed PNG`, url: piece.detail, kind: 'source' as const }))] },
   { id: 'tailgate-b-template-review', title: 'Tailgate stage · Look B supplied-template review v2', area: 'Signage', state: SJB_TAILGATE_B_TEMPLATE.status, updated: SJB_TAILGATE_B_TEMPLATE.updated, image: SJB_TAILGATE_B_TEMPLATE.elevation, note: 'Separate test review fitted to the supplied B template; original identity vectors retained, recreated raster decoration detail disclosed. Not a press master; current A and issued B/C files unchanged.', files: [{ label: 'Detailed template review · ZIP', url: SJB_TAILGATE_B_TEMPLATE.zip, kind: 'source' }, { label: 'Eight-piece template review · PDF', url: SJB_TAILGATE_B_TEMPLATE.combined, kind: 'print' }, { label: 'Sizes and native detail · Manifest', url: SJB_TAILGATE_B_TEMPLATE.manifest, kind: 'source' }, ...SJB_TAILGATE_B_TEMPLATE_PIECES.map(piece => ({ label: `${piece.title} · Detailed PNG`, url: piece.detail, kind: 'source' as const }))] },
   { id: 'tailgate-stage-live', title: 'Tailgate stage · Chris’s native live layouts', area: 'Signage', state: "Built from designer's file · awaiting Chris's review", updated: SJB_TAILGATE_STAGE_SOURCE.updated, image: SJB_TAILGATE_STAGE_PACKAGE.elevation, note: SJB_TAILGATE_STAGE_PROVENANCE, files: [{ label: SJB_TAILGATE_STAGE_SOURCE.label, url: SJB_TAILGATE_STAGE_SOURCE.url, kind: 'source' }, { label: 'All eight pieces · Combined CMYK PDF', url: SJB_TAILGATE_STAGE_PACKAGE.combinedPdf, kind: 'print' }, { label: 'Complete supplied package · ZIP', url: SJB_TAILGATE_STAGE_PACKAGE.zip, kind: 'source' }, { label: 'Package README', url: SJB_TAILGATE_STAGE_PACKAGE.readme, kind: 'source' }, { label: 'Supplied manifest.json', url: SJB_TAILGATE_STAGE_PACKAGE.manifest, kind: 'source' }, ...SJB_TAILGATE_STAGE_PIECES.map(piece => ({ label: `${piece.label} · CMYK PDF`, url: piece.pdf, kind: 'print' as const }))] },
@@ -102,6 +104,9 @@ const PUBLIC_SOURCE_IDS = new Set([
   'registration-table-wraps',
   'tailgate-review-set',
   'tailgate-stage-live',
+  'tailgate-current-banner',
+  'tailgate-white-banner-review',
+  'football-wayfinding',
   'tailgate-live-layouts',
   'tailgate-superseded-layouts',
 ]);

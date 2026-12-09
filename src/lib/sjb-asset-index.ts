@@ -20,6 +20,9 @@ import { SJB_SOCIAL_FRAMES } from './sjb-social-frames';
 import { SJB_RECREATED_FRAMES } from './sjb-recreated-frames';
 import { SJB_EMAIL_BANNERS } from './sjb-email-banners';
 import { SJB_EVENT_SIGNS, SJB_REGISTRATION_TABLE_WRAPS } from './sjb-event-signs';
+import { SJB_FOOTBALL_WAYFINDING, SJB_TAILGATE_LIVE_FILE, SJB_TAILGATE_WHITE_BANNER } from './sjb-event-signs';
+import { SJB_FEATHER_FLAGS } from './sjb-feather-flags';
+import { SJB_BUS_WINDOW_SETS, SJB_BUS_WINDOW_PACKAGE } from './sjb-bus-windows';
 import { SJB_EL_GRAN_COMBO_CANVA } from './sjb-el-gran-combo';
 
 export const SJB_ASSET_AREAS = ['Brand', 'Tailgate', 'Main stage', 'Creator Zone', 'Socials', 'Print', 'Signage', 'Event materials', 'Stadium', 'Billboards', 'Email', 'Credentials', 'Apparel'] as const;
@@ -132,6 +135,12 @@ project(SJB_MYKE_TOWERS_BILLBOARDS, { area: 'Socials', status: 'Current' });
 project(SJB_EMAIL_BANNERS, { area: 'Email', status: 'Current', public: true });
 project(SJB_EVENT_SIGNS, { area: 'Signage', status: 'Current' });
 project(SJB_REGISTRATION_TABLE_WRAPS, { area: 'Signage', status: 'Current' });
+project(SJB_FOOTBALL_WAYFINDING, { area: 'Signage', status: 'Current', public: true });
+project(SJB_FEATHER_FLAGS, { area: 'Signage', status: 'Current', public: true });
+project(SJB_BUS_WINDOW_SETS, { area: 'Signage', status: 'Current', public: true });
+project(SJB_BUS_WINDOW_PACKAGE, { area: 'Signage', status: 'Current', public: true });
+project(SJB_TAILGATE_LIVE_FILE, { area: 'Signage', status: 'Current', public: true });
+project(SJB_TAILGATE_WHITE_BANNER, { area: 'Signage', status: 'Test', public: true });
 project(SJB_EL_GRAN_COMBO_CANVA, { area: 'Tailgate', status: 'In progress' });
 for (const original of sjbMasterAssets()) {
   const prior = rows.get(original.url);
