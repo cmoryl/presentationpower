@@ -6,6 +6,7 @@ import { Button } from "@/design-system/element";
 import { SJB_RECENT_UPDATES } from "@/lib/sjb-recent-updates";
 import { SJB_COLORS } from "@/lib/san-juan-bowl";
 import { useSessionUser } from "@/hooks/use-session-user";
+import { SjbNotForRelease } from "@/components/events/sjb-pages/SjbNotForRelease";
 import { canShowBowlAreaLink } from "@/lib/sjb-main-stage-area";
 
 const gold = SJB_COLORS.find((c) => c.id === "gold")?.hex;
@@ -78,7 +79,7 @@ export function SjbRecentUpdates() {
             <>
               <div className="relative flex h-44 items-center justify-center overflow-hidden bg-muted">
                 <img src={u.image} alt="" loading="lazy" className="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" />
-                {idx === 0 && <span className="absolute left-2 top-2 rounded px-1.5 py-0.5 text-[10px] font-bold uppercase" style={{ background: gold, color: navy }}>New</span>}
+                {/not for release/i.test(u.detail) && <SjbNotForRelease variant="overlay" />}{idx === 0 && !/not for release/i.test(u.detail) && <span className="absolute left-2 top-2 rounded px-1.5 py-0.5 text-[10px] font-bold uppercase" style={{ background: gold, color: navy }}>New</span>}
               </div>
               <div className="p-4">
                 {u.date && <p className="text-xs font-semibold text-primary">{u.date}</p>}

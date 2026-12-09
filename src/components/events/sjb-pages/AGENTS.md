@@ -38,3 +38,5 @@
 
 - Giveaway examples share `sjb-gift-examples` across public galleries; live sources stay out of handoff and asset browsing — why: VOID samples must never offer redeemable or editable files.
 - Myke Towers campaign availability reads `SJB_MYKE_TOWERS_RELEASE` across billboard, source and asset-index projections — why: design/source permission must not be mistaken for campaign release.
+
+- Unfinished creative uses SjbNotForRelease banners and preview ribbons across galleries, recent updates and enlarged views; original downloads stay unchanged — why: review status must remain obvious without altering artwork or approvals.
