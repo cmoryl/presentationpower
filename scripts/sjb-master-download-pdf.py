@@ -28,7 +28,7 @@ def footer(n):
 c.setFillColorRGB(*NAVY); c.rect(0, 0, W, H, fill=1, stroke=0)
 c.setFillColorRGB(1, 1, 1); c.setFont('FB', 30); c.drawString(M, H - 200, 'SAN JUAN BOWL'); c.setFont('FB', 20); c.drawString(M, H - 232, 'Master designer downloads')
 c.setFont('F', 11); y = H - 270
-for line in ['Visual examples and live source files for outside designers.', f'{len(files)} file sets · {sum(len(f["files"]) for f in files)} downloads · every link opens the hosted file.', 'Live Canva edit links and restricted originals are not included; request them from TransPerfect.', 'Items marked "Not for release" are review files, not approved print masters.']:
+for line in ['Visual examples and live source files for outside designers.', f'{len(files)} file sets · {sum(len(f["files"]) for f in files)} downloads · every link opens the hosted file.', 'Live Canva links included (work from a copy).', 'Credentials and contract-restricted artist files are not included.', 'Items marked "Not for release" are review files, not approved print masters.']:
     c.drawString(M, y, line); y -= 18
 c.setFont('F', 9); c.drawString(M, 60, f'Online version: {ORIGIN}/share/san-juan-bowl'); c.linkURL(f'{ORIGIN}/share/san-juan-bowl', (M, 55, M + 330, 70)); c.showPage()
 # contents

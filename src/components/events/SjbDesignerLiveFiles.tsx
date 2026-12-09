@@ -3,7 +3,7 @@ import { Download, ExternalLink, FolderOpen, Search } from 'lucide-react';
 import { Button, Input } from '@/design-system/element';
 import { useSessionUser } from '@/hooks/use-session-user';
 import { useSjbShare } from './SjbShare';
-import masterPdf from '@/assets/sjb/master-designer-downloads.pdf.asset.json';
+import masterPdf from '@/assets/sjb/master-designer-downloads-v2.pdf.asset.json';
 import { filterSjbDesignerFiles, sjbDesignerFilesForAccess } from '@/lib/sjb-designer-files';
 
 export function SjbDesignerLiveFiles() {

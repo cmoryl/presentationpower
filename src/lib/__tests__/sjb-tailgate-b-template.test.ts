@@ -36,6 +36,6 @@ describe("Look B supplied-template detail review", () => {
       expect(asset?.areas).toContain("Tailgate");
       expect(asset?.public).toBe(false);
     }
-    expect(SJB_PUBLIC_DESIGNER_FILES.some(file => file.id === "tailgate-b-template-review")).toBe(false);
+    expect(SJB_PUBLIC_DESIGNER_FILES.some(file => file.id === "tailgate-b-template-review")).toBe(true);
   });
 });

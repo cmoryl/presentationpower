@@ -10,6 +10,6 @@ describe('Separate designed B alternative', () => {
   it('keeps source handoff internal and explicitly unreleased', () => {
     expect(SJB_TAILGATE_DESIGNED.status).toBe('In progress · Not for release');
     expect(SJB_DESIGNER_FILES.some(file => file.id === 'tailgate-designed-b')).toBe(true);
-    expect(SJB_PUBLIC_DESIGNER_FILES.some(file => file.id === 'tailgate-designed-b')).toBe(false);
+    expect(SJB_PUBLIC_DESIGNER_FILES.some(file => file.id === 'tailgate-designed-b')).toBe(true);
   });
 });

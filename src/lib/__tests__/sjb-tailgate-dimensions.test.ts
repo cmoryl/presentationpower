@@ -36,6 +36,6 @@ describe('supplied tailgate dimension reference', () => {
     expect(work?.liveFile.url).not.toBe(d.source);
     expect(work?.links?.some(link => link.url === d.source)).toBe(true);
     expect(SJB_DESIGNER_FILES.find(w => w.id === 'tailgate-dimensions')?.files[0]?.url).toBe(d.source);
-    expect(SJB_PUBLIC_DESIGNER_FILES.some(w => w.id === 'tailgate-dimensions')).toBe(false);
+    expect(SJB_PUBLIC_DESIGNER_FILES.some(w => w.id === 'tailgate-dimensions')).toBe(true);
   });
 });

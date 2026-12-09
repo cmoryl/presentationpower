@@ -119,11 +119,13 @@ const PUBLIC_SOURCE_IDS = new Set([
   'tailgate-superseded-layouts',
 ]);
 
-/** Curated source handoff: no edit links, restricted artist originals or standalone stock images. */
+/** Public handoff: every Bowl design set and its live Canva/source links, except admin-only credentials,
+ *  contract-restricted El Gran Combo assets and licensed standalone stock images (user request, December 9). */
+const isPublicDesignerFile = (file: SjbDesignerFile) => file.id !== 'credentials' && file.id !== 'south-alabama-university-guide' && !file.id.startsWith('artist-') && !file.id.startsWith('stock-');
 export const SJB_PUBLIC_DESIGNER_FILES: readonly SjbDesignerFile[] = SJB_DESIGNER_FILES
-  .filter(file => PUBLIC_SOURCE_IDS.has(file.id))
-  .map(file => ({ ...file, files: file.files.filter(link => link.kind !== 'canva') }))
+  .filter(file => isPublicDesignerFile(file) || file.id === 'artist-myke-towers-original')
   .filter(file => file.files.length > 0);
+void PUBLIC_SOURCE_IDS;
 
 export function sjbDesignerFilesForAccess(share: boolean, userId: string | null | undefined) {
   return !share && Boolean(userId) ? SJB_DESIGNER_FILES : SJB_PUBLIC_DESIGNER_FILES;
