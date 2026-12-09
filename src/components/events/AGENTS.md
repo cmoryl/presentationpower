@@ -33,3 +33,5 @@
 - Map previews reuse `PlanZoomFrame` for zoom, pan and an accessible enlarged dialog — why: venue and event pages should share the same inspection controls without altering exports.
 - San Francisco event map displays use `SF_ISSUED_MAPS` and `SfIssuedMaps` for the supplied SF_Maps3 set (floor 3, then floors 4+5); PDF/AI originals stay unchanged and prior editable drafts remain stored but not displayed — why: re-rendering the final designer artwork would change its labels, colours and composition. Hotel capacity data remains a separate reference.
 - New venue spots with artwork are submitted from the event page (`VenueAssetSubmissions`) into `venue_sign_spots` (live file in private `venue-artwork` bucket, artboards read from the file, AI brief in `review`); artboard sizes never fill `w_in/h_in` — why: sizes come only from the site survey.
+
+- Every public Bowl Canva link also carries metadata-stripped PowerPoint + PDF exports from `sjb-canva-editable` (attached in `sjb-designer-files`); re-export when a Canva design changes — why: Canva sharing cannot be opened via API, so outsiders need files that need no Canva access.

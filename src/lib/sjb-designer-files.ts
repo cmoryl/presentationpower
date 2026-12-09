@@ -1,4 +1,5 @@
 /** Designer handoff is a projection of existing sources, never a second artwork authority. */
+import { sjbCanvaEditable } from './sjb-canva-editable';
 import { SJB_WORKSTREAMS } from './sjb-workstreams';
 import { SJB_STAGE_ILLUSTRATOR_SETS } from './sjb-stage-illustrator';
 import { SJB_TAILGATE_DESIGNED } from './sjb-tailgate-designed';
@@ -94,7 +95,11 @@ const SJB_DESIGNER_FILE_SOURCES: readonly SjbDesignerFile[] = [
 ];
 
 /** Jersey templates are unlisted; original sources remain retained above. */
-export const SJB_DESIGNER_FILES = SJB_DESIGNER_FILE_SOURCES.filter(file => !file.id.startsWith('varsity-'));
+const withEditableExports = (file: SjbDesignerFile): SjbDesignerFile => ({ ...file, files: file.files.flatMap(link => {
+  const ex = link.kind === 'canva' ? sjbCanvaEditable(link.url) : undefined;
+  return ex ? [link, { label: `${link.label} · Editable PowerPoint (no Canva needed)`, url: ex.pptx, kind: 'source' as const }, { label: `${link.label} · PDF`, url: ex.pdf, kind: 'print' as const }] : [link];
+}) });
+export const SJB_DESIGNER_FILES = SJB_DESIGNER_FILE_SOURCES.filter(file => !file.id.startsWith('varsity-')).map(withEditableExports);
 
 const PUBLIC_SOURCE_IDS = new Set([
   ...SJB_STAGE_ILLUSTRATOR_SETS.map(set => `tailgate-illustrator-${set.id}`),
