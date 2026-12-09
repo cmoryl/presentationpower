@@ -11,6 +11,12 @@ NAVY = (0x03/255, 0, 0x2C/255); BLUE = (0, 0x3F/255, 0xC7/255); GRAY = (0.4, 0.4
 fp = lambda q: subprocess.check_output(['fc-match', '-f', '%{file}', q], text=True).strip()
 pdfmetrics.registerFont(TTFont('F', fp('DejaVu Sans'))); pdfmetrics.registerFont(TTFont('FB', fp('DejaVu Sans:bold')))
 files = json.load(open('/tmp/mpdf/files.json')); out = sys.argv[1]
+NATIVE = len(sys.argv) > 2 and sys.argv[2] == '--native'
+if NATIVE:  # agency list: only Illustrator / Photoshop live sources
+    import re as _re
+    nat = lambda l: _re.search(r'\.(ai|psd|eps)(\?|$)', l['url'].lower()) or 'illustrator' in l['label'].lower() or 'psd' in l['label'].lower()
+    files = [dict(f, files=[l for l in f['files'] if nat(l)]) for f in files]; files = [f for f in files if f['files']]
+TITLE = 'Illustrator & Photoshop live files' if NATIVE else 'Master designer downloads'
 W, H = letter; M = 48
 def img(url):
     for base in (LOCAL, ORIGIN):
@@ -21,14 +27,14 @@ def img(url):
             src = Image.open(io.BytesIO(data)).convert('RGBA'); im = Image.new('RGB', src.size, (242, 242, 242)); im.paste(src, mask=src); im.thumbnail((1400, 1400)); return im
         except Exception as e: print('no image', base, url, e)
     return None
-c = canvas.Canvas(out, pagesize=letter); c.setTitle('San Juan Bowl · Master designer downloads'); c.setAuthor('TransPerfect')
+c = canvas.Canvas(out, pagesize=letter); c.setTitle('San Juan Bowl · ' + TITLE); c.setAuthor('TransPerfect')
 def footer(n):
-    c.setFont('F', 7.5); c.setFillColorRGB(*GRAY); c.drawString(M, 24, 'San Juan Bowl · Master designer downloads · TransPerfect'); c.drawRightString(W - M, 24, str(n))
+    c.setFont('F', 7.5); c.setFillColorRGB(*GRAY); c.drawString(M, 24, 'San Juan Bowl · ' + TITLE + ' · TransPerfect'); c.drawRightString(W - M, 24, str(n))
 # cover
 c.setFillColorRGB(*NAVY); c.rect(0, 0, W, H, fill=1, stroke=0)
-c.setFillColorRGB(1, 1, 1); c.setFont('FB', 30); c.drawString(M, H - 200, 'SAN JUAN BOWL'); c.setFont('FB', 20); c.drawString(M, H - 232, 'Master designer downloads')
+c.setFillColorRGB(1, 1, 1); c.setFont('FB', 30); c.drawString(M, H - 200, 'SAN JUAN BOWL'); c.setFont('FB', 20); c.drawString(M, H - 232, TITLE)
 c.setFont('F', 11); y = H - 270
-for line in ['Visual examples and live source files for outside designers.', f'{len(files)} file sets · {sum(len(f["files"]) for f in files)} downloads · every link opens the hosted file.', 'Live Canva links plus editable PowerPoint + PDF copies (no Canva needed).', 'Credentials and contract-restricted artist files are not included.', 'Items marked "Not for release" are review files, not approved print masters.']:
+for line in ['Visual examples and live source files for outside designers.', f'{len(files)} file sets · {sum(len(f["files"]) for f in files)} downloads · every link opens the hosted file.', ('No Photoshop (PSD) masters are public; Illustrator files and Illustrator-ready PDFs only.' if NATIVE else 'Live Canva links plus editable PowerPoint + PDF copies (no Canva needed).'), 'Credentials and contract-restricted artist files are not included.', 'Items marked "Not for release" are review files, not approved print masters.']:
     c.drawString(M, y, line); y -= 18
 c.setFont('F', 9); c.drawString(M, 60, f'Online version: {ORIGIN}/share/san-juan-bowl'); c.linkURL(f'{ORIGIN}/share/san-juan-bowl', (M, 55, M + 330, 70)); c.showPage()
 # contents
