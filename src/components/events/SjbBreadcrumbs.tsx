@@ -52,7 +52,6 @@ export function withSjbTrail<P extends object>(Page: ComponentType<P>) {
   return function SjbTrailPage(props: P) {
     return (
       <>
-        <SjbBreadcrumbs />
         {/* Shell-less pages get the masthead here; SjbShell pages draw it inside their shell. */}
         <div data-sjb-trail-masthead><SjbMasthead /></div>
         <Page {...props} />

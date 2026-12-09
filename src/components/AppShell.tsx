@@ -8,6 +8,7 @@ import { NotificationBell } from "@/components/NotificationBell";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { NextMasthead } from "@/components/next/NextMasthead";
 import { isNextWorkspacePath } from "@/lib/next-workspace";
+import { isBowlWorkspacePath } from "@/lib/sjb-workspace";
 import { SocialSubnav } from "@/components/SocialSubnav";
 import { ElementLockup } from "@/components/brand/ElementLogo";
 
@@ -40,6 +41,10 @@ export function AppShell({ children, bare = false }: { children: ReactNode; bare
   // Publish the sticky header's height so pinned editor previews sit just below it.
   const headerRef = useRef<HTMLElement>(null);
   useEffect(() => {
+    if (isBowlWorkspacePath(pathname)) {
+      document.documentElement.style.setProperty("--app-header-h", "0px");
+      return;
+    }
     const el = headerRef.current;
     if (!el) return;
     const set = () => document.documentElement.style.setProperty("--app-header-h", `${el.offsetHeight}px`);
@@ -47,7 +52,7 @@ export function AppShell({ children, bare = false }: { children: ReactNode; bare
     const ro = new ResizeObserver(set);
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [pathname]);
   const [presOpen, setPresOpen] = useState(false);
   // Hover intent: a short close delay so crossing the gap to a menu, or brushing
   // past a neighbouring item, doesn't flicker menus open and shut on every pixel.
@@ -222,6 +227,9 @@ export function AppShell({ children, bare = false }: { children: ReactNode; bare
 
   // Public-facing pages (e.g. shared asset kits): render content only — no
   // app logo, navigation, breadcrumbs, or account chrome.
+  if (isBowlWorkspacePath(pathname)) {
+    return <div data-bowl-workspace className="min-h-dvh bg-background text-foreground">{children}</div>;
+  }
   if (bare) {
     return (
       <div className="min-h-dvh bg-[#F5F1EA] text-[#03002C] dark:bg-[#05041A] dark:text-[#E0E8F5]">
