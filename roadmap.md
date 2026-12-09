@@ -575,3 +575,7 @@
 ## Fresno State action photos (December 9)
 - [x] Host fourteen unchanged 4000 × 2667 originals, lightweight clean previews and original-photo ZIP; public promotion/download permission confirmed.
 - [x] Add one shared registry to Master Assets and Team reveals; tag Socials/Billboards; preserve source metadata and keep Dropbox private. Ten focused tests passed; desktop/phone galleries and enlargement verified, all fourteen original downloads byte-identical.
+
+## Team announcement Canva refresh (December 9)
+- [x] Export the three current 1080×1080 Canva pages, remove metadata without pixel changes and refresh the shared Socials/Master Assets registry; retain five earlier snapshots separately.
+- [x] Verified three current previews in public Socials and Master Assets at desktop/phone sizes, byte-identical cleaned downloads, no overflow and 29 focused regression tests passing.

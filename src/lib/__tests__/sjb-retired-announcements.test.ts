@@ -37,13 +37,13 @@ describe('obsolete Bowl announcement artwork', () => {
     expect(SJB_RECENT_CANVA.flatMap(d => d.pages).some(page => page.image === original.image)).toBe(false);
     expect(SJB_SELECTABLE_ASSETS.some(asset => asset.url === original.image)).toBe(false);
   });
-  it('retires only the old VS placeholder and keeps nine frames plus the five current announcement posts', () => {
+  it('retires only the old VS placeholder and keeps nine frames plus the three current announcement posts', () => {
     expect(SJB_VARSITY_TEMPLATES).toHaveLength(9);
     expect(SJB_VARSITY_TEMPLATE_SOURCES).toHaveLength(10);
     expect(SJB_VARSITY_TEMPLATES.some(template => template.file === 'template-VS-Teams.jpg')).toBe(false);
     expect(SJB_REVEAL_MATCHUP).toEqual([]);
     expect(SJB_REVEAL_RETIRED_MATCHUP.map(style => style.key)).toEqual(['cream', 'white']);
-    expect(SJB_TEAM_ANNOUNCE_POSTS).toHaveLength(5);
+    expect(SJB_TEAM_ANNOUNCE_POSTS).toHaveLength(3);
     const publicListings = JSON.stringify({
       assets: SJB_SELECTABLE_ASSETS,
       development: SJB_DEVELOPMENT_SETS,

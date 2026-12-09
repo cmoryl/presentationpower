@@ -34,7 +34,7 @@ export function TeamRevealSocials() {
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
           <h3 id="team-announce-title" className="text-lg font-semibold">{es ? "Anuncio de equipos · publicaciones nuevas" : "Team announcement · new posts"}</h3>
-          <p className="text-sm text-muted-foreground">{es ? "5 publicaciones · 1080×1080 · del archivo de Canva en vivo" : "5 posts · 1080×1080 · from the live Canva file"}</p>
+          <p className="text-sm text-muted-foreground">{SJB_TEAM_ANNOUNCE_POSTS.length} {es ? "publicaciones · 1080×1080 · del archivo de Canva en vivo" : "posts · 1080×1080 · from the live Canva file"}</p>
         </div>
         {!share && <Button asChild variant="outline" size="sm"><a href={SJB_TEAM_ANNOUNCE_LIVE.canvaUrl} {...ext}><ExternalLink />{es ? "Abrir archivo en vivo" : "Open live file"}</a></Button>}
       </div>

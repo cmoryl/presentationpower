@@ -42,17 +42,25 @@ import boundSjb from "@/assets/sjb-team-announce/team-announce-bound-sjb.png.ass
 import boundCentre from "@/assets/sjb-team-announce/team-announce-bound-logo-centre.png.asset.json";
 import helmetSouth from "@/assets/sjb-team-announce/team-announce-helmet-south-alabama.png.asset.json";
 import helmetFresno from "@/assets/sjb-team-announce/team-announce-helmet-fresno-state.png.asset.json";
+import currentSand from "@/assets/sjb-team-announce/refresh-2026-12-09/sjb-socials-team-announcement-page-1-en-1080x1080.png.asset.json";
+import currentBound from "@/assets/sjb-team-announce/refresh-2026-12-09/sjb-socials-team-announcement-page-2-en-1080x1080.png.asset.json";
+import currentCentre from "@/assets/sjb-team-announce/refresh-2026-12-09/sjb-socials-team-announcement-page-3-en-1080x1080.png.asset.json";
 
-/** Live Canva file "team announce" (DAHc9MPBo_4), reworked 2026-12-07 for Fresno State vs South Alabama.
- * Posts are pages 1–4 and 6; pages 5, 7 and 8 are working cut-outs, not posts. Previews were exported
- * 2026-12-08 at 1080×1080 from a page copy (the shared live file can't be exported directly), metadata stripped. */
-export const SJB_TEAM_ANNOUNCE_LIVE = { designId: "DAHc9MPBo_4", canvaUrl: "https://www.canva.com/d/0bkC-d-wUkEUqFC", exportedAt: "2026-12-08" } as const;
+/** Live Canva file "team announce": all three current pages exported directly
+ * 2026-12-09 at native 1080×1080, metadata stripped without changing pixels. */
+export const SJB_TEAM_ANNOUNCE_LIVE = { designId: "DAHc9MPBo_4", canvaUrl: "https://www.canva.com/design/DAHc9MPBo_4/edit", exportedAt: "2026-12-09" } as const;
 export interface SjbTeamAnnouncePost { key: string; page: number; nameEn: string; nameEs: string; url: string; file: string }
 const t = (key: string, page: number, nameEn: string, nameEs: string, a: { url: string; original_filename: string }): SjbTeamAnnouncePost => ({ key, page, nameEn, nameEs, url: a.url, file: a.original_filename });
-export const SJB_TEAM_ANNOUNCE_POSTS: readonly SjbTeamAnnouncePost[] = [
+/** Earlier snapshots remain stored, but no longer stand in for the live file. */
+export const SJB_TEAM_ANNOUNCE_ARCHIVED_POSTS: readonly SjbTeamAnnouncePost[] = [
   t("sand-vs-logo", 1, "Helmets in the sand · VS", "Cascos en la arena · VS", sandVs),
   t("bound-sjb", 2, "San Juan Bound!", "San Juan Bound!", boundSjb),
   t("bound-logo-centre", 3, "San Juan Bound! · Centre logo", "San Juan Bound! · Logo al centro", boundCentre),
   t("helmet-south-alabama", 4, "South Alabama helmet", "Casco de South Alabama", helmetSouth),
   t("helmet-fresno-state", 6, "Fresno State helmet", "Casco de Fresno State", helmetFresno),
+];
+export const SJB_TEAM_ANNOUNCE_POSTS: readonly SjbTeamAnnouncePost[] = [
+  t("sand-vs-logo", 1, "Helmets in the sand · VS", "Cascos en la arena · VS", currentSand),
+  t("bound-sjb", 2, "San Juan Bound!", "San Juan Bound!", currentBound),
+  t("bound-logo-centre", 3, "San Juan Bound! · Centre logo", "San Juan Bound! · Logo al centro", currentCentre),
 ];

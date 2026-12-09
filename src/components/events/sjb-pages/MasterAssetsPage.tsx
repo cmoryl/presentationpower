@@ -23,6 +23,7 @@ import { AssetSelectionProvider, AssetSelect, AssetGroupSelect } from './AssetSe
 import { groupSjbArtwork, sjbMasterAssets, type SjbArtworkGroup } from '@/lib/sjb-asset-selection';
 
 const groups = [
+  { id: 'Team-announcements', name: 'Team announcement · Current posts', note: 'The three current 1080 × 1080 Canva announcement pages, refreshed December 9. The same cleaned PNGs appear in Socials and downloads.', zip: '' },
   { id: 'Team-fresno-action', name: 'Fresno State · Player action photos', note: SJB_FRESNO_ACTION_PERMISSION.note, zip: SJB_FRESNO_ACTION_ZIP },
   { id: 'Tailgate-stage-live', name: 'Tailgate stage · Current banners', note: 'Current A: eight supplied pieces, combined PDF, complete package and elevation. Original designer artwork is unchanged; vendor release checks remain open.', zip: '' },
   { id: 'Tailgate-live-layouts', name: 'Tailgate · Entrance, barriers & photo wall', note: 'Existing non-stage layouts at their supplied dimensions; finishing and print approval remain unconfirmed.', zip: '' },
