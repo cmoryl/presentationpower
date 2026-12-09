@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SJB_MYKE_TOWERS, SJB_MYKE_TOWERS_BILLBOARDS, SJB_MYKE_TOWERS_COPY, SJB_MYKE_TOWERS_IMAGE } from "../sjb-myke-towers";
+import { SJB_MYKE_TOWERS, SJB_MYKE_TOWERS_BILLBOARDS, SJB_MYKE_TOWERS_COPY, SJB_MYKE_TOWERS_IMAGE, SJB_MYKE_TOWERS_SOURCE_PHOTOS } from "../sjb-myke-towers";
 import { SJB_DESIGNER_FILES, SJB_PUBLIC_DESIGNER_FILES } from "../sjb-designer-files";
 import { SJB_ASSET_INDEX } from "../sjb-asset-index";
 import { filterBowlAssets } from "../sjb-asset-index";
@@ -10,10 +10,10 @@ describe("Myke Towers halftime source", () => {
   it("keeps every halftime asset in progress and outside current releases", () => {
     expect(SJB_MYKE_TOWERS.release.status).toBe("In progress");
     expect(SJB_MYKE_TOWERS.release.forRelease).toBe(false);
-    const urls = [SJB_MYKE_TOWERS_IMAGE.image, ...SJB_MYKE_TOWERS_BILLBOARDS.map(board => board.image)];
+    const urls = [...SJB_MYKE_TOWERS_SOURCE_PHOTOS.map(photo => photo.image), ...SJB_MYKE_TOWERS_BILLBOARDS.map(board => board.image)];
     const assets = SJB_ASSET_INDEX.filter(asset => urls.includes(asset.url));
-    expect(assets).toHaveLength(13);
-    expect(assets.map(asset => asset.status)).toEqual(Array(13).fill("In progress"));
+    expect(assets).toHaveLength(14);
+    expect(assets.map(asset => asset.status)).toEqual(Array(14).fill("In progress"));
     expect(filterBowlAssets(assets)).toEqual([]);
   });
   it("records only the supplied performer and phase without inventing performance details", () => {
@@ -25,9 +25,12 @@ describe("Myke Towers halftime source", () => {
     expect(SJB_MYKE_TOWERS.approvalRecorded).toBe(false);
   });
 
-  it("preserves the supplied source dimensions and original filename", () => {
-    expect([SJB_MYKE_TOWERS_IMAGE.width, SJB_MYKE_TOWERS_IMAGE.height]).toEqual([800, 1128]);
-    expect(SJB_MYKE_TOWERS_IMAGE.download).toBe("myke-towers-halftime-original.jpeg");
+  it("keeps both supplied source photographs, newest first, with their original filenames", () => {
+    expect(SJB_MYKE_TOWERS_SOURCE_PHOTOS.map(photo => [photo.supplied, photo.width, photo.height, photo.download])).toEqual([
+      ["2026-12-09", 1280, 1920, "sjb-socials-myke-towers-source-photo-2026-12-09.jpeg"],
+      ["2026-12-08", 800, 1128, "myke-towers-halftime-original.jpeg"],
+    ]);
+    expect(SJB_MYKE_TOWERS_IMAGE).toBe(SJB_MYKE_TOWERS_SOURCE_PHOTOS[0]);
     expect(SJB_MYKE_TOWERS_IMAGE.image).toMatch(/^\/__l5e\/assets-v1\//);
   });
 
@@ -68,6 +71,9 @@ describe("Myke Towers halftime source", () => {
   it("includes the TransPerfect-approved original in internal and public designer source downloads", () => {
     expect(SJB_DESIGNER_FILES.some((file) => file.id === "artist-myke-towers-original")).toBe(true);
     const publicSource = SJB_PUBLIC_DESIGNER_FILES.find((file) => file.id === "artist-myke-towers-original");
-    expect(publicSource?.files).toEqual([{ label: "Unchanged original JPEG", url: SJB_MYKE_TOWERS_IMAGE.image, kind: "source" }]);
+    expect(publicSource?.files).toEqual([
+      { label: "Unchanged original JPEG · 2026-12-09", url: SJB_MYKE_TOWERS_SOURCE_PHOTOS[0]?.image, kind: "source" },
+      { label: "Unchanged original JPEG · 2026-12-08", url: SJB_MYKE_TOWERS_SOURCE_PHOTOS[1]?.image, kind: "source" },
+    ]);
   });
 });

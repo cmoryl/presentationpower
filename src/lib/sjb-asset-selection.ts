@@ -12,7 +12,7 @@ import { SJB_EMAIL_BANNERS } from './sjb-email-banners';
 import { SJB_SET5_ASSETS, type SjbSet5Asset } from './sjb-set5-assets';
 import { availableSet5Assets } from './sjb-set5-availability';
 import { SJB_GIFT_EXAMPLES, SJB_GIFT_AVAILABILITY } from './sjb-gift-examples';
-import { SJB_MYKE_TOWERS_BILLBOARDS, SJB_MYKE_TOWERS_IMAGE, SJB_MYKE_TOWERS_RELEASE } from './sjb-myke-towers';
+import { SJB_MYKE_TOWERS_BILLBOARDS, SJB_MYKE_TOWERS_RELEASE, SJB_MYKE_TOWERS_SOURCE_PHOTOS } from './sjb-myke-towers';
 import flags from '@/assets/sjb-feather-flags/three-flags.ai.asset.json';
 import tailgate from '@/assets/sjb-event-signs-tailgate/tailgate-live-file.ai.asset.json';
 import lanyards from '@/assets/sjb-lanyards/SJB_lanyard_template.ai.asset.json';
@@ -101,16 +101,16 @@ const TEAM_HELMET_ASSETS: readonly SjbSelectableAsset[] = SJB_TEAM_HELMETS.map(h
   note: SJB_TEAM_HELMET_NOTE,
 }));
 
-const MYKE_TOWERS_SOURCE_ASSET: SjbSelectableAsset = {
-  id: 'myke-towers-halftime-source',
-  label: SJB_MYKE_TOWERS_IMAGE.label,
-  file: SJB_MYKE_TOWERS_IMAGE.download,
-  url: SJB_MYKE_TOWERS_IMAGE.image,
-  preview: SJB_MYKE_TOWERS_IMAGE.image,
+const MYKE_TOWERS_SOURCE_ASSETS: readonly SjbSelectableAsset[] = SJB_MYKE_TOWERS_SOURCE_PHOTOS.map((photo) => ({
+  id: `myke-towers-halftime-source-${photo.supplied}`,
+  label: photo.label,
+  file: photo.download,
+  url: photo.image,
+  preview: photo.image,
   group: 'Marketing-myke-towers',
-  source: SJB_MYKE_TOWERS_IMAGE.source,
-  note: `${SJB_MYKE_TOWERS_RELEASE.label}. TransPerfect explicitly approved public source downloads on December 8, 2026. Unchanged 800 × 1128 JPEG; this download is for review, not campaign release.`,
-};
+  source: photo.source,
+  note: `${SJB_MYKE_TOWERS_RELEASE.label}. TransPerfect explicitly approved public source downloads on December 8, 2026. Unchanged ${photo.width} × ${photo.height} JPEG; this download is for review, not campaign release.`,
+}));
 
 const EMAIL_BANNER_ASSETS: readonly SjbSelectableAsset[] = SJB_EMAIL_BANNERS.map(banner => ({
   id: `email-banner-${banner.id}`,
@@ -186,7 +186,7 @@ export const SJB_SELECTABLE_CORE_ASSETS: readonly SjbSelectableAsset[] = [
   ...SJB_DEVELOPMENT_SETS.flatMap(set => set.images.map(image => ({ id: `${set.id}/${image.file}`, label: image.label, file: image.file, url: image.url, preview: image.preview, group: `Social-${set.id}`, source: image.source, note: image.note }))),
   ...RECENT_MARKETING_ASSETS,
   ...SELECTED_BILLBOARD_ASSETS,
-  MYKE_TOWERS_SOURCE_ASSET,
+  ...MYKE_TOWERS_SOURCE_ASSETS,
   ...TEAM_HELMET_ASSETS,
   ...SJB_TEAM_ANNOUNCE_POSTS.map(post => ({ id: `team-announcement-${post.key}`, label: post.nameEn, file: post.file, url: post.url, preview: post.url, group: 'Team-announcements', source: `TransPerfect · current Canva page ${post.page} · 1080 × 1080 px`, note: `Saved ${SJB_TEAM_ANNOUNCE_LIVE.exportedAt} from the live team announcement file. Metadata stripped without changing artwork pixels.` })),
   ...SJB_FRESNO_ACTION_PHOTOS.map(photo => ({ id: photo.id, label: photo.label, file: photo.file, url: photo.image, preview: photo.preview, group: 'Team-fresno-action', source: `TransPerfect-supplied original JPG · ${photo.width} × ${photo.height} px`, note: SJB_FRESNO_ACTION_PERMISSION.note })),

@@ -1,4 +1,5 @@
 import mykeTowersPhoto from "@/assets/sjb/myke-towers-halftime.jpeg.asset.json";
+import mykeTowersPhoto20261209 from "@/assets/sjb/sjb-socials-myke-towers-source-photo-2026-12-09.jpeg.asset.json";
 import t1080x1080en from "@/assets/sjb-myke-towers/myke-towers-template-1080x1080-en.png.asset.json";
 import t1080x1080es from "@/assets/sjb-myke-towers/myke-towers-template-1080x1080-es.png.asset.json";
 import t1080x1350en from "@/assets/sjb-myke-towers/myke-towers-template-1080x1350-en.png.asset.json";
@@ -27,20 +28,45 @@ export const SJB_MYKE_TOWERS = {
   release: SJB_MYKE_TOWERS_RELEASE,
 } as const;
 
-/** Unchanged supplied original; no stock or generated performer substitute. */
-export const SJB_MYKE_TOWERS_IMAGE = {
-  label: "Myke Towers · Halftime source photograph",
+export interface SjbMykeTowersSourcePhoto extends SjbProductionVisual {
+  download: string;
+  width: number;
+  height: number;
+  tier: 3;
+  /** Date TransPerfect supplied this photograph. */
+  supplied: string;
+}
+
+const mykeTowersPhoto20261209Entry: SjbMykeTowersSourcePhoto = {
+  label: "Myke Towers · Halftime source photograph · December 9, 2026",
+  image: mykeTowersPhoto20261209.url,
+  download: "sjb-socials-myke-towers-source-photo-2026-12-09.jpeg",
+  width: 1280,
+  height: 1920,
+  tier: 3,
+  supplied: "2026-12-09",
+  source: "TransPerfect-supplied performer photograph · 1280 × 1920 px · Unchanged JPEG · December 9, 2026 · No EXIF, XMP or IPTC metadata",
+};
+
+const mykeTowersPhoto20261208Entry: SjbMykeTowersSourcePhoto = {
+  label: "Myke Towers · Halftime source photograph · December 8, 2026",
   image: mykeTowersPhoto.url,
   download: "myke-towers-halftime-original.jpeg",
   width: 800,
   height: 1128,
   tier: 3,
+  supplied: "2026-12-08",
   source: "TransPerfect-supplied performer photograph · 800 × 1128 px · Unchanged JPEG · December 8, 2026 · No EXIF metadata; ICC profile retained",
-} as const satisfies SjbProductionVisual & {
-  width: number;
-  height: number;
-  tier: 3;
 };
+
+/** Unchanged supplied originals, newest first; no stock or generated performer substitute. */
+export const SJB_MYKE_TOWERS_SOURCE_PHOTOS: readonly SjbMykeTowersSourcePhoto[] = [
+  mykeTowersPhoto20261209Entry,
+  mykeTowersPhoto20261208Entry,
+];
+
+/** The newest supplied photograph: every surface that shows one performer picture uses this one. */
+export const SJB_MYKE_TOWERS_IMAGE = mykeTowersPhoto20261209Entry;
 
 export const SJB_MYKE_TOWERS_COPY = {
   en: ["MYKE TOWERS", "HALFTIME SHOW", "SANJUANBOWL.COM"],

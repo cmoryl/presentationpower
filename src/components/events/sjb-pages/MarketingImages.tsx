@@ -1,7 +1,7 @@
 import { Download } from "lucide-react";
 import { Button } from "@/design-system/element";
 import { SJB_MARKETING_IMAGES, SJB_MARKETING_STADIUM } from "@/lib/sjb-marketing-images";
-import { SJB_MYKE_TOWERS_IMAGE } from "@/lib/sjb-myke-towers";
+import { SJB_MYKE_TOWERS_SOURCE_PHOTOS } from "@/lib/sjb-myke-towers";
 import { ProductionVisuals } from "./ProductionVisuals";
 
 export function MarketingImages() {
@@ -13,9 +13,9 @@ export function MarketingImages() {
       <ProductionVisuals visuals={SJB_MARKETING_IMAGES} />
       <div className="mt-6 border-t border-border pt-6">
         <h3 className="text-xl font-semibold">Myke Towers · Halftime campaign</h3>
-        <p className="mt-2 text-sm text-muted-foreground">TransPerfect supplied this performer photograph on December 8. The 800 × 1128 original is unchanged and retained for coordinated halftime billboards and new campaign artwork.</p>
-        <p className="mt-2 text-sm text-muted-foreground">Performance time, duration, set list and promotional approval are not recorded. This source photograph does not establish approval of a finished promotion.</p>
-        <ProductionVisuals visuals={[SJB_MYKE_TOWERS_IMAGE]} />
+        <p className="mt-2 text-sm text-muted-foreground">TransPerfect supplied the performer photographs on December 8 and December 9, 2026. Both originals are unchanged: the newest is 1280 × 1920 and the earlier is 800 × 1128, retained for coordinated halftime billboards and new campaign artwork.</p>
+        <p className="mt-2 text-sm text-muted-foreground">Performance time, duration, set list and promotional approval are not recorded. These source photographs do not establish approval of a finished promotion.</p>
+        <ProductionVisuals visuals={SJB_MYKE_TOWERS_SOURCE_PHOTOS} />
       </div>
       <div className="mt-6 border-t border-border pt-6">
         <h3 className="text-xl font-semibold">Stadium background</h3>

@@ -14,7 +14,7 @@ import { SJB_EL_GRAN_COMBO, SJB_EL_GRAN_COMBO_CANVA } from './sjb-el-gran-combo'
 import { SJB_SELECTED_BILLBOARDS, selectedBillboardArtwork } from './sjb-selected-billboards';
 import { SJB_EMAIL_BANNERS, SJB_EMAIL_BANNER_CANVA_URL } from './sjb-email-banners';
 import { SJB_MARKETING_IMAGES } from './sjb-marketing-images';
-import { SJB_MYKE_TOWERS_BILLBOARDS, SJB_MYKE_TOWERS_IMAGE, SJB_MYKE_TOWERS_RELEASE } from './sjb-myke-towers';
+import { SJB_MYKE_TOWERS_BILLBOARDS, SJB_MYKE_TOWERS_IMAGE, SJB_MYKE_TOWERS_RELEASE, SJB_MYKE_TOWERS_SOURCE_PHOTOS } from './sjb-myke-towers';
 import { SJB_TEAM_BILLBOARDS } from './sjb-team-billboards';
 import { SJB_RECREATED_FRAMES, SJB_RECREATED_FRAME_SOURCE } from './sjb-recreated-frames';
 import { SJB_REGISTRATION_CUBE_REVIEW_ZIP, SJB_FOOTBALL_WAYFINDING, SJB_REGISTRATION_TABLE_WRAPS, SJB_TAILGATE_LIVE_FILE, SJB_TAILGATE_WHITE_BANNER } from './sjb-event-signs';
@@ -92,7 +92,7 @@ const SJB_DESIGNER_FILE_SOURCES: readonly SjbDesignerFile[] = [
   ...SJB_EL_GRAN_COMBO_CANVA.map(d => ({ id: `artist-${d.id}`, title: d.label, area: 'Social & digital' as const, state: 'Live Canva · artist approval not recorded', image: d.previews[0]?.image, note: `${d.detail}. Every promotion needs EGC, Corp. approval. Preserve official imagery and supplied promotional fonts.`, files: [{ label: 'Open live Canva design', url: d.url, kind: 'canva' as const }, ...d.previews.map(preview => ({ label: `${preview.label} · PNG`, url: preview.image, kind: 'print' as const }))] })),
   { id: 'artist-originals', title: 'El Gran Combo · official originals & instructions', area: 'Artist & image originals', state: 'Supplied originals · restricted use', note: 'Original images, logo, illustration, rules and fonts. Do not crop or alter artist assets. Referenced red/green PSDs were not supplied.', files: [{ label: 'Official source archive · ZIP', url: SJB_EL_GRAN_COMBO.originalsUrl, kind: 'source' }, { label: 'Artist usage instructions · PDF', url: SJB_EL_GRAN_COMBO.instructionsUrl, kind: 'print' }] },
   ...SJB_MARKETING_IMAGES.map(image => ({ id: `stock-${image.stockId}`, title: image.label, area: 'Artist & image originals' as const, state: 'Licensed source image · not layered', image: image.image, note: image.source, files: [{ label: 'Original JPG', url: image.image, kind: 'source' as const }] })),
-  { id: 'artist-myke-towers-original', title: 'Myke Towers · Halftime source photograph', area: 'Artist & image originals', state: SJB_MYKE_TOWERS_RELEASE.label, image: SJB_MYKE_TOWERS_IMAGE.image, note: `${SJB_MYKE_TOWERS_RELEASE.label}. ${SJB_MYKE_TOWERS_IMAGE.source}`, files: [{ label: 'Unchanged original JPEG', url: SJB_MYKE_TOWERS_IMAGE.image, kind: 'source' }] },
+  { id: 'artist-myke-towers-original', title: 'Myke Towers · Halftime source photograph', area: 'Artist & image originals', state: SJB_MYKE_TOWERS_RELEASE.label, image: SJB_MYKE_TOWERS_IMAGE.image, note: `${SJB_MYKE_TOWERS_RELEASE.label}. Newest supplied photograph first; the earlier supplied original is retained. ${SJB_MYKE_TOWERS_IMAGE.source}`, files: SJB_MYKE_TOWERS_SOURCE_PHOTOS.map((photo) => ({ label: `Unchanged original JPEG · ${photo.supplied}`, url: photo.image, kind: 'source' as const })) },
 ];
 
 /** Jersey templates are unlisted; original sources remain retained above. */

@@ -78,16 +78,15 @@ describe('Bowl selected asset ZIP', () => {
     expect(sources.filter(asset => asset.id.startsWith('team-logo-legacy-')).map(asset => asset.file)).toEqual(['fs.png', 'ja.png']);
     expect(sources.every(asset => !asset.file.includes('brand-guidelines'))).toBe(true);
   });
-  it('includes the TransPerfect-approved Myke Towers source as one public unchanged JPEG', () => {
-    const sources = SJB_SELECTABLE_ASSETS.filter(asset => asset.group === 'Marketing-myke-towers' && asset.id === 'myke-towers-halftime-source');
-    expect(sources).toHaveLength(1);
-    expect(sources[0]?.file).toBe('myke-towers-halftime-original.jpeg');
-    expect(sources[0]?.url).toBe(sources[0]?.preview);
-    expect(sources[0]?.note).toContain('explicitly approved public source downloads');
+  it('includes both TransPerfect-approved Myke Towers sources as public unchanged JPEGs', () => {
+    const sources = SJB_SELECTABLE_ASSETS.filter(asset => asset.group === 'Marketing-myke-towers' && asset.id.startsWith('myke-towers-halftime-source'));
+    expect(sources.map(asset => asset.file)).toEqual(['sjb-socials-myke-towers-source-photo-2026-12-09.jpeg', 'myke-towers-halftime-original.jpeg']);
+    expect(sources.every(asset => asset.url === asset.preview)).toBe(true);
+    expect(sources.every(asset => (asset.note ?? '').includes('explicitly approved public source downloads'))).toBe(true);
   });
-  it('includes the unchanged performer source plus all twelve halftime set PNGs', () => {
+  it('includes the two unchanged performer sources plus all twelve halftime set PNGs', () => {
     const sources = SJB_SELECTABLE_ASSETS.filter(asset => asset.group === 'Marketing-myke-towers');
-    expect(sources).toHaveLength(13);
+    expect(sources).toHaveLength(14);
     expect(sources.filter(asset => asset.id.startsWith('myke-towers-billboard-'))).toHaveLength(12);
     expect(sources.every(asset => asset.url === asset.preview && asset.url.startsWith('/__l5e/'))).toBe(true);
   });
