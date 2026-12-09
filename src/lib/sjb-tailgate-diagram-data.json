@@ -1,0 +1,361 @@
+{
+  "referenceSha256": "bc5eae6887b0056929df8c34d661510105174118f24429bdc475064aa9019154",
+  "referencePixels": [
+    1920,
+    1183
+  ],
+  "note": "Original screen, grey structure, badge and measurement annotations preserved. Screenshot spacing is not to scale; each artwork PDF is fitted uniformly, not stretched. Detailed images are review proofs, not new native print detail. A remains current; B and C remain tests.",
+  "looks": [
+    {
+      "id": "a",
+      "image": "sjb-tailgate-stage-a-none-diagram-preview.png",
+      "detail": "sjb-tailgate-stage-a-none-diagram-detail.png",
+      "pixels": [
+        5760,
+        3549
+      ],
+      "kind": "Mapped schematic proof, not a print master",
+      "placements": [
+        {
+          "piece": "strip-outer-left",
+          "slotPixels": [
+            140,
+            409,
+            201,
+            1106
+          ],
+          "renderPixels": [
+            175,
+            2091
+          ],
+          "uniformScale": 1.2100694444444444,
+          "sourceSha256": "9860f64f7d5e0795b15526b38edb9a932db7362e74802be961b1552a71552b38"
+        },
+        {
+          "piece": "strip-inner-left",
+          "slotPixels": [
+            456,
+            402,
+            517,
+            1106
+          ],
+          "renderPixels": [
+            176,
+            2112
+          ],
+          "uniformScale": 1.2222222222222223,
+          "sourceSha256": "98637412a603e65015f9eb3f0cf86551be59201883a8ae14ba0232b11fccab6b"
+        },
+        {
+          "piece": "strip-inner-right",
+          "slotPixels": [
+            1421,
+            402,
+            1482,
+            1106
+          ],
+          "renderPixels": [
+            176,
+            2112
+          ],
+          "uniformScale": 1.2222222222222223,
+          "sourceSha256": "3b0ff322a84c95992c638687877fd9ce17e501c8441f559bb25724f0d9834384"
+        },
+        {
+          "piece": "strip-outer-right",
+          "slotPixels": [
+            1737,
+            396,
+            1797,
+            1106
+          ],
+          "renderPixels": [
+            178,
+            2130
+          ],
+          "uniformScale": 1.2326388888888888,
+          "sourceSha256": "82b5c473919eafc1c1d496e8d7210453839bd168a9977cf497f81a411b6103ed"
+        },
+        {
+          "piece": "pennant-left",
+          "slotPixels": [
+            315,
+            398,
+            431,
+            795
+          ],
+          "renderPixels": [
+            348,
+            995
+          ],
+          "uniformScale": 0.5753968370103955,
+          "sourceSha256": "a7d22f95ea0764eb440f380979b7135a56e6eb3ca988b6fb97b2e3a2d3db0064"
+        },
+        {
+          "piece": "pennant-right",
+          "slotPixels": [
+            1505,
+            399,
+            1620,
+            795
+          ],
+          "renderPixels": [
+            345,
+            986
+          ],
+          "uniformScale": 0.570436519449961,
+          "sourceSha256": "064480610c736c8a08793f3a813f504e014e610c97022ace1eb1c9890b58036b"
+        },
+        {
+          "piece": "front",
+          "slotPixels": [
+            517,
+            952,
+            1421,
+            1106
+          ],
+          "renderPixels": [
+            2712,
+            424
+          ],
+          "uniformScale": 0.9809027604544117,
+          "sourceSha256": "e045f588d3a1b0ad69f2992654e93df5594f834f8ac9490d6ef513a84a0f9599"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "image": "sjb-tailgate-stage-b-none-diagram-preview.png",
+      "detail": "sjb-tailgate-stage-b-none-diagram-detail.png",
+      "pixels": [
+        5760,
+        3549
+      ],
+      "kind": "Mapped schematic proof, not a print master",
+      "placements": [
+        {
+          "piece": "strip-outer-left",
+          "slotPixels": [
+            140,
+            409,
+            201,
+            1106
+          ],
+          "renderPixels": [
+            175,
+            2091
+          ],
+          "uniformScale": 1.2100694444444444,
+          "sourceSha256": "0a0cb8c5baf5452d5d9c6e040db95ba8dcc96a55e70d91ebf9fb20baa8faf485"
+        },
+        {
+          "piece": "strip-inner-left",
+          "slotPixels": [
+            456,
+            402,
+            517,
+            1106
+          ],
+          "renderPixels": [
+            176,
+            2112
+          ],
+          "uniformScale": 1.2222222222222223,
+          "sourceSha256": "434f4a0c7ef7272edd7d18a54f7d5a2beeca52fe0a709462ab49599f2b3270c4"
+        },
+        {
+          "piece": "strip-inner-right",
+          "slotPixels": [
+            1421,
+            402,
+            1482,
+            1106
+          ],
+          "renderPixels": [
+            176,
+            2112
+          ],
+          "uniformScale": 1.2222222222222223,
+          "sourceSha256": "34643dba077d30d5b058d651dce16f1b1feda76215416a18231c74bdeae0ece5"
+        },
+        {
+          "piece": "strip-outer-right",
+          "slotPixels": [
+            1737,
+            396,
+            1797,
+            1106
+          ],
+          "renderPixels": [
+            178,
+            2130
+          ],
+          "uniformScale": 1.2326388888888888,
+          "sourceSha256": "9bfeae13d8d8657625d7420ff11664221aff5575bdc32e49346ef9c6b3993bf3"
+        },
+        {
+          "piece": "pennant-left",
+          "slotPixels": [
+            315,
+            398,
+            431,
+            795
+          ],
+          "renderPixels": [
+            348,
+            995
+          ],
+          "uniformScale": 0.5753968370103955,
+          "sourceSha256": "d8f61ccffeae73744db8c34f8559939076d3363add0c299e3fe622e2100a655f"
+        },
+        {
+          "piece": "pennant-right",
+          "slotPixels": [
+            1505,
+            399,
+            1620,
+            795
+          ],
+          "renderPixels": [
+            345,
+            986
+          ],
+          "uniformScale": 0.570436519449961,
+          "sourceSha256": "fbbf7d85bddfe23382db6a203225b842a2e0e491075b51b6b955756b4b8517a1"
+        },
+        {
+          "piece": "front",
+          "slotPixels": [
+            517,
+            952,
+            1421,
+            1106
+          ],
+          "renderPixels": [
+            2712,
+            424
+          ],
+          "uniformScale": 0.9809027604544117,
+          "sourceSha256": "f851e0889f8e7c3d62aac0147ebd16577c0de460c29075d4a491c5fc3810af19"
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "image": "sjb-tailgate-stage-c-none-diagram-preview.png",
+      "detail": "sjb-tailgate-stage-c-none-diagram-detail.png",
+      "pixels": [
+        5760,
+        3549
+      ],
+      "kind": "Mapped schematic proof, not a print master",
+      "placements": [
+        {
+          "piece": "strip-outer-left",
+          "slotPixels": [
+            140,
+            409,
+            201,
+            1106
+          ],
+          "renderPixels": [
+            175,
+            2091
+          ],
+          "uniformScale": 1.2100694444444444,
+          "sourceSha256": "a1e85d48e012c348ed81bb5567d5b3e31b5b26ebf2536dd483ece2cd189c652e"
+        },
+        {
+          "piece": "strip-inner-left",
+          "slotPixels": [
+            456,
+            402,
+            517,
+            1106
+          ],
+          "renderPixels": [
+            176,
+            2112
+          ],
+          "uniformScale": 1.2222222222222223,
+          "sourceSha256": "535a5b98d7a3ea0ead48b70142ed8b0d27d8c8c6da0bd7b8d930424f67f9f102"
+        },
+        {
+          "piece": "strip-inner-right",
+          "slotPixels": [
+            1421,
+            402,
+            1482,
+            1106
+          ],
+          "renderPixels": [
+            176,
+            2112
+          ],
+          "uniformScale": 1.2222222222222223,
+          "sourceSha256": "e824c813337e3bf415d0ce95c4ceae9071fec6b112687532dc62a74f218cb07f"
+        },
+        {
+          "piece": "strip-outer-right",
+          "slotPixels": [
+            1737,
+            396,
+            1797,
+            1106
+          ],
+          "renderPixels": [
+            178,
+            2130
+          ],
+          "uniformScale": 1.2326388888888888,
+          "sourceSha256": "d5dc18037134ef7605e29218566ae571cd0c5859c045012df65d5a7f67c67943"
+        },
+        {
+          "piece": "pennant-left",
+          "slotPixels": [
+            315,
+            398,
+            431,
+            795
+          ],
+          "renderPixels": [
+            348,
+            995
+          ],
+          "uniformScale": 0.5753968370103955,
+          "sourceSha256": "b03ce6aa6372adf6f773cb9b13cbed6b73dfc0371258e8b9ed5a3053830e92a2"
+        },
+        {
+          "piece": "pennant-right",
+          "slotPixels": [
+            1505,
+            399,
+            1620,
+            795
+          ],
+          "renderPixels": [
+            345,
+            986
+          ],
+          "uniformScale": 0.570436519449961,
+          "sourceSha256": "096880a17aa956e115bd1229e41c46809d5e3703e671f52c876ac4c28bf67b9d"
+        },
+        {
+          "piece": "front",
+          "slotPixels": [
+            517,
+            952,
+            1421,
+            1106
+          ],
+          "renderPixels": [
+            2712,
+            424
+          ],
+          "uniformScale": 0.9809027604544117,
+          "sourceSha256": "a87708077c15fb301712e14e1b7da4edb7505180fff08bc135da099d948658fc"
+        }
+      ]
+    }
+  ]
+}

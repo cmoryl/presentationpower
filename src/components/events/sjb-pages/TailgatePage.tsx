@@ -3,6 +3,7 @@ import { type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Download, ExternalLink } from "lucide-react";
 import { Button } from "@/design-system/element";
+import { SJB_TAILGATE_DIAGRAM } from "@/lib/sjb-tailgate-diagram";
 import { SJB_EVENT } from "@/lib/san-juan-bowl";
 import { SJB_TAILGATE_SECTIONS, tailgateAreaPiece, tailgateOpenItems } from "@/lib/sjb-tailgate-area";
 import { SJB_TAILGATE_STAGE_PACKAGE, SJB_TAILGATE_STAGE_SOURCE } from "@/lib/sjb-tailgate-stage";
@@ -18,7 +19,7 @@ export interface TailgatePageProps { className?: string }
 
 export function TailgatePage({ className = "" }: TailgatePageProps) {
   return <SjbAreaPage assetArea="Tailgate" className={className} title={`Tailgate · ${SJB_EVENT.tailgateVenue}`}
-    hero={{ image: SJB_TAILGATE_STAGE_PACKAGE.elevation, label: "Current Tailgate stage · Chris's layout A" }}
+    hero={{ image: SJB_TAILGATE_DIAGRAM.a.image, label: "Current Tailgate stage · A mapped to supplied diagram" }}
     caption={`El Gran Combo pre-game stage · ${SJB_EVENT.tailgateVenue} · ${new Date(SJB_EVENT.datesLabel).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}`}
     sections={SJB_TAILGATE_SECTIONS.map(section => ({ ...section, content: <TailgateSectionContent section={section} /> }))} />;
 }

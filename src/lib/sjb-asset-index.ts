@@ -2,6 +2,7 @@ import bundled from './sjb-bundled-asset-inventory.json';
 import { sjbMasterAssets, type SjbSelectableAsset } from './sjb-asset-selection';
 import { SJB_WORKSTREAMS } from './sjb-workstreams';
 import { SJB_DESIGNER_FILES, SJB_PUBLIC_DESIGNER_FILES } from './sjb-designer-files';
+import { SJB_TAILGATE_DIAGRAM, SJB_TAILGATE_DIAGRAM_PROVENANCE } from './sjb-tailgate-diagram';
 import { SJB_TAILGATE_STAGE_LOOKS } from './sjb-tailgate-stage-looks';
 import { SJB_TAILGATE_B_TEMPLATE, SJB_TAILGATE_B_TEMPLATE_PIECES } from './sjb-tailgate-b-template';
 import { SJB_TAILGATE_LIVE_LAYOUTS, SJB_TAILGATE_SUPERSEDED_LAYOUTS } from './sjb-tailgate-live-layouts';
@@ -87,7 +88,7 @@ function add(url: string, meta: Partial<SjbIndexedAsset> = {}) {
 for (const [path, pointer] of Object.entries(pointers)) add(pointer.url, { title: pointer.original_filename, file: pointer.original_filename, bytes: pointer.size, updated: pointer.created_at, paths: [path.replace('../', 'src/')] });
 for (const asset of bundled) add(asset.url, { title: asset.title, file: asset.title, bytes: asset.size, paths: [asset.path] });
 
-interface Projection { area: SjbAssetArea; status?: SjbAssetStatus; public?: boolean; adminOnly?: boolean; sourceLiveFile?: string | null; updated?: string | null }
+interface Projection { area: SjbAssetArea; kind?: SjbAssetKind; status?: SjbAssetStatus; public?: boolean; adminOnly?: boolean; sourceLiveFile?: string | null; updated?: string | null }
 function project(value: unknown, context: Projection, inheritedTitle = '') {
   if (Array.isArray(value)) { value.forEach(item => project(item, context, inheritedTitle)); return; }
   if (!value || typeof value !== 'object') return;
@@ -107,6 +108,7 @@ for (const work of SJB_WORKSTREAMS) project(work, { area: inferBowlArea(work.id)
 project(SJB_DESIGNER_FILES, { area: 'Brand' });
 project(SJB_PUBLIC_DESIGNER_FILES, { area: 'Brand', public: true });
 for (const look of SJB_TAILGATE_STAGE_LOOKS) project(look, { area: 'Tailgate', status: look.id === 'a' ? 'Current' : 'Test' });
+project(SJB_TAILGATE_DIAGRAM, { area: 'Tailgate', status: 'Reference', kind: 'preview', updated: SJB_TAILGATE_DIAGRAM_PROVENANCE.updated });
 project(SJB_TAILGATE_B_TEMPLATE, { area: 'Tailgate', status: 'Test', updated: SJB_TAILGATE_B_TEMPLATE.updated });
 project(SJB_TAILGATE_B_TEMPLATE_PIECES, { area: 'Tailgate', status: 'Test', updated: SJB_TAILGATE_B_TEMPLATE.updated });
 project(SJB_TAILGATE_LIVE_LAYOUTS, { area: 'Tailgate', status: 'Current' });

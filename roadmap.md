@@ -526,3 +526,7 @@
 
 ## Bowl browsing without sign-in (this build)
 - [x] Open every Bowl browsing route and menu, preserving private files and editing protections; verified signed-out desktop and phone with no overflow or page errors.
+
+## Tailgate concepts on supplied diagram (December 9)
+- [x] Map current A, updated B review and original C onto the December 9 supplied stage diagram, preserving screen, grey structure and dimension annotations; keep artwork proportional and original downloads unchanged.
+- [x] Show the mapped proofs in the existing stage switcher and Tailgate opening; register/index updated, 23 focused tests passed, seven hosted downloads byte-verified, original background pixels verified, desktop/phone checked.

@@ -2,3 +2,5 @@
 
 - Template v2 reads supplied B sizes and uses unchanged elev.py placements; PDFium render scale includes UserUnit and elevation pieces use transparency — why: large-canvas pages otherwise render ten times too small and white crop boxes become false artwork.
 - Crop decorative slots uniformly, mirror matching pairs, preserve original identity vectors and report native/embedded raster detail separately from render PPI — why: larger PNGs cannot establish native print detail or approval.
+
+- December 9 diagram mappings use `../map_supplied_diagram.py` with exact screenshot slots, uniformly fitted PDF pieces and preserved structure/screen/badge/measurement strokes; they are proofs, never print masters — why: the diagram’s placeholder proportions are not vendor geometry and must not stretch source artwork.

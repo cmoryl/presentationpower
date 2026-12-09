@@ -4,6 +4,7 @@ import { Download } from "lucide-react";
 import { Badge, Button } from "@/design-system/element";
 import { SJB_TAILGATE_STAGE_GROUPS } from "@/lib/sjb-tailgate-stage";
 import { SJB_TAILGATE_STAGE_LOOKS, stageLookFromSearch, type TailgateStagePiece } from "@/lib/sjb-tailgate-stage-looks";
+import { SJB_TAILGATE_DIAGRAM } from "@/lib/sjb-tailgate-diagram";
 import type { SjbProductionVisual } from "@/lib/sjb-production-visuals";
 import { ProductionVisuals } from "./ProductionVisuals";
 import { TailgateBReferenceReview } from "./TailgateBReferenceReview";
@@ -22,6 +23,7 @@ export function TailgateStageLooks({ className }: TailgateStageLooksProps) {
   useEffect(() => { setActive(stageLookFromSearch(location.searchStr)); }, [location.searchStr]);
   const look = SJB_TAILGATE_STAGE_LOOKS.find(item => item.id === active);
   if (!look) return null;
+  const diagram = SJB_TAILGATE_DIAGRAM[active];
   return (
     <div className={className} data-stage-look={look.id}>
       <div role="tablist" aria-label="Stage looks" className="flex flex-wrap gap-2 border-b border-border pb-3">
@@ -42,7 +44,7 @@ export function TailgateStageLooks({ className }: TailgateStageLooksProps) {
         <p className="mt-2 max-w-4xl text-sm text-muted-foreground">{look.note}</p>
         {active === "b" && <div className="my-5 flex flex-wrap gap-2" role="group" aria-label="Look B version"><Button variant={bView === "reference" ? "default" : "outline"} aria-pressed={bView === "reference"} onClick={() => setBView("reference")}>Reference-match review</Button><Button variant={bView === "original" ? "default" : "outline"} aria-pressed={bView === "original"} onClick={() => setBView("original")}>Original B files</Button></div>}
         {active === "b" && bView === "reference" ? <TailgateBReferenceReview /> : <>
-        <ProductionVisuals key={`${active}-elevation`} visuals={[{ label: `${look.label} · Complete stage elevation`, image: look.elevation, source: "Schematic elevation, not installation photography or a vendor drawing. Bleed and safe zones remain unconfirmed.", download: `tailgate-stage-elevation${active === "a" ? "" : `-${active}`}.png`, downloadLabel: "Download elevation PNG" }]} layout="wide" />
+        <ProductionVisuals key={`${active}-elevation`} visuals={[{ label: `${look.label} · Complete stage elevation`, image: active === "b" ? look.elevation : diagram.image, source: active === "b" ? "Original B elevation, preserved unchanged." : "Artwork mapped proportionally onto the supplied December 9 diagram. Grey structure, screen, badge and dimensions are retained; screenshot spacing is not to scale. Review proof, not a print master.", files: [{ label: active === "b" ? "Original elevation PNG" : "Mapped diagram PNG", url: active === "b" ? look.elevation : diagram.detail, download: active === "b" ? "tailgate-stage-elevation-b.png" : diagram.file }] }]} layout="wide" />
         <div className="mt-3 flex flex-wrap gap-2">
           <Button asChild size="sm"><a href={look.zip} download={`${look.filename}.zip`}><Download aria-hidden />Download this look · ZIP</a></Button>
           <Button asChild variant="outline" size="sm"><a href={look.combinedPdf} download={`${look.filename}.pdf`}><Download aria-hidden />Combined PDF</a></Button>
