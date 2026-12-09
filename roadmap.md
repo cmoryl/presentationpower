@@ -5,7 +5,9 @@
 - [x] 4. Evidence-only statuses and grouped Unlabeled review list; suggestions never applied.
 - [x] 5. Classify 1,577 orphan candidates; private Unfiled filter only, delete nothing.
 - [x] 6. Counts-only private bucket inventory; no access changes.
-- [ ] Rerun audit, focused tests and desktop/phone checks; report comparable before/after counts and review sizes.
+- [x] Rerun comparable 4,372-item audit: active duplicate URLs 419 → 0 (historical copies retained); orphan candidates classified 1,577 → 535 truly unreferenced findings; Unlabeled 2,941 → 2,360. 43 focused tests and public desktop/phone flow pass; counts and area review sizes in docs/sjb-asset-audit-after.md.
+- [ ] Signed-in area/archive/Unfiled browser checks blocked by temporary test-user creation HTTP 500; no sign-in bypass.
+- [ ] TransPerfect confirmation of the 2,360 suggested statuses; suggestions remain unapplied.
 
 ## Tailgate stage Illustrator template handoff (December 9)
 - [x] Packaged 32 individual vector-editable working PDFs and four eight-page masters for A, original B, current B reference review and C, retaining continuous fronts and source path/image operators.

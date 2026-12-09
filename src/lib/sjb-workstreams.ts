@@ -58,9 +58,9 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
   {
     id: 'asset-organisation', name: 'Asset organisation · Source inventory', tier: 1, status: 'in progress', updated: '2026-12-09',
     liveFile: { label: 'Existing source registries and repository asset audit' },
-    specs: ['Metadata and browsing only; artwork, approvals, issued URLs and access remain unchanged.'],
+    specs: ['Metadata and browsing only; artwork, approvals, issued URLs and access remain unchanged. Six ordered organisation tasks completed: 419 canonical URL aliases, 153 direct references repointed, 1,577 orphan candidates classified, counts-only private inventory. Comparative audit and per-area status review are retained in internal docs.'],
     direction: ['December 9 sync: complete collapsed Socials archives, shared area galleries, canonical duplicate references, evidence-only lifecycle labels, orphan classification and counts-only private-storage inventory.'],
-    open: ['Complete six ordered tasks and comparative audit; uncertain statuses require TransPerfect confirmation.'],
+    open: ['TransPerfect confirmation required for 2,360 Unlabeled review suggestions; none applied.', 'Signed-in browser verification blocked by test-account auth HTTP 500; public desktop/phone checks and 43 focused tests pass.'],
   },
   {
     id: 'tailgate-illustrator-templates', name: 'Tailgate stage · Illustrator working templates', tier: 2, status: 'in progress', updated: '2026-12-09',
