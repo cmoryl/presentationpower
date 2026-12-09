@@ -40,3 +40,5 @@
 - Myke Towers campaign availability reads `SJB_MYKE_TOWERS_RELEASE` across billboard, source and asset-index projections — why: design/source permission must not be mistaken for campaign release.
 
 - Unfinished creative uses SjbNotForRelease banners and preview ribbons across galleries, recent updates and enlarged views; original downloads stay unchanged — why: review status must remain obvious without altering artwork or approvals.
+
+- Socials ad-size navigation projects the selected billboard registry through sjb-social-ad-sizes, not parked calendar templates; performer cards link to existing sections without copying restricted artwork — why: active sizes and public access must agree with the source registries.

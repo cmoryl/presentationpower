@@ -44,7 +44,7 @@ const SHARE_PATHS = {
 
 /** Link between Bowl guide pages; in the share view it stays inside the share link
  *  and links to the app's event home are dropped. */
-export const SjbLink = forwardRef<HTMLAnchorElement, { page: SjbPage } & AnchorHTMLAttributes<HTMLAnchorElement>>(
+export const SjbLink = forwardRef<HTMLAnchorElement, { page: SjbPage; hash?: string } & AnchorHTMLAttributes<HTMLAnchorElement>>(
   function SjbLink({ page, children, ...rest }, ref) {
     const share = useSjbShare();
     if (page === "event") {

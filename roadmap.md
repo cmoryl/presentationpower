@@ -567,3 +567,7 @@
 
 ## Tailgate pennant team logos (December 9)
 - [x] Add supplied South Alabama primary mark to the left pennant and Fresno State primary Bulldog to the right across A/B/C clean examples and review image packages; keep original piece PDFs unchanged.
+
+## Socials performers and used ad sizes (December 9)
+- [x] Add named performer cards and existing section links for visitors; keep artist restrictions and Myke review notices.
+- [x] Replace parked adaptation gallery with the sizes backed by the seven selected campaign designs; preserve original registries and artwork.
