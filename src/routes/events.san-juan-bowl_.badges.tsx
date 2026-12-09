@@ -6,9 +6,9 @@ export const Route = createFileRoute("/events/san-juan-bowl_/badges")({
   head: () => ({
     meta: [
       { title: "San Juan Bowl badges & credentials · TransPerfect Element" },
-      { name: "description", content: "Updated San Juan Bowl attendee badge, eleven credential designs and the credential terms sheet, with Canva links and PNG/JPG downloads." },
+      { name: "description", content: "San Juan Bowl attendee badge and credential reference. Artwork and proof downloads are admin-only; live-file links are withheld." },
       { property: "og:title", content: "San Juan Bowl badges & credentials" },
-      { property: "og:description", content: "Updated San Juan Bowl attendee badge, eleven credential designs and the credential terms sheet, with Canva links and PNG/JPG downloads." },
+      { property: "og:description", content: "San Juan Bowl attendee badge and credential reference. Artwork and proof downloads are admin-only; live-file links are withheld." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

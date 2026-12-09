@@ -1,8 +1,8 @@
-import { Download, ExternalLink } from "lucide-react";
+import { Download } from "lucide-react";
 import { Button } from "@/design-system/element";
 import { useQuery } from "@tanstack/react-query";
 import { getSjbCredentialFiles } from "@/lib/sjb-credential-files.functions";
-import { SJB_ATTENDEE_BADGE_FILES, SJB_CREDENTIAL_BADGES, SJB_CREDENTIAL_CANVA_URL, SJB_CREDENTIAL_INFLUENCER_FIELD_ACCESS, SJB_CREDENTIAL_INFLUENCER_ZONE, SJB_CREDENTIAL_PRINT_PACKAGE_KEY } from "@/lib/sjb-credential-badges";
+import { SJB_ATTENDEE_BADGE_FILES, SJB_CREDENTIAL_BADGES, SJB_CREDENTIAL_INFLUENCER_FIELD_ACCESS, SJB_CREDENTIAL_INFLUENCER_ZONE, SJB_CREDENTIAL_PRINT_PACKAGE_KEY } from "@/lib/sjb-credential-badges";
 import { SjbShirtPhotos } from "./SjbShirtPhotos";
 import { SjbLanyards } from "@/components/events/SjbLanyards";
 import { SJB_BADGE_SIZE } from "@/lib/sjb-merch-comps";
@@ -31,19 +31,17 @@ function SjbBadgesAdminPage() {
       <p className="mt-1 text-sm text-muted-foreground">Size: {SJB_BADGE_SIZE.trimW} × {SJB_BADGE_SIZE.trimH} in plastic badge with dual hanging slots (same stock as NEXT), {SJB_BADGE_SIZE.bleed} in bleed. Printed double-sided with the same design.</p>
       <section aria-labelledby="badge-live" className="mt-8">
         <h2 id="badge-live" className="text-xl font-semibold text-foreground">Working final badge</h2>
-        <p className="text-sm text-muted-foreground">The badge as it stands in Canva. One design printed on both sides. PNG/JPG files are 1536 × 2304 px; edit the design in Canva.</p>
+        <p className="text-sm text-muted-foreground">One design printed on both sides. PNG/JPG files are 1536 × 2304 px. Live-file links are withheld.</p>
         <div className="mt-4 grid max-w-xl grid-cols-2 gap-6">
           <figure><img src={front} alt="Bowl badge front: shield logo over a lit stadium, December 16, 2026 at Hiram Bithorn Stadium" className="w-full rounded-md shadow-sm" /><figcaption className="mt-2 text-sm text-muted-foreground">Front</figcaption></figure>
           <figure><img src={front} alt="Bowl badge back: same design as the front, printed on both sides" className="w-full rounded-md shadow-sm" /><figcaption className="mt-2 text-sm text-muted-foreground">Back (same design)</figcaption></figure>
         </div>
         <div className="mt-3 flex flex-wrap gap-4 text-sm font-medium"><a href={front} download="san-juan-bowl-badge.png" className="text-primary underline">Download PNG</a><a href={jpg} download="san-juan-bowl-badge.jpg" className="text-primary underline">Download JPG</a></div>
-        <a href="https://www.canva.com/design/DAHa0AG00r0/23QlIdva1RcuPop2ZHjfxA/edit" target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm font-medium text-primary underline">Open in Canva</a>
       </section>
       <section aria-labelledby="bowl-credentials" className="mt-12">
         <h2 id="bowl-credentials" className="text-xl font-semibold text-foreground">Credential badges</h2>
         <p className="mt-2 text-sm text-muted-foreground">Eleven credential designs and the shared credential terms back, exported directly from Canva. PNG downloads are artwork proofs, not vector print masters.</p>
         <p className="mt-2 max-w-3xl text-sm text-muted-foreground"><strong>{SJB_CREDENTIAL_INFLUENCER_ZONE.id} = {SJB_CREDENTIAL_INFLUENCER_ZONE.label}.</strong> This zone appears on every credential. On Social, I is the only filled access-zone letter; on every other role it remains unhighlighted. The shared back says “{SJB_CREDENTIAL_INFLUENCER_FIELD_ACCESS}”.</p>
-        <Button asChild variant="outline" size="sm" className="mt-3"><a href={SJB_CREDENTIAL_CANVA_URL} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Open credentials in Canva</a></Button>
         <div className="mt-3"><Button asChild size="sm"><a href={u(SJB_CREDENTIAL_PRINT_PACKAGE_KEY)} download="SJB-Credentials-Print-Ready-dec08.zip"><Download aria-hidden />Download printer package (ZIP)</a></Button><p className="mt-1 text-sm text-muted-foreground">11 credentials, front + back PDFs, 0.125 in bleed, crop marks. Rebuilt Dec 8 from the live Canva file.</p></div>
         <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {SJB_CREDENTIAL_BADGES.map((badge) => (
@@ -53,7 +51,6 @@ function SjbBadgesAdminPage() {
               <p className="mt-1 text-xs text-muted-foreground">Canva page {badge.page} · {badge.width} × {badge.height} px</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <Button asChild variant="outline" size="sm"><a href={u(badge.key)} download={badge.download}><Download aria-hidden />PNG</a></Button>
-                <Button asChild variant="ghost" size="sm"><a href={SJB_CREDENTIAL_CANVA_URL} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Canva</a></Button>
               </div>
             </li>
           ))}
