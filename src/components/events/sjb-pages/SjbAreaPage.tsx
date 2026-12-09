@@ -35,6 +35,13 @@ export function SjbAreaPage({ title, caption, hero, sections, className = "", as
   const sectionsRef = useRef(sections);
   sectionsRef.current = sections;
   const [opened, setOpened] = useState<ReadonlySet<string>>(() => areaInitialOpen(sections[0]?.id, "", []));
+  const [activeSection, setActiveSection] = useState(sections[0]?.id ?? "");
+  const selectSection = (id: string) => {
+    setActiveSection(id);
+    setOpened(previous => new Set([...previous, id]));
+    window.history.replaceState(window.history.state, "", `#${id}`);
+    window.setTimeout(() => align(id), 250);
+  };
   const align = (id: string) => {
     const target = document.getElementById(id);
     if (!target || !nav.current) return;
@@ -48,6 +55,7 @@ export function SjbAreaPage({ title, caption, hero, sections, className = "", as
     if (!id) return;
     const sectionId = sectionsRef.current.some(section => section.id === id) ? id : document.getElementById(id)?.closest("details[id]")?.id;
     if (!sectionId) return;
+    setActiveSection(sectionId);
     setOpened(previous => new Set([...previous, sectionId]));
     const timer = window.setTimeout(() => align(id), 250);
     return () => window.clearTimeout(timer);
@@ -68,14 +76,18 @@ export function SjbAreaPage({ title, caption, hero, sections, className = "", as
     {hero ? <PlanZoomFrame label={hero.label}><img src={hero.image} alt={hero.label} className="h-auto w-full" /></PlanZoomFrame> : <div className="flex min-h-40 items-center justify-center border border-dashed border-border bg-muted text-sm text-muted-foreground">Preview to follow</div>}
     <p className="mt-3 text-sm text-muted-foreground">{caption}</p>
     {assetArea && <AreaAssetStrip area={assetArea} />}
-    <nav ref={nav} aria-label={`${title.split(" · ")[0]} sections`} className="sticky top-[var(--sjb-area-nav-top,0px)] z-10 mt-6 overflow-x-auto border-y border-border bg-background shadow-sm">
-      <div className="flex w-max min-w-full">{sections.map(section => <Button asChild key={section.id} variant="ghost" className="h-auto min-h-20 w-32 shrink-0 flex-col gap-2 whitespace-normal rounded-none px-3 py-3 text-xs">
+    <nav ref={nav} aria-label={`${title.split(" · ")[0]} sections`} className="sticky top-[var(--sjb-area-nav-top,0px)] z-10 mt-6 border-y border-border bg-background shadow-sm">
+      <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 px-3 py-3 md:hidden">
+        <label htmlFor="bowl-area-section" className="text-sm font-semibold">Section</label>
+        <select id="bowl-area-section" value={activeSection} onChange={event => selectSection(event.target.value)} className="min-w-0 w-full rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-ring">
+          {sections.map(section => <option key={section.id} value={section.id}>{section.title}</option>)}
+        </select>
+      </div>
+      <div className="hidden flex-wrap gap-x-1 gap-y-1 px-2 py-2 md:flex">{sections.map(section => <Button asChild key={section.id} variant="ghost" className={`h-auto min-h-10 max-w-full justify-start gap-2 whitespace-normal rounded-md px-3 py-2 text-sm ${activeSection === section.id ? "bg-muted font-semibold text-foreground" : "text-muted-foreground"}`}>
         <a href={`#${section.id}`} onClick={event => {
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-          event.preventDefault(); setOpened(previous => new Set([...previous, section.id]));
-          window.history.replaceState(window.history.state, "", `#${section.id}`);
-          window.setTimeout(() => align(section.id), 250);
-        }}><SjbSectionIcon section={section.icon} className="size-5" />{section.title}</a>
+          event.preventDefault(); selectSection(section.id);
+        }} aria-current={activeSection === section.id ? "location" : undefined}><SjbSectionIcon section={section.icon} className="size-4 shrink-0" />{section.title}</a>
       </Button>)}</div>
     </nav>
     <div className="divide-y divide-border">{sections.map(section => <details key={section.id} id={section.id} tabIndex={-1} className="scroll-mt-80 py-5" open={opened.has(section.id)} onToggle={event => {
