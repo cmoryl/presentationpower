@@ -1,3 +1,9 @@
+## Tailgate continuous lower front (December 9)
+- [x] Build single-strip A/B review compositions and retain C continuous vector artwork; preserve issued originals.
+- [x] Update stage diagrams, front examples and complete review packages from one shared registry.
+- [x] 16 focused tests pass; A/B/C front previews and real PDF downloads checked on desktop/phone without overflow. PDFs measure 384 × 60 in; detail PNGs measure 17281 × 2700 px.
+- [ ] Vendor release awaits review, bleed, roll-width and finishing confirmation.
+
 ## Look B · Supplied-template high-detail revision (December 9)
 - [x] Refit reference-inspired styling to the supplied B elevation and eight exact piece sizes; original A/B/C and identity vectors preserved. No invented header/rear print faces.
 - [x] Two higher-detail decorative edits inspected and published within the approved budget (1.22 credits; cumulative estimate 6.71 of 7).
