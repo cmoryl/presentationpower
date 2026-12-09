@@ -558,6 +558,12 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
     ],
   },
   {
+    id: "sponsors", title: "Sponsors", summary: "Sponsor logos and downloads.",
+    tools: [
+      { label: "Ticketera", detail: "Colour, black and white SVG plus supplied PNG.", link: { to: "/events/san-juan-bowl/sponsors", hash: "ticketera" } },
+    ],
+  },
+  {
     id: "print", title: "Print materials", summary: "Posters, flyers, tabletop pieces and napkins.",
     tools: [
       { label: "All print materials", detail: "Saved artwork previews and source files; not press-ready masters.", link: { to: "/events/san-juan-bowl/production", hash: "print-materials" } },
