@@ -502,3 +502,6 @@
 - [x] Designer live sources updated with Dec 8 additions
 - [x] VOID review renders for credentials and team tri-fold in Production
 - [x] Tailgate live-file artwork re-laid out at the supplied dimensions (pending Chris's approval)
+
+## Bowl browsing without sign-in (this build)
+- [x] Open every Bowl browsing route and menu, preserving private files and editing protections; verified signed-out desktop and phone with no overflow or page errors.

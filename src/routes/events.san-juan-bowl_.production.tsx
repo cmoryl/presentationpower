@@ -1,12 +1,8 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
-import { confirmSignedOut } from "@/lib/sign-out";
+import { createFileRoute } from "@tanstack/react-router";
 import { ProductionPage } from "@/components/events/sjb-pages/ProductionPage";
 
 export const Route = createFileRoute("/events/san-juan-bowl_/production")({
   ssr: false,
-  beforeLoad: async () => {
-    if (await confirmSignedOut()) throw redirect({ to: "/auth", search: { next: "/events/san-juan-bowl/production" } });
-  },
   head: () => ({ meta: [
     { title: "San Juan Bowl production register · TransPerfect Element" },
     { name: "description", content: "Internal San Juan Bowl production register: expression tiers, designer live files, standing direction and open items." },

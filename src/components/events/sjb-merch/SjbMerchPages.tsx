@@ -1,7 +1,6 @@
 import { Download, ExternalLink } from "lucide-react";
 import { Button } from "@/design-system/element";
 import { useQuery } from "@tanstack/react-query";
-import { RequireAdmin } from "@/components/AdminShell";
 import { getSjbCredentialFiles } from "@/lib/sjb-credential-files.functions";
 import { SJB_ATTENDEE_BADGE_FILES, SJB_CREDENTIAL_BADGES, SJB_CREDENTIAL_CANVA_URL, SJB_CREDENTIAL_INFLUENCER_FIELD_ACCESS, SJB_CREDENTIAL_INFLUENCER_ZONE, SJB_CREDENTIAL_PRINT_PACKAGE_KEY } from "@/lib/sjb-credential-badges";
 import { SjbShirtPhotos } from "./SjbShirtPhotos";
@@ -16,7 +15,8 @@ function CompNote() {
 }
 
 export function SjbBadgesPage() {
-  return <RequireAdmin><SjbBadgesAdminPage /></RequireAdmin>;
+  const isAdmin = useSjbIsAdmin();
+  return isAdmin ? <SjbBadgesAdminPage /> : <main className="mx-auto max-w-6xl px-6 py-10 text-foreground"><h1 className="text-3xl font-semibold">San Juan Bowl badges &amp; credentials</h1><p className="mt-3 text-sm text-muted-foreground">Credential artwork and downloads are restricted to admins.</p></main>;
 }
 
 function SjbBadgesAdminPage() {

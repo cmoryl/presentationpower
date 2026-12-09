@@ -1,3 +1,4 @@
+import { useSessionUser } from "@/hooks/use-session-user";
 import { useRef, useState } from "react";
 import { Download, ExternalLink, Maximize, Pause, Play } from "lucide-react";
 import { Button } from "@/design-system/element";
@@ -21,6 +22,7 @@ export function BarTakeoverVideos() {
 }
 
 function ScreenLoopPlayer({ animation }: { animation: SjbScreenLoop }) {
+  const userId = useSessionUser();
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -50,7 +52,7 @@ function ScreenLoopPlayer({ animation }: { animation: SjbScreenLoop }) {
       }}>{playing ? <Pause aria-hidden /> : <Play aria-hidden />}</Button>
       <Button variant="outline" size="icon" aria-label={`Enlarge ${animation.label}`} title="Full-screen playback" onClick={() => { void video.current?.requestFullscreen().catch(() => setError("Full-screen playback is unavailable in this browser.")); }}><Maximize aria-hidden /></Button>
       <Button variant="outline" size="sm" disabled={saving} onClick={download}><Download aria-hidden />{saving ? "Downloading…" : "Download export · MP4"}</Button>
-      {animation.canvaUrl && <Button asChild variant="outline" size="sm"><a href={animation.canvaUrl} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Open in Canva</a></Button>}
+      {userId && animation.canvaUrl && <Button asChild variant="outline" size="sm"><a href={animation.canvaUrl} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Open in Canva</a></Button>}
     </div>
     {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
   </article>;

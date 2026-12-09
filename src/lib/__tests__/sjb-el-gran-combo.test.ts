@@ -36,9 +36,9 @@ describe("El Gran Combo supplied artist handoff", () => {
   it("preserves the four supplied visual dimensions", () => {
     expect([...SJB_EL_GRAN_COMBO_PHOTOS, SJB_EL_GRAN_COMBO_LOGO, SJB_EL_GRAN_COMBO_ILLUSTRATION].map((asset) => [asset.width, asset.height])).toEqual([[4240, 2832], [4240, 2832], [1023, 839], [1254, 1254]]);
   });
-  it("keeps the performance handoff internal and links from the existing stage register", () => {
+  it("offers the performance section while keeping its artist handoff restricted", () => {
     expect(sjbEventAreas(true).flatMap((area) => area.tools).some((tool) => tool.link.hash === "el-gran-combo")).toBe(true);
-    expect(sjbEventAreas(false).flatMap((area) => area.tools).some((tool) => tool.link.hash === "el-gran-combo")).toBe(false);
+    expect(sjbEventAreas(false).flatMap((area) => area.tools).some((tool) => tool.link.hash === "el-gran-combo")).toBe(true);
     expect(SJB_WORKSTREAMS.find((work) => work.id === "main-stage")?.links).toContainEqual({ label: "El Gran Combo · Pre-game tailgate performance materials", url: "#el-gran-combo" });
     expect(SJB_WORKSTREAMS).toHaveLength(18);
   });

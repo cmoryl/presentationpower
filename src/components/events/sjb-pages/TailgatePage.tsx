@@ -1,3 +1,4 @@
+import { useSessionUser } from "@/hooks/use-session-user";
 import { type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Download, ExternalLink } from "lucide-react";
@@ -27,6 +28,7 @@ function DownloadLink({ url, filename, children }: { url: string; filename: stri
 }
 
 function TailgateSectionContent({ section }: { section: Section }) {
+  const userId = useSessionUser();
   if (section.id === "stage") return <TailgateStageLooks />;
   if ("pieceId" in section) {
     const piece = tailgateAreaPiece(section.pieceId);
@@ -34,7 +36,7 @@ function TailgateSectionContent({ section }: { section: Section }) {
     return <ProductionVisuals visuals={[{ label: piece.label, image: piece.image, source: `${piece.wIn} × ${piece.hIn} in · Existing artwork unchanged; vendor finishing and print approval remain unconfirmed.`, files: [{ label: "PDF", url: piece.pdf, download: `${piece.id}.pdf` }, { label: "SVG", url: piece.svg, download: `${piece.id}.svg` }] }]} layout="wide" />;
   }
   if (section.id === "vip-entrance") return <p className="text-sm text-muted-foreground">{SJB_TAILGATE_DIMENSION_SPECS[0]}</p>;
-  if (section.id === "el-gran-combo") return <ElGranComboMaterials id="tailgate-artist-originals" />;
+  if (section.id === "el-gran-combo") return userId ? <ElGranComboMaterials id="tailgate-artist-originals" /> : <p className="text-sm text-muted-foreground">El Gran Combo pre-game performance · Artist originals and approval contacts remain restricted to authorised staff.</p>;
   if (section.id === "signs") return <>
     <ProductionVisuals layout="wide" visuals={[
       { label: SJB_TAILGATE_LIVE_FILE.title, image: SJB_TAILGATE_LIVE_FILE.png, source: "Chris's supplied TAILGATE/PORTÓN banner; unchanged live source.", files: [{ label: "Illustrator source", url: SJB_TAILGATE_LIVE_FILE.ai, download: "tailgate_start2.ai" }] },

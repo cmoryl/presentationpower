@@ -55,8 +55,6 @@ export function requiresSignInPath(pathname: string): boolean {
 
 export function isPublicNoLoginPath(pathname: string): boolean {
   const p = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
-  // Bowl production carries internal designer file locations, unlike its public guides.
-  if (["/events/san-juan-bowl/production", "/events/san-juan-bowl/tailgate", "/events/san-juan-bowl/main-stage", "/events/san-juan-bowl/creator-zone"].some(path => p === path || p.startsWith(`${path}/`))) return false;
   return PUBLIC_NO_LOGIN_EXACT.has(p) || PUBLIC_NO_LOGIN_PATHS.some((path) => p === path || p.startsWith(`${path}/`));
 }
 

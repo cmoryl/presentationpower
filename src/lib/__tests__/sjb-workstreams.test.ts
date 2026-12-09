@@ -83,10 +83,10 @@ describe("Bowl design-session governance", () => {
     expect(entry?.links?.find((l) => l.url === "/events/san-juan-bowl/brand-kit#bowl-designer-live-files")).toBeDefined();
     expect(entry?.liveFile.url).toBe("https://www.canva.com/d/BmC1NGhwDv8E5EO");
   });
-  it("requires sign-in for the internal register without closing the public Bowl guide", () => {
-    expect(requiresSignInPath("/events/san-juan-bowl/production")).toBe(true);
-    expect(isPublicNoLoginPath("/events/san-juan-bowl/production/")).toBe(false);
-    expect(isPublicNoLoginPath("/events/san-juan-bowl/production/anything")).toBe(false);
+  it("opens the register and the Bowl guide without sign-in", () => {
+    expect(requiresSignInPath("/events/san-juan-bowl/production")).toBe(false);
+    expect(isPublicNoLoginPath("/events/san-juan-bowl/production/")).toBe(true);
+    expect(isPublicNoLoginPath("/events/san-juan-bowl/production/anything")).toBe(true);
     expect(isPublicNoLoginPath("/events/san-juan-bowl/brand-kit/guide")).toBe(true);
   });
   it("retains three expression tiers, the core reproduction minimums and the master palette", () => {

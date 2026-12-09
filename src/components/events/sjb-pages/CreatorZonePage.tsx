@@ -1,5 +1,4 @@
 import { useSjbIsAdmin } from "@/components/events/SjbPrivateAssets";
-import { useSessionUser } from "@/hooks/use-session-user";
 import { SJB_WORKSTREAMS } from "@/lib/sjb-workstreams";
 import { SJB_PRODUCTION_VISUALS } from "@/lib/sjb-production-visuals";
 import { SJB_CREATOR_ZONE_DEMOS } from "@/lib/sjb-creator-zone-demos";
@@ -11,8 +10,6 @@ import { SjbAreaWorkstream } from "./SjbAreaWorkstream";
 
 export function CreatorZonePage() {
   const isAdmin = useSjbIsAdmin();
-  const userId = useSessionUser();
-  if (!userId) return null;
   const work = SJB_WORKSTREAMS.find(entry => entry.id === "creator-zone");
   if (!work) return null;
   const visuals = SJB_PRODUCTION_VISUALS.find(entry => entry.workstreamId === "creator-zone");

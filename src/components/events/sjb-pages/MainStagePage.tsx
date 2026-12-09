@@ -1,14 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/design-system/element";
-import { useSessionUser } from "@/hooks/use-session-user";
 import { SJB_MAIN_STAGE_SECTIONS, mainStageOpenItems, mainStagePreview, mainStageWorkstreams } from "@/lib/sjb-main-stage-area";
 import { SjbAreaPage, SjbAreaChecklist } from "./SjbAreaPage";
 import { SjbAreaWorkstream } from "./SjbAreaWorkstream";
 import { BarTakeoverVideos, ScreenLoopAnimations } from "./ScreenLoopAnimations";
 
 export function MainStagePage() {
-  const userId = useSessionUser();
-  if (!userId) return null;
   const works = mainStageWorkstreams();
   const master = works.find(work => work.id === "main-stage");
   const pennants = works.find(work => work.id === "pennant-banners");

@@ -1,14 +1,9 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
-import { confirmSignedOut } from "@/lib/sign-out";
+import { createFileRoute } from "@tanstack/react-router";
 import { TailgatePage } from "@/components/events/sjb-pages/TailgatePage";
-import { SJB_TAILGATE_PATH } from "@/lib/sjb-tailgate-area";
 
 export const Route = createFileRoute("/events/san-juan-bowl_/tailgate")({
   ssr: false,
   validateSearch: (search: Record<string, unknown>): { stageLook?: "b" | "c" } => search["stageLook"] === "b" || search["stageLook"] === "c" ? { stageLook: search["stageLook"] } : {},
-  beforeLoad: async ({ location }) => {
-    if (await confirmSignedOut()) throw redirect({ to: "/auth", search: { next: `${SJB_TAILGATE_PATH}${location.searchStr}${location.hash ? `#${location.hash}` : ""}` } });
-  },
   head: () => ({ meta: [
     { title: "San Juan Bowl Tailgate area · TransPerfect Element" },
     { name: "description", content: "Internal Tailgate area: stage looks, entrance artwork, barriers, photo wall, artist materials, live sources and open production items." },

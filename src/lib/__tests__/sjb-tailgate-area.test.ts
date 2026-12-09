@@ -8,33 +8,33 @@ import { SJB_RECENT_UPDATES } from "../sjb-recent-updates";
 import { SJB_EVENT } from "../san-juan-bowl";
 
 describe("One internal Tailgate area", () => {
-  it("has a dedicated non-SSR gated content route and no public share counterpart", () => {
+  it("has a dedicated non-SSR open content route and no public share counterpart", () => {
     const file = "src/routes/events.san-juan-bowl_.tailgate.tsx";
     expect(existsSync(file)).toBe(true);
     const source = readFileSync(file, "utf8");
     expect(source).toContain('createFileRoute("/events/san-juan-bowl_/tailgate")');
     expect(source).toContain("ssr: false");
-    expect(source).toContain('if (await confirmSignedOut()) throw redirect({ to: "/auth"');
+    expect(source).not.toContain("beforeLoad");
     expect(existsSync("src/routes/share.san-juan-bowl.tailgate.tsx")).toBe(false);
   });
-  it("requires sign-in even under the otherwise public Bowl prefix", () => {
-    expect(requiresSignInPath(SJB_TAILGATE_PATH)).toBe(true);
-    expect(isPublicNoLoginPath(`${SJB_TAILGATE_PATH}/`)).toBe(false);
-    expect(isPublicNoLoginPath(`${SJB_TAILGATE_PATH}/child`)).toBe(false);
+  it("opens under the public Bowl prefix", () => {
+    expect(requiresSignInPath(SJB_TAILGATE_PATH)).toBe(false);
+    expect(isPublicNoLoginPath(`${SJB_TAILGATE_PATH}/`)).toBe(true);
+    expect(isPublicNoLoginPath(`${SJB_TAILGATE_PATH}/child`)).toBe(true);
     expect(isPublicNoLoginPath("/share/san-juan-bowl/stadium")).toBe(true);
     expect(loginUrl({ next: `${SJB_TAILGATE_PATH}#stage` })).toBe("/auth?next=%2Fevents%2Fsan-juan-bowl%2Ftailgate%23stage");
   });
-  it("places seven signed-in tools immediately after Brand & logos with real section anchors", () => {
+  it("places seven visitor-accessible tools immediately after Brand & logos with real section anchors", () => {
     expect(SJB_EVENT_AREAS.slice(0, 2).map(area => area.id)).toEqual(["brand", "tailgate"]);
     const area = SJB_EVENT_AREAS.find(item => item.id === "tailgate");
     expect(area?.tools.map(tool => [tool.label, tool.link.hash])).toEqual(SJB_TAILGATE_AREA_TOOLS);
     expect(area?.tools).toHaveLength(7);
     for (const tool of area?.tools ?? []) {
-      expect(tool.signedInOnly).toBe(true);
+      expect(tool.signedInOnly).not.toBe(true);
       expect(tool.link.to).toBe(SJB_TAILGATE_PATH);
       expect(SJB_TAILGATE_SECTIONS.some(section => section.id === tool.link.hash)).toBe(true);
     }
-    expect(sjbEventAreas(false).some(item => item.id === "tailgate")).toBe(false);
+    expect(sjbEventAreas(false).some(item => item.id === "tailgate")).toBe(true);
     expect(sjbEventAreas(true).some(item => item.id === "tailgate")).toBe(true);
   });
   it("orders all nine sections without moving artist material into Event materials", () => {
