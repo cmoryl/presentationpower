@@ -13,6 +13,7 @@ import { SjbAreaPage, SjbAreaChecklist } from "./SjbAreaPage";
 import { TailgateStageLooks } from "./TailgateStageLooks";
 import { ProductionVisuals } from "./ProductionVisuals";
 import { ElGranComboMaterials } from "./ElGranComboMaterials";
+import { SJB_VIP_HEADER, SJB_ENTRANCE_REFERENCES, SJB_BARRIER_BANNER } from '@/lib/sjb-entrances';
 
 type Section = (typeof SJB_TAILGATE_SECTIONS)[number];
 export interface TailgatePageProps { className?: string }
@@ -34,9 +35,16 @@ function TailgateSectionContent({ section }: { section: Section }) {
   if ("pieceId" in section) {
     const piece = tailgateAreaPiece(section.pieceId);
     if (!piece) return null;
-    return <ProductionVisuals visuals={[{ label: piece.label, image: piece.image, source: `${piece.wIn} × ${piece.hIn} in · Existing artwork unchanged; vendor finishing and print approval remain unconfirmed.`, files: [{ label: "PDF", url: piece.pdf, download: `${piece.id}.pdf` }, { label: "SVG", url: piece.svg, download: `${piece.id}.svg` }] }]} layout="wide" />;
+    return <>
+      {section.id === 'barriers' && <p className="text-sm font-semibold">Banner production on hold · {SJB_BARRIER_BANNER.status}. Existing {piece.wIn} × {piece.hIn} in artwork below is a reference, not confirmed banner sizing.</p>}
+      <ProductionVisuals visuals={[{ label: piece.label, image: piece.image, source: `${piece.wIn} × ${piece.hIn} in · Existing artwork unchanged; vendor finishing and print approval remain unconfirmed.`, files: [{ label: "PDF", url: piece.pdf, download: `${piece.id}.pdf` }, { label: "Live editable SVG", url: piece.svg, download: `${piece.id}.svg` }] }]} layout="wide" />
+      {section.id === 'entrance-portal' && <ProductionVisuals visuals={SJB_ENTRANCE_REFERENCES.filter(ref => ref.id === 'stadium-location').map(ref => ({ label: ref.label, image: ref.image, source: ref.note, download: 'sjb-stadium-entrance-location-reference.png' }))} layout="wide" />}
+    </>;
   }
-  if (section.id === "vip-entrance") return <p className="text-sm text-muted-foreground">{SJB_TAILGATE_DIMENSION_SPECS[0]}</p>;
+  if (section.id === "vip-entrance") return <>
+    <ProductionVisuals notForRelease="In progress · Not for release" layout="wide" visuals={[{ label: SJB_VIP_HEADER.label, image: SJB_VIP_HEADER.image, source: `${SJB_VIP_HEADER.wIn} × ${SJB_VIP_HEADER.hIn} in. ${SJB_VIP_HEADER.note}`, files: [{ label: 'Live editable SVG', url: SJB_VIP_HEADER.svg, download: 'sjb-vip-header-navy-en-es-192x36in-review.svg' }, { label: 'Review PDF', url: SJB_VIP_HEADER.pdf, download: 'sjb-vip-header-navy-en-es-192x36in-review.pdf' }] }]} />
+    <ProductionVisuals layout="wide" visuals={SJB_ENTRANCE_REFERENCES.filter(ref => ref.id === 'vip-dimensions').map(ref => ({ label: ref.label, image: ref.image, source: ref.note, download: 'sjb-vip-dimensions-supplied-reference.png' }))} />
+  </>;
   if (section.id === "el-gran-combo") return userId ? <ElGranComboMaterials id="tailgate-artist-originals" /> : <p className="text-sm text-muted-foreground">El Gran Combo pre-game performance · Artist originals and approval contacts remain restricted to authorised staff.</p>;
   if (section.id === "signs") return <>
     <ProductionVisuals layout="wide" visuals={[

@@ -1,5 +1,6 @@
 import { SJB_COLORS, SJB_EVENT } from "./san-juan-bowl";
 import { SJB_APP_BACKGROUNDS } from './sjb-app-backgrounds';
+import { SJB_VIP_HEADER, SJB_ENTRANCE_REFERENCES, SJB_BARRIER_BANNER } from './sjb-entrances';
 import { SJB_RECENT_CANVA_ADMIN_BACKDROPS } from "./sjb-recent-canva";
 import { SJB_LANYARD_FILES } from "./sjb-lanyards";
 import { SJB_EL_GRAN_COMBO_CANVA } from "./sjb-el-gran-combo";
@@ -53,6 +54,15 @@ export interface SjbWorkstream {
 const masterColours = ["navy", "gold", "sky"].map((id) => SJB_COLORS.find((colour) => colour.id === id)?.hex).join(" / ");
 
 export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
+  {
+    id: 'tailgate-vip-entrance', name: 'VIP entrance · Header and barrier proposal', tier: 2, status: 'in progress', updated: '2026-12-09',
+    liveFile: { label: 'Separate VIP header review · Live editable SVG', url: SJB_VIP_HEADER.svg },
+    previews: [{ label: SJB_VIP_HEADER.label, url: SJB_VIP_HEADER.image }, ...SJB_ENTRANCE_REFERENCES.map(ref => ({ label: ref.label, url: ref.image }))],
+    links: [{ label: 'VIP header · Full-size review PDF', url: SJB_VIP_HEADER.pdf }, ...SJB_ENTRANCE_REFERENCES.map(ref => ({ label: ref.label, url: ref.url }))],
+    specs: [`VIP header: ${SJB_VIP_HEADER.wIn} × ${SJB_VIP_HEADER.hIn} in; structure height ${SJB_TAILGATE_DIMENSIONS.vip.structureHeightIn} in.`, `Barrier width reference: ${SJB_BARRIER_BANNER.widthIn} in. ${SJB_BARRIER_BANNER.status}; no finished banner height assigned.`, SJB_ENTRANCE_REFERENCES[1].note],
+    direction: ['December 9: supplied VIP/barrier drawing and stadium entrance location attached unchanged. New flat VIP header review follows current Tailgate signage; withdrawn full arches and arrows remain archived. Existing stadium header and barrier artwork remain unchanged. Live editable SVG supplied; no new Canva template is claimed.'],
+    open: ['Printer to confirm barrier finished width/height before banner adaptation.', 'Confirm header copy, quantities, substrate, bleed, safe areas, pockets, grommets and wind-load/installation requirements; TransPerfect review and vendor print release pending.'],
+  },
   {
     id: 'app-backgrounds', name: 'App · Cover photo & splash screen', tier: 1, status: 'live', updated: '2026-12-09',
     liveFile: { label: 'Two separate saved Canva files · Approved by TransPerfect December 9' },

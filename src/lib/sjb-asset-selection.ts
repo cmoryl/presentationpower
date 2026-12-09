@@ -1,4 +1,5 @@
 import { SJB_TEAM_HELMETS, SJB_TEAM_HELMET_NOTE } from "@/lib/sjb-team-helmets";
+import { SJB_VIP_HEADER } from './sjb-entrances';
 import { SJB_FRESNO_ACTION_PHOTOS, SJB_FRESNO_ACTION_PERMISSION } from './sjb-fresno-action';
 import { SJB_TEAM_ANNOUNCE_POSTS, SJB_TEAM_ANNOUNCE_LIVE } from './sjb-social-reveal';
 import { SJB_ILLUSTRATOR_PIECES } from './sjb-master-assets';
@@ -158,6 +159,7 @@ const TEAM_LOGO_SOURCE_ASSETS: readonly SjbSelectableAsset[] = SJB_TEAM_LOGO_DOW
 
 /** Everything except availability-dependent Set 5 artwork. */
 export const SJB_SELECTABLE_CORE_ASSETS: readonly SjbSelectableAsset[] = [
+  ...(['svg', 'pdf'] as const).map(format => ({ id: `vip-header-review-${format}`, label: `${SJB_VIP_HEADER.label} · ${format.toUpperCase()}`, file: `sjb-vip-header-navy-en-es-192x36in-review.${format}`, url: SJB_VIP_HEADER[format], preview: SJB_VIP_HEADER.image, group: 'VIP-header-review', source: 'In progress · Not for release · Separate Tier 2 review', note: SJB_VIP_HEADER.note })),
   ...SJB_TAILGATE_STAGE_PIECES.flatMap(piece => (['pdf'] as const).map(format => ({ id: `${piece.id}-${format}`, label: `${piece.label} · ${format.toUpperCase()}`, file: `${piece.id}.${format}`, url: piece[format], preview: piece.image, group: 'Tailgate-stage-live', source: "TransPerfect's tailgate-start.ai · native off-artboard artwork · December 9", note: `${piece.wIn} × ${piece.hIn} in. ${piece.note.replaceAll('SJB', 'San Juan Bowl')}. 1:1 CMYK vector PDF; Rev 2 large-page UserUnit and preview seam fixes. Awaiting TransPerfect's review; no bleed or safe zone yet.` }))),
   { id: 'tailgate-stage-combined-pdf', label: 'Tailgate stage · All eight native pieces', file: 'SJB-Tailgate-Stage-Live-Layouts.pdf', url: SJB_TAILGATE_STAGE_PACKAGE.combinedPdf, preview: SJB_TAILGATE_STAGE_PACKAGE.elevation, group: 'Tailgate-stage-live', source: "TransPerfect's tailgate-start.ai · combined eight-page CMYK vector PDF", note: 'One page per current native stage piece at its supplied size. Awaiting TransPerfect’s review; vendor print specifications remain open.' },
   { id: 'tailgate-stage-complete-zip', label: 'Tailgate stage · Complete supplied package', file: 'SJB-Tailgate-Stage-Live-Layouts.zip', url: SJB_TAILGATE_STAGE_PACKAGE.zip, preview: SJB_TAILGATE_STAGE_PACKAGE.elevation, group: 'Tailgate-stage-live', source: 'Complete supplied package · PDF, PNG, scripts and unchanged designer source', note: 'Original supplied ZIP, including TransPerfect’s live Illustrator file (tailgate-start.ai), combined PDF and manifest.' },

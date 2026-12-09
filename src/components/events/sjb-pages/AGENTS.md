@@ -1,5 +1,7 @@
 # San Juan Bowl guide pages
 
+- Entrance reviews use sjb-entrances alongside the existing dimension authority; supplied location references stay separate from artwork and barrier trim stays unassigned until printer confirmation — why: structural diagrams cannot establish banner finishing or revive retired arches.
+
 - Master asset selection uses only the curated `sjb-asset-selection` catalogue; selected ZIPs retain group folders/provenance, invalidate prepared files on selection changes and fail without partial delivery — why: multi-downloads must not overwrite names, deliver stale choices or bypass public-source restrictions.
 
 - Master assets share one page body and `sjb-master-assets` snapshot registry for exact Illustrator extracts, curated ZIPs and existing logo/social projections; native originals remain distinct from converted artboards — why: one link must preserve provenance and restricted-source exclusions.

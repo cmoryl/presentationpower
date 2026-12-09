@@ -1,3 +1,9 @@
+## VIP entrance and barrier handoff (December 9)
+- [x] Added supplied VIP and stadium entrance dimension/location references unchanged.
+- [x] Added separate 192 × 36 in VIP header review with live editable SVG and full-size RGB PDF; retired arches/arrows remain archived. No new Canva file claimed.
+- [x] Current stadium/barrier files unchanged; Master Assets and designer source listings updated. 27 focused tests pass; desktop/phone preview, enlargement and exact-size PDF download verified, no page errors. Hosted files and metadata checks pass.
+- [ ] Barrier finished banner height and vendor finishing/print release await confirmation.
+
 ## Tailgate continuous lower front (December 9)
 - [x] Build single-strip A/B review compositions and retain C continuous vector artwork; preserve issued originals.
 - [x] Update stage diagrams, front examples and complete review packages from one shared registry.

@@ -1,5 +1,6 @@
 /** Designer handoff is a projection of existing sources, never a second artwork authority. */
 import { SJB_WORKSTREAMS } from './sjb-workstreams';
+import { SJB_VIP_HEADER, SJB_ENTRANCE_REFERENCES } from './sjb-entrances';
 import { SJB_VARSITY_TEMPLATES, SJB_VARSITY_ALL_PSD_URL, SJB_VARSITY_CANVA_MASTER, SJB_VARSITY_MASTER_LAYERS } from './sjb-social-varsity';
 import { SJB_RECENT_CANVA } from './sjb-recent-canva';
 import { SJB_FEATHER_FLAGS, SJB_FEATHER_FLAG_ILLUSTRATOR } from './sjb-feather-flags';
@@ -43,6 +44,8 @@ const teamDesignerFile = (team: 'home' | 'away'): SjbDesignerFile => {
   };
 };
 const SJB_DESIGNER_FILE_SOURCES: readonly SjbDesignerFile[] = [
+  { id: 'vip-header-review', title: SJB_VIP_HEADER.label, area: 'Signage', state: 'In progress · Not for release', image: SJB_VIP_HEADER.image, updated: '2026-12-09', note: SJB_VIP_HEADER.note, files: [{ label: 'Live editable SVG', url: SJB_VIP_HEADER.svg, kind: 'source' }, { label: 'Full-size review PDF', url: SJB_VIP_HEADER.pdf, kind: 'print' }] },
+  { id: 'entrance-location-references', title: 'Entrances · Supplied dimensions and location', area: 'Signage', state: 'Supplied measurement references', image: SJB_ENTRANCE_REFERENCES[0].image, note: SJB_ENTRANCE_REFERENCES.map(ref => ref.note).join(' '), files: SJB_ENTRANCE_REFERENCES.map(ref => ({ label: ref.label, url: ref.url, kind: 'source' })) },
   { id: 'tailgate-current-banner', title: SJB_TAILGATE_LIVE_FILE.title, area: 'Signage', state: 'Current supplied original', image: SJB_TAILGATE_LIVE_FILE.png, note: `${SJB_TAILGATE_LIVE_FILE.wIn} × ${SJB_TAILGATE_LIVE_FILE.hIn} in. Existing designer artwork unchanged; vendor print release remains separate.`, files: [{ label: 'Supplied Illustrator original', url: SJB_TAILGATE_LIVE_FILE.ai, kind: 'source' }] },
   { id: 'tailgate-white-banner-review', title: SJB_TAILGATE_WHITE_BANNER.title, area: 'Signage', state: 'Test review · approval pending', image: SJB_TAILGATE_WHITE_BANNER.png, note: 'Existing separate white review; never replaces the supplied current dark source or implies print approval.', files: [{ label: 'Existing white review · PDF', url: SJB_TAILGATE_WHITE_BANNER.pdf, kind: 'print' }, { label: 'Existing white review · SVG', url: SJB_TAILGATE_WHITE_BANNER.svg, kind: 'source' }] },
   { id: 'tailgate-b-correction-review', title: SJB_TAILGATE_B_CORRECTION.revision, area: 'Signage', state: SJB_TAILGATE_B_CORRECTION.status, updated: SJB_TAILGATE_B_CORRECTION.updated, image: SJB_TAILGATE_B_CORRECTION.diagram, note: 'Partial correction only: front pebbled field rebuilt; failed football withheld and unchanged A pennants used temporarily. Reference-match football and palms remain unfinished. Not a press master.', files: [{ label: 'Partial corrected review · ZIP', url: SJB_TAILGATE_B_CORRECTION.zip, kind: 'source' }, { label: 'Partial corrected review · PDF', url: SJB_TAILGATE_B_CORRECTION.combined, kind: 'print' }, ...SJB_TAILGATE_B_CORRECTION_PIECES.map(piece => ({ label: `${piece.title} · Detailed PNG`, url: piece.detail, kind: 'source' as const }))] },

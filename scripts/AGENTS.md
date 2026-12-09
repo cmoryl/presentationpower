@@ -1,5 +1,7 @@
 # Supplied-file splitter scripts
 
+- VIP flat-header reviews use sjb-entrance-header.py with exported dimensions and the existing Tailgate SVG shield/ground; outlined bilingual lettering is separate — why: a new header must not redraw badges or restore retired arch geometry.
+
 - Look B template reviews preserve the supplied manifest and elevation placements; rendering rules live in `sjb-tailgate-stage/look-b-reference/AGENTS.md` — why: previews must preserve large-page units and die-cut geometry.
 
 - Tailgate dimension-led reviews use `sjb-tailgate-reviews.py` with config exported from the Bowl colour/dimension authorities and the unchanged dark SVG badge; schematic elevation gaps and provisional wall/pennant shapes stay explicit — why: review styling must not invent vendor geometry or replace live masters.

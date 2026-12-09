@@ -7,7 +7,7 @@ export const SJB_TAILGATE_SECTIONS = [
   { id: "entrance-portal", title: "Stadium entrance portal", icon: "stadium", status: "Current", sentence: "The supplied header artwork sits within the separately measured entrance structure.", pieceId: "tailgate-live-stadium-header" },
   { id: "barriers", title: "Lightweight barriers", icon: "billboards", status: "Current", sentence: "The existing barrier artwork remains unchanged at its supplied dimensions.", pieceId: "tailgate-live-barrier" },
   { id: "photo-wall", title: "Entry photo wall", icon: "billboards", status: "Waiting", sentence: "The existing structural-area study does not establish a confirmed printable face.", pieceId: "tailgate-live-photo-wall" },
-  { id: "vip-entrance", title: "VIP entrance", icon: "stadium", status: "Retired", sentence: "Dimensions remain available; the withdrawn VIP artwork stays retired." },
+  { id: "vip-entrance", title: "VIP entrance", icon: "stadium", status: "In progress", sentence: "New flat header review and supplied dimensions; retired arches and arrows remain archived." },
   { id: "signs", title: "Tailgate signs", icon: "billboards", status: "Current", sentence: "The supplied banner, separate white review and existing wayfinding and table-wrap files retain their own approval limits." },
   { id: "el-gran-combo", title: "El Gran Combo performance", icon: "social", status: "Waiting", sentence: "Official artist originals, usage rules, approval contacts and existing Canva designs stay together." },
   { id: "live-files", title: "Live files and dimensions", icon: "production", status: "Current", sentence: "Unchanged designer sources and supplied measurements remain separate from print approval." },

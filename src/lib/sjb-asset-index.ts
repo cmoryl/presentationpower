@@ -1,4 +1,5 @@
 import bundled from './sjb-bundled-asset-inventory.json';
+import { SJB_VIP_HEADER, SJB_ENTRANCE_REFERENCES } from './sjb-entrances';
 import { sjbMasterAssets, type SjbSelectableAsset } from './sjb-asset-selection';
 import { SJB_WORKSTREAMS } from './sjb-workstreams';
 import { SJB_DESIGNER_FILES, SJB_PUBLIC_DESIGNER_FILES } from './sjb-designer-files';
@@ -118,6 +119,8 @@ project(SJB_TAILGATE_B_CORRECTION_PIECES, { area: 'Tailgate', status: 'Test', up
 project(SJB_TAILGATE_B_TEMPLATE, { area: 'Tailgate', status: 'Test', updated: SJB_TAILGATE_B_TEMPLATE.updated });
 project(SJB_TAILGATE_B_TEMPLATE_PIECES, { area: 'Tailgate', status: 'Test', updated: SJB_TAILGATE_B_TEMPLATE.updated });
 project(SJB_TAILGATE_LIVE_LAYOUTS, { area: 'Tailgate', status: 'Current' });
+project(SJB_VIP_HEADER, { area: 'Tailgate', status: 'In progress' });
+project(SJB_ENTRANCE_REFERENCES, { area: 'Tailgate', status: 'Reference', kind: 'dimension drawing' });
 project(SJB_TAILGATE_SUPERSEDED_LAYOUTS, { area: 'Tailgate', status: 'Superseded' });
 project(SJB_TAILGATE_REVIEWS, { area: 'Tailgate', status: 'Test' });
 project(SJB_SCREEN_LOOPS, { area: 'Billboards', status: 'Current' });
