@@ -4,7 +4,7 @@
 - [x] 3. Canonicalise 419 verified redundant URLs without deleting hosted originals; count repointed references.
 - [x] 4. Evidence-only statuses and grouped Unlabeled review list; suggestions never applied.
 - [x] 5. Classify 1,577 orphan candidates; private Unfiled filter only, delete nothing.
-- [ ] 6. Counts-only private bucket inventory; no access changes.
+- [x] 6. Counts-only private bucket inventory; no access changes.
 - [ ] Rerun audit, focused tests and desktop/phone checks; report comparable before/after counts and review sizes.
 
 ## Tailgate stage Illustrator template handoff (December 9)

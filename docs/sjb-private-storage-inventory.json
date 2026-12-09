@@ -1,0 +1,128 @@
+[
+  {
+    "bucket": "booth-masters",
+    "indexed_items": 0,
+    "not_indexed": 31,
+    "total_private_items": 31
+  },
+  {
+    "bucket": "booth-proofs",
+    "indexed_items": 0,
+    "not_indexed": 28,
+    "total_private_items": 28
+  },
+  {
+    "bucket": "brand-assets",
+    "indexed_items": 0,
+    "not_indexed": 0,
+    "total_private_items": 0
+  },
+  {
+    "bucket": "canva-sync",
+    "indexed_items": 0,
+    "not_indexed": 321,
+    "total_private_items": 321
+  },
+  {
+    "bucket": "client-logos",
+    "indexed_items": 0,
+    "not_indexed": 1215,
+    "total_private_items": 1215
+  },
+  {
+    "bucket": "deck-exports",
+    "indexed_items": 0,
+    "not_indexed": 5,
+    "total_private_items": 5
+  },
+  {
+    "bucket": "division-imagery",
+    "indexed_items": 0,
+    "not_indexed": 957,
+    "total_private_items": 957
+  },
+  {
+    "bucket": "division-pptx",
+    "indexed_items": 0,
+    "not_indexed": 15,
+    "total_private_items": 15
+  },
+  {
+    "bucket": "event-photos",
+    "indexed_items": 0,
+    "not_indexed": 2546,
+    "total_private_items": 2546
+  },
+  {
+    "bucket": "london-live-files",
+    "indexed_items": 0,
+    "not_indexed": 262,
+    "total_private_items": 262
+  },
+  {
+    "bucket": "partner-submissions",
+    "indexed_items": 0,
+    "not_indexed": 1,
+    "total_private_items": 1
+  },
+  {
+    "bucket": "sjb-comps",
+    "indexed_items": 337,
+    "not_indexed": 2,
+    "total_private_items": 339
+  },
+  {
+    "bucket": "sjb-credentials",
+    "indexed_items": 0,
+    "not_indexed": 16,
+    "total_private_items": 16
+  },
+  {
+    "bucket": "skin-backdrops",
+    "indexed_items": 0,
+    "not_indexed": 35,
+    "total_private_items": 35
+  },
+  {
+    "bucket": "slide-files",
+    "indexed_items": 0,
+    "not_indexed": 12,
+    "total_private_items": 12
+  },
+  {
+    "bucket": "slide-media",
+    "indexed_items": 0,
+    "not_indexed": 20,
+    "total_private_items": 20
+  },
+  {
+    "bucket": "slide-videos",
+    "indexed_items": 0,
+    "not_indexed": 1,
+    "total_private_items": 1
+  },
+  {
+    "bucket": "template-intake",
+    "indexed_items": 0,
+    "not_indexed": 12,
+    "total_private_items": 12
+  },
+  {
+    "bucket": "venue-artwork",
+    "indexed_items": 0,
+    "not_indexed": 1,
+    "total_private_items": 1
+  },
+  {
+    "bucket": "venue-photos",
+    "indexed_items": 0,
+    "not_indexed": 0,
+    "total_private_items": 0
+  },
+  {
+    "bucket": "venue-sign-photos",
+    "indexed_items": 0,
+    "not_indexed": 1,
+    "total_private_items": 1
+  }
+]
