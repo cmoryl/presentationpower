@@ -10,3 +10,5 @@
 - Continuous-front reviews use seamless_front.py with proportional source vectors and texture, and a single 384 × 60 inch canvas; existing releases remain archives — why: new one-piece geometry must not retain false panel divisions or overwrite issued artwork.
 
 - Clean stage example mappings omit all sizing annotations and extend pennants to the common bottom via plain-band insertion; issued piece PDFs remain unchanged — why: example geometry must meet the reviewed clearance without stretching identity artwork or becoming a vendor master.
+
+- Tailgate example team placement reads sjb-tailgate-pennant-teams.json and uses unchanged primary logo pixels, South Alabama left and Fresno State right; this area-specific mapping does not alter matchup ordering elsewhere or issued PDFs — why: stage placement follows the explicit review direction while preserving team identity and master provenance.

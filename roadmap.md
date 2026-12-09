@@ -564,3 +564,6 @@
 
 ## Clean stage examples (December 9)
 - [x] Extend mapped pennants to the allowed bottom and remove sizing lines, arrows and labels from all three example looks; preserve issued print files.
+
+## Tailgate pennant team logos (December 9)
+- [x] Add supplied South Alabama primary mark to the left pennant and Fresno State primary Bulldog to the right across A/B/C clean examples and review image packages; keep original piece PDFs unchanged.
