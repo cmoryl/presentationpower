@@ -52,7 +52,7 @@ describe("Bowl design-session governance", () => {
       "2026-12-07", "2026-12-08", "2026-12-08", "2026-12-08", "2026-12-09", "2026-12-02", "2026-12-03", "2026-12-04",
       "2026-12-02", "2026-12-04", "2026-11", "2026-12-04", "2026-11", "2026-10-26", "2026-12-05", "2026-12-08",
     ]);
-    expect(SJB_WORKSTREAMS.find((w) => w.id === "credentials")?.liveFile.url).toBe("https://canva.link/tr0kxesukzrcnoa");
+    expect(SJB_WORKSTREAMS.find((w) => w.id === "credentials")?.liveFile.url).toBeUndefined();
     expect(SJB_WORKSTREAMS.find((w) => w.id === "feather-flags")?.liveFile.url).toMatch(/^\/__l5e\/assets-v1\//);
   });
   it("gives every Varsity Print template a layered PSD source on disk", () => {
