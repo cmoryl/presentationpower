@@ -1,3 +1,9 @@
+## Tailgate designed B example (December 9)
+- [x] Add a separate palm/football B example using existing native B pieces and the continuous front; retain A/current, partial correction and every original.
+- [x] Match preview, piece links and package; update register and signed-in source/gallery listings without expanding public access.
+- [x] 22 focused tests pass; desktop/phone artwork loading, eight piece links, real ZIP download and retained A/partial-correction switching verified. All six hosted files and eight package PDFs match source bytes; automatic build OK.
+- [ ] Full photo-reference match remains unfinished: unsized rear/header pieces and native Illustrator saving are unavailable; team marks and extended pennants are example-only, not incorporated into unchanged source PDFs.
+
 ## Tailgate Illustrator source access (December 9)
 - [x] Consolidate two native originals, five editable SVGs, six supplied PDFs and four stage template sets under Tailgate Live files; add direct individual stage links without changing artwork or access.
 - [x] 18 source/stage/sharing tests pass; desktop/phone show all 13 source cards, direct eight-piece templates and successful native AI/PDF downloads, without overflow or page errors. Automatic build OK.

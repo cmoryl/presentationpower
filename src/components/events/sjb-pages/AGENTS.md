@@ -2,6 +2,7 @@
 
 - Stage Illustrator working downloads project sjb-stage-illustrator; PDF templates and unexecuted native-save helpers stay distinct from native .ai masters and vendor-approved bleed/die lines — why: editable paths do not certify Illustrator saving or print readiness.
 - TailgateSourceDownloads projects existing Tailgate sources and stage sets into the Live files section; PDF-only originals never become labelled editable/native AI — why: one accessible handoff must preserve provenance and private artist exclusions.
+- Designed B examples project original B pieces plus the continuous front through sjb-tailgate-designed; example-only team logos and plain-band extensions stay distinct from unchanged piece PDFs — why: illustration changes cannot imply matching saved native masters or vendor sizing.
 
 - Entrance reviews use sjb-entrances alongside the existing dimension authority; supplied location references stay separate from artwork and barrier trim stays unassigned until printer confirmation — why: structural diagrams cannot establish banner finishing or revive retired arches.
 

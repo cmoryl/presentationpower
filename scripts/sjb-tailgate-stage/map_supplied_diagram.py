@@ -20,7 +20,7 @@ SLOTS = {
     'front': (517, 952, 1421, 1106),
 }
 
-def build(reference, sources, output, team_logos=None):
+def build(reference, sources, output, team_logos=None, band_fraction=0.45):
     output.mkdir(parents=True, exist_ok=True)
     original = Image.open(reference).convert('RGB')
     if original.size != (1920, 1183):
@@ -65,7 +65,7 @@ def build(reference, sources, output, team_logos=None):
                 target_h=(y2-y1)*scale
                 extra=target_h-art.height
                 if extra>0:
-                    split=int(art.height*0.45)
+                    split=int(art.height*band_fraction)
                     band=art.crop((0,split,art.width,split+1)).resize((art.width,extra))
                     extended=Image.new('RGBA',(art.width,target_h))
                     extended.paste(art.crop((0,0,art.width,split)),(0,0))

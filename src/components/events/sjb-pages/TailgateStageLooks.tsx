@@ -11,6 +11,7 @@ import { ProductionVisuals } from "./ProductionVisuals";
 import { TailgateBReferenceReview } from "./TailgateBReferenceReview";
 import { SjbStageIllustratorDownloads } from './SjbStageIllustratorDownloads';
 import { sjbStageIllustratorPiece } from '@/lib/sjb-stage-illustrator';
+import { TailgateDesignedExample } from './TailgateDesignedExample';
 
 export interface TailgateStageLooksProps { className?: string }
 
@@ -21,7 +22,7 @@ function pieceVisual(piece: TailgateStagePiece, setId: 'a' | 'b' | 'c'): SjbProd
 
 export function TailgateStageLooks({ className }: TailgateStageLooksProps) {
   const [active, setActive] = useState<"a" | "b" | "c">("a");
-  const [bView, setBView] = useState<"reference" | "original">("reference");
+  const [bView, setBView] = useState<"designed" | "reference" | "original">("designed");
   const location = useLocation();
   const id = useId();
   useEffect(() => { setActive(stageLookFromSearch(location.searchStr)); }, [location.searchStr]);
@@ -49,8 +50,8 @@ export function TailgateStageLooks({ className }: TailgateStageLooksProps) {
         <p className="mt-2 max-w-4xl text-sm text-muted-foreground">{look.note}</p>
         <p className="mt-3 border-l-4 border-primary pl-3 text-sm font-semibold">Lower front: one continuous 32 × 5 ft strip. A/B front adaptations are review-only; C’s continuous artwork is retained. Issued originals remain in the archive.</p>
         <SjbStageIllustratorDownloads setId={active === 'b' && bView === 'reference' ? 'b-review' : active} />
-        {active === "b" && <div className="my-5 flex flex-wrap gap-2" role="group" aria-label="Look B version"><Button variant={bView === "reference" ? "default" : "outline"} aria-pressed={bView === "reference"} onClick={() => setBView("reference")}>Reference-match review</Button><Button variant={bView === "original" ? "default" : "outline"} aria-pressed={bView === "original"} onClick={() => setBView("original")}>Original B files</Button></div>}
-        {active === "b" && bView === "reference" ? <TailgateBReferenceReview /> : <>
+        {active === "b" && <div className="my-5 flex flex-wrap gap-2" role="group" aria-label="Look B version"><Button variant={bView === "designed" ? "default" : "outline"} aria-pressed={bView === "designed"} onClick={() => setBView("designed")}>Designed palm / football</Button><Button variant={bView === "reference" ? "default" : "outline"} aria-pressed={bView === "reference"} onClick={() => setBView("reference")}>Partial correction review</Button><Button variant={bView === "original" ? "default" : "outline"} aria-pressed={bView === "original"} onClick={() => setBView("original")}>Original B files</Button></div>}
+        {active === "b" && bView === "designed" ? <TailgateDesignedExample /> : active === "b" && bView === "reference" ? <TailgateBReferenceReview /> : <>
         <ProductionVisuals key={`${active}-elevation`} visuals={[{ label: `${look.label} · Complete stage elevation`, image: diagram.image, source:  "Artwork mapped proportionally onto the supplied December 9 diagram. Grey structure, screen, badge and dimensions are retained; screenshot spacing is not to scale. Review proof, not a print master.", files: [{ label: "Mapped diagram PNG", url: diagram.detail, download: diagram.file }] }]} layout="wide" />
         <div className="mt-3 flex flex-wrap gap-2">
           <Button asChild size="sm"><a href={front.zip} download={`${front.filename}-package.zip`}><Download aria-hidden />Download updated review · ZIP</a></Button>

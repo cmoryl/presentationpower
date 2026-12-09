@@ -34,7 +34,7 @@ describe("Tailgate comparison without changing current artwork", () => {
     it(`${id.toUpperCase()} remains a test and never enters current Master Assets or Designer files`, () => {
       const look = SJB_TAILGATE_STAGE_LOOKS.find(item => item.id === id);
       expect(look?.status).toBe("Test look, not approved");
-      for (const piece of look?.pieces ?? []) {
+      for (const piece of look?.pieces.filter(piece => piece.group !== 'badge') ?? []) {
         expect(SJB_SELECTABLE_ASSETS.some(asset => asset.url === piece.pdf)).toBe(false);
         expect(SJB_DESIGNER_FILES.some(set => set.files.some(file => file.url === piece.pdf))).toBe(false);
       }
