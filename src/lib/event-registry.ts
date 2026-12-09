@@ -547,7 +547,6 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
     tools: [
       ...SJB_SOCIAL_AREA_SECTIONS.filter(section => section.id !== "archive").map(section => ({ label: section.title, detail: section.sentence, link: { to: "/events/san-juan-bowl/social" as const, hash: section.id } })),
       { label: "Email banners", detail: "Twelve banners in Canva, with English and Spanish artwork and PNG downloads.", link: { to: "/events/san-juan-bowl/email-banners" } },
-      { label: "Marketing images", detail: "Six licensed Shutterstock originals for designers, with JPG downloads.", link: { to: "/events/san-juan-bowl/production", hash: "bowl-marketing-images" } },
       { label: "Tagline treatments", detail: "Designer direction and pending artwork preview.", link: { to: "/events/san-juan-bowl/production", hash: "tagline" } },
     ],
   },

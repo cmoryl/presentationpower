@@ -21,8 +21,8 @@ describe("Bowl supplied marketing images", () => {
     expect(SJB_MARKETING_IMAGES.map((image) => image.licensing)).toEqual(Array(6).fill("user-confirmed"));
     expect(SJB_MARKETING_IMAGES.map((image) => image.tier)).toEqual(Array(6).fill(3));
   });
-  it("keeps designer image navigation signed-in only", () => {
-    expect(sjbEventAreas(true).flatMap((area) => area.tools).some((tool) => tool.link?.hash === "bowl-marketing-images")).toBe(true);
+  it("removes the retired Production image section from navigation for staff and visitors", () => {
+    expect(sjbEventAreas(true).flatMap((area) => area.tools).some((tool) => tool.link?.hash === "bowl-marketing-images")).toBe(false);
     expect(sjbEventAreas(false).flatMap((area) => area.tools).some((tool) => tool.link?.hash === "bowl-marketing-images")).toBe(false);
   });
 });
