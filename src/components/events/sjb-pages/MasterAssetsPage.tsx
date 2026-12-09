@@ -1,6 +1,6 @@
 import { useLocation } from '@tanstack/react-router';
 import { useSessionUser } from '@/hooks/use-session-user';
-import { SJB_ASSET_INDEX, SJB_ASSET_AREAS, SJB_ASSET_STATUSES, SJB_ASSET_KINDS, filterBowlAssets } from '@/lib/sjb-asset-index';
+import { SJB_ASSET_INDEX, SJB_ASSET_AREAS, SJB_ASSET_STATUSES, SJB_ASSET_KINDS, indexedMasterAssets, filterBowlAssets } from '@/lib/sjb-asset-index';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
@@ -19,6 +19,7 @@ import { useIsAdmin } from '@/hooks/use-is-admin';
 import { SjbNotForRelease } from './SjbNotForRelease';
 import { SJB_FRESNO_ACTION_ZIP, SJB_FRESNO_ACTION_PERMISSION } from '@/lib/sjb-fresno-action';
 import { AssetSelectionProvider, AssetSelect, AssetGroupSelect } from './AssetSelection';
+import { AreaAssetStrip } from './AreaAssetStrip';
 import { groupSjbArtwork, sjbMasterAssets, type SjbArtworkGroup } from '@/lib/sjb-asset-selection';
 
 const groups = [
@@ -59,19 +60,24 @@ export function MasterAssetsPage() {
   const [restoreError, setRestoreError] = useState('');
   const location = useLocation();
   const [area, setArea] = useState(() => new URLSearchParams(location.searchStr).get('area') ?? 'all');
+  useEffect(() => { setArea(new URLSearchParams(location.searchStr).get('area') ?? 'all'); }, [location.searchStr]);
   const [status, setStatus] = useState('all');
   const [kind, setKind] = useState('all');
   const [language, setLanguage] = useState('all');
   const [showArchive, setShowArchive] = useState(false);
+  const user = useSessionUser(); const share = useSjbShare();
+  const catalogue = useMemo(() => sjbMasterAssets(removedSet5, removedMaster), [removedSet5, removedMaster]);
+  const rows = indexedMasterAssets(catalogue, Boolean(user), share, isAdmin).filter(asset => !removedMaster.includes(asset.id));
   const indexed = new Map(SJB_ASSET_INDEX.map(asset => [asset.url, asset]));
-  const assets = useMemo(() => sjbMasterAssets(removedSet5, removedMaster), [removedSet5, removedMaster]);
+  const assets = rows.map(asset => asset.original);
   const removedAssets = useMemo(() => {
     const removed = new Set(removedMaster);
     return sjbMasterAssets(removedSet5).filter(asset => removed.has(asset.id));
   }, [removedSet5, removedMaster]);
   const filteredAssets = assets.filter(asset => { const row = indexed.get(asset.url); return !row || filterBowlAssets([row], { area, status, kind, language, showArchive }).length > 0; });
   const artwork = groupSjbArtwork(filteredAssets);
-  const availableGroups = useMemo(() => groups.filter(group => assets.some(asset => asset.group === group.id)), [assets]);
+  const extraGroups = [...new Set(assets.map(asset => asset.group))].filter(id => !groups.some(group => group.id === id)).map(id => ({ id, name: id.replace(/^Area-/, ''), note: 'Existing area registry · Original files and release restrictions unchanged.', zip: '' }));
+  const availableGroups = [...groups, ...extraGroups].filter(group => filteredAssets.some(asset => asset.group === group.id));
   const [group, setGroup] = useState('all');
   const [search, setSearch] = useState('');
   const [format, setFormat] = useState('all');
@@ -94,7 +100,7 @@ export function MasterAssetsPage() {
   const shown = visible.slice(0, limit);
   const usedCovers = new Set<string>();
   const collectionCards = availableGroups.map(item => {
-    const collection = assets.filter(asset => asset.group === item.id);
+    const collection = filteredAssets.filter(asset => asset.group === item.id);
     const preferred = collection.find(asset => /complete artboard|badge and scene|frame/i.test(asset.label)) ?? collection[0];
     const cover = collection.find(asset => !usedCovers.has(asset.preview)) ?? preferred;
     if (cover) usedCovers.add(cover.preview);
@@ -115,6 +121,7 @@ export function MasterAssetsPage() {
   return <SjbShell><main className="mx-auto max-w-7xl px-5 py-6 text-foreground sm:px-8">
     <SjbLink page="kit" className="inline-flex items-center gap-2 text-sm"><ArrowLeft className="size-4" />Brand kit</SjbLink>
     <header className="my-6 flex flex-wrap items-end justify-between gap-4"><div><h1 className="text-3xl font-bold sm:text-4xl">San Juan Bowl · Master assets</h1><p className="mt-2 text-sm text-muted-foreground">Matching pictures are grouped; every source, format and resolution stays available.</p></div><Button asChild><a href={SJB_MASTER_ASSET_ZIP} download="san-juan-bowl-master-assets.zip"><Download />Core asset ZIP</a></Button></header>
+    {SJB_ASSET_AREAS.some(value => value === area) && <AreaAssetStrip area={area as typeof SJB_ASSET_AREAS[number]} />}
     <div className="mb-5 flex flex-wrap gap-3" aria-label="Asset filters">{([['Area', area, setArea, SJB_ASSET_AREAS], ['Status', status, setStatus, SJB_ASSET_STATUSES], ['Kind', kind, setKind, SJB_ASSET_KINDS], ['Language', language, setLanguage, ['EN', 'ES', 'Bilingual', 'none']]] as const).map(([label, value, setter, choices]) => <label key={label} className="grid gap-1 text-sm">{label}<select value={value} onChange={event => setter(event.target.value)} className="max-w-full rounded-md border border-input bg-background p-2"><option value="all">All {label.toLowerCase()}</option>{choices.map(choice => <option key={choice}>{choice}</option>)}</select></label>)}<label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showArchive} onChange={event => setShowArchive(event.target.checked)} />Show tests, superseded and archive</label></div>
     <nav aria-label="Visual asset collections" className="mb-8 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
       {collectionCards.map(({ item, collection, cover, uniqueArtwork }) => <Button key={item.id} variant="outline" onClick={() => choose(item.id)} aria-pressed={group === item.id} className={`group block h-auto min-w-0 overflow-hidden rounded-md p-0 text-left whitespace-normal ${group === item.id ? 'ring-2 ring-primary' : ''}`}>

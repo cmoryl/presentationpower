@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocation } from "@tanstack/react-router";
 import { Badge, Button } from "@/design-system/element";
 import { SjbShell } from "@/components/events/SjbShare";
@@ -75,7 +75,7 @@ export function SjbAreaPage({ title, caption, hero, sections, className = "", as
     <h1 className="mb-4 text-2xl font-semibold">{title}</h1>
     {hero ? <PlanZoomFrame label={hero.label}><img src={hero.image} alt={hero.label} className="h-auto w-full" /></PlanZoomFrame> : <div className="flex min-h-40 items-center justify-center border border-dashed border-border bg-muted text-sm text-muted-foreground">Preview to follow</div>}
     <p className="mt-3 text-sm text-muted-foreground">{caption}</p>
-    {assetArea && <AreaAssetStrip area={assetArea} />}
+    {assetArea && <Suspense fallback={<p className="my-5 text-sm text-muted-foreground">Loading assets…</p>}><AreaAssetStrip area={assetArea} /></Suspense>}
     <nav ref={nav} aria-label={`${title.split(" · ")[0]} sections`} className="sticky top-[var(--sjb-area-nav-top,0px)] z-10 mt-6 border-y border-border bg-background shadow-sm">
       <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 px-3 py-3 md:hidden">
         <label htmlFor="bowl-area-section" className="text-sm font-semibold">Section</label>

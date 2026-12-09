@@ -54,3 +54,5 @@
 - App backgrounds share sjb-app-specs and sjb-app-backgrounds across app/share pages and Production; measured PNG delivery and Canva save state remain distinct, with original edit links signed-in only — why: exact-size handoffs must not imply an unsaved draft is a live template or bypass copy-only sharing.
 
 - Bowl archive cards project preserved campaign registries with staff-only archived pictures; public cards carry names/counts only — why: archive browsing must not restore retired public artwork.
+
+- Area strips and Master Assets share `indexedMasterAssets` plus persisted removals; public rows remain limited to the curated catalogue, credentials excluded — why: area counts, galleries and filters must agree without expanding access.

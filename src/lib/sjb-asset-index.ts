@@ -160,7 +160,7 @@ export function filterBowlAssets(assets: readonly SjbIndexedAsset[], filters: Sj
   return assets.filter(asset => (filters.showArchive || asset.status === 'Current' || asset.status === 'Unlabeled') && (!filters.area || filters.area === 'all' || asset.areas.includes(filters.area as SjbAssetArea)) && (!filters.status || filters.status === 'all' || asset.status === filters.status) && (!filters.kind || filters.kind === 'all' || asset.kind === filters.kind) && (!filters.language || filters.language === 'all' || asset.language === filters.language));
 }
 export function bowlAssetsForAccess(signedIn: boolean, share: boolean, admin = false) {
-  return SJB_ASSET_INDEX.filter(asset => asset.registered && (!/sjb-gift-certificate/i.test(`${asset.url} ${asset.file}`) || /VOID-Example\.jpg$/i.test(asset.file)) && (signedIn && !share ? !asset.adminOnly || admin : asset.public && !asset.adminOnly) && !/canva\.com|dropbox/i.test(asset.url));
+  return SJB_ASSET_INDEX.filter(asset => asset.registered && asset.area !== 'Credentials' && (!/sjb-gift-certificate/i.test(`${asset.url} ${asset.file}`) || /VOID-Example\.jpg$/i.test(asset.file)) && (signedIn && !share ? !asset.adminOnly || admin : asset.public && !asset.adminOnly) && !/canva\.com|dropbox/i.test(asset.url));
 }
 export function indexedMasterAssets(publicCatalogue: readonly SjbSelectableAsset[], signedIn: boolean, share: boolean, admin = false) {
   const existing = new Map(publicCatalogue.map(asset => [asset.url, asset]));

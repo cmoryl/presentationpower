@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SJB_ASSET_INDEX, filterBowlAssets, bowlAssetsForAccess, newBowlDownloadName } from '../sjb-asset-index';
+import { SJB_ASSET_INDEX, filterBowlAssets, bowlAssetsForAccess, indexedMasterAssets, newBowlDownloadName } from '../sjb-asset-index';
 import { SJB_EVENT_AREAS } from '../event-registry';
 import { SJB_RECENT_UPDATES } from '../sjb-recent-updates';
 import { SJB_SCREEN_LOOPS } from '../sjb-screen-loops';
@@ -7,6 +7,15 @@ import { sjbMasterAssets } from '../sjb-asset-selection';
 import { SJB_FOOTBALL_WAYFINDING, SJB_TAILGATE_LIVE_FILE, SJB_TAILGATE_WHITE_BANNER, SJB_REGISTRATION_TABLE_WRAPS } from '../sjb-event-signs';
 import { SJB_FEATHER_FLAGS } from '../sjb-feather-flags';
 describe('Bowl asset organisation', () => {
+  it('keeps public area galleries within the curated catalogue and applies removals', () => {
+    const catalogue = sjbMasterAssets(); const first = catalogue[0];
+    expect(first).toBeDefined(); if (!first) return;
+    const rows = indexedMasterAssets(catalogue.filter(asset => asset.id !== first.id), false, true);
+    expect(rows.some(asset => asset.id === first.id)).toBe(false);
+    expect(rows.every(asset => catalogue.some(original => original.url === asset.url))).toBe(true);
+    expect(rows.some(asset => asset.area === 'Credentials')).toBe(false);
+  });
+
   it('includes all three updated football signs and all three full flag PDFs in the public current gallery', () => {
     const catalogue = sjbMasterAssets();
     const visible = filterBowlAssets(bowlAssetsForAccess(false, true));
