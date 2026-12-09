@@ -583,4 +583,5 @@
 ## Public Canva template access (December 9)
 - [x] Confirm outside visitors must make their own copies, not edit live originals; preserve explicit withheld-file and coming-soon restrictions.
 - [x] Check Canva’s official sharing requirements: genuine Template links are created in Canva Share, not by rewriting edit URLs; recipients need Canva sign-in.
+- [x] Investigate alternatives without asking the user to collect links: browser access is blocked by Canva; connector brand-template publishing is organization-only and does not provide external copy links.
 - [ ] Add genuine copy-only Template links throughout eligible Bowl pages and public designer handoffs, and verify external access. Blocked: Canva Template links must be provided; available connector tools cannot create them or change sharing permissions.
