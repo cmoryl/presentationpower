@@ -652,3 +652,7 @@
 ## Jersey listings and performer cards (December 9)
 - [x] Remove jersey template presentation listings across Socials, Master Assets, designer handoffs, Recent updates and Production; retain source files and separate frame overlays.
 - [x] Verified existing artwork performer cards, release warnings, section links and listing removals on desktop and phone; original artist files and approval status unchanged.
+
+## Sonesta elevators released (December 9)
+- [x] Move the three Sonesta elevator panels into a Released area of the production register with no not-for-release or review marking, keeping the door-division guides as optional printer files.
+- [x] Sync the asset index, lifecycle registry and designer-handoff wording so elevator files read Current everywhere; register and area-gallery expectations updated, focused tests pass. Signed-in register view not re-checked: the app has no account for the owner's email and test-account creation returned an auth error.

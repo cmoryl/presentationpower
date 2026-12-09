@@ -15,6 +15,11 @@ describe("Bowl design-session governance", () => {
     expect(SJB_PRODUCTION_GROUPS.find((group) => group.id === "print-materials")?.workstreams).toContain("team-trifold");
     expect(SJB_PRODUCTION_GROUPS.find((group) => group.id === "production-access")?.workstreams).toEqual(["credentials", "lanyards"]);
   });
+  it("keeps the Sonesta elevators in a released area of the register", () => {
+    expect(SJB_WORKSTREAMS.find((work) => work.id === "hotel-elevators")?.status).toBe("released");
+    expect(SJB_PRODUCTION_GROUPS.find((group) => group.id === "production-released")?.workstreams).toEqual(["hotel-elevators"]);
+    expect(SJB_PRODUCTION_GROUPS.find((group) => group.id === "production-signage")?.workstreams).not.toContain("hotel-elevators");
+  });
   it("links each elevator's current guided SVG and PDF from the production register", () => {
     const links = SJB_WORKSTREAMS.find((w) => w.id === "hotel-elevators")?.links;
     expect(links).toHaveLength(7);
@@ -26,13 +31,28 @@ describe("Bowl design-session governance", () => {
   });
   it("keeps the registered workstreams and their tier/status assignments", () => {
     expect(SJB_WORKSTREAMS.map((w) => [w.id, w.tier, w.status])).toEqual([
-      ["tailgate-dimensions", 2, "built from designer's file · awaiting TransPerfect's review"],
-      ["hotel-elevators", 2, "in progress"],
+      ["asset-organisation", 1, "in progress"],
+      ["tailgate-illustrator-templates", 2, "in progress"],
+      ["tailgate-vip-entrance", 2, "in progress"],
+      ["app-backgrounds", 1, "live"],
+      ["tailgate-dimensions", 2, "built from designer's file \u00b7 awaiting TransPerfect's review"],
+      ["hotel-elevators", 2, "released"],
       ["logo-one-sheet", 1, "live"],
-      ["credentials", 2, "live"], ["matchup-tee", 3, "live"], ["team-trifold", 2, "in progress"], ["main-stage", 2, "in progress"],
-      ["pennant-banners", 2, "in progress"], ["creator-zone", 3, "concept"], ["screen-loops", 3, "live"],
-      ["tagline", 3, "in progress"], ["bus-wraps", 2, "in progress"], ["flag-football-jerseys", 2, "in progress"],
-      ["feather-flags", 2, "in progress"], ["lanyards", 2, "in progress"], ["bowl-icon", 1, "exploratory"], ["gift-certificate", 3, "live"], ["social-varsity-print", 3, "templates ready · layered"],
+      ["credentials", 2, "live"],
+      ["matchup-tee", 3, "live"],
+      ["team-trifold", 2, "in progress"],
+      ["main-stage", 2, "in progress"],
+      ["pennant-banners", 2, "in progress"],
+      ["creator-zone", 3, "concept"],
+      ["screen-loops", 3, "live"],
+      ["tagline", 3, "in progress"],
+      ["bus-wraps", 2, "in progress"],
+      ["flag-football-jerseys", 2, "in progress"],
+      ["feather-flags", 2, "in progress"],
+      ["lanyards", 2, "in progress"],
+      ["bowl-icon", 1, "exploratory"],
+      ["gift-certificate", 3, "live"],
+      ["social-varsity-print", 3, "templates ready \u00b7 layered"],
     ]);
   });
   it("releases only the approved supplied matchup file to ordinary Production readers", () => {
@@ -47,10 +67,11 @@ describe("Bowl design-session governance", () => {
   });
   it("retains supplied date precision instead of inventing days", () => {
     expect(SJB_WORKSTREAMS.map((w) => w.updated)).toEqual([
-      "2026-12-09",
-      "2026-12-08",
-      "2026-12-07", "2026-12-08", "2026-12-08", "2026-12-08", "2026-12-09", "2026-12-02", "2026-12-03", "2026-12-04",
-      "2026-12-02", "2026-12-04", "2026-11", "2026-12-04", "2026-11", "2026-10-26", "2026-12-05", "2026-12-08",
+      "2026-12-09", "2026-12-09", "2026-12-09", "2026-12-09", "2026-12-09",
+      "2026-12-09", "2026-12-07", "2026-12-08", "2026-12-08", "2026-12-08",
+      "2026-12-09", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-02",
+      "2026-12-04", "2026-11", "2026-12-04", "2026-11", "2026-10-26",
+      "2026-12-05", "2026-12-08",
     ]);
     expect(SJB_WORKSTREAMS.find((w) => w.id === "credentials")?.liveFile.url).toBeUndefined();
     expect(SJB_WORKSTREAMS.find((w) => w.id === "feather-flags")?.liveFile.url).toMatch(/^\/__l5e\/assets-v1\//);

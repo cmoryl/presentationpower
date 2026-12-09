@@ -38,7 +38,7 @@ export interface SjbWorkstream {
   id: string;
   name: string;
   tier: 1 | 2 | 3;
-  status: "live" | "in progress" | "concept" | "exploratory" | "templates ready" | "templates ready · layered" | "built from designer's file · awaiting TransPerfect's review";
+  status: "live" | "released" | "in progress" | "concept" | "exploratory" | "templates ready" | "templates ready · layered" | "built from designer's file · awaiting TransPerfect's review";
   /** ISO date, retaining month precision when the design session supplied no day. */
   updated: string;
   liveFile: { label: string; url?: string };
@@ -101,15 +101,15 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     open: [...SJB_TAILGATE_STAGE_OPEN_ITEMS, "Approve continuous-strip A/B adaptations and confirm vendor roll width, bleed and finishing for the single 32 × 5 ft front.", "Confirm the second entrance header dimensions and artwork requirements.", "TransPerfect to decide on test looks B and C; neither is approved or replaces current A.", "Confirm whether the photo-wall opening/face is separately dimensioned; structural dimensions alone do not establish a finished print area.", "Vendor to confirm quantities, substrate, seams, pockets, grommets, installation and proof before production. TransPerfect's review and vendor print approval are not recorded."],
   },
   {
-    id: "hotel-elevators", name: "Sonesta · Hotel elevators", tier: 2, status: "in progress", updated: "2026-12-09",
+    id: "hotel-elevators", name: "Sonesta · Hotel elevators", tier: 2, status: "released", updated: "2026-12-09",
     liveFile: { label: "Sonesta-Elevator-1-Grouped-Source.ai (TransPerfect, December 9) · adapted to all three elevator sizes." },
     links: [{ label: "All three elevators + supplied Illustrator source · ZIP", url: elevatorTwoDoorsPack.url }, ...SJB_HOTEL_ELEVATORS.flatMap((panel) => [
-      { label: `${panel.label} · Live SVG with guides`, url: panel.guides.svg },
-      { label: `${panel.label} · Live PDF with guides`, url: panel.guides.pdf },
+      { label: `${panel.label} · Panel SVG with door guides`, url: panel.guides.svg },
+      { label: `${panel.label} · Panel PDF with door guides`, url: panel.guides.pdf },
     ])],
-    specs: [...SJB_HOTEL_ELEVATORS.map((panel) => `${panel.label}: ${panel.sizeLabel} · user-supplied panel measurement.`), "Each review PDF/SVG is 1:1 at its own panel size, with outlined lettering and the unchanged approved white-outline shield. Guided PNGs are 1000 px-wide viewing previews, not print-resolution masters.", "TransPerfect confirmed vertical centre divisions for all three doors and a 1½-inch review inset. Guided SVGs separate ARTWORK and REVIEW-GUIDES groups; clean originals remain available."],
-    direction: ["December 9 design from TransPerfect's Elevator 1 source: blue left door with the Bowl badge, gold right door with the QR code, navy/gold/white diagonal bands. Elevator 1 is the supplied artwork with its review guides removed; Elevators 2 and 3 are the same artwork scaled evenly (never stretched) and trimmed 0.125 in and 0.31 in per side to fit.", "Sonesta identified by TransPerfect on December 8. No hotel logo, address or dates invented. Guide overlays expose existing artwork crossing the confirmed door seam without redesigning it.", "December 8 two-door handoff ZIP: one PDF-compatible .ai per elevator, with left/right vector pages at exact half-panel widths and review guides retained. Grouped full-panel SVG sources, joined previews and an unexecuted Illustrator native-save helper are included. These are not native Illustrator-saved files; opening, page import and layer retention in Illustrator remain unverified. Live artwork is unchanged."],
-    open: ["TransPerfect's design sign-off and Sonesta/vendor installation approval remain pending; these are review artwork, not issued production masters.", "Confirm whether supplied measurements describe finished full panels or individual door leaves; obtain seams, door gaps, safe areas, bleed, substrate and finishing before production."],
+    specs: [...SJB_HOTEL_ELEVATORS.map((panel) => `${panel.label}: ${panel.sizeLabel} · user-supplied panel measurement.`), "Each production PDF/SVG is 1:1 at its own panel size, with outlined lettering and the unchanged approved white-outline shield. PNGs are 1000 px-wide viewing previews; the vector files carry the job to the printer.", "TransPerfect confirmed vertical centre divisions for all three doors and a 1½-inch safe inset from each door's edges. Guided SVGs separate ARTWORK and REVIEW-GUIDES groups; the art-only files remain available."],
+    direction: ["December 9: TransPerfect moved the Sonesta elevators to Released, so the panels carry no not-for-release marking. Design from TransPerfect's Elevator 1 source: blue left door with the Bowl badge, gold right door with the QR code, navy/gold/white diagonal bands. Elevator 1 is the supplied artwork with its guide lines removed; Elevators 2 and 3 are the same artwork scaled evenly (never stretched) and trimmed 0.125 in and 0.31 in per side to fit.", "Sonesta identified by TransPerfect on December 8. No hotel logo, address or dates invented. Guide overlays expose existing artwork crossing the confirmed door seam without redesigning it.", "December 8 two-door handoff ZIP: one PDF-compatible .ai per elevator, with left/right vector pages at exact half-panel widths and guides retained. Grouped full-panel SVG sources, joined previews and an unexecuted Illustrator native-save helper are included. These are not native Illustrator-saved files; opening, page import and layer retention in Illustrator remain unverified. Live artwork is unchanged."],
+    open: ["Confirm whether supplied measurements describe finished full panels or individual door leaves; obtain seams, door gaps, safe areas, bleed, substrate and finishing from the printer before production.", "Bleed, hardware clearance and installation timing remain with the vendor."],
   },
   {
     id: "logo-one-sheet", name: "Logo one-sheet", tier: 1, status: "live", updated: "2026-12-07",
@@ -291,7 +291,8 @@ export function sjbProductionWorkstreams(isAdmin: boolean): readonly SjbWorkstre
 export const SJB_PRODUCTION_GROUPS = [
   { id: "production-access", title: "Badges, credentials & lanyards", workstreams: ["credentials", "lanyards"] },
   { id: "production-apparel", title: "Apparel & jerseys", workstreams: ["matchup-tee", "flag-football-jerseys"] },
-  { id: "production-signage", title: "Signs, stage & transport", workstreams: ["tailgate-dimensions", "main-stage", "pennant-banners", "feather-flags", "bus-wraps", "hotel-elevators"] },
+  { id: "production-released", title: "Released · Ready for production", workstreams: ["hotel-elevators"] },
+  { id: "production-signage", title: "Signs, stage & transport", workstreams: ["tailgate-dimensions", "main-stage", "pennant-banners", "feather-flags", "bus-wraps"] },
   { id: "print-materials", title: "Print materials & team tri-fold", workstreams: ["team-trifold", "gift-certificate"] },
   { id: "production-campaigns", title: "Campaigns & screens", workstreams: ["tagline", "screen-loops", "app-backgrounds"] },
   { id: "production-identity", title: "Core identity", workstreams: ["logo-one-sheet", "bowl-icon"] },

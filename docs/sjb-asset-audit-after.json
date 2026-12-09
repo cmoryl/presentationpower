@@ -16,10 +16,10 @@
     "cohort": 4372,
     "redundant_urls_before": 419,
     "active_redundant_urls_after": 0,
-    "historical_redundant_urls_retained": 419,
+    "historical_redundant_urls_retained": 437,
     "orphan_candidates_before": 1577,
     "unlabeled_before": 2941,
-    "unlabeled_after": 2360,
+    "unlabeled_after": 2377,
     "review_by_area": {
       "Apparel": 334,
       "Billboards": 230,
@@ -27,7 +27,7 @@
       "Creator Zone": 2,
       "Credentials": 5,
       "Email": 74,
-      "Event materials": 214,
+      "Event materials": 231,
       "Print": 81,
       "Signage": 113,
       "Socials": 715,
@@ -41540,10 +41540,10 @@
         "Signage",
         "Brand"
       ],
-      "status": "In progress",
+      "status": "Current",
       "format": "pdf",
       "size": 113514,
-      "sourceLiveFile": "Element-made bilingual welcome reviews \u00b7 Three separate full-size vector PDF/SVG files; no supplied hotel master or Canva file.",
+      "sourceLiveFile": "Sonesta-Elevator-1-Grouped-Source.ai (TransPerfect, December 9) \u00b7 adapted to all three elevator sizes.",
       "asset_id": "e489847a-f001-4c71-9023-ab260f3c50e8",
       "references": [
         "src/lib/sjb-hotel-elevators.ts"
@@ -41552,8 +41552,8 @@
       "updated": "2026-12-08T21:05:16Z",
       "duplicateSha256": null,
       "currentReferences": [],
-      "canonicalUrl": "/__l5e/assets-v1/e489847a-f001-4c71-9023-ab260f3c50e8/hotel-elevator-1-review-guides.pdf",
-      "statusEvidence": "Existing registry projection: Elevator #1 \u00b7 Live PDF with guides",
+      "canonicalUrl": "/__l5e/assets-v1/0882fc31-dd25-486c-bcdf-562502bf4715/hotel-elevator-1-review-guides.pdf",
+      "statusEvidence": "Existing registry projection: Elevator #1",
       "thumbnail": null,
       "registered": true
     },
@@ -41565,7 +41565,7 @@
       "areas": [
         "Signage"
       ],
-      "status": "Test",
+      "status": "Current",
       "format": "png",
       "size": 299906,
       "sourceLiveFile": null,
@@ -41577,10 +41577,10 @@
       "updated": "2026-12-08T21:05:16Z",
       "duplicateSha256": null,
       "currentReferences": [],
-      "canonicalUrl": "/__l5e/assets-v1/4f1b4463-ecbe-4bc3-8c93-f27cb314bebb/hotel-elevator-1-review-guides.png",
-      "statusEvidence": "Existing registry projection: hotel-elevator-1-review-guides.png",
-      "thumbnail": "/__l5e/assets-v1/4f1b4463-ecbe-4bc3-8c93-f27cb314bebb/hotel-elevator-1-review-guides.png",
-      "registered": false
+      "canonicalUrl": "/__l5e/assets-v1/3ce9eeb6-fdbc-42b9-a2d1-a1cc5e1e9624/hotel-elevator-1-review-guides.png",
+      "statusEvidence": "Existing registry projection: Elevator #1",
+      "thumbnail": "/__l5e/assets-v1/3ce9eeb6-fdbc-42b9-a2d1-a1cc5e1e9624/hotel-elevator-1-review-guides.png",
+      "registered": true
     },
     {
       "id": "src/assets/sjb-hotel-elevators/hotel-elevator-1-review-guides.svg.asset.json",
@@ -41591,10 +41591,10 @@
         "Signage",
         "Brand"
       ],
-      "status": "In progress",
+      "status": "Current",
       "format": "svg",
       "size": 173827,
-      "sourceLiveFile": "Element-made bilingual welcome reviews \u00b7 Three separate full-size vector PDF/SVG files; no supplied hotel master or Canva file.",
+      "sourceLiveFile": "Sonesta-Elevator-1-Grouped-Source.ai (TransPerfect, December 9) \u00b7 adapted to all three elevator sizes.",
       "asset_id": "0b862213-799c-4dd2-b5d4-240acfa1e4a9",
       "references": [
         "src/lib/sjb-hotel-elevators.ts"
@@ -41603,9 +41603,9 @@
       "updated": "2026-12-08T21:05:16Z",
       "duplicateSha256": null,
       "currentReferences": [],
-      "canonicalUrl": "/__l5e/assets-v1/0b862213-799c-4dd2-b5d4-240acfa1e4a9/hotel-elevator-1-review-guides.svg",
-      "statusEvidence": "Existing registry projection: Elevator #1 \u00b7 Live SVG with guides",
-      "thumbnail": "/__l5e/assets-v1/0b862213-799c-4dd2-b5d4-240acfa1e4a9/hotel-elevator-1-review-guides.svg",
+      "canonicalUrl": "/__l5e/assets-v1/1197e4b4-5dc6-4c3d-9beb-84a3be84a165/hotel-elevator-1-review-guides.svg",
+      "statusEvidence": "Existing registry projection: Elevator #1",
+      "thumbnail": "/__l5e/assets-v1/1197e4b4-5dc6-4c3d-9beb-84a3be84a165/hotel-elevator-1-review-guides.svg",
       "registered": true
     },
     {
@@ -41616,7 +41616,7 @@
       "areas": [
         "Signage"
       ],
-      "status": "Test",
+      "status": "Current",
       "format": "pdf",
       "size": 90808,
       "sourceLiveFile": null,
@@ -41628,10 +41628,10 @@
       "updated": "2026-12-08T19:52:44Z",
       "duplicateSha256": null,
       "currentReferences": [],
-      "canonicalUrl": "/__l5e/assets-v1/719daa81-a094-4a12-97fe-3e67b1ed986c/hotel-elevator-1-review.pdf",
-      "statusEvidence": "Existing registry projection: hotel-elevator-1-review.pdf",
+      "canonicalUrl": "/__l5e/assets-v1/b685ec0e-f14f-429a-af2e-ffc5483172b3/hotel-elevator-1-review.pdf",
+      "statusEvidence": "Existing registry projection: Elevator #1",
       "thumbnail": null,
-      "registered": false
+      "registered": true
     },
     {
       "id": "src/assets/sjb-hotel-elevators/hotel-elevator-1-review.png.asset.json",
@@ -41641,7 +41641,7 @@
       "areas": [
         "Signage"
       ],
-      "status": "Test",
+      "status": "Current",
       "format": "png",
       "size": 179095,
       "sourceLiveFile": null,
@@ -41653,10 +41653,10 @@
       "updated": "2026-12-08T19:52:44Z",
       "duplicateSha256": null,
       "currentReferences": [],
-      "canonicalUrl": "/__l5e/assets-v1/95fbcb69-52b8-4f0c-bbb5-d98d3e4b8ece/hotel-elevator-1-review.png",
-      "statusEvidence": "Existing registry projection: hotel-elevator-1-review.png",
-      "thumbnail": "/__l5e/assets-v1/95fbcb69-52b8-4f0c-bbb5-d98d3e4b8ece/hotel-elevator-1-review.png",
-      "registered": false
+      "canonicalUrl": "/__l5e/assets-v1/b7bf47a0-4f30-4818-8e12-254134ba6848/hotel-elevator-1-review.png",
+      "statusEvidence": "Existing registry projection: Elevator #1",
+      "thumbnail": "/__l5e/assets-v1/b7bf47a0-4f30-4818-8e12-254134ba6848/hotel-elevator-1-review.png",
+      "registered": true
     },
     {
       "id": "src/assets/sjb-hotel-elevators/hotel-elevator-1-review.svg.asset.json",
@@ -41666,7 +41666,7 @@
       "areas": [
         "Signage"
       ],
-      "status": "Test",
+      "status": "Current",
       "format": "svg",
       "size": 126581,
       "sourceLiveFile": null,
@@ -41678,10 +41678,10 @@
       "updated": "2026-12-08T19:52:44Z",
       "duplicateSha256": null,
       "currentReferences": [],
-      "canonicalUrl": "/__l5e/assets-v1/75b85200-a89d-4b5a-b28d-9d1067e50f1f/hotel-elevator-1-review.svg",
-      "statusEvidence": "Existing registry projection: hotel-elevator-1-review.svg",
-      "thumbnail": "/__l5e/assets-v1/75b85200-a89d-4b5a-b28d-9d1067e50f1f/hotel-elevator-1-review.svg",
-      "registered": false
+      "canonicalUrl": "/__l5e/assets-v1/e9b86af5-fc8e-4960-ad82-d328c668060e/hotel-elevator-1-review.svg",
+      "statusEvidence": "Existing registry projection: Elevator #1",
+      "thumbnail": "/__l5e/assets-v1/e9b86af5-fc8e-4960-ad82-d328c668060e/hotel-elevator-1-review.svg",
+      "registered": true
     },
     {
       "id": "src/assets/sjb-hotel-elevators/hotel-elevator-2-review-guides.pdf.asset.json",
@@ -41692,10 +41692,10 @@
         "Signage",
         "Brand"
       ],
-      "status": "In progress",
+      "status": "Current",
       "format": "pdf",
       "size": 113767,
-      "sourceLiveFile": "Element-made bilingual welcome reviews \u00b7 Three separate full-size vector PDF/SVG files; no supplied hotel master or Canva file.",
+      "sourceLiveFile": "Sonesta-Elevator-1-Grouped-Source.ai (TransPerfect, December 9) \u00b7 adapted to all three elevator sizes.",
       "asset_id": "4dd2a725-e9b9-4323-b22d-d98bd69977cf",
       "references": [
         "src/lib/sjb-hotel-elevators.ts"
@@ -41704,8 +41704,8 @@
       "updated": "2026-12-08T21:05:16Z",
       "duplicateSha256": null,
       "currentReferences": [],
-      "canonicalUrl": "/__l5e/assets-v1/4dd2a725-e9b9-4323-b22d-d98bd69977cf/hotel-elevator-2-review-guides.pdf",
-      "statusEvidence": "Existing registry projection: Elevator #2 \u00b7 Live PDF with guides",
+      "canonicalUrl": "/__l5e/assets-v1/27436899-26e0-4209-b766-35ef45a5d1a4/hotel-elevator-2-review-guides.pdf",
+      "statusEvidence": "Existing registry projection: Elevator #2",
       "thumbnail": null,
       "registered": true
     },
@@ -41717,7 +41717,7 @@
       "areas": [
         "Signage"
       ],
-      "status": "Test",
+      "status": "Current",
       "format": "png",
       "size": 300064,
       "sourceLiveFile": null,
@@ -41729,10 +41729,10 @@
       "updated": "2026-12-08T21:05:16Z",
       "duplicateSha256": null,
       "currentReferences": [],
-      "canonicalUrl": "/__l5e/assets-v1/49db5019-ed4e-4cfc-87b9-21e554267555/hotel-elevator-2-review-guides.png",
-      "statusEvidence": "Existing registry projection: hotel-elevator-2-review-guides.png",
-      "thumbnail": "/__l5e/assets-v1/49db5019-ed4e-4cfc-87b9-21e554267555/hotel-elevator-2-review-guides.png",
-      "registered": false
+      "canonicalUrl": "/__l5e/assets-v1/376823a5-4200-4a61-b428-6e6388b1cbbf/hotel-elevator-2-review-guides.png",
+      "statusEvidence": "Existing registry projection: Elevator #2",
+      "thumbnail": "/__l5e/assets-v1/376823a5-4200-4a61-b428-6e6388b1cbbf/hotel-elevator-2-review-guides.png",
+      "registered": true
     },
     {
       "id": "src/assets/sjb-hotel-elevators/hotel-elevator-2-review-guides.svg.asset.json",
@@ -41743,10 +41743,10 @@
         "Signage",
         "Brand"
       ],
-      "status": "In progress",
+      "status": "Current",
       "format": "svg",
       "size": 174558,
-      "sourceLiveFile": "Element-made bilingual welcome reviews \u00b7 Three separate full-size vector PDF/SVG files; no supplied hotel master or Canva file.",
+      "sourceLiveFile": "Sonesta-Elevator-1-Grouped-Source.ai (TransPerfect, December 9) \u00b7 adapted to all three elevator sizes.",
       "asset_id": "93046c80-9193-4d6f-a10e-d905dae7fad9",
       "references": [
         "src/lib/sjb-hotel-elevators.ts"
@@ -41755,9 +41755,9 @@
       "updated": "2026-12-08T21:05:16Z",
       "duplicateSha256": null,
       "currentReferences": [],
-      "canonicalUrl": "/__l5e/assets-v1/93046c80-9193-4d6f-a10e-d905dae7fad9/hotel-elevator-2-review-guides.svg",
-      "statusEvidence": "Existing registry projection: Elevator #2 \u00b7 Live SVG with guides",
-      "thumbnail": "/__l5e/assets-v1/93046c80-9193-4d6f-a10e-d905dae7fad9/hotel-elevator-2-review-guides.svg",
+      "canonicalUrl": "/__l5e/assets-v1/a80795f8-a4bb-45fe-a8c5-103e15116c2f/hotel-elevator-2-review-guides.svg",
+      "statusEvidence": "Existing registry projection: Elevator #2",
+      "thumbnail": "/__l5e/assets-v1/a80795f8-a4bb-45fe-a8c5-103e15116c2f/hotel-elevator-2-review-guides.svg",
       "registered": true
     },
     {
@@ -41768,7 +41768,7 @@
       "areas": [
         "Signage"
       ],
-      "status": "Test",
+      "status": "Current",
       "format": "pdf",
       "size": 90450,
       "sourceLiveFile": null,
@@ -41780,10 +41780,10 @@
       "updated": "2026-12-08T19:52:44Z",
       "duplicateSha256": null,
       "currentReferences": [],
-      "canonicalUrl": "/__l5e/assets-v1/f8573389-048d-4c80-a747-7b2532772e5b/hotel-elevator-2-review.pdf",
-      "statusEvidence": "Existing registry projection: hotel-elevator-2-review.pdf",
+      "canonicalUrl": "/__l5e/assets-v1/da87d083-237b-4b4d-b6d0-51b4028e50be/hotel-elevator-2-review.pdf",
+      "statusEvidence": "Existing registry projection: Elevator #2",
       "thumbnail": null,
-      "registered": false
+      "registered": true
     },
     {
       "id": "src/assets/sjb-hotel-elevators/hotel-elevator-2-review.png.asset.json",
@@ -41793,7 +41793,7 @@
       "areas": [
         "Signage"
       ],
-      "status": "Test",
+      "status": "Current",
       "format": "png",
       "size": 179582,
       "sourceLiveFile": null,
@@ -41805,10 +41805,10 @@
       "updated": "2026-12-08T19:52:44Z",
       "duplicateSha256": null,
       "currentReferences": [],
-      "canonicalUrl": "/__l5e/assets-v1/fdc96dc0-ff3c-49a6-a222-d20bbe27f041/hotel-elevator-2-review.png",
-      "statusEvidence": "Existing registry projection: hotel-elevator-2-review.png",
-      "thumbnail": "/__l5e/assets-v1/fdc96dc0-ff3c-49a6-a222-d20bbe27f041/hotel-elevator-2-review.png",
-      "registered": false
+      "canonicalUrl": "/__l5e/assets-v1/52dda90c-309c-465b-82d9-5e4bdb37d198/hotel-elevator-2-review.png",
+      "statusEvidence": "Existing registry projection: Elevator #2",
+      "thumbnail": "/__l5e/assets-v1/52dda90c-309c-465b-82d9-5e4bdb37d198/hotel-elevator-2-review.png",
+      "registered": true
     },
     {
       "id": "src/assets/sjb-hotel-elevators/hotel-elevator-2-review.svg.asset.json",
@@ -41818,7 +41818,7 @@
       "areas": [
         "Signage"
       ],
-      "status": "Test",
+      "status": "Current",
       "format": "svg",
       "size": 126579,
       "sourceLiveFile": null,
@@ -41830,10 +41830,10 @@
       "updated": "2026-12-08T19:52:44Z",
       "duplicateSha256": null,
       "currentReferences": [],
-      "canonicalUrl": "/__l5e/assets-v1/abce4b69-6c37-4622-9293-a051aa1edb8e/hotel-elevator-2-review.svg",
-      "statusEvidence": "Existing registry projection: hotel-elevator-2-review.svg",
-      "thumbnail": "/__l5e/assets-v1/abce4b69-6c37-4622-9293-a051aa1edb8e/hotel-elevator-2-review.svg",
-      "registered": false
+      "canonicalUrl": "/__l5e/assets-v1/154257cb-b988-42fc-9700-8c3df724efdc/hotel-elevator-2-review.svg",
+      "statusEvidence": "Existing registry projection: Elevator #2",
+      "thumbnail": "/__l5e/assets-v1/154257cb-b988-42fc-9700-8c3df724efdc/hotel-elevator-2-review.svg",
+      "registered": true
     },
     {
       "id": "src/assets/sjb-hotel-elevators/hotel-elevator-3-review-guides.pdf.asset.json",
@@ -41844,10 +41844,10 @@
         "Signage",
         "Brand"
       ],
-      "status": "In progress",
+      "status": "Current",
       "format": "pdf",
       "size": 106633,
-      "sourceLiveFile": "Element-made bilingual welcome reviews \u00b7 Three separate full-size vector PDF/SVG files; no supplied hotel master or Canva file.",
+      "sourceLiveFile": "Sonesta-Elevator-1-Grouped-Source.ai (TransPerfect, December 9) \u00b7 adapted to all three elevator sizes.",
       "asset_id": "a22bdaf6-062e-4062-a87f-6bec357a0bcf",
       "references": [
         "src/lib/sjb-hotel-elevators.ts"
@@ -41856,8 +41856,8 @@
       "updated": "2026-12-08T21:05:16Z",
       "duplicateSha256": null,
       "currentReferences": [],
-      "canonicalUrl": "/__l5e/assets-v1/a22bdaf6-062e-4062-a87f-6bec357a0bcf/hotel-elevator-3-review-guides.pdf",
-      "statusEvidence": "Existing registry projection: Elevator #3 \u00b7 Live PDF with guides",
+      "canonicalUrl": "/__l5e/assets-v1/74a24c05-b3c2-456b-b00c-b702b9700682/hotel-elevator-3-review-guides.pdf",
+      "statusEvidence": "Existing registry projection: Elevator #3",
       "thumbnail": null,
       "registered": true
     },
@@ -41869,7 +41869,7 @@
       "areas": [
         "Signage"
       ],
-      "status": "Test",
+      "status": "Current",
       "format": "png",
       "size": 300712,
       "sourceLiveFile": null,
@@ -41881,10 +41881,10 @@
       "updated": "2026-12-08T21:05:16Z",
       "duplicateSha256": null,
       "currentReferences": [],
-      "canonicalUrl": "/__l5e/assets-v1/ea4d5fe6-2047-41aa-8987-ace142a35e53/hotel-elevator-3-review-guides.png",
-      "statusEvidence": "Existing registry projection: hotel-elevator-3-review-guides.png",
-      "thumbnail": "/__l5e/assets-v1/ea4d5fe6-2047-41aa-8987-ace142a35e53/hotel-elevator-3-review-guides.png",
-      "registered": false
+      "canonicalUrl": "/__l5e/assets-v1/4321015b-b376-4955-9896-5dad9ec6cdb7/hotel-elevator-3-review-guides.png",
+      "statusEvidence": "Existing registry projection: Elevator #3",
+      "thumbnail": "/__l5e/assets-v1/4321015b-b376-4955-9896-5dad9ec6cdb7/hotel-elevator-3-review-guides.png",
+      "registered": true
     },
     {
       "id": "src/assets/sjb-hotel-elevators/hotel-elevator-3-review-guides.svg.asset.json",
@@ -41895,10 +41895,10 @@
         "Signage",
         "Brand"
       ],
-      "status": "In progress",
+      "status": "Current",
       "format": "svg",
       "size": 173824,
-      "sourceLiveFile": "Element-made bilingual welcome reviews \u00b7 Three separate full-size vector PDF/SVG files; no supplied hotel master or Canva file.",
+      "sourceLiveFile": "Sonesta-Elevator-1-Grouped-Source.ai (TransPerfect, December 9) \u00b7 adapted to all three elevator sizes.",
       "asset_id": "2ec922c0-05af-4d89-a40c-a3210c334e73",
       "references": [
         "src/lib/sjb-hotel-elevators.ts"
@@ -41907,9 +41907,9 @@
       "updated": "2026-12-08T21:05:16Z",
       "duplicateSha256": null,
       "currentReferences": [],
-      "canonicalUrl": "/__l5e/assets-v1/2ec922c0-05af-4d89-a40c-a3210c334e73/hotel-elevator-3-review-guides.svg",
-      "statusEvidence": "Existing registry projection: Elevator #3 \u00b7 Live SVG with guides",
-      "thumbnail": "/__l5e/assets-v1/2ec922c0-05af-4d89-a40c-a3210c334e73/hotel-elevator-3-review-guides.svg",
+      "canonicalUrl": "/__l5e/assets-v1/983aadff-718f-4cc8-87e1-3083b6b29118/hotel-elevator-3-review-guides.svg",
+      "statusEvidence": "Existing registry projection: Elevator #3",
+      "thumbnail": "/__l5e/assets-v1/983aadff-718f-4cc8-87e1-3083b6b29118/hotel-elevator-3-review-guides.svg",
       "registered": true
     },
     {
@@ -41920,7 +41920,7 @@
       "areas": [
         "Signage"
       ],
-      "status": "Test",
+      "status": "Current",
       "format": "pdf",
       "size": 83697,
       "sourceLiveFile": null,
@@ -41932,10 +41932,10 @@
       "updated": "2026-12-08T19:52:44Z",
       "duplicateSha256": null,
       "currentReferences": [],
-      "canonicalUrl": "/__l5e/assets-v1/f7477ef0-63d0-4f1a-b8f2-1c25415ab496/hotel-elevator-3-review.pdf",
-      "statusEvidence": "Existing registry projection: hotel-elevator-3-review.pdf",
+      "canonicalUrl": "/__l5e/assets-v1/822df17e-6149-4b33-bc9f-f791eb03916b/hotel-elevator-3-review.pdf",
+      "statusEvidence": "Existing registry projection: Elevator #3",
       "thumbnail": null,
-      "registered": false
+      "registered": true
     },
     {
       "id": "src/assets/sjb-hotel-elevators/hotel-elevator-3-review.png.asset.json",
@@ -41945,7 +41945,7 @@
       "areas": [
         "Signage"
       ],
-      "status": "Test",
+      "status": "Current",
       "format": "png",
       "size": 179467,
       "sourceLiveFile": null,
@@ -41957,10 +41957,10 @@
       "updated": "2026-12-08T19:52:44Z",
       "duplicateSha256": null,
       "currentReferences": [],
-      "canonicalUrl": "/__l5e/assets-v1/00be332e-dec7-4046-9860-3372bd185c13/hotel-elevator-3-review.png",
-      "statusEvidence": "Existing registry projection: hotel-elevator-3-review.png",
-      "thumbnail": "/__l5e/assets-v1/00be332e-dec7-4046-9860-3372bd185c13/hotel-elevator-3-review.png",
-      "registered": false
+      "canonicalUrl": "/__l5e/assets-v1/9f08303b-dfe2-4c5d-8fcc-9d342f782e4b/hotel-elevator-3-review.png",
+      "statusEvidence": "Existing registry projection: Elevator #3",
+      "thumbnail": "/__l5e/assets-v1/9f08303b-dfe2-4c5d-8fcc-9d342f782e4b/hotel-elevator-3-review.png",
+      "registered": true
     },
     {
       "id": "src/assets/sjb-hotel-elevators/hotel-elevator-3-review.svg.asset.json",
@@ -41970,7 +41970,7 @@
       "areas": [
         "Signage"
       ],
-      "status": "Test",
+      "status": "Current",
       "format": "svg",
       "size": 126563,
       "sourceLiveFile": null,
@@ -41982,10 +41982,10 @@
       "updated": "2026-12-08T19:52:44Z",
       "duplicateSha256": null,
       "currentReferences": [],
-      "canonicalUrl": "/__l5e/assets-v1/a83c9c2a-8bdd-4fa1-88e5-ef497166a50b/hotel-elevator-3-review.svg",
-      "statusEvidence": "Existing registry projection: hotel-elevator-3-review.svg",
-      "thumbnail": "/__l5e/assets-v1/a83c9c2a-8bdd-4fa1-88e5-ef497166a50b/hotel-elevator-3-review.svg",
-      "registered": false
+      "canonicalUrl": "/__l5e/assets-v1/e2b51342-87fc-4d75-a75b-84b28576a1d4/hotel-elevator-3-review.svg",
+      "statusEvidence": "Existing registry projection: Elevator #3",
+      "thumbnail": "/__l5e/assets-v1/e2b51342-87fc-4d75-a75b-84b28576a1d4/hotel-elevator-3-review.svg",
+      "registered": true
     },
     {
       "id": "src/assets/sjb-hotel-elevators/sonesta-hotel-elevators-two-doors-v2.zip.asset.json",
@@ -41993,13 +41993,12 @@
       "url": "/__l5e/assets-v1/d9423f37-1743-48d7-8b46-719b123a786e/sonesta-hotel-elevators-two-doors-v2.zip",
       "title": "sonesta-hotel-elevators-two-doors-v2.zip",
       "areas": [
-        "Signage",
-        "Brand"
+        "Signage"
       ],
       "status": "In progress",
       "format": "zip",
       "size": 1093549,
-      "sourceLiveFile": "Element-made bilingual welcome reviews \u00b7 Three separate full-size vector PDF/SVG files; no supplied hotel master or Canva file.",
+      "sourceLiveFile": null,
       "asset_id": "d9423f37-1743-48d7-8b46-719b123a786e",
       "references": [
         "src/lib/sjb-hotel-elevators.ts",
@@ -42008,13 +42007,11 @@
       "orphan": false,
       "updated": "2026-12-08T21:26:56Z",
       "duplicateSha256": null,
-      "currentReferences": [
-        "src/lib/sjb-workstreams.ts"
-      ],
+      "currentReferences": [],
       "canonicalUrl": "/__l5e/assets-v1/d9423f37-1743-48d7-8b46-719b123a786e/sonesta-hotel-elevators-two-doors-v2.zip",
-      "statusEvidence": "Existing registry projection: Two-door Illustrator-compatible files \u00b7 ZIP",
+      "statusEvidence": "Existing registry projection: sonesta-hotel-elevators-two-doors-v2.zip",
       "thumbnail": null,
-      "registered": true
+      "registered": false
     },
     {
       "id": "src/assets/sjb-illustrator-pieces/flag-1-object-0-v2.png.asset.json",
@@ -48472,7 +48469,7 @@
       "status": "In progress",
       "format": "png",
       "size": 1068515,
-      "sourceLiveFile": "https://www.canva.com/d/0AdVCkj-bnescpz",
+      "sourceLiveFile": "https://www.canva.com/d/ErAZUvcBfyw_S3I",
       "asset_id": "7f1cfdaf-1660-4038-b606-cefbcd8c4dce",
       "references": [
         "src/lib/sjb-myke-towers.ts"
@@ -48501,7 +48498,7 @@
       "status": "In progress",
       "format": "png",
       "size": 1069365,
-      "sourceLiveFile": "https://www.canva.com/d/D-tHbYnT-8ogkMX",
+      "sourceLiveFile": "https://www.canva.com/d/LUfgUJpEEBNfgDW",
       "asset_id": "5dbfed9f-c696-4879-9851-ec05df0dc27f",
       "references": [
         "src/lib/sjb-myke-towers.ts"
@@ -48530,7 +48527,7 @@
       "status": "In progress",
       "format": "png",
       "size": 1203120,
-      "sourceLiveFile": "https://www.canva.com/d/YRX56ihPYQvtWao",
+      "sourceLiveFile": "https://www.canva.com/d/ZzmLubJHoGcvY24",
       "asset_id": "21ffa60f-0a2f-44e5-a89e-73a0b87d7e04",
       "references": [
         "src/lib/sjb-myke-towers.ts"
@@ -48559,7 +48556,7 @@
       "status": "In progress",
       "format": "png",
       "size": 1201567,
-      "sourceLiveFile": "https://www.canva.com/d/1c_GID0HmFUydU4",
+      "sourceLiveFile": "https://www.canva.com/d/4Qz2nS_AoCTnITs",
       "asset_id": "36884ae0-e53d-4a8f-a326-cc513fcc3ae2",
       "references": [
         "src/lib/sjb-myke-towers.ts"
@@ -48588,7 +48585,7 @@
       "status": "In progress",
       "format": "png",
       "size": 1525426,
-      "sourceLiveFile": "https://www.canva.com/d/AITpdg22ScX7Ftm",
+      "sourceLiveFile": "https://www.canva.com/d/phbyrv8Wf_J4SHC",
       "asset_id": "b1634e74-46ed-4a21-a1cf-91099857abb3",
       "references": [
         "src/lib/sjb-myke-towers.ts"
@@ -48617,7 +48614,7 @@
       "status": "In progress",
       "format": "png",
       "size": 1525480,
-      "sourceLiveFile": "https://www.canva.com/d/K8kfHFAYLgKCg2W",
+      "sourceLiveFile": "https://www.canva.com/d/247u73qxjYoPAq6",
       "asset_id": "b0510dca-e3ad-40f2-8ef0-c124f4397451",
       "references": [
         "src/lib/sjb-myke-towers.ts"
@@ -48647,7 +48644,7 @@
       "status": "In progress",
       "format": "png",
       "size": 753139,
-      "sourceLiveFile": "https://www.canva.com/d/3uzSVLhg-fQjr_1",
+      "sourceLiveFile": "https://www.canva.com/d/0-I0dnN2w69rmmM",
       "asset_id": "0b08fc06-1137-4072-9a4d-682602ae0d2d",
       "references": [
         "src/lib/sjb-myke-towers.ts"
@@ -48677,7 +48674,7 @@
       "status": "In progress",
       "format": "png",
       "size": 754483,
-      "sourceLiveFile": "https://www.canva.com/d/VJb3WmExf8qnQky",
+      "sourceLiveFile": "https://www.canva.com/d/K-Imf_GDWLmYBhr",
       "asset_id": "33d51dcc-e69b-477c-bfd4-53e143bdbf81",
       "references": [
         "src/lib/sjb-myke-towers.ts"
@@ -48706,7 +48703,7 @@
       "status": "In progress",
       "format": "png",
       "size": 1482578,
-      "sourceLiveFile": "https://www.canva.com/d/ysXp3egcOHwpd-X",
+      "sourceLiveFile": "https://www.canva.com/d/3YBL9Topy1-ZrzQ",
       "asset_id": "3ad0ce80-79d1-4c5c-8d59-d1ac66bcadde",
       "references": [
         "src/lib/sjb-myke-towers.ts"
@@ -48735,7 +48732,7 @@
       "status": "In progress",
       "format": "png",
       "size": 1484621,
-      "sourceLiveFile": "https://www.canva.com/d/fOgqPPFF4_ZmI-8",
+      "sourceLiveFile": "https://www.canva.com/d/zt46Q5fiE0YZF5V",
       "asset_id": "d114181f-7873-41d5-81e3-52a2f6fb63cb",
       "references": [
         "src/lib/sjb-myke-towers.ts"
@@ -48765,7 +48762,7 @@
       "status": "In progress",
       "format": "png",
       "size": 313753,
-      "sourceLiveFile": "https://www.canva.com/d/O6tkcP1Rk6Cdvbm",
+      "sourceLiveFile": "https://www.canva.com/d/ezJr4i0jez3mSIi",
       "asset_id": "9e764918-614b-45ad-8a75-4c5572b2c010",
       "references": [
         "src/lib/sjb-myke-towers.ts"
@@ -48795,7 +48792,7 @@
       "status": "In progress",
       "format": "png",
       "size": 314863,
-      "sourceLiveFile": "https://www.canva.com/d/II4C-LrN_XkGZF_",
+      "sourceLiveFile": "https://www.canva.com/d/xHrHMrIRrySjzRG",
       "asset_id": "55716c7e-8fe4-4fc3-b627-99f841b84af4",
       "references": [
         "src/lib/sjb-myke-towers.ts"
@@ -90086,6 +90083,7 @@
       "title": "1472-1280-2.png",
       "areas": [
         "Socials",
+        "Brand",
         "Tailgate"
       ],
       "status": "In progress",
@@ -90143,6 +90141,7 @@
       "title": "840-720-2.png",
       "areas": [
         "Socials",
+        "Brand",
         "Tailgate"
       ],
       "status": "In progress",
@@ -90258,6 +90257,7 @@
       "title": "social-2.png",
       "areas": [
         "Socials",
+        "Brand",
         "Tailgate"
       ],
       "status": "In progress",
@@ -110341,25 +110341,23 @@
       "url": "https://www.canva.com/d/675jGVYBeae2YT8",
       "title": "675jGVYBeae2YT8",
       "areas": [
-        "Brand",
-        "Tailgate"
+        "Event materials"
       ],
-      "status": "In progress",
+      "status": "Unlabeled",
       "format": "external link",
       "size": null,
-      "sourceLiveFile": null,
+      "sourceLiveFile": "https://www.canva.com/d/675jGVYBeae2YT8",
       "references": [
         "src/lib/sjb-el-gran-combo.ts"
       ],
       "orphan": false,
       "updated": null,
-      "currentReferences": [
-        "src/lib/sjb-el-gran-combo.ts"
-      ],
+      "currentReferences": [],
       "canonicalUrl": "https://www.canva.com/d/675jGVYBeae2YT8",
-      "statusEvidence": "Existing registry projection: El Gran Combo \u00b7 Social post",
+      "statusEvidence": null,
       "thumbnail": null,
-      "registered": true
+      "registered": false,
+      "suggestedStatus": "Reference"
     },
     {
       "id": "external:https://www.canva.com/d/e4DdDlVqyZJnmcP",
@@ -110367,25 +110365,23 @@
       "url": "https://www.canva.com/d/e4DdDlVqyZJnmcP",
       "title": "e4DdDlVqyZJnmcP",
       "areas": [
-        "Brand",
-        "Tailgate"
+        "Event materials"
       ],
-      "status": "In progress",
+      "status": "Unlabeled",
       "format": "external link",
       "size": null,
-      "sourceLiveFile": null,
+      "sourceLiveFile": "https://www.canva.com/d/e4DdDlVqyZJnmcP",
       "references": [
         "src/lib/sjb-el-gran-combo.ts"
       ],
       "orphan": false,
       "updated": null,
-      "currentReferences": [
-        "src/lib/sjb-el-gran-combo.ts"
-      ],
+      "currentReferences": [],
       "canonicalUrl": "https://www.canva.com/d/e4DdDlVqyZJnmcP",
-      "statusEvidence": "Existing registry projection: El Gran Combo \u00b7 840 \u00d7 720 px",
+      "statusEvidence": null,
       "thumbnail": null,
-      "registered": true
+      "registered": false,
+      "suggestedStatus": "Reference"
     },
     {
       "id": "external:https://www.canva.com/d/q4egkhtlWAH1Pc5",
@@ -110393,25 +110389,23 @@
       "url": "https://www.canva.com/d/q4egkhtlWAH1Pc5",
       "title": "q4egkhtlWAH1Pc5",
       "areas": [
-        "Brand",
-        "Tailgate"
+        "Event materials"
       ],
-      "status": "In progress",
+      "status": "Unlabeled",
       "format": "external link",
       "size": null,
-      "sourceLiveFile": null,
+      "sourceLiveFile": "https://www.canva.com/d/q4egkhtlWAH1Pc5",
       "references": [
         "src/lib/sjb-el-gran-combo.ts"
       ],
       "orphan": false,
       "updated": null,
-      "currentReferences": [
-        "src/lib/sjb-el-gran-combo.ts"
-      ],
+      "currentReferences": [],
       "canonicalUrl": "https://www.canva.com/d/q4egkhtlWAH1Pc5",
-      "statusEvidence": "Existing registry projection: El Gran Combo \u00b7 1472 \u00d7 1280 px",
+      "statusEvidence": null,
       "thumbnail": null,
-      "registered": true
+      "registered": false,
+      "suggestedStatus": "Reference"
     },
     {
       "id": "external:https://www.canva.com/d/tCW5rLpRZ6_dSKx",
@@ -110419,25 +110413,23 @@
       "url": "https://www.canva.com/d/tCW5rLpRZ6_dSKx",
       "title": "tCW5rLpRZ6_dSKx",
       "areas": [
-        "Brand",
-        "Tailgate"
+        "Event materials"
       ],
-      "status": "In progress",
+      "status": "Unlabeled",
       "format": "external link",
       "size": null,
-      "sourceLiveFile": null,
+      "sourceLiveFile": "https://www.canva.com/d/tCW5rLpRZ6_dSKx",
       "references": [
         "src/lib/sjb-el-gran-combo.ts"
       ],
       "orphan": false,
       "updated": null,
-      "currentReferences": [
-        "src/lib/sjb-el-gran-combo.ts"
-      ],
+      "currentReferences": [],
       "canonicalUrl": "https://www.canva.com/d/tCW5rLpRZ6_dSKx",
-      "statusEvidence": "Existing registry projection: El Gran Combo \u00b7 Date strip",
+      "statusEvidence": null,
       "thumbnail": null,
-      "registered": true
+      "registered": false,
+      "suggestedStatus": "Reference"
     },
     {
       "id": "external:https://www.canva.com/d/OL2dtDbOrBpktNU",
@@ -110445,25 +110437,23 @@
       "url": "https://www.canva.com/d/OL2dtDbOrBpktNU",
       "title": "OL2dtDbOrBpktNU",
       "areas": [
-        "Brand",
-        "Tailgate"
+        "Event materials"
       ],
-      "status": "In progress",
+      "status": "Unlabeled",
       "format": "external link",
       "size": null,
-      "sourceLiveFile": null,
+      "sourceLiveFile": "https://www.canva.com/d/OL2dtDbOrBpktNU",
       "references": [
         "src/lib/sjb-el-gran-combo.ts"
       ],
       "orphan": false,
       "updated": null,
-      "currentReferences": [
-        "src/lib/sjb-el-gran-combo.ts"
-      ],
+      "currentReferences": [],
       "canonicalUrl": "https://www.canva.com/d/OL2dtDbOrBpktNU",
-      "statusEvidence": "Existing registry projection: El Gran Combo \u00b7 Large-screen animation",
+      "statusEvidence": null,
       "thumbnail": null,
-      "registered": true
+      "registered": false,
+      "suggestedStatus": "Reference"
     },
     {
       "id": "external:https://www.canva.com/design/DAHb866XCIw/jVQig170ur7bMfgFBvLenA/edit",
@@ -110835,10 +110825,9 @@
       "url": "https://www.canva.com/d/0AdVCkj-bnescpz",
       "title": "0AdVCkj-bnescpz",
       "areas": [
-        "Brand",
-        "Socials"
+        "Event materials"
       ],
-      "status": "In progress",
+      "status": "Unlabeled",
       "format": "external link",
       "size": null,
       "sourceLiveFile": "https://www.canva.com/d/0AdVCkj-bnescpz",
@@ -110847,13 +110836,12 @@
       ],
       "orphan": false,
       "updated": null,
-      "currentReferences": [
-        "src/lib/sjb-myke-towers.ts"
-      ],
+      "currentReferences": [],
       "canonicalUrl": "https://www.canva.com/d/0AdVCkj-bnescpz",
-      "statusEvidence": "Existing registry projection: Square post \u00b7 1,080 \u00d7 1,080",
+      "statusEvidence": null,
       "thumbnail": null,
-      "registered": true
+      "registered": false,
+      "suggestedStatus": "Reference"
     },
     {
       "id": "external:https://www.canva.com/d/D-tHbYnT-8ogkMX",
@@ -110861,10 +110849,9 @@
       "url": "https://www.canva.com/d/D-tHbYnT-8ogkMX",
       "title": "D-tHbYnT-8ogkMX",
       "areas": [
-        "Brand",
-        "Socials"
+        "Event materials"
       ],
-      "status": "In progress",
+      "status": "Unlabeled",
       "format": "external link",
       "size": null,
       "sourceLiveFile": "https://www.canva.com/d/D-tHbYnT-8ogkMX",
@@ -110873,13 +110860,12 @@
       ],
       "orphan": false,
       "updated": null,
-      "currentReferences": [
-        "src/lib/sjb-myke-towers.ts"
-      ],
+      "currentReferences": [],
       "canonicalUrl": "https://www.canva.com/d/D-tHbYnT-8ogkMX",
-      "statusEvidence": "Existing registry projection: Square post \u00b7 1,080 \u00d7 1,080",
+      "statusEvidence": null,
       "thumbnail": null,
-      "registered": true
+      "registered": false,
+      "suggestedStatus": "Reference"
     },
     {
       "id": "external:https://www.canva.com/d/YRX56ihPYQvtWao",
@@ -110887,10 +110873,9 @@
       "url": "https://www.canva.com/d/YRX56ihPYQvtWao",
       "title": "YRX56ihPYQvtWao",
       "areas": [
-        "Brand",
-        "Socials"
+        "Event materials"
       ],
-      "status": "In progress",
+      "status": "Unlabeled",
       "format": "external link",
       "size": null,
       "sourceLiveFile": "https://www.canva.com/d/YRX56ihPYQvtWao",
@@ -110899,13 +110884,12 @@
       ],
       "orphan": false,
       "updated": null,
-      "currentReferences": [
-        "src/lib/sjb-myke-towers.ts"
-      ],
+      "currentReferences": [],
       "canonicalUrl": "https://www.canva.com/d/YRX56ihPYQvtWao",
-      "statusEvidence": "Existing registry projection: Feed post \u00b7 1,080 \u00d7 1,350",
+      "statusEvidence": null,
       "thumbnail": null,
-      "registered": true
+      "registered": false,
+      "suggestedStatus": "Reference"
     },
     {
       "id": "external:https://www.canva.com/d/1c_GID0HmFUydU4",
@@ -110913,10 +110897,9 @@
       "url": "https://www.canva.com/d/1c_GID0HmFUydU4",
       "title": "1c_GID0HmFUydU4",
       "areas": [
-        "Brand",
-        "Socials"
+        "Event materials"
       ],
-      "status": "In progress",
+      "status": "Unlabeled",
       "format": "external link",
       "size": null,
       "sourceLiveFile": "https://www.canva.com/d/1c_GID0HmFUydU4",
@@ -110925,13 +110908,12 @@
       ],
       "orphan": false,
       "updated": null,
-      "currentReferences": [
-        "src/lib/sjb-myke-towers.ts"
-      ],
+      "currentReferences": [],
       "canonicalUrl": "https://www.canva.com/d/1c_GID0HmFUydU4",
-      "statusEvidence": "Existing registry projection: Feed post \u00b7 1,080 \u00d7 1,350",
+      "statusEvidence": null,
       "thumbnail": null,
-      "registered": true
+      "registered": false,
+      "suggestedStatus": "Reference"
     },
     {
       "id": "external:https://www.canva.com/d/AITpdg22ScX7Ftm",
@@ -110939,10 +110921,9 @@
       "url": "https://www.canva.com/d/AITpdg22ScX7Ftm",
       "title": "AITpdg22ScX7Ftm",
       "areas": [
-        "Brand",
-        "Socials"
+        "Event materials"
       ],
-      "status": "In progress",
+      "status": "Unlabeled",
       "format": "external link",
       "size": null,
       "sourceLiveFile": "https://www.canva.com/d/AITpdg22ScX7Ftm",
@@ -110951,13 +110932,12 @@
       ],
       "orphan": false,
       "updated": null,
-      "currentReferences": [
-        "src/lib/sjb-myke-towers.ts"
-      ],
+      "currentReferences": [],
       "canonicalUrl": "https://www.canva.com/d/AITpdg22ScX7Ftm",
-      "statusEvidence": "Existing registry projection: Story \u00b7 1,080 \u00d7 1,920",
+      "statusEvidence": null,
       "thumbnail": null,
-      "registered": true
+      "registered": false,
+      "suggestedStatus": "Reference"
     },
     {
       "id": "external:https://www.canva.com/d/K8kfHFAYLgKCg2W",
@@ -110965,10 +110945,9 @@
       "url": "https://www.canva.com/d/K8kfHFAYLgKCg2W",
       "title": "K8kfHFAYLgKCg2W",
       "areas": [
-        "Brand",
-        "Socials"
+        "Event materials"
       ],
-      "status": "In progress",
+      "status": "Unlabeled",
       "format": "external link",
       "size": null,
       "sourceLiveFile": "https://www.canva.com/d/K8kfHFAYLgKCg2W",
@@ -110977,13 +110956,12 @@
       ],
       "orphan": false,
       "updated": null,
-      "currentReferences": [
-        "src/lib/sjb-myke-towers.ts"
-      ],
+      "currentReferences": [],
       "canonicalUrl": "https://www.canva.com/d/K8kfHFAYLgKCg2W",
-      "statusEvidence": "Existing registry projection: Story \u00b7 1,080 \u00d7 1,920",
+      "statusEvidence": null,
       "thumbnail": null,
-      "registered": true
+      "registered": false,
+      "suggestedStatus": "Reference"
     },
     {
       "id": "external:https://www.canva.com/d/ysXp3egcOHwpd-X",
@@ -110991,10 +110969,9 @@
       "url": "https://www.canva.com/d/ysXp3egcOHwpd-X",
       "title": "ysXp3egcOHwpd-X",
       "areas": [
-        "Brand",
-        "Socials"
+        "Event materials"
       ],
-      "status": "In progress",
+      "status": "Unlabeled",
       "format": "external link",
       "size": null,
       "sourceLiveFile": "https://www.canva.com/d/ysXp3egcOHwpd-X",
@@ -111003,13 +110980,12 @@
       ],
       "orphan": false,
       "updated": null,
-      "currentReferences": [
-        "src/lib/sjb-myke-towers.ts"
-      ],
+      "currentReferences": [],
       "canonicalUrl": "https://www.canva.com/d/ysXp3egcOHwpd-X",
-      "statusEvidence": "Existing registry projection: Widescreen \u00b7 1,920 \u00d7 1,080",
+      "statusEvidence": null,
       "thumbnail": null,
-      "registered": true
+      "registered": false,
+      "suggestedStatus": "Reference"
     },
     {
       "id": "external:https://www.canva.com/d/fOgqPPFF4_ZmI-8",
@@ -111017,10 +110993,9 @@
       "url": "https://www.canva.com/d/fOgqPPFF4_ZmI-8",
       "title": "fOgqPPFF4_ZmI-8",
       "areas": [
-        "Brand",
-        "Socials"
+        "Event materials"
       ],
-      "status": "In progress",
+      "status": "Unlabeled",
       "format": "external link",
       "size": null,
       "sourceLiveFile": "https://www.canva.com/d/fOgqPPFF4_ZmI-8",
@@ -111029,13 +111004,12 @@
       ],
       "orphan": false,
       "updated": null,
-      "currentReferences": [
-        "src/lib/sjb-myke-towers.ts"
-      ],
+      "currentReferences": [],
       "canonicalUrl": "https://www.canva.com/d/fOgqPPFF4_ZmI-8",
-      "statusEvidence": "Existing registry projection: Widescreen \u00b7 1,920 \u00d7 1,080",
+      "statusEvidence": null,
       "thumbnail": null,
-      "registered": true
+      "registered": false,
+      "suggestedStatus": "Reference"
     },
     {
       "id": "external:https://www.canva.com/d/3uzSVLhg-fQjr_1",
@@ -111043,10 +111017,9 @@
       "url": "https://www.canva.com/d/3uzSVLhg-fQjr_1",
       "title": "3uzSVLhg-fQjr_1",
       "areas": [
-        "Brand",
-        "Socials"
+        "Event materials"
       ],
-      "status": "In progress",
+      "status": "Unlabeled",
       "format": "external link",
       "size": null,
       "sourceLiveFile": "https://www.canva.com/d/3uzSVLhg-fQjr_1",
@@ -111055,13 +111028,12 @@
       ],
       "orphan": false,
       "updated": null,
-      "currentReferences": [
-        "src/lib/sjb-myke-towers.ts"
-      ],
+      "currentReferences": [],
       "canonicalUrl": "https://www.canva.com/d/3uzSVLhg-fQjr_1",
-      "statusEvidence": "Existing registry projection: Wide billboard \u00b7 1,728 \u00d7 512",
+      "statusEvidence": null,
       "thumbnail": null,
-      "registered": true
+      "registered": false,
+      "suggestedStatus": "Reference"
     },
     {
       "id": "external:https://www.canva.com/d/VJb3WmExf8qnQky",
@@ -111069,10 +111041,9 @@
       "url": "https://www.canva.com/d/VJb3WmExf8qnQky",
       "title": "VJb3WmExf8qnQky",
       "areas": [
-        "Brand",
-        "Socials"
+        "Event materials"
       ],
-      "status": "In progress",
+      "status": "Unlabeled",
       "format": "external link",
       "size": null,
       "sourceLiveFile": "https://www.canva.com/d/VJb3WmExf8qnQky",
@@ -111081,13 +111052,12 @@
       ],
       "orphan": false,
       "updated": null,
-      "currentReferences": [
-        "src/lib/sjb-myke-towers.ts"
-      ],
+      "currentReferences": [],
       "canonicalUrl": "https://www.canva.com/d/VJb3WmExf8qnQky",
-      "statusEvidence": "Existing registry projection: Wide billboard \u00b7 1,728 \u00d7 512",
+      "statusEvidence": null,
       "thumbnail": null,
-      "registered": true
+      "registered": false,
+      "suggestedStatus": "Reference"
     },
     {
       "id": "external:https://www.canva.com/d/O6tkcP1Rk6Cdvbm",
@@ -111095,10 +111065,9 @@
       "url": "https://www.canva.com/d/O6tkcP1Rk6Cdvbm",
       "title": "O6tkcP1Rk6Cdvbm",
       "areas": [
-        "Brand",
-        "Socials"
+        "Event materials"
       ],
-      "status": "In progress",
+      "status": "Unlabeled",
       "format": "external link",
       "size": null,
       "sourceLiveFile": "https://www.canva.com/d/O6tkcP1Rk6Cdvbm",
@@ -111107,13 +111076,12 @@
       ],
       "orphan": false,
       "updated": null,
-      "currentReferences": [
-        "src/lib/sjb-myke-towers.ts"
-      ],
+      "currentReferences": [],
       "canonicalUrl": "https://www.canva.com/d/O6tkcP1Rk6Cdvbm",
-      "statusEvidence": "Existing registry projection: Compact billboard \u00b7 840 \u00d7 400",
+      "statusEvidence": null,
       "thumbnail": null,
-      "registered": true
+      "registered": false,
+      "suggestedStatus": "Reference"
     },
     {
       "id": "external:https://www.canva.com/d/II4C-LrN_XkGZF_",
@@ -111121,10 +111089,9 @@
       "url": "https://www.canva.com/d/II4C-LrN_XkGZF_",
       "title": "II4C-LrN_XkGZF_",
       "areas": [
-        "Brand",
-        "Socials"
+        "Event materials"
       ],
-      "status": "In progress",
+      "status": "Unlabeled",
       "format": "external link",
       "size": null,
       "sourceLiveFile": "https://www.canva.com/d/II4C-LrN_XkGZF_",
@@ -111133,13 +111100,12 @@
       ],
       "orphan": false,
       "updated": null,
-      "currentReferences": [
-        "src/lib/sjb-myke-towers.ts"
-      ],
+      "currentReferences": [],
       "canonicalUrl": "https://www.canva.com/d/II4C-LrN_XkGZF_",
-      "statusEvidence": "Existing registry projection: Compact billboard \u00b7 840 \u00d7 400",
+      "statusEvidence": null,
       "thumbnail": null,
-      "registered": true
+      "registered": false,
+      "suggestedStatus": "Reference"
     },
     {
       "id": "external:https://www.canva.com/d/HIqhmqMOJ0W6-tW",
@@ -111160,6 +111126,7 @@
       "orphan": false,
       "updated": null,
       "currentReferences": [
+        "src/lib/sjb-canva-editable.ts",
         "src/lib/sjb-recent-canva.ts"
       ],
       "canonicalUrl": "https://www.canva.com/d/HIqhmqMOJ0W6-tW",
@@ -111213,6 +111180,7 @@
       "orphan": false,
       "updated": null,
       "currentReferences": [
+        "src/lib/sjb-canva-editable.ts",
         "src/lib/sjb-recent-canva.ts"
       ],
       "canonicalUrl": "https://www.canva.com/d/37mKceqzDSH9TVk",
@@ -111240,6 +111208,7 @@
       "orphan": false,
       "updated": null,
       "currentReferences": [
+        "src/lib/sjb-canva-editable.ts",
         "src/lib/sjb-recent-canva.ts"
       ],
       "canonicalUrl": "https://www.canva.com/d/c8z-O7lhheTyYnx",
@@ -111267,6 +111236,7 @@
       "orphan": false,
       "updated": null,
       "currentReferences": [
+        "src/lib/sjb-canva-editable.ts",
         "src/lib/sjb-recent-canva.ts"
       ],
       "canonicalUrl": "https://www.canva.com/d/YBTerTnuvbWuugv",
@@ -111294,6 +111264,7 @@
       "orphan": false,
       "updated": null,
       "currentReferences": [
+        "src/lib/sjb-canva-editable.ts",
         "src/lib/sjb-recent-canva.ts"
       ],
       "canonicalUrl": "https://www.canva.com/d/ACSyH_t-uYcPiG3",
@@ -111373,6 +111344,7 @@
       "orphan": false,
       "updated": null,
       "currentReferences": [
+        "src/lib/sjb-canva-editable.ts",
         "src/lib/sjb-recent-canva.ts"
       ],
       "canonicalUrl": "https://www.canva.com/d/Jwy-GKe62_LdX9D",
@@ -111400,6 +111372,7 @@
       "orphan": false,
       "updated": null,
       "currentReferences": [
+        "src/lib/sjb-canva-editable.ts",
         "src/lib/sjb-recent-canva.ts"
       ],
       "canonicalUrl": "https://www.canva.com/d/COB-TjQ9W5HxXs9",
@@ -111427,6 +111400,7 @@
       "orphan": false,
       "updated": null,
       "currentReferences": [
+        "src/lib/sjb-canva-editable.ts",
         "src/lib/sjb-recent-canva.ts"
       ],
       "canonicalUrl": "https://www.canva.com/d/5c667dvode8X5-_",
@@ -111557,6 +111531,7 @@
       "orphan": false,
       "updated": null,
       "currentReferences": [
+        "src/lib/sjb-canva-editable.ts",
         "src/lib/sjb-selected-billboards.ts"
       ],
       "canonicalUrl": "https://www.canva.com/d/DaUjJefcx3xnxHk",
@@ -111583,6 +111558,7 @@
       "orphan": false,
       "updated": null,
       "currentReferences": [
+        "src/lib/sjb-canva-editable.ts",
         "src/lib/sjb-selected-billboards.ts"
       ],
       "canonicalUrl": "https://www.canva.com/d/n_VrofzJnJ1KY5z",
@@ -111609,6 +111585,7 @@
       "orphan": false,
       "updated": null,
       "currentReferences": [
+        "src/lib/sjb-canva-editable.ts",
         "src/lib/sjb-selected-billboards.ts"
       ],
       "canonicalUrl": "https://www.canva.com/d/hDSkpqTm3Xe0I-E",
@@ -111635,6 +111612,7 @@
       "orphan": false,
       "updated": null,
       "currentReferences": [
+        "src/lib/sjb-canva-editable.ts",
         "src/lib/sjb-selected-billboards.ts"
       ],
       "canonicalUrl": "https://www.canva.com/d/ld7OjPwr714nCdA",
@@ -111661,6 +111639,7 @@
       "orphan": false,
       "updated": null,
       "currentReferences": [
+        "src/lib/sjb-canva-editable.ts",
         "src/lib/sjb-selected-billboards.ts"
       ],
       "canonicalUrl": "https://www.canva.com/d/MOgKnFmsXuVuoyS",
@@ -111687,6 +111666,7 @@
       "orphan": false,
       "updated": null,
       "currentReferences": [
+        "src/lib/sjb-canva-editable.ts",
         "src/lib/sjb-selected-billboards.ts"
       ],
       "canonicalUrl": "https://www.canva.com/d/MmF0zA8yjgUftKf",
@@ -114048,6 +114028,7 @@
       "orphan": false,
       "updated": null,
       "currentReferences": [
+        "src/lib/sjb-canva-editable.ts",
         "src/lib/sjb-team-billboards.ts"
       ],
       "canonicalUrl": "https://www.canva.com/d/SghenCXuhP8KnOG",
@@ -114074,6 +114055,7 @@
       "orphan": false,
       "updated": null,
       "currentReferences": [
+        "src/lib/sjb-canva-editable.ts",
         "src/lib/sjb-team-billboards.ts"
       ],
       "canonicalUrl": "https://www.canva.com/d/jgl6hXqGoY3NwCQ",
@@ -114100,6 +114082,7 @@
       "orphan": false,
       "updated": null,
       "currentReferences": [
+        "src/lib/sjb-canva-editable.ts",
         "src/lib/sjb-team-billboards.ts"
       ],
       "canonicalUrl": "https://www.canva.com/d/RU66y-s5PVdd7a0",
@@ -114126,6 +114109,7 @@
       "orphan": false,
       "updated": null,
       "currentReferences": [
+        "src/lib/sjb-canva-editable.ts",
         "src/lib/sjb-team-billboards.ts"
       ],
       "canonicalUrl": "https://www.canva.com/d/qiPxAsUVtcn6HR4",
@@ -114178,10 +114162,11 @@
       "orphan": false,
       "updated": null,
       "currentReferences": [
+        "src/lib/sjb-canva-editable.ts",
         "src/lib/sjb-workstreams.ts"
       ],
       "canonicalUrl": "https://www.canva.com/d/YKFk0h1REyThkc6",
-      "statusEvidence": "Existing registry projection: Live file \u00b7 Canva",
+      "statusEvidence": "Existing registry projection: Live file \u00b7 Canva \u00b7 Original Canva (sign-in may be required)",
       "thumbnail": null,
       "registered": true
     },

@@ -27,7 +27,7 @@ describe("Bowl event isolation", () => {
     ]);
   });
   it("provides separate print, signage, event-material and marketing areas with specific destinations", () => {
-    expect(sjbEventAreas(true).map((area) => area.id)).toEqual(["brand", "tailgate", "main-stage", "creator-zone", "marketing", "app", "print", "signage", "event-materials", "creator-references", "venue", "production", "share"]);
+    expect(sjbEventAreas(true).map((area) => area.id)).toEqual(["brand", "tailgate", "main-stage", "creator-zone", "marketing", "app", "sponsors", "print", "signage", "event-materials", "creator-references", "venue", "production", "share"]);
     expect(SJB_EVENT_AREAS.find((area) => area.id === "print")?.tools.map((tool) => tool.link.hash)).toEqual(["print-materials", "team-trifold", "print-DAHbYLnqkFo", "print-DAHcsOLENOk", "print-DAHctm9EcLg", "print-DAHcl41dccs", "gift-certificate-files"]);
     expect(SJB_EVENT_AREAS.find((area) => area.id === "signage")?.tools.map((tool) => tool.link.hash).filter(Boolean)).toEqual(["event-signs", "hotel-elevators", "feather-flags", "bus-wraps"]);
   });

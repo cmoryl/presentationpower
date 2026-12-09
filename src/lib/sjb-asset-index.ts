@@ -5,6 +5,7 @@ import orphanRecords from './sjb-asset-orphans.json';
 import { SJB_SOCIAL_ARCHIVE } from './sjb-social-archive';
 import { SJB_APPROVED_SHIRT } from './sjb-approved-shirt';
 import { SJB_STAGE_ILLUSTRATOR_SETS } from './sjb-stage-illustrator';
+import { SJB_HOTEL_ELEVATORS } from './sjb-hotel-elevators';
 import { SJB_VIP_HEADER, SJB_ENTRANCE_REFERENCES } from './sjb-entrances';
 import { sjbMasterAssets, type SjbSelectableAsset } from './sjb-asset-selection';
 import { SJB_WORKSTREAMS } from './sjb-workstreams';
@@ -116,7 +117,7 @@ function project(value: unknown, context: Projection, inheritedTitle = '') {
     } else if (val && typeof val === 'object') project(val, { ...context, ...(source ? { sourceLiveFile: source } : {}) }, text);
   }
 }
-for (const work of SJB_WORKSTREAMS) project(work, { area: inferBowlArea(work.id), status: work.status === 'concept' || work.status === 'exploratory' ? 'Test' : work.status === 'live' ? 'Current' : 'In progress', adminOnly: work.adminOnly === true || work.id === 'creator-zone', sourceLiveFile: work.liveFile.url ?? work.liveFile.label, updated: work.updated });
+for (const work of SJB_WORKSTREAMS) project(work, { area: inferBowlArea(work.id), status: work.status === 'concept' || work.status === 'exploratory' ? 'Test' : work.status === 'live' || work.status === 'released' ? 'Current' : 'In progress', adminOnly: work.adminOnly === true || work.id === 'creator-zone', sourceLiveFile: work.liveFile.url ?? work.liveFile.label, updated: work.updated });
 project(SJB_DESIGNER_FILES, { area: 'Brand' });
 project(SJB_PUBLIC_DESIGNER_FILES, { area: 'Brand', public: true });
 for (const look of SJB_TAILGATE_STAGE_LOOKS) project(look, { area: 'Tailgate', status: look.id === 'a' ? 'Current' : 'Test' });
@@ -157,6 +158,7 @@ project(SJB_FEATHER_FLAGS, { area: 'Signage', status: 'Current', public: true })
 project(SJB_BUS_WINDOW_SETS, { area: 'Signage', status: 'Current', public: true });
 project(SJB_BUS_WINDOW_PACKAGE, { area: 'Signage', status: 'Current', public: true });
 project(SJB_TAILGATE_LIVE_FILE, { area: 'Signage', status: 'Current', public: true });
+project(SJB_HOTEL_ELEVATORS, { area: 'Signage', status: 'Current', public: true });
 project(SJB_TAILGATE_WHITE_BANNER, { area: 'Signage', status: 'Test', public: true });
 project(SJB_EL_GRAN_COMBO_CANVA, { area: 'Tailgate', status: 'In progress' });
 for (const original of sjbMasterAssets()) {

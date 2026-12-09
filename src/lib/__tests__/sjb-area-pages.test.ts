@@ -22,7 +22,7 @@ describe("Shared Bowl areas", () => {
     expect(requiresSignInPath("/events/next/maps/london")).toBe(true);
   });
   it("orders the three areas immediately after Brand & logos without moving the remaining groups", () => {
-    expect(SJB_EVENT_AREAS.map(area => area.id)).toEqual(["brand", "tailgate", "main-stage", "creator-zone", "marketing", "app", "print", "signage", "event-materials", "creator-references", "venue", "production", "share"]);
+    expect(SJB_EVENT_AREAS.map(area => area.id)).toEqual(["brand", "tailgate", "main-stage", "creator-zone", "marketing", "app", "sponsors", "print", "signage", "event-materials", "creator-references", "venue", "production", "share"]);
   });
   it("puts each Main stage section in the internal group with its actual anchor", () => {
     const group = SJB_EVENT_AREAS.find(area => area.id === "main-stage");

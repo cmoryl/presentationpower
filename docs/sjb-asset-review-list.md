@@ -2,7 +2,7 @@
 
 Internal review only. Suggestions require TransPerfect confirmation and are NOT applied to the index. No approval or access change.
 
-Frozen Phase A cohort: 4,372 items. Remaining Unlabeled: 2,360.
+Frozen Phase A cohort: 4,372 items. Remaining Unlabeled: 2,377.
 
 | Area | Unlabeled |
 | --- | ---: |
@@ -12,7 +12,7 @@ Frozen Phase A cohort: 4,372 items. Remaining Unlabeled: 2,360.
 | Creator Zone | 2 |
 | Credentials | 5 |
 | Email | 74 |
-| Event materials | 214 |
+| Event materials | 231 |
 | Print | 81 |
 | Signage | 113 |
 | Socials | 715 |
@@ -1035,7 +1035,7 @@ Frozen Phase A cohort: 4,372 items. Remaining Unlabeled: 2,360.
 | /__l5e/assets-v1/65fc94a9-2c7f-475f-b870-9331d5c89821/sjb-email-silhouette-en.png | sjb-email-silhouette-en.png | src/assets/sjb/sjb-email-silhouette-en.png.asset.json | Reference |
 | /__l5e/assets-v1/f229ec6c-f620-4146-92bc-5bff17b067d1/sjb-email-silhouette-es.png | sjb-email-silhouette-es.png | src/assets/sjb/sjb-email-silhouette-es.png.asset.json | Reference |
 
-## Event materials (214)
+## Event materials (231)
 
 | Thumbnail path | Title | Source path | Suggested status — confirm only |
 | --- | --- | --- | --- |
@@ -1047,18 +1047,35 @@ Frozen Phase A cohort: 4,372 items. Remaining Unlabeled: 2,360.
 | No thumbnail recorded | football-sun-belt-conference-announces-historic-primary-agreement-with-transperfect-san-juan-bowl.aspx | https://sunbeltsports.org/news/2026/10/22/football-sun-belt-conference-announces-historic-primary-agreement-with-transperfect-san-juan-bowl.aspx | Reference |
 | No thumbnail recorded | assets | https://transperfectelement.lovable.app/share/san-juan-bowl/assets | Reference |
 | No thumbnail recorded | No thumbnail recorded | https://www.canva.com/ | Reference |
+| No thumbnail recorded | 0AdVCkj-bnescpz | https://www.canva.com/d/0AdVCkj-bnescpz | Reference |
 | No thumbnail recorded | 0l7xAArZ2kzqpUQ | https://www.canva.com/d/0l7xAArZ2kzqpUQ | Reference |
+| No thumbnail recorded | 1c_GID0HmFUydU4 | https://www.canva.com/d/1c_GID0HmFUydU4 | Reference |
 | No thumbnail recorded | 3KrCi1A7AgBv5V0 | https://www.canva.com/d/3KrCi1A7AgBv5V0 | Reference |
+| No thumbnail recorded | 3uzSVLhg-fQjr_1 | https://www.canva.com/d/3uzSVLhg-fQjr_1 | Reference |
+| No thumbnail recorded | 675jGVYBeae2YT8 | https://www.canva.com/d/675jGVYBeae2YT8 | Reference |
+| No thumbnail recorded | AITpdg22ScX7Ftm | https://www.canva.com/d/AITpdg22ScX7Ftm | Reference |
 | No thumbnail recorded | ClZEcGvgRohn03R | https://www.canva.com/d/ClZEcGvgRohn03R | Reference |
+| No thumbnail recorded | D-tHbYnT-8ogkMX | https://www.canva.com/d/D-tHbYnT-8ogkMX | Reference |
 | No thumbnail recorded | E4BPOu7Ub9emOy7 | https://www.canva.com/d/E4BPOu7Ub9emOy7 | Reference |
 | No thumbnail recorded | Himiv2J50NhS4OV | https://www.canva.com/d/Himiv2J50NhS4OV | Reference |
+| No thumbnail recorded | II4C-LrN_XkGZF_ | https://www.canva.com/d/II4C-LrN_XkGZF_ | Reference |
 | No thumbnail recorded | J2vQ71hQc6NsFek | https://www.canva.com/d/J2vQ71hQc6NsFek | Reference |
+| No thumbnail recorded | K8kfHFAYLgKCg2W | https://www.canva.com/d/K8kfHFAYLgKCg2W | Reference |
 | No thumbnail recorded | KRvpXAa9iCARm2p | https://www.canva.com/d/KRvpXAa9iCARm2p | Reference |
+| No thumbnail recorded | O6tkcP1Rk6Cdvbm | https://www.canva.com/d/O6tkcP1Rk6Cdvbm | Reference |
+| No thumbnail recorded | OL2dtDbOrBpktNU | https://www.canva.com/d/OL2dtDbOrBpktNU | Reference |
 | No thumbnail recorded | TCH9aCkJimUgJ1A | https://www.canva.com/d/TCH9aCkJimUgJ1A | Reference |
+| No thumbnail recorded | VJb3WmExf8qnQky | https://www.canva.com/d/VJb3WmExf8qnQky | Reference |
 | No thumbnail recorded | Y97Am8sXKE8-wnL | https://www.canva.com/d/Y97Am8sXKE8-wnL | Reference |
+| No thumbnail recorded | YRX56ihPYQvtWao | https://www.canva.com/d/YRX56ihPYQvtWao | Reference |
+| No thumbnail recorded | e4DdDlVqyZJnmcP | https://www.canva.com/d/e4DdDlVqyZJnmcP | Reference |
+| No thumbnail recorded | fOgqPPFF4_ZmI-8 | https://www.canva.com/d/fOgqPPFF4_ZmI-8 | Reference |
 | No thumbnail recorded | jvVgZI6q59KDnc6 | https://www.canva.com/d/jvVgZI6q59KDnc6 | Reference |
 | No thumbnail recorded | o58jgb5lTxS5Tb3 | https://www.canva.com/d/o58jgb5lTxS5Tb3 | Reference |
+| No thumbnail recorded | q4egkhtlWAH1Pc5 | https://www.canva.com/d/q4egkhtlWAH1Pc5 | Reference |
 | No thumbnail recorded | rRvdVVDCOVyBOrZ | https://www.canva.com/d/rRvdVVDCOVyBOrZ | Reference |
+| No thumbnail recorded | tCW5rLpRZ6_dSKx | https://www.canva.com/d/tCW5rLpRZ6_dSKx | Reference |
+| No thumbnail recorded | ysXp3egcOHwpd-X | https://www.canva.com/d/ysXp3egcOHwpd-X | Reference |
 | No thumbnail recorded | edit | https://www.canva.com/design/DAHa0AG00r0/23QlIdva1RcuPop2ZHjfxA/edit | Reference |
 | No thumbnail recorded | ?api=1&query=Hiram+Bithorn+Stadium+San+Juan+Puerto+Rico | https://www.google.com/maps/search/?api=1&query=Hiram+Bithorn+Stadium+San+Juan+Puerto+Rico | Reference |
 | No thumbnail recorded | No thumbnail recorded | https://www.sanjuanbowl.com/ | Reference |

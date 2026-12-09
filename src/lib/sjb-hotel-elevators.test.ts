@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SJB_HOTEL_ELEVATORS } from "./sjb-hotel-elevators";
+import { SJB_ASSET_INDEX } from "./sjb-asset-index";
 
 describe("Sonesta elevator panel measurements", () => {
   it("places all three confirmed door divisions at the vertical centre", () => {
@@ -27,6 +28,13 @@ describe("Sonesta elevator panel measurements", () => {
   it("keeps Elevator #3 at 41 × 83 ¾ inches", () => {
     const panel = SJB_HOTEL_ELEVATORS.find((p) => p.id === "hotel-elevator-3");
     expect([panel?.wIn, panel?.hIn]).toEqual([41, 83.75]);
+  });
+  it("keeps the released elevator files current in the asset index", () => {
+    const urls = SJB_HOTEL_ELEVATORS.flatMap((p) => [p.pdf, p.svg, p.png, p.guides.pdf, p.guides.svg, p.guides.png]);
+    expect(urls).toHaveLength(18);
+    for (const url of urls) {
+      expect(SJB_ASSET_INDEX.find((a) => a.url === url)?.status).toBe("Current");
+    }
   });
   it("registers separately sized vector files for all three Sonesta elevators", () => {
     expect(SJB_HOTEL_ELEVATORS).toHaveLength(3);
