@@ -23,7 +23,7 @@ describe("Bowl design-session governance", () => {
   it("links each elevator's current guided SVG and PDF from the production register", () => {
     const links = SJB_WORKSTREAMS.find((w) => w.id === "hotel-elevators")?.links;
     expect(links).toHaveLength(7);
-    expect(links?.[0]?.url).toMatch(/\/sonesta-hotel-elevators-v3\.zip$/);
+    expect(links?.[0]?.url).toMatch(/\/sonesta-hotel-elevators-v4\.zip$/);
     expect(links?.slice(1).map((link) => link.url)).toEqual(
       SJB_HOTEL_ELEVATORS.flatMap((panel) => [panel.guides.svg, panel.guides.pdf]),
     );
