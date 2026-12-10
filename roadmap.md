@@ -665,3 +665,4 @@
 ## Tailgate photo wall design (December 9)
 - [x] Designed entry photo wall review in Look B style with badge and team logos; registered in production.
 - [x] Long horizontal 40 × 4 ft sign in the same effect, all-vector SVG; shown under Entrance portal.
+- [x] Inverted long sign with flat offset-shadow depth.

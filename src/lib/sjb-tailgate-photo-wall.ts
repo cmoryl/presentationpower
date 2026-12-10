@@ -27,3 +27,18 @@ export const SJB_LONG_SIGN_DESIGN = {
   filename: "sjb-tailgate-longsign-designed-none-480x48in-review",
   note: "40 × 4 ft (the measured entrance-header size), drawn at 1:10 (48 × 4.8 in file). All vector: the navy/gold pattern from the Look B stage front is traced into editable shapes in GROUND, with TEAMS and BADGE groups above. Unchanged white-outline badge centred; Fresno State left, South Alabama right. Supplied entrance header artwork is unchanged; bleed and finishing not confirmed.",
 } as const;
+
+import isvg from "@/assets/sjb-tailgate-photo-wall/sjb-tailgate-longsign-inverted-none-480x48in-review.svg.asset.json";
+import ipdf from "@/assets/sjb-tailgate-photo-wall/sjb-tailgate-longsign-inverted-none-480x48in-review.pdf.asset.json";
+import ipng from "@/assets/sjb-tailgate-photo-wall/sjb-tailgate-longsign-inverted-none-480x48in-review.png.asset.json";
+
+/** Inverted long sign: gold centre and pattern on navy ends, with flat two-tone offset shadows for depth (no glow or gradients). */
+export const SJB_LONG_SIGN_INVERTED = {
+  id: "tailgate-long-sign-inverted",
+  label: "Long horizontal sign · Inverted with depth · Designed review",
+  wIn: 480, hIn: 48, scale: "1:10",
+  status: "In progress · Not for release",
+  svg: isvg.url, pdf: ipdf.url, image: ipng.url,
+  filename: "sjb-tailgate-longsign-inverted-none-480x48in-review",
+  note: "Inverted colours of the long sign: gold centre and gold pattern fading into navy ends. Depth comes from a hard offset DEPTH-SHADOW layer (flat darker tone), keeping the logo-style flat look. Light centre, so the regular full-colour badge is used. All vector; team panels carry the same hard shadow. Bleed and finishing not confirmed.",
+} as const;
