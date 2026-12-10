@@ -24,7 +24,7 @@ export function SocialAreaPage() {
   const talent = SJB_TALENT_BANNER.filter(s => s.lang === 'en' && s.kind === 'social');
   const recent = [
     ...SJB_TEAM_ANNOUNCE_POSTS.slice(0, 2).map(p => ({ key: p.key, image: p.url, title: p.nameEn, tag: 'Team reveal', ready: true, hash: 'ready-to-post' })),
-    ...talent.slice(0, 2).map(t => ({ key: t.id, image: t.image, title: `Talent banner · ${t.label}`, tag: 'Performers', ready: false, hash: 'performers' })),
+    ...talent.slice(0, 2).map(t => ({ key: t.id, image: t.image, title: `Talent banner · ${t.label}`, tag: 'Performers', ready: true, hash: 'performers' })),
   ];
   const board = SJB_SELECTED_BILLBOARDS[0];
   const previews: Record<string, string> = {

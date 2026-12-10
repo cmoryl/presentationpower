@@ -12,6 +12,9 @@ import p10 from "@/assets/sjb-entertainment-banner/sjb-socials-entertainment-mat
 import p11 from "@/assets/sjb-entertainment-banner/sjb-socials-entertainment-matchup-840x400-es.png.asset.json";
 import type { SjbTalentBannerSize } from "@/lib/sjb-talent-banner";
 
+/** Still awaiting the owner's review of the new layouts. */
+export const SJB_ENTERTAINMENT_BANNER_RELEASE = { status: "In progress", forRelease: false, label: "In progress · Not for release" } as const;
+
 /** Canva folder holding every entertainment banner size in English and Spanish. */
 export const SJB_ENTERTAINMENT_BANNER_FOLDER = "https://www.canva.com/folder/FAHdWJKvn2E";
 

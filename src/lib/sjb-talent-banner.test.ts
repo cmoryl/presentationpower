@@ -14,3 +14,11 @@ describe("talent banner sizes", () => {
     expect(SJB_TALENT_BANNER.filter((s) => s.original).map((s) => s.id)).toEqual(["DAHdVLVR-8k"]);
   });
 });
+
+import { SJB_TALENT_BANNER_RELEASE as TALENT_RELEASE } from "./sjb-talent-banner";
+import { SJB_ENTERTAINMENT_BANNER_RELEASE } from "./sjb-entertainment-banner";
+import { describe as d2, expect as e2, it as i2 } from "vitest";
+d2("banner release status", () => {
+  i2("talent banner is released after owner approval", () => e2(TALENT_RELEASE.forRelease).toBe(true));
+  i2("entertainment banner stays not for release until its layouts are reviewed", () => e2(SJB_ENTERTAINMENT_BANNER_RELEASE.forRelease).toBe(false));
+});

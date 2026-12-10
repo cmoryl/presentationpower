@@ -11,7 +11,8 @@ import es628 from "@/assets/sjb-talent-banner/sjb-socials-talent-egc-myke-1200x6
 import es1728 from "@/assets/sjb-talent-banner/sjb-socials-talent-egc-myke-1728x512-es-v2.png.asset.json";
 import es840 from "@/assets/sjb-talent-banner/sjb-socials-talent-egc-myke-840x400-es-v2.png.asset.json";
 
-export const SJB_TALENT_BANNER_RELEASE = { status: "In progress", forRelease: false, label: "In progress · Not for release" } as const;
+/** Approved by the owner on December 10, 2026 — released. */
+export const SJB_TALENT_BANNER_RELEASE = { status: "Released", forRelease: true, label: "Released · Approved December 10, 2026" } as const;
 
 /** Canva folder holding every talent banner size in English and Spanish. */
 export const SJB_TALENT_BANNER_FOLDER = "https://www.canva.com/folder/FAHdVr1zwbc";
