@@ -1,4 +1,4 @@
-import { Download } from "lucide-react";
+import { Download, ExternalLink } from "lucide-react";
 import { Button } from "@/design-system/element";
 import { useQuery } from "@tanstack/react-query";
 import { getSjbCredentialFiles } from "@/lib/sjb-credential-files.functions";
@@ -9,6 +9,9 @@ import { SJB_BADGE_SIZE } from "@/lib/sjb-merch-comps";
 import { SJB_APPROVED_SHIRT } from "@/lib/sjb-approved-shirt";
 import { useSjbIsAdmin } from "@/components/events/SjbPrivateAssets";
 import { PlanZoomFrame } from "@/components/events/PlanZoomFrame";
+import merchMartPrices from "@/assets/sjb-merch/sjb-merch-mart-prices.png.asset.json";
+
+const MERCH_MART_CANVA = "https://www.canva.com/d/BRO57ojri2YRU70";
 
 function VoidMark() {
   return <span className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-label="Void example"><span className="rotate-[-25deg] border-4 border-destructive bg-background/90 px-4 py-2 text-4xl font-bold text-destructive">VOID</span></span>;
@@ -69,6 +72,15 @@ export function SjbShirtsPage() {
     <p className="mt-3 max-w-3xl text-sm text-muted-foreground">{SJB_APPROVED_SHIRT.note}</p>
     <div className="mt-6 max-w-3xl"><PlanZoomFrame label={SJB_APPROVED_SHIRT.title}><img src={SJB_APPROVED_SHIRT.preview} alt="Final San Juan Bowl matchup T-shirt artwork" className="h-auto w-full" /></PlanZoomFrame></div>
     <Button asChild className="mt-5"><a href={SJB_APPROVED_SHIRT.original} download={SJB_APPROVED_SHIRT.filename}><Download aria-hidden />Original Illustrator file</a></Button>
+    <section id="merch-mart" className="mt-12 scroll-mt-48 border-t border-border pt-8">
+      <h2 className="text-2xl font-semibold text-foreground">Merch Mart price sheet</h2>
+      <p className="mt-2 max-w-3xl text-sm text-muted-foreground">Suggested prices in USD, A3 print. Review draft — final pricing and print approval pending.</p>
+      <div className="mt-5 max-w-md"><PlanZoomFrame label="Merch Mart price sheet"><img src={merchMartPrices.url} alt="San Juan Bowl Merch Mart suggested price sheet" className="h-auto w-full" /></PlanZoomFrame></div>
+      <div className="mt-5 flex flex-wrap gap-3">
+        <Button asChild><a href={MERCH_MART_CANVA} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Live Canva file</a></Button>
+        <Button asChild variant="outline"><a href={merchMartPrices.url} download="sjb-merch-mart-prices.png"><Download aria-hidden />PNG preview</a></Button>
+      </div>
+    </section>
     {isAdmin && <details className="mt-12 border-t border-border pt-5"><summary className="cursor-pointer font-semibold">Earlier shirt comps · Admin only</summary><SjbShirtsAdminPage /></details>}
   </main>;
 }

@@ -594,6 +594,7 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
       { label: "Credentials", detail: "Eleven credential designs and the supplied terms sheet.", link: { to: "/events/san-juan-bowl/badges", hash: "bowl-credentials" } },
       { label: "Lanyards", detail: "Supplied vector template and five colourways.", link: { to: "/events/san-juan-bowl/badges", hash: "bowl-lanyards" } },
       { label: "T-shirts", detail: "Approved matchup shirt artwork and original Illustrator download.", link: { to: "/events/san-juan-bowl/tshirts" } },
+      { label: "Merch Mart price sheet", detail: "Suggested USD prices, live Canva file and preview.", link: { to: "/events/san-juan-bowl/tshirts", hash: "merch-mart" } },
       { label: "Flag football jerseys", detail: "Sublimated proof direction and open logo confirmation.", link: { to: "/events/san-juan-bowl/production", hash: "flag-football-jerseys" } },
       { label: "Myke Towers · Halftime performance", detail: "Halftime design assets, live Canva files and examples in six sizes.", link: { to: "/events/san-juan-bowl/production", hash: "myke-towers" } },
     ],
