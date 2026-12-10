@@ -4,6 +4,7 @@ import lifecycle from './sjb-asset-lifecycle.json';
 import orphanRecords from './sjb-asset-orphans.json';
 import { SJB_SOCIAL_ARCHIVE } from './sjb-social-archive';
 import { SJB_APPROVED_SHIRT } from './sjb-approved-shirt';
+import { SJB_TAILGATE_ENTRANCE_BANNER as EB } from './sjb-tailgate-entrance-banner';
 import { SJB_STAGE_ILLUSTRATOR_SETS } from './sjb-stage-illustrator';
 import { SJB_HOTEL_ELEVATORS } from './sjb-hotel-elevators';
 import { SJB_VIP_HEADER, SJB_ENTRANCE_REFERENCES } from './sjb-entrances';
@@ -127,6 +128,7 @@ project(SJB_TAILGATE_B_CORRECTION_PIECES, { area: 'Tailgate', status: 'Test', up
 project(SJB_TAILGATE_B_TEMPLATE, { area: 'Tailgate', status: 'Test', updated: SJB_TAILGATE_B_TEMPLATE.updated });
 project(SJB_TAILGATE_B_TEMPLATE_PIECES, { area: 'Tailgate', status: 'Test', updated: SJB_TAILGATE_B_TEMPLATE.updated });
 project(SJB_TAILGATE_LIVE_LAYOUTS, { area: 'Tailgate', status: 'Current' });
+project(EB, { area: 'Tailgate', status: 'In progress', updated: EB.updated });
 project(SJB_STAGE_ILLUSTRATOR_SETS, { area: 'Tailgate', status: 'In progress', kind: 'live source' });
 project(SJB_VIP_HEADER, { area: 'Tailgate', status: 'In progress' });
 project(SJB_ENTRANCE_REFERENCES, { area: 'Tailgate', status: 'Reference', kind: 'dimension drawing' });

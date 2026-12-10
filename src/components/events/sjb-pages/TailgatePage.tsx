@@ -16,6 +16,7 @@ import { ElGranComboMaterials } from "./ElGranComboMaterials";
 import { SJB_VIP_HEADER, SJB_ENTRANCE_REFERENCES, SJB_BARRIER_BANNER } from '@/lib/sjb-entrances';
 import { TailgateSourceDownloads } from './TailgateSourceDownloads';
 import { SJB_PHOTO_WALL_DESIGN as PW, SJB_LONG_SIGN_DESIGN as LS, SJB_LONG_SIGN_INVERTED as LI, SJB_TAILGATE_VECTOR_SET as VSET } from '@/lib/sjb-tailgate-photo-wall';
+import { SJB_TAILGATE_ENTRANCE_BANNER as EB } from '@/lib/sjb-tailgate-entrance-banner';
 
 type Section = (typeof SJB_TAILGATE_SECTIONS)[number];
 export interface TailgatePageProps { className?: string }
@@ -38,6 +39,7 @@ function TailgateSectionContent({ section }: { section: Section }) {
     const piece = tailgateAreaPiece(section.pieceId);
     if (!piece) return null;
     return <>
+      {section.id === 'entrance-portal' && <ProductionVisuals notForRelease={EB.status} layout="wide" visuals={[{ label: EB.label, image: EB.image, source: EB.note, files: [{ label: 'Live editable banner SVG', url: EB.svg, download: `${EB.filename}.svg` }, { label: 'Banner review PDF', url: EB.pdf, download: `${EB.filename}.pdf` }, { label: 'Banner PNG preview', url: EB.image, download: `${EB.filename}.png` }, { label: 'Complete banner package', url: EB.zip, download: `${EB.filename}.zip` }] }]} />}
       {section.id === 'photo-wall' && <ProductionVisuals notForRelease={PW.status} layout="wide" visuals={[{ label: PW.label, image: PW.image, source: PW.note, files: [{ label: 'Live editable SVG', url: PW.svg, download: `${PW.filename}.svg` }, { label: 'Review PDF', url: PW.pdf, download: `${PW.filename}.pdf` }, { label: 'PNG preview', url: PW.image, download: `${PW.filename}.png` }] }]} />}
       {section.id === 'entrance-portal' && <ProductionVisuals notForRelease={LS.status} layout="wide" visuals={[LS, LI].map(v => ({ label: v.label, image: v.image, source: v.note, files: [{ label: 'Live editable SVG (all vector)', url: v.svg, download: `${v.filename}.svg` }, { label: 'Review PDF', url: v.pdf, download: `${v.filename}.pdf` }, { label: 'PNG preview', url: v.image, download: `${v.filename}.png` }] }))}  />}
       {(section.id === 'entrance-portal' || section.id === 'photo-wall') && <p className="mt-3 text-sm"><a className="underline font-medium" href={VSET.url} download="sjb-tailgate-vector-svg-set.zip">{VSET.label}</a> — photo wall and long sign, navy and inverted gold, every layer editable · {VSET.status}</p>}

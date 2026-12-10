@@ -666,3 +666,8 @@
 - [x] Designed entry photo wall review in Look B style with badge and team logos; registered in production.
 - [x] Long horizontal 40 × 4 ft sign in the same effect, all-vector SVG; shown under Entrance portal.
 - [x] Inverted long sign with flat offset-shadow depth.
+
+## Tailgate entrance banner · December 10
+- [x] Create navy/gold TAILGATE/PORTÓN vector review with unchanged end logos and live text; retain original header.
+- [x] Connect matching SVG/PDF/PNG/package to entrance area, live sources, Master Assets and production register.
+- [x] Desktop/phone show the banner with no overflow; live SVG download verified. Thirteen focused tests pass.
