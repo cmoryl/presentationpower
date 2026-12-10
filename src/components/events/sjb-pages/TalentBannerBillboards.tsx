@@ -8,17 +8,24 @@ import { SjbNotForRelease } from "./SjbNotForRelease";
 
 export interface TalentBannerBillboardsProps {
   language: string;
+  /** Which formats to show. The billboards page shows only the billboard sizes; the socials page shows the whole set. */
+  kind?: "all" | "social" | "billboard";
 }
 
-export function TalentBannerBillboards({ language }: TalentBannerBillboardsProps) {
+export function TalentBannerBillboards({ language, kind = "all" }: TalentBannerBillboardsProps) {
   const share = useSjbShare();
   const synced = useCanvaSynced();
-  const boards = SJB_TALENT_BANNER.filter((board) => language === "all" || board.lang === language);
+  const boards = SJB_TALENT_BANNER.filter((board) => language === "all" || board.lang === language).filter((board) => kind === "all" || board.kind === kind);
+  const formats = kind === "billboard"
+    ? "the wide and compact billboard sizes, each its own Canva file"
+    : kind === "social"
+      ? "the square, feed, story and link-post sizes, each its own Canva file"
+      : "the original square plus feed, story, link-post and two billboard sizes, each its own Canva file";
   return <section id="talent-banner" aria-labelledby="talent-banner-heading" className="scroll-mt-48 space-y-6">
     <div className="space-y-2">
       <SjbNotForRelease label={SJB_TALENT_BANNER_RELEASE.label} />
       <h2 id="talent-banner-heading" className="text-xl font-semibold">El Gran Combo + Myke Towers · Talent banner</h2>
-      <p className="text-sm text-muted-foreground">TransPerfect’s talent banner in English and Spanish: the original square plus feed, story, link-post and two billboard sizes, each its own Canva file. Sizes other than the square were adapted from it and still need designer review. Digital-display files, not print masters; El Gran Combo and Myke Towers promotional approval remains separate.</p>
+      <p className="text-sm text-muted-foreground">TransPerfect’s talent banner in English and Spanish: {formats}. Sizes other than the square were adapted from it and still need designer review. Digital-display files, not print masters; El Gran Combo and Myke Towers promotional approval remains separate.</p>
       {!share && <Button asChild variant="outline" size="sm"><a href={SJB_TALENT_BANNER_FOLDER} target="_blank" rel="noopener noreferrer"><ExternalLink className="size-4" />Open the Canva folder</a></Button>}
     </div>
     <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">{boards.map((board) => {
