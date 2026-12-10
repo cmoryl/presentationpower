@@ -86,7 +86,8 @@ export interface SjbMykeTowersBillboard {
 
 /** TransPerfect's "MT 1080x1080" Canva template look (2026-12-08), adapted into six sizes × English/Spanish; metadata-cleaned exports.
  * The earlier four portrait billboards stay archived as unreferenced asset pointers. */
-export const SJB_MYKE_TOWERS_BILLBOARDS: readonly SjbMykeTowersBillboard[] = [
+/** Retired December 10, 2026 at TransPerfect's instruction: kept for the record (Canva files and pictures unchanged), listed nowhere. */
+export const SJB_MYKE_TOWERS_BILLBOARDS_RETIRED: readonly SjbMykeTowersBillboard[] = [
   { id: "DAHdKQUr9hs", label: "Square post · 1,080 × 1,080", lang: "en", w: 1080, h: 1080, image: t1080x1080en.url, download: "myke-towers-halftime-1080x1080-en.png", edit: "https://www.canva.com/d/ErAZUvcBfyw_S3I" },
   { id: "DAHdLzKyrsI", label: "Square post · 1,080 × 1,080", lang: "es", w: 1080, h: 1080, image: t1080x1080es.url, download: "myke-towers-halftime-1080x1080-es.png", edit: "https://www.canva.com/d/LUfgUJpEEBNfgDW" },
   { id: "DAHdL-wOhdA", label: "Feed post · 1,080 × 1,350", lang: "en", w: 1080, h: 1350, image: t1080x1350en.url, download: "myke-towers-halftime-1080x1350-en.png", edit: "https://www.canva.com/d/ZzmLubJHoGcvY24" },
@@ -100,3 +101,6 @@ export const SJB_MYKE_TOWERS_BILLBOARDS: readonly SjbMykeTowersBillboard[] = [
   { id: "DAHdL2Ij0Wg", label: "Compact billboard · 840 × 400", lang: "en", w: 840, h: 400, image: t840x400en.url, download: "myke-towers-halftime-840x400-en.png", edit: "https://www.canva.com/d/ezJr4i0jez3mSIi" },
   { id: "DAHdL9w7Xb8", label: "Compact billboard · 840 × 400", lang: "es", w: 840, h: 400, image: t840x400es.url, download: "myke-towers-halftime-840x400-es.png", edit: "https://www.canva.com/d/xHrHMrIRrySjzRG" },
 ];
+
+/** Active "MT 1080x1080" halftime adaptations — none since the December 10 retirement. */
+export const SJB_MYKE_TOWERS_BILLBOARDS: readonly SjbMykeTowersBillboard[] = [];

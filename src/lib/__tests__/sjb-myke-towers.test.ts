@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SJB_MYKE_TOWERS, SJB_MYKE_TOWERS_BILLBOARDS, SJB_MYKE_TOWERS_COPY, SJB_MYKE_TOWERS_IMAGE, SJB_MYKE_TOWERS_SOURCE_PHOTOS } from "../sjb-myke-towers";
+import { SJB_MYKE_TOWERS, SJB_MYKE_TOWERS_BILLBOARDS, SJB_MYKE_TOWERS_BILLBOARDS_RETIRED, SJB_MYKE_TOWERS_COPY, SJB_MYKE_TOWERS_IMAGE, SJB_MYKE_TOWERS_SOURCE_PHOTOS } from "../sjb-myke-towers";
 import { SJB_DESIGNER_FILES, SJB_PUBLIC_DESIGNER_FILES } from "../sjb-designer-files";
 import { SJB_ASSET_INDEX } from "../sjb-asset-index";
 import { filterBowlAssets } from "../sjb-asset-index";
@@ -12,8 +12,8 @@ describe("Myke Towers halftime source", () => {
     expect(SJB_MYKE_TOWERS.release.forRelease).toBe(false);
     const urls = [...SJB_MYKE_TOWERS_SOURCE_PHOTOS.map(photo => photo.image), ...SJB_MYKE_TOWERS_BILLBOARDS.map(board => board.image)];
     const assets = SJB_ASSET_INDEX.filter(asset => urls.includes(asset.url));
-    expect(assets).toHaveLength(14);
-    expect(assets.map(asset => asset.status)).toEqual(Array(14).fill("In progress"));
+    expect(assets).toHaveLength(2);
+    expect(assets.map(asset => asset.status)).toEqual(Array(2).fill("In progress"));
     expect(filterBowlAssets(assets)).toEqual([]);
   });
   it("records only the supplied performer and phase without inventing performance details", () => {
@@ -34,10 +34,14 @@ describe("Myke Towers halftime source", () => {
     expect(SJB_MYKE_TOWERS_IMAGE.image).toMatch(/^\/__l5e\/assets-v1\//);
   });
 
+  it("lists none of the retired template-look ads", () => {
+    expect(SJB_MYKE_TOWERS_BILLBOARDS).toHaveLength(0);
+  });
+
   it("keeps the template-look set: six sizes in English and Spanish, each its own Canva design", () => {
-    expect(SJB_MYKE_TOWERS_BILLBOARDS).toHaveLength(12);
-    expect(new Set(SJB_MYKE_TOWERS_BILLBOARDS.map((board) => board.id)).size).toBe(12);
-    expect(SJB_MYKE_TOWERS_BILLBOARDS.map((board) => [board.lang, board.w, board.h])).toEqual([
+    expect(SJB_MYKE_TOWERS_BILLBOARDS_RETIRED).toHaveLength(12);
+    expect(new Set(SJB_MYKE_TOWERS_BILLBOARDS_RETIRED.map((board) => board.id)).size).toBe(12);
+    expect(SJB_MYKE_TOWERS_BILLBOARDS_RETIRED.map((board) => [board.lang, board.w, board.h])).toEqual([
       ["en", 1080, 1080], ["es", 1080, 1080], ["en", 1080, 1350], ["es", 1080, 1350], ["en", 1080, 1920], ["es", 1080, 1920],
       ["en", 1920, 1080], ["es", 1920, 1080], ["en", 1728, 512], ["es", 1728, 512], ["en", 840, 400], ["es", 840, 400],
     ]);
@@ -45,8 +49,8 @@ describe("Myke Towers halftime source", () => {
     expect(SJB_MYKE_TOWERS_COPY.es).toEqual(["MYKE TOWERS", "SHOW DE MEDIO TIEMPO", "SANJUANBOWL.COM"]);
     expect(billboardWordCount(SJB_MYKE_TOWERS_COPY.en)).toBeLessThanOrEqual(7);
     expect(billboardWordCount(SJB_MYKE_TOWERS_COPY.es)).toBeLessThanOrEqual(7);
-    expect(SJB_MYKE_TOWERS_BILLBOARDS.every((board) => board.image.startsWith("/__l5e/") && board.download.endsWith(".png"))).toBe(true);
-    expect(SJB_MYKE_TOWERS_BILLBOARDS.map(board => board.edit)).toEqual([
+    expect(SJB_MYKE_TOWERS_BILLBOARDS_RETIRED.every((board) => board.image.startsWith("/__l5e/") && board.download.endsWith(".png"))).toBe(true);
+    expect(SJB_MYKE_TOWERS_BILLBOARDS_RETIRED.map(board => board.edit)).toEqual([
       "https://www.canva.com/d/ErAZUvcBfyw_S3I", "https://www.canva.com/d/LUfgUJpEEBNfgDW",
       "https://www.canva.com/d/ZzmLubJHoGcvY24", "https://www.canva.com/d/4Qz2nS_AoCTnITs",
       "https://www.canva.com/d/phbyrv8Wf_J4SHC", "https://www.canva.com/d/247u73qxjYoPAq6",

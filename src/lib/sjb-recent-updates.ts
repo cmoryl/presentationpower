@@ -47,13 +47,6 @@ export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
     link: { to: "/events/san-juan-bowl/tailgate", hash: "stage" },
   },
   {
-    title: "Myke Towers · Halftime billboards",
-    detail: "In progress · Not for release. Twelve English and Spanish halftime adaptations and the supplied performer source remain review assets.",
-    date: "Dec 8, 2026",
-    image: SJB_MYKE_TOWERS_BILLBOARDS[2]?.image ?? "",
-    link: { to: "/events/san-juan-bowl/billboards", hash: "myke-towers-billboards" },
-  },
-  {
     title: "South Alabama · 2026 team brand toolkit",
     detail: "The supplied 17-page guide is now public with its original PDF, official asset libraries, confirmed colours and football-specific usage guidance.",
     date: "Dec 6, 2026",
