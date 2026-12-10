@@ -3,6 +3,7 @@ import { SJB_WORKSTREAMS } from "./sjb-workstreams";
 
 export const SJB_TAILGATE_PATH = "/events/san-juan-bowl/tailgate" as const;
 export const SJB_TAILGATE_SECTIONS = [
+  { id: "concept", title: "Concept renderings", icon: "stadium", status: "In progress", sentence: "TransPerfect's live concept boards showing the VIP entrance, entrance portal, photo wall and stage in place." },
   { id: "stage", title: "Stage", icon: "stadium", status: "Current", sentence: "TransPerfect's kept layout A, with B and C available as unapproved test looks." },
   { id: "entrance-portal", title: "Stadium entrance portal", icon: "stadium", status: "In progress", sentence: "Navy/gold TAILGATE/PORTÓN banner review with editable lettering; earlier supplied header retained below.", pieceId: "tailgate-live-stadium-header" },
   { id: "barriers", title: "Lightweight barriers", icon: "billboards", status: "Current", sentence: "The existing barrier artwork remains unchanged at its supplied dimensions.", pieceId: "tailgate-live-barrier" },
@@ -15,7 +16,7 @@ export const SJB_TAILGATE_SECTIONS = [
 ] as const;
 
 export const SJB_TAILGATE_AREA_TOOLS = [
-  ["Stage", "stage"], ["Entrance portal", "entrance-portal"], ["Barriers", "barriers"],
+  ["Concepts", "concept"], ["Stage", "stage"], ["Entrance portal", "entrance-portal"], ["Barriers", "barriers"],
   ["Photo wall", "photo-wall"], ["Signs", "signs"], ["El Gran Combo", "el-gran-combo"], ["Live files", "live-files"],
 ] as const;
 

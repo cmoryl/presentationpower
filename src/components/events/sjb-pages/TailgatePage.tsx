@@ -17,6 +17,7 @@ import { SJB_VIP_HEADER, SJB_ENTRANCE_REFERENCES, SJB_BARRIER_BANNER } from '@/l
 import { TailgateSourceDownloads } from './TailgateSourceDownloads';
 import { SJB_PHOTO_WALL_DESIGN as PW, SJB_LONG_SIGN_DESIGN as LS, SJB_LONG_SIGN_INVERTED as LI, SJB_TAILGATE_VECTOR_SET as VSET } from '@/lib/sjb-tailgate-photo-wall';
 import { SJB_TAILGATE_ENTRANCE_BANNER as EB } from '@/lib/sjb-tailgate-entrance-banner';
+import { SJB_TAILGATE_CONCEPT as TC } from '@/lib/sjb-tailgate-concept';
 
 type Section = (typeof SJB_TAILGATE_SECTIONS)[number];
 export interface TailgatePageProps { className?: string }
@@ -34,6 +35,10 @@ function DownloadLink({ url, filename, children }: { url: string; filename: stri
 
 function TailgateSectionContent({ section }: { section: Section }) {
   const userId = useSessionUser();
+  if (section.id === "concept") return <>
+    <ProductionVisuals notForRelease={TC.status} layout="wide" visuals={TC.pages.map(page => ({ label: page.label, image: page.image, source: TC.note, download: `sjb-tailgate-concept-${page.id}.jpg` }))} />
+    <div className="mt-3 flex flex-wrap gap-2"><DownloadLink url={TC.liveFile.url} filename={TC.liveFile.filename}>{TC.liveFile.label}</DownloadLink></div>
+  </>;
   if (section.id === "stage") return <TailgateStageLooks />;
   if ("pieceId" in section) {
     const piece = tailgateAreaPiece(section.pieceId);

@@ -24,11 +24,11 @@ describe("One internal Tailgate area", () => {
     expect(isPublicNoLoginPath("/share/san-juan-bowl/stadium")).toBe(true);
     expect(loginUrl({ next: `${SJB_TAILGATE_PATH}#stage` })).toBe("/auth?next=%2Fevents%2Fsan-juan-bowl%2Ftailgate%23stage");
   });
-  it("places seven visitor-accessible tools immediately after Brand & logos with real section anchors", () => {
+  it("places eight visitor-accessible tools immediately after Brand & logos with real section anchors", () => {
     expect(SJB_EVENT_AREAS.slice(0, 2).map(area => area.id)).toEqual(["brand", "tailgate"]);
     const area = SJB_EVENT_AREAS.find(item => item.id === "tailgate");
     expect(area?.tools.map(tool => [tool.label, tool.link.hash])).toEqual(SJB_TAILGATE_AREA_TOOLS);
-    expect(area?.tools).toHaveLength(7);
+    expect(area?.tools).toHaveLength(8);
     for (const tool of area?.tools ?? []) {
       expect(tool.signedInOnly).not.toBe(true);
       expect(tool.link.to).toBe(SJB_TAILGATE_PATH);
@@ -37,8 +37,8 @@ describe("One internal Tailgate area", () => {
     expect(sjbEventAreas(false).some(item => item.id === "tailgate")).toBe(true);
     expect(sjbEventAreas(true).some(item => item.id === "tailgate")).toBe(true);
   });
-  it("orders all nine sections without moving artist material into Event materials", () => {
-    expect(SJB_TAILGATE_SECTIONS.map(section => section.id)).toEqual(["stage", "entrance-portal", "barriers", "photo-wall", "vip-entrance", "signs", "el-gran-combo", "live-files", "open-items"]);
+  it("orders all ten sections without moving artist material into Event materials", () => {
+    expect(SJB_TAILGATE_SECTIONS.map(section => section.id)).toEqual(["concept", "stage", "entrance-portal", "barriers", "photo-wall", "vip-entrance", "signs", "el-gran-combo", "live-files", "open-items"]);
     expect(SJB_EVENT_AREAS.find(area => area.id === "event-materials")?.tools.some(tool => tool.label.includes("El Gran Combo"))).toBe(false);
   });
   it("keeps venue facts and existing exact-size files in their authorities", () => {
