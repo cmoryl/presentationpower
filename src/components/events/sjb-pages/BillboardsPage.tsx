@@ -7,8 +7,6 @@ import { SJB_BILLBOARD_RESEARCH } from "@/lib/sjb-billboards";
 import { SJB_BILLBOARD_BANNERS } from "@/lib/sjb-billboard-banners";
 import { useCanvaSynced } from "@/lib/use-canva-sync";
 import { SJB_SELECTED_BILLBOARDS, selectedBillboardArtwork, selectedBillboardScene } from "@/lib/sjb-selected-billboards";
-import { ElGranComboBillboards } from "./ElGranComboBillboards";
-import { MykeTowersBillboards } from "./MykeTowersBillboards";
 import { TeamBillboards } from "./TeamBillboards";
 import { TalentBannerBillboards } from "./TalentBannerBillboards";
 
@@ -32,7 +30,6 @@ export function BillboardsPage() {
       </section>
       <TeamBillboards language={lang} />
       <TalentBannerBillboards language={lang} />
-      <MykeTowersBillboards language={lang} />
       <section aria-labelledby="bb-boards" className="space-y-6">
         <h2 id="bb-boards" className="text-xl font-semibold">Selected billboards</h2>
         <div className="grid gap-x-8 gap-y-10 lg:grid-cols-2">
@@ -65,7 +62,6 @@ export function BillboardsPage() {
           </figure>)}
         </div>
       </section>
-      <ElGranComboBillboards language={lang} />
       <section aria-labelledby="bb-scene" className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4"><h2 id="bb-scene" className="text-xl font-semibold">Roadside examples</h2><Toggle label="Scene light" value={tod} onChange={v => setTod(v === "dusk" ? "dusk" : "day")} options={[["day", "Day"], ["dusk", "Dusk"]]} /></div>
         <p className="text-sm text-muted-foreground">Illustrative generated scenes, not actual billboard locations. Screens show the selected Canva artwork.</p>
