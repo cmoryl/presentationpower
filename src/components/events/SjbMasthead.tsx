@@ -7,7 +7,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { ChevronDown } from "lucide-react";
 import { Badge, Button } from "@/design-system/element";
-import { sjbEventAreas } from "@/lib/event-registry";
+import { sjbNavPillars } from "@/lib/sjb-nav-pillars";
 import "@fontsource/barlow-condensed/500.css";
 import "@fontsource/barlow-condensed/700.css";
 import "@fontsource/barlow-condensed/700-italic.css";
@@ -23,14 +23,6 @@ export const SJB_GRIT = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 const hex = (id: string) => SJB_COLORS.find((c) => c.id === id)?.hex ?? "#000";
 const PLATE = SJB_STADIUM_RENDERS.find((r) => r.ratio === "2:1") ?? SJB_STADIUM_RENDERS[0];
 
-const AREA_LABELS: Record<string, string> = {
-  brand: "Brand", tailgate: "Tailgate", "main-stage": "Main stage", marketing: "Socials", print: "Print", signage: "Signage",
-  "event-materials": "Event materials", "creator-zone": "Creator Zone", venue: "Game day", production: "Production", share: "Share",
-};
-const AREA_ICONS: Record<string, string> = {
-  brand: "brand-kit", tailgate: "tailgate", "main-stage": "stadium", marketing: "social", print: "print", signage: "billboards",
-  "event-materials": "badges", "creator-zone": "social", venue: "stadium", production: "production", share: "share",
-};
 
 const SECTION: Record<string, string> = {
   "brand-kit": "Brand kit", designers: "Designer files", guide: "Brand guide", lettering: "Lettering spec",
@@ -130,30 +122,33 @@ export function SjbSiteNav({ className = "" }: { className?: string }) {
               <Link to="/events/$eventId" params={{ eventId: "san-juan-bowl" }} aria-current={top === "" ? "page" : undefined}><SjbSectionIcon section="" className="size-6 shrink-0" />Overview</Link>
             </Button>
           </li>
-          {sjbEventAreas(Boolean(userId)).map((area) => {
-            const active = area.tools.some((tool) => tool.link.to === pathname && (tool.link.hash ? tool.link.hash === hash : !hash));
+          {sjbNavPillars(Boolean(userId)).map((pillar) => {
+            const active = pillar.areas.some((area) => area.tools.some((tool) => tool.link.to === pathname && (tool.link.hash ? tool.link.hash === hash : !hash)));
             return (
-              <li key={area.id}>
+              <li key={pillar.id}>
                 <DropdownMenu.Root>
                   <DropdownMenu.Trigger asChild>
-                    <Button variant="ghost" disabled={area.comingSoon && !userId} aria-label={AREA_LABELS[area.id] ?? area.title}
+                    <Button variant="ghost" disabled={pillar.disabled}
                       className="sjb-site-nav-link h-auto min-w-20 flex-col gap-2 rounded-none border-b-[3px] px-3 py-4 text-[15px] font-bold italic uppercase text-white/75 hover:bg-white/5 hover:text-white focus-visible:outline-white"
                       style={{ borderColor: active ? gold : "transparent", color: active ? gold : undefined }}>
-                      <SjbSectionIcon section={AREA_ICONS[area.id] ?? "brand-kit"} className="size-6 shrink-0" />
-                      <span className="flex items-center gap-1 whitespace-nowrap">{AREA_LABELS[area.id] ?? area.title}<ChevronDown className="size-3" aria-hidden /></span>
-                      {area.comingSoon && <Badge variant="secondary" className="text-xs normal-case not-italic">Coming soon</Badge>}
+                      <SjbSectionIcon section={pillar.icon} className="size-6 shrink-0" />
+                      <span className="flex items-center gap-1 whitespace-nowrap">{pillar.label}<ChevronDown className="size-3" aria-hidden /></span>
                     </Button>
                   </DropdownMenu.Trigger>
                   <DropdownMenu.Portal>
-                    <DropdownMenu.Content align="start" sideOffset={6} collisionPadding={12} className="z-50 max-h-[70dvh] w-80 max-w-[calc(100vw-24px)] overflow-y-auto rounded-md border border-border bg-popover p-2 text-popover-foreground shadow-lg">
-                      <DropdownMenu.Label className="px-3 py-2 text-sm font-semibold">{area.title}</DropdownMenu.Label>
-                      <DropdownMenu.Separator className="mb-1 h-px bg-border" />
-                      {area.tools.map((tool) => <DropdownMenu.Item key={tool.label} asChild>
-                        <Link {...tool.link} className="block rounded px-3 py-2.5 outline-none data-highlighted:bg-muted focus-visible:ring-2 focus-visible:ring-ring">
-                          <span className="block text-sm font-semibold">{tool.label}</span>
-                          <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{tool.detail}</span>
-                        </Link>
-                      </DropdownMenu.Item>)}
+                    <DropdownMenu.Content align="start" sideOffset={6} collisionPadding={12} className="z-50 max-h-[75dvh] w-[22rem] max-w-[calc(100vw-24px)] overflow-y-auto rounded-md border border-border bg-popover p-2 text-popover-foreground shadow-lg">
+                      {pillar.areas.map((area, i) => (
+                        <DropdownMenu.Group key={area.id}>
+                          {i > 0 && <DropdownMenu.Separator className="my-1 h-px bg-border" />}
+                          <DropdownMenu.Label className="flex items-center gap-2 px-3 pb-1 pt-2 text-xs font-semibold uppercase text-muted-foreground">{area.title}{area.comingSoon && <Badge variant="secondary" className="normal-case">Coming soon</Badge>}</DropdownMenu.Label>
+                          {area.tools.map((tool) => <DropdownMenu.Item key={tool.label} asChild>
+                            <Link {...tool.link} className="block rounded px-3 py-2 outline-none data-highlighted:bg-muted focus-visible:ring-2 focus-visible:ring-ring">
+                              <span className="block text-sm font-semibold">{tool.label}</span>
+                              <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">{tool.detail}</span>
+                            </Link>
+                          </DropdownMenu.Item>)}
+                        </DropdownMenu.Group>
+                      ))}
                     </DropdownMenu.Content>
                   </DropdownMenu.Portal>
                 </DropdownMenu.Root>
