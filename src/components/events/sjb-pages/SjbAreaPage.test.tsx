@@ -27,24 +27,23 @@ afterEach(() => { act(() => root.unmount()); container.remove(); vi.useRealTimer
 function render() { act(() => root.render(<SjbAreaPage title="Tailgate" caption="Existing stage" sections={sections} />)); }
 
 describe("Shared area section behavior", () => {
-  it("opens only the first section by default", () => {
+  it("shows every section open with no fold-open toggles or dropdown", () => {
     render();
-    expect([...container.querySelectorAll("details[open]")].map(item => item.id)).toEqual(["stage"]);
+    expect(container.querySelectorAll("details").length).toBe(0);
+    expect(container.querySelector("select")).toBeNull();
+    expect([...container.querySelectorAll("[data-area-section]")].map(item => item.id)).toEqual(["stage", "live-files", "open-items"]);
   });
-  it("opens and focuses a section selected from the strip", () => {
+  it("focuses and marks a section selected from the tabs", () => {
     render();
     const link = container.querySelector<HTMLAnchorElement>('nav a[href="#live-files"]');
-    expect(link).not.toBeNull();
     act(() => link?.click());
     act(() => vi.advanceTimersByTime(300));
-    expect(container.querySelector<HTMLDetailsElement>("#live-files")?.open).toBe(true);
     expect(document.activeElement?.id).toBe("live-files");
-    expect(container.querySelector<HTMLDetailsElement>("#open-items")?.open).toBe(false);
+    expect(link?.getAttribute("aria-current")).toBe("location");
   });
-  it("honors an incoming anchor without opening unrelated sections", () => {
+  it("honors an incoming anchor", () => {
     route.hash = "open-items"; render();
     act(() => vi.advanceTimersByTime(300));
-    expect([...container.querySelectorAll("details[open]")].map(item => item.id)).toEqual(["stage", "open-items"]);
     expect(document.activeElement?.id).toBe("open-items");
   });
   it("ignores a missing anchor and retains the first section", () => {
