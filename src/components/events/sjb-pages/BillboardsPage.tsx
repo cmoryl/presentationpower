@@ -10,6 +10,7 @@ import { SJB_SELECTED_BILLBOARDS, selectedBillboardArtwork, selectedBillboardSce
 import { ElGranComboBillboards } from "./ElGranComboBillboards";
 import { MykeTowersBillboards } from "./MykeTowersBillboards";
 import { TeamBillboards } from "./TeamBillboards";
+import { TalentBannerBillboards } from "./TalentBannerBillboards";
 
 export function BillboardsPage() {
   const [lang, setLang] = useState("all");
@@ -30,6 +31,7 @@ export function BillboardsPage() {
         <Toggle label="Language" value={lang} onChange={setLang} options={[["all", "All"], ["en", "English"], ["es", "Español"]]} />
       </section>
       <TeamBillboards language={lang} />
+      <TalentBannerBillboards language={lang} />
       <MykeTowersBillboards language={lang} />
       <section aria-labelledby="bb-boards" className="space-y-6">
         <h2 id="bb-boards" className="text-xl font-semibold">Selected billboards</h2>
