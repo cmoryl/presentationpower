@@ -9,9 +9,9 @@ import { SJB_BADGE_SIZE } from "@/lib/sjb-merch-comps";
 import { SJB_APPROVED_SHIRT } from "@/lib/sjb-approved-shirt";
 import { useSjbIsAdmin } from "@/components/events/SjbPrivateAssets";
 import { PlanZoomFrame } from "@/components/events/PlanZoomFrame";
-import merchMartPrices from "@/assets/sjb-merch/sjb-merch-mart-prices.png.asset.json";
+import merchMartPrices from "@/assets/sjb-merch/sjb-merch-mart-prices-v2.png.asset.json";
 
-const MERCH_MART_CANVA = "https://www.canva.com/d/BRO57ojri2YRU70";
+const MERCH_MART_CANVA = "https://www.canva.com/d/n1b2J2kEm_jyFI6";
 
 function VoidMark() {
   return <span className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-label="Void example"><span className="rotate-[-25deg] border-4 border-destructive bg-background/90 px-4 py-2 text-4xl font-bold text-destructive">VOID</span></span>;
