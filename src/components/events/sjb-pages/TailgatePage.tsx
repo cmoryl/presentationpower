@@ -15,6 +15,7 @@ import { ProductionVisuals } from "./ProductionVisuals";
 import { ElGranComboMaterials } from "./ElGranComboMaterials";
 import { SJB_VIP_HEADER, SJB_ENTRANCE_REFERENCES, SJB_BARRIER_BANNER } from '@/lib/sjb-entrances';
 import { TailgateSourceDownloads } from './TailgateSourceDownloads';
+import { SJB_PHOTO_WALL_DESIGN as PW } from '@/lib/sjb-tailgate-photo-wall';
 
 type Section = (typeof SJB_TAILGATE_SECTIONS)[number];
 export interface TailgatePageProps { className?: string }
@@ -37,6 +38,7 @@ function TailgateSectionContent({ section }: { section: Section }) {
     const piece = tailgateAreaPiece(section.pieceId);
     if (!piece) return null;
     return <>
+      {section.id === 'photo-wall' && <ProductionVisuals notForRelease={PW.status} layout="wide" visuals={[{ label: PW.label, image: PW.image, source: PW.note, files: [{ label: 'Live editable SVG', url: PW.svg, download: `${PW.filename}.svg` }, { label: 'Review PDF', url: PW.pdf, download: `${PW.filename}.pdf` }, { label: 'PNG preview', url: PW.image, download: `${PW.filename}.png` }] }]} />}
       {section.id === 'barriers' && <p className="text-sm font-semibold">Banner production on hold · {SJB_BARRIER_BANNER.status}. Existing {piece.wIn} × {piece.hIn} in artwork below is a reference, not confirmed banner sizing.</p>}
       <ProductionVisuals visuals={[{ label: piece.label, image: piece.image, source: `${piece.wIn} × ${piece.hIn} in · Existing artwork unchanged; vendor finishing and print approval remain unconfirmed.`, files: [{ label: "PDF", url: piece.pdf, download: `${piece.id}.pdf` }, { label: "Live editable SVG", url: piece.svg, download: `${piece.id}.svg` }] }]} layout="wide" />
       {section.id === 'entrance-portal' && <ProductionVisuals visuals={SJB_ENTRANCE_REFERENCES.filter(ref => ref.id === 'stadium-location').map(ref => ({ label: ref.label, image: ref.image, source: ref.note, download: 'sjb-stadium-entrance-location-reference.png' }))} layout="wide" />}

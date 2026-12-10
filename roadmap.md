@@ -661,3 +661,6 @@
 - [x] Add supplied Share.com wordmarks to public Sponsors with six original SVGs, one PNG and the complete clean logo ZIP; retain Ticketera.
 - [x] Append Share.com visuals and nine links to agency master PDF v15, retaining all 48 prior pages and handoff exclusions.
 - [x] Public desktop/phone checks: seven loaded previews, eight working downloads, no overflow or page errors; master button uses v15. Sponsor test passes; PDF has 49 pages and preserves all prior pages and links.
+
+## Tailgate photo wall design (December 9)
+- [x] Designed entry photo wall review in Look B style with badge and team logos; registered in production.
