@@ -30,6 +30,7 @@ export function BillboardsPage() {
       </section>
       <TeamBillboards language={lang} />
       <TalentBannerBillboards language={lang} kind="billboard" />
+      <TalentBannerBillboards language={lang} kind="billboard" set="entertainment" />
       <section aria-labelledby="bb-boards" className="space-y-6">
         <h2 id="bb-boards" className="text-xl font-semibold">Selected billboards</h2>
         <div className="grid gap-x-8 gap-y-10 lg:grid-cols-2">
