@@ -77,8 +77,8 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     previews: [],
     links: [{ label: 'Bowl home', url: '/events/san-juan-bowl' }],
     specs: ['Two custom hero backgrounds in the home rotation, laid out with open navy on the left for the headline and the feature on the right.'],
-    direction: ['December 10: Teams ground — home cardinal left, away blue right, gold seam, supplied Fresno Bulldog and South Alabama Jaguar marks, VS; no players or records. Talent ground — El Gran Combo official photo and Myke Towers December 9 photo shown whole, with no crop, filter or overlay.'],
-    open: ['Designer sign-off of both grounds.', 'El Gran Combo artist approval (EGC, Corp.) for promotional use of the official photo.'],
+    direction: ['VS face-off photo plate with supplied logos; separate pre-game (El Gran Combo) and halftime (Myke Towers) slides using supplied originals'],
+    open: ['Team logo use approval not recorded.', 'Artist promotion approvals (El Gran Combo, Myke Towers) not recorded.'],
   },
   {
     id: SS.id, name: SS.title, tier: 2, status: 'in progress', updated: SS.updated,

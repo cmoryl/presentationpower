@@ -1,67 +1,69 @@
-// Custom hero grounds for the Bowl home rotation. Built in code from the
-// supplied team logos and performer originals: home team LEFT, away RIGHT;
-// performer photos shown whole with no crop, filter or overlay (artist rules).
-// Colours read from SJB_COLORS / SJB_EVENT only. Not for release until signed off.
+// Feature slides for the Bowl home rotation: VS face-off plate, pre-game
+// (El Gran Combo) and halftime (Myke Towers). Supplied team logos only, home
+// LEFT / away RIGHT; performer originals and the EGC logo shown whole with no
+// crop, filter or overlay. Colours/facts from SJB_COLORS / SJB_EVENT only.
 import { SJB_COLORS, SJB_EVENT, SJB_FRESNO_DOG_LOGO, SJB_SOUTH_ALABAMA_JAGUAR_LOGO } from "@/lib/san-juan-bowl";
-import { SJB_EL_GRAN_COMBO_PHOTOS } from "@/lib/sjb-el-gran-combo";
-import { SJB_MYKE_TOWERS_IMAGE } from "@/lib/sjb-myke-towers";
+import { SJB_EL_GRAN_COMBO, SJB_EL_GRAN_COMBO_LOGO, SJB_EL_GRAN_COMBO_PHOTOS } from "@/lib/sjb-el-gran-combo";
+import { SJB_MYKE_TOWERS, SJB_MYKE_TOWERS_IMAGE } from "@/lib/sjb-myke-towers";
+import { SJB_HERO_PLATES } from "@/lib/sjb-hero-plates";
 
-export type SjbHeroFeatureId = "teams" | "talent";
+export type SjbHeroFeatureId = "teams" | "pregame" | "halftime";
 const hex = (id: string) => SJB_COLORS.find((c) => c.id === id)?.hex ?? "#000";
+const plateSrc = (id: string) => SJB_HERO_PLATES.find((p) => p.id === id)?.src ?? "";
 
 function Tag() {
   return <span className="absolute right-4 top-4 z-10 rounded-sm bg-destructive px-2 py-1 font-sans text-xs font-bold uppercase tracking-wide text-destructive-foreground">In progress · Not for release</span>;
 }
 
-export function SjbHeroFeature({ id, active }: { id: SjbHeroFeatureId; active: boolean }) {
-  const navy = hex("navy"), gold = hex("gold"), sky = hex("sky");
+export function SjbHeroFeature({ id, active, reduced = false }: { id: SjbHeroFeatureId; active: boolean; reduced?: boolean }) {
+  const navy = hex("navy"), gold = hex("gold");
   const home = SJB_EVENT.home, away = SJB_EVENT.away;
-  const homeHex = home.colors.find((c) => c.hex)?.hex ?? navy;
-  const awayHex = away.colors.find((c) => c.hex)?.hex ?? navy;
-  const rays = `repeating-conic-gradient(from 0deg at 70% 110%, ${gold}22 0deg 4deg, transparent 4deg 12deg)`;
+  const lettering = { color: gold, WebkitTextStroke: `3px ${navy}`, textShadow: `6px 6px 0 ${navy}` };
+  const settle = `transition-[opacity,transform] duration-[1800ms] ease-out motion-reduce:transform-none ${active ? "scale-100" : "scale-[1.06]"}`;
+  const shadow = "drop-shadow-[0_14px_24px_rgb(0_0_0/.7)]";
   return (
-    <div aria-hidden className={`pointer-events-none absolute inset-0 overflow-hidden transition-opacity duration-[1500ms] ${active ? "opacity-100" : "opacity-0"}`} style={{ background: navy }}>
+    <div aria-hidden className={`pointer-events-none absolute inset-0 overflow-hidden transition-opacity duration-[1800ms] ${active ? "opacity-100" : "opacity-0"}`} style={{ background: navy }}>
       {id === "teams" ? (
         <>
-          {/* Split ground on the right two-thirds: home colour left, away right, gold diagonal seam. */}
-          <div className="absolute inset-y-0 left-[44%] right-[30%]" style={{ background: `linear-gradient(180deg, ${homeHex}, ${homeHex}aa)`, clipPath: "polygon(12% 0, 100% 0, 88% 100%, 0 100%)" }} />
-          <div className="absolute inset-y-0 left-[66%] right-0" style={{ background: `linear-gradient(180deg, ${awayHex}, ${navy})`, clipPath: "polygon(12% 0, 100% 0, 100% 100%, 0 100%)" }} />
-          <div className="absolute inset-y-0 left-[68.5%] w-3" style={{ background: gold, transform: "skewX(-7deg)", boxShadow: `0 0 40px ${gold}` }} />
-          <div className="absolute inset-0" style={{ background: rays, opacity: 0.6 }} />
-          <div className="absolute bottom-0 inset-x-0 h-2" style={{ background: sky }} />
-          <div className="absolute bottom-[14%] left-[50%] right-[2%] top-[34%] hidden items-center justify-around md:flex">
-            <figure className="flex w-[34%] flex-col items-center gap-3">
-              <img src={SJB_FRESNO_DOG_LOGO.url} alt="" className="w-full object-contain drop-shadow-[0_12px_30px_rgb(0_0_0/.55)]" />
-              <figcaption className="text-center text-sm font-bold italic uppercase tracking-[0.2em] text-white">Home · {home.conference}</figcaption>
+          <div className={`absolute inset-0 ${settle}`}>
+            <img src={plateSrc("vs")} alt="" loading="lazy" className={`h-full w-full object-cover object-[right_center] ${reduced ? "" : "sjb-kenburns sjb-kenburns--rev"}`} />
+          </div>
+          <div className="absolute inset-0" style={{ background: `linear-gradient(100deg, ${navy} 15%, ${navy}cc 38%, transparent 62%)` }} />
+          <div className="absolute inset-0 hidden md:block">
+            <figure className="absolute left-[62%] top-[23%] flex w-[12%] -translate-x-1/2 flex-col items-center gap-2">
+              <img src={SJB_FRESNO_DOG_LOGO.url} alt="" className={`max-h-[10rem] w-full object-contain ${shadow}`} />
+              <figcaption className="whitespace-nowrap text-center text-sm font-bold uppercase tracking-[0.18em] text-white/85">{home.name} · Home · {home.conference}</figcaption>
             </figure>
-            <span className="text-[5.5rem] font-bold italic leading-none" style={{ color: gold, WebkitTextStroke: `3px ${navy}`, textShadow: `6px 6px 0 ${navy}` }}>VS</span>
-            <figure className="flex w-[34%] flex-col items-center gap-3">
-              <img src={SJB_SOUTH_ALABAMA_JAGUAR_LOGO.url} alt="" className="w-full object-contain drop-shadow-[0_12px_30px_rgb(0_0_0/.55)]" />
-              <figcaption className="text-center text-sm font-bold italic uppercase tracking-[0.2em] text-white">Away · {away.conference}</figcaption>
+            <span className="absolute left-[75%] top-[19%] -translate-x-1/2 text-[7rem] font-bold italic leading-none" style={lettering}>VS</span>
+            <figure className="absolute left-[88%] top-[9%] flex w-[15%] -translate-x-1/2 flex-col items-center gap-2">
+              <img src={SJB_SOUTH_ALABAMA_JAGUAR_LOGO.url} alt="" className={`max-h-[10rem] w-full object-contain ${shadow}`} />
+              <figcaption className="whitespace-nowrap text-center text-sm font-bold uppercase tracking-[0.18em] text-white/85">{away.name} · Away · {away.conference}</figcaption>
             </figure>
           </div>
         </>
       ) : (
         <>
-          <div className="absolute inset-0" style={{ background: `radial-gradient(ellipse at 72% 45%, ${sky}55, transparent 60%)` }} />
-          <div className="absolute inset-0" style={{ background: rays }} />
-          <div className="absolute inset-x-0 bottom-[22%] h-3" style={{ background: gold, transform: "skewY(-3deg)" }} />
-          <div className="absolute inset-x-0 bottom-[20%] h-1.5" style={{ background: sky, transform: "skewY(-3deg)" }} />
-          <div className="absolute bottom-[12%] left-[50%] right-[3%] top-[30%] hidden items-center gap-5 md:flex">
-            {SJB_EL_GRAN_COMBO_PHOTOS[0] && (
-              <figure className="flex-[1.6]">
-                <p className="mb-2 text-lg font-bold italic uppercase tracking-wide" style={{ color: gold }}>Pre-game · El Gran Combo</p>
-                <img src={SJB_EL_GRAN_COMBO_PHOTOS[0].image} alt="" className="block w-full rounded-sm border-4 border-white shadow-[0_20px_50px_rgb(0_0_0/.6)]" />
-              </figure>
-            )}
-            <figure className="flex-1">
-              <p className="mb-2 text-lg font-bold italic uppercase tracking-wide" style={{ color: gold }}>Halftime · Myke Towers</p>
-              <img src={SJB_MYKE_TOWERS_IMAGE.image} alt="" className="block max-h-[340px] w-auto rounded-sm border-4 border-white shadow-[0_20px_50px_rgb(0_0_0/.6)]" />
-            </figure>
-          </div>
+          <img src={plateSrc(id === "pregame" ? "tailgate" : "main-stage")} alt="" loading="lazy" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-xl" />
+          <div className="absolute inset-0" style={{ background: `linear-gradient(100deg, ${navy} 20%, ${navy}cc 42%, transparent 70%)` }} />
+          {id === "pregame" ? (
+            <div className={`absolute bottom-[13%] left-[56%] right-[3%] top-[22%] hidden flex-col items-center justify-center gap-3 md:flex ${settle}`}>
+              <img src={SJB_EL_GRAN_COMBO_LOGO.image} alt="" className="h-auto max-h-[18%] w-auto max-w-[30%] object-contain" />
+              <p className="text-xl font-bold italic uppercase tracking-wide" style={{ color: gold }}>Pre-game · Tailgate stage</p>
+              {SJB_EL_GRAN_COMBO_PHOTOS[0] && <img src={SJB_EL_GRAN_COMBO_PHOTOS[0].image} alt="" className="block h-auto max-h-[58%] w-auto max-w-[90%] border-4 border-white shadow-[0_30px_60px_rgb(0_0_0/.7)]" />}
+              <p className="text-base font-medium uppercase tracking-wide text-white/75">{SJB_EL_GRAN_COMBO.artist}</p>
+            </div>
+          ) : (
+            <div className={`absolute bottom-[13%] left-[45%] right-[4%] top-[22%] hidden items-center justify-end gap-8 md:flex ${settle}`}>
+              <div className="text-right">
+                <p className="text-2xl font-bold italic uppercase tracking-wide" style={{ color: gold }}>Halftime show</p>
+                <p className="text-6xl font-bold italic uppercase leading-none text-white lg:text-7xl">{SJB_MYKE_TOWERS.artist}</p>
+                <p className="mt-3 text-lg font-medium uppercase tracking-wide text-white/75">{SJB_EVENT.datesLabel}</p>
+              </div>
+              <img src={SJB_MYKE_TOWERS_IMAGE.image} alt="" className="block h-auto max-h-[26rem] w-auto border-4 border-white shadow-[0_30px_60px_rgb(0_0_0/.7)]" />
+            </div>
+          )}
         </>
       )}
-      <div className="absolute inset-y-0 left-0 w-[52%]" style={{ background: `linear-gradient(90deg, ${navy} 55%, transparent)` }} />
       <Tag />
     </div>
   );

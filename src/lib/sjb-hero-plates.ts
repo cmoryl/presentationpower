@@ -7,6 +7,7 @@ import mainStage from "@/assets/sjb-hero-plates/sjb-hero-03-main-stage.webp.asse
 import creatorZone from "@/assets/sjb-hero-plates/sjb-hero-04-creator-zone.webp.asset.json";
 import merch from "@/assets/sjb-hero-plates/sjb-hero-05-merch-mercado.webp.asset.json";
 import beach from "@/assets/sjb-hero-plates/sjb-hero-06-beach.webp.asset.json";
+import vs from "@/assets/sjb-hero-plates/sjb-hero-08-vs.webp.asset.json";
 import oldSanJuan from "@/assets/sjb-hero-plates/sjb-hero-07-old-san-juan.webp.asset.json";
 
 export interface SjbHeroPlate { id: string; label: string; place?: string; src: string; link?: string }
@@ -21,4 +22,5 @@ export const SJB_HERO_PLATES: readonly SjbHeroPlate[] = [
   { id: "merch-mercado", label: "Merch Mercado", place: "Tailgate", src: merch.url, link: "/events/san-juan-bowl/tailgate" },
   { id: "beach", label: "Beach", src: beach.url },
   { id: "old-san-juan", label: SJB_EVENT.city, src: oldSanJuan.url },
+  { id: "vs", label: SJB_EVENT.matchupLabel, src: vs.url, link: "/events/san-juan-bowl/stadium" },
 ];
