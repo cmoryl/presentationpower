@@ -42,3 +42,12 @@ export const SJB_LONG_SIGN_INVERTED = {
   filename: "sjb-tailgate-longsign-inverted-none-480x48in-review",
   note: "Inverted colours of the long sign: gold centre and gold pattern fading into navy ends. Depth comes from a hard offset DEPTH-SHADOW layer (flat darker tone), keeping the logo-style flat look. Light centre, so the regular full-colour badge is used. All vector; team panels carry the same hard shadow. Bleed and finishing not confirmed.",
 } as const;
+
+import vectorSet from "@/assets/sjb/sjb-tailgate-vector-svg-set.zip.asset.json";
+
+/** Editable all-vector SVG set: photo wall + long sign, navy and inverted gold. */
+export const SJB_TAILGATE_VECTOR_SET = {
+  label: "Editable vector SVG set · 4 files (ZIP)",
+  url: vectorSet.url,
+  status: "In progress · Not for release",
+} as const;
