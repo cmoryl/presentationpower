@@ -40,3 +40,5 @@
 - Performer frame overlays for the EGC + Myke Towers ad sets come from `scripts/sjb-performer-frames.py` (one vector frame per size and look; corners keep proportion, edges extend) into `SJB_PERFORMER_FRAME_LOOKS`; a test requires a frame for every size of both sets — why: stretched frames distort corners, and new ad sizes must not ship without a matching overlay.
 - Social sets page (`SocialSetsPage`, app + share) projects existing ad-set registries through `sjb-social-sets`, grouped by plain-language use (feed/story/link/billboard/tickets) — why: outside viewers need one simple per-set view without a second artwork authority.
 - Team matchup looks (Stacked/Side-by-Side) live in `sjb-team-matchup` as one row per Canva design id, with pictures resolved from `src/assets/sjb-team-matchup/` by file name — why: 52 files must stay in step with their Canva sources without hand-kept import lists.
+
+- Bowl area pages use one section nav that is a sticky left "On this page" list on desktop and a sticky pill row on phones; the area-wide file strip sits last as "All area files" — why: sections must be reachable before long galleries.

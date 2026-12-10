@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocation } from "@tanstack/react-router";
-import { Badge, Button } from "@/design-system/element";
+import { Badge } from "@/design-system/element";
 import { SjbShell } from "@/components/events/SjbShare";
 import { SjbSectionIcon } from "@/components/events/SjbSectionIcon";
 import { PlanZoomFrame } from "@/components/events/PlanZoomFrame";
@@ -39,11 +39,12 @@ export function SjbAreaPage({ title, caption, hero, sections, className = "", as
   const sectionsRef = useRef(sections);
   sectionsRef.current = sections;
   const [activeSection, setActiveSection] = useState(sections[0]?.id ?? "");
+  const navOffset = () => (nav.current && window.matchMedia?.("(min-width: 1024px)").matches ? 0 : nav.current?.offsetHeight ?? 0);
   const headerBottom = () => Math.max(0, ...[...document.querySelectorAll<HTMLElement>("[data-app-shell] > header, .sjb-site-nav--stuck")].map(h => h.getBoundingClientRect().bottom));
   const align = (id: string) => {
     const target = document.getElementById(id);
     if (!target || !nav.current) return;
-    window.scrollBy({ top: target.getBoundingClientRect().top - headerBottom() - nav.current.offsetHeight - 16, behavior: "instant" });
+    window.scrollBy({ top: target.getBoundingClientRect().top - headerBottom() - navOffset() - 16, behavior: "instant" });
     target.focus({ preventScroll: true });
   };
   const selectSection = (id: string) => {
@@ -73,33 +74,60 @@ export function SjbAreaPage({ title, caption, hero, sections, className = "", as
       const host = nav.current;
       if (!host) return;
       host.style.setProperty("--sjb-area-nav-top", `${top}px`);
-      const boundary = top + host.offsetHeight + 40;
+      const boundary = top + navOffset() + 120;
       let current = sectionsRef.current[0]?.id ?? "";
       for (const section of sectionsRef.current) { const el = document.getElementById(section.id); if (el && el.getBoundingClientRect().top <= boundary) current = section.id; }
       setActiveSection(current);
     };
     const update = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(measure); };
     measure(); window.addEventListener("scroll", update, { passive: true }); window.addEventListener("resize", update);
-    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
+    const poll = window.setInterval(update, 400); // site header sticks after its own transition
+    return () => { window.clearInterval(poll); cancelAnimationFrame(frame); window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
   }, []);
-  return <SjbShell><main className={`mx-auto max-w-6xl px-4 py-6 sm:px-6 ${className}`}>
-    <h1 className="mb-4 text-2xl font-semibold">{title}</h1>
-    {intro ? intro : hero ? <PlanZoomFrame label={hero.label}><img src={hero.image} alt={hero.label} className="h-auto w-full" /></PlanZoomFrame> : <div className="flex min-h-40 items-center justify-center border border-dashed border-border bg-muted text-sm text-muted-foreground">Preview to follow</div>}
-    <p className="mt-3 text-sm text-muted-foreground">{caption}</p>
-    {navPreviews && <section aria-labelledby="area-browse" className="mt-8"><h2 id="area-browse" className="mb-3 text-lg font-semibold">Browse by category</h2><ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{sections.map(section => { const img = navPreviews[section.id]; return <li key={section.id}><a href={`#${section.id}`} onClick={event => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); selectSection(section.id); }} className="group flex h-full flex-col overflow-hidden rounded-md border border-border bg-card transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"><span className="flex aspect-[16/9] items-center justify-center overflow-hidden bg-foreground">{img ? <img src={img} alt="" loading="lazy" className="h-full w-full object-cover transition-transform group-hover:scale-[1.03] motion-reduce:transition-none" /> : <SjbSectionIcon section={section.icon} className="size-10 text-background" />}</span><span className="flex flex-1 flex-col gap-2 p-4"><span className="flex flex-wrap items-center gap-2"><span className="font-semibold">{section.title}</span><Badge variant={section.status === "Current" ? "default" : "outline"}>{section.status}</Badge></span><span className="text-sm text-muted-foreground">{section.sentence}</span></span></a></li>; })}</ul></section>}
-    {assetArea && <Suspense fallback={<p className="my-5 text-sm text-muted-foreground">Loading assets…</p>}><AreaAssetStrip area={assetArea} /></Suspense>}
-    <nav ref={nav} aria-label={`${title.split(" · ")[0]} sections`} className="sticky top-[var(--sjb-area-nav-top,0px)] z-10 mt-6 border-y border-border bg-background shadow-sm">
-      <ul className="flex w-max min-w-full gap-1 overflow-x-auto px-2 py-2 [scrollbar-width:none]" style={{ width: "100%" }}>{sections.map(section => <li key={section.id} className="shrink-0"><Button asChild size="sm" variant={activeSection === section.id ? "default" : "ghost"} className="gap-2 rounded-full">
-        <a data-pill={section.id} href={`#${section.id}`} onClick={event => {
-          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-          event.preventDefault(); selectSection(section.id);
-        }} aria-current={activeSection === section.id ? "location" : undefined}><SjbSectionIcon section={section.icon} className="size-4 shrink-0" />{section.title}</a>
-      </Button></li>)}</ul>
-    </nav>
-    <div className="divide-y divide-border">{sections.map(section => <section key={section.id} id={section.id} data-area-section tabIndex={-1} aria-labelledby={`${section.id}-title`} className="py-6 focus:outline-none">
-      <header><span className="inline-flex max-w-full flex-wrap items-center gap-3"><SjbSectionIcon section={section.icon} className="size-5 shrink-0" /><h2 id={`${section.id}-title`} className="text-lg font-semibold">{section.title}</h2><Badge variant={section.status === "Current" ? "default" : "outline"}>{section.status}</Badge></span><p className="ml-8 mt-1 text-sm text-muted-foreground">{section.sentence}</p></header>
-      <div className="pt-5">{section.content}</div>
-    </section>)}</div>
+  const counts = sections.reduce<Record<string, number>>((acc, section) => { acc[section.status] = (acc[section.status] ?? 0) + 1; return acc; }, {});
+  const pill = (section: SjbAreaSection, index: number) => <li key={section.id} className="shrink-0 lg:shrink"><a data-pill={section.id} href={`#${section.id}`} onClick={event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault(); selectSection(section.id);
+    }} aria-current={activeSection === section.id ? "location" : undefined}
+    className="group flex items-center gap-2 rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring aria-[current=location]:bg-primary aria-[current=location]:text-primary-foreground lg:rounded-md lg:border-l-2 lg:border-transparent lg:px-3 lg:py-2 lg:aria-[current=location]:border-primary lg:aria-[current=location]:bg-muted lg:aria-[current=location]:text-foreground motion-reduce:transition-none">
+    <span aria-hidden className="hidden w-5 shrink-0 font-mono text-xs tabular-nums lg:inline">{String(index + 1).padStart(2, "0")}</span>
+    <SjbSectionIcon section={section.icon} className="size-4 shrink-0" />
+    <span className="whitespace-nowrap lg:whitespace-normal lg:leading-snug">{section.title}</span>
+    {section.status !== "Current" && <span className="ml-auto hidden text-[10px] font-medium uppercase tracking-wide opacity-70 lg:inline">{section.status}</span>}
+  </a></li>;
+  return <SjbShell><main className={`mx-auto max-w-7xl px-4 py-6 sm:px-6 ${className}`}>
+    <header className="border-b border-border pb-6">
+      <h1 className="text-3xl font-semibold leading-tight sm:text-4xl">{title}</h1>
+      <p className="mt-2 max-w-3xl text-base leading-relaxed text-muted-foreground">{caption}</p>
+      <dl className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        <div className="flex items-baseline gap-2"><dt className="text-muted-foreground">Sections</dt><dd className="font-semibold tabular-nums">{sections.length}</dd></div>
+        {Object.entries(counts).map(([status, n]) => <div key={status} className="flex items-baseline gap-2"><dt className="text-muted-foreground">{status}</dt><dd className="font-semibold tabular-nums">{n}</dd></div>)}
+      </dl>
+    </header>
+    <div className="lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10">
+      <nav ref={nav} aria-label={`${title.split(" · ")[0]} sections`} className="sticky top-[var(--sjb-area-nav-top,0px)] z-10 -mx-4 border-b border-border bg-background/95 backdrop-blur sm:-mx-6 lg:mx-0 lg:mt-6 lg:pt-4 lg:max-h-[calc(100vh-var(--sjb-area-nav-top,0px)-2rem)] lg:self-start lg:overflow-y-auto lg:border-b-0 lg:bg-transparent lg:backdrop-blur-none">
+        <p className="hidden px-3 pb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground lg:block">On this page</p>
+        <ul className="flex gap-1 overflow-x-auto px-4 py-2 [scrollbar-width:none] sm:px-6 lg:flex-col lg:overflow-visible lg:px-0 lg:py-0">{sections.map(pill)}</ul>
+      </nav>
+      <div className="min-w-0">
+        <div className="mt-6">
+          {intro ? intro : hero ? <figure><div className="overflow-hidden rounded-md border border-border bg-muted [&_img]:max-h-[60vh] [&_img]:object-contain"><PlanZoomFrame label={hero.label}><img src={hero.image} alt={hero.label} className="h-auto w-full" /></PlanZoomFrame></div><figcaption className="mt-2 text-xs text-muted-foreground">{hero.label}</figcaption></figure> : null}
+        </div>
+        {navPreviews && <section aria-labelledby="area-browse" className="mt-8"><h2 id="area-browse" className="mb-3 text-lg font-semibold">Browse by category</h2><ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{sections.map(section => { const img = navPreviews[section.id]; return <li key={section.id}><a href={`#${section.id}`} onClick={event => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); selectSection(section.id); }} className="group flex h-full flex-col overflow-hidden rounded-md border border-border bg-card transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"><span className="flex aspect-[16/9] items-center justify-center overflow-hidden bg-foreground">{img ? <img src={img} alt="" loading="lazy" className="h-full w-full object-cover transition-transform group-hover:scale-[1.03] motion-reduce:transition-none" /> : <SjbSectionIcon section={section.icon} className="size-10 text-background" />}</span><span className="flex flex-1 flex-col gap-2 p-4"><span className="flex flex-wrap items-center gap-2"><span className="font-semibold">{section.title}</span><Badge variant={section.status === "Current" ? "default" : "outline"}>{section.status}</Badge></span><span className="text-sm text-muted-foreground">{section.sentence}</span></span></a></li>; })}</ul></section>}
+        <div>{sections.map((section, index) => <section key={section.id} id={section.id} data-area-section tabIndex={-1} aria-labelledby={`${section.id}-title`} className="border-t border-border py-10 first:border-t-0 focus:outline-none">
+          <header className="mb-6 flex items-start gap-4">
+            <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-md bg-muted"><SjbSectionIcon section={section.icon} className="size-5" /></span>
+            <div className="min-w-0">
+              <p className="font-mono text-xs text-muted-foreground">{String(index + 1).padStart(2, "0")} / {String(sections.length).padStart(2, "0")}</p>
+              <span className="mt-1 inline-flex max-w-full flex-wrap items-center gap-3"><h2 id={`${section.id}-title`} className="text-xl font-semibold leading-tight sm:text-2xl">{section.title}</h2><Badge variant={section.status === "Current" ? "default" : "outline"}>{section.status}</Badge></span>
+              <p className="mt-1 max-w-3xl text-sm leading-relaxed text-muted-foreground">{section.sentence}</p>
+            </div>
+          </header>
+          <div>{section.content}</div>
+        </section>)}</div>
+        {assetArea && <section aria-labelledby="area-all-files" className="border-t border-border py-10"><h2 id="area-all-files" className="mb-1 text-xl font-semibold">All area files</h2><p className="mb-5 text-sm text-muted-foreground">Every saved file for this area in one place.</p><Suspense fallback={<p className="text-sm text-muted-foreground">Loading assets…</p>}><AreaAssetStrip area={assetArea} /></Suspense></section>}
+      </div>
+    </div>
   </main></SjbShell>;
 }
 
