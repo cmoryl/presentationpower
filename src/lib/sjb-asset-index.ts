@@ -5,6 +5,7 @@ import orphanRecords from './sjb-asset-orphans.json';
 import { SJB_SOCIAL_ARCHIVE } from './sjb-social-archive';
 import { SJB_APPROVED_SHIRT } from './sjb-approved-shirt';
 import { SJB_BURST } from './sjb-burst';
+import { SJB_COMIC_BURST_SET, SJB_COMIC_BURST_NOTE, SJB_COMIC_BURST_DATE, SJB_COMIC_BURST_SOURCE } from './sjb-comic-burst';
 import { SJB_TAILGATE_ENTRANCE_BANNER as EB } from './sjb-tailgate-entrance-banner';
 import { SJB_STAGE_ILLUSTRATOR_SETS } from './sjb-stage-illustrator';
 import { SJB_HOTEL_ELEVATORS } from './sjb-hotel-elevators';
@@ -39,7 +40,7 @@ export const SJB_ASSET_AREAS = ['Brand', 'Tailgate', 'Main stage', 'Creator Zone
 export type SjbAssetArea = typeof SJB_ASSET_AREAS[number];
 export const SJB_ASSET_STATUSES = ['Current', 'Test', 'In progress', 'Superseded', 'Retired', 'Reference', 'Parked', 'Unlabeled'] as const;
 export type SjbAssetStatus = typeof SJB_ASSET_STATUSES[number];
-export const SJB_ASSET_KINDS = ['artwork', 'live source', 'preview', 'reference', 'dimension drawing', 'video'] as const;
+export const SJB_ASSET_KINDS = ['artwork', 'vector graphic', 'live source', 'preview', 'reference', 'dimension drawing', 'video'] as const;
 export type SjbAssetKind = typeof SJB_ASSET_KINDS[number];
 export type SjbAssetLanguage = 'EN' | 'ES' | 'Bilingual' | 'none';
 export interface SjbIndexedAsset {
@@ -99,6 +100,10 @@ function add(url: string, meta: Partial<SjbIndexedAsset> = {}) {
   const entry: SjbIndexedAsset = prior ?? { id: `asset:${url}`, title: file, area, areas: [area], kind: /mp4|webm/.test(extension) ? 'video' : /ai|psd|zip/.test(extension) ? 'live source' : 'preview', status: 'Unlabeled', language: language(file), sizeLabel: 'Size not recorded', formats: extension ? [extension] : [], sourceLiveFile: null, updated: null, url, preview: /png|jpe?g|svg|webp/.test(extension) ? url : '', file, paths: [], bytes: null, public: false, adminOnly: /private:|creator-zone|credential|shirt-(?:audit|studio|review|finetune)/i.test(url), registered: false };
   const areas = [...new Set([...entry.areas, area, ...(meta.areas ?? [])])];
   rows.set(url, { ...entry, ...meta, status: meta.status === 'Unlabeled' && entry.status !== 'Unlabeled' ? entry.status : meta.status ?? entry.status, area: entry.area, areas, paths: [...new Set([...entry.paths, ...(meta.paths ?? [])])], public: entry.public || meta.public === true, adminOnly: entry.adminOnly || meta.adminOnly === true });
+}
+// Comic Burst large-format set: shared brand graphic for every area, signed-in only (public: false), listed first so area strips surface it.
+for (const burst of SJB_COMIC_BURST_SET) {
+  add(burst.svg, { id: burst.id, title: burst.title, area: 'Brand', areas: ['Brand', 'Signage', 'Socials', 'Apparel', 'Billboards', 'Tailgate', 'Main stage'], kind: 'vector graphic', status: 'Current', language: 'none', sizeLabel: `${burst.width} × ${burst.height} px · ${burst.ratio}`, formats: ['svg'], sourceLiveFile: SJB_COMIC_BURST_SOURCE, updated: SJB_COMIC_BURST_DATE, preview: burst.previewJpg, file: burst.file, registered: true, public: false, original: { id: burst.id, label: burst.title, file: burst.file, url: burst.svg, preview: burst.previewJpg, group: 'Comic-burst-large-format', source: `${SJB_COMIC_BURST_SOURCE} · SVG (layered, editable, transparent background)`, note: `${burst.use} ${SJB_COMIC_BURST_NOTE}` } });
 }
 for (const [path, pointer] of Object.entries(pointers)) add(pointer.url, { area: inferBowlArea(path), title: pointer.original_filename ?? path.split('/').pop()?.replace('.asset.json', '') ?? 'Asset', file: pointer.original_filename ?? path.split('/').pop()?.replace('.asset.json', '') ?? 'asset', bytes: pointer.size, updated: pointer.created_at, paths: [path.replace('../', 'src/')] });
 for (const asset of bundled) add(asset.url, { area: inferBowlArea(asset.path), title: asset.title, file: asset.title, bytes: asset.size, paths: [asset.path] });

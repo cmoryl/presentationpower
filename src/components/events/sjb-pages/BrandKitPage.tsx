@@ -17,9 +17,10 @@ import { BrandKitSectionNav } from "@/components/brand/BrandKitSectionNav";
 import { SJB_LETTERING_SPEC_VISIBLE } from "@/components/events/SjbShare";
 import { useSessionUser } from "@/hooks/use-session-user";
 import { MarketingImages } from "./MarketingImages";
+import { AreaAssetStrip } from "./AreaAssetStrip";
 import { SjbDesignerLiveFiles } from "@/components/events/SjbDesignerLiveFiles";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { ArrowLeft, Ban, Check, Copy, Download } from "lucide-react";
 
 import { Link } from "@tanstack/react-router";
@@ -340,6 +341,7 @@ export function SjbBrandKit() {
   return (
     <SjbShell>
       <BrandKitSectionNav sections={showMarketingImages ? [...designerSections, ["bowl-marketing-images", "Marketing images"] as const] : designerSections} variant="strip" aria-label="Bowl brand kit sections" />
+      {userId && !share && <Suspense fallback={null}><AreaAssetStrip area="Brand" /></Suspense>}
       <div className="mx-auto max-w-5xl space-y-10 px-6 py-8 text-[#03002C]">
         <SjbLink page="event"
           className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#03002C]/70 hover:text-[#03002C]"

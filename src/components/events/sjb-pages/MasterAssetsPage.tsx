@@ -21,6 +21,7 @@ import { SJB_FRESNO_ACTION_ZIP, SJB_FRESNO_ACTION_PERMISSION } from '@/lib/sjb-f
 import { AssetSelectionProvider, AssetSelect, AssetGroupSelect } from './AssetSelection';
 import { UnfiledAssets } from './UnfiledAssets';
 import { AreaAssetStrip } from './AreaAssetStrip';
+import { ComicBurstSet } from './ComicBurstSet';
 import { groupSjbArtwork, sjbMasterAssets, type SjbArtworkGroup } from '@/lib/sjb-asset-selection';
 
 const groups = [
@@ -126,6 +127,7 @@ export function MasterAssetsPage() {
   return <SjbShell><main className="mx-auto max-w-7xl px-5 py-6 text-foreground sm:px-8">
     <SjbLink page="kit" className="inline-flex items-center gap-2 text-sm"><ArrowLeft className="size-4" />Brand kit</SjbLink>
     <header className="my-6 flex flex-wrap items-end justify-between gap-4"><div><h1 className="text-3xl font-bold sm:text-4xl">San Juan Bowl · Master assets</h1><p className="mt-2 text-sm text-muted-foreground">Matching pictures are grouped; every source, format and resolution stays available.</p></div><Button asChild><a href={SJB_MASTER_ASSET_ZIP} download="san-juan-bowl-master-assets.zip"><Download />Core asset ZIP</a></Button></header>
+    {user && !share && <ComicBurstSet />}
     {SJB_ASSET_AREAS.some(value => value === area) && <AreaAssetStrip area={area as typeof SJB_ASSET_AREAS[number]} />}
     <div className="mb-5 flex flex-wrap gap-3" aria-label="Asset filters">{([['Area', area, setArea, SJB_ASSET_AREAS], ['Status', status, setStatus, SJB_ASSET_STATUSES], ['Kind', kind, setKind, SJB_ASSET_KINDS], ['Language', language, setLanguage, ['EN', 'ES', 'Bilingual', 'none']]] as const).map(([label, value, setter, choices]) => <label key={label} className="grid gap-1 text-sm">{label}<select value={value} onChange={event => setter(event.target.value)} className="max-w-full rounded-md border border-input bg-background p-2"><option value="all">All {label.toLowerCase()}</option>{choices.map(choice => <option key={choice}>{choice}</option>)}</select></label>)}<label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showArchive} onChange={event => setShowArchive(event.target.checked)} />Show tests, superseded and archive</label></div>
     {isAdmin && user && !share && <label className="mb-4 grid w-fit gap-1 text-sm">Filing<select className="rounded-md border border-input bg-background p-2" value={showUnfiled ? 'unfiled' : 'filed'} onChange={event => setShowUnfiled(event.target.value === 'unfiled')}><option value="filed">Filed assets</option><option value="unfiled">Unfiled · Internal review</option></select></label>}
