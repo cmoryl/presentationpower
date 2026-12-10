@@ -19,6 +19,7 @@ import { SJB_TEAM_BILLBOARDS } from './sjb-team-billboards';
 import { SJB_RECREATED_FRAMES, SJB_RECREATED_FRAME_SOURCE } from './sjb-recreated-frames';
 import { SJB_REGISTRATION_CUBE_REVIEW_ZIP, SJB_FOOTBALL_WAYFINDING, SJB_REGISTRATION_TABLE_WRAPS, SJB_TAILGATE_LIVE_FILE, SJB_TAILGATE_WHITE_BANNER } from './sjb-event-signs';
 import { SJB_APPROVED_SHIRT } from './sjb-approved-shirt';
+import { SJB_BURST } from './sjb-burst';
 import { SJB_TAILGATE_ENTRANCE_BANNER as EB } from './sjb-tailgate-entrance-banner';
 import { SJB_TEAM_LOGO_DOWNLOADS, SJB_TEAM_LOGO_LIBRARY, SJB_TEAM_UNIVERSITY_GUIDE } from './sjb-team-logo-sources';
 import { SJB_TAILGATE_LIVE_LAYOUTS, SJB_TAILGATE_SUPERSEDED_LAYOUTS, SJB_TAILGATE_SUPERSEDED_NOTE } from './sjb-tailgate-live-layouts';
@@ -66,6 +67,7 @@ const SJB_DESIGNER_FILE_SOURCES: readonly SjbDesignerFile[] = [
   teamDesignerFile('home'),
   teamDesignerFile('away'),
   { id: 'south-alabama-university-guide', title: SJB_TEAM_UNIVERSITY_GUIDE.title, area: 'Team brand sources', state: 'Supplied institutional reference · staff only', updated: '2026-12-08', image: SJB_TEAM_LOGO_LIBRARY.find(entry => entry.id === 'south-primary')?.preview, note: SJB_TEAM_UNIVERSITY_GUIDE.note, files: [{ label: `Unchanged original PDF · ${SJB_TEAM_UNIVERSITY_GUIDE.pages} pages`, url: SJB_TEAM_UNIVERSITY_GUIDE.url, kind: 'source' }] },
+  { id: 'brand-burst', title: SJB_BURST.title, area: 'Social & digital', state: 'Reusable graphic device · supplied December 10', updated: SJB_BURST.supplied, image: SJB_BURST.preview, note: SJB_BURST.note, files: [{ label: 'Editable vector · SVG', url: SJB_BURST.svgUrl, kind: 'source' }, { label: 'Transparent PNG · 1448 × 1086', url: SJB_BURST.transparentPng, kind: 'source' }, { label: 'On-navy preview · PNG', url: SJB_BURST.onNavyPng, kind: 'print' }] },
   { id: 'varsity-all', title: 'Varsity Print · complete layered set', area: 'Social & digital', state: 'Template · example content', updated: SJB_WORKSTREAMS.find(work => work.id === 'social-varsity-print')?.updated, image: SJB_VARSITY_TEMPLATES[0]?.url,
     note: `${SJB_VARSITY_MASTER_LAYERS} Animated exports are withheld until final content is ready.`, files: [{ label: 'Nine active layered PSDs · ZIP', url: SJB_VARSITY_ALL_PSD_URL, kind: 'source' }, { label: 'All-in-one Canva source master', url: SJB_VARSITY_CANVA_MASTER, kind: 'canva' }] },
   ...SJB_VARSITY_TEMPLATES.map(t => ({ id: `varsity-${t.file}`, title: `Varsity Print · ${t.name}`, area: 'Social & digital' as const, state: 'Template · example content', image: t.url, note: `${t.width} × ${t.height} px. Preserve the frame, date lockup and partner footer; replace example copy before use.`, files: [{ label: 'Layered PSD · ZIP', url: t.psdUrl, kind: 'source' as const }, { label: 'Layered Canva master', url: t.canvaUrl, kind: 'canva' as const }] })),

@@ -66,3 +66,5 @@
 - Registration cube additions share SJB_REGISTRATION_TABLE_WRAPS across area previews, sources and Master Assets; screenshot-led SVG/PDF reviews remain distinct from unchanged supplied PDFs and native AI — why: previews and editable links must agree without implying production approval.
 
 - `released` is a register status shown as "Released · Ready for production" with its own `production-released` group, and the asset index projects released workstreams as `Current`; the Sonesta elevator panels render released artwork with door guides only inside an optional disclosure — why: Chris released the elevators on December 9, so a review or not-for-release marking on them is wrong in every view.
+
+- The reusable comic burst lives only in `src/lib/sjb-burst.ts` (`SJB_BURST`, pointers in `src/assets/sjb-brand-burst/`): its published vector has the embedded provenance record stripped, with transparent and on-navy PNG previews, indexed as a current public Brand asset and offered to designers as a graphic device — why: published Bowl files must carry no AI-provenance metadata, and a decorative device is never an approved mark.

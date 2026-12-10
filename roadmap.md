@@ -671,3 +671,8 @@
 - [x] Create navy/gold TAILGATE/PORTÓN vector review with unchanged end logos and live text; retain original header.
 - [x] Connect matching SVG/PDF/PNG/package to entrance area, live sources, Master Assets and production register.
 - [x] Desktop/phone show the banner with no overflow; live SVG download verified. Thirteen focused tests pass.
+
+## Comic burst asset · December 10
+- [x] Publish the supplied SJB Burst as an editable vector plus transparent and on-navy previews, embedded provenance record stripped.
+- [x] Register it in Master Assets (Brand), the designer live-file handoff and the asset index as a current public Brand asset.
+- [x] Desktop check: three previews at 1448 × 1086, transparent PNG and editable SVG downloadable from the file set. Three focused tests pass.

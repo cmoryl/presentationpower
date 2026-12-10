@@ -4,6 +4,7 @@ import lifecycle from './sjb-asset-lifecycle.json';
 import orphanRecords from './sjb-asset-orphans.json';
 import { SJB_SOCIAL_ARCHIVE } from './sjb-social-archive';
 import { SJB_APPROVED_SHIRT } from './sjb-approved-shirt';
+import { SJB_BURST } from './sjb-burst';
 import { SJB_TAILGATE_ENTRANCE_BANNER as EB } from './sjb-tailgate-entrance-banner';
 import { SJB_STAGE_ILLUSTRATOR_SETS } from './sjb-stage-illustrator';
 import { SJB_HOTEL_ELEVATORS } from './sjb-hotel-elevators';
@@ -140,6 +141,7 @@ project(SJB_CREATOR_ZONE_KITS, { area: 'Creator Zone', status: 'Test', adminOnly
 project(SJB_SOCIAL_ARCHIVE, { area: 'Socials' });
 for (const card of SJB_SOCIAL_ARCHIVE) project(card, { area: 'Socials', status: card.status });
 project(SJB_APPROVED_SHIRT, { area: 'Apparel', status: 'Current' });
+project(SJB_BURST, { area: 'Brand', status: 'Current', public: true, updated: SJB_BURST.supplied });
 project(SJB_SOCIAL_STUDIO_DESIGNS, { area: 'Socials', status: 'Parked', public: true });
 project(SJB_SOCIAL_FRAMES, { area: 'Socials', status: 'Current', public: true });
 project(SJB_RECREATED_FRAMES, { area: 'Socials', status: 'Test', public: true });
