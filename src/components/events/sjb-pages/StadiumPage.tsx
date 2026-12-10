@@ -7,6 +7,8 @@ import { BOOTHHUB_ORIGIN } from "@/lib/boothhub-3d";
 import { PlanZoomFrame } from "@/components/events/PlanZoomFrame";
 import aerialAsset from "@/assets/san-juan-bowl/stadium-aerial-reference-paint.jpg.asset.json";
 import pregameAsset from "@/assets/san-juan-bowl/stadium-pregame-reference-paint.jpg.asset.json";
+import fieldPlacement from "@/assets/san-juan-bowl/stadium-field-placement.jpg.asset.json";
+import fieldPlacementPdf from "@/assets/san-juan-bowl/stadium-field-placement.pdf.asset.json";
 import fieldPaint from "@/assets/san-juan-bowl/bowl-field-paint-reference.png.asset.json";
 import { SjbGameDaySchedule } from "@/components/events/SjbGameDaySchedule";
 import { SjbStadiumNav } from "@/components/events/SjbStadiumNav";
@@ -68,6 +70,14 @@ export function StadiumPage() {
             <img src={aerialConcept} alt="Illustrated overhead stadium-area concept showing a football conversion in Bowl navy, blue and gold, with a conceptual three-mile radius ring" width={1792} height={1024} className="h-auto w-full" />
           </PlanZoomFrame>
           <p className="text-sm text-muted-foreground">AI-generated illustration, not satellite imagery. Roads, buildings, orientation and the radius ring are illustrative and not to scale; not for directions or site planning.</p>
+        </section>
+        <section id="stadium-field-placement" tabIndex={-1} aria-labelledby="sjb-field-placement-title" className="space-y-3 border-t pt-6">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div><p className="text-xs font-semibold uppercase text-muted-foreground">Supplied layout · conceptual · updated December 10</p><h2 id="sjb-field-placement-title" className="text-2xl font-semibold">Field placement map</h2></div>
+            <Button asChild variant="outline"><a href={fieldPlacementPdf.url} download="sjb-stadium-field-placement-en.pdf"><Download className="size-4" />Download PDF</a></Button>
+          </div>
+          <PlanZoomFrame label="Bowl conceptual field placement"><img src={fieldPlacement.url} alt="Aerial view of Hiram Bithorn Stadium with the football field placed across the baseball diamond: TransPerfect end zones, central Bowl shield, South Alabama and Fresno State sideline names" className="h-auto w-full" /></PlanZoomFrame>
+          <p className="text-sm text-muted-foreground">Conceptual placement as supplied, shown unchanged. It is not a surveyed layout and is not approved by the venue.</p>
         </section>
         <section id="stadium-field" tabIndex={-1} aria-labelledby="sjb-field-paint-title" className="space-y-3 border-y py-6">
           <div className="flex flex-wrap items-end justify-between gap-3">
