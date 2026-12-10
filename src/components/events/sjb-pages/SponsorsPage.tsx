@@ -2,11 +2,24 @@ import { Download } from 'lucide-react';
 import { Badge, Button } from '@/design-system/element';
 import { SjbShell } from '../SjbShare';
 import { SJB_SPONSORS } from '@/lib/sjb-sponsors';
+import { SJB_STEP_REPEAT } from '@/lib/sjb-step-repeat';
+import { SjbNotForRelease } from './SjbNotForRelease';
 
 export function SponsorsPage() {
   return <SjbShell><main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
     <h1 className="text-3xl font-semibold">Sponsors</h1>
     <p className="mt-2 text-muted-foreground">Sponsor logos for San Juan Bowl artwork. Never stretch, recolour or redraw a sponsor logo.</p>
+    <section id="step-and-repeat" className="mt-8 scroll-mt-40">
+      <h2 className="text-xl font-semibold">Step and repeat · {SJB_STEP_REPEAT.sizeLabel}</h2>
+      <p className="mt-1 text-sm text-muted-foreground">TransPerfect, San Juan Bowl and Share.com logos in a repeating grid on white. Bleed and finishing to be confirmed with the printer.</p>
+      <div className="relative mt-4 max-w-xl overflow-hidden rounded-md border border-border">
+        <img src={SJB_STEP_REPEAT.preview} alt="Step and repeat backdrop with TransPerfect, San Juan Bowl and Share.com logos" className="block w-full" />
+        <SjbNotForRelease variant="overlay" />
+      </div>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {SJB_STEP_REPEAT.files.map(f => <Button key={f.file} asChild variant="outline" size="sm"><a href={f.url} download={f.file}><Download aria-hidden className="size-4" />{f.label}</a></Button>)}
+      </div>
+    </section>
     {SJB_SPONSORS.map(s => <section key={s.id} id={s.id} className="mt-8 scroll-mt-40">
       <h2 className="text-xl font-semibold">{s.name}</h2>
       {s.note && <p className="mt-1 text-sm text-muted-foreground">{s.note}</p>}
