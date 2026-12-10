@@ -16,6 +16,7 @@ import { SJB_MYKE_TOWERS_BILLBOARDS } from '@/lib/sjb-myke-towers';
 import { SJB_MYKE_TOWERS } from '@/lib/sjb-myke-towers';
 import { SocialArchive } from './SocialArchive';
 import { TalentBannerBillboards } from './TalentBannerBillboards';
+import { SJB_PERFORMER_SECTION_DATES, sjbLatestFirst } from '@/lib/sjb-latest-first';
 import { SJB_TALENT_BANNER } from '@/lib/sjb-talent-banner';
 import { SJB_PERFORMER_FRAMES } from '@/lib/sjb-performer-frames';
 import { SJB_SELECTED_BILLBOARDS, selectedBillboardArtwork } from '@/lib/sjb-selected-billboards';
@@ -38,7 +39,7 @@ export function SocialAreaPage() {
   return <SjbAreaPage title="Socials" caption="Current artwork, reusable templates and preserved campaign archives" assetArea="Socials" intro={intro} navPreviews={previews} sections={SJB_SOCIAL_AREA_SECTIONS.map(section => ({ ...section, content:
     section.id === 'ready-to-post' ? <><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{SJB_TEAM_ANNOUNCE_POSTS.map(post => <article key={post.key} className="min-w-0 border border-border"><img src={post.url} alt={post.nameEn} className="aspect-square w-full object-contain" /><div className="space-y-3 p-3"><h3 className="text-sm font-semibold">{post.nameEn}</h3><Badge variant="outline">1080 × 1080</Badge><Button asChild variant="outline" size="sm"><a href={post.url} download={post.file}>PNG</a></Button>{user && !share && <Button asChild variant="link" size="sm"><a href={SJB_TEAM_ANNOUNCE_LIVE.canvaUrl}>Live Canva file</a></Button>}</div></article>)}</div><p className="mt-4 text-sm text-muted-foreground">Myke Towers artist approval is {SJB_MYKE_TOWERS.approvalRecorded ? 'recorded' : 'not recorded'}; all {SJB_MYKE_TOWERS_BILLBOARDS.length} halftime adaptations and assets are {SJB_MYKE_TOWERS.release.label} and remain outside Ready to post. Ticket reminders without recorded approval stay outside Ready to post.</p></> :
     section.id === 'team-reveals' ? <TeamRevealSocials /> :
-    section.id === 'performers' ? <><TalentBannerBillboards language="all" /><TalentBannerBillboards language="all" set="entertainment" /><TalentBannerBillboards language="all" kind="ticketera" /><TalentBannerBillboards language="all" kind="ticketera" set="entertainment" /></> :
+    section.id === 'performers' ? <>{sjbLatestFirst(Object.entries(SJB_PERFORMER_SECTION_DATES).map(([id, updated]) => ({ id, updated }))).map(({ id }) => <TalentBannerBillboards key={id} language="all" set={id.startsWith("entertainment") ? "entertainment" : "talent"} {...(id.endsWith("ticketera") ? { kind: "ticketera" as const } : {})} />)}</> :
     section.id === 'frame-overlays' ? <SocialFrameOverlays hideCanva /> :
     section.id === 'new-ads' ? <SjbSocialAdSizes /> :
     <><div id="calendar" /><div id="development-imagery" /><SocialArchive /><div id="gift-certificates" className="mt-4"><p className="text-sm">Gift certificates now live in Print materials.</p>{user && !share && <Button asChild variant="link"><Link to="/events/san-juan-bowl/production" hash="gift-certificate-files">Open Print materials · Gift certificates</Link></Button>}</div></>

@@ -35,3 +35,4 @@
 - New venue spots with artwork are submitted from the event page (`VenueAssetSubmissions`) into `venue_sign_spots` (live file in private `venue-artwork` bucket, artboards read from the file, AI brief in `review`); artboard sizes never fill `w_in/h_in` — why: sizes come only from the site survey.
 
 - Every public Bowl Canva link also carries metadata-stripped PowerPoint + PDF exports from `sjb-canva-editable` (attached in `sjb-designer-files`); re-export when a Canva design changes — why: Canva sharing cannot be opened via API, so outsiders need files that need no Canva access.
+- Bowl pages with ongoing artwork (Billboards, Socials performers) order sections newest-first through `sjb-latest-first` dates; add each new set there with its date — why: the newest work must always sit on top.
