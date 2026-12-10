@@ -8,6 +8,7 @@ import { SJB_BILLBOARD_BANNERS } from "@/lib/sjb-billboard-banners";
 import { useCanvaSynced } from "@/lib/use-canva-sync";
 import { SJB_SELECTED_BILLBOARDS, selectedBillboardArtwork, selectedBillboardScene } from "@/lib/sjb-selected-billboards";
 import { TeamBillboards } from "./TeamBillboards";
+import { SJB_RELEASE_SETS, SJB_RELEASE_ALL } from "@/lib/sjb-release-sets";
 import { TalentBannerBillboards } from "./TalentBannerBillboards";
 import { SJB_BILLBOARD_SECTION_DATES, sjbLatestFirst } from "@/lib/sjb-latest-first";
 
@@ -25,6 +26,17 @@ export function BillboardsPage() {
         <p className="text-sm text-muted-foreground">Selected campaign artwork · 840 × 400, 840 × 720, 1,472 × 1,280 and 1,728 × 512 · digital-display files, not print masters.</p>
         <SjbShareLinkButton />
       </header>
+      <section id="full-sets" aria-labelledby="bb-sets" className="scroll-mt-48 space-y-3">
+        <h2 id="bb-sets" className="text-xl font-semibold">Full sets for outlets</h2>
+        <p className="text-sm text-muted-foreground">Each ZIP holds every size of a set, sorted into English / Español and Social, Billboards and Ticketera folders, with a list of sizes and Canva links.</p>
+        <ul className="divide-y rounded-md border">{SJB_RELEASE_SETS.map(set => <li key={set.id} className="flex flex-wrap items-center gap-3 px-4 py-3 text-sm">
+          <span className="mr-auto"><strong>{set.title}</strong><span className="block text-xs text-muted-foreground">{set.files} files{set.note ? ` · ${set.note}` : ""}</span></span>
+          {!set.forRelease && <span className="rounded-sm bg-destructive px-2 py-0.5 text-xs font-bold text-destructive-foreground">Not for release</span>}
+          <Button asChild variant="outline" size="sm"><a href={set.url} download><Download className="size-4" />Download ZIP</a></Button>
+        </li>)}
+          <li className="flex flex-wrap items-center gap-3 bg-muted/40 px-4 py-3 text-sm"><span className="mr-auto"><strong>{SJB_RELEASE_ALL.title}</strong><span className="block text-xs text-muted-foreground">{SJB_RELEASE_ALL.files} files</span></span><Button asChild size="sm"><a href={SJB_RELEASE_ALL.url} download><Download className="size-4" />Download all</a></Button></li>
+        </ul>
+      </section>
       <section aria-labelledby="bb-controls" className="flex flex-wrap items-center gap-4">
         <h2 id="bb-controls" className="sr-only">View options</h2>
         <Toggle label="Language" value={lang} onChange={setLang} options={[["all", "All"], ["en", "English"], ["es", "Español"]]} />

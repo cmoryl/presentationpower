@@ -36,3 +36,4 @@
 
 - Every public Bowl Canva link also carries metadata-stripped PowerPoint + PDF exports from `sjb-canva-editable` (attached in `sjb-designer-files`); re-export when a Canva design changes — why: Canva sharing cannot be opened via API, so outsiders need files that need no Canva access.
 - Bowl pages with ongoing artwork (Billboards, Socials performers) order sections newest-first through `sjb-latest-first` dates; add each new set there with its date — why: the newest work must always sit on top.
+- Outlet release ZIPs live in `sjb-release-sets` (Billboards page "Full sets for outlets"), packed from each set's saved PNGs into language/format folders; rebuild them when a set's pictures change — why: outlets get one organised file per set matching the pages.
