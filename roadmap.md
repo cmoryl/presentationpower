@@ -690,5 +690,5 @@
 - [ ] Locked stadium leftover: a small locked copy of the stadium stays in each resize; someone must unlock it in Canva before it can be deleted.
 - [x] Performer frame overlays (Dec 10): talent banner and matchup ad frames in all 13 sizes (social, billboard, Ticketera) as SVG + transparent PNG + one ZIP on Socials → Frame overlays. Not yet in Canva.
 
-- [ ] ON HOLD (user, Dec 10): Team matchup ad (Canva DAHdWpZH5Mc) set in all sizes for general social media area. Done in Canva (EN): 1728×512, 840×400, 1080×1080, 1080×1920, 1200×628. Resized but not laid out: 1100×800, 720×720, 1210×450, 640×172, 1032×336, 1291×918, 720×338. Still to do: Spanish versions, exports, adding to the site.
-- [ ] ON HOLD (user, Dec 10 19:51 UTC): user is updating the team images inside the ad sets in Canva and has two designs open right now. Do not touch, re-lay out, re-export or re-point any ad-set artwork (talent banner, matchup ad, entertainment banner, Ticketera sizes, frame overlays, outlet ZIPs) until they say both are finished.
+- [x] Team matchup ad, both looks (Set 1 Stacked DAHdWpZH5Mc, Set 2 Side-by-Side DAHdWx6QMDg): 13 sizes each in EN + ES (52 Canva files), exported, on Social sets page (`sjb-team-matchup.ts`). Awaiting owner review; no outlet ZIP or Canva folder yet.
+- [x] Hold lifted (user, Dec 10): both team-image designs finished; team matchup sets rebuilt from them.
