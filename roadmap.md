@@ -656,3 +656,8 @@
 ## Sonesta elevators released (December 9)
 - [x] Move the three Sonesta elevator panels into a Released area of the production register with no not-for-release or review marking, keeping the door-division guides as optional printer files.
 - [x] Sync the asset index, lifecycle registry and designer-handoff wording so elevator files read Current everywhere; register and area-gallery expectations updated, focused tests pass. Signed-in register view not re-checked: the app has no account for the owner's email and test-account creation returned an auth error.
+
+## Share.com sponsor downloads (December 10)
+- [x] Add supplied Share.com wordmarks to public Sponsors with six original SVGs, one PNG and the complete clean logo ZIP; retain Ticketera.
+- [x] Append Share.com visuals and nine links to agency master PDF v15, retaining all 48 prior pages and handoff exclusions.
+- [x] Public desktop/phone checks: seven loaded previews, eight working downloads, no overflow or page errors; master button uses v15. Sponsor test passes; PDF has 49 pages and preserves all prior pages and links.

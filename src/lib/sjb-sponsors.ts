@@ -2,9 +2,17 @@ import color from '@/assets/sjb-sponsors/ticketera-color.svg.asset.json';
 import black from '@/assets/sjb-sponsors/ticketera-black.svg.asset.json';
 import white from '@/assets/sjb-sponsors/ticketera-white.svg.asset.json';
 import png from '@/assets/sjb-sponsors/ticketera.png.asset.json';
+import shareNavy from '@/assets/sjb-sponsors/share-logo_navy-pink-dot_transparent.svg.asset.json';
+import shareNavyBackground from '@/assets/sjb-sponsors/share-logo_navy-pink-dot_background.svg.asset.json';
+import shareCream from '@/assets/sjb-sponsors/share-logo_cream-pink-dot_transparent.svg.asset.json';
+import shareCreamBackground from '@/assets/sjb-sponsors/share-logo_cream-pink-dot_background.svg.asset.json';
+import shareOutline from '@/assets/sjb-sponsors/share-logo_navy-outline-dot_transparent.svg.asset.json';
+import shareOutlineBackground from '@/assets/sjb-sponsors/share-logo_navy-outline-dot_background.svg.asset.json';
+import sharePng from '@/assets/sjb-sponsors/share-logo_navy-pink-dot_transparent_1000px.png.asset.json';
+import sharePackage from '@/assets/sjb-sponsors/share-sponsor-logos.zip.asset.json';
 
 export interface SjbSponsorFile { label: string; url: string; file: string; ground: 'light' | 'dark' }
-export interface SjbSponsor { id: string; name: string; note: string; files: SjbSponsorFile[] }
+export interface SjbSponsor { id: string; name: string; note: string; files: SjbSponsorFile[]; package?: { url: string; file: string } }
 
 /** Sponsor logos supplied by the user (Dec 9, 2026); public on app and share pages. */
 export const SJB_SPONSORS: SjbSponsor[] = [{
@@ -15,5 +23,18 @@ export const SJB_SPONSORS: SjbSponsor[] = [{
     { label: 'Black SVG', url: black.url, file: 'sjb-sponsor-ticketera-black.svg', ground: 'light' },
     { label: 'White SVG', url: white.url, file: 'sjb-sponsor-ticketera-white.svg', ground: 'dark' },
     { label: 'Supplied PNG · 500 × 333', url: png.url, file: 'sjb-sponsor-ticketera.png', ground: 'light' },
+  ],
+}, {
+  id: 'share-com', name: 'Share.com',
+  note: 'Supplied wordmarks in navy, cream and outline versions. SVG downloads retain the original vector artwork. The full package also includes supplied icons, PNGs and JPGs.',
+  package: { url: sharePackage.url, file: 'share-com-sponsor-logos.zip' },
+  files: [
+    { label: 'Navy / pink · transparent SVG', url: shareNavy.url, file: 'share-logo_navy-pink-dot_transparent.svg', ground: 'light' },
+    { label: 'Navy / pink · background SVG', url: shareNavyBackground.url, file: 'share-logo_navy-pink-dot_background.svg', ground: 'light' },
+    { label: 'Cream / pink · transparent SVG', url: shareCream.url, file: 'share-logo_cream-pink-dot_transparent.svg', ground: 'dark' },
+    { label: 'Cream / pink · background SVG', url: shareCreamBackground.url, file: 'share-logo_cream-pink-dot_background.svg', ground: 'dark' },
+    { label: 'Navy outline · transparent SVG', url: shareOutline.url, file: 'share-logo_navy-outline-dot_transparent.svg', ground: 'light' },
+    { label: 'Navy outline · background SVG', url: shareOutlineBackground.url, file: 'share-logo_navy-outline-dot_background.svg', ground: 'light' },
+    { label: 'Navy / pink · PNG · 1000 × 234', url: sharePng.url, file: 'share-logo_navy-pink-dot_transparent_1000px.png', ground: 'light' },
   ],
 }];
