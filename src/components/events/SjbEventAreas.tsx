@@ -1,17 +1,19 @@
-// San Juan Bowl event home: grouped area map so every page is one click away.
+// San Juan Bowl event home: area map grouped by the same six pillars as the
+// masthead, so every page is one click away without long stacked lists.
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Palette, Megaphone, Landmark, Signpost, Share2, Printer, BadgeCheck, ClipboardList } from "lucide-react";
-import { sjbEventAreas } from "@/lib/event-registry";
+import { ArrowRight } from "lucide-react";
+import { sjbNavPillars } from "@/lib/sjb-nav-pillars";
 import { SJB_COLORS } from "@/lib/san-juan-bowl";
 import { useSessionUser } from "@/hooks/use-session-user";
 import { Badge } from "@/design-system/element";
+import { SjbSectionIcon } from "./SjbSectionIcon";
 
-const ICONS = { brand: Palette, marketing: Megaphone, print: Printer, signage: Signpost, "event-materials": BadgeCheck, venue: Landmark, production: ClipboardList, share: Share2 } as const;
 const navy = SJB_COLORS.find((c) => c.id === "navy")?.hex;
 const gold = SJB_COLORS.find((c) => c.id === "gold")?.hex;
 
 export function SjbEventAreas() {
   const userId = useSessionUser();
+  const pillars = sjbNavPillars(Boolean(userId));
   return (
     <section aria-labelledby="bowl-areas" className="mt-10">
       <h2 id="bowl-areas" className="flex items-center gap-3 text-lg font-semibold text-foreground">
@@ -19,40 +21,45 @@ export function SjbEventAreas() {
         Event areas
       </h2>
       <p className="text-sm text-muted-foreground">Pick an area to find everything for it.</p>
-      <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {sjbEventAreas(Boolean(userId)).map((g) => {
-          const Icon = ICONS[g.id as keyof typeof ICONS] ?? Palette;
+      <div className="mt-6 divide-y divide-border border-y border-border">
+        {pillars.map((p) => {
+          const count = p.areas.reduce((n, a) => n + a.tools.length, 0);
           return (
-            <div
-              key={g.id}
-              className="min-w-0 border-t border-border py-5"
-            >
-              <div className="flex items-center gap-3">
-                <span
-                  className="flex h-10 w-10 items-center justify-center rounded-lg"
-                  style={{ background: navy, color: gold, boxShadow: `0 4px 14px ${navy}55` }}
-                >
-                  <Icon className="h-5 w-5" aria-hidden />
+            <section key={p.id} aria-labelledby={`pillar-${p.id}`} className="grid gap-4 py-6 md:grid-cols-[220px_minmax(0,1fr)] md:gap-8">
+              <header className="flex items-start gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg" style={{ background: navy, color: gold }}>
+                  <SjbSectionIcon section={p.icon} className="h-5 w-5" />
                 </span>
                 <div>
-                  <h3 className="flex flex-wrap items-center gap-2 font-semibold text-foreground">{g.title}{g.comingSoon && <Badge variant="secondary">Coming soon</Badge>}</h3>
-                  <p className="text-[13px] text-muted-foreground">{g.summary}</p>
+                  <h3 id={`pillar-${p.id}`} className="font-semibold text-foreground">{p.label}</h3>
+                  <p className="text-[13px] text-muted-foreground">{count} {count === 1 ? "item" : "items"}</p>
                 </div>
-              </div>
-              <ul className="mt-4 divide-y divide-border">
-                {g.tools.map((t) => (
-                  <li key={t.label}>
-                    <Link {...t.link} className="group flex items-center justify-between gap-3 rounded py-2.5 focus-visible:outline-2 focus-visible:outline-primary">
-                      <span className="min-w-0">
-                        <span className="block text-sm font-semibold text-foreground group-hover:text-primary">{t.label}</span>
-                        <span className="block text-[13px] text-muted-foreground">{t.detail}</span>
-                      </span>
-                      <ArrowRight className="h-4 w-4 shrink-0 text-primary transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden />
-                    </Link>
-                  </li>
+              </header>
+              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                {p.areas.map((a) => (
+                  <div key={a.id} className="min-w-0 rounded-md border border-border bg-card p-4">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h4 className="text-sm font-semibold text-foreground">{a.title}</h4>
+                      {a.comingSoon && <Badge variant="secondary">Coming soon</Badge>}
+                    </div>
+                    <p className="mt-0.5 text-[13px] text-muted-foreground">{a.summary}</p>
+                    {a.tools.length > 0 && (
+                      <ul className="mt-3 grid gap-x-3 sm:grid-cols-2">
+                        {a.tools.map((t) => (
+                          <li key={t.label} className="min-w-0">
+                            <Link {...t.link} title={t.detail} className="group flex items-start gap-1.5 rounded py-1 text-sm text-foreground hover:text-primary focus-visible:outline-2 focus-visible:outline-primary">
+                              <ArrowRight className="mt-1 h-3.5 w-3.5 shrink-0 text-primary transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden />
+                              <span className="min-w-0">{t.label}</span>
+                              <span className="sr-only"> — {t.detail}</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
                 ))}
-              </ul>
-            </div>
+              </div>
+            </section>
           );
         })}
       </div>
