@@ -1,5 +1,5 @@
-import cover from '@/assets/sjb-app/cover-canva.png.asset.json';
-import splash from '@/assets/sjb-app/splash-canva.png.asset.json';
+import cover from '@/assets/sjb-app/cover-dec10.png.asset.json';
+import splash from '@/assets/sjb-app/splash-dec10.png.asset.json';
 import { SJB_APP_SPECS, validSjbAppOutput } from './sjb-app-specs';
 
 const sources = [
@@ -8,6 +8,7 @@ const sources = [
 ] as const;
 
 export const SJB_APP_CANVA_SAVED = true;
+export const SJB_APP_UPDATED = '2026-12-10';
 export const SJB_APP_BACKGROUNDS = SJB_APP_SPECS.map(spec => {
   const source = sources.find(item => item.id === spec.id);
   if (!source || !validSjbAppOutput(spec.id, { width: spec.width, height: spec.height, format: 'png', bytes: source.asset.size })) throw new Error(`Invalid app output: ${spec.id}`);

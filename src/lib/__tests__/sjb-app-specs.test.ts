@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { SJB_APP_SPECS, validSjbAppOutput } from '../sjb-app-specs';
+import { SJB_APP_BACKGROUNDS } from '../sjb-app-backgrounds';
 
 describe('Bowl app outputs', () => {
+  it('delivers refreshed backgrounds at the requested dimensions and splash limit', () => {
+    expect(SJB_APP_BACKGROUNDS.map(output => [output.width, output.height])).toEqual([[800, 512], [430, 932]]);
+    const splash = SJB_APP_BACKGROUNDS.find(output => output.id === 'splash-screen');
+    expect(splash?.bytes).toBe(244006);
+    expect(splash && splash.bytes < 750000).toBe(true);
+  });
   it('has only the two requested sizes', () => {
     expect(SJB_APP_SPECS.map(({ width, height }) => [width, height])).toEqual([[800, 512], [430, 932]]);
     expect(validSjbAppOutput('cover-photo', { width: 800, height: 512, format: 'png', bytes: 200_000 })).toBe(true);

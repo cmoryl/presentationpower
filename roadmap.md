@@ -676,3 +676,7 @@
 - [x] Publish the supplied SJB Burst as an editable vector plus transparent and on-navy previews, embedded provenance record stripped.
 - [x] Register it in Master Assets (Brand), the designer live-file handoff and the asset index as a current public Brand asset.
 - [x] Desktop check: three previews at 1448 × 1086, transparent PNG and editable SVG downloadable from the file set. Three focused tests pass.
+
+## App background refresh · December 10
+- [x] Re-export both updated live Canva backgrounds at exact required sizes, strip metadata and preserve original files/links.
+- [x] Update app previews/downloads, Master Assets, designer sources and production register.

@@ -22,6 +22,7 @@ import { hasAiLabel } from './strip-image-metadata';
 import { SJB_TEAM_LOGO_DOWNLOADS } from './sjb-team-logo-sources';
 import { SJB_APPROVED_SHIRT } from './sjb-approved-shirt';
 import { SJB_BURST } from './sjb-burst';
+import { SJB_APP_BACKGROUNDS } from './sjb-app-backgrounds';
 import { SJB_TAILGATE_ENTRANCE_BANNER as EB } from './sjb-tailgate-entrance-banner';
 import { SJB_EVENT_SIGNS, SJB_REGISTRATION_TABLE_WRAPS, SJB_FOOTBALL_WAYFINDING, SJB_TAILGATE_LIVE_FILE, SJB_TAILGATE_WHITE_BANNER } from './sjb-event-signs';
 import { SJB_FEATHER_FLAGS } from './sjb-feather-flags';
@@ -162,6 +163,7 @@ const TEAM_LOGO_SOURCE_ASSETS: readonly SjbSelectableAsset[] = SJB_TEAM_LOGO_DOW
 
 /** Everything except availability-dependent Set 5 artwork. */
 export const SJB_SELECTABLE_CORE_ASSETS: readonly SjbSelectableAsset[] = [
+  ...SJB_APP_BACKGROUNDS.map(output => ({ id: `app-${output.id}`, label: `App · ${output.title}`, file: output.file, url: output.image, preview: output.image, group: 'App-backgrounds', source: 'Saved Canva artwork · refreshed December 10', note: `${output.width} × ${output.height} px · metadata-clean PNG. Original live Canva design retained.` })),
   ...(['svg', 'pdf', 'zip'] as const).map(format => ({ id: `${EB.id}-${format}`, label: `${EB.title} · ${format.toUpperCase()}`, file: `${EB.filename}.${format}`, url: EB[format], preview: EB.image, group: 'Tailgate-entrance-review', source: EB.status, note: EB.note })),
   ...SJB_STAGE_ILLUSTRATOR_SETS.flatMap(set => [...set.pieces.map(piece => ({ id: `illustrator-${set.id}-${piece.key}`, label: `${piece.label} · ${set.id.toUpperCase()} · Illustrator working template`, file: piece.file, url: piece.pdf, preview: piece.image, group: 'Tailgate-illustrator-templates', source: 'In progress · Not for print release · Source-preserving working scale 1:10', note: `${piece.wIn} × ${piece.hIn} in physical size. Confirmed ½-inch bleed on every edge. Bleed artwork and cut contours pending; native .ai saving requires the included Illustrator helper and remains unverified.` })), { id: `illustrator-${set.id}-package`, label: `${set.title} · Individual + master Illustrator templates`, file: `sjb-tailgate-stage-${set.id}-none-illustrator-templates.zip`, url: set.zip, preview: set.preview, group: 'Tailgate-illustrator-templates', source: 'In progress · Not for print release · Four separate source-based sets', note: 'Eight vector-editable PDF templates, one master PDF and native Illustrator save helper; 1:10 working scale with confirmed ½-inch bleed guides. Native .ai execution, bleed artwork and die lines remain unfinished.' }]),
   ...(['svg', 'pdf'] as const).map(format => ({ id: `vip-header-review-${format}`, label: `${SJB_VIP_HEADER.label} · ${format.toUpperCase()}`, file: `sjb-vip-header-navy-en-es-192x36in-review.${format}`, url: SJB_VIP_HEADER[format], preview: SJB_VIP_HEADER.image, group: 'VIP-header-review', source: 'In progress · Not for release · Separate Tier 2 review', note: SJB_VIP_HEADER.note })),

@@ -24,6 +24,7 @@ import { AreaAssetStrip } from './AreaAssetStrip';
 import { groupSjbArtwork, sjbMasterAssets, type SjbArtworkGroup } from '@/lib/sjb-asset-selection';
 
 const groups = [
+  { id: 'App-backgrounds', name: 'App · Cover & splash backgrounds', note: 'Updated live Canva artwork, refreshed December 10: exact 800 × 512 cover and 430 × 932 splash PNGs.', zip: '' },
   { id: 'Brand-burst', name: 'Comic burst · Reusable graphic device', note: 'Editable vector with a transparent background plus flattened PNG previews. A graphic device, not a logo: approved marks, clear space and colour rules are unchanged.', zip: '' },
   { id: 'Tailgate-illustrator-templates', name: 'Tailgate stage · Illustrator working templates', note: 'In progress · Not for print release. A, original B, current B review and C: individual pieces + master packages at 1:10 with confirmed ½-inch bleed guides; native-save helper included. Bleed artwork, die lines and native Illustrator verification pending.', zip: '' },
   { id: 'VIP-header-review', name: 'VIP entrance · Header review', note: 'In progress · Not for release. Separate 16 × 3 ft header review with editable SVG and PDF; retired arches stay archived.', zip: '' },

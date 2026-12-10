@@ -15,7 +15,7 @@ export function AppBackgroundsPage() {
       {SJB_APP_BACKGROUNDS.map(output => <article key={output.id} id={output.id} className="min-w-0 scroll-mt-40 overflow-hidden rounded-md border border-border">
         <div className="flex min-h-80 items-center justify-center bg-muted p-4">
           <div className={output.id === 'splash-screen' ? 'w-full max-w-56' : 'w-full'}>
-            <PlanZoomFrame label={output.title}><img src={output.image} alt={`San Juan Bowl ${output.title.toLowerCase()} · Navy with supplied badge`} width={output.width} height={output.height} className="h-auto w-full" /></PlanZoomFrame>
+            <PlanZoomFrame label={output.title}><img src={output.image} alt={`San Juan Bowl ${output.title.toLowerCase()} · Burst with supplied badge`} width={output.width} height={output.height} className="h-auto w-full" /></PlanZoomFrame>
           </div>
         </div>
         <div className="space-y-4 p-5">

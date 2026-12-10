@@ -85,11 +85,11 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     open: ['Printer to confirm barrier finished width/height before banner adaptation.', 'Confirm header copy, quantities, substrate, bleed, safe areas, pockets, grommets and wind-load/installation requirements; TransPerfect review and vendor print release pending.'],
   },
   {
-    id: 'app-backgrounds', name: 'App · Cover photo & splash screen', tier: 1, status: 'live', updated: '2026-12-09',
+    id: 'app-backgrounds', name: 'App · Cover photo & splash screen', tier: 1, status: 'live', updated: '2026-12-10',
     liveFile: { label: 'Two separate saved Canva files · Approved by TransPerfect December 9' },
     previews: SJB_APP_BACKGROUNDS.map(output => ({ label: output.title, url: output.image })),
     specs: SJB_APP_BACKGROUNDS.map(output => `${output.title}: ${output.width} × ${output.height} px; PNG review ${output.bytes} bytes.${output.maxBytes === null ? '' : ` JPG/PNG strictly below ${output.maxBytes} bytes.`}`),
-    direction: ['Tier 1: unchanged supplied white-outline badge, proportional and centered on master navy. TransPerfect approved both corrected previews December 9; saved Canva page-1 PNG exports are metadata-clean with unchanged pixels. Only the two requested app outputs; existing campaign artwork unchanged.'],
+    direction: ['December 10: refreshed both page-1 PNGs from the updated live Canva backgrounds, including the supplied burst artwork. Exact 800 × 512 cover and 430 × 932 splash exports; metadata removed without redrawing artwork. Earlier files and existing approval state retained.'],
     links: SJB_APP_BACKGROUNDS.map(output => ({ label: `${output.title} · Live Canva file · Page 1`, url: output.canvaUrl })),
     open: ['Canva generated an extra blank page 2; delivered outputs export page 1 only.', 'Genuine external copy-only Template links remain unavailable through the connected Canva tools; original edit links stay signed-in only.'],
   },
