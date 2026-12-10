@@ -31,11 +31,11 @@ export interface SjbSocialSet {
 export const SJB_SOCIAL_SETS: readonly SjbSocialSet[] = [
   { id: "team-matchup-stacked", title: "Team matchup · Stacked", summary: "Fresno State on top, South Alabama below, with team stats, El Gran Combo before the game and Myke Towers at half-time.",
     released: SJB_TEAM_MATCHUP_RELEASE.forRelease, statusLabel: SJB_TEAM_MATCHUP_RELEASE.label,
-    cover: SJB_TEAM_MATCHUP_STACKED.find(i => i.original && i.lang === "en")?.image ?? "", canvaFolder: "https://www.canva.com/design/DAHdWpZH5Mc/edit",
+    cover: SJB_TEAM_MATCHUP_STACKED.find(i => i.original && i.lang === "en")?.image ?? "", canvaFolder: "https://www.canva.com/folder/FAHdXcGNiXo",
     items: SJB_TEAM_MATCHUP_STACKED },
   { id: "team-matchup-side", title: "Team matchup · Side by side", summary: "Fresno State on the left, South Alabama on the right, with team stats, El Gran Combo before the game and Myke Towers at half-time.",
     released: SJB_TEAM_MATCHUP_RELEASE.forRelease, statusLabel: SJB_TEAM_MATCHUP_RELEASE.label,
-    cover: SJB_TEAM_MATCHUP_SIDE.find(i => i.original && i.lang === "en")?.image ?? "", canvaFolder: "https://www.canva.com/design/DAHdWx6QMDg/edit",
+    cover: SJB_TEAM_MATCHUP_SIDE.find(i => i.original && i.lang === "en")?.image ?? "", canvaFolder: "https://www.canva.com/folder/FAHdXcGNiXo",
     items: SJB_TEAM_MATCHUP_SIDE },
   { id: "matchup", title: "Game day matchup + music", summary: "South Alabama vs Fresno State, with El Gran Combo before the game and Myke Towers at half-time.",
     released: SJB_ENTERTAINMENT_BANNER_RELEASE.forRelease, statusLabel: SJB_ENTERTAINMENT_BANNER_RELEASE.label,
