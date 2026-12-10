@@ -2,7 +2,7 @@ import { Download, ExternalLink } from "lucide-react";
 import { Button } from "@/design-system/element";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { useSjbShare } from "@/components/events/SjbShare";
-import { SJB_TALENT_BANNER, SJB_TALENT_BANNER_RELEASE } from "@/lib/sjb-talent-banner";
+import { SJB_TALENT_BANNER, SJB_TALENT_BANNER_RELEASE, SJB_TALENT_BANNER_FOLDER } from "@/lib/sjb-talent-banner";
 import { useCanvaSynced } from "@/lib/use-canva-sync";
 import { SjbNotForRelease } from "./SjbNotForRelease";
 
@@ -19,6 +19,7 @@ export function TalentBannerBillboards({ language }: TalentBannerBillboardsProps
       <SjbNotForRelease label={SJB_TALENT_BANNER_RELEASE.label} />
       <h2 id="talent-banner-heading" className="text-xl font-semibold">El Gran Combo + Myke Towers · Talent banner</h2>
       <p className="text-sm text-muted-foreground">TransPerfect’s talent banner in English and Spanish: the original square plus feed, story, link-post and two billboard sizes, each its own Canva file. Sizes other than the square were adapted from it and still need designer review. Digital-display files, not print masters; El Gran Combo and Myke Towers promotional approval remains separate.</p>
+      {!share && <Button asChild variant="outline" size="sm"><a href={SJB_TALENT_BANNER_FOLDER} target="_blank" rel="noopener noreferrer"><ExternalLink className="size-4" />Open the Canva folder</a></Button>}
     </div>
     <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">{boards.map((board) => {
       const image = synced(board.id, board.image);

@@ -13,6 +13,9 @@ import es840 from "@/assets/sjb-talent-banner/sjb-socials-talent-egc-myke-840x40
 
 export const SJB_TALENT_BANNER_RELEASE = { status: "In progress", forRelease: false, label: "In progress · Not for release" } as const;
 
+/** Canva folder holding every talent banner size in English and Spanish. */
+export const SJB_TALENT_BANNER_FOLDER = "https://www.canva.com/folder/FAHdVr1zwbc";
+
 export interface SjbTalentBannerSize {
   id: string;
   label: string;
