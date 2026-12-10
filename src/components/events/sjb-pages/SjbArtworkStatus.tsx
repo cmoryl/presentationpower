@@ -1,7 +1,7 @@
 import { forwardRef, type HTMLAttributes } from "react";
 
 export interface SjbArtworkStatusProps extends HTMLAttributes<HTMLSpanElement> {
-  status: "saved" | "draft" | "live" | "released" | "in progress" | "concept" | "exploratory" | "demo" | "future" | "templates ready" | "templates ready · layered" | "built from designer's file · awaiting TransPerfect's review";
+  status: "saved" | "draft" | "live" | "released" | "in progress" | "in review" | "concept" | "exploratory" | "demo" | "future" | "templates ready" | "templates ready · layered" | "built from designer's file · awaiting TransPerfect's review";
 }
 
 const labels: Record<SjbArtworkStatusProps["status"], string> = {
