@@ -3,7 +3,7 @@ import { SJB_SPONSORS } from './sjb-sponsors';
 
 describe('Bowl sponsor downloads', () => {
   it('includes supplied Share.com vectors, PNG and public package alongside Ticketera', () => {
-    expect(SJB_SPONSORS.map(sponsor => sponsor.name)).toEqual(['Ticketera', 'Share.com']);
+    expect(SJB_SPONSORS.map(sponsor => sponsor.name)).toEqual(['Ticketera', 'Share.com', 'shop.']);
     const share = SJB_SPONSORS.find(sponsor => sponsor.id === 'share-com');
     expect(share?.files.filter(file => file.file.endsWith('.svg'))).toHaveLength(6);
     expect(share?.files.filter(file => file.file.endsWith('.png'))).toHaveLength(1);

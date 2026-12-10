@@ -37,4 +37,8 @@ export const SJB_SPONSORS: SjbSponsor[] = [{
     { label: 'Navy outline · background SVG', url: shareOutlineBackground.url, file: 'share-logo_navy-outline-dot_background.svg', ground: 'light' },
     { label: 'Navy / pink · PNG · 1000 × 234', url: sharePng.url, file: 'share-logo_navy-pink-dot_transparent_1000px.png', ground: 'light' },
   ],
+}, {
+  id: 'shop', name: 'shop.',
+  note: '',
+  files: [],
 }];

@@ -562,6 +562,7 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
     tools: [
       { label: "Ticketera", detail: "Colour, black and white SVG plus supplied PNG.", link: { to: "/events/san-juan-bowl/sponsors", hash: "ticketera" } },
       { label: "Share.com", detail: "Navy, cream and outline SVGs, PNG and the full logo package.", link: { to: "/events/san-juan-bowl/sponsors", hash: "share-com" } },
+      { label: "shop.", detail: "Named sponsor · logo files still to be supplied.", link: { to: "/events/san-juan-bowl/sponsors", hash: "shop" } },
     ],
   },
   {
