@@ -8,8 +8,7 @@ import "@fontsource/barlow-condensed/700.css";
 import "@fontsource/barlow-condensed/700-italic.css";
 import { SJB_EVENT, SJB_COLORS, SJB_LOGOS } from "@/lib/san-juan-bowl";
 import { SJB_STADIUM_RENDERS } from "@/lib/sjb-stadium-renders";
-import { SJB_TALENT_BANNER, SJB_TALENT_BANNER_RELEASE } from "@/lib/sjb-talent-banner";
-import { SJB_SONESTA_SCREEN } from "@/lib/sjb-sonesta-screen";
+import { SjbHeroFeature, type SjbHeroFeatureId } from "./SjbHeroFeature";
 import { SjbSiteNav } from "./SjbMasthead";
 import { SjbHeroLettering } from "./SjbHeroLettering";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -21,14 +20,13 @@ const KICKOFF = Date.parse(SJB_EVENT.kickoffUtc);
 const BOWL_FONT = '"Barlow Condensed", sans-serif';
 // Film-grain / worn-ink grit, drawn as an SVG noise tile (no image asset).
 const GRIT = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
-type Plate = { id: string; src: string; art?: { label: string; released: boolean } };
-// Stadium plates fill the band; campaign artwork (team VS, talent banner) is
-// shown whole on the right over a blurred copy of itself — never cropped or stretched.
-const talent = SJB_TALENT_BANNER.find((s) => s.kind === "billboard" && s.lang === "en" && s.w === 1728);
+type Plate = { id: string; src?: string; feature?: SjbHeroFeatureId; label?: string };
+// Stadium plates plus two custom-built hero grounds (teams, talent) laid out
+// for this hero: open navy on the left for the copy, the feature on the right.
 const PLATES: Plate[] = [
   ...SJB_STADIUM_RENDERS.filter((r) => r.ratio === "16:9" || r.ratio === "2:1").map((r) => ({ id: r.id, src: r.src })),
-  { id: "teams-vs", src: SJB_SONESTA_SCREEN.image, art: { label: SJB_EVENT.matchupLabel, released: false } },
-  ...(talent ? [{ id: "talent", src: talent.image, art: { label: "Pre-game & halftime talent", released: SJB_TALENT_BANNER_RELEASE.forRelease } }] : []),
+  { id: "teams", feature: "teams", label: "team matchup" },
+  { id: "talent", feature: "talent", label: "talent" },
 ];
 
 function useNow() {
@@ -77,27 +75,14 @@ export function SjbHero() {
 
   return (
     <section data-sjb-masthead aria-label={SJB_EVENT.name} style={{ background: navy, fontFamily: BOWL_FONT }} className="sjb-site-band relative mt-4 overflow-hidden text-white">
-      {PLATES.map((p, n) => p.art ? (
-        <div key={p.id} aria-hidden className={`absolute inset-0 transition-opacity duration-[1500ms] ${n === i ? "opacity-100" : "opacity-0"}`}>
-          <img src={p.src} alt="" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-2xl" />
-        </div>
-      ) : (
-        <img key={p.id} src={p.src} alt="" aria-hidden
+      {PLATES.map((p, n) => p.feature ? null : (
+        <img key={p.id} src={p.src ?? ""} alt="" aria-hidden
           className={`sjb-kenburns absolute inset-0 h-full w-full object-cover transition-opacity duration-[1500ms] ${n === i ? "opacity-70" : "opacity-0"}`} />
       ))}
       <div aria-hidden className="absolute inset-0" style={{ background: `linear-gradient(100deg, ${navy} 15%, ${navy}cc 45%, transparent 85%)` }} />
-      {PLATES.map((p, n) => p.art && (
-        <div key={`${p.id}-art`} aria-hidden className={`pointer-events-none absolute inset-0 transition-opacity duration-[1500ms] ${n === i ? "opacity-100" : "opacity-0"}`}>
-          <div className="absolute inset-y-0 right-0 flex w-full items-end justify-end p-4 pb-24 md:w-[52%] md:items-center md:p-8 md:pb-24">
-            <figure className="relative w-full">
-              <img src={p.src} alt="" className="block h-auto w-full rounded-sm shadow-[0_20px_50px_rgb(0_0_0/.6)]" />
-              {!p.art.released && <span className="absolute left-2 top-2 rounded-sm bg-destructive px-2 py-1 font-sans text-xs font-bold uppercase tracking-wide text-destructive-foreground">In progress · Not for release</span>}
-            </figure>
-          </div>
-        </div>
-      ))}
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.08] mix-blend-overlay" style={{ backgroundImage: GRIT }} />
       <div aria-hidden className="pointer-events-none absolute inset-0" style={{ boxShadow: "inset 0 0 140px 30px rgb(0 0 0 / 0.55)" }} />
+      {PLATES.map((p, n) => p.feature && <SjbHeroFeature key={p.id} id={p.feature} active={n === i} />)}
       <div className="relative mx-auto grid max-w-7xl gap-6 px-6 py-10 sm:px-10 sm:py-14 md:grid-cols-[1fr_auto] md:items-center">
         <div>
           <p className="flex items-center gap-2 text-base font-bold italic uppercase tracking-wide" style={{ color: gold }}>
@@ -176,7 +161,7 @@ export function SjbHero() {
             width, so 10px around a 64px mark, 12px around 80px, 20px around
             128px. It leads the stack on phone and sits top-right on desktop. */}
         {logo && (
-          <div className={`order-first flex justify-end p-2.5 transition-opacity duration-700 sm:p-3 md:order-last md:p-5 ${PLATES[i]?.art ? "md:opacity-0" : ""}`}>
+          <div className={`order-first flex justify-end p-2.5 transition-opacity duration-700 sm:p-3 md:order-last md:p-5 ${PLATES[i]?.feature ? "md:opacity-0" : ""}`}>
             <img src={logo.svg} alt="TransPerfect San Juan Bowl logo — white-outline mark for dark backgrounds"
               className="h-16 w-16 object-contain sm:h-20 sm:w-20 md:h-32 md:w-32" />
           </div>
@@ -184,7 +169,7 @@ export function SjbHero() {
       </div>
       <div className="relative flex gap-1.5 px-6 pb-4 sm:px-10">
         {PLATES.map((p, n) => (
-          <button key={p.id} type="button" aria-label={p.art ? `Show ${p.art.label} artwork` : `Show background ${n + 1}`} aria-current={n === i}
+          <button key={p.id} type="button" aria-label={p.label ? `Show ${p.label} background` : `Show background ${n + 1}`} aria-current={n === i}
             onClick={() => setI(n)} className="h-1 w-8 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-white"
             style={{ background: n === i ? gold : "rgba(255,255,255,.3)" }} />
         ))}

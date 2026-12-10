@@ -62,6 +62,15 @@ const masterColours = ["navy", "gold", "sky"].map((id) => SJB_COLORS.find((colou
 
 export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
   {
+    id: 'home-hero-grounds', name: 'Bowl home hero · team & talent backgrounds', tier: 3, status: 'in progress', updated: 'December 2026',
+    liveFile: { label: 'Built in the site (no Canva file)', url: '/events/san-juan-bowl' },
+    previews: [],
+    links: [{ label: 'Bowl home', url: '/events/san-juan-bowl' }],
+    specs: ['Two custom hero backgrounds in the home rotation, laid out with open navy on the left for the headline and the feature on the right.'],
+    direction: ['December 10: Teams ground — home cardinal left, away blue right, gold seam, supplied Fresno Bulldog and South Alabama Jaguar marks, VS; no players or records. Talent ground — El Gran Combo official photo and Myke Towers December 9 photo shown whole, with no crop, filter or overlay.'],
+    openItems: ['Designer sign-off of both grounds.', 'El Gran Combo artist approval (EGC, Corp.) for promotional use of the official photo.'],
+  } as SjbWorkstream,
+  {
     id: SS.id, name: SS.title, tier: 2, status: 'in progress', updated: SS.updated,
     liveFile: { label: 'Live Canva file · Sonesta VS screen 3840 × 864', url: SS.canvaUrl },
     previews: [{ label: `${SS.title} · VS`, url: SS.image }, { label: 'Earlier welcome design', url: SS.previous.image }],
