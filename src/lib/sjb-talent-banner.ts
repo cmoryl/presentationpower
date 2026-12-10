@@ -1,11 +1,11 @@
 import s1080 from "@/assets/sjb-talent-banner/sjb-socials-talent-egc-myke-1080x1080-en.png.asset.json";
-import s1350 from "@/assets/sjb-talent-banner/sjb-socials-talent-egc-myke-1080x1350-en.png.asset.json";
+import s1350 from "@/assets/sjb-talent-banner/sjb-socials-talent-egc-myke-1080x1350-en-v2.png.asset.json";
 import s1920 from "@/assets/sjb-talent-banner/sjb-socials-talent-egc-myke-1080x1920-en.png.asset.json";
 import s628 from "@/assets/sjb-talent-banner/sjb-socials-talent-egc-myke-1200x628-en-v2.png.asset.json";
 import b1728 from "@/assets/sjb-talent-banner/sjb-socials-talent-egc-myke-1728x512-en-v2.png.asset.json";
 import b840 from "@/assets/sjb-talent-banner/sjb-socials-talent-egc-myke-840x400-en-v2.png.asset.json";
 import es1080 from "@/assets/sjb-talent-banner/sjb-socials-talent-egc-myke-1080x1080-es.png.asset.json";
-import es1350 from "@/assets/sjb-talent-banner/sjb-socials-talent-egc-myke-1080x1350-es.png.asset.json";
+import es1350 from "@/assets/sjb-talent-banner/sjb-socials-talent-egc-myke-1080x1350-es-v2.png.asset.json";
 import es1920 from "@/assets/sjb-talent-banner/sjb-socials-talent-egc-myke-1080x1920-es.png.asset.json";
 import es628 from "@/assets/sjb-talent-banner/sjb-socials-talent-egc-myke-1200x628-es-v2.png.asset.json";
 import es1728 from "@/assets/sjb-talent-banner/sjb-socials-talent-egc-myke-1728x512-es-v2.png.asset.json";
@@ -40,7 +40,7 @@ export const SJB_TALENT_BANNER: readonly SjbTalentBannerSize[] = [
   { id: "DAHdViWp3Ck", label: "Wide billboard · 1,728 × 512", kind: "billboard", lang: "en", w: 1728, h: 512, image: b1728.url, download: "sjb-socials-talent-egc-myke-1728x512-en.png", edit: "https://www.canva.com/d/uFkh87xVll31ncc", original: false },
   { id: "DAHdVj3RADM", label: "Compact billboard · 840 × 400", kind: "billboard", lang: "en", w: 840, h: 400, image: b840.url, download: "sjb-socials-talent-egc-myke-840x400-en.png", edit: "https://www.canva.com/d/_3nIbUVJ32_Ghe9", original: false },
   { id: "DAHdVm1K0lk", label: "Square post · 1,080 × 1,080", kind: "social", lang: "es", w: 1080, h: 1080, image: es1080.url, download: "sjb-socials-talent-egc-myke-1080x1080-es.png", edit: "https://www.canva.com/d/DK7e1Qlfwacz6Aa", original: false },
-  { id: "DAHdVqBFGvg", label: "Feed post · 1,080 × 1,350", kind: "social", lang: "es", w: 1080, h: 1350, image: es1350.url, download: "sjb-socials-talent-egc-myke-1080x1350-es.png", edit: "https://www.canva.com/d/_o6qu2mUdIBsts3", original: false },
+  { id: "DAHdViJ1ng0", label: "Feed post · 1,080 × 1,350", kind: "social", lang: "es", w: 1080, h: 1350, image: es1350.url, download: "sjb-socials-talent-egc-myke-1080x1350-es.png", edit: "https://www.canva.com/d/PBvh6P0DiBYbdIp", original: false },
   { id: "DAHdVmlmsE8", label: "Story · 1,080 × 1,920", kind: "social", lang: "es", w: 1080, h: 1920, image: es1920.url, download: "sjb-socials-talent-egc-myke-1080x1920-es.png", edit: "https://www.canva.com/d/hyHdLHcDHChKAuE", original: false },
   { id: "DAHdVt_OltY", label: "Link post · 1,200 × 628", kind: "social", lang: "es", w: 1200, h: 628, image: es628.url, download: "sjb-socials-talent-egc-myke-1200x628-es.png", edit: "https://www.canva.com/d/51Zyhfc7yALGTVD", original: false },
   { id: "DAHdVh8L6r4", label: "Wide billboard · 1,728 × 512", kind: "billboard", lang: "es", w: 1728, h: 512, image: es1728.url, download: "sjb-socials-talent-egc-myke-1728x512-es.png", edit: "https://www.canva.com/d/wbD9tsA9VRzqb3M", original: false },
