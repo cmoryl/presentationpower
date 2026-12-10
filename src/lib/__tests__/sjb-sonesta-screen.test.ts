@@ -10,6 +10,7 @@ describe('Sonesta hotel large screen', () => {
   it('delivers still artwork only as selected', () => {
     expect(SJB_SONESTA_SCREEN.format).toBe('png');
     expect(SJB_SELECTABLE_CORE_ASSETS.filter(asset => asset.group === 'Sonesta-screen').map(asset => asset.file.split('.').pop())).toEqual(['png', 'svg']);
+    expect(SJB_SONESTA_SCREEN.filename).toContain('3840x864');
     expect('video' in SJB_SONESTA_SCREEN).toBe(false);
   });
   it('keeps this new screen in review without changing released elevators', () => {

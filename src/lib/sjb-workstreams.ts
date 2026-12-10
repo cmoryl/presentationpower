@@ -63,11 +63,11 @@ const masterColours = ["navy", "gold", "sky"].map((id) => SJB_COLORS.find((colou
 export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
   {
     id: SS.id, name: SS.title, tier: 2, status: 'in progress', updated: SS.updated,
-    liveFile: { label: 'Editable vector screen artwork · SVG review', url: SS.svg },
-    previews: [{ label: SS.title, url: SS.image }],
-    links: [{ label: 'Exact-size PNG · 3840 × 864', url: SS.image }, { label: 'Sonesta screen artwork page', url: '/events/san-juan-bowl/sonesta-screen' }],
+    liveFile: { label: 'Live Canva file · Sonesta VS screen 3840 × 864', url: SS.canvaUrl },
+    previews: [{ label: `${SS.title} · VS`, url: SS.image }, { label: 'Earlier welcome design', url: SS.previous.image }],
+    links: [{ label: 'Exact-size PNG · 3840 × 864', url: SS.image }, { label: 'Earlier welcome design · SVG', url: SS.previous.svg }, { label: 'Sonesta screen artwork page', url: '/events/san-juan-bowl/sonesta-screen' }],
     specs: [`${SS.width} × ${SS.height} pixels. PNG still artwork; no video. Original H.264 brief is recorded separately, but TransPerfect selected still image only December 10.`],
-    direction: [SS.note, 'Flat navy/sky/gold composition; supplied burst and original logos, proportional scaling. Vector lettering is outlined and grouped; no fonts required to render.'],
+    direction: [SS.note, 'December 10: rebuilt as a VS design from the Side-by-Side team-matchup Canva look (resized from the 1728 × 512 banner), players removed, team names and Home/Away pills kept without records, South Alabama shown with the supplied Jaguar-head alternate so it reads on the navy side. The earlier welcome-burst vector remains available.'],
     open: ['TransPerfect design review and hotel display approval pending. Confirm any screen safe-area requirements. This review does not change the released elevator panels.'],
   },
   {
