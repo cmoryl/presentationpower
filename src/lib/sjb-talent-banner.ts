@@ -20,7 +20,7 @@ export const SJB_TALENT_BANNER_FOLDER = "https://www.canva.com/folder/FAHdVr1zwb
 export interface SjbTalentBannerSize {
   id: string;
   label: string;
-  kind: "social" | "billboard";
+  kind: "social" | "billboard" | "ticketera";
   lang: "en" | "es";
   w: number;
   h: number;

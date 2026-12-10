@@ -4,28 +4,33 @@ import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/
 import { useSjbShare } from "@/components/events/SjbShare";
 import { SJB_TALENT_BANNER, SJB_TALENT_BANNER_RELEASE, SJB_TALENT_BANNER_FOLDER } from "@/lib/sjb-talent-banner";
 import { SJB_ENTERTAINMENT_BANNER, SJB_ENTERTAINMENT_BANNER_FOLDER, SJB_ENTERTAINMENT_BANNER_RELEASE } from "@/lib/sjb-entertainment-banner";
+import { SJB_TALENT_TICKETERA, SJB_ENTERTAINMENT_TICKETERA, SJB_TICKETERA_RELEASE } from "@/lib/sjb-ticketera-sizes";
 import { useCanvaSynced } from "@/lib/use-canva-sync";
 import { SjbNotForRelease } from "./SjbNotForRelease";
 
 export interface TalentBannerBillboardsProps {
   language: string;
   /** Which formats to show. The billboards page shows only the billboard sizes; the socials page shows the whole set. */
-  kind?: "all" | "social" | "billboard";
+  kind?: "all" | "social" | "billboard" | "ticketera";
   /** Which banner set: the El Gran Combo + Myke Towers talent banner, or the matchup entertainment banner. */
   set?: "talent" | "entertainment";
 }
 
 const SETS = {
-  talent: { id: "talent-banner", title: "El Gran Combo + Myke Towers · Talent banner", intro: "TransPerfect’s talent banner", release: SJB_TALENT_BANNER_RELEASE, rows: SJB_TALENT_BANNER, folder: SJB_TALENT_BANNER_FOLDER, alt: "El Gran Combo and Myke Towers talent banner" },
-  entertainment: { id: "entertainment-banner", title: "Matchup + El Gran Combo + Myke Towers · Entertainment banner", intro: "TransPerfect’s entertainment banner with the South Alabama vs Fresno State matchup", release: SJB_ENTERTAINMENT_BANNER_RELEASE, rows: SJB_ENTERTAINMENT_BANNER, folder: SJB_ENTERTAINMENT_BANNER_FOLDER, alt: "South Alabama vs Fresno State entertainment banner with El Gran Combo and Myke Towers" },
+  talent: { id: "talent-banner", title: "El Gran Combo + Myke Towers · Talent banner", intro: "TransPerfect’s talent banner", release: SJB_TALENT_BANNER_RELEASE, rows: SJB_TALENT_BANNER, ticketera: SJB_TALENT_TICKETERA, folder: SJB_TALENT_BANNER_FOLDER, alt: "El Gran Combo and Myke Towers talent banner" },
+  entertainment: { id: "entertainment-banner", title: "Matchup + El Gran Combo + Myke Towers · Entertainment banner", intro: "TransPerfect’s entertainment banner with the South Alabama vs Fresno State matchup", release: SJB_ENTERTAINMENT_BANNER_RELEASE, rows: SJB_ENTERTAINMENT_BANNER, ticketera: SJB_ENTERTAINMENT_TICKETERA, folder: SJB_ENTERTAINMENT_BANNER_FOLDER, alt: "South Alabama vs Fresno State entertainment banner with El Gran Combo and Myke Towers" },
 } as const;
 
 export function TalentBannerBillboards({ language, kind = "all", set = "talent" }: TalentBannerBillboardsProps) {
-  const cfg = SETS[set];
+  const base = SETS[set];
+  const tk = kind === "ticketera";
+  const cfg = tk ? { ...base, id: `${base.id}-ticketera`, title: `${base.title} · Ticketera sizes`, release: SJB_TICKETERA_RELEASE, rows: base.ticketera } : base;
   const share = useSjbShare();
   const synced = useCanvaSynced();
-  const boards = cfg.rows.filter((board) => language === "all" || board.lang === language).filter((board) => kind === "all" || board.kind === kind);
-  const formats = kind === "billboard"
+  const boards = cfg.rows.filter((board) => language === "all" || board.lang === language).filter((board) => kind === "all" || tk || board.kind === kind);
+  const formats = tk
+    ? "the seven Ticketera platform sizes (wide, square and Vivenu covers, Apple and Google Wallet images, eblast body and Coliseo dashboard), each its own Canva file, with the date and kickoff time removed as Ticketera requires for these sizes"
+    : kind === "billboard"
     ? "the wide and compact billboard sizes, each its own Canva file"
     : kind === "social"
       ? "the square, feed, story and link-post sizes, each its own Canva file"
