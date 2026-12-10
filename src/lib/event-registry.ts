@@ -575,6 +575,7 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
       { label: "Tabletop pieces", detail: "4 × 6 in artwork and Canva sources.", link: { to: "/events/san-juan-bowl/production", hash: "print-DAHctm9EcLg" } },
       { label: "Napkins", detail: "Colour and one-colour artwork.", link: { to: "/events/san-juan-bowl/production", hash: "print-DAHcl41dccs" } },
       { label: "Gift certificates", detail: "Bar giveaway certificates: 1 item, $50 and $25, English and Spanish.", link: { to: "/events/san-juan-bowl/production", hash: "gift-certificate-files" } },
+      { label: "Merch Mart price sheet", detail: "Suggested USD prices, live Canva file and preview.", link: { to: "/events/san-juan-bowl/tshirts", hash: "merch-mart" } },
     ],
   },
   {
