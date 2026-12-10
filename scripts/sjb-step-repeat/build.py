@@ -14,7 +14,7 @@ def sym(path,sid):
     vw,vh=map(float,vb.split()[2:])
     return f'<symbol id="{sid}" viewBox="{vb}">{body}</symbol>',vw/vh
 defs=[];ar={}
-for f,i in [('tpw.svg','tp'),('sjb-logo-color.svg','bowl'),('share-logo_navy-pink-dot_transparent.svg','share')]:
+for f,i in [('tp.svg','tp'),('sjb-logo-color.svg','bowl'),('share-logo_navy-pink-dot_transparent.svg','share')]:
     d,a=sym(f,i);defs.append(d);ar[i]=a
 # target sizes (inches): width for wordmarks, height for badge
 size={'tp':(12,None),'bowl':(None,8.5),'share':(10.5,None)}

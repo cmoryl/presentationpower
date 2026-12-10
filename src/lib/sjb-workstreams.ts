@@ -118,7 +118,7 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     id: "step-repeat", name: "Step and repeat · 8 × 8 ft", tier: 2, status: "in progress", updated: "2026-12-10",
     liveFile: { label: "sjb-step-repeat-8x8ft.svg (vector, 1:1 at 96 × 96 in)" },
     links: SJB_STEP_REPEAT.files.map((f) => ({ label: f.label, url: f.url })),
-    specs: ["96 × 96 in, white ground, 6 columns × 8 rows of 16 × 12 in cells.", "Bowl colour badge 8.5 in tall; TransPerfect wordmark 12 in wide; Share.com navy/pink wordmark 10.5 in wide. Supplied vector logos placed unchanged."],
+    specs: ["96 × 96 in, white ground, 6 columns × 8 rows of 16 × 12 in cells.", "Bowl colour badge 8.5 in tall; TransPerfect single-colour black wordmark 12 in wide; Share.com navy/pink wordmark 10.5 in wide. Supplied vector logos placed unchanged."],
     direction: ["December 10: TransPerfect asked for an 8 × 8 ft step and repeat with the TransPerfect, Bowl and Share.com logos. Logos cycle and shift one place per row so no logo sits beside itself."],
     open: ["Confirm bleed, pole pockets/grommets and material with the printer.", "Confirm Share.com approves placement."],
   },
