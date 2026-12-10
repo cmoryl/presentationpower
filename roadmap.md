@@ -689,3 +689,5 @@
 - [x] Matchup ad spacing (Dec 10): venue line and Ticketera logo given clear space under the date bar, helmets kept clear of the frame, in 1080×1080, 1080×1350, EN story, 1200×628, 1728×512, 840×400, 720×338, 1210×450, 1032×336 and 640×172 (EN+ES). 720×720, 1100×800 and 1291×918 (EN+ES) spacing also fixed. Spanish story uses its own layout and was left as is. Site pictures and outlet ZIPs need re-export.
 - [ ] Locked stadium leftover: a small locked copy of the stadium stays in each resize; someone must unlock it in Canva before it can be deleted.
 - [x] Performer frame overlays (Dec 10): talent banner and matchup ad frames in all 13 sizes (social, billboard, Ticketera) as SVG + transparent PNG + one ZIP on Socials → Frame overlays. Not yet in Canva.
+
+- [ ] ON HOLD (user, Dec 10): Team matchup ad (Canva DAHdWpZH5Mc) set in all sizes for general social media area. Done in Canva (EN): 1728×512, 840×400, 1080×1080, 1080×1920, 1200×628. Resized but not laid out: 1100×800, 720×720, 1210×450, 640×172, 1032×336, 1291×918, 720×338. Still to do: Spanish versions, exports, adding to the site.
