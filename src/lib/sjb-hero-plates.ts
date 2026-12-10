@@ -1,0 +1,24 @@
+// Event home hero area plates: seven graded 21:9 artistic renders (Tier 3,
+// provenance 'artistic-render', not event photography). Venue/city from SJB_EVENT.
+import { SJB_EVENT } from "./san-juan-bowl";
+import gameDay from "@/assets/sjb-hero-plates/sjb-hero-01-game-day.webp.asset.json";
+import tailgate from "@/assets/sjb-hero-plates/sjb-hero-02-tailgate.webp.asset.json";
+import mainStage from "@/assets/sjb-hero-plates/sjb-hero-03-main-stage.webp.asset.json";
+import creatorZone from "@/assets/sjb-hero-plates/sjb-hero-04-creator-zone.webp.asset.json";
+import merch from "@/assets/sjb-hero-plates/sjb-hero-05-merch-mercado.webp.asset.json";
+import beach from "@/assets/sjb-hero-plates/sjb-hero-06-beach.webp.asset.json";
+import oldSanJuan from "@/assets/sjb-hero-plates/sjb-hero-07-old-san-juan.webp.asset.json";
+
+export interface SjbHeroPlate { id: string; label: string; place?: string; src: string; link?: string }
+
+export const SJB_HERO_PLATES_PROVENANCE = "artistic-render" as const;
+
+export const SJB_HERO_PLATES: readonly SjbHeroPlate[] = [
+  { id: "game-day", label: "Game day", place: SJB_EVENT.venue, src: gameDay.url, link: "/events/san-juan-bowl/stadium" },
+  { id: "tailgate", label: "Tailgate", place: "Plaza de la Independencia", src: tailgate.url, link: "/events/san-juan-bowl/tailgate" },
+  { id: "main-stage", label: "Halftime · Main stage", src: mainStage.url, link: "/events/san-juan-bowl/main-stage" },
+  { id: "creator-zone", label: "Creator Zone", src: creatorZone.url, link: "/events/san-juan-bowl/creator-zone" },
+  { id: "merch-mercado", label: "Merch Mercado", place: "Tailgate", src: merch.url, link: "/events/san-juan-bowl/tailgate" },
+  { id: "beach", label: "Beach", src: beach.url },
+  { id: "old-san-juan", label: SJB_EVENT.city, src: oldSanJuan.url },
+];

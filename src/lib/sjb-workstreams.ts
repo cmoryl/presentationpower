@@ -5,6 +5,7 @@ import { SJB_COLORS, SJB_EVENT } from "./san-juan-bowl";
 import { SJB_ON_FIELD_SCREEN_SPECS, SJB_ON_FIELD_SCREEN_OPEN_ITEMS } from './sjb-on-field-screens';
 import { SJB_APP_BACKGROUNDS } from './sjb-app-backgrounds';
 import { SJB_SONESTA_SCREEN as SS } from './sjb-sonesta-screen';
+import { SJB_HERO_PLATES } from './sjb-hero-plates';
 import { SJB_STAGE_ILLUSTRATOR_SETS } from './sjb-stage-illustrator';
 import { SJB_VIP_HEADER, SJB_ENTRANCE_REFERENCES, SJB_BARRIER_BANNER } from './sjb-entrances';
 import { SJB_RECENT_CANVA_ADMIN_BACKDROPS } from "./sjb-recent-canva";
@@ -42,7 +43,7 @@ export interface SjbWorkstream {
   id: string;
   name: string;
   tier: 1 | 2 | 3;
-  status: "live" | "released" | "in progress" | "concept" | "exploratory" | "templates ready" | "templates ready · layered" | "built from designer's file · awaiting TransPerfect's review";
+  status: "live" | "released" | "in progress" | "in review" | "concept" | "exploratory" | "templates ready" | "templates ready · layered" | "built from designer's file · awaiting TransPerfect's review";
   /** ISO date, retaining month precision when the design session supplied no day. */
   updated: string;
   liveFile: { label: string; url?: string };
@@ -62,7 +63,16 @@ const masterColours = ["navy", "gold", "sky"].map((id) => SJB_COLORS.find((colou
 
 export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
   {
-    id: 'home-hero-grounds', name: 'Bowl home hero · team & talent backgrounds', tier: 3, status: 'in progress', updated: '2026-12',
+    id: 'home-hero-area-plates', name: 'Event home hero — area plate rotation', tier: 3, status: 'in review', updated: '2026-12-10',
+    liveFile: { label: 'Seven graded 21:9 plates · 2880 × 1237 WebP (artistic renders)' },
+    previews: SJB_HERO_PLATES.map((p) => ({ label: p.label, url: p.src })),
+    links: [{ label: 'Bowl home', url: '/events/san-juan-bowl' }],
+    specs: ['2880 × 1237 WebP, 21:9, one shared colour grade, left side darkened for the copy. Provenance: artistic render, not event photography.'],
+    direction: ['7 cinematic area plates in one grade; teams and talent feature slides kept'],
+    open: ["Swap Merch Mercado and Main stage plates for Chris's real wrap/stage renders when hosted; Beach plate has no area page yet"],
+  },
+  {
+    id: 'home-hero-grounds', name: 'Bowl home hero · team & talent backgrounds', tier: 3, status: 'in progress', updated: '2026-12-10',
     liveFile: { label: 'Built in the site (no Canva file)', url: '/events/san-juan-bowl' },
     previews: [],
     links: [{ label: 'Bowl home', url: '/events/san-juan-bowl' }],
@@ -326,6 +336,6 @@ export const SJB_PRODUCTION_GROUPS = [
   { id: "production-released", title: "Released · Ready for production", workstreams: ["hotel-elevators"] },
   { id: "production-signage", title: "Signs, stage & transport", workstreams: ["tailgate-dimensions", "main-stage", "pennant-banners", "feather-flags", "bus-wraps"] },
   { id: "print-materials", title: "Print materials & team tri-fold", workstreams: ["team-trifold", "gift-certificate"] },
-  { id: "production-campaigns", title: "Campaigns & screens", workstreams: ["tagline", "screen-loops", "app-backgrounds", "sonesta-screen"] },
+  { id: "production-campaigns", title: "Campaigns & screens", workstreams: ["tagline", "screen-loops", "app-backgrounds", "sonesta-screen", "home-hero-area-plates", "home-hero-grounds"] },
   { id: "production-identity", title: "Core identity", workstreams: ["logo-one-sheet", "bowl-icon"] },
 ] as const;

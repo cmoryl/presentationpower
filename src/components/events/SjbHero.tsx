@@ -1,13 +1,16 @@
 // San Juan Bowl landing hero: crossfading stadium plates, live kickoff countdown.
 // Facts come only from SJB_EVENT; colours only from SJB_COLORS.
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useLocation } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+import { useSessionUser } from "@/hooks/use-session-user";
 import { CalendarPlus, ExternalLink, Ticket, Palette, RotateCcw, MapPin, BadgeCheck, Handshake, Mail } from "lucide-react";
 import { Button } from "@/design-system/element";
 import "@fontsource/barlow-condensed/500.css";
 import "@fontsource/barlow-condensed/700.css";
 import "@fontsource/barlow-condensed/700-italic.css";
 import { SJB_EVENT, SJB_COLORS, SJB_LOGOS } from "@/lib/san-juan-bowl";
-import { SJB_STADIUM_RENDERS } from "@/lib/sjb-stadium-renders";
+import { SJB_HERO_PLATES, type SjbHeroPlate } from "@/lib/sjb-hero-plates";
 import { SjbHeroFeature, type SjbHeroFeatureId } from "./SjbHeroFeature";
 import { SjbSiteNav } from "./SjbMasthead";
 import { SjbHeroLettering } from "./SjbHeroLettering";
@@ -20,13 +23,16 @@ const KICKOFF = Date.parse(SJB_EVENT.kickoffUtc);
 const BOWL_FONT = '"Barlow Condensed", sans-serif';
 // Film-grain / worn-ink grit, drawn as an SVG noise tile (no image asset).
 const GRIT = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
-type Plate = { id: string; src?: string; feature?: SjbHeroFeatureId; label?: string };
-// Stadium plates plus two custom-built hero grounds (teams, talent) laid out
-// for this hero: open navy on the left for the copy, the feature on the right.
+type Plate = { id: string; src?: string; feature?: SjbHeroFeatureId; label?: string; plate?: SjbHeroPlate };
+const SLIDE_MS = 7000;
+const plate = (id: string): Plate[] => SJB_HERO_PLATES.filter((p) => p.id === id).map((p) => ({ id: p.id, src: p.src, label: p.label, plate: p }));
+// Order: Game day, teams, Tailgate, Main stage, talent, Creator Zone, Merch Mercado, Beach, San Juan.
 const PLATES: Plate[] = [
-  ...SJB_STADIUM_RENDERS.filter((r) => r.ratio === "16:9" || r.ratio === "2:1").map((r) => ({ id: r.id, src: r.src })),
+  ...plate("game-day"),
   { id: "teams", feature: "teams", label: "team matchup" },
+  ...plate("tailgate"), ...plate("main-stage"),
   { id: "talent", feature: "talent", label: "talent" },
+  ...plate("creator-zone"), ...plate("merch-mercado"), ...plate("beach"), ...plate("old-san-juan"),
 ];
 
 function useNow() {
@@ -50,11 +56,23 @@ export function SjbHero() {
     setColours(next);
     try { localStorage.setItem(SJB_HERO_COLOUR_KEY, JSON.stringify(next)); } catch { /* Keep the live preview editable. */ }
   };
+  const [paused, setPaused] = useState(false);
+  const [reduced, setReduced] = useState(false);
+  const userId = useSessionUser();
+  const { pathname } = useLocation();
+  const linkable = !!userId && !pathname.startsWith("/share");
+  const heroRef = useRef<HTMLElement>(null);
+  useEffect(() => { setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches); }, []);
   useEffect(() => {
-    if (PLATES.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => setI((v) => (v + 1) % PLATES.length), 7000);
-    return () => clearInterval(t);
-  }, []);
+    if (PLATES.length < 2 || paused) return;
+    const t = setTimeout(() => setI((v) => (v + 1) % PLATES.length), SLIDE_MS);
+    return () => clearTimeout(t);
+  }, [i, paused]);
+  // Preload the next photo plate.
+  useEffect(() => {
+    const next = PLATES[(i + 1) % PLATES.length];
+    if (next?.src) { const img = new Image(); img.src = next.src; }
+  }, [i]);
   const left = now == null ? null : Math.max(0, KICKOFF - now);
   const parts = left == null ? null : [
     ["Days", Math.floor(left / 864e5)],
@@ -74,10 +92,14 @@ export function SjbHero() {
   ];
 
   return (
-    <section data-sjb-masthead aria-label={SJB_EVENT.name} style={{ background: navy, fontFamily: BOWL_FONT }} className="sjb-site-band relative mt-4 overflow-hidden text-white">
+    <section ref={heroRef} data-sjb-masthead aria-label={SJB_EVENT.name}
+      onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)} onBlur={(e) => { if (!heroRef.current?.contains(e.relatedTarget as Node)) setPaused(false); }} style={{ background: navy, fontFamily: BOWL_FONT }} className="sjb-site-band relative mt-4 overflow-hidden text-white">
       {PLATES.map((p, n) => p.feature ? null : (
-        <img key={p.id} src={p.src ?? ""} alt="" aria-hidden
-          className={`sjb-kenburns absolute inset-0 h-full w-full object-cover transition-opacity duration-[1500ms] ${n === i ? "opacity-70" : "opacity-0"}`} />
+        <div key={p.id} aria-hidden className={`absolute inset-0 transition-[opacity,transform] duration-[1800ms] ease-out motion-reduce:transform-none ${n === i ? "scale-100 opacity-90" : "scale-[1.06] opacity-0"}`}>
+          <img src={p.src ?? ""} alt="" loading={n === 0 ? "eager" : "lazy"} {...(n === 0 ? { fetchPriority: "high" as const } : {})}
+            className={`h-full w-full object-cover object-[right_center] ${reduced ? "" : n % 2 ? "sjb-kenburns sjb-kenburns--rev" : "sjb-kenburns"}`} />
+        </div>
       ))}
       <div aria-hidden className="absolute inset-0" style={{ background: `linear-gradient(100deg, ${navy} 15%, ${navy}cc 45%, transparent 85%)` }} />
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.08] mix-blend-overlay" style={{ backgroundImage: GRIT }} />
@@ -167,11 +189,25 @@ export function SjbHero() {
           </div>
         )}
       </div>
-      <div className="relative flex gap-1.5 px-6 pb-4 sm:px-10">
+      <div className="relative flex min-h-6 justify-end px-6 sm:px-10">
+        {PLATES.map((p, n) => p.plate && (
+          <div key={p.id} aria-hidden={n !== i} className={`absolute bottom-0 right-6 text-sm font-bold italic uppercase tracking-wide transition-opacity duration-[1800ms] sm:right-10 ${n === i ? "opacity-100" : "pointer-events-none opacity-0"}`}>
+            {(() => {
+              const body = <><span style={{ color: gold }}>{p.plate.label}</span>{p.plate.place && <span className="text-white/75"> · {p.plate.place}</span>}</>;
+              return linkable && p.plate.link
+                ? <a href={p.plate.link} tabIndex={n === i ? 0 : -1} className="inline-flex items-center gap-1.5 hover:underline focus-visible:outline-2 focus-visible:outline-white">{body}<ArrowRight className="size-4" style={{ color: gold }} /></a>
+                : <span>{body}</span>;
+            })()}
+          </div>
+        ))}
+      </div>
+      <div className="relative flex gap-1.5 px-6 pb-4 pt-2 sm:px-10">
         {PLATES.map((p, n) => (
-          <button key={p.id} type="button" aria-label={p.label ? `Show ${p.label} background` : `Show background ${n + 1}`} aria-current={n === i}
-            onClick={() => setI(n)} className="h-1 w-8 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-white"
-            style={{ background: n === i ? gold : "rgba(255,255,255,.3)" }} />
+          <button key={p.id} type="button" aria-label={p.plate ? `Show ${p.plate.label}` : p.label ? `Show ${p.label} background` : `Show background ${n + 1}`} aria-current={n === i}
+            onClick={() => setI(n)} className="relative h-1 w-8 overflow-hidden rounded-full focus-visible:outline-2 focus-visible:outline-white"
+            style={{ background: "rgba(255,255,255,.3)" }}>
+            {n === i && <span key={`${i}`} aria-hidden className="sjb-progress absolute inset-y-0 left-0" style={{ background: gold, animationDuration: `${SLIDE_MS}ms`, animationPlayState: paused ? "paused" : "running" }} />}
+          </button>
         ))}
       </div>
       <SjbSiteNav />

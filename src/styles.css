@@ -1592,10 +1592,11 @@ body.export-mode [data-print-surface] {
 @keyframes sjb-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes sjb-progress { from { width: 0; } to { width: 100%; } }
 .sjb-kenburns { animation: sjb-kenburns 14s ease-in-out infinite alternate; }
+.sjb-kenburns--rev { animation-direction: alternate-reverse; }
 .sjb-sweep { animation: sjb-sweep 6s ease-in-out infinite; }
 .sjb-float { animation: sjb-float 5s ease-in-out infinite; filter: drop-shadow(0 12px 30px rgb(0 0 0 / 0.5)); }
 .sjb-progress { animation-name: sjb-progress; animation-timing-function: linear; animation-fill-mode: forwards; }
-@media (prefers-reduced-motion: reduce) { .sjb-kenburns, .sjb-sweep, .sjb-float { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .sjb-progress { animation-duration: 0s !important; } .sjb-kenburns, .sjb-sweep, .sjb-float { animation: none; } }
 
 /* San Juan Bowl landing: ticker, entrance, shine */
 @keyframes sjb-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
