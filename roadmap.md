@@ -680,3 +680,8 @@
 ## App background refresh · December 10
 - [x] Re-export both updated live Canva backgrounds at exact required sizes, strip metadata and preserve original files/links.
 - [x] Update app previews/downloads, Master Assets, designer sources and production register.
+
+## Sonesta hotel large screen · December 10
+- [x] Create exact 3840 × 864 Bowl screen layout and editable source using supplied assets.
+- [x] User selected still image only: omit H.264 video and timing; supply PNG and editable SVG.
+- [x] Add previews and downloads to hotel screen page, navigation, Master Assets, designer sources and production register; desktop/public phone checks passed, exact PNG/SVG sizes measured and 29 tests passed.

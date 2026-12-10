@@ -21,6 +21,7 @@ import { SJB_REGISTRATION_CUBE_REVIEW_ZIP, SJB_FOOTBALL_WAYFINDING, SJB_REGISTRA
 import { SJB_APPROVED_SHIRT } from './sjb-approved-shirt';
 import { SJB_BURST } from './sjb-burst';
 import { SJB_APP_BACKGROUNDS, SJB_APP_UPDATED } from './sjb-app-backgrounds';
+import { SJB_SONESTA_SCREEN as SS } from './sjb-sonesta-screen';
 import { SJB_TAILGATE_ENTRANCE_BANNER as EB } from './sjb-tailgate-entrance-banner';
 import { SJB_TEAM_LOGO_DOWNLOADS, SJB_TEAM_LOGO_LIBRARY, SJB_TEAM_UNIVERSITY_GUIDE } from './sjb-team-logo-sources';
 import { SJB_TAILGATE_LIVE_LAYOUTS, SJB_TAILGATE_SUPERSEDED_LAYOUTS, SJB_TAILGATE_SUPERSEDED_NOTE } from './sjb-tailgate-live-layouts';
@@ -51,6 +52,7 @@ const teamDesignerFile = (team: 'home' | 'away'): SjbDesignerFile => {
   };
 };
 const SJB_DESIGNER_FILE_SOURCES: readonly SjbDesignerFile[] = [
+  { id: SS.id, title: SS.title, area: 'Social & digital', state: SS.status, updated: SS.updated, image: SS.image, note: SS.note, files: [{ label: 'Editable vector · SVG', url: SS.svg, kind: 'source' }, { label: 'Exact-size screen artwork · PNG', url: SS.image, kind: 'print' }] },
   ...SJB_APP_BACKGROUNDS.map(output => ({ id: `app-${output.id}`, title: `App · ${output.title}`, area: 'Social & digital' as const, state: 'Saved Canva artwork · updated December 10', updated: SJB_APP_UPDATED, image: output.image, note: `${output.width} × ${output.height} px. Current page-1 export from the live background; metadata-clean PNG.`, files: [{ label: `${output.title} · PNG`, url: output.image, kind: 'print' as const }, { label: 'Original live Canva file', url: output.canvaUrl, kind: 'canva' as const }] })),
   { id: 'tailgate-designed-b', title: SJB_TAILGATE_DESIGNED.title, area: 'Signage', state: SJB_TAILGATE_DESIGNED.status, image: SJB_TAILGATE_DESIGNED.image, updated: '2026-12-09', note: 'Separate designed B alternative. Native B pieces plus the continuous front; team additions are example-only. Package includes the supplied Illustrator baseline, not a newly saved AI master. Rear/header pieces unsized. Not for release.', files: [{ label: 'Matching source package', url: SJB_TAILGATE_DESIGNED.zip, kind: 'source' }, { label: 'Matching eight-page PDF', url: SJB_TAILGATE_DESIGNED.combined, kind: 'source' }, { label: 'Full example PNG', url: SJB_TAILGATE_DESIGNED.detail, kind: 'source' }] },
   ...SJB_STAGE_ILLUSTRATOR_SETS.map(set => ({ id: `tailgate-illustrator-${set.id}`, title: `${set.title} · Illustrator working templates`, area: 'Signage' as const, state: 'In progress · Not for print release', updated: '2026-12-09', image: set.preview, note: 'Eight individual vector-editable templates and one master at 1:10. Confirmed ½-inch bleed on every edge with separate trim/bleed guides. Native-save helper included, execution unverified. Bleed artwork and cut contours pending; source artwork unchanged.', files: [{ label: 'Individual + master template package', url: set.zip, kind: 'source' as const }, { label: 'Eight-page master PDF', url: set.master, kind: 'source' as const }, ...set.pieces.map(piece => ({ label: `${piece.label} · Illustrator working PDF`, url: piece.pdf, kind: 'source' as const }))] })),

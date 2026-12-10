@@ -584,6 +584,7 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
       { label: "Digital billboards", detail: "English and Spanish artwork, downloads and examples.", link: { to: "/events/san-juan-bowl/billboards" } },
       { label: "Event signs & registration tables", detail: "Current supplied wayfinding and table-wrap files.", link: { to: "/events/san-juan-bowl/production", hash: "event-signs" } },
       { label: "Sonesta hotel elevators", detail: "Three measured panels, guided live files and two-door Illustrator-compatible ZIP.", link: { to: "/events/san-juan-bowl/production", hash: "hotel-elevators" } },
+      { label: "Sonesta hotel large screen", detail: "3840 × 864 still artwork and editable SVG · Design review.", link: { to: "/events/san-juan-bowl/sonesta-screen" } },
       { label: "Feather flags", detail: "Three updated designs with previews, original PDFs and Illustrator source; vendor specifications pending.", link: { to: "/events/san-juan-bowl/production", hash: "feather-flags" } },
       { label: "Bus window wraps", detail: "This year’s three bus-pair layouts, full-size panel package and printer release checks.", link: { to: "/events/san-juan-bowl/production", hash: "bus-wraps" } },
     ],

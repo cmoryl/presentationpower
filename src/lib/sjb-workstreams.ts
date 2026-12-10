@@ -3,6 +3,7 @@ import { SJB_TAILGATE_ENTRANCE_BANNER as EB } from './sjb-tailgate-entrance-bann
 import { SJB_COLORS, SJB_EVENT } from "./san-juan-bowl";
 import { SJB_ON_FIELD_SCREEN_SPECS, SJB_ON_FIELD_SCREEN_OPEN_ITEMS } from './sjb-on-field-screens';
 import { SJB_APP_BACKGROUNDS } from './sjb-app-backgrounds';
+import { SJB_SONESTA_SCREEN as SS } from './sjb-sonesta-screen';
 import { SJB_STAGE_ILLUSTRATOR_SETS } from './sjb-stage-illustrator';
 import { SJB_VIP_HEADER, SJB_ENTRANCE_REFERENCES, SJB_BARRIER_BANNER } from './sjb-entrances';
 import { SJB_RECENT_CANVA_ADMIN_BACKDROPS } from "./sjb-recent-canva";
@@ -59,6 +60,15 @@ export interface SjbWorkstream {
 const masterColours = ["navy", "gold", "sky"].map((id) => SJB_COLORS.find((colour) => colour.id === id)?.hex).join(" / ");
 
 export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
+  {
+    id: SS.id, name: SS.title, tier: 2, status: 'in progress', updated: SS.updated,
+    liveFile: { label: 'Editable vector screen artwork · SVG review', url: SS.svg },
+    previews: [{ label: SS.title, url: SS.image }],
+    links: [{ label: 'Exact-size PNG · 3840 × 864', url: SS.image }, { label: 'Sonesta screen artwork page', url: '/events/san-juan-bowl/sonesta-screen' }],
+    specs: [`${SS.width} × ${SS.height} pixels. PNG still artwork; no video. Original H.264 brief is recorded separately, but TransPerfect selected still image only December 10.`],
+    direction: [SS.note, 'Flat navy/sky/gold composition; supplied burst and original logos, proportional scaling. Vector lettering is outlined and grouped; no fonts required to render.'],
+    open: ['TransPerfect design review and hotel display approval pending. Confirm any screen safe-area requirements. This review does not change the released elevator panels.'],
+  },
   {
     id: 'asset-organisation', name: 'Asset organisation · Source inventory', tier: 1, status: 'in progress', updated: '2026-12-09',
     liveFile: { label: 'Existing source registries and repository asset audit' },
@@ -297,6 +307,6 @@ export const SJB_PRODUCTION_GROUPS = [
   { id: "production-released", title: "Released · Ready for production", workstreams: ["hotel-elevators"] },
   { id: "production-signage", title: "Signs, stage & transport", workstreams: ["tailgate-dimensions", "main-stage", "pennant-banners", "feather-flags", "bus-wraps"] },
   { id: "print-materials", title: "Print materials & team tri-fold", workstreams: ["team-trifold", "gift-certificate"] },
-  { id: "production-campaigns", title: "Campaigns & screens", workstreams: ["tagline", "screen-loops", "app-backgrounds"] },
+  { id: "production-campaigns", title: "Campaigns & screens", workstreams: ["tagline", "screen-loops", "app-backgrounds", "sonesta-screen"] },
   { id: "production-identity", title: "Core identity", workstreams: ["logo-one-sheet", "bowl-icon"] },
 ] as const;
