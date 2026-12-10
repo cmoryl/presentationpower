@@ -18,7 +18,7 @@ import { SocialArchive } from './SocialArchive';
 import { TalentBannerBillboards } from './TalentBannerBillboards';
 import { SJB_PERFORMER_SECTION_DATES, sjbLatestFirst } from '@/lib/sjb-latest-first';
 import { SJB_TALENT_BANNER } from '@/lib/sjb-talent-banner';
-import { SJB_PERFORMER_FRAMES } from '@/lib/sjb-performer-frames';
+import { SJB_PERFORMER_FRAME_LOOKS } from '@/lib/sjb-performer-frames';
 import { SJB_SELECTED_BILLBOARDS, selectedBillboardArtwork } from '@/lib/sjb-selected-billboards';
 export function SocialAreaPage() {
   const share = useSjbShare(); const user = useSessionUser();
@@ -32,7 +32,7 @@ export function SocialAreaPage() {
     'ready-to-post': SJB_TEAM_ANNOUNCE_POSTS[0]?.url ?? '',
     'team-reveals': SJB_TEAM_ANNOUNCE_POSTS[1]?.url ?? SJB_TEAM_ANNOUNCE_POSTS[0]?.url ?? '',
     performers: talent[0]?.image ?? '',
-    'frame-overlays': SJB_PERFORMER_FRAMES[0].url,
+    'frame-overlays': SJB_PERFORMER_FRAME_LOOKS[0]?.sizes[0]?.png ?? '',
     'new-ads': board ? selectedBillboardArtwork(board.id) : '',
   };
   const intro = <section aria-labelledby="social-recent"><div className="mb-3 flex items-baseline justify-between gap-3"><h2 id="social-recent" className="text-lg font-semibold">Most recent</h2><p className="text-sm text-muted-foreground">Newest artwork first</p></div><ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">{recent.map(r => <li key={r.key}><a href={`#${r.hash}`} className="group block overflow-hidden rounded-md border border-border bg-card hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring"><span className="block aspect-square overflow-hidden bg-muted"><img src={r.image} alt={r.title} loading="lazy" className="h-full w-full object-cover" /></span><span className="block space-y-1 p-3"><span className="flex flex-wrap gap-1"><Badge variant="outline">{r.tag}</Badge>{!r.ready && <Badge variant="outline">Not for release</Badge>}</span><span className="block text-sm font-medium leading-snug">{r.title}</span></span></a></li>)}</ul></section>;
