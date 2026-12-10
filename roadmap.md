@@ -685,3 +685,5 @@
 - [x] Create exact 3840 × 864 Bowl screen layout and editable source using supplied assets.
 - [x] User selected still image only: omit H.264 video and timing; supply PNG and editable SVG.
 - [x] Add previews and downloads to hotel screen page, navigation, Master Assets, designer sources and production register; desktop/public phone checks passed, exact PNG/SVG sizes measured and 29 tests passed.
+- [ ] Ad resize redesign (Dec 10): matchup 1100×800, 1291×918 and story still to re-lay out (EN+ES); talent Ticketera sizes 640×172, 1100×800, 1291×918, 1210×450, 1032×336 still to re-lay out; then re-export and rebuild the outlet ZIPs. Done so far: matchup 720×338, 840×400, 1200×628, 1728×512, 1210×450, 1032×336, 640×172 (EN+ES) with a full-size unlocked stadium layer.
+- [ ] Locked stadium leftover: a small locked copy of the stadium stays in each resize; someone must unlock it in Canva before it can be deleted.
