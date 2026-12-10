@@ -14,9 +14,11 @@ function fileUrl(id: string, extension: string, suffix = "review"): string {
 export const SJB_HOTEL_ELEVATORS = sizes.map((panel) => ({
   ...panel,
   hotel: "Sonesta",
-  file: `${panel.id}-review`,
-  png: fileUrl(panel.id, "png"),
-  pdf: fileUrl(panel.id, "pdf"),
+  /** Final print files supplied December 10; earlier review PDF/PNG stay under `review`. */
+  file: `${panel.id}-final`,
+  png: fileUrl(panel.id, "png", "final"),
+  pdf: fileUrl(panel.id, "pdf", "final"),
+  review: { png: fileUrl(panel.id, "png"), pdf: fileUrl(panel.id, "pdf") },
   svg: fileUrl(panel.id, "svg"),
   guides: {
     file: `${panel.id}-${guides.suffix}`,

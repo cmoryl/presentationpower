@@ -42,7 +42,8 @@ describe("Sonesta elevator panel measurements", () => {
     expect(new Set(files).size).toBe(9);
     for (const panel of SJB_HOTEL_ELEVATORS) {
       expect(panel.hotel).toBe("Sonesta");
-      expect(panel.pdf).toContain(`${panel.id}-review.pdf`);
+      expect(panel.pdf).toContain(`${panel.id}-final.pdf`);
+      expect(panel.review.pdf).toContain(`${panel.id}-review.pdf`);
       expect(panel.svg).toContain(`${panel.id}-review.svg`);
     }
   });

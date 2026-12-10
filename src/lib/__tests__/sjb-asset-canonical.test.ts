@@ -17,7 +17,7 @@ describe('byte-verified Bowl duplicate aliases', () => {
     }
   });
   it('points every earlier elevator copy at the released live file', () => {
-    const live = new Set(SJB_HOTEL_ELEVATORS.flatMap((p) => [p.pdf, p.svg, p.png, p.guides.pdf, p.guides.svg, p.guides.png]));
+    const live = new Set(SJB_HOTEL_ELEVATORS.flatMap((p) => [p.pdf, p.svg, p.png, p.review.pdf, p.review.png, p.guides.pdf, p.guides.svg, p.guides.png]));
     const elevator = Object.entries(aliases).filter(([old]) => old.includes('elevator'));
     expect(elevator).toHaveLength(18);
     for (const [old, canonical] of elevator) {
