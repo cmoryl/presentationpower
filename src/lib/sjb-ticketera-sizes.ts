@@ -12,20 +12,20 @@ import t10 from "@/assets/sjb-ticketera/sjb-socials-talent-egc-myke-ticketera-12
 import t11 from "@/assets/sjb-ticketera/sjb-socials-talent-egc-myke-ticketera-1032x336-es.png.asset.json";
 import t12 from "@/assets/sjb-ticketera/sjb-socials-talent-egc-myke-ticketera-640x172-es.png.asset.json";
 import t13 from "@/assets/sjb-ticketera/sjb-socials-talent-egc-myke-ticketera-720x338-es.png.asset.json";
-import t14 from "@/assets/sjb-ticketera/sjb-socials-entertainment-matchup-ticketera-1100x800-en.png.asset.json";
-import t15 from "@/assets/sjb-ticketera/sjb-socials-entertainment-matchup-ticketera-720x720-en.png.asset.json";
-import t16 from "@/assets/sjb-ticketera/sjb-socials-entertainment-matchup-ticketera-1291x918-en.png.asset.json";
-import t17 from "@/assets/sjb-ticketera/sjb-socials-entertainment-matchup-ticketera-1210x450-en.png.asset.json";
-import t18 from "@/assets/sjb-ticketera/sjb-socials-entertainment-matchup-ticketera-1032x336-en.png.asset.json";
-import t19 from "@/assets/sjb-ticketera/sjb-socials-entertainment-matchup-ticketera-640x172-en.png.asset.json";
-import t20 from "@/assets/sjb-ticketera/sjb-socials-entertainment-matchup-ticketera-720x338-en.png.asset.json";
-import t21 from "@/assets/sjb-ticketera/sjb-socials-entertainment-matchup-ticketera-1100x800-es.png.asset.json";
-import t22 from "@/assets/sjb-ticketera/sjb-socials-entertainment-matchup-ticketera-720x720-es.png.asset.json";
-import t23 from "@/assets/sjb-ticketera/sjb-socials-entertainment-matchup-ticketera-1291x918-es.png.asset.json";
-import t24 from "@/assets/sjb-ticketera/sjb-socials-entertainment-matchup-ticketera-1210x450-es.png.asset.json";
-import t25 from "@/assets/sjb-ticketera/sjb-socials-entertainment-matchup-ticketera-1032x336-es.png.asset.json";
-import t26 from "@/assets/sjb-ticketera/sjb-socials-entertainment-matchup-ticketera-640x172-es.png.asset.json";
-import t27 from "@/assets/sjb-ticketera/sjb-socials-entertainment-matchup-ticketera-720x338-es.png.asset.json";
+import t14 from "@/assets/sjb-ticketera/sjb-socials-entertainment-matchup-ticketera-1100x800-en-v2.png.asset.json";
+import t15 from "@/assets/sjb-ticketera/sjb-socials-entertainment-matchup-ticketera-720x720-en-v2.png.asset.json";
+import t16 from "@/assets/sjb-ticketera/sjb-socials-entertainment-matchup-ticketera-1291x918-en-v2.png.asset.json";
+import t17 from "@/assets/sjb-ticketera/sjb-socials-entertainment-matchup-ticketera-1210x450-en-v2.png.asset.json";
+import t18 from "@/assets/sjb-ticketera/sjb-socials-entertainment-matchup-ticketera-1032x336-en-v2.png.asset.json";
+import t19 from "@/assets/sjb-ticketera/sjb-socials-entertainment-matchup-ticketera-640x172-en-v2.png.asset.json";
+import t20 from "@/assets/sjb-ticketera/sjb-socials-entertainment-matchup-ticketera-720x338-en-v2.png.asset.json";
+import t21 from "@/assets/sjb-ticketera/sjb-socials-entertainment-matchup-ticketera-1100x800-es-v2.png.asset.json";
+import t22 from "@/assets/sjb-ticketera/sjb-socials-entertainment-matchup-ticketera-720x720-es-v2.png.asset.json";
+import t23 from "@/assets/sjb-ticketera/sjb-socials-entertainment-matchup-ticketera-1291x918-es-v2.png.asset.json";
+import t24 from "@/assets/sjb-ticketera/sjb-socials-entertainment-matchup-ticketera-1210x450-es-v2.png.asset.json";
+import t25 from "@/assets/sjb-ticketera/sjb-socials-entertainment-matchup-ticketera-1032x336-es-v2.png.asset.json";
+import t26 from "@/assets/sjb-ticketera/sjb-socials-entertainment-matchup-ticketera-640x172-es-v2.png.asset.json";
+import t27 from "@/assets/sjb-ticketera/sjb-socials-entertainment-matchup-ticketera-720x338-es-v2.png.asset.json";
 import type { SjbTalentBannerSize } from "@/lib/sjb-talent-banner";
 
 /** Ticketera "Medidas de Artes" sizes (rev. Oct 2026) for both performer ads, EN + ES, made December 10, 2026.

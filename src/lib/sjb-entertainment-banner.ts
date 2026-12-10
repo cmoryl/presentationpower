@@ -1,15 +1,15 @@
-import p0 from "@/assets/sjb-entertainment-banner/sjb-socials-entertainment-matchup-1080x1080-en.png.asset.json";
-import p1 from "@/assets/sjb-entertainment-banner/sjb-socials-entertainment-matchup-1080x1350-en.png.asset.json";
-import p2 from "@/assets/sjb-entertainment-banner/sjb-socials-entertainment-matchup-1080x1920-en.png.asset.json";
-import p3 from "@/assets/sjb-entertainment-banner/sjb-socials-entertainment-matchup-1200x628-en.png.asset.json";
-import p4 from "@/assets/sjb-entertainment-banner/sjb-socials-entertainment-matchup-1728x512-en.png.asset.json";
-import p5 from "@/assets/sjb-entertainment-banner/sjb-socials-entertainment-matchup-840x400-en.png.asset.json";
-import p6 from "@/assets/sjb-entertainment-banner/sjb-socials-entertainment-matchup-1080x1080-es.png.asset.json";
-import p7 from "@/assets/sjb-entertainment-banner/sjb-socials-entertainment-matchup-1080x1350-es.png.asset.json";
+import p0 from "@/assets/sjb-entertainment-banner/sjb-socials-entertainment-matchup-1080x1080-en-v2.png.asset.json";
+import p1 from "@/assets/sjb-entertainment-banner/sjb-socials-entertainment-matchup-1080x1350-en-v2.png.asset.json";
+import p2 from "@/assets/sjb-entertainment-banner/sjb-socials-entertainment-matchup-1080x1920-en-v2.png.asset.json";
+import p3 from "@/assets/sjb-entertainment-banner/sjb-socials-entertainment-matchup-1200x628-en-v2.png.asset.json";
+import p4 from "@/assets/sjb-entertainment-banner/sjb-socials-entertainment-matchup-1728x512-en-v2.png.asset.json";
+import p5 from "@/assets/sjb-entertainment-banner/sjb-socials-entertainment-matchup-840x400-en-v2.png.asset.json";
+import p6 from "@/assets/sjb-entertainment-banner/sjb-socials-entertainment-matchup-1080x1080-es-v2.png.asset.json";
+import p7 from "@/assets/sjb-entertainment-banner/sjb-socials-entertainment-matchup-1080x1350-es-v2.png.asset.json";
 import p8 from "@/assets/sjb-entertainment-banner/sjb-socials-entertainment-matchup-1080x1920-es.png.asset.json";
-import p9 from "@/assets/sjb-entertainment-banner/sjb-socials-entertainment-matchup-1200x628-es.png.asset.json";
-import p10 from "@/assets/sjb-entertainment-banner/sjb-socials-entertainment-matchup-1728x512-es.png.asset.json";
-import p11 from "@/assets/sjb-entertainment-banner/sjb-socials-entertainment-matchup-840x400-es.png.asset.json";
+import p9 from "@/assets/sjb-entertainment-banner/sjb-socials-entertainment-matchup-1200x628-es-v2.png.asset.json";
+import p10 from "@/assets/sjb-entertainment-banner/sjb-socials-entertainment-matchup-1728x512-es-v2.png.asset.json";
+import p11 from "@/assets/sjb-entertainment-banner/sjb-socials-entertainment-matchup-840x400-es-v2.png.asset.json";
 import type { SjbTalentBannerSize } from "@/lib/sjb-talent-banner";
 
 /** Still awaiting the owner's review of the new layouts. */
