@@ -65,9 +65,9 @@ function SjbBadgesAdminPage() {
 export function SjbShirtsPage() {
   const isAdmin = useSjbIsAdmin();
   return <main className="mx-auto max-w-6xl px-6 py-10">
-    <h1 className="text-3xl font-semibold text-foreground">San Juan Bowl · Approved matchup T-shirt</h1>
+    <h1 className="text-3xl font-semibold text-foreground">San Juan Bowl · {SJB_APPROVED_SHIRT.title}</h1>
     <p className="mt-3 max-w-3xl text-sm text-muted-foreground">{SJB_APPROVED_SHIRT.note}</p>
-    <div className="mt-6 max-w-3xl"><PlanZoomFrame label="Approved matchup T-shirt"><img src={SJB_APPROVED_SHIRT.preview} alt="Approved San Juan Bowl matchup T-shirt artwork" className="h-auto w-full" /></PlanZoomFrame></div>
+    <div className="mt-6 max-w-3xl"><PlanZoomFrame label={SJB_APPROVED_SHIRT.title}><img src={SJB_APPROVED_SHIRT.preview} alt="Final San Juan Bowl matchup T-shirt artwork" className="h-auto w-full" /></PlanZoomFrame></div>
     <Button asChild className="mt-5"><a href={SJB_APPROVED_SHIRT.original} download={SJB_APPROVED_SHIRT.filename}><Download aria-hidden />Original Illustrator file</a></Button>
     {isAdmin && <details className="mt-12 border-t border-border pt-5"><summary className="cursor-pointer font-semibold">Earlier shirt comps · Admin only</summary><SjbShirtsAdminPage /></details>}
   </main>;

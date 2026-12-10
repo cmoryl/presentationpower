@@ -132,11 +132,11 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
   },
   {
     id: "matchup-tee", name: "Matchup tee", tier: 3, status: "live", updated: SJB_APPROVED_SHIRT.approved,
-    liveFile: { label: "Approved matchup T-shirt · Original Illustrator file", url: SJB_APPROVED_SHIRT.original },
-    previews: [{ label: "Approved matchup T-shirt artwork · Supplied Illustrator file", url: SJB_APPROVED_SHIRT.preview }],
-    links: [{ label: "Approved T-shirt · Public event page", url: "/events/san-juan-bowl/tshirts" }],
+    liveFile: { label: "Final matchup T-shirt · Original Illustrator file", url: SJB_APPROVED_SHIRT.original },
+    previews: [{ label: "Final matchup T-shirt artwork · Supplied Illustrator file", url: SJB_APPROVED_SHIRT.preview }],
+    links: [{ label: "Final T-shirt · Public event page", url: "/events/san-juan-bowl/tshirts" }],
     specs: ["Supplied Illustrator 29.8 original, unchanged; one PDF-compatible artboard, 12 × 10.8 in. Preview rendered from that artboard, not a new design or garment mockup."],
-    direction: ["TransPerfect approved the current supplied matchup shirt and its public event-area release on December 8. Preserve the supplied artwork unchanged, including its designer-authored team placement. Earlier review comps remain admin-only and are not current production artwork."],
+    direction: ["December 10: TransPerfect supplied SJB-Matchup-Tee-FULL.ai as the updated final design, replacing the December 8 baseline. Preserve the original unchanged, including its designer-authored team placement. The public event page, Master Assets and designer sources use this file and its matching artboard preview. Earlier issued files remain stored; earlier review comps remain admin-only."],
     open: ["Separate school approval and vendor print certification are not recorded. Garment sizes, fabric, inks, underbase, separations, finishing and physical samples remain unconfirmed."],
   },
   {

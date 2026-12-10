@@ -77,7 +77,7 @@ const SJB_DESIGNER_FILE_SOURCES: readonly SjbDesignerFile[] = [
   { id: 'team-billboards', title: 'Teams announcement billboards · four sizes · EN / ES', area: 'Social & digital', state: 'Live Canva · saved preview', updated: '2026-12-08', image: SJB_TEAM_BILLBOARDS[0]?.image,
     note: 'Tickets-on-sale helmets billboards. Open items: team sides (home must be left) and the Spanish date spelling.',
     files: [...SJB_TEAM_BILLBOARDS.map(b => ({ label: `${b.w} × ${b.h} · ${b.lang.toUpperCase()} · PNG`, url: b.image, kind: 'print' as const })), ...[...new Set(SJB_TEAM_BILLBOARDS.map(b => b.edit))].map(url => { const b = SJB_TEAM_BILLBOARDS.find(x => x.edit === url); return { label: `Canva · ${b?.w} × ${b?.h}`, url, kind: 'canva' as const }; })] },
-  { id: 'approved-shirt', title: SJB_APPROVED_SHIRT.title, area: 'Print & event materials', state: 'Approved December 8 · supplied original', updated: SJB_APPROVED_SHIRT.approved, image: SJB_APPROVED_SHIRT.preview, note: SJB_APPROVED_SHIRT.note,
+  { id: 'approved-shirt', title: SJB_APPROVED_SHIRT.title, area: 'Print & event materials', state: 'Final December 10 · supplied original', updated: SJB_APPROVED_SHIRT.approved, image: SJB_APPROVED_SHIRT.preview, note: SJB_APPROVED_SHIRT.note,
     files: [{ label: 'Original Illustrator file', url: SJB_APPROVED_SHIRT.original, kind: 'source' }] },
   { id: 'football-wayfinding', title: 'Football wayfinding signs · three colourways', area: 'Signage', state: 'Supplied live file · third revision', updated: '2026-12-08', image: SJB_FOOTBALL_WAYFINDING[0]?.png,
     note: 'TransPerfect\'s supplied PDFs, unchanged.', files: SJB_FOOTBALL_WAYFINDING.map(w => ({ label: `${w.title} · PDF`, url: w.pdf, kind: 'print' as const })) },
