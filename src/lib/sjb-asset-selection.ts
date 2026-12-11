@@ -101,7 +101,7 @@ const MYKE_TOWERS_BILLBOARD_ASSETS: readonly SjbSelectableAsset[] = SJB_MYKE_TOW
 
 const TEAM_HELMET_ASSETS: readonly SjbSelectableAsset[] = SJB_TEAM_HELMETS.map(h => ({
   id: h.id, label: h.nameEn, file: h.file, url: h.url, preview: h.url, group: 'Team-helmets',
-  source: `Supplied transparent PNG · ${h.w} × ${h.h} px · metadata-stripped, pixels unchanged`,
+  source: h.id === "helmet-fresno-state" ? `Re-rendered transparent PNG · ${h.w} × ${h.h} px · white game-day shell, illustrative` : `Supplied transparent PNG · ${h.w} × ${h.h} px · metadata-stripped, pixels unchanged`,
   note: SJB_TEAM_HELMET_NOTE,
 }));
 

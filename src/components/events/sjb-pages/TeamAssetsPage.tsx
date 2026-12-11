@@ -18,6 +18,7 @@ import { AssetSelectionProvider, AssetSelect } from './AssetSelection';
 import { SjbNotForRelease } from './SjbNotForRelease';
 import { TeamBillboards } from './TeamBillboards';
 import { SJB_TEAM_PROFILES } from '@/lib/sjb-team-profile';
+import { SJB_TEAM_HELMETS, SJB_TEAM_HELMET_NOTE } from '@/lib/sjb-team-helmets';
 
 export interface TeamAssetsPageProps { teamId: SjbTeamId }
 export function TeamAssetsPage({ teamId }: TeamAssetsPageProps) {
@@ -39,6 +40,7 @@ export function TeamAssetsPage({ teamId }: TeamAssetsPageProps) {
   const toolkit = side === 'away' ? SJB_EVENT.away.brandGuide : null;
   const profile = SJB_TEAM_PROFILES[teamId];
   const other = sjbTeam(profile.otherTeam).facts;
+  const helmet = SJB_TEAM_HELMETS.find(h => h.team === side);
   const colours: readonly { name: string; pms: string; hex: string | null }[] = facts.colors;
   const sectionClass = 'scroll-mt-28 border-t border-border py-8';
   const cards = (rows: typeof assets) => <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{rows.map(a => <article key={a.url} className="min-w-0 overflow-hidden rounded-md border border-border bg-card">
@@ -58,7 +60,7 @@ export function TeamAssetsPage({ teamId }: TeamAssetsPageProps) {
       <div className="mt-6 flex flex-wrap gap-3"><Button asChild><a href={SJB_EVENT.ticketsUrl} target="_blank" rel="noreferrer">Buy tickets<ArrowRight aria-hidden /></a></Button><Button asChild variant="outline"><a href={SJB_EVENT.directionsUrl} target="_blank" rel="noreferrer">Directions</a></Button></div>
     </section>
     <section id="uniform" className={sectionClass}><h2 className="text-2xl font-bold">Game-day look</h2><p className="mt-2 text-muted-foreground">Every player, helmet or uniform drawing of {facts.name} must match this.</p>
-      <div className="mt-5 grid items-center gap-6 ">
+      <div className="mt-5 grid items-center gap-6 md:grid-cols-[minmax(0,18rem)_1fr]">{helmet && <figure className="rounded-md bg-muted p-4"><img src={helmet.url} alt={helmet.nameEn} loading="lazy" className="mx-auto aspect-square w-full max-w-64 object-contain" /><figcaption className="mt-2 text-xs text-muted-foreground">{SJB_TEAM_HELMET_NOTE}</figcaption><Button asChild variant="outline" size="sm" className="mt-3"><a href={helmet.url} download={helmet.file}><Download aria-hidden />Helmet PNG</a></Button></figure>}
         <div><dl className="divide-y divide-border border-y border-border">{([['Helmet', profile.uniform.helmet], ['Jersey', profile.uniform.jersey], ['Pants', profile.uniform.pants]] as const).map(([k, v]) => <div key={k} className="flex justify-between gap-4 py-3"><dt className="font-medium text-muted-foreground">{k}</dt><dd className="text-right font-semibold">{v}</dd></div>)}</dl>
         <h3 className="mt-6 font-semibold">Design rules</h3><ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{profile.rules.map(r => <li key={r}>{r}</li>)}</ul></div></div>
     </section>

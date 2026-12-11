@@ -15,3 +15,11 @@ describe('Bowl team profiles', () => {
     expect(p.uniform.pants).toBe('White');
   });
 });
+
+import { SJB_TEAM_HELMETS } from './sjb-team-helmets';
+describe('Bowl team helmets', () => {
+  it('each team page reads its own helmet picture', () => {
+    expect(SJB_TEAM_HELMETS.find(h => h.team === 'home')?.url).toMatch(/helmet-fresno-state-gameday\.png$/);
+    expect(SJB_TEAM_HELMETS.find(h => h.team === 'away')?.url).toMatch(/helmet-fresno-state\.png$/);
+  });
+});
