@@ -705,3 +705,7 @@
 ## Team announcement social sizing · December 11
 - [x] Refresh both existing team announcement looks at square 1080×1080, feed 1080×1350, story 1080×1920 and link 1200×628 in English and Spanish from their saved Canva originals.
 - [x] All sixteen hosted PNGs measured and metadata-clean with identical pixels; five tests pass; desktop/phone Spanish real downloads and English switching verified without overflow or page errors; automatic build OK. Saved artwork and not-for-release status preserved.
+
+## Event-home visual area browsing · December 11
+- [x] Replace the long simultaneous area listings with six compact category choices, existing labelled visual previews and one expanded area destination list; production note recorded without adding a public menu item.
+- [x] Four focused tests pass. At 1359×916 and 390×844, category switching, keyboard expansion, coming-soon disabled tiles, loaded previews and real Tailgate navigation pass without page errors or horizontal overflow. Existing registry links and sign-in restrictions unchanged; signed-in flow not exercised.

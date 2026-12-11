@@ -63,6 +63,14 @@ const masterColours = ["navy", "gold", "sky"].map((id) => SJB_COLORS.find((colou
 
 export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
   {
+    id: 'event-home-area-browsing', name: 'Event home · Visual area browsing', tier: 1, status: 'in review', updated: '2026-12-11',
+    hidden: true,
+    liveFile: { label: 'Event-home category chooser', url: '/events/san-juan-bowl' },
+    specs: ['Navigation only; existing links, originals and release/access rules unchanged.'],
+    direction: ['Six compact categories show one group at a time. Existing brand/app artwork and labelled artistic area plates identify tiles; one selected area reveals its destination links.'],
+    open: ['TransPerfect usability review.'],
+  },
+  {
     id: 'home-hero-area-plates', name: 'Event home hero — area plate rotation', tier: 3, status: 'in review', updated: '2026-12-10',
     liveFile: { label: 'Seven graded 21:9 plates · 2880 × 1237 WebP (artistic renders)' },
     previews: SJB_HERO_PLATES.map((p) => ({ label: p.label, url: p.src })),
