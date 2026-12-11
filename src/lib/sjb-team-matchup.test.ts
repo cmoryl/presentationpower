@@ -14,6 +14,17 @@ describe("team matchup ad sets", () => {
       expect(set.every(i => i.image.length > 0)).toBe(true);
       expect(new Set(set.map(i => i.id)).size).toBe(26);
     });
+    it(`${name} uses the refreshed English and Spanish social downloads without replacing other sizes`, () => {
+      const refreshed = import.meta.glob<{ url: string }>("../assets/sjb-team-matchup/social-refresh-2026-12-11/*.png.asset.json", { eager: true, import: "default" });
+      const originals = import.meta.glob<{ url: string }>("../assets/sjb-team-matchup/*.png.asset.json", { eager: true, import: "default" });
+      expect(set.filter(item => item.kind === "social")).toHaveLength(8);
+      for (const item of set) {
+        const source = item.kind === "social" ? refreshed : originals;
+        const pointer = Object.entries(source).find(([path]) => path.endsWith(`/${item.download}.asset.json`));
+        expect(pointer).toBeDefined();
+        expect(item.image).toBe(pointer?.[1].url);
+      }
+    });
   }
   it("stays not for release and leads the social sets page", () => {
     expect(SJB_TEAM_MATCHUP_RELEASE.forRelease).toBe(false);
