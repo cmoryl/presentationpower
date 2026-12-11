@@ -7,18 +7,21 @@ import { SJB_ENTERTAINMENT_BANNER, SJB_ENTERTAINMENT_BANNER_FOLDER, SJB_ENTERTAI
 import { SJB_TALENT_TICKETERA, SJB_ENTERTAINMENT_TICKETERA, SJB_TICKETERA_RELEASE } from "@/lib/sjb-ticketera-sizes";
 import { useCanvaSynced } from "@/lib/use-canva-sync";
 import { SjbNotForRelease } from "./SjbNotForRelease";
+import { SJB_TEAM_MATCHUP_RELEASE, SJB_TEAM_MATCHUP_SIDE, SJB_TEAM_MATCHUP_STACKED } from "@/lib/sjb-team-matchup";
 
 export interface TalentBannerBillboardsProps {
   language: string;
   /** Which formats to show. The billboards page shows only the billboard sizes; the socials page shows the whole set. */
   kind?: "all" | "social" | "billboard" | "ticketera";
   /** Which banner set: the El Gran Combo + Myke Towers talent banner, or the matchup entertainment banner. */
-  set?: "talent" | "entertainment";
+  set?: "talent" | "entertainment" | "matchup-stacked" | "matchup-side";
 }
 
 const SETS = {
   talent: { id: "talent-banner", title: "El Gran Combo + Myke Towers · Talent banner", intro: "TransPerfect’s talent banner", release: SJB_TALENT_BANNER_RELEASE, rows: SJB_TALENT_BANNER, ticketera: SJB_TALENT_TICKETERA, folder: SJB_TALENT_BANNER_FOLDER, alt: "El Gran Combo and Myke Towers talent banner" },
   entertainment: { id: "entertainment-banner", title: "Matchup + El Gran Combo + Myke Towers · Entertainment banner", intro: "TransPerfect’s entertainment banner with the South Alabama vs Fresno State matchup", release: SJB_ENTERTAINMENT_BANNER_RELEASE, rows: SJB_ENTERTAINMENT_BANNER, ticketera: SJB_ENTERTAINMENT_TICKETERA, folder: SJB_ENTERTAINMENT_BANNER_FOLDER, alt: "South Alabama vs Fresno State entertainment banner with El Gran Combo and Myke Towers" },
+  "matchup-stacked": { id: "team-matchup-stacked", title: "Team matchup · Stacked look", intro: "TransPerfect’s stacked team matchup ad", release: SJB_TEAM_MATCHUP_RELEASE, rows: SJB_TEAM_MATCHUP_STACKED, ticketera: SJB_TEAM_MATCHUP_STACKED.filter(r => r.kind === "ticketera"), folder: "https://www.canva.com/design/DAHdWpZH5Mc/edit", alt: "Fresno State vs South Alabama team matchup ad, stacked look" },
+  "matchup-side": { id: "team-matchup-side", title: "Team matchup · Side-by-side look", intro: "TransPerfect’s side-by-side team matchup ad", release: SJB_TEAM_MATCHUP_RELEASE, rows: SJB_TEAM_MATCHUP_SIDE, ticketera: SJB_TEAM_MATCHUP_SIDE.filter(r => r.kind === "ticketera"), folder: "https://www.canva.com/design/DAHdWx6QMDg/edit", alt: "Fresno State vs South Alabama team matchup ad, side-by-side look" },
 } as const;
 
 export function TalentBannerBillboards({ language, kind = "all", set = "talent" }: TalentBannerBillboardsProps) {
@@ -41,15 +44,15 @@ export function TalentBannerBillboards({ language, kind = "all", set = "talent" 
         ? <p className="inline-flex rounded-sm bg-primary px-3 py-1 text-sm font-semibold text-primary-foreground">{cfg.release.label}</p>
         : <SjbNotForRelease label={cfg.release.label} />}
       <h2 id={`${cfg.id}-heading`} className="text-xl font-semibold">{cfg.title}</h2>
-      <p className="text-sm text-muted-foreground">{cfg.intro} in English and Spanish: {formats}. {set === "entertainment" ? "Every size was adapted from TransPerfect’s 720 × 720 original" : "Sizes other than the square were adapted from it"}{cfg.release.forRelease ? ". Approved and released." : " and still need review before release."} Digital-display files, not print masters.</p>
-      {!share && <Button asChild variant="outline" size="sm"><a href={cfg.folder} target="_blank" rel="noopener noreferrer"><ExternalLink className="size-4" />Open the Canva folder</a></Button>}
+      <p className="text-sm text-muted-foreground">{cfg.intro} in English and Spanish: {formats}. {set === "entertainment" ? "Every size was adapted from TransPerfect’s 720 × 720 original" : set.startsWith("matchup") ? "Every size was adapted from TransPerfect’s 1,080 × 1,350 original" : "Sizes other than the square were adapted from it"}{cfg.release.forRelease ? ". Approved and released." : " and still need review before release."} Digital-display files, not print masters.</p>
+      {!share && <Button asChild variant="outline" size="sm"><a href={cfg.folder} target="_blank" rel="noopener noreferrer"><ExternalLink className="size-4" />{set.startsWith("matchup") ? "Open the original in Canva" : "Open the Canva folder"}</a></Button>}
     </div>
     <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">{boards.map((board) => {
       const image = synced(board.id, board.image);
       return <figure key={board.id} className="space-y-3">
         <Dialog>
           <DialogTrigger asChild><Button variant="ghost" className="relative h-auto w-full overflow-hidden p-0 pt-10 hover:bg-transparent" aria-label={`Enlarge ${set} banner ${board.w} × ${board.h}`}><img src={image} width={board.w} height={board.h} alt={`${cfg.alt} · ${board.lang === "en" ? "English" : "Español"} · ${board.w} × ${board.h}`} className="mx-auto h-auto max-h-96 w-auto max-w-full rounded-sm border border-border" />{!cfg.release.forRelease && <SjbNotForRelease variant="overlay" label={cfg.release.label} />}</Button></DialogTrigger>
-          <DialogContent className="max-w-[min(96vw,1800px)] p-3"><DialogTitle className={`text-base font-bold ${cfg.release.forRelease ? "" : "text-destructive"}`}>{cfg.release.label} · {set === "talent" ? "Talent" : "Entertainment"} banner · {board.w.toLocaleString()} × {board.h}</DialogTitle><img src={image} alt="Talent banner enlarged" className="max-h-[85vh] w-full object-contain" /></DialogContent>
+          <DialogContent className="max-w-[min(96vw,1800px)] p-3"><DialogTitle className={`text-base font-bold ${cfg.release.forRelease ? "" : "text-destructive"}`}>{cfg.release.label} · {set === "talent" ? "Talent banner" : set === "entertainment" ? "Entertainment banner" : "Team matchup"} · {board.w.toLocaleString()} × {board.h}</DialogTitle><img src={image} alt="Talent banner enlarged" className="max-h-[85vh] w-full object-contain" /></DialogContent>
         </Dialog>
         <figcaption className="flex flex-wrap items-center gap-2 text-sm">
           <span className="mr-auto"><strong>{board.label}</strong><span className="block text-xs text-muted-foreground">{board.lang === "en" ? "English" : "Español"} · {board.w.toLocaleString()} × {board.h}{board.original ? " · Original" : " · Adapted"}</span></span>

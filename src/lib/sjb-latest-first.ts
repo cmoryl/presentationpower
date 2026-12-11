@@ -13,6 +13,7 @@ export const SJB_BILLBOARD_SECTION_DATES = {
   team: "2026-12-06",
   talent: "2026-12-10",
   entertainment: "2026-12-10",
+  matchup: "2026-12-11",
 } as const;
 
 export const SJB_PERFORMER_SECTION_DATES = {

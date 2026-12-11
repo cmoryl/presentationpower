@@ -718,3 +718,4 @@
 
 - [ ] Rework talent banners: field bg kept, small top-left logo, smaller helmets, acts bigger (pilot square first)
 - [x] Check homepage recent-updates bar accuracy (added Dec 10–11 entries)
+- [x] Add both team matchup looks to Digital billboards (8 refreshed exports)

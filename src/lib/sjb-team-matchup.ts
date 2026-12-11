@@ -80,9 +80,12 @@ const SIZE_LABEL: Record<string, { label: string; kind: SjbTalentBannerSize["kin
 
 const POINTERS = import.meta.glob<{ url: string }>("../assets/sjb-team-matchup/*.png.asset.json", { eager: true, import: "default" });
 const SOCIAL_REFRESH = import.meta.glob<{ url: string }>("../assets/sjb-team-matchup/social-refresh-2026-12-11/*.png.asset.json", { eager: true, import: "default" });
+/** Billboard sizes re-exported from Canva on 2026-12-11 (team records removed); earlier files stay untouched. */
+const BILLBOARD_REFRESH = import.meta.glob<{ url: string }>("../assets/sjb-team-matchup/billboard-refresh-2026-12-11/*.png.asset.json", { eager: true, import: "default" });
 
 function pointerUrl(file: string): string {
-  const hit = Object.entries(SOCIAL_REFRESH).find(([k]) => k.endsWith(`/${file}.asset.json`))
+  const hit = Object.entries(BILLBOARD_REFRESH).find(([k]) => k.endsWith(`/${file}.asset.json`))
+    ?? Object.entries(SOCIAL_REFRESH).find(([k]) => k.endsWith(`/${file}.asset.json`))
     ?? Object.entries(POINTERS).find(([k]) => k.endsWith(`/${file}.asset.json`));
   return hit?.[1].url ?? "";
 }

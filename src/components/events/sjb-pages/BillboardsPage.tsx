@@ -45,6 +45,7 @@ export function BillboardsPage() {
         id === "team" ? <TeamBillboards language={lang} />
         : id === "talent" ? <TalentBannerBillboards language={lang} kind="billboard" />
         : id === "entertainment" ? <TalentBannerBillboards language={lang} kind="billboard" set="entertainment" />
+        : id === "matchup" ? <div className="space-y-12"><TalentBannerBillboards language={lang} kind="billboard" set="matchup-stacked" /><TalentBannerBillboards language={lang} kind="billboard" set="matchup-side" /></div>
         : id === "selected" ? <>
       <section aria-labelledby="bb-boards" className="space-y-6">
         <h2 id="bb-boards" className="text-xl font-semibold">Selected billboards</h2>
