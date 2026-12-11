@@ -22,7 +22,7 @@ export function SponsorsPage() {
         <Button asChild variant="outline" size="sm"><a href={SJB_STEP_REPEAT.canvaUrl} target="_blank" rel="noreferrer"><ExternalLink aria-hidden className="size-4" />Live Canva file</a></Button>
       </div>
       <h3 className="mt-8 text-lg font-semibold">Colour versions</h3>
-      <p className="mt-1 text-sm text-muted-foreground">Light blue, yellow and navy versions use the same scattered spacing. On light colours share.com uses navy letters with its pink dot and no box; on navy it keeps the official cream-and-pink logo.</p>
+      <p className="mt-1 text-sm text-muted-foreground">Light blue, yellow and navy versions use the same scattered spacing. share.com has no box: navy letters with its pink dot on white, and its official white letters with the pink dot on light blue, yellow and navy.</p>
       <div className="mt-4 grid gap-6 md:grid-cols-3">
         {SJB_STEP_REPEAT_COLOURS.map(v => <article key={v.key} id={`step-and-repeat-${v.key}`} className="min-w-0">
           <h4 className="text-sm font-semibold">{v.name}</h4>

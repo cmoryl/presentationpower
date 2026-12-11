@@ -52,10 +52,10 @@ for key, old in [('white', 'sjb-step-repeat-8x8ft-v3'), ('sky', 'sjb-step-repeat
         parent.remove(use)
     for logo, cx, cy in placements():
         w, h = sizes[logo]
-        ref = 'share-light' if logo == 'share' and key != 'navy' else logo
+        ref = 'share-light' if logo == 'share' and key in os.environ.get('SJB_NAVY_SHARE_KEYS', 'white').split(',') else logo
         ET.SubElement(parent, f'{{{NS}}}use', {'href': '#' + ref, f'{{{XLINK}}}href': '#' + ref,
             'x': str(cx - w / 2), 'y': str(cy - h / 2), 'width': str(w), 'height': str(h)})
-    ET.SubElement(root, f'{{{NS}}}metadata').text = 'December 11, 2026: ' + os.environ.get('SJB_PATTERN', 'current') + ' pattern, 2.5 in minimum logo clear space; share.com logo from ' + SOURCE + ' (light grounds: navy letters, pink dot, no box, team-approved Dec 11); In progress / Not for release.'
+    ET.SubElement(root, f'{{{NS}}}metadata').text = 'December 11, 2026: ' + os.environ.get('SJB_PATTERN', 'current') + ' pattern, 2.5 in minimum logo clear space; share.com logo from ' + SOURCE + ' (white ground: navy letters, pink dot; other grounds: official white letters, pink dot; no box; team-approved Dec 11); In progress / Not for release.'
     stem = f'sjb-step-repeat-8x8ft-{key}-' + os.environ.get('SJB_VERSION', 'v4')
     svg = OUT / (stem + '.svg')
     ET.ElementTree(root).write(svg, encoding='utf-8', xml_declaration=True)
@@ -67,5 +67,5 @@ for key, old in [('white', 'sjb-step-repeat-8x8ft-v3'), ('sky', 'sjb-step-repeat
     with zipfile.ZipFile(OUT / (stem + '.zip'), 'w', zipfile.ZIP_DEFLATED) as archive:
         for ext in ['.svg', '.pdf', '-preview.jpg']:
             archive.write(OUT / (stem + ext), stem + ext)
-        archive.writestr('README.txt', 'In progress / Not for release. 96 x 96 inches; bleed/finishing unconfirmed. share.com logo from ' + SOURCE + '; on light grounds navy letters with the original pink dot, no box (team-approved Dec 11, 2026). Existing original files preserved.')
+        archive.writestr('README.txt', 'In progress / Not for release. 96 x 96 inches; bleed/finishing unconfirmed. share.com logo from ' + SOURCE + '; white ground uses navy letters, other grounds the official white letters, all with the pink dot and no box (team-approved Dec 11, 2026). Existing original files preserved.')
     print(key, '48 placements, official logo, SVG/PDF/JPG/ZIP generated')
