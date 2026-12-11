@@ -34,13 +34,14 @@ import { SJB_FOOTBALL_WAYFINDING, SJB_TAILGATE_LIVE_FILE, SJB_TAILGATE_WHITE_BAN
 import { SJB_FEATHER_FLAGS } from './sjb-feather-flags';
 import { SJB_BUS_WINDOW_SETS, SJB_BUS_WINDOW_PACKAGE } from './sjb-bus-windows';
 import { SJB_EL_GRAN_COMBO_CANVA } from './sjb-el-gran-combo';
+import { SJB_MOBILE_TICKET_BANNER, SJB_MOBILE_TICKET_BANNER_ZIP, SJB_MOBILE_TICKET_BANNER_RELEASE } from './sjb-ticketera-sizes';
 import { SJB_FRESNO_ACTION_PHOTOS, SJB_FRESNO_ACTION_PERMISSION } from './sjb-fresno-action';
 
-export const SJB_ASSET_AREAS = ['Brand', 'Tailgate', 'Main stage', 'Creator Zone', 'Socials', 'Print', 'Signage', 'Event materials', 'Stadium', 'Billboards', 'Email', 'Credentials', 'Apparel'] as const;
+export const SJB_ASSET_AREAS = ['Brand', 'Tailgate', 'Main stage', 'Creator Zone', 'Socials', 'Print', 'Signage', 'Event materials', 'Stadium', 'Billboards', 'Email', 'Credentials', 'Apparel', 'Ticketing'] as const;
 export type SjbAssetArea = typeof SJB_ASSET_AREAS[number];
 export const SJB_ASSET_STATUSES = ['Current', 'Test', 'In progress', 'Superseded', 'Retired', 'Reference', 'Parked', 'Unlabeled'] as const;
 export type SjbAssetStatus = typeof SJB_ASSET_STATUSES[number];
-export const SJB_ASSET_KINDS = ['artwork', 'vector graphic', 'live source', 'preview', 'reference', 'dimension drawing', 'video'] as const;
+export const SJB_ASSET_KINDS = ['artwork', 'vector graphic', 'live source', 'preview', 'reference', 'dimension drawing', 'video', 'digital ticket banner'] as const;
 export type SjbAssetKind = typeof SJB_ASSET_KINDS[number];
 export type SjbAssetLanguage = 'EN' | 'ES' | 'Bilingual' | 'none';
 export interface SjbIndexedAsset {
@@ -58,6 +59,7 @@ const pointers = canonicalBowlPointers(import.meta.glob<Pointer>([
 ], { eager: true, import: 'default' }));
 export function inferBowlArea(text: string): SjbAssetArea {
   const t = text.toLowerCase();
+  if (/mobile-ticket-banner/.test(t)) return 'Ticketing';
   if (/tailgate/.test(t)) return 'Tailgate';
   if (/creator/.test(t)) return 'Creator Zone';
   if (/screen-loop/.test(t)) return 'Billboards';
@@ -156,6 +158,7 @@ project(SJB_TEAM_ANNOUNCE_POSTS, { area: 'Socials', status: 'Current', public: t
 project(SJB_RECENT_CANVA, { area: 'Socials', status: 'Unlabeled', public: true });
 project(SJB_MYKE_TOWERS_BILLBOARDS, { area: 'Socials', status: SJB_MYKE_TOWERS_RELEASE.status });
 project(SJB_MYKE_TOWERS_SOURCE_PHOTOS, { area: 'Socials', status: SJB_MYKE_TOWERS_RELEASE.status });
+project([...SJB_MOBILE_TICKET_BANNER, { label: 'Mobile ticket banner · full master package', zip: SJB_MOBILE_TICKET_BANNER_ZIP.url }], { area: 'Ticketing', kind: 'digital ticket banner', status: 'Current', public: false, updated: SJB_MOBILE_TICKET_BANNER_RELEASE.approved });
 project(SJB_EMAIL_BANNERS, { area: 'Email', status: 'Current', public: true });
 project(SJB_EVENT_SIGNS, { area: 'Signage', status: 'Current' });
 for (const face of SJB_REGISTRATION_TABLE_WRAPS) {

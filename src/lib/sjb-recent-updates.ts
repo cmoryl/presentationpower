@@ -13,6 +13,7 @@ import { SJB_TAILGATE_STAGE_LOOKS } from "./sjb-tailgate-stage-looks";
 import { SJB_TAILGATE_STAGE_PACKAGE } from "./sjb-tailgate-stage";
 import { SJB_TEAM_MATCHUP_STACKED } from "./sjb-team-matchup";
 import { SJB_HERO_PLATES } from "./sjb-hero-plates";
+import { SJB_MOBILE_TICKET_BANNER } from "./sjb-ticketera-sizes";
 
 export interface SjbRecentUpdate {
   title: string;
@@ -34,6 +35,13 @@ const bowlKitDate = new Date(`${bowlKit.released}T00:00:00Z`).toLocaleDateString
 });
 
 export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
+  {
+    title: "Approved: mobile ticket banner for Ticketera digital tickets",
+    detail: "Apple Wallet 640 × 172 and Google Wallet 1,032 × 336, English and Spanish. Approved Dec 11, 2026.",
+    date: "Dec 11, 2026",
+    image: SJB_MOBILE_TICKET_BANNER[0]?.image ?? socialPosts.url,
+    link: { to: "/events/san-juan-bowl/social", hash: "mobile-ticket-banner" },
+  },
   {
     title: "Team announcement posts · every size",
     detail: "English and Spanish square, feed, story and link sizes. In progress · Not for release.",

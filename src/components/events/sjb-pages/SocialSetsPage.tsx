@@ -3,6 +3,7 @@ import { Download, ExternalLink } from "lucide-react";
 import { Badge, Button } from "@/design-system/element";
 import { SjbShell, SjbLink, useSjbShare } from "@/components/events/SjbShare";
 import { SJB_SOCIAL_SETS, SJB_SET_USES, SJB_TICKET_SIZES_NOTE, sjbSetUse } from "@/lib/sjb-social-sets";
+import { SjbMobileTicketBanner } from "@/components/events/sjb-pages/SjbMobileTicketBanner";
 import { SjbVendorPacks } from "@/components/events/sjb-pages/SjbVendorPacks";
 
 export interface SocialSetsPageProps { className?: string }
@@ -25,6 +26,7 @@ export function SocialSetsPage({ className = "" }: SocialSetsPageProps) {
         <span className="min-w-0"><span className="block font-semibold">{set.title}</span><span className="mt-1 block text-sm text-muted-foreground">{set.summary}</span><span className="mt-2 inline-block"><Badge variant="outline">{set.released ? "Ready to post" : "Not ready to post yet"}</Badge></span></span>
       </a>)}
     </nav>
+    <div id="ticketing" className="mt-12 border-t border-border pt-8"><SjbMobileTicketBanner /></div>
     {SJB_SOCIAL_SETS.map(set => {
       const items = set.items.filter(i => i.lang === lang);
       return <section key={set.id} id={`set-${set.id}`} aria-labelledby={`set-${set.id}-title`} className="mt-12 scroll-mt-24 border-t border-border pt-8">
