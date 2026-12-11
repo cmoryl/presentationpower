@@ -336,6 +336,6 @@ export const SJB_PRODUCTION_GROUPS = [
   { id: "production-released", title: "Released · Ready for production", workstreams: ["hotel-elevators"] },
   { id: "production-signage", title: "Signs, stage & transport", workstreams: ["tailgate-dimensions", "main-stage", "pennant-banners", "feather-flags", "bus-wraps"] },
   { id: "print-materials", title: "Print materials & team tri-fold", workstreams: ["team-trifold", "gift-certificate"] },
-  { id: "production-campaigns", title: "Campaigns & screens", workstreams: ["tagline", "screen-loops", "app-backgrounds", "sonesta-screen", "home-hero-area-plates", "home-hero-grounds"] },
+  { id: "production-campaigns", title: "Campaigns & screens", workstreams: ["tagline", "screen-loops", "app-backgrounds", "sonesta-screen", "home-hero-grounds"] },
   { id: "production-identity", title: "Core identity", workstreams: ["logo-one-sheet", "bowl-icon"] },
 ] as const;
