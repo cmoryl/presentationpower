@@ -30,7 +30,7 @@ describe("Bowl event isolation", () => {
   it("provides separate print, signage, event-material and marketing areas with specific destinations", () => {
     expect(sjbEventAreas(true).map((area) => area.id)).toEqual(["teams", "brand", "tailgate", "main-stage", "creator-zone", "marketing", "app", "sponsors", "print", "signage", "event-materials", "creator-references", "venue", "production", "share"]);
     expect(SJB_EVENT_AREAS.find((area) => area.id === "print")?.tools.map((tool) => tool.link.hash)).toEqual(["print-materials", "team-trifold", "print-DAHbYLnqkFo", "print-DAHcsOLENOk", "print-DAHctm9EcLg", "print-DAHcl41dccs", "gift-certificate-files", "merch-mart"]);
-    expect(SJB_EVENT_AREAS.find((area) => area.id === "signage")?.tools.map((tool) => tool.link.hash).filter(Boolean)).toEqual(["event-signs", "hotel-elevators", "feather-flags", "bus-wraps"]);
+    expect(SJB_EVENT_AREAS.find((area) => area.id === "signage")?.tools.map((tool) => tool.link.hash).filter(Boolean)).toEqual(["event-signs", "hotel-elevators", "step-and-repeat", "feather-flags", "bus-wraps"]);
   });
   it("withholds coming-soon destinations while preserving public Tailgate browsing", () => {
     const internal = (to?: string) => to === "/events/san-juan-bowl/production" || to === "/events/san-juan-bowl/creator-zone" || to === "/events/san-juan-bowl/tailgate" || to === "/events/san-juan-bowl/main-stage";

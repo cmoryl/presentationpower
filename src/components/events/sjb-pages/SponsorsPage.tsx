@@ -12,7 +12,7 @@ export function SponsorsPage() {
     <p className="mt-2 text-muted-foreground">Sponsor logos for San Juan Bowl artwork. Never stretch, recolour or redraw a sponsor logo.</p>
     <section id="step-and-repeat" className="mt-8 scroll-mt-40">
       <h2 className="text-xl font-semibold">Step and repeat · {SJB_STEP_REPEAT.sizeLabel}</h2>
-      <p className="mt-1 text-sm text-muted-foreground">TransPerfect, San Juan Bowl, share.com and Casino del Mar in a scattered pattern with clear space around every logo. Each version has a live Canva file where logos can be moved or resized. Bleed and finishing to be confirmed with the printer.</p>
+      <p className="mt-1 text-sm text-muted-foreground">TransPerfect, San Juan Bowl, share.com and Casino del Mar in an even 6 × 6 checkerboard (Option B, chosen by the team): the Bowl shield alternates with sponsor logos sized to equal visual weight. Each version has a live Canva file where logos can be moved or resized. Bleed and finishing to be confirmed with the printer.</p>
       <div className="relative mt-4 max-w-xl overflow-hidden rounded-md border border-border">
         <img src={SJB_STEP_REPEAT.preview} alt="Step and repeat backdrop with TransPerfect, San Juan Bowl and Share.com logos" className="block w-full" />
         <SjbNotForRelease variant="overlay" />
@@ -22,7 +22,7 @@ export function SponsorsPage() {
         <Button asChild variant="outline" size="sm"><a href={SJB_STEP_REPEAT.canvaUrl} target="_blank" rel="noreferrer"><ExternalLink aria-hidden className="size-4" />Live Canva file</a></Button>
       </div>
       <h3 className="mt-8 text-lg font-semibold">Colour versions</h3>
-      <p className="mt-1 text-sm text-muted-foreground">Light blue, yellow and navy versions use the same scattered spacing. share.com has no box: navy letters with its pink dot on white and yellow, and its official white letters with the pink dot on light blue and navy. On light blue, TransPerfect and Casino del Mar are white too.</p>
+      <p className="mt-1 text-sm text-muted-foreground">Light blue, yellow and navy versions use the same checkerboard grid. share.com has no box: navy letters with its pink dot on white and yellow, and its official white letters with the pink dot on light blue and navy. On light blue, TransPerfect and Casino del Mar are white too.</p>
       <div className="mt-4 grid gap-6 md:grid-cols-3">
         {SJB_STEP_REPEAT_COLOURS.map(v => <article key={v.key} id={`step-and-repeat-${v.key}`} className="min-w-0">
           <h4 className="text-sm font-semibold">{v.name}</h4>

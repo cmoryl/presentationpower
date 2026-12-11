@@ -567,7 +567,7 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
   {
     id: "sponsors", title: "Sponsors", summary: "Sponsor logos and downloads.",
     tools: [
-      { label: "Step and repeat backdrops", detail: "Four staggered 8 × 8 ft grounds — white, light blue, yellow, navy — with live Canva files, print PDFs and vector sources.", link: { to: "/events/san-juan-bowl/sponsors", hash: "step-and-repeat" } },
+      { label: "Step and repeat backdrops", detail: "Option B grid 8 × 8 ft grounds — white, light blue, yellow, navy — with live Canva files, print PDFs and vector sources.", link: { to: "/events/san-juan-bowl/sponsors", hash: "step-and-repeat" } },
       { label: "Ticketera", detail: "Colour, black and white SVG plus supplied PNG.", link: { to: "/events/san-juan-bowl/sponsors", hash: "ticketera" } },
       { label: "Share.com", detail: "Navy, cream and outline SVGs, PNG and the full logo package.", link: { to: "/events/san-juan-bowl/sponsors", hash: "share-com" } },
       { label: "shop.", detail: "Named sponsor · logo files still to be supplied.", link: { to: "/events/san-juan-bowl/sponsors", hash: "shop" } },
@@ -593,6 +593,7 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
       { label: "Event signs & registration tables", detail: "Current supplied wayfinding and table-wrap files.", link: { to: "/events/san-juan-bowl/production", hash: "event-signs" } },
       { label: "Sonesta hotel elevators", detail: "Three measured panels, guided live files and two-door Illustrator-compatible ZIP.", link: { to: "/events/san-juan-bowl/production", hash: "hotel-elevators" } },
       { label: "Sonesta hotel large screen", detail: "3840 × 864 still artwork and editable SVG · Design review.", link: { to: "/events/san-juan-bowl/sonesta-screen" } },
+      { label: "Step and repeat backdrops", detail: "8 × 8 ft photo walls in white, light blue, yellow and navy · Option B grid, live Canva files, print PDFs and vector sources.", link: { to: "/events/san-juan-bowl/sponsors", hash: "step-and-repeat" } },
       { label: "Feather flags", detail: "Three updated designs with previews, original PDFs and Illustrator source; vendor specifications pending.", link: { to: "/events/san-juan-bowl/production", hash: "feather-flags" } },
       { label: "Bus window wraps", detail: "This year’s three bus-pair layouts, full-size panel package and printer release checks.", link: { to: "/events/san-juan-bowl/production", hash: "bus-wraps" } },
     ],
