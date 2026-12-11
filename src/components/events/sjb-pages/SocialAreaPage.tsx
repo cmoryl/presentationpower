@@ -1,4 +1,5 @@
 import { Button, Badge } from '@/design-system/element';
+import { useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { useSessionUser } from '@/hooks/use-session-user';
 import { useSjbShare } from '../SjbShare';
@@ -11,32 +12,38 @@ import { SjbSocialAdSizes } from './SjbSocialAdSizes';
 import { SjbLink } from '../SjbShare';
 import { SJB_EL_GRAN_COMBO_CANVA, SJB_EL_GRAN_COMBO } from '@/lib/sjb-el-gran-combo';
 import { SjbNotForRelease } from './SjbNotForRelease';
-import { ArrowUpRight } from 'lucide-react';
+import { Download } from 'lucide-react';
 import { SJB_MYKE_TOWERS_BILLBOARDS } from '@/lib/sjb-myke-towers';
 import { SJB_MYKE_TOWERS } from '@/lib/sjb-myke-towers';
 import { SocialArchive } from './SocialArchive';
 import { TalentBannerBillboards } from './TalentBannerBillboards';
-import { SJB_PERFORMER_SECTION_DATES, sjbLatestFirst } from '@/lib/sjb-latest-first';
+import { SJB_PERFORMER_SECTION_DATES, SJB_SOCIAL_UPLOAD_DATES, sjbLatestFirst } from '@/lib/sjb-latest-first';
+import { SJB_TEAM_MATCHUP_STACKED, SJB_TEAM_MATCHUP_SIDE, SJB_TEAM_MATCHUP_RELEASE } from '@/lib/sjb-team-matchup';
 import { SJB_TALENT_BANNER } from '@/lib/sjb-talent-banner';
 import { SJB_PERFORMER_FRAME_LOOKS } from '@/lib/sjb-performer-frames';
 import { SJB_SELECTED_BILLBOARDS, selectedBillboardArtwork } from '@/lib/sjb-selected-billboards';
 export function SocialAreaPage() {
   const share = useSjbShare(); const user = useSessionUser();
+  const [language, setLanguage] = useState<'en' | 'es'>('en');
+  const matchup = [...SJB_TEAM_MATCHUP_STACKED, ...SJB_TEAM_MATCHUP_SIDE].filter(item => item.kind === 'social');
   const talent = SJB_TALENT_BANNER.filter(s => s.lang === 'en' && s.kind === 'social');
-  const recent = [
-    ...SJB_TEAM_ANNOUNCE_POSTS.slice(0, 2).map(p => ({ key: p.key, image: p.url, title: p.nameEn, tag: 'Team reveal', ready: true, hash: 'ready-to-post' })),
-    ...talent.slice(0, 2).map(t => ({ key: t.id, image: t.image, title: `Talent banner · ${t.label}`, tag: 'Performers', ready: true, hash: 'performers' })),
-  ];
+  const recent = sjbLatestFirst([
+    ...[SJB_TEAM_MATCHUP_STACKED, SJB_TEAM_MATCHUP_SIDE].flatMap((set, index) => set.filter(item => item.lang === 'en' && item.w === 1080 && item.h === 1350).map(item => ({ id: item.id, updated: SJB_SOCIAL_UPLOAD_DATES.matchup, key: item.id, image: item.image, title: `Team matchup · ${index === 0 ? 'Stacked' : 'Side-by-side'}`, tag: 'Team matchup', ready: false, hash: 'latest-uploads' }))),
+    ...SJB_TEAM_ANNOUNCE_POSTS.slice(0, 2).map(p => ({ id: p.key, updated: SJB_SOCIAL_UPLOAD_DATES.announcement, key: p.key, image: p.url, title: p.nameEn, tag: 'Team reveal', ready: true, hash: 'ready-to-post' })),
+    ...talent.slice(0, 2).map(t => ({ id: t.id, updated: SJB_SOCIAL_UPLOAD_DATES.performers, key: t.id, image: t.image, title: `Talent banner · ${t.label}`, tag: 'Performers', ready: false, hash: 'performers' })),
+  ]).slice(0, 4);
   const board = SJB_SELECTED_BILLBOARDS[0];
   const previews: Record<string, string> = {
+    'latest-uploads': matchup.find(item => item.lang === 'en' && item.h === 1350)?.image ?? '',
     'ready-to-post': SJB_TEAM_ANNOUNCE_POSTS[0]?.url ?? '',
     'team-reveals': SJB_TEAM_ANNOUNCE_POSTS[1]?.url ?? SJB_TEAM_ANNOUNCE_POSTS[0]?.url ?? '',
     performers: talent[0]?.image ?? '',
     'frame-overlays': SJB_PERFORMER_FRAME_LOOKS[0]?.sizes[0]?.png ?? '',
     'new-ads': board ? selectedBillboardArtwork(board.id) : '',
   };
-  const intro = <><div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-md border border-border bg-card p-4"><div><p className="font-semibold">New: every ad set in one simple page</p><p className="text-sm text-muted-foreground">Pick a set and language, then download the right size for posts, stories, billboards or ticket sites.</p></div><Button asChild size="sm"><SjbLink page="social-sets">See social sets</SjbLink></Button></div><section aria-labelledby="social-recent"><div className="mb-3 flex items-baseline justify-between gap-3"><h2 id="social-recent" className="text-lg font-semibold">Most recent</h2><p className="text-sm text-muted-foreground">Newest artwork first</p></div><ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">{recent.map(r => <li key={r.key}><a href={`#${r.hash}`} className="group block overflow-hidden rounded-md border border-border bg-card hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring"><span className="block aspect-square overflow-hidden bg-muted"><img src={r.image} alt={r.title} loading="lazy" className="h-full w-full object-cover" /></span><span className="block space-y-1 p-3"><span className="flex flex-wrap gap-1"><Badge variant="outline">{r.tag}</Badge>{!r.ready && <Badge variant="outline">Not for release</Badge>}</span><span className="block text-sm font-medium leading-snug">{r.title}</span></span></a></li>)}</ul></section></>;
+  const intro = <><section aria-labelledby="social-recent"><div className="mb-3 flex flex-wrap items-baseline justify-between gap-3"><h2 id="social-recent" className="text-lg font-semibold">Most recent</h2><Button asChild size="sm" variant="outline"><SjbLink page="social-sets">All social sets</SjbLink></Button></div><ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">{recent.map(r => <li key={r.key}><a href={`#${r.hash}`} className="group block overflow-hidden rounded-md border border-border bg-card hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring"><span className="block aspect-[4/5] overflow-hidden bg-muted"><img src={r.image} alt={r.title} loading="lazy" className="h-full w-full object-contain" /></span><span className="block space-y-1 p-3"><span className="flex flex-wrap gap-1"><Badge variant="outline">{r.tag}</Badge>{!r.ready && <Badge variant="outline">Not for release</Badge>}</span><span className="block text-sm font-medium leading-snug">{r.title}</span><time dateTime={r.updated} className="block text-xs text-muted-foreground">Updated {r.updated}</time></span></a></li>)}</ul></section></>;
   return <SjbAreaPage title="Socials" caption="Current artwork, reusable templates and preserved campaign archives" assetArea="Socials" intro={intro} navPreviews={previews} sections={SJB_SOCIAL_AREA_SECTIONS.map(section => ({ ...section, content:
+    section.id === 'latest-uploads' ? <><div className="mb-4 flex flex-wrap items-center justify-between gap-3"><p className="text-sm text-muted-foreground">Updated {SJB_SOCIAL_UPLOAD_DATES.matchup} · 16 PNGs · Two looks, four sizes, English and Spanish</p><div role="group" aria-label="Latest uploads language" className="flex gap-2">{(['en', 'es'] as const).map(lang => <Button key={lang} size="sm" variant={language === lang ? 'default' : 'outline'} aria-pressed={language === lang} onClick={() => setLanguage(lang)}>{lang === 'en' ? 'English' : 'Español'}</Button>)}</div></div><p role="status" className="mb-4 border-l-4 border-primary bg-muted p-3 text-sm font-medium">{SJB_TEAM_MATCHUP_RELEASE.label} · Artwork corrections and approvals remain required before release.</p>{[SJB_TEAM_MATCHUP_STACKED, SJB_TEAM_MATCHUP_SIDE].map((set, index) => <section key={index} className="mb-6" aria-label={index === 0 ? 'Stacked team matchup' : 'Side-by-side team matchup'}><h3 className="mb-3 text-lg font-semibold">{index === 0 ? 'Stacked' : 'Side-by-side'}</h3><ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">{set.filter(item => item.kind === 'social' && item.lang === language).map(item => <li key={item.id} className="flex min-w-0 flex-col rounded-md border border-border bg-card"><a href={item.image} target="_blank" rel="noopener noreferrer" aria-label={`Open ${index === 0 ? 'stacked' : 'side-by-side'} ${item.label}`} className="flex aspect-[4/5] items-center justify-center bg-muted p-2"><img src={item.image} alt={item.label} loading="lazy" className="max-h-full max-w-full object-contain" /></a><div className="flex flex-1 flex-col gap-2 p-3"><p className="text-sm font-medium">{item.label}</p><Button asChild size="sm" variant="outline" className="mt-auto"><a href={item.image} download={item.download}><Download />PNG</a></Button><Button asChild size="sm" variant="link"><a href={item.edit} target="_blank" rel="noopener noreferrer">Live Canva file</a></Button></div></li>)}</ul></section>)}</> :
     section.id === 'ready-to-post' ? <><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{SJB_TEAM_ANNOUNCE_POSTS.map(post => <article key={post.key} className="min-w-0 border border-border"><img src={post.url} alt={post.nameEn} className="aspect-square w-full object-contain" /><div className="space-y-3 p-3"><h3 className="text-sm font-semibold">{post.nameEn}</h3><Badge variant="outline">1080 × 1080</Badge><Button asChild variant="outline" size="sm"><a href={post.url} download={post.file}>PNG</a></Button>{user && !share && <Button asChild variant="link" size="sm"><a href={SJB_TEAM_ANNOUNCE_LIVE.canvaUrl}>Live Canva file</a></Button>}</div></article>)}</div><p className="mt-4 text-sm text-muted-foreground">Myke Towers artist approval is {SJB_MYKE_TOWERS.approvalRecorded ? 'recorded' : 'not recorded'}; all {SJB_MYKE_TOWERS_BILLBOARDS.length} halftime adaptations and assets are {SJB_MYKE_TOWERS.release.label} and remain outside Ready to post. Ticket reminders without recorded approval stay outside Ready to post.</p></> :
     section.id === 'team-reveals' ? <TeamRevealSocials /> :
     section.id === 'performers' ? <>{sjbLatestFirst(Object.entries(SJB_PERFORMER_SECTION_DATES).map(([id, updated]) => ({ id, updated }))).map(({ id }) => <TalentBannerBillboards key={id} language="all" set={id.startsWith("entertainment") ? "entertainment" : "talent"} {...(id.endsWith("ticketera") ? { kind: "ticketera" as const } : {})} />)}</> :

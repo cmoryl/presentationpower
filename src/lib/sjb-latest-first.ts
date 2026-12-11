@@ -21,3 +21,10 @@ export const SJB_PERFORMER_SECTION_DATES = {
   "talent-ticketera": "2026-12-10",
   "entertainment-ticketera": "2026-12-10",
 } as const;
+
+/** Upload dates, not release approvals. Older reference sections retain their order. */
+export const SJB_SOCIAL_UPLOAD_DATES = {
+  matchup: "2026-12-11",
+  performers: "2026-12-10",
+  announcement: "2026-12-09",
+} as const;
