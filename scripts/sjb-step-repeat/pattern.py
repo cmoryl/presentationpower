@@ -33,11 +33,35 @@ def brick():
             yield logo, column * 1480 + 850 + shift, row * 1200 + 600
 
 
+SIZES = {'bowl': (850, 850), 'tp': (1200, 124), 'share': (1150, 240), 'cdm': (1050, 441)}
+MIN_GAP = 250  # 2.5 in clear space between logo boxes (share.com includes its backing)
+EDGE = 100
+
+
+def _clear(a, b):
+    (la, xa, ya), (lb, xb, yb) = a, b
+    wa, ha = SIZES[la]; wb, hb = SIZES[lb]
+    return (abs(xa - xb) - (wa + wb) / 2 >= MIN_GAP) or (abs(ya - yb) - (ha + hb) / 2 >= MIN_GAP)
+
+
 def scatter(seed=7):
-    """Gentle organic jitter on every logo (±220 x, ±160 y)."""
+    """Organic jitter (±220 x, ±160 y), re-drawn until every logo keeps MIN_GAP clear space."""
     rnd = _seeded(seed)
+    placed = []
     for logo, cx, cy in placements():
-        yield logo, cx + round((rnd() - .5) * 440), cy + round((rnd() - .5) * 320)
+        w, h = SIZES[logo]
+        for attempt in range(400):
+            k = 1 - attempt / 400
+            x = cx + round((rnd() - .5) * 440 * k)
+            y = cy + round((rnd() - .5) * 320 * k)
+            cand = (logo, x, y)
+            inside = EDGE <= x - w / 2 and x + w / 2 <= 9600 - EDGE and EDGE <= y - h / 2 and y + h / 2 <= 9600 - EDGE
+            if inside and all(_clear(cand, p) for p in placed):
+                break
+        else:
+            raise ValueError(f'no clear spot for {logo} at {cx},{cy}')
+        placed.append(cand)
+    yield from placed
 
 
 def column_drop():

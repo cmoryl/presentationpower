@@ -28,3 +28,13 @@ Inspected (navy): one square 4995×4995 page, solid editable background colour, 
 movable/resizable placed images. share.com arrives as an unaltered placed image, not recoloured vectors, so its
 official colours are preserved but not editable inside Canva. Logo positions, sizes and background are editable;
 logo artwork is not. Gallery downloads, sharing permissions and approval status unchanged ("Not for release").
+
+## v5 Scatter — 2026-12-11 18:24 UTC
+
+User chose Scatter. `pattern.scatter()` re-draws jitter until every logo box keeps 2.5 in clear space
+(share.com measured with its navy backing); test added. Print files rebuilt as `v5` (96×96 in PDFs verified),
+site downloads now point to v5; v4 files kept. Editable Canva imports (same structure as v4: movable logos,
+editable background; share.com/Bowl/Casino del Mar logos are placed images, unchanged):
+Navy https://www.canva.com/d/yAoBiC4HW9ELqoy · Sky https://www.canva.com/d/GOYOa0plUsnLa_C ·
+White https://www.canva.com/d/b8N4sF-cO1MdLdk · Yellow https://www.canva.com/d/WwInVHuR29qOHFi
+Still "In progress / Not for release".

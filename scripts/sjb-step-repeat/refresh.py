@@ -52,8 +52,8 @@ for key, old in [('white', 'sjb-step-repeat-8x8ft-v3'), ('sky', 'sjb-step-repeat
                 'width': '1150', 'height': '240', 'fill': '#0D0E21', 'data-role': 'share-contrast-ground'})
         ET.SubElement(parent, f'{{{NS}}}use', {'href': '#' + logo, f'{{{XLINK}}}href': '#' + logo,
             'x': str(cx - w / 2), 'y': str(cy - h / 2), 'width': str(w), 'height': str(h)})
-    ET.SubElement(root, f'{{{NS}}}metadata').text = 'December 11, 2026: staggered pattern; official unchanged share.com logo from ' + SOURCE + '; In progress / Not for release.'
-    stem = f'sjb-step-repeat-8x8ft-{key}-v4'
+    ET.SubElement(root, f'{{{NS}}}metadata').text = 'December 11, 2026: ' + os.environ.get('SJB_PATTERN', 'current') + ' pattern, 2.5 in minimum logo clear space; official unchanged share.com logo from ' + SOURCE + '; In progress / Not for release.'
+    stem = f'sjb-step-repeat-8x8ft-{key}-' + os.environ.get('SJB_VERSION', 'v4')
     svg = OUT / (stem + '.svg')
     ET.ElementTree(root).write(svg, encoding='utf-8', xml_declaration=True)
     subprocess.run(['rsvg-convert', '-f', 'pdf', str(svg), '-o', str(OUT / (stem + '.pdf'))], check=True)

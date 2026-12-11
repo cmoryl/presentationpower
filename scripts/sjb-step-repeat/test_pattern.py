@@ -26,3 +26,11 @@ class PatternTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+def test_scatter_keeps_clear_space_and_counts():
+    from collections import Counter
+    from itertools import combinations
+    from pattern import scatter, _clear
+    p = list(scatter())
+    assert len(p) == 48 and set(Counter(l for l, _, _ in p).values()) == {12}
+    assert all(_clear(a, b) for a, b in combinations(p, 2))
