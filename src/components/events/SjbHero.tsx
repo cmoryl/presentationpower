@@ -187,9 +187,9 @@ export function SjbHero() {
             width, so 10px around a 64px mark, 12px around 80px, 20px around
             128px. It leads the stack on phone and sits top-right on desktop. */}
         {logo && (
-          <div className={`order-first flex justify-end p-2.5 transition-opacity duration-700 sm:p-3 md:order-last md:p-5 ${PLATES[i]?.feature ? "md:opacity-0" : ""}`}>
+          <div className={`order-first flex justify-end p-2.5 transition-opacity duration-700 sm:p-3 md:absolute md:right-6 md:top-6 md:z-10 md:p-5 lg:right-10 ${PLATES[i]?.feature ? "md:opacity-0" : ""}`}>
             <img src={logo.svg} alt="TransPerfect San Juan Bowl logo — white-outline mark for dark backgrounds"
-              className="h-16 w-16 object-contain sm:h-20 sm:w-20 md:h-32 md:w-32" />
+              className="h-16 w-16 object-contain sm:h-20 sm:w-20 md:h-28 md:w-28" />
           </div>
         )}
       </div>
