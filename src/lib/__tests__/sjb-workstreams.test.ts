@@ -38,6 +38,7 @@ describe("Bowl design-session governance", () => {
   });
   it("keeps the registered workstreams and their tier/status assignments", () => {
     expect(SJB_WORKSTREAMS.map((w) => [w.id, w.tier, w.status])).toEqual([
+      ["application-template-refresh", 2, "in review"],
       ["event-home-area-browsing", 1, "in review"],
       ["home-hero-area-plates", 3, "in review"],
       ["home-hero-grounds", 3, "in progress"],
@@ -80,6 +81,7 @@ describe("Bowl design-session governance", () => {
   });
   it("retains supplied date precision instead of inventing days", () => {
     expect(SJB_WORKSTREAMS.map((w) => w.updated)).toEqual([
+      "2026-12-11",
       "2026-12-11", "2026-12-11", "2026-12-10", "2026-12-11", "2026-12-10",
       "2026-12-09", "2026-12-09", "2026-12-09", "2026-12-10", "2026-12-10",
       "2026-12-10", "2026-12-09", "2026-12-07", "2026-12-08", "2026-12-10",

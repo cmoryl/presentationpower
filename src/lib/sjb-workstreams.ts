@@ -39,6 +39,7 @@ import { SJB_TAILGATE_DIAGRAM, SJB_TAILGATE_DIAGRAM_PROVENANCE } from "./sjb-tai
 import { SJB_TAILGATE_B_CORRECTION } from "./sjb-tailgate-b-correction";
 import { SJB_TAILGATE_B_TEMPLATE } from "./sjb-tailgate-b-template";
 import { SJB_TAILGATE_SUPERSEDED_NOTE } from "./sjb-tailgate-live-layouts";
+import { SJB_APPLICATION_REFRESH } from './sjb-application-refresh';
 
 export interface SjbWorkstream {
   id: string;
@@ -63,6 +64,15 @@ export interface SjbWorkstream {
 const masterColours = ["navy", "gold", "sky"].map((id) => SJB_COLORS.find((colour) => colour.id === id)?.hex).join(" / ");
 
 export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
+  {
+    id: 'application-template-refresh', name: 'AV and document templates · Styled source refresh', tier: 2, status: 'in review', updated: '2026-12-11',
+    liveFile: { label: 'Styled editable source files; matching Canva masters pending', url: '/events/san-juan-bowl/brand-kit#applications' },
+    previews: SJB_APPLICATION_REFRESH.filter(t => t.id === 'presentation-light' || t.id === 'av-sequence-portrait-dark' || t.id === 'fact-sheet-letter').map(t => ({ label: `${t.id} · Review`, url: t.previewUrl })),
+    links: SJB_APPLICATION_REFRESH.flatMap(t => [{ label: `${t.id} · Styled PowerPoint source`, url: t.styledSourceUrl }, { label: `${t.id} · PDF proof`, url: t.proofUrl }]),
+    specs: ['26 templates, 54 pages, existing sizes and page counts retained. Supplied light/dark shield unchanged; original Word, PowerPoint and SVG sources retained separately.'],
+    direction: ['December 11: flat navy/white grounds, sky/gold ribbons, condensed italic screen headings and Geist document typography. All source pages rendered and inspected; document clipping corrected and rechecked. The shared application registry feeds gallery, master-assets and designer sources.'],
+    open: ['TransPerfect layout review and release approval.', 'Matching live Canva files remain blocked: PowerPoint import was rejected as ZIP; Canva generation from PDFs altered shields, copy and page structure. Generated alternatives are not current masters and are withheld from public downloads.', 'Confirm AV timing, codec, safe areas and alpha output; these sources are static. Confirm supplier print requirements for document output.'],
+  },
   {
     id: 'event-home-area-browsing', name: 'Event home · Visual area browsing', tier: 1, status: 'in review', updated: '2026-12-11',
     hidden: true,
@@ -355,7 +365,7 @@ export const SJB_PRODUCTION_GROUPS = [
   { id: "production-apparel", title: "Apparel & jerseys", workstreams: ["matchup-tee", "flag-football-jerseys"] },
   { id: "production-released", title: "Released · Ready for production", workstreams: ["hotel-elevators"] },
   { id: "production-signage", title: "Signs, stage & transport", workstreams: ["tailgate-dimensions", "main-stage", "pennant-banners", "feather-flags", "bus-wraps"] },
-  { id: "print-materials", title: "Print materials & team tri-fold", workstreams: ["team-trifold", "gift-certificate"] },
+  { id: "print-materials", title: "Print materials & team tri-fold", workstreams: ["team-trifold", "gift-certificate", "application-template-refresh"] },
   { id: "production-campaigns", title: "Campaigns & screens", workstreams: ["tagline", "screen-loops", "app-backgrounds", "sonesta-screen", "home-hero-grounds", "teams"] },
   { id: "production-identity", title: "Core identity", workstreams: ["logo-one-sheet", "bowl-icon"] },
 ] as const;

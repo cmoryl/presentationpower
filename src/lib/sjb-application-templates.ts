@@ -1,3 +1,4 @@
+import { SJB_APPLICATION_REFRESH } from './sjb-application-refresh';
 import source0 from "@/assets/sjb-applications/presentation-light.pptx.asset.json";
 import preview0 from "@/assets/sjb-applications/presentation-light-1.png.asset.json";
 import source1 from "@/assets/sjb-applications/presentation-dark.pptx.asset.json";
@@ -67,8 +68,8 @@ import preview32 from "@/assets/sjb-applications/opening-portrait-dark.png.asset
 import source33 from "@/assets/sjb-applications/closing-portrait-dark.zip.asset.json";
 import preview33 from "@/assets/sjb-applications/closing-portrait-dark.png.asset.json";
 
-export interface SjbApplicationTemplate { id:string; family:string; surface:"documents"|"signage"|"motion"; title:string; size:string; width:number; height:number; pages:number; format:string; mode:string; sourceUrl:string; previewUrl:string }
-export const SJB_APPLICATION_TEMPLATES: SjbApplicationTemplate[] = [
+export interface SjbApplicationTemplate { id:string; family:string; surface:"documents"|"signage"|"motion"; title:string; size:string; width:number; height:number; pages:number; format:string; mode:string; sourceUrl:string; previewUrl:string; styledSourceUrl?:string; proofUrl?:string; status?:string; canvaStatus?:string }
+const originalTemplates: SjbApplicationTemplate[] = [
 {"id": "presentation-light", "family": "presentation", "surface": "documents", "title": "Presentation kit \u00b7 light", "size": "16:9 \u00b7 13\u2153 \u00d7 7\u00bd in", "width": 1920, "height": 1080, "pages": 8, "format": "PowerPoint", "mode": "light", "sourceUrl": source0.url, "previewUrl": preview0.url},
 {"id": "presentation-dark", "family": "presentation", "surface": "documents", "title": "Presentation kit \u00b7 dark", "size": "16:9 \u00b7 13\u2153 \u00d7 7\u00bd in", "width": 1920, "height": 1080, "pages": 8, "format": "PowerPoint", "mode": "dark", "sourceUrl": source1.url, "previewUrl": preview1.url},
 {"id": "av-sequence-hd-light", "family": "av-sequence", "surface": "motion", "title": "AV screen & sequence kit", "size": "16:9 \u00b7 1920 \u00d7 1080", "width": 1920, "height": 1080, "pages": 4, "format": "PowerPoint", "mode": "light", "sourceUrl": source2.url, "previewUrl": preview2.url},
@@ -104,3 +105,8 @@ export const SJB_APPLICATION_TEMPLATES: SjbApplicationTemplate[] = [
 {"id": "opening-portrait-dark", "family": "opening", "surface": "motion", "title": "Portrait opening", "size": "Portrait \u00b7 1080 \u00d7 1920", "width": 1080, "height": 1920, "pages": 1, "format": "Layered SVG", "mode": "dark", "sourceUrl": source32.url, "previewUrl": preview32.url},
 {"id": "closing-portrait-dark", "family": "closing", "surface": "motion", "title": "Portrait closing", "size": "Portrait \u00b7 1080 \u00d7 1920", "width": 1080, "height": 1920, "pages": 1, "format": "Layered SVG", "mode": "dark", "sourceUrl": source33.url, "previewUrl": preview33.url}
 ];
+
+export const SJB_APPLICATION_TEMPLATES: SjbApplicationTemplate[] = originalTemplates.map(template => {
+  const refreshed = SJB_APPLICATION_REFRESH.find(t => t.id === template.id);
+  return refreshed ? { ...template, previewUrl: refreshed.previewUrl, styledSourceUrl: refreshed.styledSourceUrl, proofUrl: refreshed.proofUrl, status: refreshed.status, canvaStatus: refreshed.canvaStatus } : template;
+});

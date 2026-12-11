@@ -726,3 +726,8 @@
 - [x] Identify the supplied VS helmets and El Gran Combo artwork families; package every existing size and language into organised, publicly accessible vendor folders/ZIPs without changing artwork, approvals or restricted sources. Verify archive contents, public downloads and desktop/phone browsing.
 - [x] Built one Team VS folder (1 current 1080 × 1080 PNG) and one El Gran Combo folder (8 saved PNGs across five sizes), plus a combined nine-PNG ZIP. Language/use subfolders, readmes, manifests, dimensions, checksums and static-screen/artist-approval notes included; no missing sizes or restricted originals added.
 - [x] Seventeen focused tests and typecheck pass. Signed-out desktop/phone checks show no overflow or page errors; all three real ZIP downloads completed with valid CRCs and expected entry counts. Full suite has unrelated pre-existing failures recorded separately; no claim of a clean full suite.
+
+## Bowl AV and document template styling · December 11
+- [ ] Restyle all 18 AV/motion and 8 presentation/document variants shown by the two screenshot categories, preserving sizes, page counts, editable originals and release restrictions.
+- [ ] Create size-specific live Canva masters, connect each template to its master/page range, and update gallery previews and downloadable styled sources.
+- [ ] Record production direction, inspect every page, test the registry and signed-out desktop/phone gallery.

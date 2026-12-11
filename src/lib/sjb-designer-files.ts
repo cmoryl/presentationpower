@@ -30,6 +30,7 @@ import { SJB_TAILGATE_STAGE_PACKAGE, SJB_TAILGATE_STAGE_PIECES, SJB_TAILGATE_STA
 import { SJB_TAILGATE_DIMENSIONS } from './sjb-tailgate-dimensions';
 import { SJB_TAILGATE_B_CORRECTION, SJB_TAILGATE_B_CORRECTION_PIECES } from './sjb-tailgate-b-correction';
 import { SJB_TAILGATE_B_TEMPLATE, SJB_TAILGATE_B_TEMPLATE_PIECES } from './sjb-tailgate-b-template';
+import { SJB_APPLICATION_TEMPLATES } from './sjb-application-templates';
 
 export interface SjbDesignerFileLink { label: string; url: string; kind: 'canva' | 'source' | 'print' }
 export interface SjbDesignerFile {
@@ -52,6 +53,16 @@ const teamDesignerFile = (team: 'home' | 'away'): SjbDesignerFile => {
   };
 };
 const SJB_DESIGNER_FILE_SOURCES: readonly SjbDesignerFile[] = [
+  ...SJB_APPLICATION_TEMPLATES.filter(t => t.styledSourceUrl && t.proofUrl).map(t => ({
+    id: `application-${t.id}`, title: `${t.title} · ${t.size} · ${t.mode}`, area: 'Print & event materials' as const,
+    state: 'Review · Not for release', updated: '2026-12-11', image: t.previewUrl,
+    note: 'Styled editable PowerPoint pages and PDF proof. Original source retained; matching Canva master pending. Static artwork, not animation, alpha output or print certification.',
+    files: [
+      ...(t.styledSourceUrl ? [{ label: 'Styled editable PowerPoint', url: t.styledSourceUrl, kind: 'source' as const }] : []),
+      ...(t.proofUrl ? [{ label: 'Styled PDF proof', url: t.proofUrl, kind: 'print' as const }] : []),
+      { label: `Original ${t.format} source`, url: t.sourceUrl, kind: 'source' as const },
+    ],
+  })),
   { id: SS.id, title: SS.title, area: 'Social & digital', state: SS.status, updated: SS.updated, image: SS.image, note: SS.note, files: [{ label: 'Live Canva file · VS screen', url: SS.canvaUrl, kind: 'source' }, { label: 'Exact-size VS screen artwork · PNG', url: SS.image, kind: 'print' }, { label: 'Earlier welcome design · editable SVG', url: SS.previous.svg, kind: 'source' }] },
   ...SJB_APP_BACKGROUNDS.map(output => ({ id: `app-${output.id}`, title: `App · ${output.title}`, area: 'Social & digital' as const, state: 'Saved Canva artwork · updated December 10', updated: SJB_APP_UPDATED, image: output.image, note: `${output.width} × ${output.height} px. Current page-1 export from the live background; metadata-clean PNG.`, files: [{ label: `${output.title} · PNG`, url: output.image, kind: 'print' as const }, { label: 'Original live Canva file', url: output.canvaUrl, kind: 'canva' as const }] })),
   { id: 'tailgate-designed-b', title: SJB_TAILGATE_DESIGNED.title, area: 'Signage', state: SJB_TAILGATE_DESIGNED.status, image: SJB_TAILGATE_DESIGNED.image, updated: '2026-12-09', note: 'Separate designed B alternative. Native B pieces plus the continuous front; team additions are example-only. Package includes the supplied Illustrator baseline, not a newly saved AI master. Rear/header pieces unsized. Not for release.', files: [{ label: 'Matching source package', url: SJB_TAILGATE_DESIGNED.zip, kind: 'source' }, { label: 'Matching eight-page PDF', url: SJB_TAILGATE_DESIGNED.combined, kind: 'source' }, { label: 'Full example PNG', url: SJB_TAILGATE_DESIGNED.detail, kind: 'source' }] },

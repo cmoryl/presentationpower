@@ -1,0 +1,262 @@
+[
+  {
+    "id": "presentation-light",
+    "master": "presentation-light",
+    "firstPage": 1,
+    "lastPage": 8,
+    "pages": 8,
+    "width": 1920,
+    "height": 1080,
+    "source": "sjb-application-presentation-light-v2.pptx"
+  },
+  {
+    "id": "presentation-dark",
+    "master": "presentation-dark",
+    "firstPage": 1,
+    "lastPage": 8,
+    "pages": 8,
+    "width": 1920,
+    "height": 1080,
+    "source": "sjb-application-presentation-dark-v2.pptx"
+  },
+  {
+    "id": "av-sequence-hd-light",
+    "master": "av-hd-light",
+    "firstPage": 1,
+    "lastPage": 4,
+    "pages": 4,
+    "width": 1920,
+    "height": 1080,
+    "source": "sjb-application-av-sequence-hd-light-v2.pptx"
+  },
+  {
+    "id": "holding-hd-light",
+    "master": "av-hd-light",
+    "firstPage": 5,
+    "lastPage": 5,
+    "pages": 1,
+    "width": 1920,
+    "height": 1080,
+    "source": "sjb-application-holding-hd-light-v2.pptx"
+  },
+  {
+    "id": "speaker-hd-light",
+    "master": "av-hd-light",
+    "firstPage": 6,
+    "lastPage": 6,
+    "pages": 1,
+    "width": 1920,
+    "height": 1080,
+    "source": "sjb-application-speaker-hd-light-v2.pptx"
+  },
+  {
+    "id": "opening-hd-light",
+    "master": "av-hd-light",
+    "firstPage": 7,
+    "lastPage": 7,
+    "pages": 1,
+    "width": 1920,
+    "height": 1080,
+    "source": "sjb-application-opening-hd-light-v2.pptx"
+  },
+  {
+    "id": "closing-hd-light",
+    "master": "av-hd-light",
+    "firstPage": 8,
+    "lastPage": 8,
+    "pages": 1,
+    "width": 1920,
+    "height": 1080,
+    "source": "sjb-application-closing-hd-light-v2.pptx"
+  },
+  {
+    "id": "av-sequence-portrait-light",
+    "master": "av-portrait-light",
+    "firstPage": 1,
+    "lastPage": 4,
+    "pages": 4,
+    "width": 1080,
+    "height": 1920,
+    "source": "sjb-application-av-sequence-portrait-light-v2.pptx"
+  },
+  {
+    "id": "opening-portrait-light",
+    "master": "av-portrait-light",
+    "firstPage": 5,
+    "lastPage": 5,
+    "pages": 1,
+    "width": 1080,
+    "height": 1920,
+    "source": "sjb-application-opening-portrait-light-v2.pptx"
+  },
+  {
+    "id": "closing-portrait-light",
+    "master": "av-portrait-light",
+    "firstPage": 6,
+    "lastPage": 6,
+    "pages": 1,
+    "width": 1080,
+    "height": 1920,
+    "source": "sjb-application-closing-portrait-light-v2.pptx"
+  },
+  {
+    "id": "av-sequence-hd-dark",
+    "master": "av-hd-dark",
+    "firstPage": 1,
+    "lastPage": 4,
+    "pages": 4,
+    "width": 1920,
+    "height": 1080,
+    "source": "sjb-application-av-sequence-hd-dark-v2.pptx"
+  },
+  {
+    "id": "holding-hd-dark",
+    "master": "av-hd-dark",
+    "firstPage": 5,
+    "lastPage": 5,
+    "pages": 1,
+    "width": 1920,
+    "height": 1080,
+    "source": "sjb-application-holding-hd-dark-v2.pptx"
+  },
+  {
+    "id": "speaker-hd-dark",
+    "master": "av-hd-dark",
+    "firstPage": 6,
+    "lastPage": 6,
+    "pages": 1,
+    "width": 1920,
+    "height": 1080,
+    "source": "sjb-application-speaker-hd-dark-v2.pptx"
+  },
+  {
+    "id": "opening-hd-dark",
+    "master": "av-hd-dark",
+    "firstPage": 7,
+    "lastPage": 7,
+    "pages": 1,
+    "width": 1920,
+    "height": 1080,
+    "source": "sjb-application-opening-hd-dark-v2.pptx"
+  },
+  {
+    "id": "closing-hd-dark",
+    "master": "av-hd-dark",
+    "firstPage": 8,
+    "lastPage": 8,
+    "pages": 1,
+    "width": 1920,
+    "height": 1080,
+    "source": "sjb-application-closing-hd-dark-v2.pptx"
+  },
+  {
+    "id": "av-sequence-portrait-dark",
+    "master": "av-portrait-dark",
+    "firstPage": 1,
+    "lastPage": 4,
+    "pages": 4,
+    "width": 1080,
+    "height": 1920,
+    "source": "sjb-application-av-sequence-portrait-dark-v2.pptx"
+  },
+  {
+    "id": "opening-portrait-dark",
+    "master": "av-portrait-dark",
+    "firstPage": 5,
+    "lastPage": 5,
+    "pages": 1,
+    "width": 1080,
+    "height": 1920,
+    "source": "sjb-application-opening-portrait-dark-v2.pptx"
+  },
+  {
+    "id": "closing-portrait-dark",
+    "master": "av-portrait-dark",
+    "firstPage": 6,
+    "lastPage": 6,
+    "pages": 1,
+    "width": 1080,
+    "height": 1920,
+    "source": "sjb-application-closing-portrait-dark-v2.pptx"
+  },
+  {
+    "id": "letterhead-letter",
+    "master": "documents-letter",
+    "firstPage": 1,
+    "lastPage": 1,
+    "pages": 1,
+    "width": 816,
+    "height": 1056,
+    "source": "sjb-application-letterhead-letter-v2.pptx"
+  },
+  {
+    "id": "fact-sheet-letter",
+    "master": "documents-letter",
+    "firstPage": 2,
+    "lastPage": 2,
+    "pages": 1,
+    "width": 816,
+    "height": 1056,
+    "source": "sjb-application-fact-sheet-letter-v2.pptx"
+  },
+  {
+    "id": "report-letter",
+    "master": "documents-letter",
+    "firstPage": 3,
+    "lastPage": 4,
+    "pages": 2,
+    "width": 816,
+    "height": 1056,
+    "source": "sjb-application-report-letter-v2.pptx"
+  },
+  {
+    "id": "letterhead-a4",
+    "master": "documents-a4",
+    "firstPage": 1,
+    "lastPage": 1,
+    "pages": 1,
+    "width": 794,
+    "height": 1123,
+    "source": "sjb-application-letterhead-a4-v2.pptx"
+  },
+  {
+    "id": "fact-sheet-a4",
+    "master": "documents-a4",
+    "firstPage": 2,
+    "lastPage": 2,
+    "pages": 1,
+    "width": 794,
+    "height": 1123,
+    "source": "sjb-application-fact-sheet-a4-v2.pptx"
+  },
+  {
+    "id": "report-a4",
+    "master": "documents-a4",
+    "firstPage": 3,
+    "lastPage": 4,
+    "pages": 2,
+    "width": 794,
+    "height": 1123,
+    "source": "sjb-application-report-a4-v2.pptx"
+  },
+  {
+    "id": "holding-4k-light",
+    "master": "av-uhd-light",
+    "firstPage": 1,
+    "lastPage": 1,
+    "pages": 1,
+    "width": 3840,
+    "height": 2160,
+    "source": "sjb-application-holding-4k-light-v2.pptx"
+  },
+  {
+    "id": "holding-4k-dark",
+    "master": "av-uhd-dark",
+    "firstPage": 1,
+    "lastPage": 1,
+    "pages": 1,
+    "width": 3840,
+    "height": 2160,
+    "source": "sjb-application-holding-4k-dark-v2.pptx"
+  }
+]
