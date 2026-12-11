@@ -425,3 +425,6 @@ Source: `next-london-2026-design-audit-in-depth_v4.pdf`. Grades and blocking fig
 
 ## 2026-12-09 — AI stage references are not printable masters
 Look B decorative renders introduced shield fragments, sun rays and a different front-panel layout even with explicit no-logo prompts. Rejected these candidates rather than substituting generated identity artwork. Retain original vector logos/type, inspect every surface, and disclose native-detail limits; 4K and DPI metadata do not establish large-format print readiness.
+
+## 2026-12-11 — Bowl picture checks must report incomplete results
+A Canva check with some failed designs could still say every picture matched, and the latest-picture route used a year-long immutable cache even though its URL serves newer revisions. Record the Canva source revision separately from publication time, make every freshness path use that same revision, revalidate latest-picture requests, and state exactly how many checks failed. Generated asset projections must have parity tests so reducing page/build weight cannot change catalogue access or contents.

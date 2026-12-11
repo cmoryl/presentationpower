@@ -2,6 +2,7 @@ import { canonicalBowlPointers, canonicalBowlUrl } from './sjb-asset-canonical';
 import bundled from './sjb-bundled-asset-inventory.json';
 import lifecycle from './sjb-asset-lifecycle.json';
 import orphanRecords from './sjb-asset-orphans.json';
+import pointerInventory from './sjb-pointer-inventory.json';
 import { SJB_SOCIAL_ARCHIVE } from './sjb-social-archive';
 import { SJB_APPROVED_SHIRT } from './sjb-approved-shirt';
 import { SJB_BURST } from './sjb-burst';
@@ -36,27 +37,15 @@ import { SJB_BUS_WINDOW_SETS, SJB_BUS_WINDOW_PACKAGE } from './sjb-bus-windows';
 import { SJB_EL_GRAN_COMBO_CANVA } from './sjb-el-gran-combo';
 import { SJB_MOBILE_TICKET_BANNER, SJB_MOBILE_TICKET_BANNER_ZIP, SJB_MOBILE_TICKET_BANNER_RELEASE } from './sjb-ticketera-sizes';
 import { SJB_FRESNO_ACTION_PHOTOS, SJB_FRESNO_ACTION_PERMISSION } from './sjb-fresno-action';
+import { SJB_ASSET_STATUSES } from './sjb-asset-shared';
+import type { SjbAssetArea, SjbAssetKind, SjbAssetLanguage, SjbAssetStatus, SjbIndexedAsset } from './sjb-asset-shared';
+export { SJB_ASSET_AREAS, SJB_ASSET_STATUSES, SJB_ASSET_KINDS, filterBowlAssets } from './sjb-asset-shared';
+export type { SjbAssetArea, SjbAssetStatus, SjbAssetKind, SjbAssetLanguage, SjbIndexedAsset, SjbAssetFilters } from './sjb-asset-shared';
 
-export const SJB_ASSET_AREAS = ['Brand', 'Tailgate', 'Main stage', 'Creator Zone', 'Socials', 'Print', 'Signage', 'Event materials', 'Stadium', 'Billboards', 'Email', 'Credentials', 'Apparel', 'Ticketing'] as const;
-export type SjbAssetArea = typeof SJB_ASSET_AREAS[number];
-export const SJB_ASSET_STATUSES = ['Current', 'Test', 'In progress', 'Superseded', 'Retired', 'Reference', 'Parked', 'Unlabeled'] as const;
-export type SjbAssetStatus = typeof SJB_ASSET_STATUSES[number];
-export const SJB_ASSET_KINDS = ['artwork', 'vector graphic', 'live source', 'preview', 'reference', 'dimension drawing', 'video', 'digital ticket banner'] as const;
-export type SjbAssetKind = typeof SJB_ASSET_KINDS[number];
-export type SjbAssetLanguage = 'EN' | 'ES' | 'Bilingual' | 'none';
-export interface SjbIndexedAsset {
-  id: string; title: string; area: SjbAssetArea; areas: SjbAssetArea[]; kind: SjbAssetKind; status: SjbAssetStatus;
-  language: SjbAssetLanguage; sizeLabel: string; formats: string[]; sourceLiveFile: string | null; updated: string | null;
-  url: string; preview: string; file: string; paths: string[]; bytes: number | null; public: boolean; adminOnly: boolean;
-  registered: boolean; unfiled?: boolean; original?: SjbSelectableAsset;
-}
 interface Pointer { url: string; original_filename: string; size: number; created_at: string }
-// Empty legacy pointers are audit findings, not importable JSON. No file is deleted.
-const pointers = canonicalBowlPointers(import.meta.glob<Pointer>([
-  '../assets/sjb*/**/*.asset.json', '../assets/sjb*.asset.json', '../assets/san-juan-bowl/**/*.asset.json',
-  '!../assets/sjb-canva/action-accent-portrait.png.asset.json', '!../assets/sjb-canva/action-accent-story.png.asset.json', '!../assets/sjb-canva/action-accent-tall.png.asset.json',
-  '!../assets/sjb-canva/stadium-email-header.png.asset.json', '!../assets/sjb-canva/stadium-email-hero.png.asset.json', '!../assets/sjb-canva/stadium-email-signature.png.asset.json',
-], { eager: true, import: 'default' }));
+// Generated from the same pointer files and checked by sjb-pointer-inventory.test.ts.
+// One inventory avoids making the production compiler transform thousands of JSON modules.
+const pointers = canonicalBowlPointers(pointerInventory as unknown as Record<string, Pointer>);
 export function inferBowlArea(text: string): SjbAssetArea {
   const t = text.toLowerCase();
   if (/mobile-ticket-banner/.test(t)) return 'Ticketing';
@@ -189,10 +178,6 @@ const unfiledUrls = new Set(Object.keys(orphanRecords));
 export const SJB_ASSET_INDEX: readonly SjbIndexedAsset[] = [...rows.values()].map(asset => ({ ...asset, unfiled: unfiledUrls.has(asset.url) }));
 export function unfiledBowlAssets(signedIn: boolean, share: boolean, admin: boolean) {
   return signedIn && !share && admin ? SJB_ASSET_INDEX.filter(asset => asset.unfiled) : [];
-}
-export interface SjbAssetFilters { area?: string; status?: string; kind?: string; language?: string; showArchive?: boolean }
-export function filterBowlAssets(assets: readonly SjbIndexedAsset[], filters: SjbAssetFilters = {}) {
-  return assets.filter(asset => !asset.unfiled && (filters.showArchive || asset.status === 'Current' || asset.status === 'Unlabeled') && (!filters.area || filters.area === 'all' || asset.areas.includes(filters.area as SjbAssetArea)) && (!filters.status || filters.status === 'all' || asset.status === filters.status) && (!filters.kind || filters.kind === 'all' || asset.kind === filters.kind) && (!filters.language || filters.language === 'all' || asset.language === filters.language));
 }
 export function bowlAssetsForAccess(signedIn: boolean, share: boolean, admin = false) {
   return SJB_ASSET_INDEX.filter(asset => asset.registered && asset.area !== 'Credentials' && (!/sjb-gift-certificate/i.test(`${asset.url} ${asset.file}`) || /VOID-Example\.jpg$/i.test(asset.file)) && (signedIn && !share ? !asset.adminOnly || admin : asset.public && !asset.adminOnly) && !/canva\.com|dropbox/i.test(asset.url));

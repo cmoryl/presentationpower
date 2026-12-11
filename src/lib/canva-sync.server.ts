@@ -195,7 +195,7 @@ export async function runBackgroundSync(trigger: "daily" | "manual") {
 /** When Canva was last checked, and what the most recent update run did. */
 export async function lastRunSummary(): Promise<import("@/lib/canva-sync-messages").CanvaLastRun> {
   const ids = canvaSyncTargets().map((t) => t.id);
-  const [{ data: run }, { data: checked }] = await Promise.all([
+  const [runResult, checkedResult] = await Promise.all([
     supabaseAdmin.from("canva_sync_runs")
       .select("started_at, finished_at, trigger, checked, synced, failed, remaining, stopped_reason")
       .order("started_at", { ascending: false }).limit(1).maybeSingle(),
@@ -203,6 +203,8 @@ export async function lastRunSummary(): Promise<import("@/lib/canva-sync-message
       .select("checked_at").in("design_id", ids)
       .order("checked_at", { ascending: false }).limit(1).maybeSingle(),
   ]);
+  if (runResult.error || checkedResult.error) throw new Error("The latest Canva update run could not be loaded");
+  const run = runResult.data, checked = checkedResult.data;
   return {
     lastCheckedAt: checked?.checked_at ?? null,
     run: run ? {
@@ -216,12 +218,14 @@ export async function lastRunSummary(): Promise<import("@/lib/canva-sync-message
 /** Public line: when the pictures shown on the Bowl pages last changed. Dates only. */
 export async function publicSyncStamp(): Promise<import("@/lib/canva-sync-messages").CanvaPictureStamp> {
   const ids = canvaSyncTargets().map((t) => t.id);
-  const [{ data: synced }, { data: checked }] = await Promise.all([
+  const [syncedResult, checkedResult] = await Promise.all([
     supabaseAdmin.from("canva_asset_sync")
       .select("synced_at").in("design_id", ids).order("synced_at", { ascending: false }).limit(1).maybeSingle(),
     supabaseAdmin.from("canva_asset_sync")
       .select("checked_at").in("design_id", ids).order("checked_at", { ascending: false }).limit(1).maybeSingle(),
   ]);
+  if (syncedResult.error || checkedResult.error) throw new Error("The Canva picture dates could not be loaded");
+  const synced = syncedResult.data, checked = checkedResult.data;
   const canva = synced?.synced_at ?? null;
   const bundled = Object.values(SJB_CALENDAR_PICTURE_SAVED_AT).filter((s): s is string => !!s).sort().pop() ?? null;
   const picturesUpdated = [canva, bundled].filter((s): s is string => !!s).sort().pop() ?? null;

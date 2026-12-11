@@ -8,7 +8,7 @@ import { SjbNotForRelease } from './SjbNotForRelease';
 export interface AreaAssetStripProps { area: SjbAssetArea }
 export function AreaAssetStrip({ area }: AreaAssetStripProps) {
   const share = useSjbShare();
-  const assets = useAreaAssets().filter(asset => asset.areas.includes(area));
+  const assets = useAreaAssets(area).filter(asset => asset.areas.includes(area));
   const counts = new Map<string, number>(); assets.forEach(asset => counts.set(asset.status, (counts.get(asset.status) ?? 0) + 1));
   const pictures = filterBowlAssets(assets).filter(asset => asset.preview && asset.kind !== 'live source').slice(0, 12);
   return <section aria-label="Assets in this area" className="my-5 border-y border-border py-3">

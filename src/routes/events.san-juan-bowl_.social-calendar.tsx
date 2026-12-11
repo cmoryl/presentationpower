@@ -286,7 +286,7 @@ function MultiPageFormats({ post, mode }: { post: SjbCalendarPost; mode: SjbCale
 function SequenceArtwork({ post, mode, format }: { post: SjbCalendarPost; mode: SjbCalendarMode; format: SjbCalendarFormat }) {
   const rawSequence = sjbCalendarSequence(post.n, mode, format);
   const masterCandidate = sjbCampaignMasterFor(post.n, mode, format);
-  const synced = useCanvaSynced([...(rawSequence.syncSources?.map(([id]) => id) ?? []), masterCandidate?.id]);
+  const synced = useCanvaSynced([...(rawSequence?.syncSources?.map(([id]) => id) ?? []), masterCandidate?.id]);
   const sequence = rawSequence && rawSequence.syncSources ? { ...rawSequence, pages: rawSequence.pages.map((p, i) => {
     const [id, page] = rawSequence.syncSources?.[i] ?? [null, 1];
     return { ...p, previewUrl: synced(id, p.previewUrl, page), downloadUrl: synced(id, p.downloadUrl, page) };

@@ -7,6 +7,7 @@
 - Entrance reviews use sjb-entrances alongside the existing dimension authority; supplied location references stay separate from artwork and barrier trim stays unassigned until printer confirmation — why: structural diagrams cannot establish banner finishing or revive retired arches.
 
 - Master asset selection uses only the curated `sjb-asset-selection` catalogue; selected ZIPs retain group folders/provenance, invalidate prepared files on selection changes and fail without partial delivery — why: multi-downloads must not overwrite names, deliver stale choices or bypass public-source restrictions.
+- Public area strips load only their generated `sjb-area-public/<area>.json` projection; signed-in staff load the full index on demand. The full index reads the generated `sjb-pointer-inventory.json` instead of eagerly importing thousands of pointers. Parity tests compare both generated files with their registries/source globs; regenerate with `SJB_GENERATE_AREA_PUBLIC=1` or `SJB_GENERATE_POINTER_INVENTORY=1` on `sjb-area-public.test.ts` or `sjb-pointer-inventory.test.ts`, then rerun without the flag — why: public runtime/build weight must fall without changing catalogue contents or staff access.
 
 - Master assets share one page body and `sjb-master-assets` snapshot registry for exact Illustrator extracts, curated ZIPs and existing logo/social projections; native originals remain distinct from converted artboards — why: one link must preserve provenance and restricted-source exclusions.
 

@@ -456,3 +456,6 @@ zone rectangles).
 
 ## 2026-12-09 — Look B reference review is separately versioned
 Decision: keep A current and original B/C intact; publish a partial B reference review with original vector identity and labelled raster decorative grounds. Rejected enlarging the 1920 × 1085 screenshot as a print master and publishing generated logo fragments. Reopen full front/rear adaptation when faithful artwork and vendor face specifications are available; no production release inferred.
+
+## 2026-12-11 — Bowl runtime and build weight use checked projections
+Decision: public area strips load their own generated public-only area file; staff load the full catalogue on demand, and the full index reads one generated pointer inventory. Rejected sending the full registry to every visitor and deleting historical pointer/source records for speed. Parity tests require exact agreement with the existing public catalogue and source pointer glob. Reopen only if the catalogue gains live user-authored records that cannot be regenerated safely; approvals, hosted originals and access rules remain unchanged.

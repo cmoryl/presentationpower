@@ -1,7 +1,5 @@
-// Public share view (no sign-in, no Element menu): San Juan Bowl logo construction — for designers.
+// Legacy public URL retained as a redirect to the merged brand kit.
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import { SjbShareProvider } from "@/components/events/SjbShare";
-import { DesignersPage } from "@/components/events/sjb-pages/DesignersPage";
 
 export const Route = createFileRoute("/share/san-juan-bowl/designers")({
   head: () => ({
@@ -16,9 +14,4 @@ export const Route = createFileRoute("/share/san-juan-bowl/designers")({
   }),
   // Merged into the main brand kit by request; old links land there.
   beforeLoad: () => { throw redirect({ to: "/share/san-juan-bowl" }); },
-  component: () => (
-    <SjbShareProvider>
-      <DesignersPage />
-    </SjbShareProvider>
-  ),
 });
