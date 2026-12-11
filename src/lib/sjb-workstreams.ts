@@ -67,8 +67,8 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     hidden: true,
     liveFile: { label: 'Event-home category chooser', url: '/events/san-juan-bowl' },
     specs: ['Navigation only; existing links, originals and release/access rules unchanged.'],
-    direction: ['Six compact categories show one group at a time. Existing brand/app artwork and labelled artistic area plates identify tiles; one selected area reveals its destination links.'],
-    open: ['TransPerfect usability review.'],
+    direction: ['Six compact categories show one group at a time; one selected area reveals its destination links. December 11: cards now show existing designer stage/entrance renders, saved social posts, sponsor backdrop, app outputs, supplied field map and current shirt. Whole artwork fits proportionally in a larger 4:3 preview; conceptual/review provenance stays explicit.'],
+    open: ['TransPerfect usability review.', 'Main stage preview is not hosted and Creator Zone examples remain restricted; show Preview to follow rather than substitute hero imagery.'],
   },
   {
     id: 'home-hero-area-plates', name: 'Event home hero — area plate rotation', tier: 3, status: 'in review', updated: '2026-12-10',
