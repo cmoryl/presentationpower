@@ -139,14 +139,14 @@ function EventHome() {
 
   return (
     <AppShell>
-      <div className="mx-auto max-w-[1100px] px-5 pb-24 pt-8 sm:px-8">
+      <div className={`mx-auto max-w-[1100px] px-5 pb-24 sm:px-8 ${isBowl ? "pt-0" : "pt-8"}`}>
         {!isBowl && <Link
           to="/events"
           className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#03002C]/70 hover:text-[#03002C]"
         >
           <ArrowLeft className="h-4 w-4" /> All events
         </Link>}
-        <header className="mt-4">
+        <header className={isBowl ? "" : "mt-4"}>
           {eventId === "london" || eventId === "san-francisco" ? (
             <p className="mb-2 text-[13px] text-[#03002C]/75">
               Readiness checklist.{" "}
