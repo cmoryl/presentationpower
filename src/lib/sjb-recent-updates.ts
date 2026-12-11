@@ -11,6 +11,8 @@ import animationPreview from "@/assets/san-juan-bowl/bowl-logo-animation-preview
 import emailBanner from "@/assets/sjb/email-dec04-page-01.png.asset.json";
 import { SJB_TAILGATE_STAGE_LOOKS } from "./sjb-tailgate-stage-looks";
 import { SJB_TAILGATE_STAGE_PACKAGE } from "./sjb-tailgate-stage";
+import { SJB_TEAM_MATCHUP_STACKED } from "./sjb-team-matchup";
+import { SJB_HERO_PLATES } from "./sjb-hero-plates";
 
 export interface SjbRecentUpdate {
   title: string;
@@ -32,6 +34,20 @@ const bowlKitDate = new Date(`${bowlKit.released}T00:00:00Z`).toLocaleDateString
 });
 
 export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
+  {
+    title: "Team announcement posts · every size",
+    detail: "English and Spanish square, feed, story and link sizes. In progress · Not for release.",
+    date: "Dec 11, 2026",
+    image: SJB_TEAM_MATCHUP_STACKED.find(s => s.kind === "social" && s.lang === "en")?.image ?? socialPosts.url,
+    link: { to: "/events/san-juan-bowl/social" },
+  },
+  {
+    title: "Team pages · South Alabama and Fresno State",
+    detail: "Logos, colours and downloads for each team.",
+    date: "Dec 10, 2026",
+    image: SJB_HERO_PLATES.find(p => p.id === "team-south-alabama")?.src ?? stadiumHome,
+    link: { to: "/events/san-juan-bowl/teams/south-alabama" },
+  },
   {
     title: "Tailgate stage: two test looks to compare",
     detail: "Compare B and C beside TransPerfect's kept stage layout. Both are test looks under review, not approved; A stays current.",

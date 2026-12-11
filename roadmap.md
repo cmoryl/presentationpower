@@ -715,3 +715,6 @@
 
 ## Bowl hero plate removal (December 11)
 - [x] Took the AI in-game field render and the main-stage render out of the event-home hero rotation; both plates stay in the registry and the production record. Ten slides verified at 1359 and 390 with no page errors.
+
+- [ ] Rework talent banners: field bg kept, small top-left logo, smaller helmets, acts bigger (pilot square first)
+- [x] Check homepage recent-updates bar accuracy (added Dec 10–11 entries)
