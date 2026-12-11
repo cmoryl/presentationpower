@@ -40,7 +40,7 @@ export function TailgatePage({ className = "" }: TailgatePageProps) {
   return <SjbAreaPage assetArea="Tailgate" className={className} title={`Tailgate · ${SJB_EVENT.tailgateVenue}`}
     hero={{ image: SJB_TAILGATE_DIAGRAM.a.image, label: "Current Tailgate stage · A mapped to supplied diagram" }}
     caption={`El Gran Combo pre-game stage · ${SJB_EVENT.tailgateVenue} · ${new Date(SJB_EVENT.datesLabel).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}`}
-    navPreviews={navPreviews}
+    navPreviews={navPreviews} navigationVariant="compact"
     sections={SJB_TAILGATE_SECTIONS.map(section => ({ ...section, content: <TailgateSectionContent section={section} /> }))} />;
 }
 

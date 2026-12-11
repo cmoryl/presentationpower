@@ -742,3 +742,7 @@
 
 ## Unused WELCOME table wraps · December 11
 - [x] Retire the pictured main-front and side-cube designs through the shared exclusion list, preserve approved wayfinding and Registration cubes and archived source bytes; update the production record and test active selections.
+
+## Tailgate navigation cleanup · December 11
+- [x] Simplify only Tailgate browsing: text-only side menu, picture/title preview cards, fewer repeated labels and counters; preserve links and section-level release status.
+- [x] Eighteen focused checks pass and preview build is OK. Internal visual review remains unverified because the test-account sign-in service failed; no access bypass used.

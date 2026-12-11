@@ -28,13 +28,15 @@ export interface SjbAreaPageProps {
   intro?: ReactNode;
   /** Section id → preview picture; renders a visual card navigation grid. */
   navPreviews?: Readonly<Record<string, string>>;
+  navigationVariant?: "default" | "compact";
 }
 
 export function areaInitialOpen(firstId: string | undefined, hash: string, ids: readonly string[]) {
   return new Set([...(firstId ? [firstId] : []), ...(ids.includes(hash) ? [hash] : [])]);
 }
 
-export function SjbAreaPage({ title, caption, hero, sections, className = "", assetArea, intro, navPreviews }: SjbAreaPageProps) {
+export function SjbAreaPage({ title, caption, hero, sections, className = "", assetArea, intro, navPreviews, navigationVariant = "default" }: SjbAreaPageProps) {
+  const compact = navigationVariant === "compact";
   const location = useLocation();
   const nav = useRef<HTMLElement>(null);
   const sectionsRef = useRef(sections);
@@ -102,39 +104,39 @@ export function SjbAreaPage({ title, caption, hero, sections, className = "", as
       event.preventDefault(); selectSection(section.id);
     }} aria-current={activeSection === section.id ? "location" : undefined}
     className="group flex items-center gap-2 rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring aria-[current=location]:bg-primary aria-[current=location]:text-primary-foreground lg:rounded-md lg:border-l-2 lg:border-transparent lg:px-3 lg:py-2 lg:aria-[current=location]:border-primary lg:aria-[current=location]:bg-muted lg:aria-[current=location]:text-foreground motion-reduce:transition-none">
-    <span aria-hidden className="hidden w-5 shrink-0 font-mono text-xs tabular-nums lg:inline">{String(index + 1).padStart(2, "0")}</span>
-    <SjbSectionIcon section={section.icon} className="size-4 shrink-0" />
+    {!compact && <span aria-hidden className="hidden w-5 shrink-0 font-mono text-xs tabular-nums lg:inline">{String(index + 1).padStart(2, "0")}</span>}
+    {!compact && <SjbSectionIcon section={section.icon} className="size-4 shrink-0" />}
     <span className="whitespace-nowrap lg:whitespace-normal lg:leading-snug">{section.title}</span>
-    {section.status !== "Current" && <span className="ml-auto hidden text-[10px] font-medium uppercase tracking-wide opacity-70 lg:inline">{section.status}</span>}
+    {!compact && section.status !== "Current" && <span className="ml-auto hidden text-[10px] font-medium uppercase tracking-wide opacity-70 lg:inline">{section.status}</span>}
   </a></li>;
   return <SjbShell><main className={`mx-auto max-w-7xl px-4 py-6 sm:px-6 ${className}`}>
     <header className="border-b border-border pb-6">
       <h1 className="text-3xl font-semibold leading-tight sm:text-4xl">{title}</h1>
       <p className="mt-2 max-w-3xl text-base leading-relaxed text-muted-foreground">{caption}</p>
-      <dl className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+      {!compact && <dl className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
         <div className="flex items-baseline gap-2"><dt className="text-muted-foreground">Sections</dt><dd className="font-semibold tabular-nums">{sections.length}</dd></div>
         {Object.entries(counts).map(([status, n]) => <div key={status} className="flex items-baseline gap-2"><dt className="text-muted-foreground">{status}</dt><dd className="font-semibold tabular-nums">{n}</dd></div>)}
-      </dl>
+      </dl>}
     </header>
-    <div className="lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10">
+    <div className={compact ? "lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-8" : "lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10"}>
       <nav ref={nav} aria-label={`${title.split(" · ")[0]} sections`} className="sticky top-[var(--sjb-area-nav-top,0px)] z-10 -mx-4 border-b border-border bg-background/95 backdrop-blur sm:-mx-6 lg:mx-0 lg:mt-6 lg:pt-4 lg:max-h-[calc(100vh-var(--sjb-area-nav-top,0px)-2rem)] lg:self-start lg:overflow-y-auto lg:border-b-0 lg:bg-transparent lg:backdrop-blur-none">
         <p className="hidden px-3 pb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground lg:block">On this page</p>
         <ul className="flex gap-1 overflow-x-auto px-4 py-2 [scrollbar-width:none] sm:px-6 lg:flex-col lg:overflow-visible lg:px-0 lg:py-0">{sections.map(pill)}</ul>
       </nav>
       <div className="min-w-0">
         {navPreviews && <section aria-labelledby="area-browse" className="mt-6">
-          <h2 id="area-browse" className="text-lg font-semibold">Find what you need</h2>
-          <p className="mt-1 text-sm text-muted-foreground">Choose a section to jump straight to its artwork, files or checklist.</p>
+          <h2 id="area-browse" className="text-lg font-semibold">{compact ? "Explore Tailgate" : "Find what you need"}</h2>
+          {!compact && <p className="mt-1 text-sm text-muted-foreground">Choose a section to jump straight to its artwork, files or checklist.</p>}
           <ul aria-label="Section categories" className="mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-3 [scrollbar-width:none] sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:pb-0 xl:grid-cols-3">{sections.map(section => { const img = navPreviews[section.id]; return <li key={section.id} className="w-[82%] shrink-0 snap-start sm:w-auto sm:shrink">
             <a href={`#${section.id}`} onClick={event => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); selectSection(section.id); }} className="group flex h-full flex-col overflow-hidden rounded-md border border-border bg-card transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none">
-              <span className="flex aspect-[16/10] items-center justify-center overflow-hidden bg-muted p-3">
+              <span className={`flex items-center justify-center overflow-hidden bg-muted ${compact ? "aspect-[4/3] p-2" : "aspect-[16/10] p-3"}`}>
                 {img ? <img src={img} alt="" loading="lazy" className="h-full w-full object-contain" /> : <span className="flex flex-col items-center gap-2 text-muted-foreground"><SjbSectionIcon section={section.icon} className="size-9" /><span className="text-xs font-medium">Open section</span></span>}
               </span>
-              <span className="flex flex-1 flex-col gap-2 p-4">
+              {compact ? <span className="flex min-h-14 items-center justify-between gap-3 px-3 py-3"><span className="text-sm font-medium leading-snug">{section.title}</span><ArrowDown aria-hidden className="size-4 shrink-0 text-muted-foreground" /></span> : <span className="flex flex-1 flex-col gap-2 p-4">
                 <span className="flex flex-wrap items-center gap-2"><span className="font-semibold">{section.title}</span><Badge variant={section.status === "Current" ? "default" : "outline"}>{section.status}</Badge></span>
                 <span className="flex-1 text-sm leading-relaxed text-muted-foreground">{section.sentence}</span>
                 <span className="mt-auto flex items-center justify-between border-t border-border pt-3 text-xs font-semibold">Jump to section<ArrowDown aria-hidden className="size-4 transition-transform group-hover:translate-y-0.5 motion-reduce:transition-none" /></span>
-              </span>
+              </span>}
             </a>
           </li>; })}</ul>
         </section>}
