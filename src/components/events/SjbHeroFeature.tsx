@@ -30,14 +30,14 @@ export function SjbHeroFeature({ id, active, reduced = false }: { id: SjbHeroFea
           </div>
           <div className="absolute inset-0" style={{ background: `linear-gradient(100deg, ${navy} 15%, ${navy}cc 38%, transparent 62%)` }} />
           <div className="absolute inset-0 hidden md:block">
-            <figure className="absolute left-[62%] top-[23%] flex w-[12%] -translate-x-1/2 flex-col items-center gap-2">
-              <img src={SJB_FRESNO_DOG_LOGO.url} alt="" className={`max-h-[10rem] w-full object-contain ${shadow}`} />
-              <figcaption className="whitespace-nowrap text-center text-sm font-bold uppercase tracking-[0.18em] text-white/85">{home.name} · Home · {home.conference}</figcaption>
+            <figure className="absolute left-[77%] top-[8%] flex w-[9%] -translate-x-1/2 flex-col items-center gap-2">
+              <img src={SJB_FRESNO_DOG_LOGO.url} alt="" className={`max-h-[5rem] w-full object-contain ${shadow}`} />
+              <figcaption className="whitespace-nowrap text-center text-[11px] font-bold uppercase leading-tight tracking-[0.14em] text-white/85">{home.name}<br />Home · {home.conference}</figcaption>
             </figure>
-            <span className="absolute left-[75%] top-[19%] -translate-x-1/2 text-[7rem] font-bold italic leading-none" style={lettering}>VS</span>
-            <figure className="absolute left-[88%] top-[9%] flex w-[15%] -translate-x-1/2 flex-col items-center gap-2">
-              <img src={SJB_SOUTH_ALABAMA_JAGUAR_LOGO.url} alt="" className={`max-h-[10rem] w-full object-contain ${shadow}`} />
-              <figcaption className="whitespace-nowrap text-center text-sm font-bold uppercase tracking-[0.18em] text-white/85">{away.name} · Away · {away.conference}</figcaption>
+            <span className="absolute left-[85.5%] top-[9%] -translate-x-1/2 text-[5rem] font-bold italic leading-none" style={lettering}>VS</span>
+            <figure className="absolute left-[94%] top-[8%] flex w-[9%] -translate-x-1/2 flex-col items-center gap-2">
+              <img src={SJB_SOUTH_ALABAMA_JAGUAR_LOGO.url} alt="" className={`max-h-[5rem] w-full object-contain ${shadow}`} />
+              <figcaption className="whitespace-nowrap text-center text-[11px] font-bold uppercase leading-tight tracking-[0.14em] text-white/85">{away.name}<br />Away · {away.conference}</figcaption>
             </figure>
           </div>
         </>
