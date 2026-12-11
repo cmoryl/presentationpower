@@ -83,8 +83,12 @@ const SOCIAL_REFRESH = import.meta.glob<{ url: string }>("../assets/sjb-team-mat
 /** Billboard sizes re-exported from Canva on 2026-12-11 (team records removed); earlier files stay untouched. */
 const BILLBOARD_REFRESH = import.meta.glob<{ url: string }>("../assets/sjb-team-matchup/billboard-refresh-2026-12-11/*.png.asset.json", { eager: true, import: "default" });
 
+/** 9:16 Stories saved in Canva on 2026-12-11 (full-height layout, South Alabama first); earlier files stay untouched. */
+const STORY_REFRESH = import.meta.glob<{ url: string }>("../assets/sjb-team-matchup/story-refresh-2026-12-11/*.png.asset.json", { eager: true, import: "default" });
+
 function pointerUrl(file: string): string {
-  const hit = Object.entries(BILLBOARD_REFRESH).find(([k]) => k.endsWith(`/${file}.asset.json`))
+  const hit = Object.entries(STORY_REFRESH).find(([k]) => k.endsWith(`/${file}.asset.json`))
+    ?? Object.entries(BILLBOARD_REFRESH).find(([k]) => k.endsWith(`/${file}.asset.json`))
     ?? Object.entries(SOCIAL_REFRESH).find(([k]) => k.endsWith(`/${file}.asset.json`))
     ?? Object.entries(POINTERS).find(([k]) => k.endsWith(`/${file}.asset.json`));
   return hit?.[1].url ?? "";

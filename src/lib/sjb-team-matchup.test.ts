@@ -16,10 +16,12 @@ describe("team matchup ad sets", () => {
     });
     it(`${name} uses the refreshed English and Spanish social downloads without replacing other sizes`, () => {
       const refreshed = import.meta.glob<{ url: string }>("../assets/sjb-team-matchup/social-refresh-2026-12-11/*.png.asset.json", { eager: true, import: "default" });
+      const stories = import.meta.glob<{ url: string }>("../assets/sjb-team-matchup/story-refresh-2026-12-11/*.png.asset.json", { eager: true, import: "default" });
+      const billboards = import.meta.glob<{ url: string }>("../assets/sjb-team-matchup/billboard-refresh-2026-12-11/*.png.asset.json", { eager: true, import: "default" });
       const originals = import.meta.glob<{ url: string }>("../assets/sjb-team-matchup/*.png.asset.json", { eager: true, import: "default" });
       expect(set.filter(item => item.kind === "social")).toHaveLength(8);
       for (const item of set) {
-        const source = item.kind === "social" ? refreshed : originals;
+        const source = item.download.includes("-1080x1920-") ? stories : /-(1728x512|840x400)-/.test(item.download) ? billboards : item.kind === "social" ? refreshed : originals;
         const pointer = Object.entries(source).find(([path]) => path.endsWith(`/${item.download}.asset.json`));
         expect(pointer).toBeDefined();
         expect(item.image).toBe(pointer?.[1].url);
