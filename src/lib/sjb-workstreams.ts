@@ -67,7 +67,7 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     hidden: true,
     liveFile: { label: 'Event-home category chooser', url: '/events/san-juan-bowl' },
     specs: ['Navigation only; existing links, originals and release/access rules unchanged.'],
-    direction: ['Six compact categories show one group at a time; one selected area reveals its destination links. December 11: cards now show existing designer stage/entrance renders, saved social posts, sponsor backdrop, app outputs, supplied field map and current shirt. Whole artwork fits proportionally in a larger 4:3 preview; conceptual/review provenance stays explicit.'],
+    direction: ['Six compact categories show one group at a time; one selected area reveals its destination links. December 11: cards now show existing designer stage/entrance renders, saved social posts, sponsor backdrop, app outputs, supplied field map and current shirt. Whole artwork fits proportionally in a larger 4:3 preview; conceptual/review provenance stays explicit.', 'December 11: Tailgate, Main stage and Creator Zone section navigation now opens with visual category cards before the large introduction artwork. Cards use only existing area registries and whole-image previews; missing artwork keeps an icon, Main stage campaign loops remain explicitly non-stage material, and Creator Zone pictures remain admin-only.'],
     open: ['TransPerfect usability review.', 'Main stage preview is not hosted and Creator Zone examples remain restricted; show Preview to follow rather than substitute hero imagery.'],
   },
   {

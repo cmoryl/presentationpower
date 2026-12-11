@@ -18,14 +18,29 @@ import { TailgateSourceDownloads } from './TailgateSourceDownloads';
 import { SJB_PHOTO_WALL_DESIGN as PW, SJB_LONG_SIGN_DESIGN as LS, SJB_LONG_SIGN_INVERTED as LI, SJB_TAILGATE_VECTOR_SET as VSET } from '@/lib/sjb-tailgate-photo-wall';
 import { SJB_TAILGATE_ENTRANCE_BANNER as EB } from '@/lib/sjb-tailgate-entrance-banner';
 import { SJB_TAILGATE_CONCEPT as TC } from '@/lib/sjb-tailgate-concept';
+import { SJB_EL_GRAN_COMBO_CANVA } from '@/lib/sjb-el-gran-combo';
 
 type Section = (typeof SJB_TAILGATE_SECTIONS)[number];
 export interface TailgatePageProps { className?: string }
 
+const conceptPreview = (id: string) => TC.pages.find(page => page.id === id)?.image ?? "";
+
 export function TailgatePage({ className = "" }: TailgatePageProps) {
+  const navPreviews: Record<string, string> = {
+    concept: conceptPreview("cover"),
+    stage: conceptPreview("stage"),
+    "entrance-portal": conceptPreview("entrance-portal"),
+    barriers: tailgateAreaPiece("tailgate-live-barrier")?.image ?? "",
+    "photo-wall": conceptPreview("photo-wall"),
+    "vip-entrance": conceptPreview("vip-entrance"),
+    signs: SJB_TAILGATE_LIVE_FILE.png,
+    "el-gran-combo": SJB_EL_GRAN_COMBO_CANVA[0]?.previews[0]?.image ?? "",
+    "live-files": SJB_TAILGATE_STAGE_PACKAGE.elevation,
+  };
   return <SjbAreaPage assetArea="Tailgate" className={className} title={`Tailgate · ${SJB_EVENT.tailgateVenue}`}
     hero={{ image: SJB_TAILGATE_DIAGRAM.a.image, label: "Current Tailgate stage · A mapped to supplied diagram" }}
     caption={`El Gran Combo pre-game stage · ${SJB_EVENT.tailgateVenue} · ${new Date(SJB_EVENT.datesLabel).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}`}
+    navPreviews={navPreviews}
     sections={SJB_TAILGATE_SECTIONS.map(section => ({ ...section, content: <TailgateSectionContent section={section} /> }))} />;
 }
 

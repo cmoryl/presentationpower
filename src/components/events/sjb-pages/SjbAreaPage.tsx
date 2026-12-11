@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocation } from "@tanstack/react-router";
+import { ArrowDown } from "lucide-react";
 import { Badge } from "@/design-system/element";
 import { SjbShell } from "@/components/events/SjbShare";
 import { SjbSectionIcon } from "@/components/events/SjbSectionIcon";
@@ -121,10 +122,25 @@ export function SjbAreaPage({ title, caption, hero, sections, className = "", as
         <ul className="flex gap-1 overflow-x-auto px-4 py-2 [scrollbar-width:none] sm:px-6 lg:flex-col lg:overflow-visible lg:px-0 lg:py-0">{sections.map(pill)}</ul>
       </nav>
       <div className="min-w-0">
-        <div className="mt-6">
+        {navPreviews && <section aria-labelledby="area-browse" className="mt-6">
+          <h2 id="area-browse" className="text-lg font-semibold">Find what you need</h2>
+          <p className="mt-1 text-sm text-muted-foreground">Choose a section to jump straight to its artwork, files or checklist.</p>
+          <ul aria-label="Section categories" className="mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-3 [scrollbar-width:none] sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:pb-0 xl:grid-cols-3">{sections.map(section => { const img = navPreviews[section.id]; return <li key={section.id} className="w-[82%] shrink-0 snap-start sm:w-auto sm:shrink">
+            <a href={`#${section.id}`} onClick={event => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); selectSection(section.id); }} className="group flex h-full flex-col overflow-hidden rounded-md border border-border bg-card transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none">
+              <span className="flex aspect-[16/10] items-center justify-center overflow-hidden bg-muted p-3">
+                {img ? <img src={img} alt="" loading="lazy" className="h-full w-full object-contain" /> : <span className="flex flex-col items-center gap-2 text-muted-foreground"><SjbSectionIcon section={section.icon} className="size-9" /><span className="text-xs font-medium">Open section</span></span>}
+              </span>
+              <span className="flex flex-1 flex-col gap-2 p-4">
+                <span className="flex flex-wrap items-center gap-2"><span className="font-semibold">{section.title}</span><Badge variant={section.status === "Current" ? "default" : "outline"}>{section.status}</Badge></span>
+                <span className="flex-1 text-sm leading-relaxed text-muted-foreground">{section.sentence}</span>
+                <span className="mt-auto flex items-center justify-between border-t border-border pt-3 text-xs font-semibold">Jump to section<ArrowDown aria-hidden className="size-4 transition-transform group-hover:translate-y-0.5 motion-reduce:transition-none" /></span>
+              </span>
+            </a>
+          </li>; })}</ul>
+        </section>}
+        <div className="mt-8">
           {intro ? intro : hero ? <figure><div className="overflow-hidden rounded-md border border-border bg-muted [&_img]:max-h-[60vh] [&_img]:object-contain"><PlanZoomFrame label={hero.label}><img src={hero.image} alt={hero.label} className="h-auto w-full" /></PlanZoomFrame></div><figcaption className="mt-2 text-xs text-muted-foreground">{hero.label}</figcaption></figure> : null}
         </div>
-        {navPreviews && <section aria-labelledby="area-browse" className="mt-8"><h2 id="area-browse" className="mb-3 text-lg font-semibold">Browse by category</h2><ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{sections.map(section => { const img = navPreviews[section.id]; return <li key={section.id}><a href={`#${section.id}`} onClick={event => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); selectSection(section.id); }} className="group flex h-full flex-col overflow-hidden rounded-md border border-border bg-card transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"><span className="flex aspect-[16/9] items-center justify-center overflow-hidden bg-foreground">{img ? <img src={img} alt="" loading="lazy" className="h-full w-full object-cover transition-transform group-hover:scale-[1.03] motion-reduce:transition-none" /> : <SjbSectionIcon section={section.icon} className="size-10 text-background" />}</span><span className="flex flex-1 flex-col gap-2 p-4"><span className="flex flex-wrap items-center gap-2"><span className="font-semibold">{section.title}</span><Badge variant={section.status === "Current" ? "default" : "outline"}>{section.status}</Badge></span><span className="text-sm text-muted-foreground">{section.sentence}</span></span></a></li>; })}</ul></section>}
         <div>{sections.map((section, index) => <section key={section.id} id={section.id} data-area-section tabIndex={-1} aria-labelledby={`${section.id}-title`} className="border-t border-border py-10 first:border-t-0 focus:outline-none">
           <header className="mb-6 flex items-start gap-4">
             <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-md bg-muted"><SjbSectionIcon section={section.icon} className="size-5" /></span>

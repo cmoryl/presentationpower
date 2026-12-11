@@ -25,7 +25,7 @@ describe("One internal Tailgate area", () => {
     expect(loginUrl({ next: `${SJB_TAILGATE_PATH}#stage` })).toBe("/auth?next=%2Fevents%2Fsan-juan-bowl%2Ftailgate%23stage");
   });
   it("places eight visitor-accessible tools immediately after Brand & logos with real section anchors", () => {
-    expect(SJB_EVENT_AREAS.slice(0, 2).map(area => area.id)).toEqual(["brand", "tailgate"]);
+    expect(SJB_EVENT_AREAS.slice(1, 3).map(area => area.id)).toEqual(["brand", "tailgate"]);
     const area = SJB_EVENT_AREAS.find(item => item.id === "tailgate");
     expect(area?.tools.map(tool => [tool.label, tool.link.hash])).toEqual(SJB_TAILGATE_AREA_TOOLS);
     expect(area?.tools).toHaveLength(8);

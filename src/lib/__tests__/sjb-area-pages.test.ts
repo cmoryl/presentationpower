@@ -21,8 +21,8 @@ describe("Shared Bowl areas", () => {
     expect(requiresSignInPath("/admin")).toBe(true);
     expect(requiresSignInPath("/events/next/maps/london")).toBe(true);
   });
-  it("orders the three areas immediately after Brand & logos without moving the remaining groups", () => {
-    expect(SJB_EVENT_AREAS.map(area => area.id)).toEqual(["brand", "tailgate", "main-stage", "creator-zone", "marketing", "app", "sponsors", "print", "signage", "event-materials", "creator-references", "venue", "production", "share"]);
+  it("keeps Teams first and the three areas immediately after Brand & logos without moving the remaining groups", () => {
+    expect(SJB_EVENT_AREAS.map(area => area.id)).toEqual(["teams", "brand", "tailgate", "main-stage", "creator-zone", "marketing", "app", "sponsors", "print", "signage", "event-materials", "creator-references", "venue", "production", "share"]);
   });
   it("puts each Main stage section in the internal group with its actual anchor", () => {
     const group = SJB_EVENT_AREAS.find(area => area.id === "main-stage");
@@ -30,8 +30,8 @@ describe("Shared Bowl areas", () => {
     expect(group?.tools.map(tool => tool.link.hash)).toEqual(SJB_MAIN_STAGE_SECTIONS.map(section => section.id));
     for (const tool of group?.tools ?? []) { expect(tool.signedInOnly).not.toBe(true); expect(tool.link.to).toBe(SJB_MAIN_STAGE_PATH); }
   });
-  it("leaves only the five uncovered signage tools", () => {
-    expect(SJB_EVENT_AREAS.find(area => area.id === "signage")?.tools.map(tool => tool.link.to === "/events/san-juan-bowl/billboards" ? "billboards" : tool.link.hash)).toEqual(["billboards", "event-signs", "hotel-elevators", "feather-flags", "bus-wraps"]);
+  it("leaves the six uncovered signage tools, including the Sonesta large screen", () => {
+    expect(SJB_EVENT_AREAS.find(area => area.id === "signage")?.tools.map(tool => tool.link.to === "/events/san-juan-bowl/billboards" ? "billboards" : tool.link.hash ?? tool.link.to)).toEqual(["billboards", "event-signs", "hotel-elevators", "/events/san-juan-bowl/sonesta-screen", "feather-flags", "bus-wraps"]);
   });
   it("preserves the three Creator Zone anchors and adds live files and checklist", () => {
     expect(SJB_CREATOR_AREA_SECTIONS.map(section => section.id)).toEqual(["creator-zone", "creator-zone-demos", "creator-zone-kits", "live-files", "open-items"]);

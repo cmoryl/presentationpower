@@ -24,7 +24,7 @@ beforeEach(() => {
   container = document.createElement("div"); document.body.append(container); root = createRoot(container);
 });
 afterEach(() => { act(() => root.unmount()); container.remove(); vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
-function render() { act(() => root.render(<SjbAreaPage title="Tailgate" caption="Existing stage" sections={sections} />)); }
+function render(navPreviews?: Readonly<Record<string, string>>) { act(() => root.render(<SjbAreaPage title="Tailgate" caption="Existing stage" sections={sections} navPreviews={navPreviews} />)); }
 
 describe("Shared area section behavior", () => {
   it("shows every section open with no fold-open toggles or dropdown", () => {
@@ -56,6 +56,17 @@ describe("Shared area section behavior", () => {
     expect(document.activeElement?.id).toBe("live-files");
     expect(scrollIntoView).not.toHaveBeenCalled();
     delete (HTMLElement.prototype as Partial<HTMLElement>).scrollIntoView;
+  });
+  it("uses visual cards as direct links to the same open sections", () => {
+    render({ stage: "/stage-preview.jpg" });
+    const browse = container.querySelector("#area-browse")?.closest("section");
+    expect(browse?.querySelector('img[src="/stage-preview.jpg"]')?.className).toContain("object-contain");
+    const link = browse?.querySelector<HTMLAnchorElement>('a[href="#live-files"]');
+    expect(link?.textContent).toContain("Open section");
+    act(() => link?.click());
+    act(() => vi.advanceTimersByTime(300));
+    expect(document.activeElement?.id).toBe("live-files");
+    expect(container.querySelector('nav a[href="#live-files"]')?.getAttribute("aria-current")).toBe("location");
   });
   it("ignores a missing anchor and retains the first section", () => {
     expect([...areaInitialOpen("stage", "unknown", sections.map(section => section.id))]).toEqual(["stage"]);
