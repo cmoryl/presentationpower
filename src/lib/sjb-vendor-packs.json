@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "packs": [
+    {
+      "id": "team-vs",
+      "folder": "01-team-vs",
+      "title": "Team VS · Helmets in the sand",
+      "summary": "The current framed South Alabama versus Fresno State announcement artwork.",
+      "status": "Current artwork",
+      "releaseNote": "Current framed announcement artwork. Existing team artwork and use approvals are unchanged.",
+      "canva": "https://www.canva.com/design/DAHc9MPBo_4/edit",
+      "items": [
+        {
+          "label": "Square post",
+          "lang": "en",
+          "group": "Social",
+          "width": 1080,
+          "height": 1080,
+          "file": "sjb-social-team-vs-framed-en-1080x1080.png",
+          "source": "src/assets/sjb-team-announce/refresh-2026-12-09/sjb-socials-team-announcement-page-1-en-1080x1080.png.asset.json",
+          "note": "Current team announcement Canva file, page 1. This is the only size created for this exact artwork."
+        }
+      ]
+    },
+    {
+      "id": "el-gran-combo",
+      "folder": "02-el-gran-combo-pre-game",
+      "title": "El Gran Combo · Pre-game",
+      "summary": "Every saved size of the pre-game performance artwork, in English and Spanish where created.",
+      "status": "Artist approval not recorded · Not for release",
+      "releaseNote": "Public vendor access is not approval to publish. Every promotion requires EGC, Corp. approval. Restricted artist originals, fonts and instruction documents are not included.",
+      "canva": "https://www.canva.com/d/lp2rZyOWoUZdTHE",
+      "items": [
+        {
+          "label": "Square post",
+          "lang": "en",
+          "group": "Social",
+          "width": 1080,
+          "height": 1080,
+          "file": "sjb-social-el-gran-combo-pre-game-en-1080x1080.png",
+          "source": "src/assets/sjb-el-gran-combo/canva/social-1.png.asset.json",
+          "note": "Saved Canva artwork, page 1."
+        },
+        {
+          "label": "Square post",
+          "lang": "es",
+          "group": "Social",
+          "width": 1080,
+          "height": 1080,
+          "file": "sjb-social-el-gran-combo-pre-game-es-1080x1080.png",
+          "source": "src/assets/sjb-el-gran-combo/canva/social-2.png.asset.json",
+          "note": "Saved Canva artwork, page 2."
+        },
+        {
+          "label": "Compact digital display",
+          "lang": "en",
+          "group": "Digital display",
+          "width": 840,
+          "height": 720,
+          "file": "sjb-social-el-gran-combo-pre-game-en-840x720.png",
+          "source": "src/assets/sjb-el-gran-combo/canva/840-720-1.png.asset.json",
+          "note": "Saved Canva artwork, page 1."
+        },
+        {
+          "label": "Compact digital display",
+          "lang": "es",
+          "group": "Digital display",
+          "width": 840,
+          "height": 720,
+          "file": "sjb-social-el-gran-combo-pre-game-es-840x720.png",
+          "source": "src/assets/sjb-el-gran-combo/canva/840-720-2.png.asset.json",
+          "note": "Saved Canva artwork, page 2."
+        },
+        {
+          "label": "Large digital display",
+          "lang": "en",
+          "group": "Digital display",
+          "width": 1472,
+          "height": 1280,
+          "file": "sjb-social-el-gran-combo-pre-game-en-1472x1280.png",
+          "source": "src/assets/sjb-el-gran-combo/canva/1472-1280-1.png.asset.json",
+          "note": "Saved Canva artwork, page 1."
+        },
+        {
+          "label": "Large digital display",
+          "lang": "es",
+          "group": "Digital display",
+          "width": 1472,
+          "height": 1280,
+          "file": "sjb-social-el-gran-combo-pre-game-es-1472x1280.png",
+          "source": "src/assets/sjb-el-gran-combo/canva/1472-1280-2.png.asset.json",
+          "note": "Saved Canva artwork, page 2."
+        },
+        {
+          "label": "Date strip · Spanish pre-game",
+          "lang": "es",
+          "group": "Digital display",
+          "width": 1280,
+          "height": 200,
+          "file": "sjb-social-el-gran-combo-pre-game-es-1280x200.png",
+          "source": "src/assets/sjb-el-gran-combo/canva/date-strip-2.png.asset.json",
+          "note": "Page 2 only: Spanish pre-game artwork, not the game artwork on page 1."
+        },
+        {
+          "label": "Large-screen static reference · Spanish",
+          "lang": "es",
+          "group": "Large screen",
+          "width": 3840,
+          "height": 960,
+          "file": "sjb-social-el-gran-combo-pre-game-es-3840x960.png",
+          "source": "src/assets/sjb-el-gran-combo/canva/screen-1.png.asset.json",
+          "note": "Static PNG reference only; this is not an animation or video file."
+        }
+      ]
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import { Download, ExternalLink } from "lucide-react";
 import { Badge, Button } from "@/design-system/element";
 import { SjbShell, SjbLink, useSjbShare } from "@/components/events/SjbShare";
 import { SJB_SOCIAL_SETS, SJB_SET_USES, SJB_TICKET_SIZES_NOTE, sjbSetUse } from "@/lib/sjb-social-sets";
+import { SjbVendorPacks } from "@/components/events/sjb-pages/SjbVendorPacks";
 
 export interface SocialSetsPageProps { className?: string }
 
@@ -13,7 +14,8 @@ export function SocialSetsPage({ className = "" }: SocialSetsPageProps) {
   return <SjbShell><main className={`mx-auto max-w-6xl px-4 py-6 sm:px-6 ${className}`}>
     <h1 className="text-3xl font-bold">Social sets</h1>
     <p className="mt-2 max-w-2xl text-muted-foreground">Each set is one ad made in every size you need. Pick a set, choose a language, then download the picture for the place you're posting.</p>
-    <div role="group" aria-label="Language" className="mt-4 flex gap-2">
+    <div className="mt-6"><SjbVendorPacks /></div>
+    <div role="group" aria-label="Language" className="mt-8 flex gap-2">
       <Button size="sm" variant={lang === "en" ? "default" : "outline"} aria-pressed={lang === "en"} onClick={() => setLang("en")}>English</Button>
       <Button size="sm" variant={lang === "es" ? "default" : "outline"} aria-pressed={lang === "es"} onClick={() => setLang("es")}>Español</Button>
     </div>

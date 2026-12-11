@@ -721,3 +721,8 @@
 - [ ] Rework talent banners: field bg kept, small top-left logo, smaller helmets, acts bigger (pilot square first)
 - [x] Check homepage recent-updates bar accuracy (added Dec 10–11 entries)
 - [x] Add both team matchup looks to Digital billboards (8 refreshed exports)
+
+## Outside-vendor artwork handoff · December 11
+- [x] Identify the supplied VS helmets and El Gran Combo artwork families; package every existing size and language into organised, publicly accessible vendor folders/ZIPs without changing artwork, approvals or restricted sources. Verify archive contents, public downloads and desktop/phone browsing.
+- [x] Built one Team VS folder (1 current 1080 × 1080 PNG) and one El Gran Combo folder (8 saved PNGs across five sizes), plus a combined nine-PNG ZIP. Language/use subfolders, readmes, manifests, dimensions, checksums and static-screen/artist-approval notes included; no missing sizes or restricted originals added.
+- [x] Seventeen focused tests and typecheck pass. Signed-out desktop/phone checks show no overflow or page errors; all three real ZIP downloads completed with valid CRCs and expected entry counts. Full suite has unrelated pre-existing failures recorded separately; no claim of a clean full suite.
