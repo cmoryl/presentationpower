@@ -28,7 +28,7 @@ export function sjbCanvaCollectionRetired(collection: string): boolean {
 }
 
 /** TransPerfect retired the two VIP arches and both wayfinding arrow signs on 2026-12-08; their generated files stay unlisted. */
-export const SJB_RETIRED_SIGN_SLUGS = ["vip-entrance-arch", "vip-exit-arch", "wayfinding-arrow-vip-entrance", "wayfinding-arrow-exit"] as const;
+export const SJB_RETIRED_SIGN_SLUGS = ["vip-entrance-arch", "vip-exit-arch", "wayfinding-arrow-vip-entrance", "wayfinding-arrow-exit", "table-wrap-main-front", "table-wrap-side-cube"] as const;
 export function sjbSignRetired(slug: string): boolean {
   return SJB_RETIRED_SIGN_SLUGS.some(retired => retired === slug);
 }

@@ -739,3 +739,6 @@
 ## Stadium entrance current-master visual · December 11
 - [x] Show the current supplied Rotulación WELCOME entrance and location boards first; collapse older artwork and packages as references, preserve master/source/approval status.
 - [x] Inspect the supplied entrance image and run focused Tailgate/register checks. Internal desktop/phone review remains blocked by the test sign-in service HTTP 500 reported in the preceding check.
+
+## Unused WELCOME table wraps · December 11
+- [x] Retire the pictured main-front and side-cube designs through the shared exclusion list, preserve approved wayfinding and Registration cubes and archived source bytes; update the production record and test active selections.

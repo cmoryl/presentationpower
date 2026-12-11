@@ -11,8 +11,21 @@ import { SJB_RECENT_UPDATES } from '../sjb-recent-updates';
 import { SJB_CANVA_COLLECTIONS, SJB_CANVA_COLLECTION_SOURCES } from '../sjb-canva-gallery';
 import { canvaSyncTargets, SJB_SEQUENCE_FRAME_IDS } from '../canva-sync-targets';
 import { SJB_WORKSTREAMS } from '../sjb-workstreams';
+import { SJB_EVENT_SIGNS, SJB_FOOTBALL_WAYFINDING, SJB_REGISTRATION_TABLE_WRAPS } from '../sjb-event-signs';
+import signSources from '../sjb-event-signs-tailgate.json';
 
 describe('obsolete Bowl announcement artwork', () => {
+  for (const slug of ['table-wrap-main-front', 'table-wrap-side-cube']) {
+    it(`excludes unused ${slug} from signs and packs while retaining its source`, () => {
+      expect(signSources.some(sign => sign.slug === slug)).toBe(true);
+      expect(SJB_EVENT_SIGNS.some(sign => sign.slug === slug)).toBe(false);
+      expect(SJB_SELECTABLE_ASSETS.some(asset => asset.id === `table-wrap/${slug}`)).toBe(false);
+    });
+  }
+  it('keeps the three supplied wayfinding colourways and separate Registration cubes', () => {
+    expect(SJB_FOOTBALL_WAYFINDING.map(sign => sign.colour)).toEqual(['sky', 'dark', 'gold']);
+    expect(SJB_REGISTRATION_TABLE_WRAPS).toHaveLength(5);
+  });
   for (const post of ['05', '08', '12', '14', '15']) {
     it(`retires post ${post} artwork and sequence links without deleting the dated plan`, () => {
       expect(SJB_CALENDAR_POSTS.some(p => p.n === post)).toBe(true);
