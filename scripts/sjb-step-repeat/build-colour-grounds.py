@@ -1,4 +1,5 @@
 import re,subprocess
+from pattern import placements
 U=100
 def sym(path,sid):
     s=open(path).read()
@@ -18,19 +19,17 @@ V={
  'navy':('#0D0E21','Navy',{'bowl':'bowl-dark.svg','tp':'tp-white.svg','share':'share-cream-pink-dot.svg','cdm':'cdm-white.svg'}),
 }
 size={'tp':(12,None),'bowl':(None,8.5),'share':(10.5,None),'cdm':(10.5,None)}
-order=['bowl','tp','share','cdm']
 for k,(bg,name,files) in V.items():
     defs=[];ar={}
     for i,f in files.items():
         d,a=sym(f,i);defs.append(d);ar[i]=a
     uses=[]
-    for r in range(8):
-        for c in range(6):
-            i=order[(c+r)%4];w,h=size[i]
-            if w: w*=U;h=w/ar[i]
-            else: h*=U;w=h*ar[i]
-            x=c*1600+(1600-w)/2;y=r*1200+(1200-h)/2
-            uses.append(f'<use href="#{i}" xlink:href="#{i}" x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}"/>')
+    for i,cx,cy in placements():
+        w,h=size[i]
+        if w: w*=U;h=w/ar[i]
+        else: h*=U;w=h*ar[i]
+        x=cx-w/2;y=cy-h/2
+        uses.append(f'<use href="#{i}" xlink:href="#{i}" x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}"/>')
     svg=f'''<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="96in" height="96in" viewBox="0 0 9600 9600">
 <title>San Juan Bowl step and repeat 8 x 8 ft - {name} - TransPerfect, San Juan Bowl, Share.com, Casino del Mar</title>

@@ -1,0 +1,28 @@
+import unittest
+from collections import Counter
+from pattern import placements, ROW_ORDERS, ROW_OFFSETS
+
+
+class PatternTests(unittest.TestCase):
+    def test_equal_sponsor_presence(self):
+        self.assertEqual(Counter(logo for logo, _, _ in placements()),
+                         {'bowl': 12, 'tp': 12, 'share': 12, 'cdm': 12})
+
+    def test_rows_are_staggered(self):
+        self.assertTrue(all(a != b for a, b in zip(ROW_OFFSETS, ROW_OFFSETS[1:])))
+
+    def test_no_one_step_diagonal_cycle(self):
+        for previous, current in zip(ROW_ORDERS, ROW_ORDERS[1:]):
+            self.assertNotEqual(current[:-1], previous[1:])
+            self.assertNotEqual(current[1:], previous[:-1])
+
+    def test_wordmarks_fit_with_half_inch_edge_clearance(self):
+        for _, x, y in placements():
+            self.assertGreaterEqual(x - 600, 50)
+            self.assertLessEqual(x + 600, 9550)
+            self.assertGreaterEqual(y - 425, 50)
+            self.assertLessEqual(y + 425, 9550)
+
+
+if __name__ == '__main__':
+    unittest.main()

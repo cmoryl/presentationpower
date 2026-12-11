@@ -751,3 +751,7 @@
 - [x] Rework all 26 templates with supplied burst artwork, editable slanted sky/gold bars and consistent clear content areas; preserve sizes, originals and review restrictions.
 - [x] Rendered and inspected all 54 pages twice, corrected date/footer collisions; validated 36 PowerPoint packages, uploaded 78 versioned files and connected gallery/designer sources. Thirteen focused tests pass; public gallery at 1359×916 and 390×844 has no page errors or overflow.
 - [ ] Matching Canva masters remain blocked by the earlier unfaithful import/generation results; do not present alternatives as live matching files.
+
+## Step-and-repeat sponsor feedback · December 11
+- [x] Replace the diagonal-cycle generator with balanced staggered rows; retain existing grounds and unchanged sponsor artwork. Four pattern tests pass; white, sky, yellow and navy draft renders reviewed with equal sponsor presence, no clipping and reduced diagonal cycling. Live artwork is unchanged pending the correct logo.
+- [ ] Replace the supplied “share.” mark with the approved “share.com” master across white, sky, yellow and navy, refresh matching SVG/PDF/JPG/ZIP files together and visually verify. Blocked awaiting the correct sponsor logo; current live downloads remain unchanged.
