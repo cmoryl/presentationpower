@@ -707,6 +707,7 @@
 - [x] All sixteen hosted PNGs measured and metadata-clean with identical pixels; five tests pass; desktop/phone Spanish real downloads and English switching verified without overflow or page errors; automatic build OK. Saved artwork and not-for-release status preserved.
 - [x] Prepare and visually check four full-height Story drafts: South Alabama first/left, proportionally enlarged statistics, larger event details, corrected Spanish conference wrapping and prominent SANJUANBOWL.COM; existing player photos and restrictions retained.
 - [ ] Save four Canva drafts and refresh shared Story pictures/downloads and derivative handoffs after explicit preview approval, required by the Canva editing tool. Draft transactions and verification are recorded in docs/sjb-team-story-layout-review-2026-12-11.md.
+- [x] Rebuild the four Story drafts after Canva dropped the unsaved ones: no team records, team + mascot on two lines, date spelled out, gold band with kickoff and cyan rule; Stacked style rebuilt without the vertical line, Side-by-Side keeps its vertical divider. Preview awaiting approval.
 
 ## Event-home visual area browsing · December 11
 - [x] Replace the long simultaneous area listings with six compact category choices, existing labelled visual previews and one expanded area destination list; production note recorded without adding a public menu item.

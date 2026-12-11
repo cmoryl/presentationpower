@@ -38,3 +38,42 @@ The initial English draft edit used abbreviated element IDs and Canva rejected a
 ## Project checks
 
 The five team-matchup registry tests pass. The production-register suite retains three previously reported stale inventory/date/group expectations; no unrelated correction is included. The draft note extends the existing social production record rather than introducing a new navigation entry. Preview build reports OK.
+## Rebuild after Canva dropped the unsaved drafts (later December 11)
+
+The four draft transactions recorded above were no longer open when the next
+review started: re-reading each design returned the last saved version (team
+records still present, abbreviated date, single-line team names), and the
+earlier transaction IDs reported "not found". The approved direction was
+therefore rebuilt from the saved files in four new transactions:
+
+- Stacked EN `DAHdXDkDYg4` — transaction `545460500787891909`
+- Stacked ES `DAHdXNCemeo` — transaction `3654070141714825034`
+- Side-by-side EN `DAHdXBUGYQY` — transaction `2963893501142588982`
+- Side-by-side ES `DAHdXPcNVSg` — transaction `7604852915941481598`
+
+Reapplied in all four: both team-record panels deleted, team and mascot on two
+lines (SOUTH ALABAMA / JAGUARS or JAGUARES, FRESNO STATE / BULLDOGS), date
+spelled out in full, gold band carrying the date and kickoff, cyan rule above
+SANJUANBOWL.COM, and the Ticketera and CBS marks repositioned.
+
+## Vertical line removed from the Stacked style
+
+The Stacked posters carried a `Frame + corner slashes` image
+(`LBqV1jRztms3xVZy`, asset `MAHdVB_MPaI`) whose border drew vertical gold lines
+at the left and right edges in addition to the top and bottom rules. That
+element was deleted in both Stacked drafts and replaced with two horizontal
+gold rules (y=52 and y=1470) plus cyan corner accents, so the horizontal line
+is the only divider. The Side-by-Side pair keeps its frame and vertical
+divider, which is what separates the two teams in that layout.
+
+## Verification of the rebuilt drafts
+
+Pixel measurement of the Canva draft thumbnails confirms no gold column above
+15% of poster height in either Stacked poster (the side-by-side pair still
+shows its centre divider). Structured draft bounds confirm the date sits on
+one line inside the gold band, the kickoff line clears it, and no text runs
+past the canvas. A four-up review was inspected at full poster height.
+
+These are Canva thumbnails, not native-resolution exports. Nothing has been
+saved to Canva and no shared picture or download has been refreshed; all four
+remain **In progress · Not for release**.
