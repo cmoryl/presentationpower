@@ -13,7 +13,7 @@ export const SjbApplicationTemplates = forwardRef<HTMLDivElement, SjbApplication
   const shown = expanded ? rows : rows.slice(0, 4);
   return <div ref={ref} {...props} className={`mt-4 ${className}`}>
     <div className="flex flex-wrap items-center justify-between gap-2">
-      <span className="text-xs font-medium text-muted-foreground">{rows.length} editable templates · {rows.some(t => t.styledSourceUrl) ? "Styled sources · Canva matching pending" : "Canva versions awaiting selection"}</span>
+      <span className="text-xs font-medium text-muted-foreground">{rows.length} editable templates · {rows.some(t => t.styledSourceUrl) ? "Bar & burst edition · Canva matching pending" : "Canva versions awaiting selection"}</span>
       {hasModes && <div className="flex gap-1" role="group" aria-label={`${surface} template colour mode`}>{["light", "dark"].map(m => <Button key={m} size="sm" variant={mode === m ? "default" : "outline"} aria-pressed={mode === m} onClick={() => setMode(m)}>{m === "light" ? <Sun className="size-3.5" /> : <Moon className="size-3.5" />}{m === "light" ? "Light" : "Dark"}</Button>)}</div>}
     </div>
     <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">{shown.map(t => <article key={t.id} className="min-w-0 overflow-hidden rounded-md border border-border bg-card">

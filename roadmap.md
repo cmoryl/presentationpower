@@ -746,3 +746,8 @@
 ## Tailgate navigation cleanup · December 11
 - [x] Simplify only Tailgate browsing: text-only side menu, picture/title preview cards, fewer repeated labels and counters; preserve links and section-level release status.
 - [x] Eighteen focused checks pass and preview build is OK. Internal visual review remains unverified because the test-account sign-in service failed; no access bypass used.
+
+## Bowl application templates · Bar and burst direction
+- [x] Rework all 26 templates with supplied burst artwork, editable slanted sky/gold bars and consistent clear content areas; preserve sizes, originals and review restrictions.
+- [x] Rendered and inspected all 54 pages twice, corrected date/footer collisions; validated 36 PowerPoint packages, uploaded 78 versioned files and connected gallery/designer sources. Thirteen focused tests pass; public gallery at 1359×916 and 390×844 has no page errors or overflow.
+- [ ] Matching Canva masters remain blocked by the earlier unfaithful import/generation results; do not present alternatives as live matching files.

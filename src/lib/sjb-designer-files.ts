@@ -56,7 +56,7 @@ const SJB_DESIGNER_FILE_SOURCES: readonly SjbDesignerFile[] = [
   ...SJB_APPLICATION_TEMPLATES.filter(t => t.styledSourceUrl && t.proofUrl).map(t => ({
     id: `application-${t.id}`, title: `${t.title} · ${t.size} · ${t.mode}`, area: 'Print & event materials' as const,
     state: 'Review · Not for release', updated: '2026-12-11', image: t.previewUrl,
-    note: 'Styled editable PowerPoint pages and PDF proof. Original source retained; matching Canva master pending. Static artwork, not animation, alpha output or print certification.',
+    note: 'Bar-and-burst edition · Supplied burst artwork, editable slanted bars and unchanged shield; clean content areas. Styled PowerPoint pages and PDF proof. Original source retained; matching Canva master pending. Static artwork, not animation, alpha output or print certification.',
     files: [
       ...(t.styledSourceUrl ? [{ label: 'Styled editable PowerPoint', url: t.styledSourceUrl, kind: 'source' as const }] : []),
       ...(t.proofUrl ? [{ label: 'Styled PDF proof', url: t.proofUrl, kind: 'print' as const }] : []),

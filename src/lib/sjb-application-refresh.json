@@ -7,7 +7,7 @@
     "pages": 8,
     "width": 1920,
     "height": 1080,
-    "source": "sjb-application-presentation-light-v2.pptx"
+    "source": "sjb-application-presentation-light-v3.pptx"
   },
   {
     "id": "presentation-dark",
@@ -17,7 +17,7 @@
     "pages": 8,
     "width": 1920,
     "height": 1080,
-    "source": "sjb-application-presentation-dark-v2.pptx"
+    "source": "sjb-application-presentation-dark-v3.pptx"
   },
   {
     "id": "av-sequence-hd-light",
@@ -27,7 +27,7 @@
     "pages": 4,
     "width": 1920,
     "height": 1080,
-    "source": "sjb-application-av-sequence-hd-light-v2.pptx"
+    "source": "sjb-application-av-sequence-hd-light-v3.pptx"
   },
   {
     "id": "holding-hd-light",
@@ -37,7 +37,7 @@
     "pages": 1,
     "width": 1920,
     "height": 1080,
-    "source": "sjb-application-holding-hd-light-v2.pptx"
+    "source": "sjb-application-holding-hd-light-v3.pptx"
   },
   {
     "id": "speaker-hd-light",
@@ -47,7 +47,7 @@
     "pages": 1,
     "width": 1920,
     "height": 1080,
-    "source": "sjb-application-speaker-hd-light-v2.pptx"
+    "source": "sjb-application-speaker-hd-light-v3.pptx"
   },
   {
     "id": "opening-hd-light",
@@ -57,7 +57,7 @@
     "pages": 1,
     "width": 1920,
     "height": 1080,
-    "source": "sjb-application-opening-hd-light-v2.pptx"
+    "source": "sjb-application-opening-hd-light-v3.pptx"
   },
   {
     "id": "closing-hd-light",
@@ -67,7 +67,7 @@
     "pages": 1,
     "width": 1920,
     "height": 1080,
-    "source": "sjb-application-closing-hd-light-v2.pptx"
+    "source": "sjb-application-closing-hd-light-v3.pptx"
   },
   {
     "id": "av-sequence-portrait-light",
@@ -77,7 +77,7 @@
     "pages": 4,
     "width": 1080,
     "height": 1920,
-    "source": "sjb-application-av-sequence-portrait-light-v2.pptx"
+    "source": "sjb-application-av-sequence-portrait-light-v3.pptx"
   },
   {
     "id": "opening-portrait-light",
@@ -87,7 +87,7 @@
     "pages": 1,
     "width": 1080,
     "height": 1920,
-    "source": "sjb-application-opening-portrait-light-v2.pptx"
+    "source": "sjb-application-opening-portrait-light-v3.pptx"
   },
   {
     "id": "closing-portrait-light",
@@ -97,7 +97,7 @@
     "pages": 1,
     "width": 1080,
     "height": 1920,
-    "source": "sjb-application-closing-portrait-light-v2.pptx"
+    "source": "sjb-application-closing-portrait-light-v3.pptx"
   },
   {
     "id": "av-sequence-hd-dark",
@@ -107,7 +107,7 @@
     "pages": 4,
     "width": 1920,
     "height": 1080,
-    "source": "sjb-application-av-sequence-hd-dark-v2.pptx"
+    "source": "sjb-application-av-sequence-hd-dark-v3.pptx"
   },
   {
     "id": "holding-hd-dark",
@@ -117,7 +117,7 @@
     "pages": 1,
     "width": 1920,
     "height": 1080,
-    "source": "sjb-application-holding-hd-dark-v2.pptx"
+    "source": "sjb-application-holding-hd-dark-v3.pptx"
   },
   {
     "id": "speaker-hd-dark",
@@ -127,7 +127,7 @@
     "pages": 1,
     "width": 1920,
     "height": 1080,
-    "source": "sjb-application-speaker-hd-dark-v2.pptx"
+    "source": "sjb-application-speaker-hd-dark-v3.pptx"
   },
   {
     "id": "opening-hd-dark",
@@ -137,7 +137,7 @@
     "pages": 1,
     "width": 1920,
     "height": 1080,
-    "source": "sjb-application-opening-hd-dark-v2.pptx"
+    "source": "sjb-application-opening-hd-dark-v3.pptx"
   },
   {
     "id": "closing-hd-dark",
@@ -147,7 +147,7 @@
     "pages": 1,
     "width": 1920,
     "height": 1080,
-    "source": "sjb-application-closing-hd-dark-v2.pptx"
+    "source": "sjb-application-closing-hd-dark-v3.pptx"
   },
   {
     "id": "av-sequence-portrait-dark",
@@ -157,7 +157,7 @@
     "pages": 4,
     "width": 1080,
     "height": 1920,
-    "source": "sjb-application-av-sequence-portrait-dark-v2.pptx"
+    "source": "sjb-application-av-sequence-portrait-dark-v3.pptx"
   },
   {
     "id": "opening-portrait-dark",
@@ -167,7 +167,7 @@
     "pages": 1,
     "width": 1080,
     "height": 1920,
-    "source": "sjb-application-opening-portrait-dark-v2.pptx"
+    "source": "sjb-application-opening-portrait-dark-v3.pptx"
   },
   {
     "id": "closing-portrait-dark",
@@ -177,7 +177,7 @@
     "pages": 1,
     "width": 1080,
     "height": 1920,
-    "source": "sjb-application-closing-portrait-dark-v2.pptx"
+    "source": "sjb-application-closing-portrait-dark-v3.pptx"
   },
   {
     "id": "letterhead-letter",
@@ -187,7 +187,7 @@
     "pages": 1,
     "width": 816,
     "height": 1056,
-    "source": "sjb-application-letterhead-letter-v2.pptx"
+    "source": "sjb-application-letterhead-letter-v3.pptx"
   },
   {
     "id": "fact-sheet-letter",
@@ -197,7 +197,7 @@
     "pages": 1,
     "width": 816,
     "height": 1056,
-    "source": "sjb-application-fact-sheet-letter-v2.pptx"
+    "source": "sjb-application-fact-sheet-letter-v3.pptx"
   },
   {
     "id": "report-letter",
@@ -207,7 +207,7 @@
     "pages": 2,
     "width": 816,
     "height": 1056,
-    "source": "sjb-application-report-letter-v2.pptx"
+    "source": "sjb-application-report-letter-v3.pptx"
   },
   {
     "id": "letterhead-a4",
@@ -217,7 +217,7 @@
     "pages": 1,
     "width": 794,
     "height": 1123,
-    "source": "sjb-application-letterhead-a4-v2.pptx"
+    "source": "sjb-application-letterhead-a4-v3.pptx"
   },
   {
     "id": "fact-sheet-a4",
@@ -227,7 +227,7 @@
     "pages": 1,
     "width": 794,
     "height": 1123,
-    "source": "sjb-application-fact-sheet-a4-v2.pptx"
+    "source": "sjb-application-fact-sheet-a4-v3.pptx"
   },
   {
     "id": "report-a4",
@@ -237,7 +237,7 @@
     "pages": 2,
     "width": 794,
     "height": 1123,
-    "source": "sjb-application-report-a4-v2.pptx"
+    "source": "sjb-application-report-a4-v3.pptx"
   },
   {
     "id": "holding-4k-light",
@@ -247,7 +247,7 @@
     "pages": 1,
     "width": 3840,
     "height": 2160,
-    "source": "sjb-application-holding-4k-light-v2.pptx"
+    "source": "sjb-application-holding-4k-light-v3.pptx"
   },
   {
     "id": "holding-4k-dark",
@@ -257,6 +257,6 @@
     "pages": 1,
     "width": 3840,
     "height": 2160,
-    "source": "sjb-application-holding-4k-dark-v2.pptx"
+    "source": "sjb-application-holding-4k-dark-v3.pptx"
   }
 ]

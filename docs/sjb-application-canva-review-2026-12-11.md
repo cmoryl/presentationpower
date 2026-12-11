@@ -22,3 +22,8 @@ Created review-only alternatives (not approved, not for release):
 
 ## Remaining work
 Matching Canva files require a faithful import path or reconstruction and full page/size/logo/copy checks. Existing sources remain available; no artwork or approval is silently replaced by generated alternatives. No Canva sharing permissions were changed.
+
+## Bar-and-burst edition · v3
+All 26 templates (54 pages) now use the supplied December 10 comic burst on expressive covers/holding/opening screens, unchanged shield artwork, editable slanted sky/gold bars and quiet content areas. Documents retain Geist typography; screen display headings use the existing condensed italic face. Previous v2 and issued originals remain unchanged.
+
+All 54 pages were rendered and inspected twice. The first pass revealed gold bars too close to date text and footer collisions in fact-sheet/report pages; these were corrected and re-rendered. All 36 PowerPoint packages pass schema validation; this is not an Office-opening or press certification. Uploaded 78 files (26 previews, 26 PDFs, 26 PowerPoints), connected through the shared registry for gallery and designer sources. Burst artwork remains an embedded source image; bars and text are editable objects. Matching Canva masters remain unfinished for the previously documented import/fidelity reasons; no new Canva alternatives were generated or presented as matching files.

@@ -6,8 +6,9 @@ import JSZip from 'jszip';
 import { repairContentTypes } from '../src/lib/pptx-content-types';
 import type { SjbApplicationTemplate } from '../src/lib/sjb-application-templates';
 import { SJB_EVENT, SJB_COLORS, SJB_LOGOS } from '../src/lib/san-juan-bowl';
+import burst from '../src/assets/sjb-brand-burst/sjb-burst-transparent.png.asset.json';
 
-const out = '/tmp/sjb-application-refresh';
+const out = '/tmp/sjb-application-refresh-v3';
 fs.mkdirSync(out, { recursive: true });
 // Read the fixed original inventory without evaluating Vite's browser asset globs.
 const inventory = fs.readFileSync('src/lib/sjb-application-templates.ts', 'utf8').match(/const originalTemplates[^=]*=\s*(\[[\s\S]*?\n\]);/);
@@ -15,6 +16,9 @@ if (!inventory?.[1]) throw new Error('Original template inventory is unavailable
 const SJB_APPLICATION_TEMPLATES = JSON.parse(inventory[1].replace(/(?:source|preview)\d+\.url/g, '""')) as SjbApplicationTemplate[];
 const color = (id: string) => { const c = SJB_COLORS.find(c => c.id === id); if (!c) throw new Error(`Missing colour ${id}`); return c.hex.slice(1); };
 const C = { navy: color('navy'), sky: color('sky'), gold: color('gold'), white: color('white') };
+const burstResponse = await fetch(`http://localhost:8080${burst.url}`);
+if (!burstResponse.ok) throw new Error('Supplied burst artwork is unavailable');
+const burstData = `image/png;base64,${Buffer.from(await burstResponse.arrayBuffer()).toString('base64')}`;
 const site = new URL(SJB_EVENT.websiteUrl).hostname.replace(/^www\./, '').toUpperCase();
 for (const logo of SJB_LOGOS) {
  const response = await fetch(`http://localhost:8080${logo.png}`);
@@ -39,14 +43,20 @@ function draw(p: pptxgen, t: Template, page: number) {
  const box = (x: number,y: number,bw: number,bh: number,fill: string) => s.addShape(p.ShapeType.rect,{x,y,w:bw,h:bh,line:{color:fill,transparency:100},fill:{color:fill}});
  const txt = (v: string,x: number,y: number,bw: number,bh: number,size: number,bold=false,opts: Record<string, unknown>={}) => s.addText(v,{x,y,w:bw,h:bh,fontFace:bold&&!doc?'Barlow Condensed':'Geist',fontSize:size*scale,color:ink,bold,margin:0,breakLine:false,valign:'mid',...opts});
  const badge = (x: number,y: number,size: number) => s.addImage({data:logoData(dark),x,y,w:size,h:size});
+ const burstBadge = (x: number, y: number, bw: number) => {
+  const bh = bw * 1086 / 1448;
+  s.addImage({data:burstData,x,y,w:bw,h:bh});
+  const size=bh*.66;badge(x+(bw-size)/2,y+(bh-size)/2,size);
+ };
+ const slant = (x: number,y: number,bw: number,bh: number,fill: string) => s.addShape(p.ShapeType.parallelogram,{x,y,w:bw,h:bh,adjustPoint:.16,line:{color:fill,transparency:100},fill:{color:fill}});
  s.background = { color: ground };
  // Flat ribbon geometry is supporting artwork, not a modification of the supplied badge.
- const ribbon = (y: number) => {box(0,y,w,min*.035,C.sky);box(0,y+min*.035,w,min*.018,C.gold);};
- const footer = () => { box(m,h-m*.82,w-m*2,min*.012,C.gold);txt(site,m,h-m*.63,w-m*2,min*.2,11,true,{align:'right'}); };
- const header = (label: string) => { badge(m,m,min*.83/7.5);txt(label,m+min*.16,m,w-m*2-min*.2,min*.3,12,true,{align:'right'});box(m,m+min*.36,w-m*2,min*.012,C.gold); };
+ const ribbon = (y: number) => {slant(-m,y,w*.66,min*.065,C.sky);slant(w*.63,y,w*.4,min*.065,C.gold);box(0,y+min*.065,w,min*.009,dark?C.white:C.navy);};
+ const footer = () => { slant(m,h-m*.82,w*.19,min*.025,C.gold);slant(m+w*.21,h-m*.82,w*.13,min*.025,C.sky);txt(site,m,h-m*.63,w-m*2,min*.2,11,true,{align:'right'}); };
+ const header = (label: string) => { badge(m,m,min*.83/7.5);txt(label,m+min*.16,m,w-m*2-min*.2,min*.3,12,true,{align:'right'}); };
  if (doc) {
   const ls = min*.155; badge(m,m,ls); txt('TRANSPERFECT',m+ls+.18,m+.07,w-m*2-ls-.18,.2,10,true);txt(SJB_EVENT.shortName.toUpperCase(),m+ls+.18,m+.3,w-m*2-ls-.18,.28,17,true);
-  box(m,m+ls+.18,w-m*2,.025,C.gold); footer();
+  slant(m,m+ls+.18,w*.55,.05,C.sky);slant(m+w*.57,m+ls+.18,w*.24,.05,C.gold); footer();
   const top=m+ls+.5, content=w-m*2;
   if(t.family==='letterhead') {
    txt('[Recipient / organisation]',m,top,content,.3,13,true);txt('[Date]',m,top+.48,content,.25,11);
@@ -57,13 +67,14 @@ function draw(p: pptxgen, t: Template, page: number) {
    txt('EVENT FACT SHEET',m,top,content,.65,29,true);txt(SJB_EVENT.name,m,top+.78,content,.42,17,true);
    const facts=[['GAME DATE',SJB_EVENT.datesLabel],['VENUE',SJB_EVENT.venue],['LOCATION',SJB_EVENT.city],['KICKOFF',SJB_EVENT.kickoffLabel],['MATCHUP',`${SJB_EVENT.away.name} vs ${SJB_EVENT.home.name}`]];
    facts.forEach(([label,value],i)=>{const y=top+1.35+i*.65;box(m,y+.55,content,.008,C.sky);txt(label??'',m,y,content*.3,.3,10,true);txt(value??'',m+content*.33,y,content*.67,.5,13,true);});
-   txt('[Approved event overview]',m,top+4.85,content,.3,14,true);txt('[Additional confirmed information and contact]',m,top+5.3,content,.65,11);
+   txt('[Approved event overview]',m,top+4.45,content,.3,14,true);txt('[Additional confirmed information and contact]',m,top+4.85,content,.5,11);
   } else if(page===0) {
-   txt('EVENT REPORT',m,top,content,.4,13,true);txt('[Report title]',m,top+.75,content,1.3,38,true);box(m,top+2.25,content*.38,.06,C.gold);
-   txt(SJB_EVENT.name,m,top+2.75,content,.6,19,true);txt(SJB_EVENT.datesLabel,m,top+3.5,content,.35,13);txt('[Author / department]',m,top+4.1,content,.5,13);
+   txt('EVENT REPORT',m,top,content,.4,13,true);txt('[Report title]',m,top+.75,content,1.3,38,true);slant(m,top+2.25,content*.38,.08,C.gold);
+   s.addImage({data:burstData,x:w*.52,y:top+2.5,w:w*.4,h:w*.4*1086/1448});
+   txt(SJB_EVENT.name,m,top+2.75,content*.53,.9,19,true);txt(SJB_EVENT.datesLabel,m,top+3.85,content*.53,.55,13);txt('[Author / department]',m,top+4.55,content,.5,13);
   } else {
    txt('[Section title]',m,top,content,.7,29,true);
-   ['Approved summary','Key findings','Next steps'].forEach((name,i)=>{const y=top+1.1+i*1.7;txt(`0${i+1}`,m,y,.4,.4,14,true,{color:C.navy});txt(name.toUpperCase(),m+.55,y,content-.55,.4,15,true);box(m+.55,y+.52,content-.55,.012,C.gold);txt(i===1?'[Sourced findings and citations]':i===2?'[Approved actions]':'[Approved summary]',m+.55,y+.7,content-.55,.75,12,false,{valign:'top'});});
+   ['Approved summary','Key findings','Next steps'].forEach((name,i)=>{const y=top+1.1+i*1.5;txt(`0${i+1}`,m,y,.4,.4,14,true,{color:C.navy});txt(name.toUpperCase(),m+.55,y,content-.55,.4,15,true);box(m+.55,y+.52,content-.55,.012,C.gold);txt(i===1?'[Sourced findings and citations]':i===2?'[Approved actions]':'[Approved summary]',m+.55,y+.7,content-.55,.75,12,false,{valign:'top'});});
   }
  } else if(t.family==='presentation' && page>1 && page<7) {
   header(SJB_EVENT.shortName.toUpperCase()); const kind=slides[page]??'agenda';
@@ -73,7 +84,7 @@ function draw(p: pptxgen, t: Template, page: number) {
    box(w*.55,min*.34,w*.38,h*.42,C.sky);txt('[Approved image]',w*.58,min*.47,w*.32,.65,22,true,{color:C.navy,align:'center'});
   } else {
    const count=kind==='comparison'?2:kind==='partners'?3:4,gap=min*.05,cw=(w-m*2-gap*(count-1))/count;
-   for(let i=0;i<count;i++){const x=m+i*(cw+gap);box(x,min*.35,cw,min*.025,i%2?C.sky:C.gold);txt(`0${i+1}`,x,min*.4,cw,.6,38,true);txt(kind==='partners'?'[Partner logo]':`[${kind==='timeline'?'Milestone':'Item'} ${i+1}]`,x,min*.51,cw,.8,23,true);txt('[Approved detail]',x,min*.65,cw,1.1,19,false,{valign:'top'});}
+   for(let i=0;i<count;i++){const x=m+i*(cw+gap);slant(x,min*.35,cw,min*.055,i%2?C.sky:C.gold);txt(`0${i+1}`,x,min*.43,cw,.6,38,true);txt(kind==='partners'?'[Partner logo]':`[${kind==='timeline'?'Milestone':'Item'} ${i+1}]`,x,min*.55,cw,.8,23,true);txt('[Approved detail]',x,min*.69,cw,1.1,19,false,{valign:'top'});}
   }footer();
  } else {
   const seq=t.family==='av-sequence'||t.family==='portrait-sequence';
@@ -85,20 +96,20 @@ function draw(p: pptxgen, t: Template, page: number) {
    txt('[Role / organisation]',m+min*.22,h*.865,w-m*2-min*.22,h*.06,20);
    txt(site,m,h*.95,w-m*2,h*.025,10,true,{align:'right'});
   } else if(portrait) {
-   badge((w-min*.55)/2,m,min*.55);ribbon(h*.36);
+   burstBadge(w*.04,m,w*.92);ribbon(h*.37);
    const title=kind==='holding'?'WELCOME':kind==='closing'?'[CLOSING HEADLINE]':kind==='section'?'[SECTION TITLE]':SJB_EVENT.shortName.toUpperCase();
    txt(title,m,h*.44,w-m*2,h*.13,48,true,{align:'center',italic:true});
-   box(w*.3,h*.6,w*.4,min*.022,C.gold);
+   slant(w*.16,h*.60,w*.68,min*.022,C.gold);
    txt(SJB_EVENT.datesLabel,m,h*.645,w-m*2,h*.047,23,true,{align:'center'});
    txt(SJB_EVENT.venue,m,h*.705,w-m*2,h*.06,21,true,{align:'center'});
    txt(SJB_EVENT.city,m,h*.775,w-m*2,h*.04,18,false,{align:'center'});footer();
   } else {
-   const ls=min*.47;badge(w-ls-m,(h-ls)/2-.15,ls);
-   box(0,h*.16,w*.59,min*.032,C.sky);box(0,h*.16+min*.032,w*.45,min*.018,C.gold);
+   burstBadge(w*.57,h*.17,w*.42);
+   slant(-m,h*.15,w*.58,min*.075,C.sky);slant(w*.04,h*.15+min*.085,w*.38,min*.035,C.gold);
    const title=kind==='holding'?'WELCOME':kind==='closing'?'[CLOSING HEADLINE]':kind==='section'?'[SECTION TITLE]':SJB_EVENT.shortName.toUpperCase();
    txt('TRANSPERFECT',m,h*.24,w*.5,.3,16,true);
    txt(title,m,h*.32,w*.53,h*.23,50,true,{italic:true});
-   box(m,h*.59,w*.21,min*.025,C.gold);
+   slant(m,h*.60,w*.49,min*.025,C.gold);
    txt(kind==='section'?'[Section introduction]':SJB_EVENT.datesLabel,m,h*.645,w*.54,.44,23,true);
    txt(SJB_EVENT.venue,m,h*.724,w*.54,.38,20);txt(SJB_EVENT.city,m,h*.8,w*.54,.3,16);footer();
   }
@@ -118,10 +129,10 @@ for(const [key,templates] of groups) {
  for(const t of templates) {
   const individual=newDeck(t,`${SJB_EVENT.shortName} · ${t.title} · ${t.mode} · Review`);
   for(let i=0;i<t.pages;i++){draw(master,t,i);draw(individual,t,i);}
-  const source=`sjb-application-${t.id}-v2.pptx`;await individual.writeFile({fileName:path.join(out,source)});
+  const source=`sjb-application-${t.id}-v3.pptx`;await individual.writeFile({fileName:path.join(out,source)});
   manifest.push({id:t.id,master:key,firstPage:current,lastPage:current+t.pages-1,pages:t.pages,width:t.width,height:t.height,source});current+=t.pages;
  }
- await master.writeFile({fileName:path.join(out,`sjb-master-${key}-v2.pptx`)});
+ await master.writeFile({fileName:path.join(out,`sjb-master-${key}-v3.pptx`)});
 }
 fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify(manifest,null,2));
 // Static templates carry restrictions in document metadata, not presenter notes.
