@@ -705,6 +705,8 @@
 ## Team announcement social sizing · December 11
 - [x] Refresh both existing team announcement looks at square 1080×1080, feed 1080×1350, story 1080×1920 and link 1200×628 in English and Spanish from their saved Canva originals.
 - [x] All sixteen hosted PNGs measured and metadata-clean with identical pixels; five tests pass; desktop/phone Spanish real downloads and English switching verified without overflow or page errors; automatic build OK. Saved artwork and not-for-release status preserved.
+- [x] Prepare and visually check four full-height Story drafts: South Alabama first/left, proportionally enlarged statistics, larger event details, corrected Spanish conference wrapping and prominent SANJUANBOWL.COM; existing player photos and restrictions retained.
+- [ ] Save four Canva drafts and refresh shared Story pictures/downloads and derivative handoffs after explicit preview approval, required by the Canva editing tool. Draft transactions and verification are recorded in docs/sjb-team-story-layout-review-2026-12-11.md.
 
 ## Event-home visual area browsing · December 11
 - [x] Replace the long simultaneous area listings with six compact category choices, existing labelled visual previews and one expanded area destination list; production note recorded without adding a public menu item.
