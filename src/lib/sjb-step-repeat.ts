@@ -1,11 +1,11 @@
-import skySvg from '@/assets/sjb-step-repeat/v8/sjb-step-repeat-8x8ft-sky-v8-scatter.svg.asset.json';
-import skyPdf from '@/assets/sjb-step-repeat/v8/sjb-step-repeat-8x8ft-sky-v8-scatter.pdf.asset.json';
-import skyJpg from '@/assets/sjb-step-repeat/v8/sjb-step-repeat-8x8ft-sky-v8-scatter-preview.jpg.asset.json';
-import skyZip from '@/assets/sjb-step-repeat/v8/sjb-step-repeat-8x8ft-sky-v8-scatter.zip.asset.json';
-import yellowSvg from '@/assets/sjb-step-repeat/v8/sjb-step-repeat-8x8ft-yellow-v8-scatter.svg.asset.json';
-import yellowPdf from '@/assets/sjb-step-repeat/v8/sjb-step-repeat-8x8ft-yellow-v8-scatter.pdf.asset.json';
-import yellowJpg from '@/assets/sjb-step-repeat/v8/sjb-step-repeat-8x8ft-yellow-v8-scatter-preview.jpg.asset.json';
-import yellowZip from '@/assets/sjb-step-repeat/v8/sjb-step-repeat-8x8ft-yellow-v8-scatter.zip.asset.json';
+import skySvg from '@/assets/sjb-step-repeat/v9/sjb-step-repeat-8x8ft-sky-v9-scatter.svg.asset.json';
+import skyPdf from '@/assets/sjb-step-repeat/v9/sjb-step-repeat-8x8ft-sky-v9-scatter.pdf.asset.json';
+import skyJpg from '@/assets/sjb-step-repeat/v9/sjb-step-repeat-8x8ft-sky-v9-scatter-preview.jpg.asset.json';
+import skyZip from '@/assets/sjb-step-repeat/v9/sjb-step-repeat-8x8ft-sky-v9-scatter.zip.asset.json';
+import yellowSvg from '@/assets/sjb-step-repeat/v7/sjb-step-repeat-8x8ft-yellow-v7-scatter.svg.asset.json';
+import yellowPdf from '@/assets/sjb-step-repeat/v7/sjb-step-repeat-8x8ft-yellow-v7-scatter.pdf.asset.json';
+import yellowJpg from '@/assets/sjb-step-repeat/v7/sjb-step-repeat-8x8ft-yellow-v7-scatter-preview.jpg.asset.json';
+import yellowZip from '@/assets/sjb-step-repeat/v7/sjb-step-repeat-8x8ft-yellow-v7-scatter.zip.asset.json';
 import navySvg from '@/assets/sjb-step-repeat/v7/sjb-step-repeat-8x8ft-navy-v7-scatter.svg.asset.json';
 import navyPdf from '@/assets/sjb-step-repeat/v7/sjb-step-repeat-8x8ft-navy-v7-scatter.pdf.asset.json';
 import navyJpg from '@/assets/sjb-step-repeat/v7/sjb-step-repeat-8x8ft-navy-v7-scatter-preview.jpg.asset.json';
@@ -17,7 +17,7 @@ import cdm from '@/assets/sjb-step-repeat/sjb-sponsor-casino-del-mar-logo-vector
 import zip from '@/assets/sjb-step-repeat/v7/sjb-step-repeat-8x8ft-white-v7-scatter.zip.asset.json';
 
 /** December 11 v7: scatter pattern with 2.5 in minimum logo clear space (v4/v5 files kept).
- * share.com, no box: white ground = navy letters + pink dot; sky/yellow/navy = official white letters + pink dot (team choice Dec 11; sky/yellow v8).
+ * share.com, no box: white ground = navy letters + pink dot; yellow = navy letters (v7); sky = all-white TP/CDM/share.com letters, Bowl badge full colour (v9); navy = official white letters (team choice Dec 11).
  * 96 × 96 inches, no bleed until printer confirmation; not a production approval. */
 export const SJB_STEP_REPEAT = {
   sizeLabel: '8 × 8 ft (96 × 96 in)', canvaUrl: 'https://www.canva.com/d/QgAoTyIvm-b2jO5', status: 'In progress · Not for release',
@@ -41,7 +41,7 @@ const colourFiles = (k: string, svg: string, pdf: string, jpg: string, zip: stri
 /** Live Canva files are the v5 PDF imports: logos movable, logo artwork placed unchanged.
  * White/sky/yellow Canva files re-imported from v7 (Dec 11); navy stays the v5 import (logo unchanged). */
 export const SJB_STEP_REPEAT_COLOURS = [
-  { key: 'sky', canvaUrl: 'https://www.canva.com/d/gQMXCBlJBzR0vJn', name: 'Light blue', preview: skyJpg.url, files: colourFiles('sky', skySvg.url, skyPdf.url, skyJpg.url, skyZip.url) },
-  { key: 'yellow', canvaUrl: 'https://www.canva.com/d/u7wDDQijEdXMxEr', name: 'Yellow', preview: yellowJpg.url, files: colourFiles('yellow', yellowSvg.url, yellowPdf.url, yellowJpg.url, yellowZip.url) },
+  { key: 'sky', canvaUrl: 'https://www.canva.com/d/wPO7yxtMgkNzBjM', name: 'Light blue', preview: skyJpg.url, files: colourFiles('sky', skySvg.url, skyPdf.url, skyJpg.url, skyZip.url) },
+  { key: 'yellow', canvaUrl: 'https://www.canva.com/d/rLs-rxAvYUOccKK', name: 'Yellow', preview: yellowJpg.url, files: colourFiles('yellow', yellowSvg.url, yellowPdf.url, yellowJpg.url, yellowZip.url) },
   { key: 'navy', canvaUrl: 'https://www.canva.com/d/yAoBiC4HW9ELqoy', name: 'Navy', preview: navyJpg.url, files: colourFiles('navy', navySvg.url, navyPdf.url, navyJpg.url, navyZip.url) },
 ] as const;
