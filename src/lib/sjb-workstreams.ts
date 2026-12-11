@@ -77,7 +77,7 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     previews: [],
     links: [{ label: 'Bowl home', url: '/events/san-juan-bowl' }],
     specs: ['Two custom hero backgrounds in the home rotation, laid out with open navy on the left for the headline and the feature on the right.'],
-    direction: ['VS, pre-game and halftime are finished key art in the current vector style (Comic Burst, halftone sweep, giveaway-card dimensional type); supplied team and EGC logos unchanged; performers are background-removed cut-outs with sticker outlines; South Alabama left.', 'Feature plates share one burst center and a measured safe stage (v4, 2026-12-10).'],
+    direction: ['VS, pre-game and halftime are finished key art in the current vector style (Comic Burst, halftone sweep, giveaway-card dimensional type); supplied team and EGC logos unchanged; performers are background-removed cut-outs with sticker outlines; South Alabama left.', 'Feature plates share one burst center and a measured safe stage (v4, 2026-12-10). v6: performers and burst integrated as light into the scene (no sticker outlines); single grade per plate.'],
     open: ['Team logo use approval not recorded; EGC, Corp. approval required (EGC guidelines forbid photo alteration); Myke Towers promotion approval not recorded.', 'Pre-game plate crops the EGC group photo to chest-up; EGC guidelines forbid photo crops/alterations, so EGC, Corp. approval required before release.'],
   },
   {
