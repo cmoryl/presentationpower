@@ -89,15 +89,7 @@ export function SjbHero() {
     ["Sec", Math.floor(left / 1e3) % 60],
   ] as const;
   const logo = SJB_LOGOS.find((l) => l.id === "dark");
-  const navy = hex("navy"), gold = hex("gold"), sky = hex("sky");
-  const ticker = [
-    SJB_EVENT.matchupLabel,
-    SJB_EVENT.datesLabel,
-    SJB_EVENT.venue,
-    SJB_EVENT.city,
-    SJB_EVENT.kickoffLabel,
-    "SANJUANBOWL.COM",
-  ];
+  const navy = hex("navy"), gold = hex("gold");
 
   return (
     <section ref={heroRef} data-sjb-masthead aria-label={SJB_EVENT.name}
@@ -222,19 +214,6 @@ export function SjbHero() {
         ))}
       </div>
       <SjbSiteNav />
-      <div className="relative border-t border-white/15 py-2" style={{ background: `${navy}cc` }}>
-        <p className="sr-only">{ticker.join(" · ")}</p>
-        <div aria-hidden className="overflow-hidden">
-          <div className="sjb-marquee flex w-max items-center gap-6 whitespace-nowrap px-3 text-sm font-bold italic uppercase tracking-[0.15em]">
-            {[...ticker, ...ticker, ...ticker, ...ticker].map((t, n) => (
-              <span key={n} className="flex items-center gap-6">
-                <span style={{ color: t === "SANJUANBOWL.COM" ? gold : "rgba(255,255,255,0.8)" }}>{t}</span>
-                <span className="sjb-pulse-bar inline-block h-3 w-[3px] rounded-full" style={{ background: n % 2 ? sky : gold }} />
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
     </section>
   );
 }
