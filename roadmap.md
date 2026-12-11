@@ -759,4 +759,4 @@
 - [x] Step-and-repeat: Scatter v5 with clear space, print + Canva rebuilt
 - [x] Add Pairs, Mirror and Shuffle logo-order options on all four backdrop colours, preserving Scatter, official logos and release restrictions; verify previews and downloads. Twelve matching SVG/PDF/ZIP sets; current Canva links remain for Scatter only.
 - [x] Mobile ticket banner (Ticketera) part 1 wired; [ ] layered SVGs wait for part 2.
-- [ ] Search online for share.com light-background logo / brand kit.
+- [x] Searched for share.com light-background logo: no public kit; trademark filing (Dec 9) specifies white letters, pink dot on dark blue. Box stays; dark-ink version must come from TransPerfect Technologies (owner).
