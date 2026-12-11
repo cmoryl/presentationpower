@@ -762,7 +762,11 @@
 - [x] Searched for share.com light-background logo: no public kit; trademark filing (Dec 9) specifies white letters, pink dot on dark blue. Box stays; dark-ink version must come from TransPerfect Technologies (owner).
 
 ## Bowl engineering audit and safe cleanup · December 11
-- [ ] Audit Bowl frontend, backend/data flows, public/share behavior, assets and build weight; report only confirmed findings with evidence.
-- [ ] Reproduce current Bowl errors on representative desktop/phone public and signed-in flows without bypassing access.
-- [ ] Propose an ordered, reversible cleanup plan that preserves old URLs, issued artwork, Canva sources, approvals and private files; obtain approval before application-code changes.
-- [ ] After approval: remove only proven-unused code/files, fix confirmed bugs, reduce Bowl build/bundle weight, add focused regression tests and verify affected flows.
+- [x] Audit Bowl frontend, backend/data flows, public/share behavior, assets and build weight; report only confirmed findings with evidence.
+- [x] Reproduce current Bowl errors on representative desktop/phone public flows without bypassing access; verify shirt destinations, phone picker and public page health.
+- [x] Approve and apply an ordered, reversible cleanup preserving old URLs, issued artwork, Canva sources, approvals and private files.
+- [x] Fix confirmed error-handling, Canva revision/reporting/cache and scoped-query bugs; add regression coverage.
+- [x] Replace 4,661 eager pointer imports with one parity-checked inventory; split public area previews into parity-checked per-area files loaded on demand.
+- [x] Remove five unused components, four Python caches and 21 byte-identical local duplicates (22,719,157 bytes) while retaining every hosted pointer; all 21 hosted URLs return 200.
+- [x] Verify 50 focused tests, full TypeScript, latest build and 15 public desktop/phone pages; record evidence and remaining failures in `docs/SJB-ENGINEERING-AUDIT-2026-12-11.md`.
+- [ ] Signed-in/admin browser verification remains blocked: no matching owner session and temporary test-user creation returns HTTP 500. Full suite retains 19 unrelated/stale failures in 12 files; do not rewrite expectations without a content-owner decision.
