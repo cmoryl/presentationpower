@@ -459,3 +459,6 @@ Decision: keep A current and original B/C intact; publish a partial B reference 
 
 ## 2026-12-11 — Bowl runtime and build weight use checked projections
 Decision: public area strips load their own generated public-only area file; staff load the full catalogue on demand, and the full index reads one generated pointer inventory. Rejected sending the full registry to every visitor and deleting historical pointer/source records for speed. Parity tests require exact agreement with the existing public catalogue and source pointer glob. Reopen only if the catalogue gains live user-authored records that cannot be regenerated safely; approvals, hosted originals and access rules remain unchanged.
+
+## 2026-12-11 — Matchup wording leads with South Alabama
+Decision: site matchup copy reads "South Alabama vs. Fresno State" (`SJB_EVENT.matchupLabel` / `matchupLabelEs`), matching the South-Alabama-left side rule. Rejected keeping the announcement's "Fresno State vs. South Alabama" order, which read against every layout. `SJB_EVENT.home`/`away` facts and the "Pac-12 vs. Sun Belt" conference label are unchanged; saved artwork, issued downloads and approved social captions keep their own order until separately revised.

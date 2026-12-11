@@ -1,6 +1,6 @@
 import type { SjbTalentBannerSize } from "@/lib/sjb-talent-banner";
 
-/** TransPerfect's two "SJB Team Matchup" ad looks (Fresno State vs South Alabama, El Gran Combo pre-game,
+/** TransPerfect's two "SJB Team Matchup" ad looks (South Alabama vs Fresno State, El Gran Combo pre-game,
  * Myke Towers half-time), updated by the owner in Canva on December 10, 2026: Set 1 Stacked (DAHdWpZH5Mc) and
  * Set 2 Side-by-Side (DAHdWx6QMDg). Every other size is its own Canva file with the same pieces repositioned
  * for its shape, in English and Spanish. Ticketera sizes swap the date for "SAN JUAN" and drop the kickoff time
