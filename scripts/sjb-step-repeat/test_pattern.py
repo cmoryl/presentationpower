@@ -47,3 +47,10 @@ def test_alternate_orders_keep_all_logos_clear_and_inside():
             w, h = SIZES[logo]
             assert EDGE <= x - w / 2 and x + w / 2 <= 9600 - EDGE
             assert EDGE <= y - h / 2 and y + h / 2 <= 9600 - EDGE
+
+
+def test_compact_adds_a_ninth_row_of_smaller_logos():
+    from pattern import compact
+    spots = list(compact())
+    assert len(spots) == 54
+    assert len({round(y / (9600 / 9) - .5) for _, _, y in spots}) == 9
