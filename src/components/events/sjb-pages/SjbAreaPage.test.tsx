@@ -46,6 +46,17 @@ describe("Shared area section behavior", () => {
     act(() => vi.advanceTimersByTime(300));
     expect(document.activeElement?.id).toBe("open-items");
   });
+  it("keeps active navigation in its own scroll container without scrolling the whole page", () => {
+    const scrollIntoView = vi.fn();
+    vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+    Object.defineProperty(HTMLElement.prototype, "scrollIntoView", { configurable: true, value: scrollIntoView });
+    render();
+    const link = container.querySelector<HTMLAnchorElement>('nav a[href="#live-files"]');
+    act(() => link?.click());
+    expect(document.activeElement?.id).toBe("live-files");
+    expect(scrollIntoView).not.toHaveBeenCalled();
+    delete (HTMLElement.prototype as Partial<HTMLElement>).scrollIntoView;
+  });
   it("ignores a missing anchor and retains the first section", () => {
     expect([...areaInitialOpen("stage", "unknown", sections.map(section => section.id))]).toEqual(["stage"]);
   });

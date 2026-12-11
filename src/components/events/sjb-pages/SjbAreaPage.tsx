@@ -55,7 +55,18 @@ export function SjbAreaPage({ title, caption, hero, sections, className = "", as
   };
   // Keep the active pill visible in the scrolling row.
   useEffect(() => {
-    nav.current?.querySelector<HTMLElement>(`[data-pill="${activeSection}"]`)?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+    const pill = nav.current?.querySelector<HTMLElement>(`[data-pill="${activeSection}"]`);
+    const list = pill?.closest("ul");
+    if (!pill || !list) return;
+    const box = pill.getBoundingClientRect(), viewport = list.getBoundingClientRect();
+    if (list.scrollWidth > list.clientWidth) {
+      if (box.left < viewport.left) list.scrollLeft += box.left - viewport.left - 8;
+      else if (box.right > viewport.right) list.scrollLeft += box.right - viewport.right + 8;
+    } else if (nav.current && nav.current.scrollHeight > nav.current.clientHeight) {
+      const frame = nav.current.getBoundingClientRect();
+      if (box.top < frame.top) nav.current.scrollTop += box.top - frame.top;
+      else if (box.bottom > frame.bottom) nav.current.scrollTop += box.bottom - frame.bottom;
+    }
   }, [activeSection]);
   useEffect(() => {
     const id = location.hash;

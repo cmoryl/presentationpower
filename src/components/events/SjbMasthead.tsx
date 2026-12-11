@@ -5,7 +5,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { useSessionUser } from "@/hooks/use-session-user";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { Badge, Button } from "@/design-system/element";
 import { sjbNavPillars } from "@/lib/sjb-nav-pillars";
 import "@fontsource/barlow-condensed/500.css";
@@ -56,6 +56,31 @@ export function SjbSiteNav({ className = "" }: { className?: string }) {
   const [line, setLine] = useState(0);
   const [stuck, setStuck] = useState(false);
   const [flowH, setFlowH] = useState(0);
+  const [edges, setEdges] = useState({ left: false, right: false });
+  const rowRef = useRef<HTMLDivElement>(null);
+  const browse = (direction: number) => {
+    const nav = navRef.current;
+    if (nav) nav.scrollBy({ left: direction * nav.clientWidth * 0.75, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  };
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const measure = () => setEdges({ left: nav.scrollLeft > 2, right: nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 2 });
+    const observer = new ResizeObserver(measure);
+    observer.observe(nav);
+    if (nav.firstElementChild) observer.observe(nav.firstElementChild);
+    nav.addEventListener("scroll", measure, { passive: true });
+    measure();
+    return () => { observer.disconnect(); nav.removeEventListener("scroll", measure); };
+  }, [share, userId]);
+  useEffect(() => {
+    const nav = navRef.current;
+    const active = nav?.querySelector<HTMLElement>('[data-bowl-active="true"]');
+    if (!nav || !active) return;
+    const box = active.getBoundingClientRect(), viewport = nav.getBoundingClientRect();
+    if (box.left < viewport.left) nav.scrollLeft += box.left - viewport.left - 8;
+    else if (box.right > viewport.right) nav.scrollLeft += box.right - viewport.right + 8;
+  }, [pathname, hash, userId]);
 
   // Sticky line = the Element header's height, or 0 when the page has none.
   useEffect(() => {
@@ -91,7 +116,7 @@ export function SjbSiteNav({ className = "" }: { className?: string }) {
   // Height of the row while it still sits in the page: that is the space the
   // placeholder holds open, so lifting the row out never shifts the content below.
   useEffect(() => {
-    const nav = navRef.current;
+    const nav = rowRef.current;
     if (!nav) return;
     const set = () => { if (!stuckRef.current) setFlowH(nav.getBoundingClientRect().height); };
     set();
@@ -114,22 +139,25 @@ export function SjbSiteNav({ className = "" }: { className?: string }) {
     <>
       <div ref={sentinelRef} aria-hidden className="h-px" />
       {stuck && <div aria-hidden style={{ height: flowH }} />}
-      <nav ref={navRef} aria-label="San Juan Bowl sections"
-        className={`sjb-site-nav relative overflow-x-auto [mask-image:linear-gradient(to_right,black_82%,transparent)] sm:[mask-image:none] border-t border-white/15 ${stuck ? "sjb-site-nav--stuck" : ""} ${className}`}
+      <div ref={rowRef}
+        className={`sjb-site-nav relative flex items-center border-t border-white/15 ${stuck ? "sjb-site-nav--stuck" : ""} ${className}`}
         style={style}>
+        {edges.left && <Button variant="ghost" size="icon" aria-label="Previous Bowl sections" title="Previous Bowl sections" onClick={() => browse(-1)} className="shrink-0 rounded-none text-white hover:bg-white/10 hover:text-white"><ChevronLeft aria-hidden /></Button>}
+        <nav ref={navRef} aria-label="San Juan Bowl sections" className="min-w-0 flex-1 overflow-x-auto overscroll-x-contain [scrollbar-width:none]">
         <ul className="mx-auto flex w-max min-w-full justify-center gap-1 px-4 sm:px-8">
           <li>
             <Button asChild variant="ghost" className="sjb-site-nav-link h-auto min-w-20 flex-col gap-2 rounded-none border-b-[3px] px-3 py-4 text-[15px] font-bold italic uppercase text-white/75 hover:bg-white/5 hover:text-white" style={{ borderColor: top === "" ? gold : "transparent", color: top === "" ? gold : undefined }}>
-              <Link to="/events/$eventId" params={{ eventId: "san-juan-bowl" }} aria-current={top === "" ? "page" : undefined}><SjbSectionIcon section="" className="size-6 shrink-0" />Overview</Link>
+              <Link to="/events/$eventId" params={{ eventId: "san-juan-bowl" }} data-bowl-active={top === ""} aria-current={top === "" ? "page" : undefined}><SjbSectionIcon section="" className="size-6 shrink-0" />Overview</Link>
             </Button>
           </li>
           {sjbNavPillars(Boolean(userId)).map((pillar) => {
-            const active = pillar.areas.some((area) => area.tools.some((tool) => tool.link.to === pathname && (tool.link.hash ? tool.link.hash === hash : !hash)));
+            const active = pillar.areas.some((area) => area.tools.some((tool) => tool.link.to === pathname && (tool.link.hash ? tool.link.hash === hash : true)));
             return (
               <li key={pillar.id}>
                 <DropdownMenu.Root>
                   <DropdownMenu.Trigger asChild>
                     <Button variant="ghost" disabled={pillar.disabled}
+                      data-bowl-active={active}
                       className="sjb-site-nav-link h-auto min-w-20 flex-col gap-2 rounded-none border-b-[3px] px-3 py-4 text-[15px] font-bold italic uppercase text-white/75 hover:bg-white/5 hover:text-white focus-visible:outline-white"
                       style={{ borderColor: active ? gold : "transparent", color: active ? gold : undefined }}>
                       <SjbSectionIcon section={pillar.icon} className="size-6 shrink-0" />
@@ -157,7 +185,9 @@ export function SjbSiteNav({ className = "" }: { className?: string }) {
             );
           })}
         </ul>
-      </nav>
+        </nav>
+        {edges.right && <Button variant="ghost" size="icon" aria-label="Next Bowl sections" title="Next Bowl sections" onClick={() => browse(1)} className="shrink-0 rounded-none text-white hover:bg-white/10 hover:text-white"><ChevronRight aria-hidden /></Button>}
+      </div>
     </>
   );
 }

@@ -693,6 +693,9 @@
 - [x] Team matchup ad, both looks (Set 1 Stacked DAHdWpZH5Mc, Set 2 Side-by-Side DAHdWx6QMDg): 13 sizes each in EN + ES (52 Canva files), exported, on Social sets page (`sjb-team-matchup.ts`). Awaiting owner review; no outlet ZIP or Canva folder yet.
 - [x] Hold lifted (user, Dec 10): both team-image designs finished; team matchup sets rebuilt from them.
 
+## Bowl navigation ease of use
+- [ ] Compact pinned navigation, visible horizontal browse controls and reliable active-section scrolling; verify desktop/phone without changing access.
+
 ## Bowl hero v8 and team asset pages
 - [x] Replace three plates and add two team slides.
 - [x] Add four team pages, navigation and registry projections with existing access restrictions.

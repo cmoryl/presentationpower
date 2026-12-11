@@ -42,3 +42,4 @@
 - Team matchup looks (Stacked/Side-by-Side) live in `sjb-team-matchup` as one row per Canva design id, with pictures resolved from `src/assets/sjb-team-matchup/` by file name — why: 52 files must stay in step with their Canva sources without hand-kept import lists.
 
 - Bowl area pages use one section nav that is a sticky left "On this page" list on desktop and a sticky pill row on phones; the area-wide file strip sits last as "All area files" — why: sections must be reachable before long galleries.
+- Bowl pinned menus use a compact single row with explicit overflow arrows; active-item visibility scrolls only its own nav container — why: browsing must not hide destinations or jump the page while reading.
