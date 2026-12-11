@@ -24,18 +24,18 @@ const BOWL_FONT = '"Barlow Condensed", sans-serif';
 // Film-grain / worn-ink grit, drawn as an SVG noise tile (no image asset).
 const GRIT = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
 type Chip = { label: string; place?: string; link?: string };
-type Plate = { id: string; src?: string; feature?: SjbHeroFeatureId; label?: string; plate?: Chip };
+type Plate = { id: string; src?: string; feature?: SjbHeroFeatureId; label?: string; plate?: Chip; area?: string };
 const SLIDE_MS = 7000;
 const plate = (id: string): Plate[] => SJB_HERO_PLATES.filter((p) => p.id === id).map((p) => ({ id: p.id, src: p.src, label: p.label, plate: p }));
 const vsPlate = SJB_HERO_PLATES.find((p) => p.id === "vs");
 // Order: Game day, VS, Tailgate, Pre-game, Main stage, Halftime, Creator Zone, Merch Mercado, Beach, San Juan.
 const PLATES: Plate[] = [
   ...plate("game-day"),
-  { id: "teams", feature: "teams", label: SJB_EVENT.matchupLabel, plate: { label: SJB_EVENT.matchupLabel, ...(vsPlate?.link ? { link: vsPlate.link } : {}) } },
+  { id: "teams", feature: "teams", area: "Stadium", label: SJB_EVENT.matchupLabel, plate: { label: SJB_EVENT.matchupLabel, ...(vsPlate?.link ? { link: vsPlate.link } : {}) } },
   ...plate("tailgate"),
-  { id: "pregame", feature: "pregame", label: "Pre-game · El Gran Combo", plate: { label: "Pre-game · El Gran Combo", link: "/events/san-juan-bowl/tailgate" } },
+  { id: "pregame", feature: "pregame", area: "Tailgate", label: "Pre-game · El Gran Combo", plate: { label: "Pre-game · El Gran Combo", link: "/events/san-juan-bowl/tailgate" } },
   ...plate("main-stage"),
-  { id: "halftime", feature: "halftime", label: "Halftime · Myke Towers", plate: { label: "Halftime · Myke Towers", link: "/events/san-juan-bowl/main-stage" } },
+  { id: "halftime", feature: "halftime", area: "Main stage", label: "Halftime · Myke Towers", plate: { label: "Halftime · Myke Towers", link: "/events/san-juan-bowl/main-stage" } },
   ...plate("creator-zone"), ...plate("merch-mercado"), ...plate("beach"), ...plate("old-san-juan"),
 ];
 
@@ -198,6 +198,9 @@ export function SjbHero() {
           <div key={p.id} aria-hidden={n !== i} className={`absolute bottom-0 right-6 text-sm font-bold italic uppercase tracking-wide transition-opacity duration-[1800ms] sm:right-10 ${n === i ? "opacity-100" : "pointer-events-none opacity-0"}`}>
             {(() => {
               const body = <><span style={{ color: gold }}>{p.plate.label}</span>{p.plate.place && <span className="text-white/75"> · {p.plate.place}</span>}</>;
+              if (p.feature) return linkable && p.plate.link
+                ? <a href={p.plate.link} tabIndex={n === i ? 0 : -1} aria-label={`Open ${p.area} area`} className="inline-flex size-8 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-white" style={{ background: gold }}><ArrowRight className="size-4" style={{ color: navy }} /></a>
+                : null;
               return linkable && p.plate.link
                 ? <a href={p.plate.link} tabIndex={n === i ? 0 : -1} className="inline-flex items-center gap-1.5 hover:underline focus-visible:outline-2 focus-visible:outline-white">{body}<ArrowRight className="size-4" style={{ color: gold }} /></a>
                 : <span>{body}</span>;

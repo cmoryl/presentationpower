@@ -8,6 +8,9 @@ import creatorZone from "@/assets/sjb-hero-plates/sjb-hero-04-creator-zone.webp.
 import merch from "@/assets/sjb-hero-plates/sjb-hero-05-merch-mercado.webp.asset.json";
 import beach from "@/assets/sjb-hero-plates/sjb-hero-06-beach.webp.asset.json";
 import vs from "@/assets/sjb-hero-plates/sjb-hero-08-vs.webp.asset.json";
+import vsKeyart from "@/assets/sjb-hero-plates/sjb-hero-08-vs-keyart.webp.asset.json";
+import pregame from "@/assets/sjb-hero-plates/sjb-hero-10-pregame-el-gran-combo.webp.asset.json";
+import halftime from "@/assets/sjb-hero-plates/sjb-hero-09-halftime-myke-towers.webp.asset.json";
 import oldSanJuan from "@/assets/sjb-hero-plates/sjb-hero-07-old-san-juan.webp.asset.json";
 
 export interface SjbHeroPlate { id: string; label: string; place?: string; src: string; link?: string }
@@ -23,4 +26,7 @@ export const SJB_HERO_PLATES: readonly SjbHeroPlate[] = [
   { id: "beach", label: "Beach", src: beach.url },
   { id: "old-san-juan", label: SJB_EVENT.city, src: oldSanJuan.url },
   { id: "vs", label: SJB_EVENT.matchupLabel, src: vs.url, link: "/events/san-juan-bowl/stadium" },
+  { id: "vs-keyart", label: SJB_EVENT.matchupLabel, src: vsKeyart.url, link: "/events/san-juan-bowl/stadium" },
+  { id: "pregame", label: "Pre-game · El Gran Combo", src: pregame.url, link: "/events/san-juan-bowl/tailgate" },
+  { id: "halftime", label: "Halftime · Myke Towers", src: halftime.url, link: "/events/san-juan-bowl/main-stage" },
 ];

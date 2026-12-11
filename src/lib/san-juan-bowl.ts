@@ -47,7 +47,7 @@ export const SJB_EVENT = {
   calendarUrl: "https://www.sanjuanbowl.com/wp-content/uploads/2026/10/sanjuanbowl-2026-en-1.ics",
   mediaUrl: "https://www.sanjuanbowl.com/#media",
   sponsorshipUrl: "https://www.sanjuanbowl.com/#sponsors",
-  /** Teams announced by TransPerfect 2026-12-06. Home is always LEFT, away always RIGHT in every layout. */
+  /** Teams announced by TransPerfect 2026-12-06. South Alabama (away) is always LEFT and Fresno State (home) always RIGHT in every layout (Chris, 2026-12-10). */
   home: { name: "Fresno State", mascot: "Bulldogs", conference: "Pac-12", colors: [{ name: "Cardinal", pms: "PMS 186", hex: "#B1102B" }, { name: "Navy", pms: "PMS 2767", hex: null }], logo: { url: fresnoStateLogo.url, filename: "fresno-state-bulldogs.png", sha256: "e999c14ba465815b7ce55a957810e1faeb640b980bbebf8157af028eee101145", width: 2500, height: 1807, vectorUrl: fresnoStateLogoSvg.url, vectorFilename: "fresno-state-bulldogs.svg", vectorSha256: "95e6559eda3c6a366710469da88a5e294e671a72bf46277676cb5f03290061f5", suppliedBy: "TransPerfect", supplied: "2026-12-08", schoolApprovalRecorded: false }, alternateLogos: [SJB_FRESNO_DOG_LOGO], logoStatus: "TransPerfect's December 8 PNG and SVG replace the earlier primary mark across Bowl data. DOG.png and DOG.ai remain alternate designer artwork supplied on 2026-12-07. The Bulldog must always face left. Saved artwork stays unchanged until separately revised." },
   away: {
     name: "South Alabama",
