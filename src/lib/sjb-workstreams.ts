@@ -71,13 +71,13 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     open: ['TransPerfect usability review.', 'Main stage preview is not hosted and Creator Zone examples remain restricted; show Preview to follow rather than substitute hero imagery.'],
   },
   {
-    id: 'home-hero-area-plates', name: 'Event home hero — area plate rotation', tier: 3, status: 'in review', updated: '2026-12-10',
+    id: 'home-hero-area-plates', name: 'Event home hero — area plate rotation', tier: 3, status: 'in review', updated: '2026-12-11',
     liveFile: { label: 'Seven graded 21:9 plates · 2880 × 1237 WebP (artistic renders)' },
     previews: SJB_HERO_PLATES.map((p) => ({ label: p.label, url: p.src })),
     links: [{ label: 'Bowl home', url: '/events/san-juan-bowl' }],
     specs: ['2880 × 1237 WebP, 21:9, one shared colour grade, left side darkened for the copy. Provenance: artistic render, not event photography.'],
-    direction: ['7 cinematic area plates in one grade; teams and talent feature slides kept'],
-    open: ["Swap Merch Mercado and Main stage plates for Chris's real wrap/stage renders when hosted; Beach plate has no area page yet"],
+    direction: ['7 cinematic area plates in one grade; teams and talent feature slides kept', 'December 11: the AI in-game field render and the main-stage render are taken out of the home hero rotation at Chris\'s request. Both plates stay in the registry and in this record; nothing was deleted.'],
+    open: ["Swap Merch Mercado and Main stage plates for Chris's real wrap/stage renders when hosted; Beach plate has no area page yet", "Game-day field and main-stage renders are held out of the hero; restore them here on request."],
   },
   {
     id: 'home-hero-grounds', name: 'Bowl home hero · team & talent backgrounds', tier: 3, status: 'in progress', updated: '2026-12-10',

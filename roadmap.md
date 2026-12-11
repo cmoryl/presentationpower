@@ -712,3 +712,6 @@
 - [x] Replace the long simultaneous area listings with six compact category choices, existing labelled visual previews and one expanded area destination list; production note recorded without adding a public menu item.
 - [x] Four focused tests pass. At 1359×916 and 390×844, category switching, keyboard expansion, coming-soon disabled tiles, loaded previews and real Tailgate navigation pass without page errors or horizontal overflow. Existing registry links and sign-in restrictions unchanged; signed-in flow not exercised.
 - [x] Replace hero grounds with actual existing designer renders, social posts, sponsor backdrop, app outputs, supplied field map, team marks and current shirt; larger 4:3 previews preserve whole artwork. All six categories verified at 1359×916 and 390×844, four tests pass, no broken previews, overflow or page errors. Main stage has no hosted master and Creator Zone examples remain restricted, so neither receives invented substitute artwork.
+
+## Bowl hero plate removal (December 11)
+- [x] Took the AI in-game field render and the main-stage render out of the event-home hero rotation; both plates stay in the registry and the production record. Ten slides verified at 1359 and 390 with no page errors.

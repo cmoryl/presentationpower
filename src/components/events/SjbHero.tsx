@@ -28,18 +28,20 @@ type Plate = { id: string; src?: string; feature?: SjbHeroFeatureId; label?: str
 const SLIDE_MS = 7000;
 const plate = (id: string): Plate[] => SJB_HERO_PLATES.filter((p) => p.id === id).map((p) => ({ id: p.id, src: p.src, label: p.label, plate: p }));
 const vsPlate = SJB_HERO_PLATES.find((p) => p.id === "vs");
-// Order: Game day, VS, South Alabama, Fresno State, Tailgate, Pre-game, Main stage, Halftime, Creator Zone, Merch Mercado, Beach, San Juan.
+// Order: VS, South Alabama, Fresno State, Tailgate, Pre-game, Halftime, Creator Zone, Merch Mercado, Beach, San Juan.
+// December 11: the AI in-game field render and the main-stage render are held out of
+// the hero at Chris's request; both plates stay in SJB_HERO_PLATES for the register.
 const PLATES: Plate[] = [
-  ...plate("game-day"),
   { id: "teams", feature: "teams", area: "Stadium", label: SJB_EVENT.matchupLabel, plate: { label: SJB_EVENT.matchupLabel, ...(vsPlate?.link ? { link: vsPlate.link } : {}) } },
   { id: "team-south-alabama", feature: "team-south-alabama", label: SJB_EVENT.away.name, plate: { label: SJB_EVENT.away.name, link: "/events/san-juan-bowl/teams/south-alabama" } },
   { id: "team-fresno-state", feature: "team-fresno-state", label: SJB_EVENT.home.name, plate: { label: SJB_EVENT.home.name, link: "/events/san-juan-bowl/teams/fresno-state" } },
   ...plate("tailgate"),
   { id: "pregame", feature: "pregame", area: "Tailgate", label: "Pre-game · El Gran Combo", plate: { label: "Pre-game · El Gran Combo", link: "/events/san-juan-bowl/tailgate" } },
-  ...plate("main-stage"),
   { id: "halftime", feature: "halftime", area: "Main stage", label: "Halftime · Myke Towers", plate: { label: "Halftime · Myke Towers", link: "/events/san-juan-bowl/main-stage" } },
   ...plate("creator-zone"), ...plate("merch-mercado"), ...plate("beach"), ...plate("old-san-juan"),
 ];
+// The rotation now opens on a feature slide, so the eager copy is the first photo plate.
+const FIRST_PHOTO = PLATES.findIndex((p) => !p.feature);
 
 function useNow() {
   const [now, setNow] = useState<number | null>(null);
@@ -103,7 +105,7 @@ export function SjbHero() {
       onFocus={() => setPaused(true)} onBlur={(e) => { if (!heroRef.current?.contains(e.relatedTarget as Node)) setPaused(false); }} style={{ background: navy, fontFamily: BOWL_FONT }} className="sjb-site-band relative mt-4 overflow-hidden text-white">
       {PLATES.map((p, n) => p.feature ? null : (
         <div key={p.id} aria-hidden className={`absolute inset-0 transition-[opacity,transform] duration-[1800ms] ease-out motion-reduce:transform-none ${n === i ? "scale-100 opacity-90" : "scale-[1.06] opacity-0"}`}>
-          <img src={p.src ?? ""} alt="" loading={n === 0 ? "eager" : "lazy"} {...(n === 0 ? { fetchPriority: "high" as const } : {})}
+          <img src={p.src ?? ""} alt="" loading={n === FIRST_PHOTO ? "eager" : "lazy"} {...(n === FIRST_PHOTO ? { fetchPriority: "high" as const } : {})}
             className={`h-full w-full object-cover object-[right_center] ${reduced ? "" : n % 2 ? "sjb-kenburns sjb-kenburns--rev" : "sjb-kenburns"}`} />
         </div>
       ))}

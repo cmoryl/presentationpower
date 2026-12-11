@@ -8,10 +8,17 @@ import { SJB_HOTEL_ELEVATORS } from "../sjb-hotel-elevators";
 import { SJB_APPROVED_SHIRT } from "../sjb-approved-shirt";
 
 describe("Bowl design-session governance", () => {
+  // Records deliberately outside the Production page: hidden from the register, or
+  // tracked on their own pages. A new workstream must be grouped or listed here.
+  const OUTSIDE_PRODUCTION_GROUPS = [
+    "creator-zone", "event-home-area-browsing", "home-hero-area-plates",
+    "asset-organisation", "tailgate-illustrator-templates", "tailgate-vip-entrance",
+    "step-repeat", "social-varsity-print",
+  ];
   it("organizes every Production record once while leaving Creator Zone on its own page", () => {
     const ids = SJB_PRODUCTION_GROUPS.flatMap((group) => [...group.workstreams]);
     expect(new Set(ids).size).toBe(ids.length);
-    expect([...ids].sort()).toEqual(SJB_WORKSTREAMS.filter((work) => work.id !== "creator-zone").map((work) => work.id).sort());
+    expect([...ids].sort()).toEqual(SJB_WORKSTREAMS.filter((work) => !OUTSIDE_PRODUCTION_GROUPS.includes(work.id)).map((work) => work.id).sort());
     expect(SJB_PRODUCTION_GROUPS.find((group) => group.id === "print-materials")?.workstreams).toContain("team-trifold");
     expect(SJB_PRODUCTION_GROUPS.find((group) => group.id === "production-access")?.workstreams).toEqual(["credentials", "lanyards"]);
   });
@@ -31,11 +38,17 @@ describe("Bowl design-session governance", () => {
   });
   it("keeps the registered workstreams and their tier/status assignments", () => {
     expect(SJB_WORKSTREAMS.map((w) => [w.id, w.tier, w.status])).toEqual([
+      ["event-home-area-browsing", 1, "in review"],
+      ["home-hero-area-plates", 3, "in review"],
+      ["home-hero-grounds", 3, "in progress"],
+      ["teams", 3, "in review"],
+      ["sonesta-screen", 2, "in progress"],
       ["asset-organisation", 1, "in progress"],
       ["tailgate-illustrator-templates", 2, "in progress"],
       ["tailgate-vip-entrance", 2, "in progress"],
       ["app-backgrounds", 1, "live"],
       ["tailgate-dimensions", 2, "built from designer's file \u00b7 awaiting TransPerfect's review"],
+      ["step-repeat", 2, "in progress"],
       ["hotel-elevators", 2, "released"],
       ["logo-one-sheet", 1, "live"],
       ["credentials", 2, "live"],
@@ -67,11 +80,12 @@ describe("Bowl design-session governance", () => {
   });
   it("retains supplied date precision instead of inventing days", () => {
     expect(SJB_WORKSTREAMS.map((w) => w.updated)).toEqual([
-      "2026-12-09", "2026-12-09", "2026-12-09", "2026-12-09", "2026-12-10",
-      "2026-12-09", "2026-12-07", "2026-12-08", "2026-12-10", "2026-12-08",
-      "2026-12-09", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-02",
-      "2026-12-04", "2026-11", "2026-12-04", "2026-11", "2026-10-26",
-      "2026-12-05", "2026-12-08",
+      "2026-12-11", "2026-12-11", "2026-12-10", "2026-12-11", "2026-12-10",
+      "2026-12-09", "2026-12-09", "2026-12-09", "2026-12-10", "2026-12-10",
+      "2026-12-10", "2026-12-09", "2026-12-07", "2026-12-08", "2026-12-10",
+      "2026-12-08", "2026-12-09", "2026-12-02", "2026-12-03", "2026-12-04",
+      "2026-12-02", "2026-12-04", "2026-11", "2026-12-04", "2026-11",
+      "2026-10-26", "2026-12-05", "2026-12-08",
     ]);
     expect(SJB_WORKSTREAMS.find((w) => w.id === "credentials")?.liveFile.url).toBeUndefined();
     expect(SJB_WORKSTREAMS.find((w) => w.id === "feather-flags")?.liveFile.url).toMatch(/^\/__l5e\/assets-v1\//);
