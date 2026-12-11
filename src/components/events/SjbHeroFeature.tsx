@@ -1,12 +1,12 @@
-// Feature slides for the Bowl home rotation: VS, pre-game (El Gran Combo) and
-// halftime (Myke Towers) as finished full-bleed key art only, no code overlays.
+// Feature slides for the Bowl home rotation: VS, South Alabama, Fresno State,
+// pre-game and halftime as finished full-bleed key art only, no code overlays.
 // South Alabama is always LEFT and Fresno State RIGHT (Chris, 2026-12-10); the
 // supplied team and EGC logos are baked into the art unchanged.
 import { SJB_COLORS } from "@/lib/san-juan-bowl";
 import { SJB_HERO_PLATES } from "@/lib/sjb-hero-plates";
 
-export type SjbHeroFeatureId = "teams" | "pregame" | "halftime";
-const PLATE_ID: Record<SjbHeroFeatureId, string> = { teams: "vs-keyart", pregame: "pregame", halftime: "halftime" };
+export type SjbHeroFeatureId = "teams" | "pregame" | "halftime" | "team-south-alabama" | "team-fresno-state";
+const PLATE_ID: Record<SjbHeroFeatureId, string> = { teams: "vs-keyart", pregame: "pregame", halftime: "halftime", "team-south-alabama": "team-south-alabama", "team-fresno-state": "team-fresno-state" };
 const navy = SJB_COLORS.find((c) => c.id === "navy")?.hex ?? "#000";
 const plateSrc = (id: string) => SJB_HERO_PLATES.find((p) => p.id === id)?.src ?? "";
 

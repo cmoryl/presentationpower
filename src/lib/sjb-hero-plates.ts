@@ -12,6 +12,8 @@ import vsKeyart from "@/assets/sjb-hero-plates/sjb-hero-08-vs-keyart.webp.asset.
 import pregame from "@/assets/sjb-hero-plates/sjb-hero-10-pregame-el-gran-combo.webp.asset.json";
 import halftime from "@/assets/sjb-hero-plates/sjb-hero-09-halftime-myke-towers.webp.asset.json";
 import oldSanJuan from "@/assets/sjb-hero-plates/sjb-hero-07-old-san-juan.webp.asset.json";
+import southAlabama from "@/assets/sjb-hero-plates/sjb-hero-11-team-south-alabama.webp.asset.json";
+import fresnoState from "@/assets/sjb-hero-plates/sjb-hero-12-team-fresno-state.webp.asset.json";
 
 export interface SjbHeroPlate { id: string; label: string; place?: string; src: string; link?: string }
 
@@ -29,4 +31,6 @@ export const SJB_HERO_PLATES: readonly SjbHeroPlate[] = [
   { id: "vs-keyart", label: SJB_EVENT.matchupLabel, src: vsKeyart.url, link: "/events/san-juan-bowl/stadium" },
   { id: "pregame", label: "Pre-game · El Gran Combo", src: pregame.url, link: "/events/san-juan-bowl/tailgate" },
   { id: "halftime", label: "Halftime · Myke Towers", src: halftime.url, link: "/events/san-juan-bowl/main-stage" },
+  { id: "team-south-alabama", label: SJB_EVENT.away.name, src: southAlabama.url, link: "/events/san-juan-bowl/teams/south-alabama" },
+  { id: "team-fresno-state", label: SJB_EVENT.home.name, src: fresnoState.url, link: "/events/san-juan-bowl/teams/fresno-state" },
 ];

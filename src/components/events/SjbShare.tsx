@@ -17,9 +17,11 @@ const bowlTokens = Object.fromEntries(SJB_COLORS.map(colour => [`--sjb-${colour.
 const SjbShareCtx = createContext(false);
 export const useSjbShare = () => useContext(SjbShareCtx);
 
-export type SjbPage = "event" | "kit" | "designers" | "single" | "logo-basics" | "lettering" | "stadium" | "social" | "billboards" | "assets" | "app" | "sponsors" | "social-sets";
+export type SjbPage = "event" | "kit" | "designers" | "single" | "logo-basics" | "lettering" | "stadium" | "social" | "billboards" | "assets" | "app" | "sponsors" | "social-sets" | "south-alabama" | "fresno-state";
 
 const APP_PATHS = {
+  "south-alabama": "/events/san-juan-bowl/teams/south-alabama",
+  "fresno-state": "/events/san-juan-bowl/teams/fresno-state",
   app: "/events/san-juan-bowl/app",
   sponsors: "/events/san-juan-bowl/sponsors",
   assets: "/events/san-juan-bowl/assets",
@@ -34,6 +36,8 @@ const APP_PATHS = {
   billboards: "/events/san-juan-bowl/billboards",
 } as const;
 const SHARE_PATHS = {
+  "south-alabama": "/share/san-juan-bowl/teams/south-alabama",
+  "fresno-state": "/share/san-juan-bowl/teams/fresno-state",
   app: "/share/san-juan-bowl/app",
   sponsors: "/share/san-juan-bowl/sponsors",
   assets: "/share/san-juan-bowl/assets",
@@ -72,6 +76,8 @@ export const SJB_SHARE_STADIUM_VISIBLE = false;
 
 const TABS: { page: Exclude<SjbPage, "event">; label: string }[] = [
   { page: "kit", label: "Brand kit" },
+  { page: "south-alabama", label: "Teams · South Alabama" },
+  { page: "fresno-state", label: "Teams · Fresno State" },
   { page: "social", label: "Social templates" },
   { page: "app", label: "App" },
   { page: "sponsors", label: "Sponsors" },

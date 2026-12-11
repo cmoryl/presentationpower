@@ -76,9 +76,17 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     liveFile: { label: 'Built in the site (no Canva file)', url: '/events/san-juan-bowl' },
     previews: [],
     links: [{ label: 'Bowl home', url: '/events/san-juan-bowl' }],
-    specs: ['Two custom hero backgrounds in the home rotation, laid out with open navy on the left for the headline and the feature on the right.'],
-    direction: ['VS, pre-game and halftime are finished key art in the current vector style (Comic Burst, halftone sweep, giveaway-card dimensional type); supplied team and EGC logos unchanged; performers are background-removed cut-outs with sticker outlines; South Alabama left.', 'Feature plates share one burst center and a measured safe stage (v4, 2026-12-10). v6: performers and burst integrated as light into the scene (no sticker outlines); single grade per plate. v7 VS: face-off with approved player cut-outs from the matchup socials (USA #4 Davenport left, Fresno #87 right).'],
+    specs: ['Five full-bleed feature plates in the twelve-slide home rotation; supplied 2880 × 1237 WebP artwork, no code overlays or Ken Burns drift.'],
+    direction: ['VS, pre-game and halftime are finished key art in the current vector style (Comic Burst, halftone sweep, giveaway-card dimensional type); supplied team and EGC logos unchanged; performers are background-removed cut-outs integrated into the scene; South Alabama left.', 'Feature plates share one burst center and a measured safe stage (v4, 2026-12-10). v6: performers and burst integrated as light into the scene (no sticker outlines); single grade per plate. v8: rebalanced VS with its own clear space, cooler halftime beams and face key light, warmer pre-game beams and larger lettering; single-team plates and asset pages (South Alabama first, Fresno State second). Supplied finished artwork is preserved.'],
     open: ['Team logo use approval not recorded; EGC, Corp. approval required (EGC guidelines forbid photo alteration); Myke Towers promotion approval not recorded.', 'Pre-game plate crops the EGC group photo to chest-up; EGC guidelines forbid photo crops/alterations, so EGC, Corp. approval required before release.', 'VS plate player photos are approved-source imagery but colour-graded and composited; confirm use with each school along with logo approval.'],
+  },
+  {
+    id: 'teams', name: 'Teams · Single-team asset pages', tier: 3, status: 'in review', updated: '2026-12-11',
+    liveFile: { label: 'Existing team registries projected into single-team pages', url: '/events/san-juan-bowl/teams/south-alabama' },
+    links: [{ label: 'South Alabama team assets', url: '/events/san-juan-bowl/teams/south-alabama' }, { label: 'Fresno State team assets', url: '/events/san-juan-bowl/teams/fresno-state' }],
+    specs: ['Existing sources only; public/share exclusions and persisted gallery removals retained.'],
+    direction: ['Team slides and single-team asset pages (South Alabama, Fresno State)'],
+    open: ['Team logo use approval not recorded; player-photo use is approved-source but composited, to be confirmed with each school.'],
   },
   {
     id: SS.id, name: SS.title, tier: 2, status: 'in progress', updated: SS.updated,
@@ -336,6 +344,6 @@ export const SJB_PRODUCTION_GROUPS = [
   { id: "production-released", title: "Released · Ready for production", workstreams: ["hotel-elevators"] },
   { id: "production-signage", title: "Signs, stage & transport", workstreams: ["tailgate-dimensions", "main-stage", "pennant-banners", "feather-flags", "bus-wraps"] },
   { id: "print-materials", title: "Print materials & team tri-fold", workstreams: ["team-trifold", "gift-certificate"] },
-  { id: "production-campaigns", title: "Campaigns & screens", workstreams: ["tagline", "screen-loops", "app-backgrounds", "sonesta-screen", "home-hero-grounds"] },
+  { id: "production-campaigns", title: "Campaigns & screens", workstreams: ["tagline", "screen-loops", "app-backgrounds", "sonesta-screen", "home-hero-grounds", "teams"] },
   { id: "production-identity", title: "Core identity", workstreams: ["logo-one-sheet", "bowl-icon"] },
 ] as const;

@@ -6,11 +6,12 @@ import { SJB_TEAM_BILLBOARDS } from "@/lib/sjb-team-billboards";
 
 export interface TeamBillboardsProps {
   language: string;
+  excludedUrls?: ReadonlySet<string>;
 }
 
-export function TeamBillboards({ language }: TeamBillboardsProps) {
+export function TeamBillboards({ language, excludedUrls }: TeamBillboardsProps) {
   const share = useSjbShare();
-  const boards = SJB_TEAM_BILLBOARDS.filter((board) => language === "all" || board.lang === language);
+  const boards = SJB_TEAM_BILLBOARDS.filter((board) => !excludedUrls?.has(board.image) && (language === "all" || board.lang === language));
   return <section id="team-billboards" aria-labelledby="team-billboards-heading" className="scroll-mt-48 space-y-6">
     <div className="space-y-2">
       <p className="text-xs font-semibold uppercase tracking-wide text-primary">New · Teams announced</p>

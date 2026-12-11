@@ -510,6 +510,13 @@ export function readinessProgress(items: readonly ReadyItem[]): { ready: number;
 export type EventAreaGroup = { id: string; title: string; summary: string; comingSoon?: boolean; tools: (EventTool & { signedInOnly?: boolean })[] };
 export const SJB_EVENT_AREAS: EventAreaGroup[] = [
   {
+    id: "teams", title: "Teams", summary: "Official team marks, player imagery and campaign files.",
+    tools: [
+      { label: "South Alabama", detail: "Jaguars team assets and matchup pieces.", link: { to: "/events/san-juan-bowl/teams/south-alabama" } },
+      { label: "Fresno State", detail: "Bulldogs team assets and matchup pieces.", link: { to: "/events/san-juan-bowl/teams/fresno-state" } },
+    ],
+  },
+  {
     id: "brand",
     title: "Brand & logos",
     summary: "Logos, colours, type and the rules for using them.",

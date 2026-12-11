@@ -1,7 +1,7 @@
 // San Juan Bowl landing hero: crossfading stadium plates, live kickoff countdown.
 // Facts come only from SJB_EVENT; colours only from SJB_COLORS.
 import { useEffect, useRef, useState } from "react";
-import { useLocation } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useSessionUser } from "@/hooks/use-session-user";
 import { CalendarPlus, ExternalLink, Ticket, Palette, RotateCcw, MapPin, BadgeCheck, Handshake, Mail } from "lucide-react";
@@ -28,10 +28,12 @@ type Plate = { id: string; src?: string; feature?: SjbHeroFeatureId; label?: str
 const SLIDE_MS = 7000;
 const plate = (id: string): Plate[] => SJB_HERO_PLATES.filter((p) => p.id === id).map((p) => ({ id: p.id, src: p.src, label: p.label, plate: p }));
 const vsPlate = SJB_HERO_PLATES.find((p) => p.id === "vs");
-// Order: Game day, VS, Tailgate, Pre-game, Main stage, Halftime, Creator Zone, Merch Mercado, Beach, San Juan.
+// Order: Game day, VS, South Alabama, Fresno State, Tailgate, Pre-game, Main stage, Halftime, Creator Zone, Merch Mercado, Beach, San Juan.
 const PLATES: Plate[] = [
   ...plate("game-day"),
   { id: "teams", feature: "teams", area: "Stadium", label: SJB_EVENT.matchupLabel, plate: { label: SJB_EVENT.matchupLabel, ...(vsPlate?.link ? { link: vsPlate.link } : {}) } },
+  { id: "team-south-alabama", feature: "team-south-alabama", label: SJB_EVENT.away.name, plate: { label: SJB_EVENT.away.name, link: "/events/san-juan-bowl/teams/south-alabama" } },
+  { id: "team-fresno-state", feature: "team-fresno-state", label: SJB_EVENT.home.name, plate: { label: SJB_EVENT.home.name, link: "/events/san-juan-bowl/teams/fresno-state" } },
   ...plate("tailgate"),
   { id: "pregame", feature: "pregame", area: "Tailgate", label: "Pre-game · El Gran Combo", plate: { label: "Pre-game · El Gran Combo", link: "/events/san-juan-bowl/tailgate" } },
   ...plate("main-stage"),
@@ -199,7 +201,7 @@ export function SjbHero() {
             {(() => {
               const body = <><span style={{ color: gold }}>{p.plate.label}</span>{p.plate.place && <span className="text-white/75"> · {p.plate.place}</span>}</>;
               if (p.feature) return linkable && p.plate.link
-                ? <a href={p.plate.link} tabIndex={n === i ? 0 : -1} aria-label={`Open ${p.area} area`} className="inline-flex size-8 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-white" style={{ background: gold }}><ArrowRight className="size-4" style={{ color: navy }} /></a>
+                ? <Link to={p.feature === "team-south-alabama" ? "/events/san-juan-bowl/teams/south-alabama" : p.feature === "team-fresno-state" ? "/events/san-juan-bowl/teams/fresno-state" : p.feature === "teams" ? "/events/san-juan-bowl/stadium" : p.feature === "pregame" ? "/events/san-juan-bowl/tailgate" : "/events/san-juan-bowl/main-stage"} tabIndex={n === i ? 0 : -1} aria-label={p.feature.startsWith("team-") ? `Open ${p.label} team assets` : `Open ${p.area} area`} className="inline-flex size-8 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-white" style={{ background: gold }}><ArrowRight className="size-4" style={{ color: navy }} /></Link>
                 : null;
               return linkable && p.plate.link
                 ? <a href={p.plate.link} tabIndex={n === i ? 0 : -1} className="inline-flex items-center gap-1.5 hover:underline focus-visible:outline-2 focus-visible:outline-white">{body}<ArrowRight className="size-4" style={{ color: gold }} /></a>

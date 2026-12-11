@@ -71,3 +71,5 @@
 - The talent banner set splits by format through `TalentBannerBillboards` `kind`: the billboards page shows only the wide and compact billboard sizes, the socials page shows the whole set — why: social posts and digital billboards are separate areas and must not duplicate each other's sizes.
 - The Comic Burst large-format set lives only in `src/lib/sjb-comic-burst.ts` with files stored byte-for-byte in `public/downloads/sjb-graphics-comic-burst/`; it is indexed signed-in only (not public, never on /share) and shown by `ComicBurstSet` on Master Assets — why: supplied vectors must stay unaltered and internal until released.
 - Bowl area pages (SjbAreaPage) show every section open under one sticky, horizontally scrolling pill row with scroll spy on all screen sizes — no fold-open sections or dropdown — why: visitors scan artwork without hunting through closed panels.
+
+- Bowl single-team pages project access-filtered existing asset catalogues through `sjb-team-assets`, retaining persisted removals and share exclusions; all four routes use the same page body — why: team browsing must not duplicate files or widen release access.

@@ -280,7 +280,11 @@ import { Route as EventsSanJuanBowlBrandKitGuideRouteImport } from './routes/eve
 import { Route as EventsSanJuanBowlBrandKitLetteringRouteImport } from './routes/events.san-juan-bowl_.brand-kit_.lettering'
 import { Route as EventsSanJuanBowlBrandKitLogoBasicsRouteImport } from './routes/events.san-juan-bowl_.brand-kit_.logo-basics'
 import { Route as EventsSanJuanBowlBrandKitSingleColourRouteImport } from './routes/events.san-juan-bowl_.brand-kit_.single-colour'
+import { Route as EventsSanJuanBowlTeamsFresnoStateRouteImport } from './routes/events.san-juan-bowl_.teams.fresno-state'
+import { Route as EventsSanJuanBowlTeamsSouthAlabamaRouteImport } from './routes/events.san-juan-bowl_.teams.south-alabama'
 import { Route as KnowledgeBrandGuidesSlugEditRouteImport } from './routes/knowledge.brand-guides.$slug_.edit'
+import { Route as ShareSanJuanBowlTeamsFresnoStateRouteImport } from './routes/share.san-juan-bowl.teams.fresno-state'
+import { Route as ShareSanJuanBowlTeamsSouthAlabamaRouteImport } from './routes/share.san-juan-bowl.teams.south-alabama'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -1689,11 +1693,35 @@ const EventsSanJuanBowlBrandKitSingleColourRoute =
     path: '/san-juan-bowl/brand-kit/single-colour',
     getParentRoute: () => EventsRoute,
   } as any)
+const EventsSanJuanBowlTeamsFresnoStateRoute =
+  EventsSanJuanBowlTeamsFresnoStateRouteImport.update({
+    id: '/san-juan-bowl_/teams/fresno-state',
+    path: '/san-juan-bowl/teams/fresno-state',
+    getParentRoute: () => EventsRoute,
+  } as any)
+const EventsSanJuanBowlTeamsSouthAlabamaRoute =
+  EventsSanJuanBowlTeamsSouthAlabamaRouteImport.update({
+    id: '/san-juan-bowl_/teams/south-alabama',
+    path: '/san-juan-bowl/teams/south-alabama',
+    getParentRoute: () => EventsRoute,
+  } as any)
 const KnowledgeBrandGuidesSlugEditRoute =
   KnowledgeBrandGuidesSlugEditRouteImport.update({
     id: '/brand-guides/$slug_/edit',
     path: '/brand-guides/$slug/edit',
     getParentRoute: () => KnowledgeRoute,
+  } as any)
+const ShareSanJuanBowlTeamsFresnoStateRoute =
+  ShareSanJuanBowlTeamsFresnoStateRouteImport.update({
+    id: '/share/san-juan-bowl/teams/fresno-state',
+    path: '/share/san-juan-bowl/teams/fresno-state',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ShareSanJuanBowlTeamsSouthAlabamaRoute =
+  ShareSanJuanBowlTeamsSouthAlabamaRouteImport.update({
+    id: '/share/san-juan-bowl/teams/south-alabama',
+    path: '/share/san-juan-bowl/teams/south-alabama',
+    getParentRoute: () => rootRouteImport,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -1967,7 +1995,11 @@ export interface FileRoutesByFullPath {
   '/events/san-juan-bowl/brand-kit/lettering': typeof EventsSanJuanBowlBrandKitLetteringRoute
   '/events/san-juan-bowl/brand-kit/logo-basics': typeof EventsSanJuanBowlBrandKitLogoBasicsRoute
   '/events/san-juan-bowl/brand-kit/single-colour': typeof EventsSanJuanBowlBrandKitSingleColourRoute
+  '/events/san-juan-bowl/teams/fresno-state': typeof EventsSanJuanBowlTeamsFresnoStateRoute
+  '/events/san-juan-bowl/teams/south-alabama': typeof EventsSanJuanBowlTeamsSouthAlabamaRoute
   '/knowledge/brand-guides/$slug/edit': typeof KnowledgeBrandGuidesSlugEditRoute
+  '/share/san-juan-bowl/teams/fresno-state': typeof ShareSanJuanBowlTeamsFresnoStateRoute
+  '/share/san-juan-bowl/teams/south-alabama': typeof ShareSanJuanBowlTeamsSouthAlabamaRoute
   '/events/next/divisions/': typeof EventsNextDivisionsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -2237,7 +2269,11 @@ export interface FileRoutesByTo {
   '/events/san-juan-bowl/brand-kit/lettering': typeof EventsSanJuanBowlBrandKitLetteringRoute
   '/events/san-juan-bowl/brand-kit/logo-basics': typeof EventsSanJuanBowlBrandKitLogoBasicsRoute
   '/events/san-juan-bowl/brand-kit/single-colour': typeof EventsSanJuanBowlBrandKitSingleColourRoute
+  '/events/san-juan-bowl/teams/fresno-state': typeof EventsSanJuanBowlTeamsFresnoStateRoute
+  '/events/san-juan-bowl/teams/south-alabama': typeof EventsSanJuanBowlTeamsSouthAlabamaRoute
   '/knowledge/brand-guides/$slug/edit': typeof KnowledgeBrandGuidesSlugEditRoute
+  '/share/san-juan-bowl/teams/fresno-state': typeof ShareSanJuanBowlTeamsFresnoStateRoute
+  '/share/san-juan-bowl/teams/south-alabama': typeof ShareSanJuanBowlTeamsSouthAlabamaRoute
   '/events/next/divisions': typeof EventsNextDivisionsIndexRoute
 }
 export interface FileRoutesById {
@@ -2512,7 +2548,11 @@ export interface FileRoutesById {
   '/events/san-juan-bowl_/brand-kit_/lettering': typeof EventsSanJuanBowlBrandKitLetteringRoute
   '/events/san-juan-bowl_/brand-kit_/logo-basics': typeof EventsSanJuanBowlBrandKitLogoBasicsRoute
   '/events/san-juan-bowl_/brand-kit_/single-colour': typeof EventsSanJuanBowlBrandKitSingleColourRoute
+  '/events/san-juan-bowl_/teams/fresno-state': typeof EventsSanJuanBowlTeamsFresnoStateRoute
+  '/events/san-juan-bowl_/teams/south-alabama': typeof EventsSanJuanBowlTeamsSouthAlabamaRoute
   '/knowledge/brand-guides/$slug_/edit': typeof KnowledgeBrandGuidesSlugEditRoute
+  '/share/san-juan-bowl/teams/fresno-state': typeof ShareSanJuanBowlTeamsFresnoStateRoute
+  '/share/san-juan-bowl/teams/south-alabama': typeof ShareSanJuanBowlTeamsSouthAlabamaRoute
   '/events/next_/divisions/': typeof EventsNextDivisionsIndexRoute
 }
 export interface FileRouteTypes {
@@ -2788,7 +2828,11 @@ export interface FileRouteTypes {
     | '/events/san-juan-bowl/brand-kit/lettering'
     | '/events/san-juan-bowl/brand-kit/logo-basics'
     | '/events/san-juan-bowl/brand-kit/single-colour'
+    | '/events/san-juan-bowl/teams/fresno-state'
+    | '/events/san-juan-bowl/teams/south-alabama'
     | '/knowledge/brand-guides/$slug/edit'
+    | '/share/san-juan-bowl/teams/fresno-state'
+    | '/share/san-juan-bowl/teams/south-alabama'
     | '/events/next/divisions/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -3058,7 +3102,11 @@ export interface FileRouteTypes {
     | '/events/san-juan-bowl/brand-kit/lettering'
     | '/events/san-juan-bowl/brand-kit/logo-basics'
     | '/events/san-juan-bowl/brand-kit/single-colour'
+    | '/events/san-juan-bowl/teams/fresno-state'
+    | '/events/san-juan-bowl/teams/south-alabama'
     | '/knowledge/brand-guides/$slug/edit'
+    | '/share/san-juan-bowl/teams/fresno-state'
+    | '/share/san-juan-bowl/teams/south-alabama'
     | '/events/next/divisions'
   id:
     | '__root__'
@@ -3332,7 +3380,11 @@ export interface FileRouteTypes {
     | '/events/san-juan-bowl_/brand-kit_/lettering'
     | '/events/san-juan-bowl_/brand-kit_/logo-basics'
     | '/events/san-juan-bowl_/brand-kit_/single-colour'
+    | '/events/san-juan-bowl_/teams/fresno-state'
+    | '/events/san-juan-bowl_/teams/south-alabama'
     | '/knowledge/brand-guides/$slug_/edit'
+    | '/share/san-juan-bowl/teams/fresno-state'
+    | '/share/san-juan-bowl/teams/south-alabama'
     | '/events/next_/divisions/'
   fileRoutesById: FileRoutesById
 }
@@ -3470,6 +3522,8 @@ export interface RootRouteChildren {
   ApiPublicHooksCanvaSyncRoute: typeof ApiPublicHooksCanvaSyncRoute
   ApiPublicHooksLogoScrubRoute: typeof ApiPublicHooksLogoScrubRoute
   ApiPublicVenueEventRoute: typeof ApiPublicVenueEventRoute
+  ShareSanJuanBowlTeamsFresnoStateRoute: typeof ShareSanJuanBowlTeamsFresnoStateRoute
+  ShareSanJuanBowlTeamsSouthAlabamaRoute: typeof ShareSanJuanBowlTeamsSouthAlabamaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -5371,12 +5425,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventsSanJuanBowlBrandKitSingleColourRouteImport
       parentRoute: typeof EventsRoute
     }
+    '/events/san-juan-bowl_/teams/fresno-state': {
+      id: '/events/san-juan-bowl_/teams/fresno-state'
+      path: '/san-juan-bowl/teams/fresno-state'
+      fullPath: '/events/san-juan-bowl/teams/fresno-state'
+      preLoaderRoute: typeof EventsSanJuanBowlTeamsFresnoStateRouteImport
+      parentRoute: typeof EventsRoute
+    }
+    '/events/san-juan-bowl_/teams/south-alabama': {
+      id: '/events/san-juan-bowl_/teams/south-alabama'
+      path: '/san-juan-bowl/teams/south-alabama'
+      fullPath: '/events/san-juan-bowl/teams/south-alabama'
+      preLoaderRoute: typeof EventsSanJuanBowlTeamsSouthAlabamaRouteImport
+      parentRoute: typeof EventsRoute
+    }
     '/knowledge/brand-guides/$slug_/edit': {
       id: '/knowledge/brand-guides/$slug_/edit'
       path: '/brand-guides/$slug/edit'
       fullPath: '/knowledge/brand-guides/$slug/edit'
       preLoaderRoute: typeof KnowledgeBrandGuidesSlugEditRouteImport
       parentRoute: typeof KnowledgeRoute
+    }
+    '/share/san-juan-bowl/teams/fresno-state': {
+      id: '/share/san-juan-bowl/teams/fresno-state'
+      path: '/share/san-juan-bowl/teams/fresno-state'
+      fullPath: '/share/san-juan-bowl/teams/fresno-state'
+      preLoaderRoute: typeof ShareSanJuanBowlTeamsFresnoStateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/share/san-juan-bowl/teams/south-alabama': {
+      id: '/share/san-juan-bowl/teams/south-alabama'
+      path: '/share/san-juan-bowl/teams/south-alabama'
+      fullPath: '/share/san-juan-bowl/teams/south-alabama'
+      preLoaderRoute: typeof ShareSanJuanBowlTeamsSouthAlabamaRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
@@ -5546,6 +5628,8 @@ interface EventsRouteChildren {
   EventsSanJuanBowlBrandKitLetteringRoute: typeof EventsSanJuanBowlBrandKitLetteringRoute
   EventsSanJuanBowlBrandKitLogoBasicsRoute: typeof EventsSanJuanBowlBrandKitLogoBasicsRoute
   EventsSanJuanBowlBrandKitSingleColourRoute: typeof EventsSanJuanBowlBrandKitSingleColourRoute
+  EventsSanJuanBowlTeamsFresnoStateRoute: typeof EventsSanJuanBowlTeamsFresnoStateRoute
+  EventsSanJuanBowlTeamsSouthAlabamaRoute: typeof EventsSanJuanBowlTeamsSouthAlabamaRoute
   EventsNextDivisionsIndexRoute: typeof EventsNextDivisionsIndexRoute
 }
 
@@ -5630,6 +5714,10 @@ const EventsRouteChildren: EventsRouteChildren = {
     EventsSanJuanBowlBrandKitLogoBasicsRoute,
   EventsSanJuanBowlBrandKitSingleColourRoute:
     EventsSanJuanBowlBrandKitSingleColourRoute,
+  EventsSanJuanBowlTeamsFresnoStateRoute:
+    EventsSanJuanBowlTeamsFresnoStateRoute,
+  EventsSanJuanBowlTeamsSouthAlabamaRoute:
+    EventsSanJuanBowlTeamsSouthAlabamaRoute,
   EventsNextDivisionsIndexRoute: EventsNextDivisionsIndexRoute,
 }
 
@@ -5835,6 +5923,9 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicHooksCanvaSyncRoute: ApiPublicHooksCanvaSyncRoute,
   ApiPublicHooksLogoScrubRoute: ApiPublicHooksLogoScrubRoute,
   ApiPublicVenueEventRoute: ApiPublicVenueEventRoute,
+  ShareSanJuanBowlTeamsFresnoStateRoute: ShareSanJuanBowlTeamsFresnoStateRoute,
+  ShareSanJuanBowlTeamsSouthAlabamaRoute:
+    ShareSanJuanBowlTeamsSouthAlabamaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

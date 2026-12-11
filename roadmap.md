@@ -692,3 +692,9 @@
 
 - [x] Team matchup ad, both looks (Set 1 Stacked DAHdWpZH5Mc, Set 2 Side-by-Side DAHdWx6QMDg): 13 sizes each in EN + ES (52 Canva files), exported, on Social sets page (`sjb-team-matchup.ts`). Awaiting owner review; no outlet ZIP or Canva folder yet.
 - [x] Hold lifted (user, Dec 10): both team-image designs finished; team matchup sets rebuilt from them.
+
+## Bowl hero v8 and team asset pages
+- [x] Replace three plates and add two team slides.
+- [x] Add four team pages, navigation and registry projections with existing access restrictions.
+- [x] Update production register; verify all twelve slides at 1359/1600 with no collisions, console errors or broken images; all four team pages interact correctly, all 38 unique download URLs resolve and four real downloads are valid PNGs; superseded plates deleted after resolution.
+- [ ] Signed-in hero arrow links remain unverified: temporary test-account service returned HTTP 500; no access bypass.

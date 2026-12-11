@@ -30,6 +30,7 @@ const SECTION: Record<string, string> = {
   social: "Socials", app: "App backgrounds", sponsors: "Sponsors", "stadium-policies": "Stadium policies",
   stadium: "Stadium", badges: "Attendee badges", tshirts: "T-shirts", production: "Production register",
   "email-banners": "Email banners", tailgate: "Tailgate", "main-stage": "Main stage", "creator-zone": "Creator Zone",
+  "south-alabama": SJB_EVENT.away.name, "fresno-state": SJB_EVENT.home.name,
 };
 
 function useBowlPath() {
