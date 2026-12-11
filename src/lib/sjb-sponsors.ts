@@ -10,6 +10,7 @@ import shareOutline from '@/assets/sjb-sponsors/share-logo_navy-outline-dot_tran
 import shareOutlineBackground from '@/assets/sjb-sponsors/share-logo_navy-outline-dot_background.svg.asset.json';
 import sharePng from '@/assets/sjb-sponsors/share-logo_navy-pink-dot_transparent_1000px.png.asset.json';
 import sharePackage from '@/assets/sjb-sponsors/share-sponsor-logos.zip.asset.json';
+import shareOfficial from '@/assets/sjb-step-repeat/share-com-official-wordmark.svg.asset.json';
 
 export interface SjbSponsorFile { label: string; url: string; file: string; ground: 'light' | 'dark' }
 export interface SjbSponsor { id: string; name: string; note: string; files: SjbSponsorFile[]; package?: { url: string; file: string } }
@@ -26,9 +27,10 @@ export const SJB_SPONSORS: SjbSponsor[] = [{
   ],
 }, {
   id: 'share-com', name: 'Share.com',
-  note: 'Supplied wordmarks in navy, cream and outline versions. SVG downloads retain the original vector artwork. The full package also includes supplied icons, PNGs and JPGs.',
+  note: 'Current share.com wordmark sourced unchanged from the official Share.com website on December 11, 2026. Earlier supplied share. files remain available as original references; use the full share.com wordmark for the backdrop.',
   package: { url: sharePackage.url, file: 'share-com-sponsor-logos.zip' },
   files: [
+    { label: 'Current share.com · official website SVG', url: shareOfficial.url, file: 'share-com-official-wordmark.svg', ground: 'dark' },
     { label: 'Navy / pink · transparent SVG', url: shareNavy.url, file: 'share-logo_navy-pink-dot_transparent.svg', ground: 'light' },
     { label: 'Navy / pink · background SVG', url: shareNavyBackground.url, file: 'share-logo_navy-pink-dot_background.svg', ground: 'light' },
     { label: 'Cream / pink · transparent SVG', url: shareCream.url, file: 'share-logo_cream-pink-dot_transparent.svg', ground: 'dark' },

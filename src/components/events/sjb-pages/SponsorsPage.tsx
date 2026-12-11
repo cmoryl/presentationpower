@@ -11,7 +11,7 @@ export function SponsorsPage() {
     <p className="mt-2 text-muted-foreground">Sponsor logos for San Juan Bowl artwork. Never stretch, recolour or redraw a sponsor logo.</p>
     <section id="step-and-repeat" className="mt-8 scroll-mt-40">
       <h2 className="text-xl font-semibold">Step and repeat · {SJB_STEP_REPEAT.sizeLabel}</h2>
-      <p className="mt-1 text-sm text-muted-foreground">TransPerfect, San Juan Bowl, Share.com and Casino del Mar logos in a repeating grid on white. Bleed and finishing to be confirmed with the printer.</p>
+      <p className="mt-1 text-sm text-muted-foreground">TransPerfect, San Juan Bowl, share.com and Casino del Mar in a balanced staggered pattern. Bleed and finishing to be confirmed with the printer.</p>
       <div className="relative mt-4 max-w-xl overflow-hidden rounded-md border border-border">
         <img src={SJB_STEP_REPEAT.preview} alt="Step and repeat backdrop with TransPerfect, San Juan Bowl and Share.com logos" className="block w-full" />
         <SjbNotForRelease variant="overlay" />
@@ -20,7 +20,7 @@ export function SponsorsPage() {
         {SJB_STEP_REPEAT.files.map(f => <Button key={f.file} asChild variant="outline" size="sm"><a href={f.url} download={f.file}><Download aria-hidden className="size-4" />{f.label}</a></Button>)}
       </div>
       <h3 className="mt-8 text-lg font-semibold">Colour versions</h3>
-      <p className="mt-1 text-sm text-muted-foreground">The same grid on light blue, yellow and navy. Each logo switches to the version that reads on that colour: white versions on navy, dark versions on light blue and yellow.</p>
+      <p className="mt-1 text-sm text-muted-foreground">Light blue, yellow and navy versions use the same staggered spacing. The official share.com wordmark stays unchanged, with a navy backing on light colours for contrast.</p>
       <div className="mt-4 grid gap-6 md:grid-cols-3">
         {SJB_STEP_REPEAT_COLOURS.map(v => <article key={v.key} id={`step-and-repeat-${v.key}`} className="min-w-0">
           <h4 className="text-sm font-semibold">{v.name}</h4>
