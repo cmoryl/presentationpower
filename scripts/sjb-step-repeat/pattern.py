@@ -44,11 +44,11 @@ def _clear(a, b):
     return (abs(xa - xb) - (wa + wb) / 2 >= MIN_GAP) or (abs(ya - yb) - (ha + hb) / 2 >= MIN_GAP)
 
 
-def scatter(seed=7):
+def scatter(seed=7, source=None):
     """Organic jitter (±220 x, ±160 y), re-drawn until every logo keeps MIN_GAP clear space."""
     rnd = _seeded(seed)
     placed = []
-    for logo, cx, cy in placements():
+    for logo, cx, cy in (placements() if source is None else source()):
         w, h = SIZES[logo]
         for attempt in range(400):
             k = 1 - attempt / 400
@@ -107,3 +107,7 @@ def _ordered(orders):
 
 
 VARIANTS.update({k: _ordered(v) for k, v in ORDER_SETS.items()})
+
+# Alternate sequences retain Scatter's spacing safeguards and unchanged logo artwork.
+for key, orders in ORDER_SETS.items():
+    VARIANTS['scatter-' + key.removeprefix('order-')] = lambda orders=orders: scatter(source=_ordered(orders))

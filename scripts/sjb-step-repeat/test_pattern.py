@@ -34,3 +34,16 @@ def test_scatter_keeps_clear_space_and_counts():
     p = list(scatter())
     assert len(p) == 48 and set(Counter(l for l, _, _ in p).values()) == {12}
     assert all(_clear(a, b) for a, b in combinations(p, 2))
+
+
+def test_alternate_orders_keep_all_logos_clear_and_inside():
+    from itertools import combinations
+    from pattern import VARIANTS, SIZES, EDGE, _clear
+    for key in ('scatter-pairs', 'scatter-mirror', 'scatter-shuffle'):
+        p = list(VARIANTS[key]())
+        assert Counter(l for l, _, _ in p) == {'bowl': 12, 'tp': 12, 'share': 12, 'cdm': 12}
+        assert all(_clear(a, b) for a, b in combinations(p, 2))
+        for logo, x, y in p:
+            w, h = SIZES[logo]
+            assert EDGE <= x - w / 2 and x + w / 2 <= 9600 - EDGE
+            assert EDGE <= y - h / 2 and y + h / 2 <= 9600 - EDGE

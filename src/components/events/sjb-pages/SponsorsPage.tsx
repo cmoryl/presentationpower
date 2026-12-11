@@ -4,6 +4,7 @@ import { SjbShell } from '../SjbShare';
 import { SJB_SPONSORS } from '@/lib/sjb-sponsors';
 import { SJB_STEP_REPEAT, SJB_STEP_REPEAT_COLOURS } from '@/lib/sjb-step-repeat';
 import { SjbNotForRelease } from './SjbNotForRelease';
+import { SjbBackdropOptions } from './SjbBackdropOptions';
 
 export function SponsorsPage() {
   return <SjbShell><main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
@@ -35,6 +36,7 @@ export function SponsorsPage() {
           </div>
         </article>)}
       </div>
+      <SjbBackdropOptions />
     </section>
     {SJB_SPONSORS.map(s => <section key={s.id} id={s.id} className="mt-8 scroll-mt-40">
       <h2 className="text-xl font-semibold">{s.name}</h2>

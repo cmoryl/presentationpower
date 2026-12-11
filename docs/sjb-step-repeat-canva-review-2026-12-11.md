@@ -38,3 +38,9 @@ editable background; share.com/Bowl/Casino del Mar logos are placed images, unch
 Navy https://www.canva.com/d/yAoBiC4HW9ELqoy · Sky https://www.canva.com/d/GOYOa0plUsnLa_C ·
 White https://www.canva.com/d/b8N4sF-cO1MdLdk · Yellow https://www.canva.com/d/WwInVHuR29qOHFi
 Still "In progress / Not for release".
+
+## Additional options — December 11
+
+Pairs, Mirror and Shuffle logo sequences are available in white, sky, yellow and navy alongside the current Scatter masters. All twelve preserve the official logo artwork, 48 placements, twelve appearances per logo and 2.5-inch minimum bounding-box separation. PDF pages measure 96 × 96 inches; all ZIPs pass CRC verification. Previews inspected together.
+
+These alternatives have editable SVG, print-reference PDF and ZIP downloads; they do not have matching Canva files. Existing four Scatter Canva links remain unchanged and are not attached to alternatives. No sharing permissions or production approvals were changed.

@@ -8,6 +8,7 @@ import { SJB_VIP_HEADER, SJB_ENTRANCE_REFERENCES } from './sjb-entrances';
 import { SJB_VARSITY_TEMPLATES, SJB_VARSITY_ALL_PSD_URL, SJB_VARSITY_CANVA_MASTER, SJB_VARSITY_MASTER_LAYERS } from './sjb-social-varsity';
 import { SJB_RECENT_CANVA } from './sjb-recent-canva';
 import { SJB_STEP_REPEAT, SJB_STEP_REPEAT_COLOURS } from './sjb-step-repeat';
+import { SJB_STEP_REPEAT_OPTIONS } from './sjb-step-repeat-options';
 import { SJB_FEATHER_FLAGS, SJB_FEATHER_FLAG_ILLUSTRATOR } from './sjb-feather-flags';
 import { SJB_LANYARD_FILES } from './sjb-lanyards';
 import { SJB_BUS_WINDOW_PACKAGE, SJB_BUS_WINDOW_SETS } from './sjb-bus-windows';
@@ -54,6 +55,12 @@ const teamDesignerFile = (team: 'home' | 'away'): SjbDesignerFile => {
   };
 };
 const SJB_DESIGNER_FILE_SOURCES: readonly SjbDesignerFile[] = [
+  ...SJB_STEP_REPEAT_OPTIONS.flatMap(option => option.colours.map(colour => ({
+    id: `step-repeat-${option.key}-${colour.key}`, title: `Step and repeat · ${option.name} · ${colour.name} · 8 × 8 ft`,
+    area: 'Print & event materials' as const, state: 'In progress · Not for release', updated: '2026-12-11', image: colour.preview,
+    note: `${option.description} Scatter spacing with 2.5 in minimum clear space. Official logos unchanged. Editable SVG and PDF; no matching Canva file connected. Bleed and finishing unconfirmed.`,
+    files: colour.files.map(file => ({ label: file.label, url: file.url, kind: file.label === 'Print PDF' ? 'print' as const : 'source' as const })),
+  }))),
   ...SJB_APPLICATION_TEMPLATES.filter(t => t.styledSourceUrl && t.proofUrl).map(t => ({
     id: `application-${t.id}`, title: `${t.title} · ${t.size} · ${t.mode}`, area: 'Print & event materials' as const,
     state: 'Review · Not for release', updated: '2026-12-11', image: t.previewUrl,
