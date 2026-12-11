@@ -12,3 +12,19 @@ A reference-based request for faithful conversion, four square pages and separat
 Canva Help Center guidance says to open the uploaded PDF from Projects as a Canva design, inspect each logo for separate editability, and compare every imported page with its source. PDF import does not guarantee both independently editable logos and pixel-identical artwork. The available tools did not expose an operation to open this uploaded file as a design.
 
 No live Canva files, shared permissions, production approvals or public artwork were changed. Matching editable Canva masters remain blocked pending the manual PDF-open step or a faithful supported conversion path. Original vector PDFs are the production-reference source, still subject to existing print approval restrictions.
+## Retry — 2026-12-11 18:06 UTC (succeeded)
+
+Imported each published v4 PDF directly with Canva's URL import (no AI generation):
+
+| Ground | Canva edit link |
+|---|---|
+| Navy | https://www.canva.com/d/Ov0qf8ze4hPJGHZ |
+| Sky | https://www.canva.com/d/rqe8KGP3xns6tQZ |
+| White | https://www.canva.com/d/HJjzDf-v48LMdOo |
+| Yellow | https://www.canva.com/d/xTfhVUbDFnGl64l |
+
+Inspected (navy): one square 4995×4995 page, solid editable background colour, 48 separate unlocked elements —
+12 TransPerfect wordmarks as editable vector shapes, 36 logos (Bowl shield, share.com, Casino del Mar) as
+movable/resizable placed images. share.com arrives as an unaltered placed image, not recoloured vectors, so its
+official colours are preserved but not editable inside Canva. Logo positions, sizes and background are editable;
+logo artwork is not. Gallery downloads, sharing permissions and approval status unchanged ("Not for release").
