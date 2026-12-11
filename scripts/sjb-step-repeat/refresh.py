@@ -7,7 +7,9 @@ import zipfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from PIL import Image
-from pattern import placements
+import os
+from pattern import VARIANTS
+placements = VARIANTS[os.environ.get("SJB_PATTERN", "current")]
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(sys.argv[1])
