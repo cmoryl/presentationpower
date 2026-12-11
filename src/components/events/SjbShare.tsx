@@ -104,13 +104,13 @@ function ShareShell({ children }: { children: ReactNode }) {
             <img src={logoColor.url} alt="" className="h-9 w-9" />
             <span className="text-[15px] font-bold">TransPerfect San Juan Bowl</span>
           </div>
-          <nav aria-label="Brand guide" className="flex flex-wrap gap-1">
+          <nav aria-label="Brand guide" className="-mx-6 flex w-[calc(100%+3rem)] gap-1 overflow-x-auto px-6 pb-1 [scrollbar-width:none] sm:mx-0 sm:w-auto sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
             {TABS.map((t) => (
               <Link
                 key={t.page}
                 to={SHARE_PATHS[t.page]}
                 activeOptions={{ exact: true }}
-                className="rounded-md px-3 py-1.5 text-[13px] font-semibold text-[#03002C]/70 hover:bg-[#F2F2F2] hover:text-[#03002C]"
+                className="shrink-0 whitespace-nowrap rounded-md px-3 py-1.5 text-[13px] font-semibold text-[#03002C]/70 hover:bg-[#F2F2F2] hover:text-[#03002C]"
                 activeProps={{ className: "bg-[#F2F2F2] !text-[#03002C]" }}
               >
                 {t.label}

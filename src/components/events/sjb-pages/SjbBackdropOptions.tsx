@@ -26,7 +26,7 @@ export function SjbBackdropOptions() {
       })}
     </div>
     <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
-      <a href={colour?.preview} target="_blank" rel="noreferrer" aria-label="Open full-size preview" className="relative order-2 block overflow-hidden rounded-md border border-border lg:order-none">
+      <a href={colour?.preview} target="_blank" rel="noreferrer" aria-label="Open full-size preview" className="relative order-2 block overflow-hidden rounded-md border border-border pt-8 sm:pt-9 lg:order-none">
         <img src={colour?.preview} alt={`${colour?.name} ${option.name} logo-pattern backdrop`} className="aspect-square w-full max-h-[70vh] object-contain" />
         <SjbNotForRelease variant="overlay" />
         <span className="absolute bottom-2 right-2 rounded bg-background/90 px-2 py-1 text-xs font-medium lg:hidden">Tap to enlarge</span>

@@ -355,30 +355,33 @@ export function SjbBrandKit() {
           <p className="mt-1 text-[14px] text-[#666666]">
             {SJB_EVENT.venue}, {SJB_EVENT.city} · {SJB_EVENT.datesLabel} · Kickoff {SJB_EVENT.kickoffLabel}
           </p>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
           <a
             href={brandGuide.url}
             download="san-juan-bowl-brand-guide-v1.1.pdf"
-            className="mt-3 inline-flex items-center gap-1.5 rounded-md bg-[#03002C] px-4 py-2 text-[13px] font-semibold text-white hover:bg-[#003FC7]"
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#03002C] px-4 py-2 text-[13px] font-semibold text-white hover:bg-[#003FC7]"
           >
             <Download className="h-4 w-4" /> Issued brand guide v1.1 (PDF)
           </a>
           <a
             href={masterKit.url}
             download="SJB-Master-Logo-Kit-v1.0.zip"
-            className="ml-2 mt-3 inline-flex items-center gap-1.5 rounded-md border border-border px-4 py-2 text-[13px] font-semibold hover:border-[#003FC7] hover:text-[#003FC7]"
+            className="inline-flex items-center gap-1.5 rounded-md border border-border px-4 py-2 text-[13px] font-semibold hover:border-[#003FC7] hover:text-[#003FC7]"
           >
             <Download className="h-4 w-4" /> Master logo kit v1.0 (ZIP, 16 MB)
           </a>
           {!share && (
             <Link
               to="/events/san-juan-bowl/brand-kit/guide"
-              className="ml-2 mt-3 inline-flex items-center gap-1.5 rounded-md border border-border px-4 py-2 text-[13px] font-semibold text-[#03002C] hover:bg-[#EEF1F7]"
+              className="inline-flex items-center gap-1.5 rounded-md border border-border px-4 py-2 text-[13px] font-semibold text-[#03002C] hover:bg-[#EEF1F7]"
             >
               Open brand guide page
             </Link>
           )}
           <SjbShareLinkButton />
-          <div className="mt-3"><BrandKitPdfExport kitId="san-juan-bowl" /></div>
+          </div>
+          <p className="mt-5 text-[13px] font-semibold text-[#03002C]">Brand kit PDF</p>
+          <div className="mt-2"><BrandKitPdfExport kitId="san-juan-bowl" /></div>
         </header>
 
         <SjbDesignerLiveFiles />

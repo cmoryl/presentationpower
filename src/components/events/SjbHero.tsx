@@ -135,20 +135,20 @@ export function SjbHero() {
               </Popover>
             </div> : null}
           </div>
-          <p className="mt-3 text-xl font-medium uppercase tracking-wide text-white/90">{SJB_EVENT.venue} · {SJB_EVENT.city}</p>
-          <p className="text-xl font-medium uppercase tracking-wide text-white/90">{SJB_EVENT.datesLabel} · {SJB_EVENT.kickoffLabel}</p>
-          <p className="text-lg font-medium uppercase text-white/75">{SJB_EVENT.localKickoffLabel}</p>
+          <p className="mt-3 text-base font-medium uppercase tracking-wide text-white/90 sm:text-xl">{SJB_EVENT.venue} · {SJB_EVENT.city}</p>
+          <p className="text-base font-medium uppercase tracking-wide text-white/90 sm:text-xl">{SJB_EVENT.datesLabel} · {SJB_EVENT.kickoffLabel}</p>
+          <p className="text-sm font-medium uppercase text-white/80 sm:text-lg">{SJB_EVENT.localKickoffLabel}</p>
           <nav aria-label="Official event actions" className="mt-5 max-w-2xl font-sans tracking-normal">
             <div className="flex flex-wrap items-center gap-1.5">
               <Button asChild className="rounded-sm shadow-none"><a href={SJB_EVENT.ticketsUrl} target="_blank" rel="noopener noreferrer"><Ticket />Buy tickets<ExternalLink className="ml-1 opacity-70" /></a></Button>
               <Button asChild variant="ghost" className="rounded-sm text-icon-inverse hover:bg-icon-inverse/10 hover:text-icon-inverse"><a href={SJB_EVENT.websiteUrl} target="_blank" rel="noopener noreferrer"><ExternalLink />Official website</a></Button>
               <Button asChild variant="ghost" className="rounded-sm text-icon-inverse hover:bg-icon-inverse/10 hover:text-icon-inverse"><a href={SJB_EVENT.calendarUrl}><CalendarPlus />Add to calendar</a></Button>
             </div>
-            <div className="mt-3 flex flex-wrap items-center gap-x-1 gap-y-1 border-t border-icon-inverse/20 pt-2">
-              <Button asChild variant="ghost" size="sm" className="rounded-sm text-icon-inverse/85 hover:bg-icon-inverse/10 hover:text-icon-inverse"><a href={SJB_EVENT.directionsUrl} target="_blank" rel="noopener noreferrer"><MapPin />Directions</a></Button>
-              <Button asChild variant="ghost" size="sm" className="rounded-sm text-icon-inverse/85 hover:bg-icon-inverse/10 hover:text-icon-inverse"><a href={SJB_EVENT.mediaUrl} target="_blank" rel="noopener noreferrer"><BadgeCheck />Media credentials</a></Button>
-              <Button asChild variant="ghost" size="sm" className="rounded-sm text-icon-inverse/85 hover:bg-icon-inverse/10 hover:text-icon-inverse"><a href={SJB_EVENT.sponsorshipUrl} target="_blank" rel="noopener noreferrer"><Handshake />Sponsorship</a></Button>
-              <Button asChild variant="ghost" size="sm" className="rounded-sm text-icon-inverse/85 hover:bg-icon-inverse/10 hover:text-icon-inverse"><a href={`mailto:${SJB_EVENT.contactEmail}`}><Mail />Contact</a></Button>
+            <div className="mt-3 flex flex-wrap items-center gap-x-1 gap-y-1 rounded-md bg-black/45 p-1 backdrop-blur-sm sm:inline-flex">
+              <Button asChild variant="ghost" size="sm" className="rounded-sm text-icon-inverse hover:bg-icon-inverse/10 hover:text-icon-inverse"><a href={SJB_EVENT.directionsUrl} target="_blank" rel="noopener noreferrer"><MapPin />Directions</a></Button>
+              <Button asChild variant="ghost" size="sm" className="rounded-sm text-icon-inverse hover:bg-icon-inverse/10 hover:text-icon-inverse"><a href={SJB_EVENT.mediaUrl} target="_blank" rel="noopener noreferrer"><BadgeCheck />Media credentials</a></Button>
+              <Button asChild variant="ghost" size="sm" className="rounded-sm text-icon-inverse hover:bg-icon-inverse/10 hover:text-icon-inverse"><a href={SJB_EVENT.sponsorshipUrl} target="_blank" rel="noopener noreferrer"><Handshake />Sponsorship</a></Button>
+              <Button asChild variant="ghost" size="sm" className="rounded-sm text-icon-inverse hover:bg-icon-inverse/10 hover:text-icon-inverse"><a href={`mailto:${SJB_EVENT.contactEmail}`}><Mail />Contact</a></Button>
             </div>
           </nav>
           <div className="mt-6 inline-block rounded-md border-2 p-2 sm:p-3" role="timer" aria-label="Countdown to kickoff"

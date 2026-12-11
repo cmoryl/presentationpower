@@ -13,7 +13,7 @@ export function SponsorsPage() {
     <section id="step-and-repeat" className="mt-8 scroll-mt-40">
       <h2 className="text-xl font-semibold">Step and repeat · {SJB_STEP_REPEAT.sizeLabel}</h2>
       <p className="mt-1 text-sm text-muted-foreground">TransPerfect, San Juan Bowl, share.com and Casino del Mar in an even 6 × 6 checkerboard (Option B, chosen by the team): the Bowl shield alternates with sponsor logos sized to equal visual weight. Each version has a live Canva file where logos can be moved or resized. Bleed and finishing to be confirmed with the printer.</p>
-      <div className="relative mt-4 max-w-xl overflow-hidden rounded-md border border-border">
+      <div className="relative mt-4 max-w-xl overflow-hidden rounded-md border border-border pt-8 sm:pt-9">
         <img src={SJB_STEP_REPEAT.preview} alt="Step and repeat backdrop with TransPerfect, San Juan Bowl and Share.com logos" className="block w-full" />
         <SjbNotForRelease variant="overlay" />
       </div>
@@ -26,7 +26,7 @@ export function SponsorsPage() {
       <div className="mt-4 grid gap-6 md:grid-cols-3">
         {SJB_STEP_REPEAT_COLOURS.map(v => <article key={v.key} id={`step-and-repeat-${v.key}`} className="min-w-0">
           <h4 className="text-sm font-semibold">{v.name}</h4>
-          <div className="relative mt-2 overflow-hidden rounded-md border border-border">
+          <div className="relative mt-2 overflow-hidden rounded-md border border-border pt-8 sm:pt-9">
             <img src={v.preview} alt={`${v.name} step and repeat backdrop`} loading="lazy" className="block w-full" />
             <SjbNotForRelease variant="overlay" />
           </div>
