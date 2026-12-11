@@ -49,3 +49,37 @@ def column_drop():
 
 
 VARIANTS = {'current': placements, 'brick': brick, 'scatter': scatter, 'column-drop': column_drop}
+
+
+# Logo-order studies: same spacing as `placements`, different logo sequences.
+ORDER_SETS = {
+    'order-pairs': (  # sponsors paired, Bowl shield anchors alternate rows
+        ('bowl', 'share', 'tp', 'cdm', 'bowl', 'share'),
+        ('tp', 'cdm', 'bowl', 'share', 'tp', 'cdm'),
+        ('share', 'bowl', 'cdm', 'tp', 'share', 'bowl'),
+        ('cdm', 'tp', 'share', 'bowl', 'cdm', 'tp'),
+    ),
+    'order-mirror': (  # each row reverses the one above
+        ('bowl', 'tp', 'cdm', 'share', 'tp', 'bowl'),
+        ('share', 'cdm', 'bowl', 'tp', 'cdm', 'share'),
+        ('tp', 'bowl', 'share', 'cdm', 'bowl', 'tp'),
+        ('cdm', 'share', 'tp', 'bowl', 'share', 'cdm'),
+    ),
+    'order-shuffle': (  # irregular sequence, no repeating step
+        ('tp', 'bowl', 'cdm', 'share', 'bowl', 'tp'),
+        ('cdm', 'share', 'tp', 'bowl', 'cdm', 'share'),
+        ('bowl', 'cdm', 'share', 'tp', 'share', 'bowl'),
+        ('share', 'tp', 'bowl', 'cdm', 'tp', 'cdm'),
+    ),
+}
+
+
+def _ordered(orders):
+    def gen():
+        for row, offset in enumerate(ROW_OFFSETS):
+            for column, logo in enumerate(orders[row % 4]):
+                yield logo, column * 1600 + 800 + offset, row * 1200 + 600
+    return gen
+
+
+VARIANTS.update({k: _ordered(v) for k, v in ORDER_SETS.items()})
