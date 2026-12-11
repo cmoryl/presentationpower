@@ -17,7 +17,7 @@ const bowlTokens = Object.fromEntries(SJB_COLORS.map(colour => [`--sjb-${colour.
 const SjbShareCtx = createContext(false);
 export const useSjbShare = () => useContext(SjbShareCtx);
 
-export type SjbPage = "event" | "kit" | "designers" | "single" | "logo-basics" | "lettering" | "stadium" | "social" | "billboards" | "assets" | "app" | "sponsors" | "social-sets" | "south-alabama" | "fresno-state";
+export type SjbPage = "event" | "kit" | "designers" | "single" | "logo-basics" | "lettering" | "stadium" | "social" | "billboards" | "assets" | "app" | "sponsors" | "social-sets" | "south-alabama" | "fresno-state" | "tshirts";
 
 const APP_PATHS = {
   "south-alabama": "/events/san-juan-bowl/teams/south-alabama",
@@ -34,6 +34,7 @@ const APP_PATHS = {
   social: "/events/san-juan-bowl/social",
   "social-sets": "/events/san-juan-bowl/social-sets",
   billboards: "/events/san-juan-bowl/billboards",
+  tshirts: "/events/san-juan-bowl/tshirts",
 } as const;
 const SHARE_PATHS = {
   "south-alabama": "/share/san-juan-bowl/teams/south-alabama",
@@ -50,7 +51,12 @@ const SHARE_PATHS = {
   social: "/share/san-juan-bowl/social",
   "social-sets": "/share/san-juan-bowl/social-sets",
   billboards: "/share/san-juan-bowl/billboards",
+  tshirts: "/share/san-juan-bowl/tshirts",
 } as const;
+
+export function sjbPagePath(page: Exclude<SjbPage, "event">, share: boolean) {
+  return (share ? SHARE_PATHS : APP_PATHS)[page];
+}
 
 /** Link between Bowl guide pages; in the share view it stays inside the share link
  *  and links to the app's event home are dropped. */
@@ -61,7 +67,7 @@ export const SjbLink = forwardRef<HTMLAnchorElement, { page: SjbPage; hash?: str
       if (share) return null;
       return <Link ref={ref} {...rest} to="/events/$eventId" params={{ eventId: "san-juan-bowl" }}>{children}</Link>;
     }
-    return <Link ref={ref} {...rest} to={(share ? SHARE_PATHS : APP_PATHS)[page]}>{children}</Link>;
+    return <Link ref={ref} {...rest} to={sjbPagePath(page, share)}>{children}</Link>;
   },
 );
 

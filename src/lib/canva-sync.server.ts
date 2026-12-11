@@ -19,15 +19,17 @@ async function pool<T, R>(items: T[], n: number, fn: (t: T) => Promise<R>) {
 
 export async function checkDesigns(ids: string[]): Promise<SyncCheck[]> {
   const token = await accessToken();
-  const { data: rows } = await supabaseAdmin.from("canva_asset_sync").select("design_id, synced_at").in("design_id", ids);
-  const synced = new Map((rows ?? []).map((r) => [r.design_id, r.synced_at]));
+  const { data: rows, error: readError } = await supabaseAdmin.from("canva_asset_sync").select("design_id, synced_at, source_updated_at").in("design_id", ids);
+  if (readError) throw new Error("Saved Canva picture dates could not be read");
+  const synced = new Map((rows ?? []).map((r) => [r.design_id, r.source_updated_at ?? r.synced_at]));
   return pool(ids, 2, async (id) => {
     try {
       const edited = await designUpdatedAt(token, id);
       if (edited == null) return { id, changed: false, canvaUpdatedAt: null, error: "Not found in the shared Canva account" };
       const base = synced.get(id) ?? SJB_CALENDAR_PICTURE_SAVED_AT[id] ?? null;
       const baseMs = base ? new Date(base).getTime() : 0;
-      await supabaseAdmin.from("canva_asset_sync").upsert({ design_id: id, canva_updated_at: new Date(edited).toISOString(), checked_at: new Date().toISOString(), last_error: null });
+      const { error: saveError } = await supabaseAdmin.from("canva_asset_sync").upsert({ design_id: id, canva_updated_at: new Date(edited).toISOString(), checked_at: new Date().toISOString(), last_error: null });
+      if (saveError) throw new Error("The Canva check result could not be saved");
       return { id, changed: edited > baseMs, canvaUpdatedAt: new Date(edited).toISOString() };
     } catch (e) {
       return { id, changed: false, canvaUpdatedAt: null, error: (e as Error).message };
@@ -41,11 +43,14 @@ export type SyncResult =
 
 export async function syncDesigns(ids: string[]): Promise<SyncResult[]> {
   const token = await accessToken();
-  const { data: rows } = await supabaseAdmin.from("canva_asset_sync").select("design_id, synced_at, bytes, canva_updated_at").in("design_id", ids);
+  const { data: rows, error: readError } = await supabaseAdmin.from("canva_asset_sync").select("design_id, synced_at, bytes, canva_updated_at").in("design_id", ids);
+  if (readError) throw new Error("Previous Canva picture state could not be read");
   const prev = new Map((rows ?? []).map((r) => [r.design_id, r]));
   return pool(ids, 2, async (id): Promise<SyncResult> => {
     try {
       const t = canvaSyncTarget(id) ?? { format: "jpg" as const, allPages: false };
+      const sourceEdited = await designUpdatedAt(token, id);
+      if (sourceEdited == null) throw new Error("Not found in the shared Canva account");
       const raws = await exportDesign(token, id, t.format, t.allPages);
       if (!raws.length) throw new Error("Canva export returned no pages");
       const now = new Date().toISOString();
@@ -70,14 +75,16 @@ export async function syncDesigns(ids: string[]): Promise<SyncResult[]> {
       const clean = { length: total };
       const path = paths[0]!;
       const p = prev.get(id);
-      const { error } = await supabaseAdmin.from("canva_asset_sync").upsert({ design_id: id, synced_at: now, storage_path: path, page_paths: paths, format: t.format, bytes: clean.length, last_error: null, checked_at: now });
+      const latestEdited = await designUpdatedAt(token, id);
+      if (latestEdited == null) throw new Error("The Canva source revision could not be verified after export");
+      const { error } = await supabaseAdmin.from("canva_asset_sync").upsert({ design_id: id, synced_at: now, source_updated_at: new Date(sourceEdited).toISOString(), canva_updated_at: new Date(latestEdited).toISOString(), storage_path: path, page_paths: paths, format: t.format, bytes: clean.length, last_error: null, checked_at: now });
       if (error) throw new Error(error.message);
       return { id, ok: true, bytes: clean.length, previousBytes: p?.bytes ?? null, previousSyncedAt: p?.synced_at ?? null, canvaUpdatedAt: p?.canva_updated_at ?? null, syncedAt: now,
         verified: [`${paths.length} page${paths.length > 1 ? "s" : ""} read back intact`, `Valid ${t.format.toUpperCase()} picture${paths.length > 1 ? "s" : ""}`, "No hidden AI labels"] };
     } catch (e) {
       const msg = (e as Error).message;
-      await supabaseAdmin.from("canva_asset_sync").upsert({ design_id: id, last_error: msg, checked_at: new Date().toISOString() });
-      return { id, ok: false, error: msg };
+      const { error: recordError } = await supabaseAdmin.from("canva_asset_sync").upsert({ design_id: id, last_error: msg, checked_at: new Date().toISOString() });
+      return { id, ok: false, error: recordError ? `${msg}; the failure could not be saved` : msg };
     }
   });
 }
@@ -123,14 +130,15 @@ export async function publicCheck(): Promise<import("@/lib/canva-sync-messages")
     await releaseCheckGate();
     return { ok: false, reason: "error", message: errs[0]!.error! };
   }
-  const { data: c } = await supabaseAdmin
+  const { data: c, error: stampError } = await supabaseAdmin
     .from("canva_asset_sync")
     .select("checked_at")
     .in("design_id", ids)
     .order("checked_at", { ascending: false })
     .limit(1)
     .maybeSingle();
-  return { ok: true, needsUpdate: results.filter((r) => r.changed).length, checked: results.length, lastCheckedAt: c?.checked_at ?? null };
+  if (stampError) return { ok: false, reason: "error", message: "The Canva check time could not be read" };
+  return { ok: true, needsUpdate: results.filter((r) => r.changed && !r.error).length, checked: results.length, failed: errs.length, lastCheckedAt: c?.checked_at ?? null };
 }
 
 // ── Background sync ──────────────────────────────────────────────────────────
@@ -141,10 +149,10 @@ export async function publicCheck(): Promise<import("@/lib/canva-sync-messages")
 export const BG_CHECK_PER_RUN = 120;
 export const BG_SYNC_PER_RUN = 25;
 
-export function pendingIds(rows: { design_id: string; canva_updated_at: string | null; synced_at: string | null }[], bundled: Record<string, string>) {
+export function pendingIds(rows: { design_id: string; canva_updated_at: string | null; source_updated_at?: string | null; synced_at: string | null }[], bundled: Record<string, string>) {
   return rows.filter((r) => {
     if (!r.canva_updated_at) return false;
-    const base = r.synced_at ?? bundled[r.design_id] ?? null;
+    const base = r.source_updated_at ?? r.synced_at ?? bundled[r.design_id] ?? null;
     return !base || new Date(r.canva_updated_at).getTime() > new Date(base).getTime();
   }).map((r) => r.design_id);
 }
@@ -157,12 +165,14 @@ export async function runBackgroundSync(trigger: "daily" | "manual") {
   let checked = 0, synced = 0, failed = 0, stopped: string | null = null;
   const problems: { id: string | null; error: string }[] = [];
   try {
-    const { data: rows0 } = await supabaseAdmin.from("canva_asset_sync").select("design_id, checked_at").in("design_id", ids);
+    const { data: rows0, error: checksReadError } = await supabaseAdmin.from("canva_asset_sync").select("design_id, checked_at").in("design_id", ids);
+    if (checksReadError) throw new Error("Previous Canva checks could not be read");
     const lastCheck = new Map((rows0 ?? []).map((r) => [r.design_id, new Date(r.checked_at).getTime()]));
     const cutoff = Date.now() - 20 * 3600_000;
     const due = ids.filter((id) => (lastCheck.get(id) ?? 0) < cutoff).slice(0, BG_CHECK_PER_RUN);
     for (const r of await checkDesigns(due)) { checked++; if (r.error) problems.push({ id: r.id, error: r.error }); }
-    const { data: rows } = await supabaseAdmin.from("canva_asset_sync").select("design_id, canva_updated_at, synced_at").in("design_id", ids);
+    const { data: rows, error: pendingReadError } = await supabaseAdmin.from("canva_asset_sync").select("design_id, canva_updated_at, source_updated_at, synced_at").in("design_id", ids);
+    if (pendingReadError) throw new Error("Pending Canva updates could not be read");
     const pend = pendingIds(rows ?? [], SJB_CALENDAR_PICTURE_SAVED_AT);
     for (let i = 0; i < Math.min(pend.length, BG_SYNC_PER_RUN) && !stopped; i += 5) {
       for (const r of await syncDesigns(pend.slice(i, Math.min(i + 5, BG_SYNC_PER_RUN)))) {
@@ -173,10 +183,12 @@ export async function runBackgroundSync(trigger: "daily" | "manual") {
   } catch (e) {
     stopped = (e as Error).message; problems.push({ id: null, error: stopped });
   }
-  const { data: after } = await supabaseAdmin.from("canva_asset_sync").select("design_id, canva_updated_at, synced_at").in("design_id", ids);
+  const { data: after, error: remainingReadError } = await supabaseAdmin.from("canva_asset_sync").select("design_id, canva_updated_at, source_updated_at, synced_at").in("design_id", ids);
+  if (remainingReadError) throw new Error("Remaining Canva updates could not be read");
   const remaining = pendingIds(after ?? [], SJB_CALENDAR_PICTURE_SAVED_AT).length;
   const run = { started_at: started, finished_at: new Date().toISOString(), trigger, checked, synced, failed, remaining, stopped_reason: stopped, problems: problems.slice(0, 50) };
-  await supabaseAdmin.from("canva_sync_runs").insert(run);
+  const { error: runSaveError } = await supabaseAdmin.from("canva_sync_runs").insert(run);
+  if (runSaveError) throw new Error("The Canva update run could not be recorded");
   return run;
 }
 
@@ -220,11 +232,13 @@ export async function publicSyncStamp(): Promise<import("@/lib/canva-sync-messag
 
 export async function syncHealth() {
   const ids = canvaSyncTargets().map((t) => t.id);
-  const [{ data: conn }, { data: runs }, { data: rows }] = await Promise.all([
+  const [connResult, runsResult, rowsResult] = await Promise.all([
     supabaseAdmin.from("canva_shared_connection").select("updated_at, expires_at, connected_by").eq("id", 1).maybeSingle(),
     supabaseAdmin.from("canva_sync_runs").select("*").order("started_at", { ascending: false }).limit(10),
-    supabaseAdmin.from("canva_asset_sync").select("design_id, canva_updated_at, synced_at, last_error, checked_at").in("design_id", ids),
+    supabaseAdmin.from("canva_asset_sync").select("design_id, canva_updated_at, source_updated_at, synced_at, last_error, checked_at").in("design_id", ids),
   ]);
+  if (connResult.error || runsResult.error || rowsResult.error) throw new Error("Canva sync health could not be loaded");
+  const conn = connResult.data, runs = runsResult.data, rows = rowsResult.data;
   let connectedBy: string | null = null;
   if (conn?.connected_by) {
     const u = await supabaseAdmin.auth.admin.getUserById(conn.connected_by);

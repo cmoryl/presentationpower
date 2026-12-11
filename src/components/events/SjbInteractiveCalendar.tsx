@@ -29,7 +29,7 @@ export interface SjbInteractiveCalendarProps {
 }
 
 export function SjbInteractiveCalendar({ mode, format, onOpen, undated, posts: allPosts }: SjbInteractiveCalendarProps) {
-  const synced = useCanvaSynced();
+  const synced = useCanvaSynced(allPosts.map(post => sjbCalendarDesign(post.n, mode, "1350")?.id));
   const [today, setToday] = useState<string | null>(null);
   useEffect(() => {
     const tick = () => setToday(new Date().toLocaleDateString("en-CA", { timeZone: "America/Puerto_Rico" }));

@@ -10,7 +10,7 @@ export interface SjbCalendarArtworkBoardProps {
 }
 
 export function SjbCalendarArtworkBoard({ posts, mode, onOpen }: SjbCalendarArtworkBoardProps) {
-  const synced = useCanvaSynced();
+  const synced = useCanvaSynced(posts.map(post => (sjbCalendarDesign(post.n, mode, "1350") ?? sjbCalendarDesign(post.n, mode, "1080") ?? sjbCalendarDesign(post.n, mode, "1920"))?.id));
   if (!posts.length) return <p className="py-12 text-center text-muted-foreground">No posts match these filters.</p>;
   return <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
     {posts.map((post) => {

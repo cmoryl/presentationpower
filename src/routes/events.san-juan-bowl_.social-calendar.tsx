@@ -154,7 +154,7 @@ function CalendarPage() {
 function PostRow({ post, mode, format }: { post: SjbCalendarPost; mode: SjbCalendarMode; format: SjbCalendarFormat }) {
   const [showCaption, setShowCaption] = useState(Boolean(post.caption));
   const [copied, setCopied] = useState(false);
-  const synced = useCanvaSynced();
+  const synced = useCanvaSynced(SJB_CALENDAR_SIZES.map(size => sjbCalendarDesign(post.n, mode, size.id)?.id));
   const sizes = SJB_CALENDAR_SIZES.map((s) => {
     const d = sjbCalendarDesign(post.n, mode, s.id);
     return { s, d: d && { ...d, previewUrl: synced(d.id, d.previewUrl), downloadUrl: synced(d.id, d.downloadUrl) } };
@@ -284,15 +284,16 @@ function MultiPageFormats({ post, mode }: { post: SjbCalendarPost; mode: SjbCale
 }
 
 function SequenceArtwork({ post, mode, format }: { post: SjbCalendarPost; mode: SjbCalendarMode; format: SjbCalendarFormat }) {
-  const synced = useCanvaSynced();
   const rawSequence = sjbCalendarSequence(post.n, mode, format);
+  const masterCandidate = sjbCampaignMasterFor(post.n, mode, format);
+  const synced = useCanvaSynced([...(rawSequence.syncSources?.map(([id]) => id) ?? []), masterCandidate?.id]);
   const sequence = rawSequence && rawSequence.syncSources ? { ...rawSequence, pages: rawSequence.pages.map((p, i) => {
     const [id, page] = rawSequence.syncSources?.[i] ?? [null, 1];
     return { ...p, previewUrl: synced(id, p.previewUrl, page), downloadUrl: synced(id, p.downloadUrl, page) };
   }) } : rawSequence;
   const spec = SJB_CALENDAR_FORMATS.find((f) => f.id === format);
   const canvaUrl = sjbCalendarSequenceCanvaUrl(post.n, mode, format);
-  const rawMaster = sequence ? null : sjbCampaignMasterFor(post.n, mode, format);
+  const rawMaster = sequence ? null : masterCandidate;
   const master = rawMaster && { ...rawMaster, pages: rawMaster.pages.map((u, i) => synced(rawMaster.id, u, i + 1)) };
   return (
     <section className="mt-4 border-t border-border pt-4" aria-label={spec?.label}>

@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import { Button } from '@/design-system/element';
 import { useSjbShare } from '../SjbShare';
-import { SJB_ASSET_STATUSES, filterBowlAssets, type SjbAssetArea } from '@/lib/sjb-asset-index';
+import { SJB_ASSET_STATUSES, filterBowlAssets, type SjbAssetArea } from '@/lib/sjb-asset-shared';
 import { useAreaAssets } from './useAreaAssets';
 import { Badge } from '@/design-system/element';
 import { SjbNotForRelease } from './SjbNotForRelease';

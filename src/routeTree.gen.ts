@@ -245,6 +245,7 @@ import { Route as ShareSanJuanBowlSocialSetsRouteImport } from './routes/share.s
 import { Route as ShareSanJuanBowlSonestaScreenRouteImport } from './routes/share.san-juan-bowl.sonesta-screen'
 import { Route as ShareSanJuanBowlSponsorsRouteImport } from './routes/share.san-juan-bowl.sponsors'
 import { Route as ShareSanJuanBowlStadiumRouteImport } from './routes/share.san-juan-bowl.stadium'
+import { Route as ShareSanJuanBowlTshirtsRouteImport } from './routes/share.san-juan-bowl.tshirts'
 import { Route as SocialDemoPlaybookIdRouteImport } from './routes/social.demo.$playbookId'
 import { Route as AdminModulesPrintModuleIdRouteImport } from './routes/admin.modules_.print.$moduleId'
 import { Route as ApiPublicBoothsEventRouteImport } from './routes/api/public/booths.$event'
@@ -1501,6 +1502,11 @@ const ShareSanJuanBowlStadiumRoute = ShareSanJuanBowlStadiumRouteImport.update({
   path: '/share/san-juan-bowl/stadium',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShareSanJuanBowlTshirtsRoute = ShareSanJuanBowlTshirtsRouteImport.update({
+  id: '/share/san-juan-bowl/tshirts',
+  path: '/share/san-juan-bowl/tshirts',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SocialDemoPlaybookIdRoute = SocialDemoPlaybookIdRouteImport.update({
   id: '/demo/$playbookId',
   path: '/demo/$playbookId',
@@ -1957,6 +1963,7 @@ export interface FileRoutesByFullPath {
   '/share/san-juan-bowl/sonesta-screen': typeof ShareSanJuanBowlSonestaScreenRoute
   '/share/san-juan-bowl/sponsors': typeof ShareSanJuanBowlSponsorsRoute
   '/share/san-juan-bowl/stadium': typeof ShareSanJuanBowlStadiumRoute
+  '/share/san-juan-bowl/tshirts': typeof ShareSanJuanBowlTshirtsRoute
   '/social/demo/$playbookId': typeof SocialDemoPlaybookIdRoute
   '/decks/$deckId/': typeof DecksDeckIdIndexRoute
   '/events/venues/': typeof EventsVenuesIndexRoute
@@ -2231,6 +2238,7 @@ export interface FileRoutesByTo {
   '/share/san-juan-bowl/sonesta-screen': typeof ShareSanJuanBowlSonestaScreenRoute
   '/share/san-juan-bowl/sponsors': typeof ShareSanJuanBowlSponsorsRoute
   '/share/san-juan-bowl/stadium': typeof ShareSanJuanBowlStadiumRoute
+  '/share/san-juan-bowl/tshirts': typeof ShareSanJuanBowlTshirtsRoute
   '/social/demo/$playbookId': typeof SocialDemoPlaybookIdRoute
   '/decks/$deckId': typeof DecksDeckIdIndexRoute
   '/events/venues': typeof EventsVenuesIndexRoute
@@ -2510,6 +2518,7 @@ export interface FileRoutesById {
   '/share/san-juan-bowl/sonesta-screen': typeof ShareSanJuanBowlSonestaScreenRoute
   '/share/san-juan-bowl/sponsors': typeof ShareSanJuanBowlSponsorsRoute
   '/share/san-juan-bowl/stadium': typeof ShareSanJuanBowlStadiumRoute
+  '/share/san-juan-bowl/tshirts': typeof ShareSanJuanBowlTshirtsRoute
   '/social/demo/$playbookId': typeof SocialDemoPlaybookIdRoute
   '/decks/$deckId/': typeof DecksDeckIdIndexRoute
   '/events/venues/': typeof EventsVenuesIndexRoute
@@ -2790,6 +2799,7 @@ export interface FileRouteTypes {
     | '/share/san-juan-bowl/sonesta-screen'
     | '/share/san-juan-bowl/sponsors'
     | '/share/san-juan-bowl/stadium'
+    | '/share/san-juan-bowl/tshirts'
     | '/social/demo/$playbookId'
     | '/decks/$deckId/'
     | '/events/venues/'
@@ -3064,6 +3074,7 @@ export interface FileRouteTypes {
     | '/share/san-juan-bowl/sonesta-screen'
     | '/share/san-juan-bowl/sponsors'
     | '/share/san-juan-bowl/stadium'
+    | '/share/san-juan-bowl/tshirts'
     | '/social/demo/$playbookId'
     | '/decks/$deckId'
     | '/events/venues'
@@ -3342,6 +3353,7 @@ export interface FileRouteTypes {
     | '/share/san-juan-bowl/sonesta-screen'
     | '/share/san-juan-bowl/sponsors'
     | '/share/san-juan-bowl/stadium'
+    | '/share/san-juan-bowl/tshirts'
     | '/social/demo/$playbookId'
     | '/decks/$deckId/'
     | '/events/venues/'
@@ -3514,6 +3526,7 @@ export interface RootRouteChildren {
   ShareSanJuanBowlSonestaScreenRoute: typeof ShareSanJuanBowlSonestaScreenRoute
   ShareSanJuanBowlSponsorsRoute: typeof ShareSanJuanBowlSponsorsRoute
   ShareSanJuanBowlStadiumRoute: typeof ShareSanJuanBowlStadiumRoute
+  ShareSanJuanBowlTshirtsRoute: typeof ShareSanJuanBowlTshirtsRoute
   DecksDeckIdIndexRoute: typeof DecksDeckIdIndexRoute
   ShareSanJuanBowlIndexRoute: typeof ShareSanJuanBowlIndexRoute
   ApiPublicBoothsEventRoute: typeof ApiPublicBoothsEventRoute
@@ -5180,6 +5193,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShareSanJuanBowlStadiumRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/share/san-juan-bowl/tshirts': {
+      id: '/share/san-juan-bowl/tshirts'
+      path: '/share/san-juan-bowl/tshirts'
+      fullPath: '/share/san-juan-bowl/tshirts'
+      preLoaderRoute: typeof ShareSanJuanBowlTshirtsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/social/demo/$playbookId': {
       id: '/social/demo/$playbookId'
       path: '/demo/$playbookId'
@@ -5915,6 +5935,7 @@ const rootRouteChildren: RootRouteChildren = {
   ShareSanJuanBowlSonestaScreenRoute: ShareSanJuanBowlSonestaScreenRoute,
   ShareSanJuanBowlSponsorsRoute: ShareSanJuanBowlSponsorsRoute,
   ShareSanJuanBowlStadiumRoute: ShareSanJuanBowlStadiumRoute,
+  ShareSanJuanBowlTshirtsRoute: ShareSanJuanBowlTshirtsRoute,
   DecksDeckIdIndexRoute: DecksDeckIdIndexRoute,
   ShareSanJuanBowlIndexRoute: ShareSanJuanBowlIndexRoute,
   ApiPublicBoothsEventRoute: ApiPublicBoothsEventRoute,

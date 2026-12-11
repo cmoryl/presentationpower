@@ -12,7 +12,7 @@ export interface SjbCalendarLookCardsProps {
 
 export const SjbCalendarLookCards = forwardRef<HTMLDivElement, SjbCalendarLookCardsProps>(
   function SjbCalendarLookCards({ mode, onChange, className }, ref) {
-    const synced = useCanvaSynced();
+    const synced = useCanvaSynced(SJB_CALENDAR_MODES.map(({ id }) => sjbCalendarDesign("04", id, "1350")?.id));
     return (
       <div ref={ref} className={`mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 ${className ?? ""}`} role="group" aria-label="Campaign look">
         {SJB_CALENDAR_MODES.map(({ id, label }) => {

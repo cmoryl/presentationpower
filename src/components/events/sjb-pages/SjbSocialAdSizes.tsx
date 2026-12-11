@@ -7,7 +7,7 @@ import { ArrowUpRight } from 'lucide-react';
 
 export interface SjbSocialAdSizesProps { className?: string }
 export function SjbSocialAdSizes({ className }: SjbSocialAdSizesProps) {
-  const synced = useCanvaSynced();
+  const synced = useCanvaSynced(SJB_SOCIAL_AD_SIZES.flatMap(group => group.designs.map(design => design.id)));
   return <div className={className}>
     <div className="grid gap-6 md:grid-cols-2">
       {SJB_SOCIAL_AD_SIZES.map(group => {

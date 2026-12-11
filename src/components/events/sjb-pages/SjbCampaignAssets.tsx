@@ -38,8 +38,8 @@ export function sjbCampaignAssets(mode: SjbCalendarMode): Asset[] {
 }
 
 export function SjbCampaignAssets({ mode, label }: { mode: SjbCalendarMode; label: string }) {
-  const synced = useCanvaSynced();
   const masters = mode === 'set2' || mode === 'set3' || mode === 'set4' ? SJB_CAMPAIGN_SEQUENCE_MASTERS[mode] : [];
+  const synced = useCanvaSynced(masters.map(master => master.id));
   return <div className="mb-8 rounded-lg border border-border p-5">
     <h3 className="text-base font-bold">{label} — design assets</h3>
     <p className="mb-4 mt-1 text-sm text-muted-foreground">Backgrounds and logos for building new pieces in this style. No finished ads; logos are the supplied files, unchanged.</p>

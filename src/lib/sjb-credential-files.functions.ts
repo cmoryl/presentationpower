@@ -12,6 +12,11 @@ export const getSjbCredentialFiles = createServerFn({ method: "GET" })
     const { data, error: signError } = await supabaseAdmin.storage.from(SJB_CREDENTIAL_BUCKET).createSignedUrls([...SJB_CREDENTIAL_FILE_KEYS], 60 * 30);
     if (signError || !data) throw new Error("Badge files could not be loaded. Please try again.");
     const urls: Record<string, string> = {};
-    for (const row of data) if (row.path && row.signedUrl) urls[row.path] = row.signedUrl;
+    for (const row of data) {
+      if (!row.path || !row.signedUrl) throw new Error("Some badge files could not be signed. Please try again.");
+      urls[row.path] = row.signedUrl;
+    }
+    const missing = SJB_CREDENTIAL_FILE_KEYS.filter(key => !urls[key]);
+    if (missing.length) throw new Error(`${missing.length} badge file${missing.length === 1 ? " is" : "s are"} unavailable. Please try again.`);
     return { urls };
   });

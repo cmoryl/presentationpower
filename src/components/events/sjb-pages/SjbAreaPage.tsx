@@ -6,7 +6,7 @@ import { SjbShell } from "@/components/events/SjbShare";
 import { SjbSectionIcon } from "@/components/events/SjbSectionIcon";
 import { PlanZoomFrame } from "@/components/events/PlanZoomFrame";
 import { AreaAssetStrip } from './AreaAssetStrip';
-import type { SjbAssetArea } from '@/lib/sjb-asset-index';
+import type { SjbAssetArea } from '@/lib/sjb-asset-shared';
 
 export type SjbAreaStatus = "Current" | "In progress" | "Test" | "Retired" | "Waiting";
 export interface SjbAreaSection {

@@ -29,8 +29,8 @@ export function TalentBannerBillboards({ language, kind = "all", set = "talent" 
   const tk = kind === "ticketera";
   const cfg = tk ? { ...base, id: `${base.id}-ticketera`, title: `${base.title} · Ticketera sizes`, release: SJB_TICKETERA_RELEASE, rows: base.ticketera } : base;
   const share = useSjbShare();
-  const synced = useCanvaSynced();
   const boards = cfg.rows.filter((board) => language === "all" || board.lang === language).filter((board) => kind === "all" || tk || board.kind === kind);
+  const synced = useCanvaSynced(boards.map(board => board.id));
   const formats = tk
     ? "the seven Ticketera platform sizes (wide, square and Vivenu covers, Apple and Google Wallet images, eblast body and Coliseo dashboard), each its own Canva file, with the date and kickoff time removed as Ticketera requires for these sizes"
     : kind === "billboard"

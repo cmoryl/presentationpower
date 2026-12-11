@@ -5,13 +5,27 @@ import { supabase } from "@/integrations/supabase/client";
 
 export const CANVA_SYNC_QUERY = ["canva-asset-sync"] as const;
 
-/** Returns (designId, bundledUrl, page = 1) → newest synced URL, or the bundled one. */
-export function useCanvaSynced() {
+export type CanvaSyncId = string | null | undefined;
+
+export function canvaSyncIds(ids: readonly CanvaSyncId[]): string[] {
+  return [...new Set(ids.filter((id): id is string => typeof id === "string" && id.length > 0))].sort();
+}
+
+/** Returns (designId, bundledUrl, page = 1) → newest synced URL, or the bundled one.
+ * Only the designs rendered by this component are read, in bounded 100-id batches. */
+export function useCanvaSynced(ids: readonly CanvaSyncId[]) {
+  const designIds = canvaSyncIds(ids);
   const q = useQuery({
-    queryKey: CANVA_SYNC_QUERY,
+    queryKey: [...CANVA_SYNC_QUERY, designIds],
     queryFn: async () => {
-      const { data } = await supabase.from("canva_asset_sync").select("design_id, synced_at, page_paths").not("synced_at", "is", null);
-      return Object.fromEntries((data ?? []).map((r) => [r.design_id, { at: r.synced_at as string, pages: r.page_paths?.length || 1 }]));
+      const rows: { design_id: string; synced_at: string | null; page_paths: string[] | null }[] = [];
+      for (let i = 0; i < designIds.length; i += 100) {
+        const batch = designIds.slice(i, i + 100);
+        const { data, error } = await supabase.from("canva_asset_sync").select("design_id, synced_at, page_paths").in("design_id", batch).not("synced_at", "is", null);
+        if (error) throw error;
+        rows.push(...(data ?? []));
+      }
+      return Object.fromEntries(rows.map((r) => [r.design_id, { at: r.synced_at as string, pages: r.page_paths?.length || 1 }]));
     },
     staleTime: 60_000,
   });

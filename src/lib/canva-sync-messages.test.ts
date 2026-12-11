@@ -54,10 +54,16 @@ describe("describePictureStamp", () => {
 
 describe("describeCheckResult", () => {
   it("says everything matches when nothing is newer", () =>
-    expect(describeCheckResult({ ok: true, needsUpdate: 0, checked: 358, lastCheckedAt: null })).toBe(
+    expect(describeCheckResult({ ok: true, needsUpdate: 0, checked: 358, failed: 0, lastCheckedAt: null })).toBe(
       "All 358 pictures match Canva. The site picks them up automatically."));
   it("counts the pictures that are newer in Canva", () =>
-    expect(describeCheckResult({ ok: true, needsUpdate: 3, checked: 358, lastCheckedAt: null })).toContain("3 of 358 pictures are newer in Canva"));
+    expect(describeCheckResult({ ok: true, needsUpdate: 3, checked: 358, failed: 0, lastCheckedAt: null })).toContain("3 of 358 pictures are newer in Canva"));
+  it("never claims every picture matches when some checks failed", () => {
+    const line = describeCheckResult({ ok: true, needsUpdate: 0, checked: 358, failed: 2, lastCheckedAt: null });
+    expect(line).toContain("356 pictures were checked");
+    expect(line).toContain("2 could not be checked");
+    expect(line).not.toContain("All 358 pictures match");
+  });
   it("tells a visitor how long to wait when someone just checked", () =>
     expect(describeCheckResult({ ok: false, reason: "throttled", waitSeconds: 240 })).toContain("try again in about 4 minutes"));
   it("uses one minute for a short wait", () =>

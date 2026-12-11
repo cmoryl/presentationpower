@@ -17,7 +17,7 @@ export interface SjbSavedSequenceProps {
 
 /** Plays and downloads the newest pictures (Canva sync first, bundled originals otherwise). */
 export function SjbSavedSequence({ sequence: raw, title, width, height, story, displayHeight }: SjbSavedSequenceProps) {
-  const synced = useCanvaSynced();
+  const synced = useCanvaSynced(raw.syncSources?.map(([id]) => id) ?? []);
   const pages = raw.pages.map((p, i) => {
     const [id, page] = raw.syncSources?.[i] ?? [null, 1];
     return { ...p, previewUrl: synced(id, p.previewUrl, page), downloadUrl: synced(id, p.downloadUrl, page) };

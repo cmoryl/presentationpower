@@ -15,7 +15,7 @@ import { SJB_BILLBOARD_SECTION_DATES, sjbLatestFirst } from "@/lib/sjb-latest-fi
 export function BillboardsPage() {
   const [lang, setLang] = useState("all");
   const [tod, setTod] = useState<"day" | "dusk">("day");
-  const synced = useCanvaSynced();
+  const synced = useCanvaSynced(SJB_SELECTED_BILLBOARDS.map(board => board.id));
   const art = (id: string) => synced(id, selectedBillboardArtwork(id));
   const boards = SJB_SELECTED_BILLBOARDS.filter(b => lang === "all" || b.lang === lang);
   return <SjbShell>

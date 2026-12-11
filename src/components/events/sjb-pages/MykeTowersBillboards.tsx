@@ -12,8 +12,8 @@ export interface MykeTowersBillboardsProps {
 
 export function MykeTowersBillboards({ language }: MykeTowersBillboardsProps) {
   const share = useSjbShare();
-  const synced = useCanvaSynced();
   const boards = SJB_MYKE_TOWERS_BILLBOARDS.filter((board) => language === "all" || board.lang === language);
+  const synced = useCanvaSynced(boards.map(board => board.id));
   return <section id="myke-towers-billboards" aria-labelledby="myke-billboards-heading" className="scroll-mt-48 space-y-6">
     <div className="space-y-2">
       <SjbNotForRelease label={SJB_MYKE_TOWERS_RELEASE.label} />

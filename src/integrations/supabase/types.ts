@@ -1299,6 +1299,7 @@ export type Database = {
           format: string
           last_error: string | null
           page_paths: string[] | null
+          source_updated_at: string | null
           storage_path: string | null
           synced_at: string | null
         }
@@ -1311,6 +1312,7 @@ export type Database = {
           format?: string
           last_error?: string | null
           page_paths?: string[] | null
+          source_updated_at?: string | null
           storage_path?: string | null
           synced_at?: string | null
         }
@@ -1322,6 +1324,7 @@ export type Database = {
           format?: string
           last_error?: string | null
           page_paths?: string[] | null
+          source_updated_at?: string | null
           storage_path?: string | null
           synced_at?: string | null
         }

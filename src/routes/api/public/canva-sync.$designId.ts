@@ -1,6 +1,8 @@
 // Serves the newest cleaned Canva picture for a design (?page=N for multi-page
 // carousels/stories). Public: these are the same published Bowl artworks already
-// shown on public pages; only synced rows resolve.
+// shown on public pages; only synced rows resolve. The query version busts browser
+// caches after sync, but this latest-image endpoint always revalidates because it
+// does not retain historical storage paths.
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/api/public/canva-sync/$designId")({
@@ -15,7 +17,7 @@ export const Route = createFileRoute("/api/public/canva-sync/$designId")({
         if (!path) return new Response("Not found", { status: 404 });
         const { data, error } = await supabaseAdmin.storage.from("canva-sync").download(path);
         if (error || !data) return new Response("Not found", { status: 404 });
-        return new Response(data, { headers: { "Content-Type": row?.format === "png" ? "image/png" : "image/jpeg", "Cache-Control": "public, max-age=31536000, immutable" } });
+        return new Response(data, { headers: { "Content-Type": row?.format === "png" ? "image/png" : "image/jpeg", "Cache-Control": "public, max-age=0, must-revalidate" } });
       },
     },
   },

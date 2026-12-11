@@ -89,12 +89,22 @@ export function SjbPrecisionConstruction({ className }: SjbPrecisionConstruction
 /** Inlines an element SVG and zooms its viewBox to the painted shapes, so tiny parts fill the preview. */
 function CroppedSvg({ url, label, over }: { url: string; label: string; over?: string }) {
   const ref = React.useRef<HTMLDivElement>(null);
+  const [attempt, setAttempt] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
   React.useEffect(() => {
     let live = true;
-    Promise.all([fetch(url).then(r => r.text()), over ? fetch(over).then(r => r.text()) : Promise.resolve("")]).then(([t, u]) => {
+    setLoading(true);
+    setFailed(false);
+    const svgText = async (source: string) => {
+      const response = await fetch(source);
+      if (!response.ok) throw new Error(`Artwork preview could not be loaded (${response.status})`);
+      return response.text();
+    };
+    Promise.all([svgText(url), over ? svgText(over) : Promise.resolve("")]).then(([t, u]) => {
       const el = ref.current; if (!live || !el) return;
       el.innerHTML = t;
-      const svg = el.querySelector("svg"); if (!svg) return;
+      const svg = el.querySelector("svg"); if (!svg) throw new Error("Artwork preview did not contain an SVG");
       let box: SVGGraphicsElement = svg;
       if (u) { // most banner letters are drawn in the badge-base shape, which sits above the ribbon: overlay it, crop to the banner
         const top = document.createElementNS("http://www.w3.org/2000/svg", "g"); while (svg.firstChild) top.appendChild(svg.firstChild);
@@ -105,8 +115,13 @@ function CroppedSvg({ url, label, over }: { url: string; label: string; over?: s
       svg.setAttribute("role", "img"); svg.setAttribute("aria-label", label);
       try { const b = box.getBBox(); const pad = Math.max(b.width, b.height) * 0.08;
         if (b.width > 0) svg.setAttribute("viewBox", `${b.x - pad} ${b.y - pad} ${b.width + pad * 2} ${b.height + pad * 2}`); } catch { /* keep source viewBox */ }
-    }).catch(() => {});
+      setLoading(false);
+    }).catch(() => { if (live) { setLoading(false); setFailed(true); } });
     return () => { live = false; };
-  }, [url, label, over]);
-  return <div ref={ref} className="h-full w-full" />;
+  }, [url, label, over, attempt]);
+  return <div className="relative h-full w-full">
+    <div ref={ref} className="h-full w-full" />
+    {loading && <p role="status" className="absolute inset-0 flex items-center justify-center bg-background/80 text-xs text-muted-foreground">Loading artwork preview…</p>}
+    {failed && <div role="alert" className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-background/95 p-3 text-center text-xs"><p>This artwork preview could not be loaded.</p><Button type="button" size="sm" variant="outline" onClick={() => setAttempt(value => value + 1)}>Retry preview</Button></div>}
+  </div>;
 }

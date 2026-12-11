@@ -27,9 +27,11 @@ export function SjbBadgesPage() {
 }
 
 function SjbBadgesAdminPage() {
-  const { data } = useQuery({ queryKey: ["sjb-credential-files"], queryFn: () => getSjbCredentialFiles(), staleTime: 20 * 60 * 1000 });
+  const { data, isPending, isError, refetch, isFetching } = useQuery({ queryKey: ["sjb-credential-files"], queryFn: () => getSjbCredentialFiles(), staleTime: 20 * 60 * 1000 });
   const u = (key: string) => data?.urls[key];
   const front = u(SJB_ATTENDEE_BADGE_FILES.png);
+  if (isPending) return <main className="mx-auto max-w-6xl px-6 py-10"><p role="status" className="text-sm text-muted-foreground">Loading private badge examples…</p></main>;
+  if (isError || !data) return <main className="mx-auto max-w-6xl px-6 py-10"><div role="alert" className="max-w-xl rounded-md border border-destructive/30 p-5"><h1 className="text-xl font-semibold">Badge examples could not be loaded</h1><p className="mt-2 text-sm text-muted-foreground">The private files were not changed. Check your connection and try again.</p><Button type="button" variant="outline" className="mt-4" disabled={isFetching} onClick={() => void refetch()}>{isFetching ? "Retrying…" : "Retry loading files"}</Button></div></main>;
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
       <h1 className="text-3xl font-semibold text-foreground">San Juan Bowl badges & credentials</h1>

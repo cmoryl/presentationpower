@@ -57,13 +57,18 @@ export function describePictureStamp(x: CanvaPictureStamp): string | null {
 /** What a visitor's "check Canva" click can come back with. Counts and dates only —
  *  never design names, owners or raw Canva failures. */
 export type PublicCheckResult =
-  | { ok: true; needsUpdate: number; checked: number; lastCheckedAt: string | null }
+  | { ok: true; needsUpdate: number; checked: number; failed: number; lastCheckedAt: string | null }
   | { ok: false; reason: "throttled"; waitSeconds: number }
   | { ok: false; reason: "error"; message: string };
 
 /** One plain line for every visitor after they press "Check Canva for updates". */
 export function describeCheckResult(x: PublicCheckResult): string {
   if (x.ok) {
+    if (x.failed > 0) {
+      const verified = Math.max(0, x.checked - x.failed);
+      const updates = x.needsUpdate > 0 ? ` ${x.needsUpdate} of those checked pictures are newer in Canva and will be picked up automatically.` : "";
+      return `${verified} pictures were checked; ${x.failed} could not be checked, so this is not a complete result.${updates} Try another check later for the remaining pictures.`;
+    }
     const base = x.needsUpdate === 0
       ? `All ${x.checked} pictures match Canva.`
       : `${x.needsUpdate} of ${x.checked} pictures are newer in Canva.`;
