@@ -1,26 +1,26 @@
-import skySvg from '@/assets/sjb-step-repeat/v5/sjb-step-repeat-8x8ft-sky-v5.svg.asset.json';
-import skyPdf from '@/assets/sjb-step-repeat/v5/sjb-step-repeat-8x8ft-sky-v5.pdf.asset.json';
-import skyJpg from '@/assets/sjb-step-repeat/v5/sjb-step-repeat-8x8ft-sky-v5-preview.jpg.asset.json';
-import skyZip from '@/assets/sjb-step-repeat/v5/sjb-step-repeat-8x8ft-sky-v5.zip.asset.json';
-import yellowSvg from '@/assets/sjb-step-repeat/v5/sjb-step-repeat-8x8ft-yellow-v5.svg.asset.json';
-import yellowPdf from '@/assets/sjb-step-repeat/v5/sjb-step-repeat-8x8ft-yellow-v5.pdf.asset.json';
-import yellowJpg from '@/assets/sjb-step-repeat/v5/sjb-step-repeat-8x8ft-yellow-v5-preview.jpg.asset.json';
-import yellowZip from '@/assets/sjb-step-repeat/v5/sjb-step-repeat-8x8ft-yellow-v5.zip.asset.json';
-import navySvg from '@/assets/sjb-step-repeat/v5/sjb-step-repeat-8x8ft-navy-v5.svg.asset.json';
-import navyPdf from '@/assets/sjb-step-repeat/v5/sjb-step-repeat-8x8ft-navy-v5.pdf.asset.json';
-import navyJpg from '@/assets/sjb-step-repeat/v5/sjb-step-repeat-8x8ft-navy-v5-preview.jpg.asset.json';
-import navyZip from '@/assets/sjb-step-repeat/v5/sjb-step-repeat-8x8ft-navy-v5.zip.asset.json';
-import svg from '@/assets/sjb-step-repeat/v5/sjb-step-repeat-8x8ft-white-v5.svg.asset.json';
-import pdf from '@/assets/sjb-step-repeat/v5/sjb-step-repeat-8x8ft-white-v5.pdf.asset.json';
-import preview from '@/assets/sjb-step-repeat/v5/sjb-step-repeat-8x8ft-white-v5-preview.jpg.asset.json';
+import skySvg from '@/assets/sjb-step-repeat/v7/sjb-step-repeat-8x8ft-sky-v7-scatter.svg.asset.json';
+import skyPdf from '@/assets/sjb-step-repeat/v7/sjb-step-repeat-8x8ft-sky-v7-scatter.pdf.asset.json';
+import skyJpg from '@/assets/sjb-step-repeat/v7/sjb-step-repeat-8x8ft-sky-v7-scatter-preview.jpg.asset.json';
+import skyZip from '@/assets/sjb-step-repeat/v7/sjb-step-repeat-8x8ft-sky-v7-scatter.zip.asset.json';
+import yellowSvg from '@/assets/sjb-step-repeat/v7/sjb-step-repeat-8x8ft-yellow-v7-scatter.svg.asset.json';
+import yellowPdf from '@/assets/sjb-step-repeat/v7/sjb-step-repeat-8x8ft-yellow-v7-scatter.pdf.asset.json';
+import yellowJpg from '@/assets/sjb-step-repeat/v7/sjb-step-repeat-8x8ft-yellow-v7-scatter-preview.jpg.asset.json';
+import yellowZip from '@/assets/sjb-step-repeat/v7/sjb-step-repeat-8x8ft-yellow-v7-scatter.zip.asset.json';
+import navySvg from '@/assets/sjb-step-repeat/v7/sjb-step-repeat-8x8ft-navy-v7-scatter.svg.asset.json';
+import navyPdf from '@/assets/sjb-step-repeat/v7/sjb-step-repeat-8x8ft-navy-v7-scatter.pdf.asset.json';
+import navyJpg from '@/assets/sjb-step-repeat/v7/sjb-step-repeat-8x8ft-navy-v7-scatter-preview.jpg.asset.json';
+import navyZip from '@/assets/sjb-step-repeat/v7/sjb-step-repeat-8x8ft-navy-v7-scatter.zip.asset.json';
+import svg from '@/assets/sjb-step-repeat/v7/sjb-step-repeat-8x8ft-white-v7-scatter.svg.asset.json';
+import pdf from '@/assets/sjb-step-repeat/v7/sjb-step-repeat-8x8ft-white-v7-scatter.pdf.asset.json';
+import preview from '@/assets/sjb-step-repeat/v7/sjb-step-repeat-8x8ft-white-v7-scatter-preview.jpg.asset.json';
 import cdm from '@/assets/sjb-step-repeat/sjb-sponsor-casino-del-mar-logo-vector.svg.asset.json';
-import zip from '@/assets/sjb-step-repeat/v5/sjb-step-repeat-8x8ft-white-v5.zip.asset.json';
+import zip from '@/assets/sjb-step-repeat/v7/sjb-step-repeat-8x8ft-white-v7-scatter.zip.asset.json';
 
-/** December 11 v5: scatter pattern with 2.5 in minimum logo clear space (v4 files kept); unchanged official share.com website vector.
- * Light grounds use separate navy contrast plates; original logos and earlier files remain intact.
+/** December 11 v7: scatter pattern with 2.5 in minimum logo clear space (v4/v5 files kept).
+ * share.com on white/sky/yellow = navy letters + original pink dot, no box (team-approved Dec 11); navy ground keeps the official cream/pink logo.
  * 96 × 96 inches, no bleed until printer confirmation; not a production approval. */
 export const SJB_STEP_REPEAT = {
-  sizeLabel: '8 × 8 ft (96 × 96 in)', canvaUrl: 'https://www.canva.com/d/b8N4sF-cO1MdLdk', status: 'In progress · Not for release',
+  sizeLabel: '8 × 8 ft (96 × 96 in)', canvaUrl: 'https://www.canva.com/d/QgAoTyIvm-b2jO5', status: 'In progress · Not for release',
   preview: preview.url,
   files: [
     { label: 'Vector SVG · 1:1 at 96 × 96 in', url: svg.url, file: 'sjb-step-repeat-8x8ft.svg' },
@@ -39,10 +39,9 @@ const colourFiles = (k: string, svg: string, pdf: string, jpg: string, zip: stri
 ];
 
 /** Live Canva files are the v5 PDF imports: logos movable, logo artwork placed unchanged.
- * Same v5 scatter placements across all four grounds. Official cream/pink share.com
- * vector is unchanged; white, sky and yellow have separate navy contrast plates. */
+ * White/sky/yellow Canva files re-imported from v7 (Dec 11); navy stays the v5 import (logo unchanged). */
 export const SJB_STEP_REPEAT_COLOURS = [
-  { key: 'sky', canvaUrl: 'https://www.canva.com/d/GOYOa0plUsnLa_C', name: 'Light blue', preview: skyJpg.url, files: colourFiles('sky', skySvg.url, skyPdf.url, skyJpg.url, skyZip.url) },
-  { key: 'yellow', canvaUrl: 'https://www.canva.com/d/WwInVHuR29qOHFi', name: 'Yellow', preview: yellowJpg.url, files: colourFiles('yellow', yellowSvg.url, yellowPdf.url, yellowJpg.url, yellowZip.url) },
+  { key: 'sky', canvaUrl: 'https://www.canva.com/d/Wi-q3t2qLFS1OXD', name: 'Light blue', preview: skyJpg.url, files: colourFiles('sky', skySvg.url, skyPdf.url, skyJpg.url, skyZip.url) },
+  { key: 'yellow', canvaUrl: 'https://www.canva.com/d/rLs-rxAvYUOccKK', name: 'Yellow', preview: yellowJpg.url, files: colourFiles('yellow', yellowSvg.url, yellowPdf.url, yellowJpg.url, yellowZip.url) },
   { key: 'navy', canvaUrl: 'https://www.canva.com/d/yAoBiC4HW9ELqoy', name: 'Navy', preview: navyJpg.url, files: colourFiles('navy', navySvg.url, navyPdf.url, navyJpg.url, navyZip.url) },
 ] as const;
