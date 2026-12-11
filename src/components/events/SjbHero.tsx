@@ -115,7 +115,7 @@ export function SjbHero() {
             <h1 aria-label={SJB_EVENT.shortName}>
               <SjbHeroLettering face={colours.face} shadow={colours.shadow} aria-hidden className="block h-auto w-full" />
             </h1>
-            <div className="mt-1 flex justify-end font-sans">
+            {userId ? <div className="mt-1 flex justify-end font-sans">
               <Popover>
                 <PopoverTrigger asChild>
                   <Button variant="ghost" size="icon" aria-label="Edit hero lettering colours" title="Edit hero lettering colours" className="text-white/75 hover:bg-white/10 hover:text-white"><Palette className="size-4" /></Button>
@@ -133,7 +133,7 @@ export function SjbHero() {
                   <p className="mt-3 text-xs text-muted-foreground">Colour preference saved in this browser.</p>
                 </PopoverContent>
               </Popover>
-            </div>
+            </div> : null}
           </div>
           <p className="mt-3 text-xl font-medium uppercase tracking-wide text-white/90">{SJB_EVENT.venue} · {SJB_EVENT.city}</p>
           <p className="text-xl font-medium uppercase tracking-wide text-white/90">{SJB_EVENT.datesLabel} · {SJB_EVENT.kickoffLabel}</p>
