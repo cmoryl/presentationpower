@@ -28,7 +28,7 @@ describe("Bowl event isolation", () => {
     ]);
   });
   it("provides separate print, signage, event-material and marketing areas with specific destinations", () => {
-    expect(sjbEventAreas(true).map((area) => area.id)).toEqual(["brand", "tailgate", "main-stage", "creator-zone", "marketing", "app", "sponsors", "print", "signage", "event-materials", "creator-references", "venue", "production", "share"]);
+    expect(sjbEventAreas(true).map((area) => area.id)).toEqual(["teams", "brand", "tailgate", "main-stage", "creator-zone", "marketing", "app", "sponsors", "print", "signage", "event-materials", "creator-references", "venue", "production", "share"]);
     expect(SJB_EVENT_AREAS.find((area) => area.id === "print")?.tools.map((tool) => tool.link.hash)).toEqual(["print-materials", "team-trifold", "print-DAHbYLnqkFo", "print-DAHcsOLENOk", "print-DAHctm9EcLg", "print-DAHcl41dccs", "gift-certificate-files", "merch-mart"]);
     expect(SJB_EVENT_AREAS.find((area) => area.id === "signage")?.tools.map((tool) => tool.link.hash).filter(Boolean)).toEqual(["event-signs", "hotel-elevators", "feather-flags", "bus-wraps"]);
   });
@@ -43,6 +43,13 @@ describe("Bowl event isolation", () => {
     expect(sjbEventAreas(true).find((area) => area.id === "brand")?.tools.map((t) => t.link.to)).toContain("/events/san-juan-bowl/assets");
     expect(sjbEventAreas(false).find((area) => area.id === "brand")?.tools.map((t) => t.link.to)).toContain("/events/san-juan-bowl/assets");
     expect(sjbEventAreas(false).find((area) => area.id === "share")?.tools.map((t) => t.link.to)).toContain("/share/san-juan-bowl/assets");
+  });
+  it("offers the step and repeat backdrops to everyone from the Sponsors area", () => {
+    for (const signedIn of [true, false]) {
+      const tool = sjbEventAreas(signedIn).find((area) => area.id === "sponsors")?.tools.find((t) => t.link.hash === "step-and-repeat");
+      expect(tool?.link.to).toBe("/events/san-juan-bowl/sponsors");
+      expect(tool?.signedInOnly).not.toBe(true);
+    }
   });
   it("provides direct internal destinations for all Creator Zone and next-year reference subareas", () => {
     expect(sjbEventAreas(true).find((area) => area.id === "creator-zone")?.tools.map((tool) => tool.link.hash)).toEqual(["creator-zone", "creator-zone-demos", "creator-zone-kits", "live-files", "open-items"]);

@@ -567,6 +567,7 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
   {
     id: "sponsors", title: "Sponsors", summary: "Sponsor logos and downloads.",
     tools: [
+      { label: "Step and repeat backdrops", detail: "Four staggered 8 × 8 ft grounds — white, light blue, yellow, navy — with live Canva files, print PDFs and vector sources.", link: { to: "/events/san-juan-bowl/sponsors", hash: "step-and-repeat" } },
       { label: "Ticketera", detail: "Colour, black and white SVG plus supplied PNG.", link: { to: "/events/san-juan-bowl/sponsors", hash: "ticketera" } },
       { label: "Share.com", detail: "Navy, cream and outline SVGs, PNG and the full logo package.", link: { to: "/events/san-juan-bowl/sponsors", hash: "share-com" } },
       { label: "shop.", detail: "Named sponsor · logo files still to be supplied.", link: { to: "/events/san-juan-bowl/sponsors", hash: "shop" } },
