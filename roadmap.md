@@ -760,3 +760,9 @@
 - [x] Add Pairs, Mirror and Shuffle logo-order options on all four backdrop colours, preserving Scatter, official logos and release restrictions; verify previews and downloads. Twelve matching SVG/PDF/ZIP sets; current Canva links remain for Scatter only.
 - [x] Mobile ticket banner (Ticketera) part 1 wired; layered SVGs wired (part 2).
 - [x] Searched for share.com light-background logo: no public kit; trademark filing (Dec 9) specifies white letters, pink dot on dark blue. Box stays; dark-ink version must come from TransPerfect Technologies (owner).
+
+## Bowl engineering audit and safe cleanup · December 11
+- [ ] Audit Bowl frontend, backend/data flows, public/share behavior, assets and build weight; report only confirmed findings with evidence.
+- [ ] Reproduce current Bowl errors on representative desktop/phone public and signed-in flows without bypassing access.
+- [ ] Propose an ordered, reversible cleanup plan that preserves old URLs, issued artwork, Canva sources, approvals and private files; obtain approval before application-code changes.
+- [ ] After approval: remove only proven-unused code/files, fix confirmed bugs, reduce Bowl build/bundle weight, add focused regression tests and verify affected flows.
