@@ -73,13 +73,22 @@ function TailgateSectionContent({ section }: { section: Section }) {
   if ("pieceId" in section) {
     const piece = tailgateAreaPiece(section.pieceId);
     if (!piece) return null;
-    return <>
+    const references = <>
       {section.id === 'entrance-portal' && <ProductionVisuals notForRelease={EB.status} layout="wide" visuals={[{ label: EB.label, image: EB.image, source: EB.note, files: [{ label: 'Live editable banner SVG', url: EB.svg, download: `${EB.filename}.svg` }, { label: 'Banner review PDF', url: EB.pdf, download: `${EB.filename}.pdf` }, { label: 'Banner PNG preview', url: EB.image, download: `${EB.filename}.png` }, { label: 'Complete banner package', url: EB.zip, download: `${EB.filename}.zip` }] }]} />}
       {section.id === 'entrance-portal' && <ProductionVisuals notForRelease={LS.status} layout="wide" visuals={[LS, LI].map(v => ({ label: v.label, image: v.image, source: v.note, files: [{ label: 'Live editable SVG (all vector)', url: v.svg, download: `${v.filename}.svg` }, { label: 'Review PDF', url: v.pdf, download: `${v.filename}.pdf` }, { label: 'PNG preview', url: v.image, download: `${v.filename}.png` }] }))}  />}
       {section.id === 'entrance-portal' && <p className="mt-3 text-sm"><a className="underline font-medium" href={VSET.url} download="sjb-tailgate-vector-svg-set.zip">{VSET.label}</a> — photo wall and long sign, navy and inverted gold, every layer editable · {VSET.status}</p>}
       {section.id === 'barriers' && <p className="text-sm font-semibold">Banner production on hold · {SJB_BARRIER_BANNER.status}. Existing {piece.wIn} × {piece.hIn} in artwork below is a reference, not confirmed banner sizing.</p>}
       <ProductionVisuals visuals={[{ label: piece.label, image: piece.image, source: `${piece.wIn} × ${piece.hIn} in · Existing artwork unchanged; vendor finishing and print approval remain unconfirmed.`, files: [{ label: "PDF", url: piece.pdf, download: `${piece.id}.pdf` }, { label: "Live editable SVG", url: piece.svg, download: `${piece.id}.svg` }] }]} layout="wide" />
       {section.id === 'entrance-portal' && <ProductionVisuals visuals={SJB_ENTRANCE_REFERENCES.filter(ref => ref.id === 'stadium-location').map(ref => ({ label: ref.label, image: ref.image, source: ref.note, download: 'sjb-stadium-entrance-location-reference.png' }))} layout="wide" />}
+    </>;
+    if (section.id !== "entrance-portal") return references;
+    return <>
+      <ProductionVisuals notForRelease={TC.status} layout="wide" visuals={TC.pages.filter(page => page.id === "entrance-portal" || page.id === "entrance-portal-location").map(page => ({ label: page.label, image: page.image, source: "Current stadium entrance · Exported unchanged from the supplied Rotulación master used for the VIP entrance, photo wall and stage. Concept reference; print finishing and release remain unconfirmed.", files: [{ label: TC.liveFile.label, url: TC.liveFile.url, download: TC.liveFile.filename }, { label: "Current concept preview", url: page.image, download: `sjb-tailgate-concept-${page.id}.jpg` }] }))} />
+      <details className="mt-5 border-t border-border pt-4">
+        <summary className="cursor-pointer text-sm font-medium">Earlier entrance designs and source files</summary>
+        <p className="mt-3 text-sm text-muted-foreground">Earlier designs retained unchanged; these files do not contain the current burst artwork.</p>
+        <div className="mt-4 space-y-4">{references}</div>
+      </details>
     </>;
   }
   if (section.id === "vip-entrance") return <>

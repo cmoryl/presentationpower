@@ -735,3 +735,7 @@
 ## Tailgate entry photo-wall visual · December 11
 - [x] Show the current supplied Rotulación master’s burst photo-wall board as the main section preview; retain older texture studies/downloads as labelled references, not current artwork.
 - [ ] Verify the internal photo-wall section on desktop and phone: blocked by test sign-in service HTTP 500. Eighteen focused tests pass and preview build is OK; supplied burst image inspected and loads successfully. Original Illustrator source and print restrictions preserved.
+
+## Stadium entrance current-master visual · December 11
+- [x] Show the current supplied Rotulación WELCOME entrance and location boards first; collapse older artwork and packages as references, preserve master/source/approval status.
+- [x] Inspect the supplied entrance image and run focused Tailgate/register checks. Internal desktop/phone review remains blocked by the test sign-in service HTTP 500 reported in the preceding check.
