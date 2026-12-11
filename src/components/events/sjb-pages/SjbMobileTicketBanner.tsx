@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Download } from "lucide-react";
 import { Button } from "@/design-system/element";
-import { SJB_MOBILE_TICKET_BANNER, SJB_MOBILE_TICKET_BANNER_DESCRIPTION, SJB_MOBILE_TICKET_BANNER_NOTE, SJB_MOBILE_TICKET_BANNER_RELEASE, SJB_MOBILE_TICKET_BANNER_TITLE, SJB_MOBILE_TICKET_BANNER_ZIP } from "@/lib/sjb-ticketera-sizes";
+import { SJB_MOBILE_TICKET_BANNER, SJB_MOBILE_TICKET_BANNER_DESCRIPTION, SJB_MOBILE_TICKET_BANNER_NOTE, SJB_MOBILE_TICKET_BANNER_RELEASE, SJB_MOBILE_TICKET_BANNER_SVG_NOTE, SJB_MOBILE_TICKET_BANNER_TITLE, SJB_MOBILE_TICKET_BANNER_ZIP } from "@/lib/sjb-ticketera-sizes";
 
 /** Approved Ticketera digital-ticket header strip; always listed first among Ticketera sizes. */
 export function SjbMobileTicketBanner() {
@@ -26,6 +26,7 @@ export function SjbMobileTicketBanner() {
         <Button asChild size="sm" variant="outline"><a href={i.image2x} download={i.download.replace(".png", "@2x.png")}><Download className="size-4" />@2x</a></Button>
         {i.svg ? <Button asChild size="sm" variant="outline"><a href={i.svg} download={i.download.replace(".png", ".svg")}><Download className="size-4" />SVG</a></Button> : <Button size="sm" variant="outline" disabled title="Layered SVG coming in the next upload"><Download className="size-4" />SVG · coming</Button>}
       </div>
+      <p className="text-xs text-muted-foreground">{SJB_MOBILE_TICKET_BANNER_SVG_NOTE}</p>
     </li>)}</ul>
   </section>;
 }

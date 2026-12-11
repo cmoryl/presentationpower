@@ -18,3 +18,14 @@ describe("mobile ticket banner", () => {
     expect(row?.public).toBe(false);
   });
 });
+
+describe("mobile ticket banner files", () => {
+  it("each card's PNG, @2x and SVG match its own size and language", () => {
+    for (const i of SJB_MOBILE_TICKET_BANNER) {
+      const key = `${i.w}x${i.h}-${i.lang}`;
+      expect(i.image).toContain(`${key}.png`);
+      expect(i.image2x).toContain(`${key}@2x.png`);
+      expect(i.svg).toContain(`${key}.svg`);
+    }
+  });
+});

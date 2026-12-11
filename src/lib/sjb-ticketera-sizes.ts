@@ -87,11 +87,12 @@ export const SJB_MOBILE_TICKET_BANNER_RELEASE = { status: "Approved", forRelease
 export const SJB_MOBILE_TICKET_BANNER_TITLE = "Mobile ticket banner · Ticketera digital ticket (Approved Dec 11)";
 export const SJB_MOBILE_TICKET_BANNER_NOTE = "South Alabama left / Fresno State right. Team logos, El Gran Combo and Myke Towers billing still need partner approval. Confirm Ticketera accepts the one-colour logo.";
 export const SJB_MOBILE_TICKET_BANNER_DESCRIPTION = "Die-cut ticket on navy with notched corners and a perforated stub. South Alabama panel on the left with the jaguar head and ★ JAGUARS ★ ribbon; Fresno State panel on the right with the unflipped bulldog and ★ BULLDOGS ★ ribbon; Bowl crest on the slanted seam; yellow stub with game info and a one-colour navy Ticketera logo.";
+export const SJB_MOBILE_TICKET_BANNER_SVG_NOTE = "SVG uses live Anton + Squada One text; install the fonts or outline before editing.";
 export const SJB_MOBILE_TICKET_BANNER_ZIP = { url: mtbZip.url, download: "sjb-mobile-ticket-banner-set.zip" } as const;
 
 export const SJB_MOBILE_TICKET_BANNER: readonly SjbMobileTicketBannerItem[] = [
-  { id: "mtb-google-en", label: "Google Wallet image · 1,032 × 336", lang: "en", w: 1032, h: 336, image: mtbGEn.url, image2x: mtbGEn2.url, svg: null, download: "sjb-mobile-ticket-banner-google-1032x336-en.png" },
-  { id: "mtb-google-es", label: "Google Wallet image · 1,032 × 336", lang: "es", w: 1032, h: 336, image: mtbGEs.url, image2x: mtbGEs2.url, svg: null, download: "sjb-mobile-ticket-banner-google-1032x336-es.png" },
-  { id: "mtb-apple-en", label: "Apple Wallet image · 640 × 172", lang: "en", w: 640, h: 172, image: mtbAEn.url, image2x: mtbAEn2.url, svg: null, download: "sjb-mobile-ticket-banner-apple-640x172-en.png" },
-  { id: "mtb-apple-es", label: "Apple Wallet image · 640 × 172", lang: "es", w: 640, h: 172, image: mtbAEs.url, image2x: mtbAEs2.url, svg: null, download: "sjb-mobile-ticket-banner-apple-640x172-es.png" },
+  { id: "mtb-google-en", label: "Google Wallet image · 1,032 × 336", lang: "en", w: 1032, h: 336, image: mtbGEn.url, image2x: mtbGEn2.url, svg: "/downloads/sjb-ticketera/mobile-ticket-banner/sjb-mobile-ticket-banner-google-1032x336-en.svg", download: "sjb-mobile-ticket-banner-google-1032x336-en.png" },
+  { id: "mtb-google-es", label: "Google Wallet image · 1,032 × 336", lang: "es", w: 1032, h: 336, image: mtbGEs.url, image2x: mtbGEs2.url, svg: "/downloads/sjb-ticketera/mobile-ticket-banner/sjb-mobile-ticket-banner-google-1032x336-es.svg", download: "sjb-mobile-ticket-banner-google-1032x336-es.png" },
+  { id: "mtb-apple-en", label: "Apple Wallet image · 640 × 172", lang: "en", w: 640, h: 172, image: mtbAEn.url, image2x: mtbAEn2.url, svg: "/downloads/sjb-ticketera/mobile-ticket-banner/sjb-mobile-ticket-banner-apple-640x172-en.svg", download: "sjb-mobile-ticket-banner-apple-640x172-en.png" },
+  { id: "mtb-apple-es", label: "Apple Wallet image · 640 × 172", lang: "es", w: 640, h: 172, image: mtbAEs.url, image2x: mtbAEs2.url, svg: "/downloads/sjb-ticketera/mobile-ticket-banner/sjb-mobile-ticket-banner-apple-640x172-es.svg", download: "sjb-mobile-ticket-banner-apple-640x172-es.png" },
 ];
