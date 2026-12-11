@@ -731,3 +731,7 @@
 - [ ] Restyle all 18 AV/motion and 8 presentation/document variants shown by the two screenshot categories, preserving sizes, page counts, editable originals and release restrictions.
 - [ ] Create size-specific live Canva masters, connect each template to its master/page range, and update gallery previews and downloadable styled sources.
 - [ ] Record production direction, inspect every page, test the registry and signed-out desktop/phone gallery.
+
+## Tailgate entry photo-wall visual · December 11
+- [x] Show the current supplied Rotulación master’s burst photo-wall board as the main section preview; retain older texture studies/downloads as labelled references, not current artwork.
+- [ ] Verify the internal photo-wall section on desktop and phone: blocked by test sign-in service HTTP 500. Eighteen focused tests pass and preview build is OK; supplied burst image inspected and loads successfully. Original Illustrator source and print restrictions preserved.

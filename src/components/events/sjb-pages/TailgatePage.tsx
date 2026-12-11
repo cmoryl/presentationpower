@@ -55,14 +55,28 @@ function TailgateSectionContent({ section }: { section: Section }) {
     <div className="mt-3 flex flex-wrap gap-2"><DownloadLink url={TC.liveFile.url} filename={TC.liveFile.filename}>{TC.liveFile.label}</DownloadLink></div>
   </>;
   if (section.id === "stage") return <TailgateStageLooks />;
+  if (section.id === "photo-wall") {
+    const current = TC.pages.find(page => page.id === "photo-wall");
+    const earlier = tailgateAreaPiece("tailgate-live-photo-wall");
+    return <>
+      {current && <ProductionVisuals notForRelease={TC.status} layout="wide" visuals={[{ label: current.label, image: current.image, source: "Current burst artwork · Exported unchanged from the supplied Rotulación master, alongside the VIP entrance and stage. Concept board only; not a print-ready wall file.", files: [{ label: TC.liveFile.label, url: TC.liveFile.url, download: TC.liveFile.filename }, { label: "Current concept preview", url: current.image, download: "sjb-tailgate-concept-photo-wall.jpg" }] }]} />}
+      <details className="mt-5 border-t border-border pt-4">
+        <summary className="cursor-pointer text-sm font-medium">Earlier photo-wall studies and source files</summary>
+        <div className="mt-4 space-y-4">
+          <ProductionVisuals notForRelease="Earlier texture study · Not current · Not for release" layout="wide" visuals={[{ label: PW.label, image: PW.image, source: PW.note, files: [{ label: "Earlier editable SVG", url: PW.svg, download: `${PW.filename}.svg` }, { label: "Earlier review PDF", url: PW.pdf, download: `${PW.filename}.pdf` }] }]} />
+          {earlier && <ProductionVisuals layout="wide" visuals={[{ label: earlier.label, image: earlier.image, source: "Earlier structural study · Original unchanged; not the current burst artwork.", files: [{ label: "Original PDF", url: earlier.pdf, download: `${earlier.id}.pdf` }, { label: "Original editable SVG", url: earlier.svg, download: `${earlier.id}.svg` }] }]} />}
+          <p className="text-sm"><a className="underline font-medium" href={VSET.url} download="sjb-tailgate-vector-svg-set.zip">{VSET.label}</a> — Earlier texture set, unchanged; does not contain the current burst artwork. {VSET.status}</p>
+        </div>
+      </details>
+    </>;
+  }
   if ("pieceId" in section) {
     const piece = tailgateAreaPiece(section.pieceId);
     if (!piece) return null;
     return <>
       {section.id === 'entrance-portal' && <ProductionVisuals notForRelease={EB.status} layout="wide" visuals={[{ label: EB.label, image: EB.image, source: EB.note, files: [{ label: 'Live editable banner SVG', url: EB.svg, download: `${EB.filename}.svg` }, { label: 'Banner review PDF', url: EB.pdf, download: `${EB.filename}.pdf` }, { label: 'Banner PNG preview', url: EB.image, download: `${EB.filename}.png` }, { label: 'Complete banner package', url: EB.zip, download: `${EB.filename}.zip` }] }]} />}
-      {section.id === 'photo-wall' && <ProductionVisuals notForRelease={PW.status} layout="wide" visuals={[{ label: PW.label, image: PW.image, source: PW.note, files: [{ label: 'Live editable SVG', url: PW.svg, download: `${PW.filename}.svg` }, { label: 'Review PDF', url: PW.pdf, download: `${PW.filename}.pdf` }, { label: 'PNG preview', url: PW.image, download: `${PW.filename}.png` }] }]} />}
       {section.id === 'entrance-portal' && <ProductionVisuals notForRelease={LS.status} layout="wide" visuals={[LS, LI].map(v => ({ label: v.label, image: v.image, source: v.note, files: [{ label: 'Live editable SVG (all vector)', url: v.svg, download: `${v.filename}.svg` }, { label: 'Review PDF', url: v.pdf, download: `${v.filename}.pdf` }, { label: 'PNG preview', url: v.image, download: `${v.filename}.png` }] }))}  />}
-      {(section.id === 'entrance-portal' || section.id === 'photo-wall') && <p className="mt-3 text-sm"><a className="underline font-medium" href={VSET.url} download="sjb-tailgate-vector-svg-set.zip">{VSET.label}</a> — photo wall and long sign, navy and inverted gold, every layer editable · {VSET.status}</p>}
+      {section.id === 'entrance-portal' && <p className="mt-3 text-sm"><a className="underline font-medium" href={VSET.url} download="sjb-tailgate-vector-svg-set.zip">{VSET.label}</a> — photo wall and long sign, navy and inverted gold, every layer editable · {VSET.status}</p>}
       {section.id === 'barriers' && <p className="text-sm font-semibold">Banner production on hold · {SJB_BARRIER_BANNER.status}. Existing {piece.wIn} × {piece.hIn} in artwork below is a reference, not confirmed banner sizing.</p>}
       <ProductionVisuals visuals={[{ label: piece.label, image: piece.image, source: `${piece.wIn} × ${piece.hIn} in · Existing artwork unchanged; vendor finishing and print approval remain unconfirmed.`, files: [{ label: "PDF", url: piece.pdf, download: `${piece.id}.pdf` }, { label: "Live editable SVG", url: piece.svg, download: `${piece.id}.svg` }] }]} layout="wide" />
       {section.id === 'entrance-portal' && <ProductionVisuals visuals={SJB_ENTRANCE_REFERENCES.filter(ref => ref.id === 'stadium-location').map(ref => ({ label: ref.label, image: ref.image, source: ref.note, download: 'sjb-stadium-entrance-location-reference.png' }))} layout="wide" />}
