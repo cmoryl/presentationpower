@@ -20,7 +20,7 @@ import zip from '@/assets/sjb-step-repeat/v5/sjb-step-repeat-8x8ft-white-v5.zip.
  * Light grounds use separate navy contrast plates; original logos and earlier files remain intact.
  * 96 × 96 inches, no bleed until printer confirmation; not a production approval. */
 export const SJB_STEP_REPEAT = {
-  sizeLabel: '8 × 8 ft (96 × 96 in)', status: 'In progress · Not for release',
+  sizeLabel: '8 × 8 ft (96 × 96 in)', canvaUrl: 'https://www.canva.com/d/b8N4sF-cO1MdLdk', status: 'In progress · Not for release',
   preview: preview.url,
   files: [
     { label: 'Vector SVG · 1:1 at 96 × 96 in', url: svg.url, file: 'sjb-step-repeat-8x8ft.svg' },
@@ -38,10 +38,11 @@ const colourFiles = (k: string, svg: string, pdf: string, jpg: string, zip: stri
   { label: 'ZIP', url: zip, file: `sjb-step-repeat-8x8ft-${k}.zip` },
 ];
 
-/** Same v5 scatter placements across all four grounds. Official cream/pink share.com
+/** Live Canva files are the v5 PDF imports: logos movable, logo artwork placed unchanged.
+ * Same v5 scatter placements across all four grounds. Official cream/pink share.com
  * vector is unchanged; white, sky and yellow have separate navy contrast plates. */
 export const SJB_STEP_REPEAT_COLOURS = [
-  { key: 'sky', name: 'Light blue', preview: skyJpg.url, files: colourFiles('sky', skySvg.url, skyPdf.url, skyJpg.url, skyZip.url) },
-  { key: 'yellow', name: 'Yellow', preview: yellowJpg.url, files: colourFiles('yellow', yellowSvg.url, yellowPdf.url, yellowJpg.url, yellowZip.url) },
-  { key: 'navy', name: 'Navy', preview: navyJpg.url, files: colourFiles('navy', navySvg.url, navyPdf.url, navyJpg.url, navyZip.url) },
+  { key: 'sky', canvaUrl: 'https://www.canva.com/d/GOYOa0plUsnLa_C', name: 'Light blue', preview: skyJpg.url, files: colourFiles('sky', skySvg.url, skyPdf.url, skyJpg.url, skyZip.url) },
+  { key: 'yellow', canvaUrl: 'https://www.canva.com/d/WwInVHuR29qOHFi', name: 'Yellow', preview: yellowJpg.url, files: colourFiles('yellow', yellowSvg.url, yellowPdf.url, yellowJpg.url, yellowZip.url) },
+  { key: 'navy', canvaUrl: 'https://www.canva.com/d/yAoBiC4HW9ELqoy', name: 'Navy', preview: navyJpg.url, files: colourFiles('navy', navySvg.url, navyPdf.url, navyJpg.url, navyZip.url) },
 ] as const;

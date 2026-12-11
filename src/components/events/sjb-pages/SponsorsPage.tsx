@@ -1,4 +1,4 @@
-import { Download } from 'lucide-react';
+import { Download, ExternalLink } from 'lucide-react';
 import { Badge, Button } from '@/design-system/element';
 import { SjbShell } from '../SjbShare';
 import { SJB_SPONSORS } from '@/lib/sjb-sponsors';
@@ -11,16 +11,17 @@ export function SponsorsPage() {
     <p className="mt-2 text-muted-foreground">Sponsor logos for San Juan Bowl artwork. Never stretch, recolour or redraw a sponsor logo.</p>
     <section id="step-and-repeat" className="mt-8 scroll-mt-40">
       <h2 className="text-xl font-semibold">Step and repeat · {SJB_STEP_REPEAT.sizeLabel}</h2>
-      <p className="mt-1 text-sm text-muted-foreground">TransPerfect, San Juan Bowl, share.com and Casino del Mar in a balanced staggered pattern. Bleed and finishing to be confirmed with the printer.</p>
+      <p className="mt-1 text-sm text-muted-foreground">TransPerfect, San Juan Bowl, share.com and Casino del Mar in a scattered pattern with clear space around every logo. Each version has a live Canva file where logos can be moved or resized. Bleed and finishing to be confirmed with the printer.</p>
       <div className="relative mt-4 max-w-xl overflow-hidden rounded-md border border-border">
         <img src={SJB_STEP_REPEAT.preview} alt="Step and repeat backdrop with TransPerfect, San Juan Bowl and Share.com logos" className="block w-full" />
         <SjbNotForRelease variant="overlay" />
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
         {SJB_STEP_REPEAT.files.map(f => <Button key={f.file} asChild variant="outline" size="sm"><a href={f.url} download={f.file}><Download aria-hidden className="size-4" />{f.label}</a></Button>)}
+        <Button asChild variant="outline" size="sm"><a href={SJB_STEP_REPEAT.canvaUrl} target="_blank" rel="noreferrer"><ExternalLink aria-hidden className="size-4" />Live Canva file</a></Button>
       </div>
       <h3 className="mt-8 text-lg font-semibold">Colour versions</h3>
-      <p className="mt-1 text-sm text-muted-foreground">Light blue, yellow and navy versions use the same staggered spacing. The official share.com wordmark stays unchanged, with a navy backing on light colours for contrast.</p>
+      <p className="mt-1 text-sm text-muted-foreground">Light blue, yellow and navy versions use the same scattered spacing. The official share.com wordmark stays unchanged, with a navy backing on light colours for contrast.</p>
       <div className="mt-4 grid gap-6 md:grid-cols-3">
         {SJB_STEP_REPEAT_COLOURS.map(v => <article key={v.key} id={`step-and-repeat-${v.key}`} className="min-w-0">
           <h4 className="text-sm font-semibold">{v.name}</h4>
@@ -30,6 +31,7 @@ export function SponsorsPage() {
           </div>
           <div className="mt-2 flex flex-wrap gap-2">
             {v.files.map(f => <Button key={f.file} asChild variant="outline" size="sm"><a href={f.url} download={f.file}><Download aria-hidden className="size-4" />{f.label}</a></Button>)}
+            <Button asChild variant="outline" size="sm"><a href={v.canvaUrl} target="_blank" rel="noreferrer"><ExternalLink aria-hidden className="size-4" />Live Canva file</a></Button>
           </div>
         </article>)}
       </div>
