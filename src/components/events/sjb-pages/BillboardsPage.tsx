@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { ArrowLeft, Download, ExternalLink } from "lucide-react";
-import { SjbLink, SjbShareLinkButton, SjbShell } from "@/components/events/SjbShare";
+import { Download, ExternalLink } from "lucide-react";
+import { SjbShareLinkButton, SjbShell } from "@/components/events/SjbShare";
 import { Button } from "@/design-system/element";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { SJB_BILLBOARD_RESEARCH } from "@/lib/sjb-billboards";
@@ -8,9 +8,16 @@ import { SJB_BILLBOARD_BANNERS } from "@/lib/sjb-billboard-banners";
 import { useCanvaSynced } from "@/lib/use-canva-sync";
 import { SJB_SELECTED_BILLBOARDS, selectedBillboardArtwork, selectedBillboardScene } from "@/lib/sjb-selected-billboards";
 import { TeamBillboards } from "./TeamBillboards";
+import { SJB_TALENT_BANNER } from "@/lib/sjb-talent-banner";
+import { SJB_ENTERTAINMENT_BANNER } from "@/lib/sjb-entertainment-banner";
+import { SJB_TEAM_BILLBOARDS } from "@/lib/sjb-team-billboards";
 import { SJB_RELEASE_SETS, SJB_RELEASE_ALL } from "@/lib/sjb-release-sets";
 import { TalentBannerBillboards } from "./TalentBannerBillboards";
 import { SJB_BILLBOARD_SECTION_DATES, sjbLatestFirst } from "@/lib/sjb-latest-first";
+
+const SIZES = [[840, 400], [840, 720], [1472, 1280], [1728, 512]] as const;
+const JUMPS = [["full-sets", "Full sets"], ["team-matchup-stacked", "Matchup"], ["talent-banner", "Talent"], ["team-billboards", "Teams"], ["selected-billboards", "Selected"], ["billboard-looks", "Looks"], ["roadside", "Roadside"]] as const;
+const wide = (rows: readonly { kind: string; image: string }[]) => rows.find(row => row.kind === "billboard")?.image;
 
 export function BillboardsPage() {
   const [lang, setLang] = useState("all");
@@ -18,28 +25,61 @@ export function BillboardsPage() {
   const synced = useCanvaSynced(SJB_SELECTED_BILLBOARDS.map(board => board.id));
   const art = (id: string) => synced(id, selectedBillboardArtwork(id));
   const boards = SJB_SELECTED_BILLBOARDS.filter(b => lang === "all" || b.lang === lang);
+  // Set previews come from the same saved artwork each section shows below.
+  const first = SJB_SELECTED_BILLBOARDS[0];
+  const preview: Record<string, string | undefined> = { talent: wide(SJB_TALENT_BANNER), matchup: wide(SJB_ENTERTAINMENT_BANNER), teams: SJB_TEAM_BILLBOARDS[0]?.image, selected: first && art(first.id), looks: SJB_BILLBOARD_BANNERS[0]?.image };
   return <SjbShell>
     <div className="mx-auto max-w-7xl space-y-12 px-4 py-6 sm:px-6">
-      <header className="space-y-3">
-        <SjbLink page="event" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="size-4" />San Juan Bowl</SjbLink>
-        <h1 className="text-3xl font-semibold leading-tight">San Juan Bowl digital billboards</h1>
-        <p className="text-sm text-muted-foreground">Selected campaign artwork · 840 × 400, 840 × 720, 1,472 × 1,280 and 1,728 × 512 · digital-display files, not print masters.</p>
-        <SjbShareLinkButton />
+      <header className="sjb-team-dark sjb-team-bleed -mt-6 py-7 sm:py-8" data-billboards-header>
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+          <div>
+            <p className="sjb-team-eyebrow">Out-of-home · Digital display files</p>
+            <h1 className="sjb-team-display mt-2 text-3xl sm:text-4xl"><span className="sr-only">San Juan Bowl digital billboards: </span>Four screen sizes, <span className="text-[var(--sjb-gold)]">ready for outlets</span></h1>
+            <p className="mt-3 max-w-xl text-sm text-muted-foreground">Selected campaign artwork for digital displays. These are screen files, not print masters.</p>
+          </div>
+          <ul aria-label="Screen sizes" className="flex flex-wrap items-end gap-x-5 gap-y-3">
+            {SIZES.map(([w, h]) => <li key={`${w}x${h}`} className="flex flex-col items-start gap-1.5">
+              <span aria-hidden className="block rounded-[2px] border-2 border-[var(--sjb-gold)] bg-card" style={{ width: w / 18, height: h / 18 }} />
+              <span className="text-xs font-semibold tabular-nums">{w.toLocaleString()} × {h.toLocaleString()}</span>
+            </li>)}
+          </ul>
+        </div>
+        <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-border pt-4">
+          <nav aria-label="On this page" className="mr-auto flex flex-wrap gap-2">
+            {JUMPS.map(([id, label]) => <a key={id} href={`#${id}`} className="rounded-sm border border-border px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground transition-colors hover:border-primary hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary motion-reduce:transition-none">{label}</a>)}
+          </nav>
+          <Toggle label="Language" value={lang} onChange={setLang} options={[["all", "All"], ["en", "English"], ["es", "Español"]]} />
+          <SjbShareLinkButton />
+        </div>
       </header>
-      <section id="full-sets" aria-labelledby="bb-sets" className="scroll-mt-48 space-y-3">
-        <h2 id="bb-sets" className="text-xl font-semibold">Full sets for outlets</h2>
-        <p className="text-sm text-muted-foreground">Each ZIP holds every size of a set, sorted into English / Español and Social, Billboards and Ticketera folders, with a list of sizes and Canva links.</p>
-        <ul className="divide-y rounded-md border">{SJB_RELEASE_SETS.map(set => <li key={set.id} className="flex flex-wrap items-center gap-3 px-4 py-3 text-sm">
-          <span className="mr-auto"><strong>{set.title}</strong><span className="block text-xs text-muted-foreground">{set.files} files{set.note ? ` · ${set.note}` : ""}</span></span>
-          {!set.forRelease && <span className="rounded-sm bg-destructive px-2 py-0.5 text-xs font-bold text-destructive-foreground">Not for release</span>}
-          <Button asChild variant="outline" size="sm"><a href={set.url} download><Download className="size-4" />Download ZIP</a></Button>
-        </li>)}
-          <li className="flex flex-wrap items-center gap-3 bg-muted/40 px-4 py-3 text-sm"><span className="mr-auto"><strong>{SJB_RELEASE_ALL.title}</strong><span className="block text-xs text-muted-foreground">{SJB_RELEASE_ALL.files} files</span></span><Button asChild size="sm"><a href={SJB_RELEASE_ALL.url} download><Download className="size-4" />Download all</a></Button></li>
+      <section id="full-sets" aria-labelledby="bb-sets" className="scroll-mt-48 space-y-4">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 id="bb-sets" className="sjb-team-display text-3xl">Full sets for outlets</h2>
+            <p className="mt-1 max-w-3xl text-sm text-muted-foreground">One ZIP per set, every size inside, sorted into English / Español and Social, Billboards and Ticketera folders, with a list of sizes and Canva links.</p>
+          </div>
+        </div>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {SJB_RELEASE_SETS.map(set => <li key={set.id} className="group flex flex-col overflow-hidden rounded-md border border-border bg-card transition-shadow hover:shadow-lg motion-reduce:transition-none">
+            <div className="relative aspect-[16/7] overflow-hidden bg-[var(--sjb-navy)]">
+              {preview[set.id] && <img src={preview[set.id]} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" />}
+              <span className={`absolute left-2 top-2 rounded-sm px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide ${set.forRelease ? "bg-primary text-primary-foreground" : "bg-destructive text-destructive-foreground"}`}>{set.forRelease ? "Released" : "Not for release"}</span>
+              <span className="absolute bottom-2 right-2 rounded-sm bg-[var(--sjb-navy)] px-2 py-0.5 text-[11px] font-bold text-white">{set.files} files</span>
+            </div>
+            <div className="flex flex-1 flex-col gap-3 p-4">
+              <p className="font-semibold leading-snug">{set.title}{set.note && <span className="mt-1 block text-xs font-normal text-muted-foreground">{set.note}</span>}</p>
+              <Button asChild variant="outline" size="sm" className="mt-auto min-h-11 w-full"><a href={set.url} download><Download className="size-4" />Download ZIP</a></Button>
+            </div>
+          </li>)}
+          <li className="sjb-team-dark flex flex-col justify-between gap-4 rounded-md border-l-4 border-primary p-5">
+            <div>
+              <p className="sjb-team-eyebrow">Everything in one download</p>
+              <p className="sjb-team-display mt-2 text-6xl text-[var(--sjb-gold)]">{SJB_RELEASE_ALL.files}<span className="ml-2 text-2xl text-foreground">files</span></p>
+              <p className="mt-2 text-sm text-muted-foreground">All {SJB_RELEASE_SETS.length} sets above in a single ZIP.</p>
+            </div>
+            <Button asChild size="sm" className="min-h-11 w-full"><a href={SJB_RELEASE_ALL.url} download><Download className="size-4" />Download all</a></Button>
+          </li>
         </ul>
-      </section>
-      <section aria-labelledby="bb-controls" className="flex flex-wrap items-center gap-4">
-        <h2 id="bb-controls" className="sr-only">View options</h2>
-        <Toggle label="Language" value={lang} onChange={setLang} options={[["all", "All"], ["en", "English"], ["es", "Español"]]} />
       </section>
       {sjbLatestFirst(Object.entries(SJB_BILLBOARD_SECTION_DATES).map(([id, updated]) => ({ id, updated }))).map(({ id }) => <div key={id}>{
         id === "team" ? <TeamBillboards language={lang} />
@@ -47,7 +87,7 @@ export function BillboardsPage() {
         : id === "entertainment" ? <TalentBannerBillboards language={lang} kind="billboard" set="entertainment" />
         : id === "matchup" ? <div className="space-y-12"><TalentBannerBillboards language={lang} kind="billboard" set="matchup-stacked" /><TalentBannerBillboards language={lang} kind="billboard" set="matchup-side" /></div>
         : id === "selected" ? <>
-      <section aria-labelledby="bb-boards" className="space-y-6">
+      <section id="selected-billboards" aria-labelledby="bb-boards" className="scroll-mt-48 space-y-6">
         <h2 id="bb-boards" className="text-xl font-semibold">Selected billboards</h2>
         <div className="grid gap-x-8 gap-y-10 lg:grid-cols-2">
           {boards.map(b => <figure key={b.id} className="space-y-3">
@@ -64,7 +104,7 @@ export function BillboardsPage() {
         </div>
       </section>
         </> : <>
-      <section aria-labelledby="bb-banners" className="space-y-6">
+      <section id="billboard-looks" aria-labelledby="bb-banners" className="scroll-mt-48 space-y-6">
         <h2 id="bb-banners" className="text-xl font-semibold">Digital billboard banners</h2>
         <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2">
           {SJB_BILLBOARD_BANNERS.filter(b => lang === "all" || b.lang === lang).map(b => <figure key={b.id} className="space-y-3">
@@ -81,7 +121,7 @@ export function BillboardsPage() {
         </div>
       </section>
         </>}</div>)}
-      <section aria-labelledby="bb-scene" className="space-y-4">
+      <section id="roadside" aria-labelledby="bb-scene" className="scroll-mt-48 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4"><h2 id="bb-scene" className="text-xl font-semibold">Roadside examples</h2><Toggle label="Scene light" value={tod} onChange={v => setTod(v === "dusk" ? "dusk" : "day")} options={[["day", "Day"], ["dusk", "Dusk"]]} /></div>
         <p className="text-sm text-muted-foreground">Illustrative generated scenes, not actual billboard locations. Screens show the selected Canva artwork.</p>
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{boards.map(b => <figure key={b.id} className="space-y-2">

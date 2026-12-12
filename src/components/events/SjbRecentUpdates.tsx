@@ -65,28 +65,11 @@ export function SjbRecentUpdates() {
   );
 
   return (
-    <section aria-labelledby="bowl-recent" aria-roledescription="carousel" className="mt-8"
+    <section aria-label="Recent updates" aria-roledescription="carousel"
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}
       onKeyDown={(e) => { if (e.key === "ArrowRight") go(active + 1); if (e.key === "ArrowLeft") go(active - 1); }}>
-      <div className="flex items-end justify-between gap-4">
-        <div>
-          <h2 id="bowl-recent" className="flex items-center gap-3 text-lg font-semibold text-foreground">
-            <span aria-hidden className="h-5 w-1 rounded-full" style={{ background: gold }} />
-            Recent updates
-            <span className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider" style={{ background: gold, color: navy }}>Live</span>
-          </h2>
-          <p className="text-sm text-muted-foreground">The newest Bowl creations and refreshes · {active + 1} of {n}</p>
-        </div>
-        <div className="flex gap-2">
-          <Button variant="outline" size="icon" aria-label={playing ? "Pause slider" : "Play slider"} onClick={() => setPlaying((p) => !p)}>
-            {playing ? <Pause aria-hidden /> : <Play aria-hidden />}
-          </Button>
-          <Button variant="outline" size="icon" aria-label="Previous update" onClick={() => go(active - 1)}><ChevronLeft aria-hidden /></Button>
-          <Button variant="outline" size="icon" aria-label="Next update" onClick={() => go(active + 1)}><ChevronRight aria-hidden /></Button>
-        </div>
-      </div>
-      <div ref={field} data-recent-field className="sjb-site-band sjb-field mt-4" style={{ "--field": navy, "--field-mark": gold, "--at": active, "--n": n } as CSSProperties}>
+      <div ref={field} data-recent-field className="sjb-site-band sjb-field" style={{ "--field": navy, "--field-mark": gold, "--at": active, "--n": n } as CSSProperties}>
       {rail("top")}
       <div ref={track} onScroll={onScroll} data-recent-track className="sjb-field-track flex snap-x snap-mandatory gap-4 overflow-x-auto py-4 motion-reduce:scroll-auto [scrollbar-width:none]">
         {updates.map((u, idx) => {
@@ -121,11 +104,16 @@ export function SjbRecentUpdates() {
       </div>
       {rail("bottom")}
       </div>
-      <div className="mt-3 flex justify-center gap-1.5">
+      <div className="mt-3 flex items-center justify-center gap-3">
+        <Button variant="ghost" size="icon" aria-label="Previous update" onClick={() => go(active - 1)}><ChevronLeft aria-hidden /></Button>
+        <Button variant="ghost" size="icon" aria-label={playing ? "Pause slider" : "Play slider"} onClick={() => setPlaying((p) => !p)}>{playing ? <Pause aria-hidden /> : <Play aria-hidden />}</Button>
+        <div className="flex justify-center gap-1.5">
         {updates.map((u, idx) => (
           <button key={u.title} type="button" aria-label={`Go to ${u.title}`} aria-current={idx === active}
             onClick={() => go(idx)} className={`h-1.5 rounded-full transition-all ${idx === active ? "w-6 bg-primary" : "w-1.5 bg-border"}`} />
         ))}
+      </div>
+        <Button variant="ghost" size="icon" aria-label="Next update" onClick={() => go(active + 1)}><ChevronRight aria-hidden /></Button>
       </div>
     </section>
   );
