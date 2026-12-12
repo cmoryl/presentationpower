@@ -84,11 +84,11 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     open: ['TransPerfect layout review and release approval.', 'Matching live Canva files remain blocked: PowerPoint import was rejected as ZIP; Canva generation from PDFs altered shields, copy and page structure. Generated alternatives are not current masters and are withheld from public downloads.', 'Confirm AV timing, codec, safe areas and alpha output; these sources are static. Confirm supplier print requirements for document output.'],
   },
   {
-    id: 'event-home-area-browsing', name: 'Event home · Visual area browsing', tier: 1, status: 'in review', updated: '2026-12-11',
+    id: 'event-home-area-browsing', name: 'Event home · Visual area browsing', tier: 1, status: 'in review', updated: '2026-12-12',
     hidden: true,
-    liveFile: { label: 'Event-home category chooser', url: '/events/san-juan-bowl' },
+    liveFile: { label: 'Event-home visual area directory', url: '/events/san-juan-bowl' },
     specs: ['Navigation only; existing links, originals and release/access rules unchanged.'],
-    direction: ['Six compact categories show one group at a time; one selected area reveals its destination links. December 11: cards now show existing designer stage/entrance renders, saved social posts, sponsor backdrop, app outputs, supplied field map and current shirt. Whole artwork fits proportionally in a larger 4:3 preview; conceptual/review provenance stays explicit.', 'December 11: Tailgate, Main stage and Creator Zone section navigation now opens with visual category cards before the large introduction artwork. Cards use only existing area registries and whole-image previews; missing artwork keeps an icon, Main stage campaign loops remain explicitly non-stage material, and Creator Zone pictures remain admin-only.'],
+    direction: ['December 12: all six groups appear by default in an artwork-led directory, with optional category filters and search across existing area/tool descriptions. Whole-image montages show current backdrop colours, team announcements, app outputs and billboard mockups; direct links are visible within each area, with longer lists under More. Unavailable areas remain disabled and never borrow restricted previews. No artwork, approval or source access changed.', 'December 11: Tailgate, Main stage and Creator Zone section navigation now opens with visual category cards before the large introduction artwork. Cards use only existing area registries and whole-image previews; missing artwork keeps an icon, Main stage campaign loops remain explicitly non-stage material, and Creator Zone pictures remain admin-only.'],
     open: ['TransPerfect usability review.', 'Main stage preview is not hosted and Creator Zone examples remain restricted; show Preview to follow rather than substitute hero imagery.'],
   },
   {

@@ -1,3 +1,7 @@
+## Bowl Event areas redesign · December 12
+- [x] Replace the hidden one-category chooser with an all-areas visual directory, current artwork montages, search, optional category filters and direct links; preserve originals and access rules.
+- [x] Phone 390×844 and desktop 1389×1114: all 14 areas visible, category filtering, backdrop search/clear, disabled Creator Zone and real step-and-repeat navigation verified; no overflow or page errors. Thirteen focused navigation/access tests pass and preview build is OK.
+
 ## Bowl hero Ken Burns drift · December 12
 - [x] Give every picture in the landing rotation a slow film push (zoom plus slight drift), including the five key-art slides that previously only zoomed once on entry.
 - [x] Verified all ten hero pictures actually change transform over time with alternating directions, reduced motion leaves them still, both screenshots fill edge-to-edge with readable lettering and countdown, no page errors; typecheck and hero tests pass.
