@@ -9,12 +9,16 @@ import { selectedBillboardArtwork } from "./sjb-selected-billboards";
 import { SJB_MYKE_TOWERS_BILLBOARDS } from "./sjb-myke-towers";
 import animationPreview from "@/assets/san-juan-bowl/bowl-logo-animation-preview.jpg.asset.json";
 import emailBanner from "@/assets/sjb/email-dec04-page-01.png.asset.json";
-import { SJB_TAILGATE_STAGE_FINAL } from "./sjb-tailgate-stage-final";
 import { SJB_TAILGATE_ENTRY_FINAL } from "./sjb-tailgate-entry-final";
 import { SJB_TEAM_MATCHUP_STACKED } from "./sjb-team-matchup";
 import { SJB_HERO_PLATES } from "./sjb-hero-plates";
 import { SJB_MOBILE_TICKET_BANNER } from "./sjb-ticketera-sizes";
 import { SJB_PLAYER_CARD_TEMPLATES } from "./sjb-team-cards";
+import { SJB_TAILGATE_STAGE_SCENES } from "./sjb-tailgate-stage-final";
+import { SJB_TEAM_TRIFOLD } from "./sjb-team-trifold";
+import { SJB_MERCH_PRICING } from "./sjb-merch-prices";
+import { SJB_REGISTRATION_CUBE_REVIEWS } from "./sjb-event-signs";
+import { SJB_TEAM_PAGE_HEROES } from "./sjb-team-page-heroes";
 
 export interface SjbRecentUpdate {
   title: string;
@@ -37,18 +41,46 @@ const bowlKitDate = new Date(`${bowlKit.released}T00:00:00Z`).toLocaleDateString
 
 export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
   {
+    title: "Tailgate stage · Final print files",
+    detail: "The final stage set: four strips, two team pennants, the lower front and the top badge, with the proof sheet, print notes and three realistic plaza scenes showing the files to scale. Earlier versions are no longer listed.",
+    date: "Dec 12, 2026",
+    image: SJB_TAILGATE_STAGE_SCENES.scenes[0].image,
+    link: { to: "/events/san-juan-bowl/tailgate", hash: "stage" },
+  },
+  {
+    title: "Team pages · New look and full-width banners",
+    detail: "Layered team banners, player cards for the listed players, and a tidier downloads area for South Alabama and Fresno State.",
+    date: "Dec 12, 2026",
+    image: SJB_TEAM_PAGE_HEROES["south-alabama"].src,
+    link: { to: "/events/san-juan-bowl/teams/south-alabama" },
+  },
+  {
+    title: "Team tri-fold · Rosters & stats released",
+    detail: "Both teams' tri-fold with the live Canva file, PDF, editable PowerPoint and page pictures.",
+    date: "Dec 12, 2026",
+    image: SJB_TEAM_TRIFOLD.sheets[0].image,
+    link: { to: "/events/san-juan-bowl/teams/south-alabama", hash: "team-trifold" },
+  },
+  {
+    title: "Merch Mercado · Price lists & price tags",
+    detail: "Bilingual tag-style price lists and item price tags with the live Canva file. The older table-style sheet is no longer listed.",
+    date: "Dec 12, 2026",
+    image: SJB_MERCH_PRICING.lists[0]?.image ?? socialPosts.url,
+    link: { to: "/events/san-juan-bowl/tailgate", hash: "merch-mercado" },
+  },
+  {
+    title: "Registration cubes · Blue and yellow diagonal styles released",
+    detail: "Two 30 × 30 in registration cube faces with editable files, released Dec 12, 2026.",
+    date: "Dec 12, 2026",
+    image: SJB_REGISTRATION_CUBE_REVIEWS[0]?.png ?? socialPosts.url,
+    link: { to: "/events/san-juan-bowl/tailgate", hash: "signs" },
+  },
+  {
     title: "Tailgate entry areas · Final print files",
     detail: "The final VIP entrance header, barricade cover, ENTRADA entrance portal and photo-op wall, with the proof sheet and print notes. Earlier versions are no longer listed.",
     date: "Dec 12, 2026",
     image: SJB_TAILGATE_ENTRY_FINAL.proof,
     link: { to: "/events/san-juan-bowl/tailgate", hash: "vip-entrance" },
-  },
-  {
-    title: "Tailgate stage · Final print files",
-    detail: "The final stage set: four strips, two team pennants, the lower front and the top badge, with the proof sheet and print notes. Earlier versions are no longer listed.",
-    date: "Dec 12, 2026",
-    image: SJB_TAILGATE_STAGE_FINAL.proof,
-    link: { to: "/events/san-juan-bowl/tailgate", hash: "stage" },
   },
   {
     title: "Player card templates + player social banners",
@@ -70,13 +102,6 @@ export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
     date: "Dec 11, 2026",
     image: SJB_TEAM_MATCHUP_STACKED.find(s => s.kind === "social" && s.lang === "en")?.image ?? socialPosts.url,
     link: { to: "/events/san-juan-bowl/social" },
-  },
-  {
-    title: "Team pages · South Alabama and Fresno State",
-    detail: "Logos, colours and downloads for each team.",
-    date: "Dec 10, 2026",
-    image: SJB_HERO_PLATES.find(p => p.id === "team-south-alabama")?.src ?? stadiumHome,
-    link: { to: "/events/san-juan-bowl/teams/south-alabama" },
   },
   {
     title: "South Alabama · 2026 team brand toolkit",

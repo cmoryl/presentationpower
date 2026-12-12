@@ -29,7 +29,7 @@ export function SjbRecentUpdates() {
     const el = track.current;
     const next = (idx + n) % n;
     const card = el?.children[next] as HTMLElement | undefined;
-    if (el && card) el.scrollTo({ left: card.offsetLeft - el.offsetLeft, behavior: "smooth" });
+    if (el && card) el.scrollTo({ left: card.offsetLeft - el.offsetLeft - parseFloat(getComputedStyle(el).paddingLeft || "0"), behavior: "smooth" });
     setActive(next);
   }, [n]);
 
@@ -72,7 +72,7 @@ export function SjbRecentUpdates() {
           <Button variant="outline" size="icon" aria-label="Next update" onClick={() => go(active + 1)}><ChevronRight aria-hidden /></Button>
         </div>
       </div>
-      <div ref={track} onScroll={onScroll} className="mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 pt-1 motion-reduce:scroll-auto [scrollbar-width:none]">
+      <div ref={track} onScroll={onScroll} data-recent-track className="sjb-site-band mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[max(1.25rem,calc(50vw-550px+2rem))] pb-3 pt-1 [scroll-padding-inline:max(1.25rem,calc(50vw-550px+2rem))] motion-reduce:scroll-auto [scrollbar-width:none]">
         {updates.map((u, idx) => {
           const on = idx === active;
           const body = (

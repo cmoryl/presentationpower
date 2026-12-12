@@ -21,4 +21,9 @@ describe("Bowl recent updates bar", () => {
     });
     for (const update of SJB_RECENT_UPDATES) expect(update.image.length).toBeGreaterThan(4);
   });
+
+  it("lists the December 12 releases", () => {
+    const titles = SJB_RECENT_UPDATES.filter((u) => u.date === "Dec 12, 2026").map((u) => u.title).join(" | ");
+    for (const piece of ["Team tri-fold", "Merch Mercado", "Registration cubes", "Tailgate entry areas", "Tailgate stage · Final print files", "Player card templates"]) expect(titles).toContain(piece);
+  });
 });
