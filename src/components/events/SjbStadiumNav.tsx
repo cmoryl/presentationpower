@@ -5,7 +5,7 @@ import { Button } from "@/design-system/element";
 const groups = [
   { label: "Maps", icon: Map, items: [{ id: "stadium-pregame", label: "Pre-game areas" }, { id: "stadium-area", label: "Area map" }] },
   { label: "Field", icon: Paintbrush, items: [{ id: "stadium-field-placement", label: "Placement map" }, { id: "stadium-field", label: "Paint reference" }] },
-  { label: "Schedules", icon: CalendarDays, items: [{ id: "stadium-timelines", label: "Timelines" }, { id: "stadium-demos", label: "Design demos" }, { id: "stadium-canva", label: "Canva options" }] },
+  { label: "Schedules", icon: CalendarDays, items: [{ id: "stadium-timelines", label: "Timelines" }, { id: "stadium-canva", label: "Canva options" }] },
   { label: "Stadium", icon: Box, items: [{ id: "stadium-3d", label: "3D view" }] },
 ] as const;
 const items = groups.flatMap((group) => [...group.items]);
