@@ -18,3 +18,14 @@ describe('team player profile templates', () => {
     expect(SJB_PLAYER_PROFILE_CANVA['fresno-state'].url).toBe('https://www.canva.com/d/JK9HHQP06cLoN9B');
   });
 });
+import { indexedMasterAssets } from '../sjb-asset-index';
+import { sjbMasterAssets } from '../sjb-asset-selection';
+import { sjbTeamAssets } from '../sjb-team-assets';
+describe('withdrawn player profile templates', () => {
+  it('never appear in either team page listing, signed in or shared', () => {
+    for (const id of ['south-alabama', 'fresno-state'] as const) for (const staff of [true, false]) {
+      const rows = sjbTeamAssets(id, indexedMasterAssets(sjbMasterAssets([], []), staff, !staff), staff);
+      expect(rows.filter(a => /player-profile/i.test(a.url + a.file) || /Blank SVG|Layered PowerPoint|feed · Sample|story · Sample/.test(a.title))).toEqual([]);
+    }
+  });
+});

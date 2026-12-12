@@ -118,7 +118,8 @@ function project(value: unknown, context: Projection, inheritedTitle = '') {
     } else if (val && typeof val === 'object') project(val, { ...context, ...(source ? { sourceLiveFile: source } : {}) }, text);
   }
 }
-for (const work of SJB_WORKSTREAMS) project(work, { area: inferBowlArea(work.id), status: work.status === 'concept' || work.status === 'exploratory' ? 'Test' : work.status === 'live' || work.status === 'released' ? 'Current' : 'In progress', adminOnly: work.adminOnly === true || work.id === 'creator-zone', sourceLiveFile: work.liveFile.url ?? work.liveFile.label, updated: work.updated });
+// Withdrawn player profile templates (Dec 12) stay indexed as Retired so no team or area listing shows them.
+for (const work of SJB_WORKSTREAMS) project(work, { area: inferBowlArea(work.id), status: work.id === 'team-player-profile-templates' ? 'Retired' : work.status === 'concept' || work.status === 'exploratory' ? 'Test' : work.status === 'live' || work.status === 'released' ? 'Current' : 'In progress', adminOnly: work.adminOnly === true || work.id === 'creator-zone', sourceLiveFile: work.liveFile.url ?? work.liveFile.label, updated: work.updated });
 project(SJB_DESIGNER_FILES, { area: 'Brand' });
 project(SJB_PUBLIC_DESIGNER_FILES, { area: 'Brand', public: true });
 // Final stage print files (Dec 12) are the only stage version listed; earlier looks, templates and re-layouts stay archived, unlisted.
