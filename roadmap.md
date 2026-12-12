@@ -1,3 +1,7 @@
+## Bowl hero Ken Burns drift · December 12
+- [x] Give every picture in the landing rotation a slow film push (zoom plus slight drift), including the five key-art slides that previously only zoomed once on entry.
+- [x] Verified all ten hero pictures actually change transform over time with alternating directions, reduced motion leaves them still, both screenshots fill edge-to-edge with readable lettering and countdown, no page errors; typecheck and hero tests pass.
+
 ## Bowl distressed-jersey player cards · December 12
 - [x] Review the existing jersey privately and blend its navy mesh, gold/aqua/white bands, stitching and outlined numbers into both teams' layered cards without exposing private shirt art.
 - [x] Generated and uploaded all four feed/Story sets with blank/sample SVGs and two-page layered PowerPoints; updated team pages, designer sources, production notes and pointer inventory. Earlier Chrome originals remain intact.

@@ -1587,11 +1587,14 @@ body.export-mode [data-print-surface] {
 }
 
 /* San Juan Bowl landing motion */
-@keyframes sjb-kenburns { from { transform: scale(1); } to { transform: scale(1.12) translateX(-2%); } }
+/* Ken Burns push: slow zoom plus a slight drift so a still plate reads as film.
+   Runs continuously (never restarted per slide) so a crossfading slide never
+   snaps back to scale 1 while it is still fading out. */
+@keyframes sjb-kenburns { from { transform: scale(1.02) translate3d(0, 0, 0); } to { transform: scale(1.14) translate3d(-2.5%, -1.5%, 0); } }
 @keyframes sjb-sweep { from { transform: translateX(-120%); } to { transform: translateX(420%); } }
 @keyframes sjb-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes sjb-progress { from { width: 0; } to { width: 100%; } }
-.sjb-kenburns { animation: sjb-kenburns 14s ease-in-out infinite alternate; }
+.sjb-kenburns { animation: sjb-kenburns 14s ease-in-out infinite alternate; will-change: transform; }
 .sjb-kenburns--rev { animation-direction: alternate-reverse; }
 .sjb-sweep { animation: sjb-sweep 6s ease-in-out infinite; }
 .sjb-float { animation: sjb-float 5s ease-in-out infinite; filter: drop-shadow(0 12px 30px rgb(0 0 0 / 0.5)); }
