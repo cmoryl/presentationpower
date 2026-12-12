@@ -48,13 +48,13 @@ export function TeamAssetsPage({ teamId }: TeamAssetsPageProps) {
   const other = sjbTeam(profile.otherTeam).facts;
   const helmet = SJB_TEAM_HELMETS.find(h => h.team === side);
   const colours: readonly { name: string; pms: string; hex: string | null }[] = facts.colors;
-  const sectionClass = 'scroll-mt-28 border-t border-border py-8';
+  const sectionClass = 'sjb-team-section scroll-mt-28 border-t border-border py-10 sm:py-12';
   const cards = (rows: typeof assets) => <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{rows.map(a => <article key={a.url} className="min-w-0 overflow-hidden rounded-md border border-border bg-card">
     {a.preview && <div className="flex aspect-[4/3] items-center justify-center bg-muted p-3"><img src={a.preview} alt={a.title.replace(/SJB/g, 'San Juan Bowl')} loading="lazy" className="max-h-full max-w-full object-contain" /></div>}
     <div className="space-y-3 p-4"><Badge variant="outline">{a.language === 'none' ? a.formats.join(' / ').toUpperCase() : a.language}</Badge><h3 className="text-base font-semibold">{a.title.replace(/SJB/g, 'San Juan Bowl')}</h3>{a.status === 'In progress' && <SjbNotForRelease />}<p className="text-sm text-muted-foreground">{a.sizeLabel}</p><Button asChild variant="outline" size="sm"><a href={a.url} download={a.file}><Download aria-hidden />Download</a></Button></div>
   </article>)}</div>;
-  return <SjbShell><main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-    <header id="team-top" className="scroll-mt-48">
+  return <SjbShell><main data-sjb-team-page={teamId} className="sjb-team-page mx-auto max-w-6xl px-4 py-6 sm:px-6">
+    <header id="team-top" className="sjb-team-header scroll-mt-48">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <SjbLink page={share ? 'kit' : 'event'} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:underline">← {share ? 'Bowl brand kit' : 'Bowl overview'}</SjbLink>
         <nav aria-label="Choose team" className="flex min-w-0 gap-2">
@@ -66,12 +66,12 @@ export function TeamAssetsPage({ teamId }: TeamAssetsPageProps) {
           })}
         </nav>
       </div>
-      <div className="relative overflow-hidden rounded-md bg-muted"><SjbNotForRelease variant="overlay" className="static! shadow-none!" /><img src={hero.src} width={hero.width} height={hero.height} alt={`${facts.name} ${facts.mascot} · ${SJB_EVENT.datesLabel} · ${SJB_EVENT.venue}`} className="aspect-[2880/1237] w-full object-cover" /></div>
-      <div className="flex items-center gap-5 py-6"><img src={facts.logo.url} alt={`${facts.name} official supplied logo`} className="h-24 w-28 object-contain" /><div className="min-w-0"><p className="text-sm font-medium text-muted-foreground">{facts.conference}</p><h1 className="text-3xl font-bold sm:text-4xl">{facts.name}</h1><p className="text-xl text-muted-foreground">{facts.mascot}</p></div></div>
+      <div className="sjb-team-artwork relative overflow-hidden bg-muted"><SjbNotForRelease variant="overlay" className="static! shadow-none!" /><img src={hero.src} width={hero.width} height={hero.height} alt={`${facts.name} ${facts.mascot} · ${SJB_EVENT.datesLabel} · ${SJB_EVENT.venue}`} className="aspect-[2880/1237] w-full object-cover" /></div>
+      <div className="sjb-team-identity flex flex-wrap items-center justify-between gap-5 py-6 sm:py-8"><div className="flex min-w-0 items-center gap-4"><img src={facts.logo.url} alt={`${facts.name} official supplied logo`} className="h-16 w-20 shrink-0 object-contain sm:h-20 sm:w-24" /><div className="min-w-0"><p className="mb-2 text-xs font-semibold uppercase text-muted-foreground">{facts.conference} · {facts.mascot}</p><h1 className="text-3xl font-bold sm:text-4xl">{facts.name}</h1></div></div><div className="flex flex-wrap gap-2"><Button asChild><a href="#social-banners">Player banners<ArrowRight aria-hidden /></a></Button><Button asChild variant="outline"><a href="#game-day">Game day<ArrowRight aria-hidden /></a></Button></div></div>
     </header>
     <SjbTeamSectionNav teamName={facts.name} />
     <section id="overview" className={sectionClass}><h2 className="text-2xl font-bold">At a glance</h2>
-      <dl className="mt-5 grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">{[['Conference', facts.conference], ['Side in every layout', profile.layoutSide], ['Game', `${SJB_EVENT.matchupLabel}`], ['Kickoff', `${SJB_EVENT.datesLabel} · ${SJB_EVENT.localKickoffLabel}`], ['Venue', `${SJB_EVENT.venue}, ${SJB_EVENT.city}`], ['Opponent', `${other.name} ${other.mascot}`]].map(([k, v]) => <div key={k} className="min-w-0 border-l-2 border-primary pl-3"><dt className="text-xs font-medium uppercase text-muted-foreground">{k}</dt><dd className="mt-1 font-semibold">{v}</dd></div>)}</dl>
+      <dl className="sjb-team-facts mt-6 grid gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">{[['Conference', facts.conference], ['Side in every layout', profile.layoutSide], ['Game', `${SJB_EVENT.matchupLabel}`], ['Kickoff', `${SJB_EVENT.datesLabel} · ${SJB_EVENT.localKickoffLabel}`], ['Venue', `${SJB_EVENT.venue}, ${SJB_EVENT.city}`], ['Opponent', `${other.name} ${other.mascot}`]].map(([k, v]) => <div key={k} className="min-w-0 border-b border-border pb-4"><dt className="text-xs font-medium uppercase text-muted-foreground">{k}</dt><dd className="mt-1 font-semibold">{v}</dd></div>)}</dl>
       <h3 className="mt-8 text-lg font-semibold">Team colours</h3>
       <ul className="mt-3 grid gap-4 sm:grid-cols-3">{colours.map(c => <li key={c.name} className="flex items-center gap-3 rounded-md border border-border p-3"><span aria-hidden className="size-12 shrink-0 rounded-sm border border-border" style={c.hex ? { background: c.hex } : undefined} /><div className="min-w-0 text-sm"><p className="font-semibold">{c.name}</p><p className="text-muted-foreground">{c.pms}{c.hex ? ` · ${c.hex}` : ' · HEX not supplied'}</p></div></li>)}<li className="flex items-center gap-3 rounded-md border border-border p-3"><span aria-hidden className="size-12 shrink-0 rounded-sm border border-border bg-white" /><div className="text-sm"><p className="font-semibold">White</p><p className="text-muted-foreground">#FFFFFF</p></div></li></ul>
     </section>

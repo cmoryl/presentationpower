@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUp, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowUp, ChevronLeft, ChevronRight, CalendarDays, Download, Flag, Images, Layers, Palette, Shirt, Swords, Users, LayoutGrid } from 'lucide-react';
 import { Button } from '@/design-system/element';
 
 const SECTIONS = [
-  ['overview', 'At a glance'], ['game-day', 'Game day'], ['uniform', 'Game-day look'],
-  ['marks', 'Official marks'], ['player-card-templates', 'Player cards'], ['social-banners', 'Social banners'], ['imagery', 'Player imagery'], ['socials', 'Socials & ads'],
-  ['matchup', 'Matchup pieces'], ['downloads', 'Downloads'],
+  ['overview', 'At a glance', LayoutGrid], ['game-day', 'Game day', CalendarDays], ['uniform', 'Game-day look', Shirt],
+  ['marks', 'Official marks', Flag], ['player-card-templates', 'Player cards', Layers], ['social-banners', 'Social banners', Users], ['imagery', 'Player imagery', Images], ['socials', 'Socials & ads', Palette],
+  ['matchup', 'Matchup pieces', Swords], ['downloads', 'Downloads', Download],
 ] as const;
 
 export interface SjbTeamSectionNavProps { teamName: string }
@@ -86,11 +86,11 @@ export function SjbTeamSectionNav({ teamName }: SjbTeamSectionNavProps) {
     });
   };
 
-  return <nav ref={bar} aria-label="Team sections" style={{ top }} className="sticky z-10 -mx-4 flex items-center border-y border-border bg-background px-2 shadow-sm sm:-mx-6 sm:px-4">
+  return <nav ref={bar} aria-label="Team sections" style={{ top }} className="sjb-team-nav sticky z-10 -mx-4 flex items-center border-y border-border bg-background px-2 shadow-sm sm:-mx-6 sm:px-4">
     {edges.left && <Button variant="ghost" size="icon" aria-label="Previous team sections" title="Previous team sections" className="shrink-0" onClick={() => browse(-1)}><ChevronLeft aria-hidden /></Button>}
     <div ref={row} className="flex min-w-0 flex-1 gap-1 overflow-x-auto overscroll-x-contain py-2 [scrollbar-width:none]">
-      {SECTIONS.map(([id, label]) => <Button asChild key={id} variant={active === id ? 'default' : 'ghost'} className="min-h-11 shrink-0 whitespace-nowrap">
-        <a href={`#${id}`} aria-current={active === id ? 'location' : undefined}>{label}</a>
+      {SECTIONS.map(([id, label, Icon]) => <Button asChild key={id} variant="ghost" className="sjb-team-nav-link min-h-11 shrink-0 whitespace-nowrap">
+        <a href={`#${id}`} aria-current={active === id ? 'location' : undefined}><Icon aria-hidden />{label}</a>
       </Button>)}
     </div>
     {edges.right && <Button variant="ghost" size="icon" aria-label="Next team sections" title="Next team sections" className="shrink-0" onClick={() => browse(1)}><ChevronRight aria-hidden /></Button>}

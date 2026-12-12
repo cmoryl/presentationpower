@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CalendarPlus, ExternalLink, MapPin, Ticket } from 'lucide-react';
+import { CalendarPlus, ExternalLink, MapPin, Ticket, Clock3 } from 'lucide-react';
 import { Badge, Button } from '@/design-system/element';
 import { SJB_EVENT } from '@/lib/san-juan-bowl';
 import { SJB_FAN_TIMELINE } from '@/lib/sjb-game-day';
@@ -33,22 +33,20 @@ export function SjbTeamGameDay({ side, teamName, className }: SjbTeamGameDayProp
     [home.label, sjbKickoffIn(home.zone)],
     ['US Eastern', sjbKickoffIn('America/New_York')],
   ] as const;
-  return <section id="game-day" aria-labelledby="game-day-title" className={className}>
-    <h2 id="game-day-title" className="text-2xl font-bold">Game day</h2>
-    <p className="mt-2 text-muted-foreground">{SJB_EVENT.datesLabel} · {SJB_EVENT.venue}, {SJB_EVENT.city}</p>
-    <p className="mt-3 text-lg font-semibold" aria-live="polite">{countdown ?? '\u00a0'}</p>
+  return <section id="game-day" aria-labelledby="game-day-title" className={`sjb-team-gameday ${className ?? ''}`}>
+    <div className="flex flex-wrap items-start justify-between gap-4"><div><h2 id="game-day-title" className="text-2xl font-bold">Game day</h2><p className="mt-2 text-sm text-muted-foreground">{SJB_EVENT.datesLabel} · {SJB_EVENT.venue}, {SJB_EVENT.city}</p></div><p className="sjb-team-countdown flex min-h-11 items-center gap-2 text-sm font-semibold" aria-live="polite"><Clock3 aria-hidden className="size-4 shrink-0" />{countdown ?? '\u00a0'}</p></div>
     <div className="mt-5 grid gap-6 lg:grid-cols-2">
       <div>
         <h3 className="text-sm font-semibold uppercase text-muted-foreground">Kickoff for {teamName} fans</h3>
-        <dl className="mt-3 divide-y divide-border rounded-md border border-border">{times.map(([k, v]) => <div key={k} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3"><dt className="text-sm text-muted-foreground">{k}</dt><dd className="font-semibold">{v}</dd></div>)}</dl>
+        <dl className="mt-3 divide-y divide-border border-y border-border">{times.map(([k, v]) => <div key={k} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-4"><dt className="text-sm text-muted-foreground">{k}</dt><dd className="font-semibold">{v}</dd></div>)}</dl>
       </div>
       <div>
         <h3 className="text-sm font-semibold uppercase text-muted-foreground">Fan timeline</h3>
-        <ol className="mt-3 divide-y divide-border rounded-md border border-border">{SJB_FAN_TIMELINE.map(e => <li key={e.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3"><span className="font-medium">{e.label}</span><span className="flex items-center gap-2 text-sm">{e.status === 'tbc' ? <Badge variant="outline">To be confirmed</Badge> : <span className="font-semibold">{e.timing}</span>}</span></li>)}</ol>
+        <ol className="mt-3 divide-y divide-border border-y border-border">{SJB_FAN_TIMELINE.map(e => <li key={e.id} className="flex flex-wrap items-center justify-between gap-2 py-4"><span className="font-medium">{e.label}</span><span className="flex items-center gap-2 text-sm">{e.status === 'tbc' ? <Badge variant="outline">To be confirmed</Badge> : <span className="font-semibold">{e.timing}</span>}</span></li>)}</ol>
         <p className="mt-2 text-xs text-muted-foreground">Only kickoff is announced. Other times will be added once the organisers confirm them.</p>
       </div>
     </div>
-    <div className="mt-6 grid gap-3 sm:flex sm:flex-wrap">
+    <div className="sjb-team-gameday-actions mt-6 grid gap-3 sm:flex sm:flex-wrap">
       <Button asChild><a href={SJB_EVENT.ticketsUrl} target="_blank" rel="noreferrer"><Ticket aria-hidden />Buy tickets</a></Button>
       <Button asChild variant="outline"><a href={SJB_EVENT.calendarUrl}><CalendarPlus aria-hidden />Add to calendar</a></Button>
       <Button asChild variant="outline"><a href={SJB_EVENT.directionsUrl} target="_blank" rel="noreferrer"><MapPin aria-hidden />Directions</a></Button>

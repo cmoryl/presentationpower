@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ChevronLeft, ChevronRight, Download, ExternalLink } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Download, ExternalLink, ArrowUpRight } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/design-system/element';
 import type { SjbTeamId } from '@/lib/sjb-team-assets';
@@ -23,13 +23,13 @@ function useTeamCardViewer(teamId: SjbTeamId, templatesOnly = false) {
   const dialog = <Dialog open={Boolean(item)} onOpenChange={o => { if (!o) setIndex(null); }}>
     {item && <DialogContent data-team-card-viewer className="flex max-h-[96dvh] w-[calc(100vw-1rem)] max-w-5xl flex-col gap-3 p-4 sm:p-6">
       <DialogTitle className="pr-8 text-base sm:text-lg">{item.title}</DialogTitle>
-      <DialogDescription>{item.width} × {item.height} px · {(index ?? 0) + 1} of {items.length} · Use the arrows or ← → keys to browse.</DialogDescription>
+      <DialogDescription>{item.width} × {item.height} px · {(index ?? 0) + 1} of {items.length} </DialogDescription>
       <div className="relative flex min-h-0 flex-1 items-center justify-center bg-muted">
         <img key={item.url} src={item.url} alt={item.title} width={item.width} height={item.height} className="h-auto max-h-[58dvh] w-auto max-w-full object-contain" />
         <Button variant="secondary" size="icon" aria-label="Previous card" onClick={() => step(-1)} className="absolute left-2 top-1/2 size-11 -translate-y-1/2 shadow-md"><ChevronLeft aria-hidden /></Button>
         <Button variant="secondary" size="icon" aria-label="Next card" onClick={() => step(1)} className="absolute right-2 top-1/2 size-11 -translate-y-1/2 shadow-md"><ChevronRight aria-hidden /></Button>
       </div>
-      <div role="group" aria-label="All cards for this team" className="flex shrink-0 gap-2 overflow-x-auto pb-1">{items.map((a, i) => <button key={a.url} type="button" aria-label={`Show ${a.title}`} aria-current={i === index ? 'true' : undefined} onClick={() => setIndex(i)} className={`h-16 shrink-0 cursor-pointer overflow-hidden rounded-sm border-2 bg-muted focus-visible:outline-2 focus-visible:outline-ring ${i === index ? 'border-primary' : 'border-transparent opacity-70 hover:opacity-100'}`}><img src={a.url} alt="" loading="lazy" className="h-full w-auto" /></button>)}</div>
+      <div role="group" aria-label="All cards for this team" className="flex shrink-0 gap-2 overflow-x-auto pb-1">{items.map((a, i) => <Button variant="ghost" key={a.url} type="button" aria-label={`Show ${a.title}`} aria-current={i === index ? 'true' : undefined} onClick={() => setIndex(i)} className={`h-16 w-auto shrink-0 p-0 cursor-pointer overflow-hidden rounded-sm border-2 bg-muted focus-visible:outline-2 focus-visible:outline-ring ${i === index ? 'border-primary' : 'border-transparent opacity-70 hover:opacity-100'}`}><img src={a.url} alt="" loading="lazy" className="h-full w-auto" /></Button>)}</div>
       <div className="flex shrink-0 flex-wrap gap-2">
         <Button asChild size="sm"><a href={item.canvaUrl} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Open live Canva file</a></Button>
         <Button asChild variant="outline" size="sm"><a href={item.url} download={item.file}><Download aria-hidden />Download JPG</a></Button>
@@ -42,8 +42,8 @@ function useTeamCardViewer(teamId: SjbTeamId, templatesOnly = false) {
 function TemplateCard({ t, onOpen }: { t: SjbPlayerCardTemplate; onOpen: (url: string) => void }) {
   const team = SJB_TEAM_CARD_NAMES[t.teamId];
   return <figure className="min-w-0 shrink-0">
-    <button type="button" onClick={() => onOpen(t.image)} aria-label={`View ${team} ${t.format} player card larger`} className="block cursor-pointer overflow-hidden rounded-sm bg-muted focus-visible:outline-2 focus-visible:outline-ring">
-      <img src={t.image} alt={`${team} player card template · ${t.format} ${t.ratio}`} width={t.width} height={t.height} loading="lazy" className="h-32 w-auto sm:h-56" /></button>
+    <Button variant="ghost" type="button" onClick={() => onOpen(t.image)} aria-label={`View ${team} ${t.format} player card larger`} className="sjb-team-template block h-auto cursor-pointer overflow-hidden rounded-sm border border-border bg-muted p-0 focus-visible:outline-2 focus-visible:outline-ring">
+      <img src={t.image} alt={`${team} player card template · ${t.format} ${t.ratio}`} width={t.width} height={t.height} loading="lazy" className="h-32 w-auto sm:h-56" /></Button>
     <figcaption className="mt-2 flex items-center justify-between gap-2 text-sm"><span><span className="block font-semibold">{t.format}<span className="hidden sm:inline"> · {t.ratio}</span></span><span className="hidden text-xs text-muted-foreground sm:block">{t.width} × {t.height}</span></span>
       <Button asChild variant="ghost" size="icon" className="size-11"><a href={t.image} download={t.file} aria-label={`Download ${team} ${t.format} player card JPG`} title="Download JPG"><Download aria-hidden /></a></Button></figcaption>
   </figure>;
@@ -56,7 +56,7 @@ export function SjbPlayerCardTemplates({ teamId, className }: SjbPlayerCardTempl
   return <section id="player-card-templates" className={className}>
     <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-2xl font-bold">Player card templates</h2>
       <Button asChild size="sm" className="min-h-11"><a href={SJB_TEAM_CARD_CANVA[teamId]} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Open live Canva file</a></Button></div>
-    <p className="mt-2 max-w-3xl text-sm text-muted-foreground">{SJB_PLAYER_CARD_CAPTION} Select a card to view it larger.</p>
+    <p className="mt-2 max-w-3xl text-sm text-muted-foreground">{SJB_PLAYER_CARD_CAPTION}</p>
     <div className="mt-5 flex flex-wrap items-end gap-x-3 gap-y-5 sm:gap-x-6">{SJB_PLAYER_CARD_TEMPLATES.filter(t => t.teamId === teamId).map(t => <TemplateCard key={t.id} t={t} onOpen={viewer.open} />)}</div>
     {viewer.dialog}
   </section>;
@@ -107,15 +107,14 @@ export function SjbPlayerSocialBanners({ teamId, className }: SjbPlayerSocialBan
   }, [current, step]);
   return <section id="social-banners" className={className}>
     <div className="flex flex-wrap items-end justify-between gap-3"><div><h2 className="text-2xl font-bold">Social banners — players</h2>
-      {players.length > 0 && <p className="mt-1 text-sm text-muted-foreground">{players.length} {players.length === 1 ? 'player' : 'players'} · Square and Story for each. Select a player to view, download or edit.</p>}</div>
-      {players.length > PLAYERS_SHOWN_FIRST / 2 && <div role="group" aria-label="Show players by unit" className="flex flex-wrap gap-2">{PLAYER_GROUPS.map(([id, label]) => <Button key={id} size="sm" className="min-h-11" variant={id === group ? 'default' : 'outline'} aria-pressed={id === group} onClick={() => { setGroup(id); setShowAll(false); }}>{label}</Button>)}</div>}</div>
+      {players.length > 0 && <p className="mt-2 text-sm text-muted-foreground">{players.length} {players.length === 1 ? 'player' : 'players'} · Square 1:1 / Story 9:16</p>}</div>
+      {players.length > PLAYERS_SHOWN_FIRST / 2 && <div role="group" aria-label="Show players by unit" className="sjb-team-player-filters flex flex-wrap gap-1 border-b border-border">{PLAYER_GROUPS.map(([id, label]) => <Button key={id} size="sm" className="min-h-11 rounded-none" variant="ghost" aria-pressed={id === group} onClick={() => { setGroup(id); setShowAll(false); }}>{label}</Button>)}</div>}</div>
     {players.length === 0 ? <p className="mt-4 text-muted-foreground">{team} player banners to follow.</p> : <>
-      <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">{visible.map(p => <li key={sjbPlayerKey(p)} id={`player-${sjbPlayerKey(p)}`} className="min-w-0 scroll-mt-48">
-        <button type="button" onClick={() => setOpenKey(sjbPlayerKey(p))} aria-label={`View #${p.number} ${p.name}, ${p.position}: square and Story banners`} className="group block w-full cursor-pointer overflow-hidden rounded-md border border-border bg-card text-left hover:border-primary focus-visible:outline-2 focus-visible:outline-ring">
+      <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">{visible.map(p => <li key={sjbPlayerKey(p)} id={`player-${sjbPlayerKey(p)}`} className="min-w-0 scroll-mt-48">
+        <Button variant="ghost" type="button" onClick={() => setOpenKey(sjbPlayerKey(p))} aria-label={`View #${p.number} ${p.name}, ${p.position}: square and Story banners`} className="sjb-team-player-tile group block h-auto w-full cursor-pointer overflow-hidden rounded-md border border-border bg-card p-0 text-left whitespace-normal hover:border-primary focus-visible:outline-2 focus-visible:outline-ring">
           <img src={p.squareImg.url} alt="" width={1080} height={1080} loading="lazy" className="aspect-square w-full bg-muted object-cover" />
-          <span className="block p-2.5"><span className="block truncate text-sm font-semibold">#{p.number} {p.name}</span>
-            <span className="mt-0.5 flex items-center justify-between gap-2 text-xs text-muted-foreground"><span>{p.position}</span>{p.review && <span>Awaiting review</span>}</span></span>
-        </button></li>)}</ul>
+          <span className="block px-3 py-3"><span className="mb-1 flex items-center justify-between gap-2 text-xs font-semibold text-muted-foreground"><span>#{p.number} · {p.position}</span><ArrowUpRight aria-hidden className="size-4" /></span><span className="block min-h-10 text-sm leading-5 font-semibold">{p.name}</span><span className="mt-2 block min-h-4 text-xs text-muted-foreground">{p.review ? 'Awaiting review' : 'Square + Story'}</span></span>
+        </Button></li>)}</ul>
       {listed.length === 0 && <p className="mt-4 text-muted-foreground">No {team} players listed in this group yet.</p>}
       {listed.length > PLAYERS_SHOWN_FIRST && <Button variant="outline" className="mt-4 min-h-11" aria-expanded={showAll} onClick={() => setShowAll(v => !v)}>{showAll ? 'Show fewer players' : `Show all ${listed.length} players`}</Button>}
     </>}
