@@ -1704,23 +1704,48 @@ html:has(.sjb-content-theme) { scroll-behavior: smooth; }
   }
 }
 
-/* Bowl recent updates: a strip of field. Hash marks and yard numbers run along both sidelines and
-   travel with the cards (--sx = how far the cards have slid; one card + gap = one 10-yard step). */
-.sjb-field { --pad: max(1.25rem, calc(50vw - 550px + 2rem)); --step: 19rem; --sx: 0px; position: relative; overflow: hidden; color: #fff;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--field) 88%, #000), var(--field) 30%, var(--field) 70%, color-mix(in srgb, var(--field) 88%, #000)); }
+/* Bowl recent updates: a strip of worn field. Hash marks and yard numbers run along both sidelines and
+   travel with the cards (--sx = how far the cards have slid; one card + gap = one 10-yard step).
+   Paint is chipped by two noise masks (fine chalk grain + large worn patches); turf grain and mowing
+   stripes sit under the cards. */
+.sjb-field { --pad: max(1.25rem, calc(50vw - 550px + 2rem)); --step: 19rem; --sx: 0px; position: relative; isolation: isolate; overflow: hidden; color: #fff;
+  --chalk: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 3.4 0 0 0 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --worn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='120'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .06' numOctaves='2' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 4 0 0 0 -.95'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .35' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .9 0 0 0 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background: linear-gradient(180deg, color-mix(in srgb, var(--field) 82%, #000), color-mix(in srgb, var(--field) 92%, #fff) 22%, var(--field) 50%, color-mix(in srgb, var(--field) 92%, #fff) 78%, color-mix(in srgb, var(--field) 82%, #000)); }
+/* mowing stripes (alternate 10-yard bands, travelling with the cards) + scuffed light patches */
+.sjb-field::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60rem 9rem at 30% 0%, rgb(255 255 255 / 0.07), transparent 70%),
+    radial-gradient(50rem 8rem at 75% 100%, rgb(255 255 255 / 0.06), transparent 70%),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.045) 0 var(--step), transparent var(--step) calc(var(--step) * 2));
+  background-position: 0 0, 0 0, calc(var(--pad) - var(--sx)) 0; }
+/* turf grain */
+.sjb-field::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--grain); background-position-x: calc(var(--sx) * -1); opacity: 0.5; mix-blend-mode: soft-light; }
 .sjb-field-track { padding-inline: var(--pad); scroll-padding-inline: var(--pad); }
-.sjb-field-rail { position: relative; height: 2.25rem; overflow: hidden; }
-.sjb-field-rail--top { border-top: 3px solid #fff; }
-.sjb-field-rail--bottom { border-bottom: 3px solid #fff; }
-.sjb-field-run { position: absolute; inset: 0; transform: translateX(calc(var(--sx) * -1)); will-change: transform;
+.sjb-field-rail { position: relative; height: 2.75rem; overflow: hidden; }
+/* sideline: a thick painted stripe, chipped */
+.sjb-field-rail::before { content: ""; position: absolute; inset-inline: 0; height: 5px; background: #f4f1e6; background-position-x: calc(var(--sx) * -1);
+  -webkit-mask-image: var(--chalk), var(--worn); mask-image: var(--chalk), var(--worn); -webkit-mask-composite: source-in; mask-composite: intersect;
+  -webkit-mask-position: calc(var(--sx) * -1) 0; mask-position: calc(var(--sx) * -1) 0; }
+.sjb-field-rail--top::before { top: 0; }
+.sjb-field-rail--bottom::before { bottom: 0; }
+.sjb-field-run { position: absolute; inset: 0; right: auto; width: max(100vw, calc(var(--pad) * 2 + var(--n) * var(--step) + 100vw)); transform: translateX(calc(var(--sx) * -1)); will-change: transform; }
+.sjb-field-run::before { content: ""; position: absolute; inset: 0;
   background-image:
-    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.9) 0 2px, transparent 2px var(--step)),
-    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.55) 0 1px, transparent 1px calc(var(--step) / 10));
-  background-size: auto 100%, auto 0.6rem; background-repeat: repeat-x; background-position: var(--pad) 0, var(--pad) 0; right: auto; width: max(100vw, calc(var(--pad) * 2 + var(--n) * var(--step) + 100vw)); }
-.sjb-field-rail--bottom .sjb-field-run { background-position: var(--pad) 0, var(--pad) 100%; }
-.sjb-field-yard { position: absolute; left: calc(var(--pad) + var(--i) * var(--step) + 0.6rem); top: 50%; translate: 0 -42%; font: italic 700 1.35rem/1 "Barlow Condensed", sans-serif; letter-spacing: 0.04em; color: rgb(255 255 255 / 0.75); }
-.sjb-field-rail--bottom .sjb-field-yard { rotate: 180deg; translate: 0 -58%; left: calc(var(--pad) + var(--i) * var(--step) + 15.6rem); }
-.sjb-field-marker { position: absolute; left: calc(var(--pad) + var(--at) * var(--step)); width: 18rem; height: 0.3rem; background: var(--field-mark); box-shadow: 0 0 0.8rem var(--field-mark); transition: left 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    repeating-linear-gradient(90deg, #f4f1e6 0 3px, transparent 3px var(--step)),
+    repeating-linear-gradient(90deg, transparent 0 calc(var(--step) / 2), rgb(244 241 230 / 0.8) calc(var(--step) / 2) calc(var(--step) / 2 + 2px), transparent calc(var(--step) / 2 + 2px) var(--step)),
+    repeating-linear-gradient(90deg, rgb(244 241 230 / 0.75) 0 2px, transparent 2px calc(var(--step) / 10)),
+    repeating-linear-gradient(90deg, rgb(244 241 230 / 0.5) 0 2px, transparent 2px calc(var(--step) / 10));
+  background-size: auto 100%, auto 1.5rem, auto 0.7rem, auto 0.4rem; background-repeat: repeat-x;
+  background-position: var(--pad) 0, var(--pad) 5px, var(--pad) 5px, var(--pad) calc(100% - 0.35rem);
+  -webkit-mask-image: var(--chalk), var(--worn); mask-image: var(--chalk), var(--worn); -webkit-mask-composite: source-in; mask-composite: intersect; }
+.sjb-field-rail--bottom .sjb-field-run::before { background-position: var(--pad) 0, var(--pad) calc(100% - 5px), var(--pad) calc(100% - 5px), var(--pad) 0.35rem; }
+.sjb-field-yard { position: absolute; left: calc(var(--pad) + var(--i) * var(--step) + 0.75rem); top: 50%; translate: 0 -34%; display: flex; align-items: center; gap: 0.3rem; font: italic 800 1.6rem/1 "Barlow Condensed", sans-serif; letter-spacing: 0.06em; color: #f4f1e6; -webkit-mask-image: var(--chalk); mask-image: var(--chalk); }
+/* direction arrow beside each number, as painted on a real field */
+.sjb-field-yard::before { content: ""; width: 0; height: 0; border-block: 0.3rem solid transparent; border-right: 0.5rem solid #f4f1e6; }
+.sjb-field-rail--bottom .sjb-field-yard { rotate: 180deg; translate: 0 -66%; left: calc(var(--pad) + var(--i) * var(--step) + 14.2rem); }
+.sjb-field-marker { position: absolute; left: calc(var(--pad) + var(--at) * var(--step)); width: 18rem; height: 0.35rem; background: var(--field-mark); box-shadow: 0 0 0.8rem var(--field-mark); transition: left 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .sjb-field-rail--top .sjb-field-marker { bottom: 0; }
 .sjb-field-rail--bottom .sjb-field-marker { top: 0; }
 @media (prefers-reduced-motion: reduce) { .sjb-field-marker { transition: none; } }
