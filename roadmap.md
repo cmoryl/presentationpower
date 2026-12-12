@@ -659,7 +659,6 @@
 ## Coming-soon Bowl areas (December 9)
 - [x] Mark Creator Zone, Main stage and Production as Coming soon; withhold their content from public visitors while preserving signed-in access and existing artwork. Verified all three visitor pages and overview tags on desktop/phone with no overflow or page errors; 27 focused tests passed.
 
-
 ## Master Assets banners and signage (December 9)
 - [x] Add current Tailgate/banner collections and existing public football signs, flag PDFs, bus proofs/package and table-wrap navigation; preserve review/archive labels, originals, removals and private exclusions.
 - [x] Keep designer handoff aligned; verify public desktop/phone gallery, enlargement and latest PDF download without overflow or Canva links.
@@ -843,4 +842,5 @@
 - [x] Team pages bolder game-day redesign (Dec 12): navy header band with team name, scoreboard strip and team-colour stripe; countdown tiles; navy player tiles and template stage; artwork, links, downloads and share parity unchanged. Share pages checked at desktop/phone.
 - [x] Team downloads area: shelves, picture tiles, file-type filters, navy selection bar
 - [x] Merch Mercado pricing set: price lists, tags, live Canva link, bilingual price table, register and decisions entry
-- [x] Team tri-fold released: live Canva file and final sheets on team pages, listings and register\n
+- [x] Team tri-fold released: live Canva file and final sheets on team pages, listings and register
+- [x] Old table-style Merch Mart price sheet taken off the merchandise page and all listings (files kept in storage)

@@ -30,3 +30,16 @@ describe('Merch Mercado prices', () => {
     expect(SJB_TAILGATE_SECTIONS.some(s => s.id === 'merch-mercado')).toBe(true);
   });
 });
+
+import { bowlAssetsForAccess } from "@/lib/sjb-asset-index";
+import { readFileSync } from "node:fs";
+
+describe("old table-style price sheet", () => {
+  it("is listed for nobody", () => {
+    for (const [signedIn, share, admin] of [[true, false, true], [true, false, false], [false, true, false]] as const)
+      expect(bowlAssetsForAccess(signedIn, share, admin).filter((a) => /merch-mart-prices/.test(a.url))).toHaveLength(0);
+  });
+  it("is not shown on the merchandise page", () => {
+    expect(readFileSync("src/components/events/sjb-merch/SjbMerchPages.tsx", "utf8")).not.toMatch(/merch-mart-prices/);
+  });
+});

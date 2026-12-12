@@ -80,7 +80,7 @@ export const SJB_MERCH_PRICING = {
   rules: [
     'Adult T-shirt price confirmed at $25; all four lists and its tag are corrected.',
     'Visor and Mesh Bag ($18 each) added under Accessories, each with its own tag (Canva pages 33–34).',
-    'The old table-style price lists are retired; the tag-style lists are the masters.',
+    'The old table-style price lists are retired and no longer shown; the tag-style lists are the masters.',
     'Any future price change is applied to the price data, the list pages and the matching tag together.',
   ],
 } as const;
