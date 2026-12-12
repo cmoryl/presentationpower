@@ -4,8 +4,8 @@ import type { SjbTalentBannerSize } from "@/lib/sjb-talent-banner";
  * Myke Towers half-time), updated by the owner in Canva on December 10, 2026: Set 1 Stacked (DAHdWpZH5Mc) and
  * Set 2 Side-by-Side (DAHdWx6QMDg). Every other size is its own Canva file with the same pieces repositioned
  * for its shape, in English and Spanish. Ticketera sizes swap the date for "SAN JUAN" and drop the kickoff time
- * (Ticketera rule). Metadata-clean PNGs. Awaiting the owner's review — not for release. */
-export const SJB_TEAM_MATCHUP_RELEASE = { status: "In progress", forRelease: false, label: "In progress · Not for release" } as const;
+ * (Ticketera rule). Metadata-clean PNGs. Approved for release by TransPerfect on December 12, 2026. */
+export const SJB_TEAM_MATCHUP_RELEASE = { status: "Approved", forRelease: true, label: "Approved for release · December 12, 2026" } as const;
 
 
 export const SJB_TEAM_MATCHUP_ROWS = [

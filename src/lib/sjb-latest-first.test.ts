@@ -7,9 +7,9 @@ describe('Socials newest uploads first', () => {
     const items = Object.entries(SJB_SOCIAL_UPLOAD_DATES).map(([id, updated]) => ({ id, updated }));
     expect(sjbLatestFirst(items).map(item => item.id)).toEqual(['matchup', 'performers', 'announcement']);
   });
-  it('puts latest uploads first without treating unreleased artwork as ready to post', () => {
+  it('puts latest uploads first, shown as current since the matchup sets were approved on December 12', () => {
     expect(SJB_SOCIAL_AREA_SECTIONS[0]?.id).toBe('latest-uploads');
-    expect(SJB_SOCIAL_AREA_SECTIONS[0]?.status).toBe('In progress');
+    expect(SJB_SOCIAL_AREA_SECTIONS[0]?.status).toBe('Current');
     expect(SJB_SOCIAL_AREA_SECTIONS.findIndex(section => section.id === 'ready-to-post')).toBeGreaterThan(0);
   });
 });

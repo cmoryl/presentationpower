@@ -1,5 +1,5 @@
 export const SJB_SOCIAL_AREA_SECTIONS = [
-  { id: 'latest-uploads', title: 'Latest uploads', icon: 'social', status: 'In progress', sentence: 'Newest English and Spanish team matchup uploads, with square, feed, story and link sizes; not for release.' },
+  { id: 'latest-uploads', title: 'Latest uploads', icon: 'social', status: 'Current', sentence: 'Newest English and Spanish team matchup uploads, with square, feed, story and link sizes; approved for release.' },
   { id: 'ready-to-post', title: 'Ready to post', icon: 'social', status: 'Current', sentence: 'Current matchup artwork; separate performer and ticket approval checks remain explicit.' },
   { id: 'team-reveals', title: 'Team reveals', icon: 'social', status: 'Current', sentence: 'Current framed announcements and supplied team marks.' },
   { id: 'performers', title: 'Performers', icon: 'social', status: 'In progress', sentence: 'El Gran Combo pre-game and Myke Towers halftime; creative retains its artist approval requirements.' },

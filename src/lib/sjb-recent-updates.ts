@@ -66,7 +66,7 @@ export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
   },
   {
     title: "Team announcement posts · every size",
-    detail: "English and Spanish square, feed, story and link sizes. In progress · Not for release.",
+    detail: "English and Spanish square, feed, story and link sizes. Approved for release Dec 12, 2026.",
     date: "Dec 11, 2026",
     image: SJB_TEAM_MATCHUP_STACKED.find(s => s.kind === "social" && s.lang === "en")?.image ?? socialPosts.url,
     link: { to: "/events/san-juan-bowl/social" },

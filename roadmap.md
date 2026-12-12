@@ -850,3 +850,4 @@
 - [x] Bowl home banner: title, menu, logo and label no longer overlap the slide artwork (2026-12-12)
 - [x] Bowl event page: Event areas rebuilt as a category explorer with link search (2026-12-12)
 - [x] Bowl shirt examples: print made smaller on the flat-lay and hanging shirts (2026-12-12)
+- [x] Bowl team matchup sets (Stacked, Side by side) approved for release and shown on team pages (2026-12-12)

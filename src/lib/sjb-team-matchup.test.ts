@@ -28,8 +28,9 @@ describe("team matchup ad sets", () => {
       }
     });
   }
-  it("stays not for release and leads the social sets page", () => {
-    expect(SJB_TEAM_MATCHUP_RELEASE.forRelease).toBe(false);
+  it("is approved for release (TransPerfect, December 12) and leads the social sets page", () => {
+    expect(SJB_TEAM_MATCHUP_RELEASE.forRelease).toBe(true);
+    expect(SJB_SOCIAL_SETS.filter(s => s.id.startsWith("team-matchup")).every(s => s.released)).toBe(true);
     expect(SJB_SOCIAL_SETS.slice(0, 2).map(s => s.id)).toEqual(["team-matchup-stacked", "team-matchup-side"]);
   });
 });

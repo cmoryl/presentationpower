@@ -9,7 +9,7 @@ describe("ad-set email banners", () => {
       expect(set.banners.every(x => x.download.endsWith("-800x350.png") && x.image.startsWith("/__l5e/"))).toBe(true);
     }
   });
-  it("only the approved talent banner is marked for release", () => {
-    expect(SJB_EMAIL_AD_SETS.filter(s => s.release.forRelease).map(s => s.key)).toEqual(["talent"]);
+  it("the approved team matchup and talent banners are marked for release, the matchup ad is not", () => {
+    expect(SJB_EMAIL_AD_SETS.filter(s => s.release.forRelease).map(s => s.key)).toEqual(["team-stacked", "team-side", "talent"]);
   });
 });
