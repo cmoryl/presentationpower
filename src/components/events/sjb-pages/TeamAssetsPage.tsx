@@ -19,6 +19,7 @@ import { SjbNotForRelease } from './SjbNotForRelease';
 import { TeamBillboards } from './TeamBillboards';
 import { SjbTeamGameDay } from './SjbTeamGameDay';
 import { SjbTeamSectionNav } from './SjbTeamSectionNav';
+import { SjbPlayerProfileTemplates } from './SjbPlayerProfileTemplates';
 import { SJB_TEAM_PROFILES } from '@/lib/sjb-team-profile';
 import { SJB_TEAM_HELMETS, SJB_TEAM_HELMET_NOTE } from '@/lib/sjb-team-helmets';
 
@@ -81,6 +82,7 @@ export function TeamAssetsPage({ teamId }: TeamAssetsPageProps) {
       {toolkit && <Button asChild variant="outline" className="mt-5"><a href={toolkit.url} download={toolkit.filename}><Download aria-hidden />{toolkit.title} · {toolkit.pages} pages</a></Button>}
       {staff && side === 'away' && <Button asChild variant="outline" className="mt-3"><a href={SJB_TEAM_UNIVERSITY_GUIDE.url} download={SJB_TEAM_UNIVERSITY_GUIDE.filename}><Download aria-hidden />Institutional brand guide · Staff only</a></Button>}
     </section>
+    <SjbPlayerProfileTemplates teamId={teamId} className={sectionClass} />
     <section id="imagery" className={sectionClass}><h2 className="text-2xl font-bold">Approved-source player imagery</h2>{images.length ? cards(images) : <p className="mt-4 text-muted-foreground">The player imagery used in the team campaign comes from the supplied athletics toolkit. No standalone player-photo download is registered.</p>}</section>
     <section id="socials" className={sectionClass}><div className="flex flex-wrap items-center justify-between gap-4"><h2 className="text-2xl font-bold">Team socials & ads</h2><div role="group" aria-label="Artwork language" className="flex gap-2">{(['EN','ES'] as const).map(l => <Button key={l} size="sm" variant={l === lang ? 'default' : 'outline'} aria-pressed={l === lang} onClick={() => setLang(l)}>{l}</Button>)}</div></div>{visibleSocials.length ? cards(visibleSocials) : <p className="mt-4 text-muted-foreground">No separate {lang} team-only files are registered. Shared matchup sets are linked below.</p>}<div className="mt-8"><TeamBillboards language={lang.toLowerCase()} excludedUrls={removedUrls} /></div></section>
     <section id="matchup" className={sectionClass}><h2 className="text-2xl font-bold">Matchup pieces</h2><p className="mt-2 text-muted-foreground">{SJB_EVENT.matchupLabel} · {SJB_EVENT.datesLabel}</p><div className="mt-5 grid gap-4 sm:grid-cols-2">

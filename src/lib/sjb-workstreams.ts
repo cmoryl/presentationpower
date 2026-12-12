@@ -1,4 +1,5 @@
 import { SJB_STEP_REPEAT } from "@/lib/sjb-step-repeat";
+import { SJB_PLAYER_PROFILE_TEMPLATES, SJB_PLAYER_PROFILE_CANVA } from './sjb-player-profiles';
 import { SJB_PHOTO_WALL_DESIGN, SJB_LONG_SIGN_DESIGN, SJB_LONG_SIGN_INVERTED } from "./sjb-tailgate-photo-wall";
 import { SJB_TAILGATE_ENTRANCE_BANNER as EB } from './sjb-tailgate-entrance-banner';
 import { SJB_COLORS, SJB_EVENT } from "./san-juan-bowl";
@@ -64,6 +65,15 @@ export interface SjbWorkstream {
 const masterColours = ["navy", "gold", "sky"].map((id) => SJB_COLORS.find((colour) => colour.id === id)?.hex).join(" / ");
 
 export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
+  {
+    id: 'team-player-profile-templates', name: 'Team player profile templates', tier: 3, status: 'in review', updated: '2026-12-12',
+    liveFile: { label: 'Layered team player profile sources', url: '/events/san-juan-bowl/teams/south-alabama#player-profiles' },
+    previews: SJB_PLAYER_PROFILE_TEMPLATES.map(t => ({ label: `${t.teamId} · ${t.format} · Sample`, url: t.preview })),
+    links: [...SJB_PLAYER_PROFILE_TEMPLATES.flatMap(t => [{ label: `${t.teamId} ${t.format} · Layered PowerPoint`, url: t.source }, { label: `${t.teamId} ${t.format} · Blank SVG`, url: t.blank }]), ...Object.entries(SJB_PLAYER_PROFILE_CANVA).map(([team, c]) => ({ label: `${team} · Canva concept draft`, url: c.url }))],
+    specs: ['Two teams; 1080 × 1350 feed and 1080 × 1920 Story. Each layered PowerPoint includes blank and sample pages; separate named SVG groups and unchanged supplied team-logo images.'],
+    direction: ['Reusable name, number, position, year, hometown, photo and three sourced-stat fields. No real roster data, invented statistics or player likeness. Canva drafts are separate concept layouts, not matching native masters.'],
+    open: ['Supply cleared player portraits and verified roster/statistics with season and source.', 'Designer and school approval before release.', 'South Alabama Canva page 1 is blank; Fresno Canva page 1 contains an invented Bowl badge that must be removed. Official team logos remain placeholders in Canva. Review and correct Canva drafts before roster rollout.'],
+  },
   {
     id: 'application-template-refresh', name: 'AV and document templates · Styled source refresh', tier: 2, status: 'in review', updated: '2026-12-11',
     liveFile: { label: 'Styled editable source files; matching Canva masters pending', url: '/events/san-juan-bowl/brand-kit#applications' },

@@ -1,3 +1,9 @@
+## Bowl player-profile templates · December 12
+- [x] Create layered feed and Story originals plus blank/sample pages for both teams, preserving supplied team logos and omitting real roster/statistical claims.
+- [x] Add Player profiles to both team pages and their section navigation, with SVG/PowerPoint downloads and staff-only Canva concept links; register review status.
+- [x] Verified both teams on phone/desktop with two readable previews each, no overflow or page errors, staff-only Canva links absent publicly, and real two-page layered PowerPoint downloads; fourteen focused tests and asset-inventory parity pass.
+- [ ] Correct Canva drafts before rollout: South Alabama page 1 is blank; Fresno page 1 contains an invented Bowl badge. Canva changes require preview approval before saving.
+
 ## Bowl hero edit control removed · December 12
 - [x] Removed the hero lettering-colour editor (palette button, colour pickers, Yellow/Reset) from the event home; lettering keeps the supplied artwork colours and the shared read-only preference.
 - [x] Signed-in desktop 1303×1114 and phone 390×844 checks: no edit control, lettering and hero actions intact, no page errors; twelve focused tests and typecheck pass.
