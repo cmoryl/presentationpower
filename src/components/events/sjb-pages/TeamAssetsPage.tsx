@@ -61,12 +61,13 @@ export function TeamAssetsPage({ teamId }: TeamAssetsPageProps) {
     <header id="team-top" className="sjb-team-header sjb-team-dark sjb-team-bleed scroll-mt-48 pt-5">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <SjbLink page={share ? 'kit' : 'event'} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground hover:underline">← {share ? 'Bowl brand kit' : 'Bowl overview'}</SjbLink>
-        <nav aria-label="Choose team" className="flex min-w-0 gap-2">
+        <nav aria-label="Choose team" className="sjb-team-switch flex min-w-0 max-w-full">
           {(['south-alabama', 'fresno-state'] as const).map(id => {
             const team = sjbTeam(id).facts;
-            return <Button asChild key={id} variant={id === teamId ? 'default' : 'outline'} className="min-h-11 h-auto px-3 py-2 text-sm">
-              <SjbLink page={id} aria-current={id === teamId ? 'page' : undefined}><img src={team.logo.url} alt="" className="h-6 w-7 shrink-0 object-contain" /><span>{team.name}</span></SjbLink>
-            </Button>;
+            return <SjbLink key={id} page={id} aria-current={id === teamId ? 'page' : undefined} className="sjb-team-switch-tab" style={{ '--tab-team': team.colors[1]?.hex ?? team.colors[0]?.hex ?? 'var(--sjb-gold)' } as CSSProperties}>
+              <span className="sjb-team-switch-logo"><img src={team.logo.url} alt="" /></span>
+              <span className="min-w-0"><span className="sjb-team-switch-meta">{team.conference}</span><span className="sjb-team-switch-name">{team.name}</span></span>
+            </SjbLink>;
           })}
         </nav>
       </div>
