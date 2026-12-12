@@ -19,9 +19,9 @@ function useCountdown() {
   useEffect(() => { setNow(Date.now()); const t = setInterval(() => setNow(Date.now()), 60_000); return () => clearInterval(t); }, []);
   if (now === null) return null;
   const ms = new Date(SJB_EVENT.kickoffUtc).getTime() - now;
-  if (ms <= 0) return 'Game day has arrived';
+  if (ms <= 0) return { arrived: true as const };
   const d = Math.floor(ms / 86_400_000), h = Math.floor(ms / 3_600_000) % 24, m = Math.floor(ms / 60_000) % 60;
-  return `${d} day${d === 1 ? '' : 's'} · ${h} hr · ${m} min to kickoff`;
+  return { arrived: false as const, parts: [[d, d === 1 ? 'day' : 'days'], [h, 'hr'], [m, 'min']] as const, label: `${d} day${d === 1 ? '' : 's'} · ${h} hr · ${m} min to kickoff` };
 }
 
 export interface SjbTeamGameDayProps { side: 'away' | 'home'; teamName: string; className?: string }
@@ -33,16 +33,19 @@ export function SjbTeamGameDay({ side, teamName, className }: SjbTeamGameDayProp
     [home.label, sjbKickoffIn(home.zone)],
     ['US Eastern', sjbKickoffIn('America/New_York')],
   ] as const;
-  return <section id="game-day" aria-labelledby="game-day-title" className={`sjb-team-gameday ${className ?? ''}`}>
-    <div className="flex flex-wrap items-start justify-between gap-4"><div><h2 id="game-day-title" className="text-2xl font-bold">Game day</h2><p className="mt-2 text-sm text-muted-foreground">{SJB_EVENT.datesLabel} · {SJB_EVENT.venue}, {SJB_EVENT.city}</p></div><p className="sjb-team-countdown flex min-h-11 items-center gap-2 text-sm font-semibold" aria-live="polite"><Clock3 aria-hidden className="size-4 shrink-0" />{countdown ?? '\u00a0'}</p></div>
+  return <section id="game-day" aria-labelledby="game-day-title" className={`sjb-team-gameday sjb-team-dark sjb-team-bleed ${className ?? ''}`}>
+    <div className="flex flex-wrap items-start justify-between gap-4"><div><h2 id="game-day-title" className="text-2xl font-bold">Game day</h2><p className="mt-2 text-sm text-muted-foreground">{SJB_EVENT.datesLabel} · {SJB_EVENT.venue}, {SJB_EVENT.city}</p></div><div className="sjb-team-countdown" role="timer" aria-live="polite" aria-label={countdown ? (countdown.arrived ? 'Game day has arrived' : countdown.label) : 'Time to kickoff'}>
+      <p className="sjb-team-eyebrow flex items-center gap-2"><Clock3 aria-hidden className="size-4 shrink-0" />{countdown?.arrived ? 'Game day has arrived' : 'To kickoff'}</p>
+      {!countdown?.arrived && <div aria-hidden className="mt-2 flex gap-2">{(countdown?.parts ?? [['–', 'days'], ['–', 'hr'], ['–', 'min']] as const).map(([n, unit]) => <span key={unit} className="sjb-team-count"><span className="sjb-team-display">{n}</span><span>{unit}</span></span>)}</div>}
+    </div></div>
     <div className="mt-5 grid gap-6 lg:grid-cols-2">
       <div>
         <h3 className="text-sm font-semibold uppercase text-muted-foreground">Kickoff for {teamName} fans</h3>
-        <dl className="mt-3 divide-y divide-border border-y border-border">{times.map(([k, v]) => <div key={k} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-4"><dt className="text-sm text-muted-foreground">{k}</dt><dd className="font-semibold">{v}</dd></div>)}</dl>
+        <dl className="mt-3 grid gap-3">{times.map(([k, v], i) => <div key={k} className={`sjb-team-time flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 p-4 ${i === 0 ? "sjb-team-time-lead" : ""}`}><dt className="text-sm text-muted-foreground">{k}</dt><dd className="sjb-team-display text-2xl sm:text-3xl">{v}</dd></div>)}</dl>
       </div>
       <div>
         <h3 className="text-sm font-semibold uppercase text-muted-foreground">Fan timeline</h3>
-        <ol className="mt-3 divide-y divide-border border-y border-border">{SJB_FAN_TIMELINE.map(e => <li key={e.id} className="flex flex-wrap items-center justify-between gap-2 py-4"><span className="font-medium">{e.label}</span><span className="flex items-center gap-2 text-sm">{e.status === 'tbc' ? <Badge variant="outline">To be confirmed</Badge> : <span className="font-semibold">{e.timing}</span>}</span></li>)}</ol>
+        <ol className="sjb-team-timeline mt-3">{SJB_FAN_TIMELINE.map(e => <li key={e.id} data-status={e.status} className="flex flex-wrap items-center justify-between gap-2 py-4 pl-6"><span className="font-medium">{e.label}</span><span className="flex items-center gap-2 text-sm">{e.status === 'tbc' ? <Badge variant="outline">To be confirmed</Badge> : <span className="font-semibold">{e.timing}</span>}</span></li>)}</ol>
         <p className="mt-2 text-xs text-muted-foreground">Only kickoff is announced. Other times will be added once the organisers confirm them.</p>
       </div>
     </div>
