@@ -27,7 +27,7 @@ const PLATE = SJB_STADIUM_RENDERS.find((r) => r.ratio === "2:1") ?? SJB_STADIUM_
 const SECTION: Record<string, string> = {
   "brand-kit": "Brand kit", designers: "Designer files", guide: "Brand guide", lettering: "Lettering spec",
   "single-colour": "Single-colour logos", billboards: "Digital billboards",
-  social: "Socials", app: "App backgrounds", sponsors: "Sponsors", "stadium-policies": "Stadium policies",
+  social: "Socials", "social-sets": "Social sets", assets: "Master assets", "logo-basics": "Logo one-sheet", app: "App backgrounds", sponsors: "Sponsors", "stadium-policies": "Stadium policies",
   stadium: "Stadium", badges: "Attendee badges", tshirts: "T-shirts", production: "Production register",
   "email-banners": "Email banners", tailgate: "Tailgate", "main-stage": "Main stage", "creator-zone": "Creator Zone",
   "south-alabama": SJB_EVENT.away.name, "fresno-state": SJB_EVENT.home.name,
@@ -49,7 +49,7 @@ export function SjbSiteNav({ className = "" }: { className?: string }) {
   const userId = useSessionUser();
   const { share, parts } = useBowlPath();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const hash = useRouterState({ select: (s) => s.location.hash });
+  const hash = useRouterState({ select: (s) => s.location.hash.replace(/^#/, '') });
   const sentinelRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const stuckRef = useRef(false);
@@ -126,6 +126,10 @@ export function SjbSiteNav({ className = "" }: { className?: string }) {
   }, []);
 
   if (share) return null;
+  const pillars = sjbNavPillars(Boolean(userId));
+  const exactPillars = hash ? pillars.filter(p => p.areas.some(a => a.tools.some(t => t.link.to === pathname && t.link.hash === hash))) : [];
+  const activePillar = (hash === 'step-and-repeat' ? exactPillars.find(p => p.id === 'signage') : exactPillars[0])
+    ?? pillars.find(p => p.areas.some(a => a.tools.some(t => t.link.to === pathname)));
   const top = parts[0] ?? "";
   const navy = hex("navy"), gold = hex("gold");
   const style: CSSProperties = {
@@ -150,8 +154,8 @@ export function SjbSiteNav({ className = "" }: { className?: string }) {
               <Link to="/events/$eventId" params={{ eventId: "san-juan-bowl" }} data-bowl-active={top === ""} aria-current={top === "" ? "page" : undefined}><SjbSectionIcon section="" className="size-6 shrink-0" />Overview</Link>
             </Button>
           </li>
-          {sjbNavPillars(Boolean(userId)).map((pillar) => {
-            const active = pillar.areas.some((area) => area.tools.some((tool) => tool.link.to === pathname && (tool.link.hash ? tool.link.hash === hash : true)));
+          {pillars.map((pillar) => {
+            const active = activePillar?.id === pillar.id;
             return (
               <li key={pillar.id}>
                 <DropdownMenu.Root>

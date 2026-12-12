@@ -1,3 +1,8 @@
+## First-time Bowl visitor navigation review · December 12
+- [x] Reproduce phone/desktop confusion: Signage omitted backdrops, social-set masthead said Brand kit, share menus hid choices and omitted Social sets.
+- [x] Restore backdrop discovery under Signage and Brand, correct social-set/asset/logo-page mastheads, and provide readable share labels, Social sets access, overflow arrows and current-page visibility; only one main category highlights at a time.
+- [x] Phone 390×844 and desktop 1440×1000 visitor journeys pass: Overview → Signage → backdrops → Back → team Game day; shared Social sets → Sponsors → Back → brand-kit home. No overflow/page errors; 13 focused tests pass and preview build OK. Artwork and access unchanged.
+
 ## Bowl team navigation · December 12
 - [x] Add visible team switching and return links, sticky section choices, current-section highlighting and back-to-heading navigation.
 - [x] Verify app/share team switching, Game day/Downloads jumps, sideways menu scrolling and browser Back at 390×844 and 1303×1114; 13 focused tests pass, no overflow or page errors, preview build OK. Artwork and access unchanged.

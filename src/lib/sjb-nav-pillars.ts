@@ -13,7 +13,7 @@ export const SJB_NAV_PILLARS = [
 
 export interface SjbNavPillar { id: string; label: string; icon: string; areas: EventAreaGroup[]; disabled: boolean }
 
-/** Every area lands in exactly one pillar; a tool listed twice across areas shows once. */
+/** Areas appear once; backdrops remain discoverable under both brand and signage. */
 export function sjbNavPillars(signedIn: boolean): SjbNavPillar[] {
   const areas = sjbEventAreas(signedIn);
   const seen = new Set<string>();
@@ -22,7 +22,8 @@ export function sjbNavPillars(signedIn: boolean): SjbNavPillar[] {
       ...area,
       tools: area.tools.filter((tool) => {
         const key = `${tool.link.to}#${tool.link.hash ?? ""}`;
-        if (seen.has(key)) return false;
+        const backdrop = tool.link.to === '/events/san-juan-bowl/sponsors' && tool.link.hash === 'step-and-repeat';
+        if (seen.has(key) && !backdrop) return false;
         seen.add(key);
         return true;
       }),

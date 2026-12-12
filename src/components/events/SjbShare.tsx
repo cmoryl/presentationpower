@@ -2,11 +2,12 @@
 // The same page bodies render inside the app (AppShell) and on the public
 // share link (/share/san-juan-bowl/*), where the only navigation is between
 // the guide pages themselves — no menu, no links into the rest of Element.
-import { createContext, forwardRef, useContext, useState, type AnchorHTMLAttributes, type CSSProperties, type ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
+import { createContext, forwardRef, useContext, useEffect, useRef, useState, type AnchorHTMLAttributes, type CSSProperties, type ReactNode } from "react";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { AppShell } from "@/components/AppShell";
 import { SjbMasthead } from "./SjbMasthead";
-import { Check, Link2 } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Link2 } from "lucide-react";
+import { Button } from '@/design-system/element';
 import { NEXT_APP_ORIGIN } from "@/lib/next-event";
 import logoColor from "@/assets/san-juan-bowl/sjb-logo-color.svg.asset.json";
 import { SJB_COLORS } from "@/lib/san-juan-bowl";
@@ -82,41 +83,74 @@ export const SJB_SHARE_STADIUM_VISIBLE = false;
 
 const TABS: { page: Exclude<SjbPage, "event">; label: string }[] = [
   { page: "kit", label: "Brand kit" },
-  { page: "south-alabama", label: "Teams · South Alabama" },
-  { page: "fresno-state", label: "Teams · Fresno State" },
-  { page: "social", label: "Social templates" },
-  { page: "app", label: "App" },
-  { page: "sponsors", label: "Sponsors" },
+  { page: "south-alabama", label: "South Alabama" },
+  { page: "fresno-state", label: "Fresno State" },
+  { page: "social", label: "Socials" },
+  { page: "social-sets", label: "Social sets" },
+  { page: "app", label: "App backgrounds" },
+  { page: "sponsors", label: "Sponsors & backdrops" },
   { page: "assets", label: "Master assets" },
-  { page: "billboards", label: "Billboards" },
-  { page: "single", label: "Single colour" },
+  { page: "billboards", label: "Digital billboards" },
+  { page: "single", label: "Single-colour logos" },
   { page: "logo-basics", label: "Logo one-sheet" },
   ...(SJB_LETTERING_SPEC_VISIBLE ? [{ page: "lettering" as const, label: "Lettering spec" }] : []),
   ...(SJB_SHARE_STADIUM_VISIBLE ? [{ page: "stadium" as const, label: "Stadium 3D" }] : []),
 ];
 
 function ShareShell({ children }: { children: ReactNode }) {
+  const pathname = useRouterState({ select: s => s.location.pathname });
+  const navRef = useRef<HTMLElement>(null);
+  const [edges, setEdges] = useState({ left: false, right: false });
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const measure = () => setEdges({ left: nav.scrollLeft > 2, right: nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 2 });
+    const revealActive = () => {
+      const active = nav.querySelector<HTMLElement>('[aria-current="page"]');
+      if (active) {
+        const box = active.getBoundingClientRect(), visible = nav.getBoundingClientRect();
+        if (box.left < visible.left) nav.scrollLeft += box.left - visible.left - 8;
+        else if (box.right > visible.right) nav.scrollLeft += box.right - visible.right + 8;
+      }
+      measure();
+    };
+    const observer = new ResizeObserver(revealActive);
+    observer.observe(nav);
+    nav.addEventListener('scroll', measure, { passive: true });
+    revealActive();
+    return () => { observer.disconnect(); nav.removeEventListener('scroll', measure); };
+  }, [pathname]);
+  const browse = (direction: number) => {
+    const nav = navRef.current;
+    if (!nav) return;
+    nav.scrollBy({ left: direction * nav.clientWidth * 0.75, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  };
   return (
-    <div className="min-h-dvh bg-white text-[#03002C]">
-      <header data-sjb-share-header className="sticky top-0 z-20 border-b border-[#03002C]/10 bg-white/95 backdrop-blur">
+    <div className="min-h-dvh bg-background text-foreground">
+      <header data-sjb-share-header className="sticky top-0 z-20 border-b border-border bg-background/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-6 py-3">
-          <div className="flex items-center gap-2">
+          <Link to={SHARE_PATHS.kit} aria-label="San Juan Bowl brand kit" className="flex min-h-11 items-center gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-ring">
             <img src={logoColor.url} alt="" className="h-9 w-9" />
             <span className="text-[15px] font-bold">TransPerfect San Juan Bowl</span>
-          </div>
-          <nav aria-label="Brand guide" className="-mx-6 flex w-[calc(100%+3rem)] gap-1 overflow-x-auto px-6 pb-1 [scrollbar-width:none] sm:mx-0 sm:w-auto sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+          </Link>
+          <div className="flex w-full min-w-0 items-center gap-1">
+          {edges.left && <Button variant="ghost" size="icon" aria-label="Previous Bowl pages" title="Previous Bowl pages" className="shrink-0" onClick={() => browse(-1)}><ChevronLeft aria-hidden /></Button>}
+          <nav ref={navRef} aria-label="Bowl pages" className="flex min-w-0 flex-1 gap-1 overflow-x-auto overscroll-x-contain pb-1 [scrollbar-width:none]">
             {TABS.map((t) => (
               <Link
                 key={t.page}
                 to={SHARE_PATHS[t.page]}
                 activeOptions={{ exact: true }}
-                className="shrink-0 whitespace-nowrap rounded-md px-3 py-1.5 text-[13px] font-semibold text-[#03002C]/70 hover:bg-[#F2F2F2] hover:text-[#03002C]"
-                activeProps={{ className: "bg-[#F2F2F2] !text-[#03002C]" }}
+                aria-current={pathname === SHARE_PATHS[t.page] ? 'page' : undefined}
+                className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-md px-3 text-sm font-semibold text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+                activeProps={{ className: "bg-muted !text-foreground" }}
               >
                 {t.label}
               </Link>
             ))}
           </nav>
+          {edges.right && <Button variant="ghost" size="icon" aria-label="Next Bowl pages" title="Next Bowl pages" className="shrink-0" onClick={() => browse(1)}><ChevronRight aria-hidden /></Button>}
+          </div>
         </div>
       </header>
       <main>{children}</main>
