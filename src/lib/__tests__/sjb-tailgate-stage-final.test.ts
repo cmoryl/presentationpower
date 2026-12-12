@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SJB_TAILGATE_STAGE_FINAL, SJB_TAILGATE_STAGE_FINAL_OPEN_ITEMS, SJB_TAILGATE_STAGE_FINAL_PIECES, SJB_TAILGATE_STAGE_SCENES } from "../sjb-tailgate-stage-final";
+import { SJB_TAILGATE_STAGE_FINAL, SJB_TAILGATE_STAGE_FINAL_OPEN_ITEMS, SJB_TAILGATE_STAGE_FINAL_PIECES, SJB_TAILGATE_STAGE_PIECE_SCENES, SJB_TAILGATE_STAGE_SCENES } from "../sjb-tailgate-stage-final";
 import { SJB_TAILGATE_STAGE_LOOKS } from "../sjb-tailgate-stage-looks";
 import { SJB_STAGE_ILLUSTRATOR_SETS } from "../sjb-stage-illustrator";
 import { SJB_SELECTABLE_ASSETS } from "../sjb-asset-selection";
@@ -61,5 +61,11 @@ describe("Tailgate stage realistic scenes", () => {
   it("offers three scene options, each a saved picture", () => {
     expect(SJB_TAILGATE_STAGE_SCENES.scenes.map(s => s.id)).toEqual(["golden-hour", "blue-hour", "midday"]);
     expect(SJB_TAILGATE_STAGE_SCENES.scenes.every(s => s.image.startsWith("/__l5e/assets-v1/") && s.file.endsWith(".jpg"))).toBe(true);
+  });
+  it("shows every one of the eight pieces in a scene of its own", () => {
+    const shown = SJB_TAILGATE_STAGE_PIECE_SCENES.scenes.flatMap(s => [...s.pieces]).sort();
+    expect(shown).toEqual(SJB_TAILGATE_STAGE_FINAL_PIECES.map(p => p.id).sort());
+    expect(SJB_TAILGATE_STAGE_PIECE_SCENES.scenes).toHaveLength(6);
+    expect(SJB_TAILGATE_STAGE_PIECE_SCENES.scenes.every(s => s.image.startsWith("/__l5e/assets-v1/") && s.file.endsWith(".jpg"))).toBe(true);
   });
 });

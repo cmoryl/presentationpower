@@ -8,6 +8,12 @@ import readme from "@/assets/sjb-tailgate-stage/final/README_Print-Specs.txt.ass
 import sceneGolden from "@/assets/sjb-tailgate-stage/scenes/SJB-Tailgate-Stage_Scene_Golden-hour.jpg.asset.json";
 import sceneBlue from "@/assets/sjb-tailgate-stage/scenes/SJB-Tailgate-Stage_Scene_Blue-hour.jpg.asset.json";
 import sceneMidday from "@/assets/sjb-tailgate-stage/scenes/SJB-Tailgate-Stage_Scene_Midday.jpg.asset.json";
+import ps01 from "@/assets/sjb-tailgate-stage/scenes/SJB-Tailgate-Stage_Piece-Scene_01_Strip-Outer-TRANSPERFECT_Golden-hour.jpg.asset.json";
+import ps02 from "@/assets/sjb-tailgate-stage/scenes/SJB-Tailgate-Stage_Piece-Scene_02_Strip-Inner-SJB-sky_Blue-hour.jpg.asset.json";
+import ps05 from "@/assets/sjb-tailgate-stage/scenes/SJB-Tailgate-Stage_Piece-Scene_05_Pennant-South-Alabama_Midday.jpg.asset.json";
+import ps06 from "@/assets/sjb-tailgate-stage/scenes/SJB-Tailgate-Stage_Piece-Scene_06_Pennant-Fresno-State_Golden-hour.jpg.asset.json";
+import ps07 from "@/assets/sjb-tailgate-stage/scenes/SJB-Tailgate-Stage_Piece-Scene_07_Lower-Front_Afternoon.jpg.asset.json";
+import ps08 from "@/assets/sjb-tailgate-stage/scenes/SJB-Tailgate-Stage_Piece-Scene_08_Top-Badge_Daylight.jpg.asset.json";
 import p01 from "@/assets/sjb-tailgate-stage/final/01_Strip-Outer-LEFT_TRANSPERFECT_20in-x-20ft.pdf.asset.json";
 import i01 from "@/assets/sjb-tailgate-stage/final/01_Strip-Outer-LEFT_TRANSPERFECT_20in-x-20ft.png.asset.json";
 import p02 from "@/assets/sjb-tailgate-stage/final/02_Strip-Inner-LEFT_SJB-sky_20in-x-20ft.pdf.asset.json";
@@ -79,5 +85,21 @@ export const SJB_TAILGATE_STAGE_SCENES = {
     { id: "golden-hour", label: "Golden hour · front view", image: sceneGolden.url, file: sceneGolden.original_filename },
     { id: "blue-hour", label: "Blue hour · front view, stage lights on", image: sceneBlue.url, file: sceneBlue.original_filename },
     { id: "midday", label: "Midday · front view", image: sceneMidday.url, file: sceneMidday.original_filename },
+  ],
+} as const;
+
+/** One realistic scene per stage piece (the left and right strips share a design, so each pair shares a scene).
+ *  Visualisation only: the surroundings are AI-rendered from a to-scale drawing of that part of the stage and the
+ *  final print preview is placed on it at its own proportions (scripts/sjb-tailgate-stage/scene_piece_place.py). */
+export const SJB_TAILGATE_STAGE_PIECE_SCENES = {
+  title: "Each piece in place · realistic scenes",
+  note: "Visualisation only, not a print file or a site survey. Each picture shows one final print file on its own part of the stage, placed at its finished proportions and never stretched. The truss, plaza, people and lighting are AI-rendered, and the stage structure is illustrative until the vendor confirms the build.",
+  scenes: [
+    { id: "strip-outer", shape: "portrait", pieces: ["tailgate-stage-final-01", "tailgate-stage-final-04"], label: "Outer strips 01 and 04 · TRANSPERFECT (navy) · 20 in × 20 ft · golden hour", image: ps01.url, file: ps01.original_filename },
+    { id: "strip-inner", shape: "portrait", pieces: ["tailgate-stage-final-02", "tailgate-stage-final-03"], label: "Inner strips 02 and 03 · San Juan Bowl (sky) · 20 in × 20 ft · blue hour", image: ps02.url, file: ps02.original_filename },
+    { id: "pennant-south-alabama", shape: "portrait", pieces: ["tailgate-stage-final-05"], label: "Pennant 05 · South Alabama · 7 ft × 20 ft · midday", image: ps05.url, file: ps05.original_filename },
+    { id: "pennant-fresno-state", shape: "portrait", pieces: ["tailgate-stage-final-06"], label: "Pennant 06 · Fresno State · 7 ft × 20 ft · golden hour", image: ps06.url, file: ps06.original_filename },
+    { id: "lower-front", shape: "wide", pieces: ["tailgate-stage-final-07"], label: "Lower front 07 · 32 ft × 5 ft · afternoon", image: ps07.url, file: ps07.original_filename },
+    { id: "top-badge", shape: "wide", pieces: ["tailgate-stage-final-08"], label: "Top badge 08 · 7 ft high, die-cut · daylight", image: ps08.url, file: ps08.original_filename },
   ],
 } as const;

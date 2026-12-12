@@ -42,7 +42,7 @@ const bowlKitDate = new Date(`${bowlKit.released}T00:00:00Z`).toLocaleDateString
 export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
   {
     title: "Tailgate stage · Final print files",
-    detail: "The final stage set: four strips, two team pennants, the lower front and the top badge, with the proof sheet, print notes and three realistic plaza scenes showing the files to scale. Earlier versions are no longer listed.",
+    detail: "The final stage set: four strips, two team pennants, the lower front and the top badge, with the proof sheet, print notes and three realistic plaza scenes showing the files to scale and a realistic scene of each piece in place. Earlier versions are no longer listed.",
     date: "Dec 12, 2026",
     image: SJB_TAILGATE_STAGE_SCENES.scenes[0].image,
     link: { to: "/events/san-juan-bowl/tailgate", hash: "stage" },
