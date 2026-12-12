@@ -44,6 +44,7 @@
 .sjb-team-section h2 { display: flex; align-items: center; gap: 0.875rem; font-size: 2.5rem; line-height: 1; font-style: italic; }
 .sjb-team-section h2::before { content: counter(team-section, decimal-leading-zero); flex-shrink: 0; display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; font-size: 1.375rem; background: var(--sjb-navy); color: var(--sjb-gold); border-bottom: 4px solid var(--sjb-gold); }
 .sjb-team-section h3 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; font-size: 1.25rem; }
+.sjb-team-section [data-compact] h3 { font-size: 0.95rem; line-height: 1.15; }
 
 /* At a glance */
 .sjb-team-fact { background: var(--secondary); border-left: 4px solid var(--sjb-gold); }

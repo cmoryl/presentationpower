@@ -845,3 +845,4 @@
 - [x] Team tri-fold released: live Canva file and final sheets on team pages, listings and register
 - [x] Old table-style Merch Mart price sheet taken off the merchandise page and all listings (files kept in storage)
 - [x] Tailgate entry areas: final VIP header, barricade cover, ENTRADA portal and photo-op wall print files listed; earlier versions unlisted (files kept)
+- [x] Team pages: smaller preview tiles in the approved-source player imagery listing
