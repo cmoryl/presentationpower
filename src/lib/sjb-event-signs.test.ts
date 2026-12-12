@@ -3,7 +3,6 @@ import { SJB_EVENT_SIGNS, SJB_REGISTRATION_TABLE_WRAPS, SJB_TAILGATE_LIVE_FILE, 
 import { SJB_RETIRED_SIGN_SLUGS, sjbSignRetired } from "./sjb-retired-announcements";
 
 const sign = (slug: string) => SJB_EVENT_SIGNS.find((s) => s.slug === slug);
-const LOOKS = [["dark", false], ["dark", true], ["light", false], ["light", true]] as const;
 
 describe("White Tailgate banner source preservation", () => {
   it("keeps the original 72 × 12.25 in artboard and separate original file", () => {
@@ -15,38 +14,24 @@ describe("White Tailgate banner source preservation", () => {
   });
 });
 
-describe("TransPerfect's supplied table-wrap files", () => {
-  for (const slug of ["table-wrap-main-front", "table-wrap-side-cube"]) {
-    it(`${slug} serves TransPerfect's file for every ground and footer option`, () => {
-      const s = sign(slug);
-      expect(s).toBeDefined();
-      const pdfs = new Set<string>();
-      const pngs = new Set<string>();
-      for (const [ground, footer] of LOOKS) {
-        if (!s) throw new Error(`Missing supplied sign: ${slug}`);
-        const look = s.look(ground, footer);
-        expect("supplied" in look && look.supplied).toBe(true);
-        expect(look.file).toBe(`${slug}-supplied`);
-        expect(look.pdf).toContain(`${slug}-supplied.pdf`);
-        expect(look.png).toContain(`${slug}-supplied.png`);
-        expect(look.svg).toBe("");
-        pdfs.add(look.pdf);
-        pngs.add(look.png);
-      }
-      // One file for all four looks: the ground/footer switches must not swap TransPerfect's artwork.
-      expect(pdfs.size).toBe(1);
-      expect(pngs.size).toBe(1);
-    });
-  }
+describe("Withdrawn WELCOME table wraps (TransPerfect, December 11)", () => {
+  const WITHDRAWN = ["table-wrap-main-front", "table-wrap-side-cube"] as const;
 
-  it("the main front wrap keeps the 72 × 30 in size of the file TransPerfect supplied", () => {
-    const s = sign("table-wrap-main-front");
-    expect(s?.wIn).toBe(72);
-    expect(s?.hIn).toBe(30);
-    expect(s?.title).toBe("Table wrap · Main table front (TransPerfect’s updated file)");
+  it("keeps both withdrawn table wraps out of the active sign listing", () => {
+    for (const slug of WITHDRAWN) {
+      expect(sjbSignRetired(slug)).toBe(true);
+      expect(sign(slug)).toBeUndefined();
+    }
   });
 
-  it("every active sign serves TransPerfect's supplied file", () => {
+  it("keeps the withdrawn rows and their supplied sizes recoverable in the source manifest", async () => {
+    const manifest = (await import("./sjb-event-signs-tailgate.json")).default as { slug: string; wIn: number; hIn: number }[];
+    for (const slug of WITHDRAWN) expect(manifest.some((p) => p.slug === slug)).toBe(true);
+    const front = manifest.find((p) => p.slug === "table-wrap-main-front");
+    expect([front?.wIn, front?.hIn]).toEqual([72, 30]);
+  });
+
+  it("every sign still active serves TransPerfect's supplied file", () => {
     for (const s of SJB_EVENT_SIGNS) {
       const look = s.look("dark", false);
       expect("supplied" in look && look.supplied).toBe(true);
@@ -67,8 +52,8 @@ describe("Retired VIP arches and wayfinding arrows", () => {
     }
   });
 
-  it("leaves only the two supplied table wraps active", () => {
-    expect(SJB_EVENT_SIGNS.map((s) => s.slug)).toEqual(["table-wrap-main-front", "table-wrap-side-cube"]);
+  it("leaves no generated or withdrawn sign in the active listing", () => {
+    expect(SJB_EVENT_SIGNS).toEqual([]);
   });
 });
 
@@ -93,9 +78,10 @@ describe("TransPerfect's football wayfinding signs", () => {
   });
 });
 
-describe("Registration table faces", () => {
-  it("lists three supplied 30 × 30 in versions with PDF and PNG", () => {
-    expect(SJB_REGISTRATION_TABLE_WRAPS.map((w) => w.colour)).toEqual(["white", "sky", "gold"]);
+describe("Registration table faces and cubes", () => {
+  it("lists three supplied faces plus the two released diagonal cubes, all 30 × 30 in with PDF and PNG", () => {
+    expect(SJB_REGISTRATION_TABLE_WRAPS.filter((w) => w.supplied).map((w) => w.colour)).toEqual(["white", "sky", "gold"]);
+    expect(SJB_REGISTRATION_TABLE_WRAPS.filter((w) => !w.supplied).map((w) => w.colour)).toEqual(["sky", "gold"]);
     for (const w of SJB_REGISTRATION_TABLE_WRAPS) {
       expect([w.wIn, w.hIn]).toEqual([30, 30]);
       expect(w.pdf).toContain("/__l5e/assets-v1/");
