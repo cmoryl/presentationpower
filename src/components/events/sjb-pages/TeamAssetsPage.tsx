@@ -101,7 +101,7 @@ export function TeamAssetsPage({ teamId }: TeamAssetsPageProps) {
       <SjbLink page="tshirts" className="sjb-team-link-tile flex min-h-16 items-center justify-between gap-3 px-4 py-3 font-semibold">{SJB_APPROVED_SHIRT.title}<ArrowRight aria-hidden className="size-4" /></SjbLink>
       <SjbLink page="social-sets" className="sjb-team-link-tile flex min-h-16 items-center justify-between gap-3 px-4 py-3 font-semibold">Social sets · EN / ES<ArrowRight aria-hidden className="size-4" /></SjbLink>
     </div>{trifold && <article id="team-trifold" className="sjb-team-asset mt-6 grid scroll-mt-28 gap-5 overflow-hidden rounded-md border border-border bg-card p-4 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:p-5">
-      <PlanZoomFrame label={`${facts.name} · ${SJB_TEAM_TRIFOLD.title}`}><img src={trifold.image} alt={`${facts.name} team tri-fold with the 2026 roster and stats`} width={1650} height={1275} loading="lazy" className="h-auto w-full" /></PlanZoomFrame>
+      <PlanZoomFrame controls="above" label={`${facts.name} · ${SJB_TEAM_TRIFOLD.title}`}><img src={trifold.image} alt={`${facts.name} team tri-fold with the 2026 roster and stats`} width={1650} height={1275} loading="lazy" className="h-auto w-full" /></PlanZoomFrame>
       <div className="min-w-0 space-y-3"><Badge variant="outline">Released · {SJB_TEAM_TRIFOLD.released}</Badge><h3>{SJB_TEAM_TRIFOLD.title}</h3><p className="text-sm text-muted-foreground">{SJB_TEAM_TRIFOLD.size}. {SJB_TEAM_TRIFOLD.note}</p>
         <div className="flex flex-wrap gap-2">
           <Button asChild size="sm"><a href={SJB_TEAM_TRIFOLD.canva.url} target="_blank" rel="noopener noreferrer"><ExternalLink aria-hidden />Live Canva file</a></Button>

@@ -26,19 +26,21 @@ export type PlanZoomFrameProps = {
   /** Read out beside the controls, e.g. "Ground floor". */
   label: string;
   className?: string;
+  /** "above" keeps the buttons in their own row so they never cover the artwork. */
+  controls?: "overlay" | "above";
 };
 
-export function PlanZoomFrame({ children, label, className }: PlanZoomFrameProps) {
+export function PlanZoomFrame({ children, label, className, controls = "overlay" }: PlanZoomFrameProps) {
   const [full, setFull] = useState(false);
   return (
     <>
-      <ZoomSurface label={label} className={className} onFull={() => setFull(true)} full={false}>
+      <ZoomSurface label={label} className={className} onFull={() => setFull(true)} full={false} controls={controls}>
         {children}
       </ZoomSurface>
       <Dialog open={full} onOpenChange={setFull}>
         <DialogContent aria-describedby={undefined} className="h-[96dvh] w-[96vw] max-w-none gap-0 p-2 sm:max-w-none">
           <DialogTitle className="sr-only">{label} plan, full screen</DialogTitle>
-          <ZoomSurface label={label} full className="h-full min-h-0">
+          <ZoomSurface label={label} full controls={controls} className={controls === "above" ? "flex h-full min-h-0 flex-col-reverse [&>div:first-child]:min-h-0 [&>div:first-child]:flex-1" : "h-full min-h-0"}>
             {children}
           </ZoomSurface>
         </DialogContent>
@@ -53,12 +55,14 @@ function ZoomSurface({
   className,
   onFull,
   full,
+  controls = "overlay",
 }: {
   children: React.ReactNode;
   label: string;
   className?: string;
   onFull?: () => void;
   full: boolean;
+  controls?: "overlay" | "above";
 }) {
   const frame = useRef<HTMLDivElement | null>(null);
   const [zoom, setZoom] = useState(1);
@@ -113,7 +117,7 @@ function ZoomSurface({
   };
 
   return (
-    <div className={`relative ${className ?? ""}`}>
+    <div className={`relative ${controls === "above" && !full ? "flex flex-col-reverse" : ""} ${className ?? ""}`}>
       <div
         ref={frame}
         className={`relative overflow-hidden bg-muted ${full ? "h-full" : ""} ${
@@ -154,7 +158,7 @@ function ZoomSurface({
         </div>
       </div>
 
-      <div className={`absolute top-3 flex items-center gap-1.5 ${full ? "left-3" : "right-3"}`}>
+      <div className={controls === "above" ? `flex shrink-0 items-center gap-1.5 pb-2 ${full ? "justify-start" : "justify-end"}` : `absolute top-3 flex items-center gap-1.5 ${full ? "left-3" : "right-3"}`}>
         <span className="rounded-md bg-background px-2.5 py-1 font-mono text-xs font-semibold text-muted-foreground shadow-sm">
           {zoom.toFixed(1)}×
         </span>
