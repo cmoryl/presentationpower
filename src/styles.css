@@ -1741,23 +1741,24 @@ html:has(.sjb-content-theme) { scroll-behavior: smooth; }
   background-position: var(--pad) 0, var(--pad) 5px, var(--pad) 5px, var(--pad) calc(100% - 0.35rem);
   -webkit-mask-image: var(--chalk), var(--worn); mask-image: var(--chalk), var(--worn); -webkit-mask-composite: source-in; mask-composite: intersect; }
 .sjb-field-rail--bottom .sjb-field-run::before { background-position: var(--pad) 0, var(--pad) calc(100% - 5px), var(--pad) calc(100% - 5px), var(--pad) 0.35rem; }
-.sjb-field-yard { position: absolute; left: calc(var(--pad) + var(--i) * var(--step) + 0.75rem); top: 50%; translate: 0 -34%; display: flex; align-items: center; gap: 0.3rem; font: italic 800 1.6rem/1 "Barlow Condensed", sans-serif; letter-spacing: 0.06em; color: #f4f1e6; -webkit-mask-image: var(--chalk); mask-image: var(--chalk); }
+.sjb-field-yard { position: absolute; left: calc(var(--pad) + var(--i) * var(--step) + 0.75rem); top: 50%; translate: 0 -40%; z-index: 1; display: flex; align-items: center; gap: 0.3rem; font: italic 800 1.6rem/1 "Barlow Condensed", sans-serif; letter-spacing: 0.06em; color: #f4f1e6; -webkit-mask-image: var(--chalk); mask-image: var(--chalk); }
 /* direction arrow beside each number, as painted on a real field */
 .sjb-field-yard::before { content: ""; width: 0; height: 0; border-block: 0.3rem solid transparent; border-right: 0.5rem solid #f4f1e6; }
-.sjb-field-rail--bottom .sjb-field-yard { rotate: 180deg; translate: 0 -66%; left: calc(var(--pad) + var(--i) * var(--step) + 14.2rem); }
-.sjb-field-marker { position: absolute; left: calc(var(--pad) + var(--at) * var(--step)); width: 18rem; height: 0.35rem; background: var(--field-mark); box-shadow: 0 0 0.8rem var(--field-mark); transition: left 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.sjb-field-rail--bottom .sjb-field-yard { rotate: 180deg; translate: 0 -60%; left: calc(var(--pad) + var(--i) * var(--step) + 14.2rem); }
+.sjb-field-marker { position: absolute; left: calc(var(--pad) + var(--at) * var(--step)); width: 18rem; height: 0.25rem; background: var(--field-mark); box-shadow: 0 0 0.8rem var(--field-mark); transition: left 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .sjb-field-rail--top .sjb-field-marker { bottom: 0; }
 .sjb-field-rail--bottom .sjb-field-marker { top: 0; }
 /* Pointer or keyboard on a card: its yard numbers turn gold and grow, a sky bar runs to it and the sidelines warm up. */
 .sjb-field-yard { transition: color 0.25s ease, scale 0.25s ease, filter 0.25s ease; transform-origin: left center; }
 .sjb-field-yard::before { transition: border-color 0.25s ease; }
-.sjb-field-yard[data-on] { color: var(--field-mark); scale: 1.3; filter: drop-shadow(0 0 0.5rem var(--field-mark)); -webkit-mask-image: none; mask-image: none; }
+.sjb-field-yard[data-on] { color: var(--field-mark); scale: 1.2; filter: drop-shadow(0 0 0.5rem var(--field-mark)); -webkit-mask-image: none; mask-image: none; }
 .sjb-field-yard[data-on]::before { border-right-color: var(--field-mark); }
 .sjb-field[data-hovering] .sjb-field-yard:not([data-on]) { color: color-mix(in srgb, #f4f1e6 55%, var(--field)); }
 .sjb-field-rail::before { transition: background-color 0.3s ease; }
 .sjb-field[data-hovering] .sjb-field-rail::before { background-color: var(--field-hover); }
-.sjb-field-hover { position: absolute; left: calc(var(--pad) + var(--hv) * var(--step)); width: 18rem; height: 0.2rem; background: var(--field-hover); box-shadow: 0 0 0.9rem 0.15rem var(--field-hover); opacity: 0; transition: left 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.2s ease; }
+.sjb-field-hover { position: absolute; left: calc(var(--pad) + var(--hv) * var(--step)); width: 18rem; height: 5px; background: var(--field-hover); box-shadow: 0 0 0.9rem 0.15rem var(--field-hover); opacity: 0; transition: left 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.2s ease; }
 .sjb-field[data-hovering] .sjb-field-hover { opacity: 1; }
-.sjb-field-rail--top .sjb-field-hover { bottom: 0.45rem; }
-.sjb-field-rail--bottom .sjb-field-hover { top: 0.45rem; }
+/* the sky bar rides the outer sideline, clear of the yard number and the gold marker */
+.sjb-field-rail--top .sjb-field-hover { top: 0; }
+.sjb-field-rail--bottom .sjb-field-hover { bottom: 0; }
 @media (prefers-reduced-motion: reduce) { .sjb-field-marker, .sjb-field-hover, .sjb-field-yard, .sjb-field-yard::before, .sjb-field-rail::before { transition: none; } .sjb-field-yard[data-on] { scale: none; } }
