@@ -21,6 +21,7 @@ import { SjbTeamGameDay } from './SjbTeamGameDay';
 import { SjbTeamSectionNav } from './SjbTeamSectionNav';
 import { SjbPlayerCardTemplates, SjbPlayerSocialBanners } from './SjbTeamCards';
 import { SJB_TEAM_CARD_URLS } from '@/lib/sjb-team-cards';
+import { SJB_TEAM_PAGE_HEROES } from '@/lib/sjb-team-page-heroes';
 import { SJB_TEAM_PROFILES } from '@/lib/sjb-team-profile';
 import { SJB_TEAM_HELMETS, SJB_TEAM_HELMET_NOTE } from '@/lib/sjb-team-helmets';
 
@@ -31,7 +32,8 @@ export function TeamAssetsPage({ teamId }: TeamAssetsPageProps) {
   const staff = Boolean(userId) && !share;
   const { data: removedSet5 } = useSuspenseQuery(set5RemovalsOptions);
   const { data: removedMaster } = useSuspenseQuery(masterAssetRemovalsOptions);
-  const { facts, side, plate } = sjbTeam(teamId);
+  const { facts, side } = sjbTeam(teamId);
+  const hero = SJB_TEAM_PAGE_HEROES[teamId];
   const [lang, setLang] = useState<'EN' | 'ES'>('EN');
   const catalogue = sjbMasterAssets(removedSet5, removedMaster);
   const assets = sjbTeamAssets(teamId, indexedMasterAssets(catalogue, staff, share).filter(a => !removedMaster.includes(a.id)), staff);
@@ -64,7 +66,7 @@ export function TeamAssetsPage({ teamId }: TeamAssetsPageProps) {
           })}
         </nav>
       </div>
-      {plate && <div className="relative overflow-hidden rounded-md bg-muted"><img src={plate.src} alt={`${facts.name} ${facts.mascot} · campaign key art`} className="aspect-[2880/1237] w-full object-cover object-right" /><SjbNotForRelease variant="overlay" /></div>}
+      <div className="relative overflow-hidden rounded-md bg-muted"><SjbNotForRelease variant="overlay" className="static! shadow-none!" /><img src={hero.src} width={hero.width} height={hero.height} alt={`${facts.name} ${facts.mascot} · ${SJB_EVENT.datesLabel} · ${SJB_EVENT.venue}`} className="aspect-[2880/1237] w-full object-cover" /></div>
       <div className="flex items-center gap-5 py-6"><img src={facts.logo.url} alt={`${facts.name} official supplied logo`} className="h-24 w-28 object-contain" /><div className="min-w-0"><p className="text-sm font-medium text-muted-foreground">{facts.conference}</p><h1 className="text-3xl font-bold sm:text-4xl">{facts.name}</h1><p className="text-xl text-muted-foreground">{facts.mascot}</p></div></div>
     </header>
     <SjbTeamSectionNav teamName={facts.name} />

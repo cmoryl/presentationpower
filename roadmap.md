@@ -836,3 +836,4 @@
 - [x] Fresno State banners added from the new named studio photos: #0 Avit, #87 Appleget, #5 S. Harris, #3 Martin (own Canva copies, awaiting review). #1 McClain/Thunderbird have only polo headshots; Laffitte, Jacks, K. Harris, Noonan have photos but no tri-fold stats.
 - [x] Gameday cards for every tri-fold stats player: Fresno State remaining 8 from headshots (#1 McClain, #1 Thunderbird, #24 Gillick, #27 Grimes, #35 Khajavi, #38 Watanabe, #41 Verdugo, #10 Malau'ulu).
 - [x] South Alabama remaining 16 stats players built without photos (owner, Dec 12): number, name and stats only until photos arrive.
+- [x] New team page hero pictures (Dec 12): wide 2880 × 1237 layouts built in Canva from each team's live player-card template layers; in progress, awaiting review. Event home team plates unchanged.
