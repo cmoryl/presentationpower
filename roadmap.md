@@ -869,3 +869,4 @@
 - Bowl: shared look across all Bowl pages (stripe under the title strip, navy page openings, slanted gold-marked headings, navy/gold menus and share tabs)
 - Bowl home: hovering a recent-updates card lights its yard numbers gold and runs a sky bar along the field lines
 - Tailgate stage: six realistic scenes, one per final piece (outer strips, inner strips, both pennants, lower front, top badge), added under the plaza scenes
+- Bowl home: Event areas restyled (navy opening band, pennant category tabs, gold/white/sky stripe, numbered area rows)
