@@ -238,6 +238,8 @@ export function SjbMasthead() {
   const title = SECTION[seg] ?? "Brand kit";
   const navy = hex("navy"), gold = hex("gold"), sky = hex("sky");
   const logo = SJB_LOGOS.find((l) => l.id === "dark");
+  // Team pages open straight on their own full-width banner: menu only, no title band.
+  if (parts[0] === "teams") return <header data-sjb-masthead="nav-only" className="text-white" style={{ background: navy, fontFamily: SJB_BOWL_FONT }}><SjbSiteNav className="sjb-site-nav--top" /></header>;
   return (
     <header data-sjb-masthead className="sjb-site-band relative overflow-hidden text-white" style={{ background: navy, fontFamily: SJB_BOWL_FONT }}>
       <SjbSiteNav className="sjb-site-nav--top" />

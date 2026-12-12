@@ -174,3 +174,6 @@
   .sjb-team-player-tile:hover, .sjb-team-template:hover, .sjb-team-download:hover, .sjb-team-download:focus-within { translate: none; }
   .sjb-team-player-tile:hover img { scale: none; }
 }
+
+/* Team banner runs edge to edge, directly under the Bowl menu. */
+.sjb-team-hero-bleed { width: 100%; background: var(--sjb-navy, #0b0f2a); }
