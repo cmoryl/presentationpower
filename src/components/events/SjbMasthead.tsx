@@ -243,22 +243,25 @@ export function SjbMasthead() {
   return (
     <header data-sjb-masthead className="sjb-site-band relative overflow-hidden text-white" style={{ background: navy, fontFamily: SJB_BOWL_FONT }}>
       <SjbSiteNav className="sjb-site-nav--top" />
-      {PLATE && <img src={PLATE.src} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover object-[center_60%] opacity-80" />}
-      <div aria-hidden className="absolute inset-0" style={{ background: `linear-gradient(100deg, ${navy} 20%, ${navy}cc 50%, transparent 95%)` }} />
-      <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.08] mix-blend-overlay" style={{ backgroundImage: SJB_GRIT }} />
-      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ boxShadow: "inset 0 0 120px 20px rgb(0 0 0 / 0.5)" }} />
-      <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-5 sm:px-8 sm:py-7">
-        <div className="min-w-0 flex-1">
-          <SjbHeroLettering face={colours.face} shadow={colours.shadow}
-            role="img" aria-label={SJB_EVENT.shortName} className="block h-auto w-full max-w-[260px] sm:max-w-[320px]" />
-          <p className="mt-2 text-4xl font-bold italic uppercase leading-[0.95] sm:text-5xl">
-            {title}
-          </p>
-          <p className="mt-1 text-sm font-medium uppercase tracking-wide text-white/85">
-            {SJB_EVENT.datesLabel} · {SJB_EVENT.venue} · {SJB_EVENT.city}
-          </p>
+      {/* One banner per page: stadium plate, slanted navy panel, lettering, page title and logo settle in as separate layers. */}
+      <div key={seg} className="sjb-mh relative overflow-hidden">
+        {PLATE && <img src={PLATE.src} alt="" aria-hidden className="sjb-mh-bg absolute inset-0 h-full w-full object-cover object-[center_60%]" />}
+        <div aria-hidden className="sjb-mh-scrim absolute inset-0" style={{ "--mh-navy": navy } as CSSProperties} />
+        <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.08] mix-blend-overlay" style={{ backgroundImage: SJB_GRIT }} />
+        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ boxShadow: "inset 0 0 120px 20px rgb(0 0 0 / 0.45)" }} />
+        <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-7 sm:px-8 sm:py-10">
+          <div className="min-w-0 flex-1">
+            <SjbHeroLettering face={colours.face} shadow={colours.shadow}
+              role="img" aria-label={SJB_EVENT.shortName} className="sjb-mh-letter block h-auto w-full max-w-[220px] sm:max-w-[280px]" />
+            <p className="sjb-mh-title mt-3 text-5xl font-bold italic uppercase leading-[0.92] sm:text-6xl lg:text-7xl">
+              {title}
+            </p>
+            <p className="sjb-mh-date mt-3 text-sm font-medium uppercase tracking-wide text-white/85">
+              <span style={{ color: gold }}>{SJB_EVENT.datesLabel}</span> · {SJB_EVENT.venue} · {SJB_EVENT.city}
+            </p>
+          </div>
+          {logo && <img src={logo.svg} alt="San Juan Bowl logo" className="sjb-mh-logo h-20 w-20 shrink-0 object-contain sm:h-36 sm:w-36" />}
         </div>
-        {logo && <img src={logo.svg} alt="San Juan Bowl logo" className="h-16 w-16 shrink-0 object-contain sm:h-28 sm:w-28" />}
       </div>
     </header>
   );

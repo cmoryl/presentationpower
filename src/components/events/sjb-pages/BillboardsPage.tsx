@@ -30,21 +30,21 @@ export function BillboardsPage() {
   const preview: Record<string, string | undefined> = { talent: wide(SJB_TALENT_BANNER), matchup: wide(SJB_ENTERTAINMENT_BANNER), teams: SJB_TEAM_BILLBOARDS[0]?.image, selected: first && art(first.id), looks: SJB_BILLBOARD_BANNERS[0]?.image };
   return <SjbShell>
     <div className="mx-auto max-w-7xl space-y-12 px-4 py-6 sm:px-6">
-      <header className="sjb-team-dark sjb-team-bleed -mt-6 py-7 sm:py-8" data-billboards-header>
+      <header className="border-b border-border pb-5" data-billboards-header>
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
           <div>
-            <p className="sjb-team-eyebrow">Out-of-home · Digital display files</p>
-            <h1 className="sjb-team-display mt-2 text-3xl sm:text-4xl"><span className="sr-only">San Juan Bowl digital billboards: </span>Four screen sizes, <span className="text-[var(--sjb-gold)]">ready for outlets</span></h1>
-            <p className="mt-3 max-w-xl text-sm text-muted-foreground">Selected campaign artwork for digital displays. These are screen files, not print masters.</p>
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">Out-of-home · Digital display files</p>
+            <h1 className="sr-only">San Juan Bowl digital billboards: four screen sizes, ready for outlets</h1>
+            <p className="mt-2 max-w-xl text-sm text-muted-foreground">Selected campaign artwork for digital displays. These are screen files, not print masters.</p>
           </div>
           <ul aria-label="Screen sizes" className="flex flex-wrap items-end gap-x-5 gap-y-3">
             {SIZES.map(([w, h]) => <li key={`${w}x${h}`} className="flex flex-col items-start gap-1.5">
-              <span aria-hidden className="block rounded-[2px] border-2 border-[var(--sjb-gold)] bg-card" style={{ width: w / 18, height: h / 18 }} />
+              <span aria-hidden className="block rounded-[2px] border-2 border-[var(--sjb-navy)] bg-[var(--sjb-gold)]" style={{ width: w / 18, height: h / 18 }} />
               <span className="text-xs font-semibold tabular-nums">{w.toLocaleString()} × {h.toLocaleString()}</span>
             </li>)}
           </ul>
         </div>
-        <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-border pt-4">
+        <div className="mt-5 flex flex-wrap items-center gap-3">
           <nav aria-label="On this page" className="mr-auto flex flex-wrap gap-2">
             {JUMPS.map(([id, label]) => <a key={id} href={`#${id}`} className="rounded-sm border border-border px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground transition-colors hover:border-primary hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary motion-reduce:transition-none">{label}</a>)}
           </nav>
