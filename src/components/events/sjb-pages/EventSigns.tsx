@@ -1,28 +1,12 @@
 import { Download } from "lucide-react";
 import { Button } from "@/design-system/element";
-import { SJB_EVENT_SIGNS, SJB_TAILGATE_LIVE_FILE as LIVE, SJB_TAILGATE_WHITE_BANNER as WHITE, SJB_FOOTBALL_WAYFINDING, SJB_REGISTRATION_TABLE_WRAPS } from "@/lib/sjb-event-signs";
+import { SJB_EVENT_SIGNS, SJB_FOOTBALL_WAYFINDING, SJB_REGISTRATION_TABLE_WRAPS } from "@/lib/sjb-event-signs";
 
 export function EventSigns() {
   return (
     <section id="event-signs" aria-labelledby="event-signs-heading" className="mt-12 scroll-mt-48 border-t border-border pt-6">
       <h2 id="event-signs-heading" className="text-2xl font-semibold">Event signs · Tailgate look · football wayfinding &amp; table wraps</h2>
-      <p className="mt-2 text-sm text-muted-foreground">All event signs follow TransPerfect’s Tailgate / Portón live file, with the official shield placed unchanged, Bowl heading lettering (Barlow Condensed Bold Italic), English and Spanish. Made in Element; lettering is outlined so it prints exactly. Not approved press masters; sizes marked “estimated” must be confirmed with the vendor. The VIP arches and the wayfinding arrow signs are retired and no longer listed.</p>
-      <article className="mt-6 border-b border-border pb-6">
-        <div className="rounded-md bg-muted p-4"><img src={WHITE.png} alt={WHITE.title} loading="lazy" className="w-full" /></div>
-        <h3 className="mt-3 text-lg font-semibold">{WHITE.title}</h3>
-        <p className="text-sm text-muted-foreground">{WHITE.wIn} × {WHITE.hIn} in · Review artwork — white ground, blue-and-gold collegiate lettering and the supplied wrap artwork placed proportionally. Confirm finishing and approval before print.</p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <Button asChild size="sm"><a href={WHITE.pdf} download={`${WHITE.file}.pdf`}><Download aria-hidden />Illustrator PDF</a></Button>
-          <Button asChild size="sm" variant="outline"><a href={WHITE.svg} download={`${WHITE.file}.svg`}><Download aria-hidden />SVG</a></Button>
-          <Button asChild size="sm" variant="outline"><a href={WHITE.png} download={`${WHITE.file}.png`}><Download aria-hidden />PNG preview</a></Button>
-        </div>
-        <details className="mt-4 text-sm">
-          <summary className="cursor-pointer font-medium">TransPerfect’s original dark Illustrator source</summary>
-          <img src={LIVE.png} alt={LIVE.title} loading="lazy" className="mt-3 w-full" />
-          <p className="mt-2 text-muted-foreground">Supplied original, unchanged; separate from the white review above.</p>
-          <Button asChild size="sm" variant="outline" className="mt-3"><a href={LIVE.ai} download="tailgate_start2.ai"><Download aria-hidden />Original Illustrator file (.ai)</a></Button>
-        </details>
-      </article>
+      <p className="mt-2 text-sm text-muted-foreground">All event signs use the Tailgate look, with the official shield placed unchanged, Bowl heading lettering (Barlow Condensed Bold Italic), English and Spanish. Made in Element; lettering is outlined so it prints exactly. Not approved press masters; sizes marked “estimated” must be confirmed with the vendor. The VIP arches, the wayfinding arrow signs and the two unused Tailgate / Portón banners are retired and no longer listed.</p>
       <article className="mt-6 border-b border-border pb-6" aria-labelledby="football-wayfinding-heading">
         <h3 id="football-wayfinding-heading" className="text-lg font-semibold">Football wayfinding signs · TransPerfect’s supplied files</h3>
         <p className="text-sm text-muted-foreground">36 × 48 in finished cut, three colourways. Files are unchanged: colour runs 0.5 in past the cut, 1.5 in safe area, optional base slots and spare arrows are included; turn off the guide, cut and slot layers for art-only output.</p>

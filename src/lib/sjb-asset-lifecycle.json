@@ -3091,26 +3091,11 @@
     "status": "Current",
     "evidence": "Existing registry projection: Table wrap \u00b7 Side table face \u00b7 Welcome (TransPerfect\u2019s updated file)"
   },
-  "/__l5e/assets-v1/7831439a-0b2a-44ac-a222-3389f8202850/tailgate-banner-white-wrap-review.pdf": {
-    "status": "Test",
-    "evidence": "Existing registry projection: Tailgate / Port\u00f3n banner \u00b7 White table-wrap look \u00b7 PDF"
-  },
-  "/__l5e/assets-v1/c6bff32f-0c5e-4749-b475-68e4182fe470/tailgate-banner-white-wrap-review.png": {
-    "status": "Reference",
-    "evidence": "Generated preview of labelled master: /__l5e/assets-v1/ea6fc7c9-8c6a-491f-b71b-0553640e508d/tailgate-banner-white-wrap-review.svg"
-  },
-  "/__l5e/assets-v1/ea6fc7c9-8c6a-491f-b71b-0553640e508d/tailgate-banner-white-wrap-review.svg": {
-    "status": "Test",
-    "evidence": "Existing registry projection: Tailgate / Port\u00f3n banner \u00b7 White table-wrap look \u00b7 SVG"
-  },
-  "/__l5e/assets-v1/7994efe9-e56e-4c9c-8cb5-c8d6618e6f6c/tailgate-live-file-preview.png": {
-    "status": "Current",
-    "evidence": "Existing registry projection: Tailgate / Port\u00f3n banner \u00b7 TransPerfect's live file"
-  },
-  "/__l5e/assets-v1/a63c474b-7077-4692-bca4-a41aa44f4b16/tailgate_start2.ai": {
-    "status": "Test",
-    "evidence": "Existing registry projection: Tailgate \u00b7 Original dark artwork"
-  },
+  "/__l5e/assets-v1/7831439a-0b2a-44ac-a222-3389f8202850/tailgate-banner-white-wrap-review.pdf": {"status":"Retired","evidence":"TransPerfect, December 12: not used; final entry-area files replaced it. Archive only."},
+  "/__l5e/assets-v1/c6bff32f-0c5e-4749-b475-68e4182fe470/tailgate-banner-white-wrap-review.png": {"status":"Retired","evidence":"TransPerfect, December 12: not used; final entry-area files replaced it. Archive only."},
+  "/__l5e/assets-v1/ea6fc7c9-8c6a-491f-b71b-0553640e508d/tailgate-banner-white-wrap-review.svg": {"status":"Retired","evidence":"TransPerfect, December 12: not used; final entry-area files replaced it. Archive only."},
+  "/__l5e/assets-v1/7994efe9-e56e-4c9c-8cb5-c8d6618e6f6c/tailgate-live-file-preview.png": {"status":"Retired","evidence":"TransPerfect, December 12: not used; final entry-area files replaced it. Archive only."},
+  "/__l5e/assets-v1/a63c474b-7077-4692-bca4-a41aa44f4b16/tailgate_start2.ai": {"status":"Retired","evidence":"TransPerfect, December 12: not used; final entry-area files replaced it. Archive only."},
   "/__l5e/assets-v1/7a993bfb-8594-4748-88dc-1885cb02800a/vip-entrance-arch-white-wrap-review.pdf": {
     "status": "Test",
     "evidence": "Existing registry projection: vip-entrance-arch-white-wrap-review.pdf"
@@ -3267,10 +3252,7 @@
     "status": "Reference",
     "evidence": "Generated preview of labelled master: /__l5e/assets-v1/e4cf6641-5ebe-43aa-a52c-97745082700e/three-flags.ai"
   },
-  "/__l5e/assets-v1/7b3a4d2b-f0e5-43b2-b486-bd13f390dd54/tailgate-artboard-1-v2.png": {
-    "status": "Reference",
-    "evidence": "Generated preview of labelled master: /__l5e/assets-v1/a63c474b-7077-4692-bca4-a41aa44f4b16/tailgate_start2.ai"
-  },
+  "/__l5e/assets-v1/7b3a4d2b-f0e5-43b2-b486-bd13f390dd54/tailgate-artboard-1-v2.png": {"status":"Retired","evidence":"TransPerfect, December 12: not used; final entry-area files replaced it. Archive only."},
   "/__l5e/assets-v1/4a414d3b-6075-4413-b6e9-4e6046cb0c11/sjb-lanyards-preview.svg": {
     "status": "In progress",
     "evidence": "Existing registry projection: Lanyards \u00b7 five colourways"

@@ -853,3 +853,4 @@
 - [x] Bowl team matchup sets (Stacked, Side by side) approved for release and shown on team pages (2026-12-12)
 - [x] Bowl team page banners rebuilt as separate layers that settle in and re-place for wide, square and tall screens; home banner copy settles in line by line (2026-12-12)
 - [x] Registration cube diagonal styles (blue, yellow) released December 12: not-for-release labels removed, listed as current everywhere
+- [x] Unused Tailgate / Portón banners (dark live file, white review) unlisted everywhere December 12; archived only

@@ -19,7 +19,6 @@ import { availableSet5Assets } from './sjb-set5-availability';
 import { SJB_GIFT_EXAMPLES, SJB_GIFT_AVAILABILITY } from './sjb-gift-examples';
 import { SJB_MYKE_TOWERS_BILLBOARDS, SJB_MYKE_TOWERS_RELEASE, SJB_MYKE_TOWERS_SOURCE_PHOTOS } from './sjb-myke-towers';
 import flags from '@/assets/sjb-feather-flags/three-flags.ai.asset.json';
-import tailgate from '@/assets/sjb-event-signs-tailgate/tailgate-live-file.ai.asset.json';
 import lanyards from '@/assets/sjb-lanyards/SJB_lanyard_template.ai.asset.json';
 import lettering from '@/assets/sjb/curved-lettering.ai.asset.json';
 import { cleanSjbSocialImage } from './sjb-clean-social-image';
@@ -30,7 +29,7 @@ import { SJB_BURST } from './sjb-burst';
 import { SJB_APP_BACKGROUNDS } from './sjb-app-backgrounds';
 import { SJB_SONESTA_SCREEN as SS } from './sjb-sonesta-screen';
 import { SJB_TAILGATE_ENTRANCE_BANNER as EB } from './sjb-tailgate-entrance-banner';
-import { SJB_EVENT_SIGNS, SJB_REGISTRATION_TABLE_WRAPS, SJB_FOOTBALL_WAYFINDING, SJB_TAILGATE_LIVE_FILE, SJB_TAILGATE_WHITE_BANNER } from './sjb-event-signs';
+import { SJB_EVENT_SIGNS, SJB_REGISTRATION_TABLE_WRAPS, SJB_FOOTBALL_WAYFINDING } from './sjb-event-signs';
 import { SJB_FEATHER_FLAGS } from './sjb-feather-flags';
 import { SJB_BUS_WINDOW_SETS, SJB_BUS_WINDOW_PACKAGE } from './sjb-bus-windows';
 import { SJB_TAILGATE_REVIEWS } from './sjb-tailgate-reviews';
@@ -53,7 +52,6 @@ const piecePreview = (id: string) => SJB_ILLUSTRATOR_PIECES.find(piece => piece.
 
 export const SJB_SELECTABLE_ORIGINALS: readonly SjbSelectableAsset[] = [
   { id: 'original-flags', label: 'Feather flags · Three artboards', file: 'feather-flags.ai', url: flags.url, preview: piecePreview('flags-artboard-1-v2'), group: 'Illustrator-originals', source: 'TransPerfect · supplied Illustrator original', note: 'Unchanged native original; vendor checks remain separate.' },
-  { id: 'original-tailgate', label: 'Tailgate · Original dark artwork', file: 'tailgate.ai', url: tailgate.url, preview: piecePreview('tailgate-artboard-1-v2'), group: 'Illustrator-originals', source: 'TransPerfect · supplied Illustrator original', note: 'Original dark source, not the newer white review adaptation.' },
   { id: 'original-lanyards', label: 'Lanyards · Original template', file: 'lanyards.ai', url: lanyards.url, preview: piecePreview('lanyards-artboard-1-v2'), group: 'Illustrator-originals', source: 'TransPerfect · supplied Illustrator original', note: 'Unchanged native source.' },
   { id: 'original-lettering', label: 'Bowl curved lettering · Original', file: 'curved-lettering.ai', url: lettering.url, preview: piecePreview('lettering-artboard-1-v2'), group: 'Illustrator-originals', source: 'TransPerfect · supplied Illustrator original', note: 'Preserve supplied lettering paths.' },
 ];
@@ -183,8 +181,6 @@ export const SJB_SELECTABLE_CORE_ASSETS: readonly SjbSelectableAsset[] = [
   { id: 'brand-burst-svg', label: `${SJB_BURST.title} · SVG`, file: SJB_BURST.filename, url: SJB_BURST.svgUrl, preview: SJB_BURST.preview, group: 'Brand-burst', source: 'TransPerfect · supplied graphic device · December 10', note: SJB_BURST.note },
   { id: 'brand-burst-transparent-png', label: `${SJB_BURST.title} · Transparent PNG`, file: 'sjb-burst-transparent.png', url: SJB_BURST.transparentPng, preview: SJB_BURST.preview, group: 'Brand-burst', source: 'TransPerfect · supplied graphic device · December 10', note: '1448 × 1086 px flattened preview with a transparent background; the editable vector remains the source.' },
   { id: 'brand-burst-on-navy-png', label: `${SJB_BURST.title} · On-navy PNG`, file: 'sjb-burst-on-navy.png', url: SJB_BURST.onNavyPng, preview: SJB_BURST.onNavyPng, group: 'Brand-burst', source: 'TransPerfect · supplied graphic device · December 10', note: '1448 × 1086 px flattened preview on a navy ground, showing the white layer; a viewing picture, not a print file.' },
-  { id: 'tailgate-current-banner', label: SJB_TAILGATE_LIVE_FILE.title, file: 'tailgate-live-file-preview.png', url: SJB_TAILGATE_LIVE_FILE.png, preview: SJB_TAILGATE_LIVE_FILE.png, group: 'Signage-current', source: "TransPerfect's supplied current Tailgate Illustrator file", note: `${SJB_TAILGATE_LIVE_FILE.wIn} × ${SJB_TAILGATE_LIVE_FILE.hIn} in. Current supplied artwork preview; original Illustrator source remains separately available. No print approval implied.` },
-  ...(['pdf', 'svg'] as const).map(format => ({ id: `tailgate-white-banner-${format}`, label: `${SJB_TAILGATE_WHITE_BANNER.title} · ${format.toUpperCase()}`, file: `${SJB_TAILGATE_WHITE_BANNER.file}.${format}`, url: SJB_TAILGATE_WHITE_BANNER[format], preview: SJB_TAILGATE_WHITE_BANNER.png, group: 'Signage-review', source: 'Existing white table-wrap review; original dark designer source unchanged', note: `${SJB_TAILGATE_WHITE_BANNER.wIn} × ${SJB_TAILGATE_WHITE_BANNER.hIn} in. Test review, not current approved artwork; designer and vendor checks pending.` })),
   ...SJB_FOOTBALL_WAYFINDING.map(sign => ({ id: `signage-${sign.file}`, label: sign.title, file: `${sign.file}.pdf`, url: sign.pdf, preview: sign.png, group: 'Signage-current', source: 'TransPerfect · December 8 updated supplied PDF, unchanged', note: `${sign.wIn} × ${sign.hIn} in. Current supplied original; vendor release checks remain separate.` })),
   ...SJB_FEATHER_FLAGS.map(flag => ({ id: `signage-${flag.id}`, label: `Feather ${flag.label}`, file: `${flag.id}.pdf`, url: flag.pdf, preview: flag.image, group: 'Signage-current', source: 'TransPerfect · supplied current flag PDF, unchanged', note: `${flag.widthInches} × ${flag.heightInches} in. Current supplied artwork; measured page size is not vendor die-line approval.` })),
   ...SJB_BUS_WINDOW_SETS.map(set => ({ id: `signage-bus-${set.id}`, label: set.label, file: `${set.id}-proof.pdf`, url: set.sourceUrl ?? '', preview: set.image, group: 'Signage-current', source: set.source ?? 'Supplied current bus-window package', note: `Current supplied layout proof, not an installation photo or print release. ${set.panelFiles} panel files; ${set.pieces} pieces. Source PDF is 1:10.` })),

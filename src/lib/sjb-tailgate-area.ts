@@ -9,7 +9,7 @@ export const SJB_TAILGATE_SECTIONS = [
   { id: "barriers", title: "Lightweight barriers", icon: "billboards", status: "Current", sentence: "Final print file: the 7 ft 6 in × 3 ft barricade cover." },
   { id: "photo-wall", title: "Entry photo wall", icon: "billboards", status: "Current", sentence: "Final print file: the 20 ft × 12 ft photo-op wall." },
   { id: "vip-entrance", title: "VIP entrance", icon: "stadium", status: "Current", sentence: "Final print file: the 16 ft × 3 ft VIP entrance header, with the supplied dimensions." },
-  { id: "signs", title: "Tailgate signs", icon: "billboards", status: "Current", sentence: "The supplied banner, separate white review and existing wayfinding and table-wrap files retain their own approval limits." },
+  { id: "signs", title: "Tailgate signs", icon: "billboards", status: "Current", sentence: "Football wayfinding signs and registration table faces and cubes." },
   { id: "merch-mercado", title: "Merch Mercado · Price lists & price tags", icon: "production", status: "Current", sentence: "Bilingual price lists, 30 item price tags, the live Canva file and the price table in USD." },
   { id: "el-gran-combo", title: "El Gran Combo performance", icon: "social", status: "Waiting", sentence: "Official artist originals, usage rules, approval contacts and existing Canva designs stay together." },
   { id: "live-files", title: "Live files and dimensions", icon: "production", status: "Current", sentence: "Unchanged designer sources and supplied measurements remain separate from print approval." },

@@ -7,7 +7,7 @@ import { SJB_EVENT } from "@/lib/san-juan-bowl";
 import { SJB_TAILGATE_SECTIONS, tailgateOpenItems } from "@/lib/sjb-tailgate-area";
 import { SJB_TAILGATE_STAGE_FINAL as SF } from "@/lib/sjb-tailgate-stage-final";
 import { SJB_TAILGATE_DIMENSIONS, SJB_TAILGATE_DIMENSION_SPECS } from "@/lib/sjb-tailgate-dimensions";
-import { SJB_TAILGATE_LIVE_FILE, SJB_TAILGATE_WHITE_BANNER, SJB_FOOTBALL_WAYFINDING, SJB_REGISTRATION_TABLE_WRAPS } from "@/lib/sjb-event-signs";
+import { SJB_FOOTBALL_WAYFINDING, SJB_REGISTRATION_TABLE_WRAPS } from "@/lib/sjb-event-signs";
 import { SjbAreaPage, SjbAreaChecklist } from "./SjbAreaPage";
 import { TailgateStageLooks } from "./TailgateStageLooks";
 import { ProductionVisuals } from "./ProductionVisuals";
@@ -34,7 +34,7 @@ export function TailgatePage({ className = "" }: TailgatePageProps) {
     barriers: tailgateEntryPieces("barrier")[0]?.image ?? "",
     "photo-wall": tailgateEntryPieces("photo-wall")[0]?.image ?? "",
     "vip-entrance": tailgateEntryPieces("vip")[0]?.image ?? "",
-    signs: SJB_TAILGATE_LIVE_FILE.png,
+    signs: SJB_FOOTBALL_WAYFINDING[0]?.png ?? "",
     "merch-mercado": SJB_MERCH_PRICING.lists[0].image,
     "el-gran-combo": SJB_EL_GRAN_COMBO_CANVA[0]?.previews[0]?.image ?? "",
     "live-files": SF.proof,
@@ -70,10 +70,6 @@ function TailgateSectionContent({ section }: { section: Section }) {
   if (section.id === "merch-mercado") return <SjbMerchMercado />;
   if (section.id === "el-gran-combo") return userId ? <ElGranComboMaterials id="tailgate-artist-originals" /> : <p className="text-sm text-muted-foreground">El Gran Combo pre-game performance · Artist originals and approval contacts remain restricted to authorised staff.</p>;
   if (section.id === "signs") return <>
-    <ProductionVisuals layout="wide" visuals={[
-      { label: SJB_TAILGATE_LIVE_FILE.title, image: SJB_TAILGATE_LIVE_FILE.png, source: "TransPerfect's supplied TAILGATE/PORTÓN banner; unchanged live source.", files: [{ label: "Illustrator source", url: SJB_TAILGATE_LIVE_FILE.ai, download: "tailgate_start2.ai" }] },
-      { label: SJB_TAILGATE_WHITE_BANNER.title, image: SJB_TAILGATE_WHITE_BANNER.png, source: "Separate white table-wrap review; not approved for print.", files: [{ label: "Review PDF", url: SJB_TAILGATE_WHITE_BANNER.pdf, download: `${SJB_TAILGATE_WHITE_BANNER.file}.pdf` }] },
-    ]} />
     <ProductionVisuals visuals={SJB_REGISTRATION_TABLE_WRAPS.filter(face => !face.supplied).map(face => ({ label: face.title, image: face.png, source: '30 × 30 in · Released December 12, 2026. Editable vector file, not a native Illustrator master; bleed and finishing are set with the printer.', files: [{ label: 'Live editable SVG', url: face.svg, download: `${face.file}.svg` }, { label: 'Illustrator PDF', url: face.pdf, download: `${face.file}.pdf` }] }))} />
     <p className="mt-4 text-sm text-muted-foreground">{SJB_FOOTBALL_WAYFINDING.length} supplied football wayfinding colourways and {SJB_REGISTRATION_TABLE_WRAPS.length} registration table-face versions remain in the full Event signs set.</p>
     <Button asChild variant="outline" className="mt-3"><Link to="/events/san-juan-bowl/production" hash="event-signs">View Event signs · Wayfinding and table wraps<ExternalLink aria-hidden /></Link></Button>
@@ -85,7 +81,6 @@ function TailgateSectionContent({ section }: { section: Section }) {
       <DownloadLink url={SF.readme} filename={SF.readmeFile}>Final stage print notes</DownloadLink>
       <DownloadLink url={EF.zip} filename={EF.zipFile}>Final entry-area print files · ZIP</DownloadLink>
       <DownloadLink url={EF.readme} filename={EF.readmeFile}>Final entry-area print notes</DownloadLink>
-      <DownloadLink url={SJB_TAILGATE_LIVE_FILE.ai} filename="tailgate_start2.ai">tailgate_start2.ai · Banner live file</DownloadLink>
       <DownloadLink url={SJB_TAILGATE_DIMENSIONS.source} filename="tailgate-supplied-dimensions.pdf">Supplied dimensions · 8-page PDF</DownloadLink>
     </div>
     <ul className="mt-5 list-disc space-y-2 pl-5 text-sm text-muted-foreground">{SJB_TAILGATE_DIMENSION_SPECS.map(spec => <li key={spec}>{spec}</li>)}</ul>

@@ -21,7 +21,7 @@ import { SJB_MARKETING_IMAGES } from './sjb-marketing-images';
 import { SJB_MYKE_TOWERS_BILLBOARDS, SJB_MYKE_TOWERS_IMAGE, SJB_MYKE_TOWERS_RELEASE, SJB_MYKE_TOWERS_SOURCE_PHOTOS } from './sjb-myke-towers';
 import { SJB_TEAM_BILLBOARDS } from './sjb-team-billboards';
 import { SJB_RECREATED_FRAMES, SJB_RECREATED_FRAME_SOURCE } from './sjb-recreated-frames';
-import { SJB_REGISTRATION_CUBE_REVIEW_ZIP, SJB_FOOTBALL_WAYFINDING, SJB_REGISTRATION_TABLE_WRAPS, SJB_TAILGATE_LIVE_FILE, SJB_TAILGATE_WHITE_BANNER } from './sjb-event-signs';
+import { SJB_REGISTRATION_CUBE_REVIEW_ZIP, SJB_FOOTBALL_WAYFINDING, SJB_REGISTRATION_TABLE_WRAPS } from './sjb-event-signs';
 import { SJB_APPROVED_SHIRT } from './sjb-approved-shirt';
 import { SJB_BURST } from './sjb-burst';
 import { SJB_APP_BACKGROUNDS, SJB_APP_UPDATED } from './sjb-app-backgrounds';
@@ -77,8 +77,6 @@ const SJB_DESIGNER_FILE_SOURCES: readonly SjbDesignerFile[] = [
   { id: SS.id, title: SS.title, area: 'Social & digital', state: SS.status, updated: SS.updated, image: SS.image, note: SS.note, files: [{ label: 'Live Canva file · VS screen', url: SS.canvaUrl, kind: 'source' }, { label: 'Exact-size VS screen artwork · PNG', url: SS.image, kind: 'print' }, { label: 'Earlier welcome design · editable SVG', url: SS.previous.svg, kind: 'source' }] },
   ...SJB_APP_BACKGROUNDS.map(output => ({ id: `app-${output.id}`, title: `App · ${output.title}`, area: 'Social & digital' as const, state: 'Saved Canva artwork · updated December 10', updated: SJB_APP_UPDATED, image: output.image, note: `${output.width} × ${output.height} px. Current page-1 export from the live background; metadata-clean PNG.`, files: [{ label: `${output.title} · PNG`, url: output.image, kind: 'print' as const }, { label: 'Original live Canva file', url: output.canvaUrl, kind: 'canva' as const }] })),
   { id: 'entrance-location-references', title: 'Entrances · Supplied dimensions and location', area: 'Signage', state: 'Supplied measurement references', image: SJB_ENTRANCE_REFERENCES[0].image, note: SJB_ENTRANCE_REFERENCES.map(ref => ref.note).join(' '), files: SJB_ENTRANCE_REFERENCES.map(ref => ({ label: ref.label, url: ref.url, kind: 'source' })) },
-  { id: 'tailgate-current-banner', title: SJB_TAILGATE_LIVE_FILE.title, area: 'Signage', state: 'Current supplied original', image: SJB_TAILGATE_LIVE_FILE.png, note: `${SJB_TAILGATE_LIVE_FILE.wIn} × ${SJB_TAILGATE_LIVE_FILE.hIn} in. Existing designer artwork unchanged; vendor print release remains separate.`, files: [{ label: 'Supplied Illustrator original', url: SJB_TAILGATE_LIVE_FILE.ai, kind: 'source' }] },
-  { id: 'tailgate-white-banner-review', title: SJB_TAILGATE_WHITE_BANNER.title, area: 'Signage', state: 'Test review · approval pending', image: SJB_TAILGATE_WHITE_BANNER.png, note: 'Existing separate white review; never replaces the supplied current dark source or implies print approval.', files: [{ label: 'Existing white review · PDF', url: SJB_TAILGATE_WHITE_BANNER.pdf, kind: 'print' }, { label: 'Existing white review · SVG', url: SJB_TAILGATE_WHITE_BANNER.svg, kind: 'source' }] },
   { id: 'tailgate-entry-final', title: SJB_TAILGATE_ENTRY_FINAL.title, area: 'Signage', state: SJB_TAILGATE_ENTRY_FINAL.status, updated: SJB_TAILGATE_ENTRY_FINAL.updated, image: SJB_TAILGATE_ENTRY_FINAL.proof, note: `${SJB_TAILGATE_ENTRY_FINAL.provenance} ${SJB_TAILGATE_ENTRY_FINAL_OPEN_ITEMS.join(' ')}`, files: [{ label: 'All final print files · ZIP', url: SJB_TAILGATE_ENTRY_FINAL.zip, kind: 'print' }, { label: 'Print notes', url: SJB_TAILGATE_ENTRY_FINAL.readme, kind: 'source' }, { label: 'Proof sheet · all pieces', url: SJB_TAILGATE_ENTRY_FINAL.proof, kind: 'source' }, ...SJB_TAILGATE_ENTRY_FINAL_PIECES.map(piece => ({ label: `${piece.label} · Print PDF`, url: piece.pdf, kind: 'print' as const }))] },
   { id: 'tailgate-stage-final', title: SJB_TAILGATE_STAGE_FINAL.title, area: 'Signage', state: SJB_TAILGATE_STAGE_FINAL.status, updated: SJB_TAILGATE_STAGE_FINAL.updated, image: SJB_TAILGATE_STAGE_FINAL.proof, note: `${SJB_TAILGATE_STAGE_FINAL.provenance} ${SJB_TAILGATE_STAGE_FINAL_OPEN_ITEMS.join(' ')}`, files: [{ label: 'All final print files · ZIP', url: SJB_TAILGATE_STAGE_FINAL.zip, kind: 'print' }, { label: 'Print notes', url: SJB_TAILGATE_STAGE_FINAL.readme, kind: 'source' }, { label: 'Proof sheet · all pieces', url: SJB_TAILGATE_STAGE_FINAL.proof, kind: 'source' }, ...SJB_TAILGATE_STAGE_FINAL_PIECES.map(piece => ({ label: `${piece.label} · Print PDF`, url: piece.pdf, kind: 'print' as const }))] },
   ...SJB_WORKSTREAMS.filter(w => w.id === 'tailgate-dimensions').map(w => ({ id: w.id, title: 'Tailgate · Supplied dimension reference', area: 'Signage' as const, state: 'Supplied measurement reference · not artwork', updated: SJB_TAILGATE_DIMENSIONS.received, note: [...w.specs, ...w.open].join(' '), files: [{ label: 'Unchanged supplied dimension PDF', url: SJB_TAILGATE_DIMENSIONS.source, kind: 'source' as const }] })),
@@ -148,8 +146,6 @@ const PUBLIC_SOURCE_IDS = new Set([
   'tailgate-review-set',
   'tailgate-stage-final',
   'tailgate-entry-final',
-  'tailgate-current-banner',
-  'tailgate-white-banner-review',
   'football-wayfinding',
   'tailgate-live-layouts',
   'tailgate-superseded-layouts',

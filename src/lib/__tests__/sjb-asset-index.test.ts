@@ -7,6 +7,8 @@ import { SJB_SCREEN_LOOPS } from '../sjb-screen-loops';
 import { sjbMasterAssets } from '../sjb-asset-selection';
 import { SJB_FOOTBALL_WAYFINDING, SJB_TAILGATE_LIVE_FILE, SJB_TAILGATE_WHITE_BANNER, SJB_REGISTRATION_TABLE_WRAPS } from '../sjb-event-signs';
 import { SJB_FEATHER_FLAGS } from '../sjb-feather-flags';
+import { SJB_TAILGATE_SOURCES } from '../sjb-tailgate-sources';
+import { SJB_DESIGNER_FILES } from '../sjb-designer-files';
 describe('Bowl asset organisation', () => {
   it('keeps Unfiled hidden by default and out of every visitor catalogue', () => {
     expect(unfiledBowlAssets(false, false, false)).toEqual([]);
@@ -30,7 +32,7 @@ describe('Bowl asset organisation', () => {
     const visible = filterBowlAssets(bowlAssetsForAccess(false, true));
     expect(SJB_FOOTBALL_WAYFINDING).toHaveLength(3);
     expect(SJB_FEATHER_FLAGS).toHaveLength(3);
-    for (const url of [...SJB_FOOTBALL_WAYFINDING.map(sign => sign.pdf), ...SJB_FEATHER_FLAGS.map(flag => flag.pdf), ...SJB_REGISTRATION_TABLE_WRAPS.filter(wrap => wrap.supplied).map(wrap => wrap.pdf), SJB_TAILGATE_LIVE_FILE.png]) {
+    for (const url of [...SJB_FOOTBALL_WAYFINDING.map(sign => sign.pdf), ...SJB_FEATHER_FLAGS.map(flag => flag.pdf), ...SJB_REGISTRATION_TABLE_WRAPS.filter(wrap => wrap.supplied).map(wrap => wrap.pdf)]) {
       expect(catalogue.some(asset => asset.url === url)).toBe(true);
       expect(visible.find(asset => asset.url === url)?.areas).toContain('Signage');
     }
@@ -48,11 +50,15 @@ describe('Bowl asset organisation', () => {
       expect(sjbMasterAssets().some(asset => asset.url === face.svg)).toBe(true);
     }
   });
-  it('keeps the white banner review available only with tests enabled, not relabelled Current', () => {
-    const row = SJB_ASSET_INDEX.find(asset => asset.url === SJB_TAILGATE_WHITE_BANNER.pdf);
-    expect(row?.status).toBe('Test');
-    expect(filterBowlAssets(bowlAssetsForAccess(false, true)).some(asset => asset.url === SJB_TAILGATE_WHITE_BANNER.pdf)).toBe(false);
-    expect(filterBowlAssets(bowlAssetsForAccess(false, true), { showArchive: true }).some(asset => asset.url === SJB_TAILGATE_WHITE_BANNER.pdf)).toBe(true);
+  it('unlists both unused Tailgate / Portón banners everywhere (TransPerfect, December 12)', () => {
+    const urls = [SJB_TAILGATE_LIVE_FILE.png, SJB_TAILGATE_LIVE_FILE.ai, SJB_TAILGATE_WHITE_BANNER.pdf, SJB_TAILGATE_WHITE_BANNER.svg, SJB_TAILGATE_WHITE_BANNER.png];
+    for (const url of urls) {
+      for (const row of SJB_ASSET_INDEX.filter(asset => asset.url === url)) expect(row.status).toBe('Retired');
+      expect(filterBowlAssets(bowlAssetsForAccess(true, false, true)).some(asset => asset.url === url)).toBe(false);
+      expect(sjbMasterAssets().some(asset => asset.url === url)).toBe(false);
+      expect(SJB_TAILGATE_SOURCES.some(source => source.url === url)).toBe(false);
+      expect(SJB_DESIGNER_FILES.flatMap(file => file.files).some(link => link.url === url)).toBe(false);
+    }
   });
   it('gives every indexed file a unique id, area and explicit lifecycle', () => {
     expect(SJB_ASSET_INDEX.length).toBeGreaterThan(3000);

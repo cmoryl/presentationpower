@@ -159,9 +159,9 @@ project(SJB_FOOTBALL_WAYFINDING, { area: 'Signage', status: 'Current', public: t
 project(SJB_FEATHER_FLAGS, { area: 'Signage', status: 'Current', public: true });
 project(SJB_BUS_WINDOW_SETS, { area: 'Signage', status: 'Current', public: true });
 project(SJB_BUS_WINDOW_PACKAGE, { area: 'Signage', status: 'Current', public: true });
-project(SJB_TAILGATE_LIVE_FILE, { area: 'Signage', status: 'Current', public: true });
+project(SJB_TAILGATE_LIVE_FILE, { area: 'Signage', status: 'Retired', public: true });
 project(SJB_HOTEL_ELEVATORS, { area: 'Signage', status: 'Current', public: true });
-project(SJB_TAILGATE_WHITE_BANNER, { area: 'Signage', status: 'Test', public: true });
+project(SJB_TAILGATE_WHITE_BANNER, { area: 'Signage', status: 'Retired', public: true });
 project(SJB_EL_GRAN_COMBO_CANVA, { area: 'Tailgate', status: 'In progress' });
 // Designer's live Canva player cards and player banners: team-page pieces; templates are also print/production pieces.
 for (const c of SJB_TEAM_CARD_ASSETS) add(c.url, { id: c.id, title: c.title, area: 'Socials', areas: c.template ? ['Socials', 'Print'] : ['Socials'], kind: 'artwork', status: c.review ? 'In progress' : 'Current', language: 'EN', sizeLabel: `${c.width} × ${c.height} px`, formats: ['jpg'], sourceLiveFile: `Live Canva file · ${c.canvaUrl}`, updated: SJB_TEAM_CARD_UPDATED, preview: c.url, file: c.file, registered: true, public: true });
@@ -172,6 +172,8 @@ for (const f of [SJB_TEAM_TRIFOLD.pdf, SJB_TEAM_TRIFOLD.pptx]) add(f.url, { id: 
 for (const [path, pointer] of Object.entries(pointers)) if (SJB_TAILGATE_ENTRY_SUPERSEDED_PATHS.test(path)) add(pointer.url, { status: 'Retired' });
 // The main-stage render was withdrawn with the Main stage area (Dec 12).
 for (const [path, pointer] of Object.entries(pointers)) if (/sjb-hero-03-main-stage/.test(path)) add(pointer.url, { status: 'Retired' });
+// Unused Tailgate / Portón banners (dark live file, white review, artboard extract) left every listing on December 12; archive only.
+for (const [path, pointer] of Object.entries(pointers)) if (/sjb-event-signs-tailgate\/(tailgate-live-file|tailgate-banner-white-wrap-review)|sjb-illustrator-pieces\/tailgate-artboard-1/.test(path)) add(pointer.url, { status: 'Retired' });
 // The old table-style Merch Mart price sheets were withdrawn on Dec 12; stored files stay, listed nowhere.
 for (const [path, pointer] of Object.entries(pointers)) if (/sjb-merch-mart-prices/.test(path)) add(pointer.url, { status: 'Retired' });
 // Merch Mercado price lists and tag sheet (Dec 12): public previews of the live Canva file, listed under Tailgate, Print and Apparel.

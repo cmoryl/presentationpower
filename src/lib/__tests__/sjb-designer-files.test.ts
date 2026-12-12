@@ -9,7 +9,8 @@ describe('Bowl designer live-source handoff', () => {
     expect(sjbDesignerFilesForAccess(false, null)).toBe(SJB_PUBLIC_DESIGNER_FILES);
     expect(SJB_PUBLIC_DESIGNER_FILES.length).toBeGreaterThan(21);
     expect(SJB_PUBLIC_DESIGNER_FILES.some(file => file.id === 'credentials')).toBe(false);
-    for (const id of ['tailgate-current-banner', 'tailgate-white-banner-review', 'football-wayfinding']) expect(SJB_PUBLIC_DESIGNER_FILES.some(file => file.id === id)).toBe(true);
+    expect(SJB_PUBLIC_DESIGNER_FILES.some(file => file.id === 'football-wayfinding')).toBe(true);
+    for (const id of ['tailgate-current-banner', 'tailgate-white-banner-review']) expect(SJB_PUBLIC_DESIGNER_FILES.some(file => file.id === id)).toBe(false);
     expect(SJB_PUBLIC_DESIGNER_FILES.flatMap(file => file.files).every(link => link.url.startsWith('/') || link.url.startsWith('https://'))).toBe(true);
     expect(SJB_PUBLIC_DESIGNER_FILES.some(file => file.id === 'artist-originals' || file.id.startsWith('stock-'))).toBe(false);
     expect(SJB_PUBLIC_DESIGNER_FILES.filter(file => file.id.startsWith('artist-DAH')).map(file => file.id)).toEqual(['artist-DAHcrvCO2xU', 'artist-DAHcyktT4bA', 'artist-DAHcyt-6Qy4', 'artist-DAHctmHxKwc', 'artist-DAHct7mfcRU']);

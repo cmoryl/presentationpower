@@ -24,7 +24,7 @@ export const SJB_EVENT_SIGN_TITLES: Record<string, string> = {
   "wayfinding-arrow-exit": "Wayfinding arrow · Exit / Salida",
 };
 
-/** TransPerfect's supplied live Illustrator file that sets the signage look going forward. */
+/** TransPerfect's supplied live Illustrator file that set the signage look. Not used at the event: unlisted everywhere since 2026-12-12 (archive only). */
 export const SJB_TAILGATE_LIVE_FILE = {
   title: "Tailgate / Portón banner · TransPerfect's live file",
   wIn: 72, hIn: 12.25,
@@ -32,7 +32,7 @@ export const SJB_TAILGATE_LIVE_FILE = {
   png: livePreview.url,
 };
 
-/** Separate review adaptation; never replaces TransPerfect's supplied Illustrator source. */
+/** Separate review adaptation. Not used at the event: unlisted everywhere since 2026-12-12 (archive only). */
 export const SJB_TAILGATE_WHITE_BANNER = {
   title: "Tailgate / Portón banner · White table-wrap look",
   wIn: SJB_TAILGATE_LIVE_FILE.wIn,
