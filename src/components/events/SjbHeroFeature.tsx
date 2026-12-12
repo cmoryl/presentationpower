@@ -21,10 +21,14 @@ const DRIFT_REVERSE: Record<SjbHeroFeatureId, boolean> = {
 
 export function SjbHeroFeature({ id, active }: { id: SjbHeroFeatureId; active: boolean; reduced?: boolean }) {
   return (
-    <div aria-hidden className={`pointer-events-none absolute inset-0 overflow-hidden transition-opacity duration-[1800ms] ${active ? "opacity-100" : "opacity-0"}`} style={{ background: navy }}>
+    <div aria-hidden className={`pointer-events-none absolute inset-0 transition-opacity duration-[1800ms] ${active ? "opacity-100" : "opacity-0"}`} style={{ background: navy }}>
+      <div className="absolute inset-x-0 top-0 h-[var(--sjb-art-h)] overflow-hidden min-[1200px]:h-full">
       <img src={plateSrc(PLATE_ID[id])} alt="" loading="lazy"
         className={`sjb-kenburns absolute inset-0 h-full w-full object-cover object-[right_center] ${DRIFT_REVERSE[id] ? "sjb-kenburns--rev" : ""}`} />
-      <span className="absolute right-4 top-4 z-10 rounded-sm bg-destructive px-2 py-1 font-sans text-xs font-bold uppercase tracking-wide text-destructive-foreground">In progress · Not for release</span>
+      <span className="absolute left-4 top-4 z-10 rounded-sm bg-destructive px-2 py-1 font-sans text-xs font-bold uppercase tracking-wide text-destructive-foreground">In progress · Not for release</span>
+        {/* Fade the band into the navy copy area on narrow screens. */}
+        <div className="absolute inset-x-0 bottom-0 h-16 min-[1200px]:hidden" style={{ background: `linear-gradient(transparent, ${navy})` }} />
+      </div>
     </div>
   );
 }

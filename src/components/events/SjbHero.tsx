@@ -90,8 +90,10 @@ export function SjbHero() {
   return (
     <section ref={heroRef} data-sjb-masthead aria-label={SJB_EVENT.name}
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)} onBlur={(e) => { if (!heroRef.current?.contains(e.relatedTarget as Node)) setPaused(false); }} style={{ background: navy, fontFamily: BOWL_FONT }} className="sjb-site-band relative overflow-hidden text-white">
+      onFocus={() => setPaused(true)} onBlur={(e) => { if (!heroRef.current?.contains(e.relatedTarget as Node)) setPaused(false); }} style={{ background: navy, fontFamily: BOWL_FONT }} className="sjb-site-band relative overflow-hidden text-white [--sjb-art-h:58vw] sm:[--sjb-art-h:min(43vw,420px)] min-[1200px]:[--sjb-art-h:0px]">
       <SjbSiteNav className="sjb-site-nav--top" />
+      {/* Everything below the menu shares one stage, so key art never slides under the menu bar. */}
+      <div className="relative overflow-hidden">
       {PLATES.map((p, n) => p.feature ? null : (
         <div key={p.id} aria-hidden className={`absolute inset-0 transition-[opacity,transform] duration-[1800ms] ease-out motion-reduce:transform-none ${n === i ? "scale-100 opacity-90" : "scale-[1.06] opacity-0"}`}>
           <img src={p.src ?? ""} alt="" loading={n === FIRST_PHOTO ? "eager" : "lazy"} {...(n === FIRST_PHOTO ? { fetchPriority: "high" as const } : {})}
@@ -102,13 +104,13 @@ export function SjbHero() {
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.08] mix-blend-overlay" style={{ backgroundImage: GRIT }} />
       <div aria-hidden className="pointer-events-none absolute inset-0" style={{ boxShadow: "inset 0 0 140px 30px rgb(0 0 0 / 0.55)" }} />
       {PLATES.map((p, n) => p.feature && <SjbHeroFeature key={p.id} id={p.feature} active={n === i} reduced={reduced} />)}
-      <div className="relative mx-auto grid max-w-7xl gap-6 px-6 py-10 sm:px-10 sm:py-14 md:grid-cols-[1fr_auto] md:items-center">
+      <div className="relative mx-auto max-w-7xl px-6 pb-10 pt-[calc(var(--sjb-art-h)+1.5rem)] sm:px-10 sm:pb-14 min-[1200px]:pt-14">
         <div>
           <p className="flex items-center gap-2 text-base font-bold italic uppercase tracking-wide" style={{ color: gold }}>
             <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 motion-reduce:animate-none" style={{ background: gold }} /><span className="relative inline-flex h-2 w-2 rounded-full" style={{ background: gold }} /></span>
             {SJB_EVENT.matchupLabel}
           </p>
-          <div className="relative mt-4 max-w-[900px]">
+          <div className="relative mt-4 max-w-[900px] min-[1200px]:max-w-[min(900px,calc(100vw-47.5rem))]">
             <h1 aria-label={SJB_EVENT.shortName}>
               <SjbHeroLettering face={colours.face} shadow={colours.shadow} aria-hidden className="block h-auto w-full" />
             </h1>
@@ -161,7 +163,7 @@ export function SjbHero() {
             width, so 10px around a 64px mark, 12px around 80px, 20px around
             128px. It leads the stack on phone and sits top-right on desktop. */}
         {logo && (
-          <div className={`order-first flex justify-end p-2.5 transition-opacity duration-700 sm:p-3 md:absolute md:right-6 md:top-6 md:z-10 md:p-5 lg:right-10 ${PLATES[i]?.feature ? "md:opacity-0" : ""}`}>
+          <div className={`absolute right-3 top-3 z-10 p-2.5 transition-opacity duration-700 sm:right-6 sm:top-6 sm:p-3 md:p-5 lg:right-10 ${PLATES[i]?.feature ? "opacity-0" : ""}`}>
             <img src={logo.svg} alt="TransPerfect San Juan Bowl logo — white-outline mark for dark backgrounds"
               className="h-16 w-16 object-contain sm:h-20 sm:w-20 md:h-28 md:w-28" />
           </div>
@@ -190,6 +192,7 @@ export function SjbHero() {
             {n === i && <span key={`${i}`} aria-hidden className="sjb-progress absolute inset-y-0 left-0" style={{ background: gold, animationDuration: `${SLIDE_MS}ms`, animationPlayState: paused ? "paused" : "running" }} />}
           </button>
         ))}
+      </div>
       </div>
     </section>
   );

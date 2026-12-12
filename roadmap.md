@@ -847,3 +847,4 @@
 - [x] Tailgate entry areas: final VIP header, barricade cover, ENTRADA portal and photo-op wall print files listed; earlier versions unlisted (files kept)
 - [x] Team pages: smaller preview tiles in the approved-source player imagery listing
 - [x] Main stage removed from the Bowl (area, page, menus, hero link); on-field screens and halftime materials kept in Production
+- [x] Bowl home banner: title, menu, logo and label no longer overlap the slide artwork (2026-12-12)
