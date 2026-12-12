@@ -3,10 +3,9 @@ import { type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Download, ExternalLink } from "lucide-react";
 import { Button } from "@/design-system/element";
-import { SJB_TAILGATE_DIAGRAM } from "@/lib/sjb-tailgate-diagram";
 import { SJB_EVENT } from "@/lib/san-juan-bowl";
 import { SJB_TAILGATE_SECTIONS, tailgateAreaPiece, tailgateOpenItems } from "@/lib/sjb-tailgate-area";
-import { SJB_TAILGATE_STAGE_PACKAGE, SJB_TAILGATE_STAGE_SOURCE } from "@/lib/sjb-tailgate-stage";
+import { SJB_TAILGATE_STAGE_FINAL as SF } from "@/lib/sjb-tailgate-stage-final";
 import { SJB_TAILGATE_DIMENSIONS, SJB_TAILGATE_DIMENSION_SPECS } from "@/lib/sjb-tailgate-dimensions";
 import { SJB_TAILGATE_LIVE_FILE, SJB_TAILGATE_WHITE_BANNER, SJB_FOOTBALL_WAYFINDING, SJB_REGISTRATION_TABLE_WRAPS } from "@/lib/sjb-event-signs";
 import { SjbAreaPage, SjbAreaChecklist } from "./SjbAreaPage";
@@ -28,17 +27,17 @@ const conceptPreview = (id: string) => TC.pages.find(page => page.id === id)?.im
 export function TailgatePage({ className = "" }: TailgatePageProps) {
   const navPreviews: Record<string, string> = {
     concept: conceptPreview("cover"),
-    stage: conceptPreview("stage"),
+    stage: SF.proof,
     "entrance-portal": conceptPreview("entrance-portal"),
     barriers: tailgateAreaPiece("tailgate-live-barrier")?.image ?? "",
     "photo-wall": conceptPreview("photo-wall"),
     "vip-entrance": conceptPreview("vip-entrance"),
     signs: SJB_TAILGATE_LIVE_FILE.png,
     "el-gran-combo": SJB_EL_GRAN_COMBO_CANVA[0]?.previews[0]?.image ?? "",
-    "live-files": SJB_TAILGATE_STAGE_PACKAGE.elevation,
+    "live-files": SF.proof,
   };
   return <SjbAreaPage assetArea="Tailgate" className={className} title={`Tailgate · ${SJB_EVENT.tailgateVenue}`}
-    hero={{ image: SJB_TAILGATE_DIAGRAM.a.image, label: "Current Tailgate stage · A mapped to supplied diagram" }}
+    hero={{ image: SF.proof, label: "Final Tailgate stage print pieces at one common scale" }}
     caption={`El Gran Combo pre-game stage · ${SJB_EVENT.tailgateVenue} · ${new Date(SJB_EVENT.datesLabel).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}`}
     navPreviews={navPreviews} navigationVariant="compact"
     sections={SJB_TAILGATE_SECTIONS.map(section => ({ ...section, content: <TailgateSectionContent section={section} /> }))} />;
@@ -108,13 +107,12 @@ function TailgateSectionContent({ section }: { section: Section }) {
   if (section.id === "live-files") return <>
     <TailgateSourceDownloads />
     <div className="flex flex-wrap gap-2">
-      <DownloadLink url={SJB_TAILGATE_STAGE_SOURCE.url} filename="tailgate-start.ai">{SJB_TAILGATE_STAGE_SOURCE.label}</DownloadLink>
+      <DownloadLink url={SF.zip} filename={SF.zipFile}>Final stage print files · ZIP</DownloadLink>
+      <DownloadLink url={SF.readme} filename={SF.readmeFile}>Final stage print notes</DownloadLink>
       <DownloadLink url={SJB_TAILGATE_LIVE_FILE.ai} filename="tailgate_start2.ai">tailgate_start2.ai · Banner live file</DownloadLink>
       <DownloadLink url={SJB_TAILGATE_DIMENSIONS.source} filename="tailgate-supplied-dimensions.pdf">Supplied dimensions · 8-page PDF</DownloadLink>
     </div>
     <ul className="mt-5 list-disc space-y-2 pl-5 text-sm text-muted-foreground">{SJB_TAILGATE_DIMENSION_SPECS.map(spec => <li key={spec}>{spec}</li>)}</ul>
-    <p className="mt-5 text-sm text-muted-foreground">Stage build scripts are preserved with each existing look package. The current set uses native off-artboard Illustrator operators, uniform artwork scaling and extended plain grounds; large PDF pages use UserUnit. B and C retain their supplied scripts and remain tests.</p>
-    <div className="mt-3 flex flex-wrap gap-2"><DownloadLink url={SJB_TAILGATE_STAGE_PACKAGE.zip} filename="SJB-Tailgate-Stage-Live-Layouts.zip">Current stage package · Sources and scripts</DownloadLink><DownloadLink url={SJB_TAILGATE_STAGE_PACKAGE.readme} filename="README.txt">Current stage README</DownloadLink></div>
   </>;
   if (section.id === "open-items") return <SjbAreaChecklist items={tailgateOpenItems()} label="Outstanding Tailgate checklist" />;
   return null;

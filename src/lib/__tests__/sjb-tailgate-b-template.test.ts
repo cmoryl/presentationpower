@@ -29,13 +29,12 @@ describe("Look B supplied-template detail review", () => {
     expect(SJB_TAILGATE_B_TEMPLATE_PIECES.find(piece => piece.id === "pennant-left")?.rasterAreas[0]?.nativePixels).toEqual([3392, 5056]);
     expect(SJB_TAILGATE_B_TEMPLATE_PIECES.find(piece => piece.id === "front")?.rasterAreas[0]?.nativePixels).toEqual([6336, 2688]);
   });
-  it("indexes review files as tests without expanding public source access", () => {
+  it("keeps archived review files unlisted and out of public designer files", () => {
     for (const piece of SJB_TAILGATE_B_TEMPLATE_PIECES) {
       const asset = SJB_ASSET_INDEX.find(row => row.url === piece.pdf);
-      expect(asset?.status).toBe("Test");
-      expect(asset?.areas).toContain("Tailgate");
-      expect(asset?.public).toBe(false);
+      expect(asset?.registered ?? false).toBe(false);
+      expect(asset?.public ?? false).toBe(false);
     }
-    expect(SJB_PUBLIC_DESIGNER_FILES.some(file => file.id === "tailgate-b-template-review")).toBe(true);
+    expect(SJB_PUBLIC_DESIGNER_FILES.some(file => file.id === "tailgate-b-template-review")).toBe(false);
   });
 });

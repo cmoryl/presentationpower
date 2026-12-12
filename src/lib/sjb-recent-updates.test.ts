@@ -13,7 +13,7 @@ describe("Bowl recent updates bar", () => {
   });
 
   it("shows the newest work first and every card has artwork", () => {
-    expect(SJB_RECENT_UPDATES[0]?.date).toBe("Dec 11, 2026");
+    expect(SJB_RECENT_UPDATES[0]?.date).toBe("Dec 12, 2026");
     const dated = SJB_RECENT_UPDATES.filter((u) => u.date).map((u) => Date.parse(u.date ?? ""));
     expect(dated.length).toBeGreaterThan(3);
     dated.forEach((time, i) => {

@@ -23,32 +23,18 @@ describe("TransPerfect's native Tailgate stage package", () => {
     expect(SJB_TAILGATE_STAGE_SOURCE.label).toBe("TransPerfect's live Illustrator file (tailgate-start.ai)");
     for (const url of [SJB_TAILGATE_STAGE_SOURCE.url, ...Object.values(SJB_TAILGATE_STAGE_PACKAGE)]) expect(url).toMatch(/^\/__l5e\/assets-v1\//);
   });
-  it("makes the native stage current in Production, Master Assets and Designer files", () => {
+  it("is archived: no December 9 stage file is listed in Production, Master Assets, Designer files or Recent updates", () => {
     const work = SJB_WORKSTREAMS.find(w => w.id === "tailgate-dimensions");
-    expect(work?.status).toBe("built from designer's file · awaiting TransPerfect's review");
-    expect(work?.liveFile.url).toBe(SJB_TAILGATE_STAGE_SOURCE.url);
-    expect(work?.previews?.[0]?.url).toBe(SJB_TAILGATE_STAGE_PACKAGE.elevation);
-    expect(work?.open).toEqual(expect.arrayContaining([...SJB_TAILGATE_STAGE_OPEN_ITEMS]));
-    for (const piece of SJB_TAILGATE_STAGE_PIECES) {
-      expect(SJB_SELECTABLE_ASSETS.some(a => a.url === piece.pdf && a.group === "Tailgate-stage-live")).toBe(true);
-
+    const old = [SJB_TAILGATE_STAGE_SOURCE.url, ...Object.values(SJB_TAILGATE_STAGE_PACKAGE), ...SJB_TAILGATE_STAGE_PIECES.map(p => p.pdf)];
+    for (const url of old) {
+      expect(SJB_SELECTABLE_ASSETS.some(a => a.url === url), url).toBe(false);
+      expect(SJB_DESIGNER_FILES.some(f => f.files.some(file => file.url === url)), url).toBe(false);
+      expect(work?.links?.some(link => link.url === url), url).toBe(false);
+      expect(work?.previews?.some(link => link.url === url), url).toBe(false);
     }
-    expect(SJB_DESIGNER_FILES.find(f => f.id === "tailgate-stage-live")?.files.some(f => f.url === SJB_TAILGATE_STAGE_SOURCE.url)).toBe(true);
-    expect(SJB_PUBLIC_DESIGNER_FILES.some(f => f.id === "tailgate-stage-live")).toBe(true);
-  });
-  it("offers only PDFs for the eight revision 2 vector pieces", () => {
-    const files = SJB_SELECTABLE_ASSETS.filter(a => a.group === "Tailgate-stage-live" && SJB_TAILGATE_STAGE_PIECES.some(p => a.id.startsWith(`${p.id}-`)));
-    expect(files.map(a => a.id)).toEqual(SJB_TAILGATE_STAGE_PIECES.map(p => `${p.id}-pdf`));
-    expect(files.every(a => a.file.endsWith(".pdf"))).toBe(true);
-    const designer = SJB_DESIGNER_FILES.find(f => f.id === "tailgate-stage-live");
-    expect(designer?.files.filter(f => f.url.endsWith(".svg"))).toEqual([]);
-  });
-  it("puts the elevation first in Recent updates with a direct Tailgate link", () => {
-    expect(SJB_RECENT_UPDATES.find(update => update.title === "Tailgate stage · TransPerfect's live layouts")).toMatchObject({
-      title: "Tailgate stage · TransPerfect's live layouts",
-      date: "Dec 9, 2026",
-      image: SJB_TAILGATE_STAGE_PACKAGE.elevation,
-      link: { to: "/events/san-juan-bowl/tailgate", hash: "stage" },
-    });
+    for (const item of SJB_TAILGATE_STAGE_OPEN_ITEMS) expect(work?.open).not.toContain(item);
+    expect(SJB_DESIGNER_FILES.some(f => f.id === "tailgate-stage-live")).toBe(false);
+    expect(SJB_PUBLIC_DESIGNER_FILES.some(f => f.id === "tailgate-stage-live")).toBe(false);
+    expect(SJB_RECENT_UPDATES.some(update => update.image === SJB_TAILGATE_STAGE_PACKAGE.elevation)).toBe(false);
   });
 });

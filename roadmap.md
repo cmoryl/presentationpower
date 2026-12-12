@@ -838,3 +838,4 @@
 - [x] South Alabama remaining 16 stats players built without photos (owner, Dec 12): number, name and stats only until photos arrive.
 - [x] New team page hero pictures (Dec 12): wide 2880 × 1237 layouts built in Canva from each team's live player-card template layers; in progress, awaiting review. Event home team plates unchanged.
 - [x] Team pages: player card templates shown as one compact row; player banners shown as a small player grid (first 10, unit filter, show all) that opens each player's Square and Story together (owner, Dec 12).
+- [x] Final Tailgate stage print files (Dec 12) listed everywhere as the only stage version; earlier looks, templates, diagrams, stage reviews and re-layouts unlisted, sources archived. Open: vendor to confirm bleed (files 1 in vs ½ in confirmed Dec 9) and pennant/front sizes.

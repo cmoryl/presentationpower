@@ -18,13 +18,11 @@ describe('Tailgate concepts on the supplied December 9 diagram', () => {
     expect(SJB_TAILGATE_STAGE_LOOKS.filter(look => look.status === 'Current').map(look => look.id)).toEqual(['a']);
     for (const look of SJB_TAILGATE_STAGE_LOOKS) expect(SJB_TAILGATE_DIAGRAM[look.id].image).not.toBe(look.elevation);
   });
-  it('classifies all mapped images as reference proofs without new public source access', () => {
+  it('keeps the archived mapped images unlisted and private', () => {
     for (const look of Object.values(SJB_TAILGATE_DIAGRAM)) {
       const asset = SJB_ASSET_INDEX.find(row => row.url === look.image);
-      expect(asset?.status).toBe('Reference');
-      expect(asset?.kind).toBe('preview');
-      expect(asset?.areas).toContain('Tailgate');
-      expect(asset?.public).toBe(false);
+      expect(asset?.registered ?? false).toBe(false);
+      expect(asset?.public ?? false).toBe(false);
     }
   });
 });

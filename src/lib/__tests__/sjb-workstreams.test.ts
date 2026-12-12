@@ -48,7 +48,7 @@ describe("Bowl design-session governance", () => {
       ["tailgate-illustrator-templates", 2, "in progress"],
       ["tailgate-vip-entrance", 2, "in progress"],
       ["app-backgrounds", 1, "live"],
-      ["tailgate-dimensions", 2, "built from designer's file \u00b7 awaiting TransPerfect's review"],
+      ["tailgate-dimensions", 2, "live"],
       ["step-repeat", 2, "in progress"],
       ["hotel-elevators", 2, "released"],
       ["logo-one-sheet", 1, "live"],

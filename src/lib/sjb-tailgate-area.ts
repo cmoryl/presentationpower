@@ -4,7 +4,7 @@ import { SJB_WORKSTREAMS } from "./sjb-workstreams";
 export const SJB_TAILGATE_PATH = "/events/san-juan-bowl/tailgate" as const;
 export const SJB_TAILGATE_SECTIONS = [
   { id: "concept", title: "Concept renderings", icon: "stadium", status: "In progress", sentence: "TransPerfect's live concept boards showing the VIP entrance, entrance portal, photo wall and stage in place." },
-  { id: "stage", title: "Stage", icon: "stadium", status: "Current", sentence: "TransPerfect's kept layout A, with B and C available as unapproved test looks." },
+  { id: "stage", title: "Stage", icon: "stadium", status: "Current", sentence: "Final print files: four strips, two team pennants, the lower front and the top badge." },
   { id: "entrance-portal", title: "Stadium entrance portal", icon: "stadium", status: "In progress", sentence: "Current WELCOME burst artwork and location board from the supplied Rotulación master; earlier designs remain separate references.", pieceId: "tailgate-live-stadium-header" },
   { id: "barriers", title: "Lightweight barriers", icon: "billboards", status: "Current", sentence: "The existing barrier artwork remains unchanged at its supplied dimensions.", pieceId: "tailgate-live-barrier" },
   { id: "photo-wall", title: "Entry photo wall", icon: "billboards", status: "In progress", sentence: "Current burst artwork from the supplied Rotulación master; earlier texture and structural studies remain separate references.", pieceId: "tailgate-live-photo-wall" },

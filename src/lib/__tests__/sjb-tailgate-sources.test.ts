@@ -5,9 +5,9 @@ import { SJB_TAILGATE_STAGE_SOURCE } from '../sjb-tailgate-stage';
 import { SJB_FOOTBALL_WAYFINDING, SJB_REGISTRATION_TABLE_WRAPS } from '../sjb-event-signs';
 
 describe('Tailgate source access', () => {
-  it('offers the two actual native originals without renaming PDF or SVG as AI', () => {
-    expect(SJB_TAILGATE_SOURCES.filter(source => source.format === 'AI').map(source => source.filename)).toEqual(['tailgate-start.ai', 'tailgate_start2.ai']);
-    expect(SJB_TAILGATE_SOURCES.find(source => source.id === 'stage-original')?.url).toBe(SJB_TAILGATE_STAGE_SOURCE.url);
+  it('offers the actual native banner original, not the archived stage source, without renaming PDF or SVG as AI', () => {
+    expect(SJB_TAILGATE_SOURCES.filter(source => source.format === 'AI').map(source => source.filename)).toEqual(['tailgate_start2.ai']);
+    expect(SJB_TAILGATE_SOURCES.some(source => source.url === SJB_TAILGATE_STAGE_SOURCE.url)).toBe(false);
     for (const source of SJB_TAILGATE_SOURCES) expect(source.filename.toLowerCase().endsWith(`.${source.format.toLowerCase()}`)).toBe(true);
   });
   it('includes each existing entrance, barrier and photo-wall editable source', () => {
@@ -20,7 +20,7 @@ describe('Tailgate source access', () => {
     expect(expected).toHaveLength(6);
   });
   it('offers no private artist originals, retired artwork or external edit links', () => {
-    expect(SJB_TAILGATE_SOURCES).toHaveLength(16);
+    expect(SJB_TAILGATE_SOURCES).toHaveLength(15);
     expect(SJB_TAILGATE_SOURCES.every(source => source.url.startsWith('/__l5e/'))).toBe(true);
     expect(SJB_TAILGATE_SOURCES.some(source => /artist|superseded|credential|retired/.test(source.id))).toBe(false);
   });

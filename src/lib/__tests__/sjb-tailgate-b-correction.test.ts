@@ -16,12 +16,12 @@ describe('Partial Look B texture correction', () => {
   expect(SJB_TAILGATE_B_CORRECTION_PIECES.filter(piece=>piece.rasterAreas.length).map(piece=>piece.id)).toEqual(['front']);
   expect(SJB_TAILGATE_B_CORRECTION_PIECES.find(piece=>piece.id==='front')?.rasterAreas).toHaveLength(2);
  });
- it('keeps A alone current and correction files private tests', () => {
+ it('stays an archived, unlisted test', () => {
   expect(SJB_TAILGATE_STAGE_LOOKS.filter(look=>look.status==='Current').map(look=>look.id)).toEqual(['a']);
   expect(SJB_TAILGATE_B_CORRECTION.status).toBe('Test look, not approved');
   for (const piece of SJB_TAILGATE_B_CORRECTION_PIECES) {
    const asset=SJB_ASSET_INDEX.find(row=>row.url===piece.pdf);
-   expect(asset?.status).toBe('Test'); expect(asset?.public).toBe(false);
+   expect(asset?.registered ?? false).toBe(false); expect(asset?.public ?? false).toBe(false);
   }
  });
 });

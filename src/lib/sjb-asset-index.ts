@@ -1,3 +1,4 @@
+import { SJB_TAILGATE_STAGE_FINAL, SJB_TAILGATE_STAGE_FINAL_PIECES } from './sjb-tailgate-stage-final';
 import { canonicalBowlPointers, canonicalBowlUrl } from './sjb-asset-canonical';
 import bundled from './sjb-bundled-asset-inventory.json';
 import lifecycle from './sjb-asset-lifecycle.json';
@@ -120,18 +121,13 @@ function project(value: unknown, context: Projection, inheritedTitle = '') {
 for (const work of SJB_WORKSTREAMS) project(work, { area: inferBowlArea(work.id), status: work.status === 'concept' || work.status === 'exploratory' ? 'Test' : work.status === 'live' || work.status === 'released' ? 'Current' : 'In progress', adminOnly: work.adminOnly === true || work.id === 'creator-zone', sourceLiveFile: work.liveFile.url ?? work.liveFile.label, updated: work.updated });
 project(SJB_DESIGNER_FILES, { area: 'Brand' });
 project(SJB_PUBLIC_DESIGNER_FILES, { area: 'Brand', public: true });
-for (const look of SJB_TAILGATE_STAGE_LOOKS) project(look, { area: 'Tailgate', status: look.id === 'a' ? 'Current' : 'Test' });
-project(SJB_TAILGATE_DIAGRAM, { area: 'Tailgate', status: 'Reference', kind: 'preview', updated: SJB_TAILGATE_DIAGRAM_PROVENANCE.updated });
-project(SJB_TAILGATE_B_CORRECTION, { area: 'Tailgate', status: 'Test', updated: SJB_TAILGATE_B_CORRECTION.updated });
-project(SJB_TAILGATE_B_CORRECTION_PIECES, { area: 'Tailgate', status: 'Test', updated: SJB_TAILGATE_B_CORRECTION.updated });
-project(SJB_TAILGATE_B_TEMPLATE, { area: 'Tailgate', status: 'Test', updated: SJB_TAILGATE_B_TEMPLATE.updated });
-project(SJB_TAILGATE_B_TEMPLATE_PIECES, { area: 'Tailgate', status: 'Test', updated: SJB_TAILGATE_B_TEMPLATE.updated });
+// Final stage print files (Dec 12) are the only stage version listed; earlier looks, templates and re-layouts stay archived, unlisted.
+project(SJB_TAILGATE_STAGE_FINAL_PIECES, { area: 'Tailgate', status: 'Current', kind: 'artwork', public: true, sourceLiveFile: 'TransPerfect · stage sat.ai · final print files', updated: SJB_TAILGATE_STAGE_FINAL.updated });
+project({ title: SJB_TAILGATE_STAGE_FINAL.title, image: SJB_TAILGATE_STAGE_FINAL.proof, zip: SJB_TAILGATE_STAGE_FINAL.zip }, { area: 'Tailgate', status: 'Current', public: true, updated: SJB_TAILGATE_STAGE_FINAL.updated });
 project(SJB_TAILGATE_LIVE_LAYOUTS, { area: 'Tailgate', status: 'Current' });
 project(EB, { area: 'Tailgate', status: 'In progress', updated: EB.updated });
-project(SJB_STAGE_ILLUSTRATOR_SETS, { area: 'Tailgate', status: 'In progress', kind: 'live source' });
 project(SJB_VIP_HEADER, { area: 'Tailgate', status: 'In progress' });
 project(SJB_ENTRANCE_REFERENCES, { area: 'Tailgate', status: 'Reference', kind: 'dimension drawing' });
-project(SJB_TAILGATE_SUPERSEDED_LAYOUTS, { area: 'Tailgate', status: 'Superseded' });
 project(SJB_TAILGATE_REVIEWS, { area: 'Tailgate', status: 'Test' });
 project(SJB_SCREEN_LOOPS, { area: 'Billboards', status: 'Current' });
 project(SJB_CREATOR_ZONE_DEMOS, { area: 'Creator Zone', status: 'Test', adminOnly: true });

@@ -17,8 +17,8 @@ describe("Tailgate live-file layouts", () => {
     expect(SJB_TAILGATE_SUPERSEDED_LAYOUTS.every(p => p.note === SJB_TAILGATE_SUPERSEDED_NOTE)).toBe(true);
     expect(SJB_TAILGATE_SUPERSEDED_NOTE).toBe("Superseded 9 Dec: re-layout of shield and lettering only");
   });
-  it("keeps current and superseded downloads separately available in Master Assets", () => {
+  it("keeps current downloads in Master Assets and the superseded stage pieces archived, unlisted", () => {
     for (const p of SJB_TAILGATE_LIVE_LAYOUTS) expect(SJB_SELECTABLE_ASSETS.some(a => a.url === p.pdf && a.group === "Tailgate-live-layouts")).toBe(true);
-    for (const p of SJB_TAILGATE_SUPERSEDED_LAYOUTS) expect(SJB_SELECTABLE_ASSETS.some(a => a.url === p.pdf && a.group === "Tailgate-superseded-2026-12-09" && a.note.includes(SJB_TAILGATE_SUPERSEDED_NOTE))).toBe(true);
+    for (const p of SJB_TAILGATE_SUPERSEDED_LAYOUTS) expect(SJB_SELECTABLE_ASSETS.some(a => a.url === p.pdf)).toBe(false);
   });
 });

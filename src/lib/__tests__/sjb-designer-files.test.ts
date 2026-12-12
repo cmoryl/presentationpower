@@ -45,7 +45,7 @@ describe('Bowl designer live-source handoff', () => {
 describe("designer live sources stay current", () => {
   it("lists the December 8 additions", () => {
     const ids = SJB_DESIGNER_FILES.map((f) => f.id);
-    for (const id of ["frames-light", "frames-dark", "team-billboards", "approved-shirt", "football-wayfinding", "registration-table-wraps", "hotel-elevators", "team-trifold", "tailgate-stage-live", "tailgate-superseded-layouts"]) expect(ids).toContain(id);
+    for (const id of ["frames-light", "frames-dark", "team-billboards", "approved-shirt", "football-wayfinding", "registration-table-wraps", "hotel-elevators", "team-trifold", "tailgate-stage-final"]) expect(ids).toContain(id);
   });
   it("puts live Canva links on the public list", () => {
     expect(SJB_PUBLIC_DESIGNER_FILES.flatMap((f) => f.files).some((l) => l.kind === "canva")).toBe(true);

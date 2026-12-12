@@ -17,7 +17,7 @@ describe('Designed entrance banner', () => {
     expect(SJB_DESIGNER_FILES.find(row => row.id === banner.id)?.image).toBe(banner.image);
     expect(SJB_SELECTABLE_ASSETS.filter(row => row.id.startsWith(banner.id)).map(row => row.url)).toEqual([banner.svg, banner.pdf, banner.zip]);
     const work = SJB_WORKSTREAMS.find(row => row.id === 'tailgate-dimensions');
-    expect(work?.updated).toBe('2026-12-10');
+    expect(work?.updated).toBe('2026-12-12');
     expect(work?.previews?.some(row => row.url === banner.image)).toBe(true);
     expect(work?.links?.some(row => row.url === banner.svg)).toBe(true);
   });

@@ -1,8 +1,6 @@
 import { Download } from 'lucide-react';
 import { Button } from '@/design-system/element';
 import { SJB_TAILGATE_SOURCES } from '@/lib/sjb-tailgate-sources';
-import { SJB_STAGE_ILLUSTRATOR_SETS } from '@/lib/sjb-stage-illustrator';
-import { SjbStageIllustratorDownloads } from './SjbStageIllustratorDownloads';
 import { SjbNotForRelease } from './SjbNotForRelease';
 
 export interface TailgateSourceDownloadsProps { className?: string }
@@ -20,12 +18,6 @@ export function TailgateSourceDownloads({ className = '' }: TailgateSourceDownlo
         </div>
       </article>)}
     </div>
-    <h3 className="mt-8 text-xl font-semibold">Stage · Individual pieces and masters</h3>
-    <p className="mt-2 text-sm font-semibold">Native .ai review sets are not yet available. Each set has eight Illustrator-editable PDF templates and an eight-page master; the included save helper must be run and checked in Illustrator.</p>
-    {SJB_STAGE_ILLUSTRATOR_SETS.map(set => <details key={set.id} className="mt-4 border-b border-border pb-4">
-      <summary className="cursor-pointer font-semibold">{set.id === 'b-review' ? 'B reference review' : `Set ${set.id.toUpperCase()}`} · {set.title}</summary>
-      <SjbStageIllustratorDownloads setId={set.id} />
-    </details>)}
-    <p className="mt-5 text-sm text-muted-foreground">El Gran Combo originals remain in the authorised-staff performance section. No native Illustrator performer artwork has been supplied. Retired artwork remains archived.</p>
+    <p className="mt-5 text-sm text-muted-foreground">El Gran Combo originals remain in the authorised-staff performance section. No native Illustrator performer artwork has been supplied. Earlier stage versions and retired artwork remain archived.</p>
   </section>;
 }

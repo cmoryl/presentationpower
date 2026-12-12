@@ -51,13 +51,13 @@ describe("One internal Tailgate area", () => {
     const work = SJB_WORKSTREAMS.find(item => item.id === "tailgate-dimensions");
     expect(tailgateOpenItems()).toBe(work?.open);
     expect(tailgateOpenItems()).toContain("Confirm the second entrance header dimensions and artwork requirements.");
-    expect(tailgateOpenItems()).toContain("TransPerfect to decide on test looks B and C; neither is approved or replaces current A.");
-    expect(work?.status).toBe("built from designer's file · awaiting TransPerfect's review");
+    expect(tailgateOpenItems()).not.toContain("TransPerfect to decide on test looks B and C; neither is approved or replaces current A.");
+    expect(work?.status).toBe("live");
   });
-  it("points both Tailgate update cards at the same Stage section", () => {
+  it("shows one Tailgate stage update card, for the final print files, opening the Stage section", () => {
     const cards = SJB_RECENT_UPDATES.filter(update => update.title.startsWith("Tailgate stage"));
-    expect(cards).toHaveLength(2);
-    for (const card of cards) expect(card.link).toMatchObject({ to: SJB_TAILGATE_PATH, hash: "stage" });
-    expect(cards[0]?.link?.search).toEqual({ stageLook: "b" });
+    expect(cards.map(card => card.title)).toEqual(["Tailgate stage · Final print files"]);
+    expect(cards[0]?.link).toMatchObject({ to: SJB_TAILGATE_PATH, hash: "stage" });
+    expect(cards[0]?.link?.search).toBeUndefined();
   });
 });
