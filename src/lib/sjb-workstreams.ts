@@ -77,7 +77,9 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
   },
   {
     id: 'team-player-profile-templates', name: 'Team player profile templates', tier: 3, status: 'in review', updated: '2026-12-12',
-    liveFile: { label: 'Layered team player profile sources', url: '/events/san-juan-bowl/teams/south-alabama#player-profiles' },
+    // Withdrawn Dec 12 (owner): replaced by the live Canva player card templates; sources stay archived.
+    hidden: true,
+    liveFile: { label: 'Current player card templates', url: '/events/san-juan-bowl/teams/south-alabama#player-card-templates' },
     previews: SJB_PLAYER_PROFILE_TEMPLATES.map(t => ({ label: `${t.teamId} · ${t.format} · Sample`, url: t.preview })),
     links: [...SJB_PLAYER_PROFILE_TEMPLATES.flatMap(t => [{ label: `${t.teamId} ${t.format} · Layered PowerPoint`, url: t.source }, { label: `${t.teamId} ${t.format} · Blank SVG`, url: t.blank }]), ...Object.entries(SJB_PLAYER_PROFILE_CANVA).map(([team, c]) => ({ label: `${team} · Canva concept draft`, url: c.url }))],
     specs: ['Distressed jersey v3 trading-card edition; two teams, 1080 × 1350 feed and 1080 × 1920 Story. Each layered PowerPoint includes blank and sample pages; separate mesh/stitching, distressed stripe, metallic-frame and illustrative-stadium picture layers, live text including outlined placeholder 00, and unchanged supplied team logos. SVG keeps named vector groups. Earlier Chrome originals preserved.'],

@@ -19,7 +19,6 @@ import { SjbNotForRelease } from './SjbNotForRelease';
 import { TeamBillboards } from './TeamBillboards';
 import { SjbTeamGameDay } from './SjbTeamGameDay';
 import { SjbTeamSectionNav } from './SjbTeamSectionNav';
-import { SjbPlayerProfileTemplates } from './SjbPlayerProfileTemplates';
 import { SjbPlayerCardTemplates, SjbPlayerSocialBanners } from './SjbTeamCards';
 import { SJB_TEAM_CARD_URLS } from '@/lib/sjb-team-cards';
 import { SJB_TEAM_PROFILES } from '@/lib/sjb-team-profile';
@@ -86,7 +85,6 @@ export function TeamAssetsPage({ teamId }: TeamAssetsPageProps) {
     </section>
     <SjbPlayerCardTemplates teamId={teamId} className={sectionClass} />
     <SjbPlayerSocialBanners teamId={teamId} className={sectionClass} />
-    <SjbPlayerProfileTemplates teamId={teamId} className={sectionClass} />
     <section id="imagery" className={sectionClass}><h2 className="text-2xl font-bold">Approved-source player imagery</h2>{images.length ? cards(images) : <p className="mt-4 text-muted-foreground">The player imagery used in the team campaign comes from the supplied athletics toolkit. No standalone player-photo download is registered.</p>}</section>
     <section id="socials" className={sectionClass}><div className="flex flex-wrap items-center justify-between gap-4"><h2 className="text-2xl font-bold">Team socials & ads</h2><div role="group" aria-label="Artwork language" className="flex gap-2">{(['EN','ES'] as const).map(l => <Button key={l} size="sm" variant={l === lang ? 'default' : 'outline'} aria-pressed={l === lang} onClick={() => setLang(l)}>{l}</Button>)}</div></div>{visibleSocials.length ? cards(visibleSocials) : <p className="mt-4 text-muted-foreground">No separate {lang} team-only files are registered. Shared matchup sets are linked below.</p>}<div className="mt-8"><TeamBillboards language={lang.toLowerCase()} excludedUrls={removedUrls} /></div></section>
     <section id="matchup" className={sectionClass}><h2 className="text-2xl font-bold">Matchup pieces</h2><p className="mt-2 text-muted-foreground">{SJB_EVENT.matchupLabel} · {SJB_EVENT.datesLabel}</p><div className="mt-5 grid gap-4 sm:grid-cols-2">
