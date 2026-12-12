@@ -3,7 +3,7 @@ import { SJB_TAILGATE_LIVE_LAYOUTS, SJB_TAILGATE_SUPERSEDED_LAYOUTS, SJB_TAILGAT
 import { SJB_SELECTABLE_ASSETS } from "../sjb-asset-selection";
 
 describe("Tailgate live-file layouts", () => {
-  it("keeps only the header, barrier and photo wall current in this earlier layout set", () => {
+  it("keeps the earlier header, barrier and photo wall layouts at their recorded sizes", () => {
     expect(SJB_TAILGATE_LIVE_LAYOUTS.map(p => [p.id, p.wIn, p.hIn])).toEqual([
       ["tailgate-live-stadium-header", 480, 48],
       ["tailgate-live-barrier", 90, 36],
@@ -17,8 +17,8 @@ describe("Tailgate live-file layouts", () => {
     expect(SJB_TAILGATE_SUPERSEDED_LAYOUTS.every(p => p.note === SJB_TAILGATE_SUPERSEDED_NOTE)).toBe(true);
     expect(SJB_TAILGATE_SUPERSEDED_NOTE).toBe("Superseded 9 Dec: re-layout of shield and lettering only");
   });
-  it("keeps current downloads in Master Assets and the superseded stage pieces archived, unlisted", () => {
-    for (const p of SJB_TAILGATE_LIVE_LAYOUTS) expect(SJB_SELECTABLE_ASSETS.some(a => a.url === p.pdf && a.group === "Tailgate-live-layouts")).toBe(true);
+  it("keeps every earlier layout archived and unlisted now that the final print files replace them", () => {
+    for (const p of SJB_TAILGATE_LIVE_LAYOUTS) expect(SJB_SELECTABLE_ASSETS.some(a => a.url === p.pdf)).toBe(false);
     for (const p of SJB_TAILGATE_SUPERSEDED_LAYOUTS) expect(SJB_SELECTABLE_ASSETS.some(a => a.url === p.pdf)).toBe(false);
   });
 });

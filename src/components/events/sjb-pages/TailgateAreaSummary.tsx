@@ -13,7 +13,7 @@ export function TailgateAreaSummary({ className = "" }: TailgateAreaSummaryProps
     <div className="min-w-0 flex-1">
       <div className="flex flex-wrap items-center gap-2"><h3 className="text-lg font-semibold">Tailgate area</h3><Badge>Final print files</Badge></div>
       <p className="mt-1 text-sm text-muted-foreground">{SJB_TAILGATE_STAGE_FINAL_PIECES.length} stage pieces · {work?.status}</p>
-      <p className="mt-1 text-sm text-muted-foreground">Stage print files, entrances, barriers, signs, artist materials and live files.</p>
+      <p className="mt-1 text-sm text-muted-foreground">Final stage and entry-area print files, signs, artist materials and live files.</p>
       <Button asChild variant="outline" className="mt-3"><Link to={SJB_TAILGATE_PATH} hash="stage">Open Tailgate area<ArrowRight aria-hidden /></Link></Button>
     </div>
   </article>;

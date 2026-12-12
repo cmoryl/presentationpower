@@ -844,3 +844,4 @@
 - [x] Merch Mercado pricing set: price lists, tags, live Canva link, bilingual price table, register and decisions entry
 - [x] Team tri-fold released: live Canva file and final sheets on team pages, listings and register
 - [x] Old table-style Merch Mart price sheet taken off the merchandise page and all listings (files kept in storage)
+- [x] Tailgate entry areas: final VIP header, barricade cover, ENTRADA portal and photo-op wall print files listed; earlier versions unlisted (files kept)

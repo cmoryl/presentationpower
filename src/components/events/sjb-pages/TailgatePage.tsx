@@ -4,7 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { Download, ExternalLink } from "lucide-react";
 import { Button } from "@/design-system/element";
 import { SJB_EVENT } from "@/lib/san-juan-bowl";
-import { SJB_TAILGATE_SECTIONS, tailgateAreaPiece, tailgateOpenItems } from "@/lib/sjb-tailgate-area";
+import { SJB_TAILGATE_SECTIONS, tailgateOpenItems } from "@/lib/sjb-tailgate-area";
 import { SJB_TAILGATE_STAGE_FINAL as SF } from "@/lib/sjb-tailgate-stage-final";
 import { SJB_TAILGATE_DIMENSIONS, SJB_TAILGATE_DIMENSION_SPECS } from "@/lib/sjb-tailgate-dimensions";
 import { SJB_TAILGATE_LIVE_FILE, SJB_TAILGATE_WHITE_BANNER, SJB_FOOTBALL_WAYFINDING, SJB_REGISTRATION_TABLE_WRAPS } from "@/lib/sjb-event-signs";
@@ -12,10 +12,10 @@ import { SjbAreaPage, SjbAreaChecklist } from "./SjbAreaPage";
 import { TailgateStageLooks } from "./TailgateStageLooks";
 import { ProductionVisuals } from "./ProductionVisuals";
 import { ElGranComboMaterials } from "./ElGranComboMaterials";
-import { SJB_VIP_HEADER, SJB_ENTRANCE_REFERENCES, SJB_BARRIER_BANNER } from '@/lib/sjb-entrances';
+import { SJB_ENTRANCE_REFERENCES } from '@/lib/sjb-entrances';
+import { SJB_TAILGATE_ENTRY_FINAL as EF, tailgateEntryPieces } from '@/lib/sjb-tailgate-entry-final';
+import { TailgateEntryFinal } from './TailgateEntryFinal';
 import { TailgateSourceDownloads } from './TailgateSourceDownloads';
-import { SJB_PHOTO_WALL_DESIGN as PW, SJB_LONG_SIGN_DESIGN as LS, SJB_LONG_SIGN_INVERTED as LI, SJB_TAILGATE_VECTOR_SET as VSET } from '@/lib/sjb-tailgate-photo-wall';
-import { SJB_TAILGATE_ENTRANCE_BANNER as EB } from '@/lib/sjb-tailgate-entrance-banner';
 import { SJB_TAILGATE_CONCEPT as TC } from '@/lib/sjb-tailgate-concept';
 import { SJB_EL_GRAN_COMBO_CANVA } from '@/lib/sjb-el-gran-combo';
 import { SJB_MERCH_PRICING } from '@/lib/sjb-merch-prices';
@@ -30,10 +30,10 @@ export function TailgatePage({ className = "" }: TailgatePageProps) {
   const navPreviews: Record<string, string> = {
     concept: conceptPreview("cover"),
     stage: SF.proof,
-    "entrance-portal": conceptPreview("entrance-portal"),
-    barriers: tailgateAreaPiece("tailgate-live-barrier")?.image ?? "",
-    "photo-wall": conceptPreview("photo-wall"),
-    "vip-entrance": conceptPreview("vip-entrance"),
+    "entrance-portal": tailgateEntryPieces("portal")[1]?.image ?? "",
+    barriers: tailgateEntryPieces("barrier")[0]?.image ?? "",
+    "photo-wall": tailgateEntryPieces("photo-wall")[0]?.image ?? "",
+    "vip-entrance": tailgateEntryPieces("vip")[0]?.image ?? "",
     signs: SJB_TAILGATE_LIVE_FILE.png,
     "merch-mercado": SJB_MERCH_PRICING.lists[0].image,
     "el-gran-combo": SJB_EL_GRAN_COMBO_CANVA[0]?.previews[0]?.image ?? "",
@@ -57,44 +57,14 @@ function TailgateSectionContent({ section }: { section: Section }) {
     <div className="mt-3 flex flex-wrap gap-2"><DownloadLink url={TC.liveFile.url} filename={TC.liveFile.filename}>{TC.liveFile.label}</DownloadLink></div>
   </>;
   if (section.id === "stage") return <TailgateStageLooks />;
-  if (section.id === "photo-wall") {
-    const current = TC.pages.find(page => page.id === "photo-wall");
-    const earlier = tailgateAreaPiece("tailgate-live-photo-wall");
-    return <>
-      {current && <ProductionVisuals notForRelease={TC.status} layout="wide" visuals={[{ label: current.label, image: current.image, source: "Current burst artwork · Exported unchanged from the supplied Rotulación master, alongside the VIP entrance and stage. Concept board only; not a print-ready wall file.", files: [{ label: TC.liveFile.label, url: TC.liveFile.url, download: TC.liveFile.filename }, { label: "Current concept preview", url: current.image, download: "sjb-tailgate-concept-photo-wall.jpg" }] }]} />}
-      <details className="mt-5 border-t border-border pt-4">
-        <summary className="cursor-pointer text-sm font-medium">Earlier photo-wall studies and source files</summary>
-        <div className="mt-4 space-y-4">
-          <ProductionVisuals notForRelease="Earlier texture study · Not current · Not for release" layout="wide" visuals={[{ label: PW.label, image: PW.image, source: PW.note, files: [{ label: "Earlier editable SVG", url: PW.svg, download: `${PW.filename}.svg` }, { label: "Earlier review PDF", url: PW.pdf, download: `${PW.filename}.pdf` }] }]} />
-          {earlier && <ProductionVisuals layout="wide" visuals={[{ label: earlier.label, image: earlier.image, source: "Earlier structural study · Original unchanged; not the current burst artwork.", files: [{ label: "Original PDF", url: earlier.pdf, download: `${earlier.id}.pdf` }, { label: "Original editable SVG", url: earlier.svg, download: `${earlier.id}.svg` }] }]} />}
-          <p className="text-sm"><a className="underline font-medium" href={VSET.url} download="sjb-tailgate-vector-svg-set.zip">{VSET.label}</a> — Earlier texture set, unchanged; does not contain the current burst artwork. {VSET.status}</p>
-        </div>
-      </details>
-    </>;
-  }
-  if ("pieceId" in section) {
-    const piece = tailgateAreaPiece(section.pieceId);
-    if (!piece) return null;
-    const references = <>
-      {section.id === 'entrance-portal' && <ProductionVisuals notForRelease={EB.status} layout="wide" visuals={[{ label: EB.label, image: EB.image, source: EB.note, files: [{ label: 'Live editable banner SVG', url: EB.svg, download: `${EB.filename}.svg` }, { label: 'Banner review PDF', url: EB.pdf, download: `${EB.filename}.pdf` }, { label: 'Banner PNG preview', url: EB.image, download: `${EB.filename}.png` }, { label: 'Complete banner package', url: EB.zip, download: `${EB.filename}.zip` }] }]} />}
-      {section.id === 'entrance-portal' && <ProductionVisuals notForRelease={LS.status} layout="wide" visuals={[LS, LI].map(v => ({ label: v.label, image: v.image, source: v.note, files: [{ label: 'Live editable SVG (all vector)', url: v.svg, download: `${v.filename}.svg` }, { label: 'Review PDF', url: v.pdf, download: `${v.filename}.pdf` }, { label: 'PNG preview', url: v.image, download: `${v.filename}.png` }] }))}  />}
-      {section.id === 'entrance-portal' && <p className="mt-3 text-sm"><a className="underline font-medium" href={VSET.url} download="sjb-tailgate-vector-svg-set.zip">{VSET.label}</a> — photo wall and long sign, navy and inverted gold, every layer editable · {VSET.status}</p>}
-      {section.id === 'barriers' && <p className="text-sm font-semibold">Banner production on hold · {SJB_BARRIER_BANNER.status}. Existing {piece.wIn} × {piece.hIn} in artwork below is a reference, not confirmed banner sizing.</p>}
-      <ProductionVisuals visuals={[{ label: piece.label, image: piece.image, source: `${piece.wIn} × ${piece.hIn} in · Existing artwork unchanged; vendor finishing and print approval remain unconfirmed.`, files: [{ label: "PDF", url: piece.pdf, download: `${piece.id}.pdf` }, { label: "Live editable SVG", url: piece.svg, download: `${piece.id}.svg` }] }]} layout="wide" />
-      {section.id === 'entrance-portal' && <ProductionVisuals visuals={SJB_ENTRANCE_REFERENCES.filter(ref => ref.id === 'stadium-location').map(ref => ({ label: ref.label, image: ref.image, source: ref.note, download: 'sjb-stadium-entrance-location-reference.png' }))} layout="wide" />}
-    </>;
-    if (section.id !== "entrance-portal") return references;
-    return <>
-      <ProductionVisuals notForRelease={TC.status} layout="wide" visuals={TC.pages.filter(page => page.id === "entrance-portal" || page.id === "entrance-portal-location").map(page => ({ label: page.label, image: page.image, source: "Current stadium entrance · Exported unchanged from the supplied Rotulación master used for the VIP entrance, photo wall and stage. Concept reference; print finishing and release remain unconfirmed.", files: [{ label: TC.liveFile.label, url: TC.liveFile.url, download: TC.liveFile.filename }, { label: "Current concept preview", url: page.image, download: `sjb-tailgate-concept-${page.id}.jpg` }] }))} />
-      <details className="mt-5 border-t border-border pt-4">
-        <summary className="cursor-pointer text-sm font-medium">Earlier entrance designs and source files</summary>
-        <p className="mt-3 text-sm text-muted-foreground">Earlier designs retained unchanged; these files do not contain the current burst artwork.</p>
-        <div className="mt-4 space-y-4">{references}</div>
-      </details>
-    </>;
-  }
+  if (section.id === "entrance-portal") return <>
+    <TailgateEntryFinal group="portal" />
+    <ProductionVisuals visuals={SJB_ENTRANCE_REFERENCES.filter(ref => ref.id === 'stadium-location').map(ref => ({ label: ref.label, image: ref.image, source: ref.note, download: 'sjb-stadium-entrance-location-reference.png' }))} layout="wide" />
+  </>;
+  if (section.id === "barriers") return <TailgateEntryFinal group="barrier" />;
+  if (section.id === "photo-wall") return <TailgateEntryFinal group="photo-wall" />;
   if (section.id === "vip-entrance") return <>
-    <ProductionVisuals notForRelease="In progress · Not for release" layout="wide" visuals={[{ label: SJB_VIP_HEADER.label, image: SJB_VIP_HEADER.image, source: `${SJB_VIP_HEADER.wIn} × ${SJB_VIP_HEADER.hIn} in. ${SJB_VIP_HEADER.note}`, files: [{ label: 'Live editable SVG', url: SJB_VIP_HEADER.svg, download: 'sjb-vip-header-navy-en-es-192x36in-review.svg' }, { label: 'Review PDF', url: SJB_VIP_HEADER.pdf, download: 'sjb-vip-header-navy-en-es-192x36in-review.pdf' }] }]} />
+    <TailgateEntryFinal group="vip" />
     <ProductionVisuals layout="wide" visuals={SJB_ENTRANCE_REFERENCES.filter(ref => ref.id === 'vip-dimensions').map(ref => ({ label: ref.label, image: ref.image, source: ref.note, download: 'sjb-vip-dimensions-supplied-reference.png' }))} />
   </>;
   if (section.id === "merch-mercado") return <SjbMerchMercado />;
@@ -113,6 +83,8 @@ function TailgateSectionContent({ section }: { section: Section }) {
     <div className="flex flex-wrap gap-2">
       <DownloadLink url={SF.zip} filename={SF.zipFile}>Final stage print files · ZIP</DownloadLink>
       <DownloadLink url={SF.readme} filename={SF.readmeFile}>Final stage print notes</DownloadLink>
+      <DownloadLink url={EF.zip} filename={EF.zipFile}>Final entry-area print files · ZIP</DownloadLink>
+      <DownloadLink url={EF.readme} filename={EF.readmeFile}>Final entry-area print notes</DownloadLink>
       <DownloadLink url={SJB_TAILGATE_LIVE_FILE.ai} filename="tailgate_start2.ai">tailgate_start2.ai · Banner live file</DownloadLink>
       <DownloadLink url={SJB_TAILGATE_DIMENSIONS.source} filename="tailgate-supplied-dimensions.pdf">Supplied dimensions · 8-page PDF</DownloadLink>
     </div>

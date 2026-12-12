@@ -1,3 +1,4 @@
+import { SJB_TAILGATE_ENTRY_FINAL, SJB_TAILGATE_ENTRY_FINAL_PIECES, SJB_TAILGATE_ENTRY_SUPERSEDED_PATHS } from './sjb-tailgate-entry-final';
 import { SJB_TAILGATE_STAGE_FINAL, SJB_TAILGATE_STAGE_FINAL_PIECES } from './sjb-tailgate-stage-final';
 import { canonicalBowlPointers, canonicalBowlUrl } from './sjb-asset-canonical';
 import bundled from './sjb-bundled-asset-inventory.json';
@@ -8,10 +9,9 @@ import { SJB_SOCIAL_ARCHIVE } from './sjb-social-archive';
 import { SJB_APPROVED_SHIRT } from './sjb-approved-shirt';
 import { SJB_BURST } from './sjb-burst';
 import { SJB_COMIC_BURST_SET, SJB_COMIC_BURST_NOTE, SJB_COMIC_BURST_DATE, SJB_COMIC_BURST_SOURCE } from './sjb-comic-burst';
-import { SJB_TAILGATE_ENTRANCE_BANNER as EB } from './sjb-tailgate-entrance-banner';
 import { SJB_STAGE_ILLUSTRATOR_SETS } from './sjb-stage-illustrator';
 import { SJB_HOTEL_ELEVATORS } from './sjb-hotel-elevators';
-import { SJB_VIP_HEADER, SJB_ENTRANCE_REFERENCES } from './sjb-entrances';
+import { SJB_ENTRANCE_REFERENCES } from './sjb-entrances';
 import { sjbMasterAssets, type SjbSelectableAsset } from './sjb-asset-selection';
 import { SJB_WORKSTREAMS } from './sjb-workstreams';
 import { SJB_DESIGNER_FILES, SJB_PUBLIC_DESIGNER_FILES } from './sjb-designer-files';
@@ -19,8 +19,7 @@ import { SJB_TAILGATE_DIAGRAM, SJB_TAILGATE_DIAGRAM_PROVENANCE } from './sjb-tai
 import { SJB_TAILGATE_STAGE_LOOKS } from './sjb-tailgate-stage-looks';
 import { SJB_TAILGATE_B_CORRECTION, SJB_TAILGATE_B_CORRECTION_PIECES } from './sjb-tailgate-b-correction';
 import { SJB_TAILGATE_B_TEMPLATE, SJB_TAILGATE_B_TEMPLATE_PIECES } from './sjb-tailgate-b-template';
-import { SJB_TAILGATE_LIVE_LAYOUTS, SJB_TAILGATE_SUPERSEDED_LAYOUTS } from './sjb-tailgate-live-layouts';
-import { SJB_TAILGATE_REVIEWS } from './sjb-tailgate-reviews';
+import { SJB_TAILGATE_SUPERSEDED_LAYOUTS } from './sjb-tailgate-live-layouts';
 import { SJB_SCREEN_LOOPS } from './sjb-screen-loops';
 import { SJB_CREATOR_ZONE_DEMOS } from './sjb-creator-zone-demos';
 import { SJB_CREATOR_ZONE_KITS } from './sjb-creator-zone-kits';
@@ -127,11 +126,11 @@ project(SJB_PUBLIC_DESIGNER_FILES, { area: 'Brand', public: true });
 // Final stage print files (Dec 12) are the only stage version listed; earlier looks, templates and re-layouts stay archived, unlisted.
 project(SJB_TAILGATE_STAGE_FINAL_PIECES, { area: 'Tailgate', status: 'Current', kind: 'artwork', public: true, sourceLiveFile: 'TransPerfect · stage sat.ai · final print files', updated: SJB_TAILGATE_STAGE_FINAL.updated });
 project({ title: SJB_TAILGATE_STAGE_FINAL.title, image: SJB_TAILGATE_STAGE_FINAL.proof, zip: SJB_TAILGATE_STAGE_FINAL.zip }, { area: 'Tailgate', status: 'Current', public: true, updated: SJB_TAILGATE_STAGE_FINAL.updated });
-project(SJB_TAILGATE_LIVE_LAYOUTS, { area: 'Tailgate', status: 'Current' });
-project(EB, { area: 'Tailgate', status: 'In progress', updated: EB.updated });
-project(SJB_VIP_HEADER, { area: 'Tailgate', status: 'In progress' });
+// Final entry-area print files (Dec 12) are the only VIP header, barricade cover, entrance portal and photo wall listed;
+// earlier reviews, studies and re-layouts stay archived, unlisted.
+project(SJB_TAILGATE_ENTRY_FINAL_PIECES, { area: 'Tailgate', status: 'Current', kind: 'artwork', public: true, sourceLiveFile: 'TransPerfect · full new copy saturday to export.ai · final print files', updated: SJB_TAILGATE_ENTRY_FINAL.updated });
+project({ title: SJB_TAILGATE_ENTRY_FINAL.title, image: SJB_TAILGATE_ENTRY_FINAL.proof, zip: SJB_TAILGATE_ENTRY_FINAL.zip }, { area: 'Tailgate', status: 'Current', public: true, updated: SJB_TAILGATE_ENTRY_FINAL.updated });
 project(SJB_ENTRANCE_REFERENCES, { area: 'Tailgate', status: 'Reference', kind: 'dimension drawing' });
-project(SJB_TAILGATE_REVIEWS, { area: 'Tailgate', status: 'Test' });
 project(SJB_SCREEN_LOOPS, { area: 'Billboards', status: 'Current' });
 project(SJB_CREATOR_ZONE_DEMOS, { area: 'Creator Zone', status: 'Test', adminOnly: true });
 project(SJB_CREATOR_ZONE_KITS, { area: 'Creator Zone', status: 'Test', adminOnly: true });
@@ -168,6 +167,8 @@ for (const c of SJB_TEAM_CARD_ASSETS) add(c.url, { id: c.id, title: c.title, are
 // Released team tri-fold (Dec 12): each team's sheet plus the two-team PDF and PowerPoint, public under Print.
 for (const t of SJB_TEAM_TRIFOLD.sheets) add(t.png, { id: `team-trifold-${t.team}`, title: `${t.name} · ${SJB_TEAM_TRIFOLD.title}`, area: 'Print', areas: ['Print'], kind: 'artwork', status: 'Current', language: 'EN', sizeLabel: `${t.width} × ${t.height} px · ${SJB_TEAM_TRIFOLD.size}`, formats: ['png'], sourceLiveFile: `Live Canva file · ${SJB_TEAM_TRIFOLD.canva.url}`, updated: SJB_TEAM_TRIFOLD.released, preview: t.image, file: t.file, registered: true, public: true });
 for (const f of [SJB_TEAM_TRIFOLD.pdf, SJB_TEAM_TRIFOLD.pptx]) add(f.url, { id: `team-trifold-${f.file.split('.').pop()}`, title: `${SJB_TEAM_TRIFOLD.title} · ${f.label}`, area: 'Print', areas: ['Print'], kind: f.file.endsWith('.pptx') ? 'live source' : 'artwork', status: 'Current', language: 'EN', sizeLabel: SJB_TEAM_TRIFOLD.size, formats: [f.file.split('.').pop() ?? 'pdf'], sourceLiveFile: `Live Canva file · ${SJB_TEAM_TRIFOLD.canva.url}`, updated: SJB_TEAM_TRIFOLD.released, preview: SJB_TEAM_TRIFOLD.sheets[0].image, file: f.file, registered: true, public: true });
+// Superseded entry-area versions (Dec 12): kept in storage, listed nowhere.
+for (const [path, pointer] of Object.entries(pointers)) if (SJB_TAILGATE_ENTRY_SUPERSEDED_PATHS.test(path)) add(pointer.url, { status: 'Retired' });
 // The old table-style Merch Mart price sheets were withdrawn on Dec 12; stored files stay, listed nowhere.
 for (const [path, pointer] of Object.entries(pointers)) if (/sjb-merch-mart-prices/.test(path)) add(pointer.url, { status: 'Retired' });
 // Merch Mercado price lists and tag sheet (Dec 12): public previews of the live Canva file, listed under Tailgate, Print and Apparel.

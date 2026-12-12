@@ -1,3 +1,4 @@
+import { SJB_TAILGATE_ENTRY_FINAL, SJB_TAILGATE_ENTRY_FINAL_PIECES } from "./sjb-tailgate-entry-final";
 import { SJB_RECENT_CANVA_ADMIN_BACKDROPS } from "./sjb-recent-canva";
 import { SJB_LANYARD_FILES } from "./sjb-lanyards";
 import { SJB_RECENT_CANVA } from "./sjb-recent-canva";
@@ -8,8 +9,6 @@ import coachTemplate from "@/assets/sjb-bus-wrap-references/coach-template-layou
 import cityBoard from "@/assets/sjb-bus-wrap-references/city-bus-concept-board.png.asset.json";
 import { SJB_FEATHER_FLAGS } from "./sjb-feather-flags";
 import { SJB_BUS_WINDOW_SETS } from "./sjb-bus-windows";
-import { SJB_TAILGATE_LIVE_LAYOUTS } from "./sjb-tailgate-live-layouts";
-import { SJB_TAILGATE_REVIEWS } from "./sjb-tailgate-reviews";
 import { SJB_TAILGATE_STAGE_FINAL, SJB_TAILGATE_STAGE_FINAL_PIECES } from "./sjb-tailgate-stage-final";
 
 export interface SjbProductionVisual {
@@ -47,8 +46,8 @@ const available: Record<string, SjbProductionVisual[]> = {
   "tailgate-dimensions": [
     { label: "Final Tailgate stage · Proof sheet · all pieces", image: SJB_TAILGATE_STAGE_FINAL.proof, source: `${SJB_TAILGATE_STAGE_FINAL.status} · all eight pieces at one common scale.`, files: [{ label: "All final print files · ZIP", url: SJB_TAILGATE_STAGE_FINAL.zip, download: SJB_TAILGATE_STAGE_FINAL.zipFile }, { label: "Print notes", url: SJB_TAILGATE_STAGE_FINAL.readme, download: SJB_TAILGATE_STAGE_FINAL.readmeFile }] },
     ...SJB_TAILGATE_STAGE_FINAL_PIECES.map(piece => ({ label: piece.label, image: piece.image, source: `Final print file · ${piece.wIn} × ${piece.hIn} in, ${piece.bleedIn} in bleed · ${piece.note}`, sourceUrl: piece.pdf, files: [{ label: "Print PDF · CMYK vector", url: piece.pdf, download: piece.file }] })),
-    ...SJB_TAILGATE_LIVE_LAYOUTS.map(piece => ({ label: piece.label, image: piece.image, source: `Current non-stage layout · ${piece.wIn} × ${piece.hIn} in · unchanged.`, sourceUrl: piece.svg })),
-    ...SJB_TAILGATE_REVIEWS.map(piece => ({ label: piece.label, image: piece.image, source: `Earlier Element-made Tier 2 review · ${piece.wIn} × ${piece.hIn} in · ${piece.note} Designer and vendor approval pending.`, sourceUrl: piece.svg, download: `${piece.id}.png`, downloadLabel: "Download viewing PNG" })),
+    { label: "Final Tailgate entry areas · Proof sheet · all pieces", image: SJB_TAILGATE_ENTRY_FINAL.proof, source: `${SJB_TAILGATE_ENTRY_FINAL.status} · all five pieces at one common scale.`, files: [{ label: "All final print files · ZIP", url: SJB_TAILGATE_ENTRY_FINAL.zip, download: SJB_TAILGATE_ENTRY_FINAL.zipFile }, { label: "Print notes", url: SJB_TAILGATE_ENTRY_FINAL.readme, download: SJB_TAILGATE_ENTRY_FINAL.readmeFile }] },
+    ...SJB_TAILGATE_ENTRY_FINAL_PIECES.map(piece => ({ label: piece.label, image: piece.image, source: `Final print file · ${piece.wIn} × ${piece.hIn} in, ${piece.bleedIn} in bleed · ${piece.note}`, sourceUrl: piece.pdf, files: [{ label: "Print PDF · CMYK vector", url: piece.pdf, download: piece.file }] })),
   ],
   "bus-wraps": [...SJB_BUS_WINDOW_SETS],
   "feather-flags": [...SJB_FEATHER_FLAGS],

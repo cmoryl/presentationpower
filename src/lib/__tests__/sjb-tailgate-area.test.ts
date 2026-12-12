@@ -1,7 +1,8 @@
 import { readFileSync, existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { SJB_EVENT_AREAS, sjbEventAreas } from "../event-registry";
-import { SJB_TAILGATE_AREA_TOOLS, SJB_TAILGATE_PATH, SJB_TAILGATE_SECTIONS, tailgateAreaPiece, tailgateOpenItems } from "../sjb-tailgate-area";
+import { SJB_TAILGATE_AREA_TOOLS, SJB_TAILGATE_PATH, SJB_TAILGATE_SECTIONS, tailgateOpenItems } from "../sjb-tailgate-area";
+import { SJB_TAILGATE_ENTRY_FINAL_OPEN_ITEMS, tailgateEntryPieces } from "../sjb-tailgate-entry-final";
 import { isPublicNoLoginPath, requiresSignInPath, loginUrl } from "../sign-out";
 import { SJB_WORKSTREAMS } from "../sjb-workstreams";
 import { SJB_RECENT_UPDATES } from "../sjb-recent-updates";
@@ -43,14 +44,16 @@ describe("One internal Tailgate area", () => {
   });
   it("keeps venue facts and existing exact-size files in their authorities", () => {
     expect(SJB_EVENT.tailgateVenue).toBe("Plaza de la Independencia");
-    expect(tailgateAreaPiece("tailgate-live-stadium-header")).toMatchObject({ wIn: 480, hIn: 48 });
-    expect(tailgateAreaPiece("tailgate-live-barrier")).toMatchObject({ wIn: 90, hIn: 36 });
-    expect(tailgateAreaPiece("tailgate-live-photo-wall")).toMatchObject({ wIn: 240, hIn: 144 });
+    expect(tailgateEntryPieces("portal").map(p => [p.wIn, p.hIn])).toEqual([[480, 48], [480, 48]]);
+    expect(tailgateEntryPieces("barrier").map(p => [p.wIn, p.hIn])).toEqual([[90, 36]]);
+    expect(tailgateEntryPieces("photo-wall").map(p => [p.wIn, p.hIn])).toEqual([[240, 144]]);
+    expect(tailgateEntryPieces("vip").map(p => [p.wIn, p.hIn])).toEqual([[192, 36]]);
+    for (const id of ["entrance-portal", "barriers", "photo-wall", "vip-entrance"]) expect(SJB_TAILGATE_SECTIONS.find(s => s.id === id)?.status).toBe("Current");
   });
   it("uses the register's open checklist without a second authority", () => {
     const work = SJB_WORKSTREAMS.find(item => item.id === "tailgate-dimensions");
     expect(tailgateOpenItems()).toBe(work?.open);
-    expect(tailgateOpenItems()).toContain("Confirm the second entrance header dimensions and artwork requirements.");
+    expect(tailgateOpenItems()).toEqual(expect.arrayContaining([...SJB_TAILGATE_ENTRY_FINAL_OPEN_ITEMS]));
     expect(tailgateOpenItems()).not.toContain("TransPerfect to decide on test looks B and C; neither is approved or replaces current A.");
     expect(work?.status).toBe("live");
   });

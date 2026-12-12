@@ -18,13 +18,14 @@ describe('dimension-led tailgate reviews', () => {
       ['tailgate-stage-elevation-review', 48, 30, 1],
     ]);
   });
-  it('lists only the non-stage reviews now that the final stage print files replace every earlier stage version', () => {
+  it('separates the non-stage reviews from the stage ones in the archive', () => {
     expect(SJB_TAILGATE_REVIEWS.map(p => p.id)).toEqual(['tailgate-stadium-header-review', 'tailgate-barrier-review', 'tailgate-photo-wall-study']);
   });
-  it('keeps Production, Master Assets and public designer review downloads on the same saved files', () => {
+  it('lists no review in Production, Master Assets or the public designer files now that final print files replace them', () => {
     const assets = SJB_SELECTABLE_CORE_ASSETS.filter(a => a.group === 'Tailgate-review-set');
-    expect(assets.map(a => a.url)).toEqual(SJB_TAILGATE_REVIEWS.flatMap(p => [p.svg, p.pdf]));
-    expect(SJB_PUBLIC_DESIGNER_FILES.find(f => f.id === 'tailgate-review-set')?.files.map(f => f.url)).toEqual(assets.map(a => a.url));
-    expect(SJB_PRODUCTION_VISUALS.find(v => v.workstreamId === 'tailgate-dimensions')?.visuals.map(v => v.image).slice(-SJB_TAILGATE_REVIEWS.length)).toEqual(SJB_TAILGATE_REVIEWS.map(p => p.image));
+    expect(assets).toEqual([]);
+    expect(SJB_PUBLIC_DESIGNER_FILES.some(f => f.id === 'tailgate-review-set')).toBe(false);
+    const shown = SJB_PRODUCTION_VISUALS.find(v => v.workstreamId === 'tailgate-dimensions')?.visuals.map(v => v.image) ?? [];
+    for (const p of SJB_TAILGATE_REVIEWS_ARCHIVE) expect(shown).not.toContain(p.image);
   });
 });
