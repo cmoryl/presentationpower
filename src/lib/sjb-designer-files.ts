@@ -57,9 +57,9 @@ const teamDesignerFile = (team: 'home' | 'away'): SjbDesignerFile => {
 };
 const SJB_DESIGNER_FILE_SOURCES: readonly SjbDesignerFile[] = [
   ...SJB_PLAYER_PROFILE_TEMPLATES.map(t => ({
-    id: `player-profile-${t.id}`, title: `${t.teamId === 'south-alabama' ? 'South Alabama' : 'Fresno State'} · Chrome player card · ${t.format}`,
+    id: `player-profile-${t.id}`, title: `${t.teamId === 'south-alabama' ? 'South Alabama' : 'Fresno State'} · Distressed jersey player card · ${t.format}`,
     area: 'Social & digital' as const, state: 'Review · Not for release', updated: '2026-12-12', image: t.preview,
-    note: 'Original metallic trading-card study with separate stadium, frame, unchanged team logo and live text layers. Portrait and verified roster/statistics pending. Simulated foil, not print certification. Earlier Canva concepts do not match this edition.',
+    note: 'Jersey v3 review: navy mesh, gold/aqua/white worn-ink stripes, stitching and editable outlined number 00. Separate fabric, stripe, stadium, frame, unchanged team logo and live text layers. Private shirt artwork is not embedded. Portrait and verified roster/statistics pending; fabric and foil are simulated. Earlier Canva concepts do not match this edition.',
     files: [{ label: 'Layered PowerPoint · import into Canva', url: t.source, kind: 'source' as const }, { label: 'Blank SVG', url: t.blank, kind: 'source' as const }, { label: 'Example SVG', url: t.example, kind: 'source' as const }],
   })),
   ...SJB_STEP_REPEAT_OPTIONS.flatMap(option => option.colours.map(colour => ({

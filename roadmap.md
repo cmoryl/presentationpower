@@ -1,3 +1,8 @@
+## Bowl distressed-jersey player cards · December 12
+- [x] Review the existing jersey privately and blend its navy mesh, gold/aqua/white bands, stitching and outlined numbers into both teams' layered cards without exposing private shirt art.
+- [x] Generated and uploaded all four feed/Story sets with blank/sample SVGs and two-page layered PowerPoints; updated team pages, designer sources, production notes and pointer inventory. Earlier Chrome originals remain intact.
+- [x] All four cards and sixteen hosted downloads byte-verified; unchanged logos and self-contained SVG groups checked. Both teams pass phone 390×844 and desktop 1389×1114 with no overflow/page errors; real download has separate fabric/stripes/number layers. Thirteen focused tests and preview build pass. Earlier Canva concepts remain separate; matching jersey Canva masters are not created by this styling change.
+
 ## Bowl Chrome player-card styling · December 12
 - [x] Build original metallic trading-card templates for both teams in feed/Story sizes, with unchanged logos, separate layers and no invented player data.
 - [x] Update team previews, designer downloads and production notes; preserve earlier sources and identify older Canva concepts separately.

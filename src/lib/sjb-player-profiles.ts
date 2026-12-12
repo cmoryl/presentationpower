@@ -1,20 +1,20 @@
 import type { SjbTeamId } from './sjb-team-assets';
-import south_alabama_feed_preview from '@/assets/sjb-player-profiles/chrome-v2-final/sjb-player-profile-south-alabama-feed-en-1080x1350-example.png.asset.json';
-import south_alabama_feed_blank from '@/assets/sjb-player-profiles/chrome-v2-final/sjb-player-profile-south-alabama-feed-en-1080x1350-blank.svg.asset.json';
-import south_alabama_feed_example from '@/assets/sjb-player-profiles/chrome-v2-final/sjb-player-profile-south-alabama-feed-en-1080x1350-example.svg.asset.json';
-import south_alabama_feed_source from '@/assets/sjb-player-profiles/chrome-v2-final/sjb-player-profile-south-alabama-feed-en-1080x1350.pptx.asset.json';
-import south_alabama_story_preview from '@/assets/sjb-player-profiles/chrome-v2-final/sjb-player-profile-south-alabama-story-en-1080x1920-example.png.asset.json';
-import south_alabama_story_blank from '@/assets/sjb-player-profiles/chrome-v2-final/sjb-player-profile-south-alabama-story-en-1080x1920-blank.svg.asset.json';
-import south_alabama_story_example from '@/assets/sjb-player-profiles/chrome-v2-final/sjb-player-profile-south-alabama-story-en-1080x1920-example.svg.asset.json';
-import south_alabama_story_source from '@/assets/sjb-player-profiles/chrome-v2-final/sjb-player-profile-south-alabama-story-en-1080x1920.pptx.asset.json';
-import fresno_state_feed_preview from '@/assets/sjb-player-profiles/chrome-v2-final/sjb-player-profile-fresno-state-feed-en-1080x1350-example.png.asset.json';
-import fresno_state_feed_blank from '@/assets/sjb-player-profiles/chrome-v2-final/sjb-player-profile-fresno-state-feed-en-1080x1350-blank.svg.asset.json';
-import fresno_state_feed_example from '@/assets/sjb-player-profiles/chrome-v2-final/sjb-player-profile-fresno-state-feed-en-1080x1350-example.svg.asset.json';
-import fresno_state_feed_source from '@/assets/sjb-player-profiles/chrome-v2-final/sjb-player-profile-fresno-state-feed-en-1080x1350.pptx.asset.json';
-import fresno_state_story_preview from '@/assets/sjb-player-profiles/chrome-v2-final/sjb-player-profile-fresno-state-story-en-1080x1920-example.png.asset.json';
-import fresno_state_story_blank from '@/assets/sjb-player-profiles/chrome-v2-final/sjb-player-profile-fresno-state-story-en-1080x1920-blank.svg.asset.json';
-import fresno_state_story_example from '@/assets/sjb-player-profiles/chrome-v2-final/sjb-player-profile-fresno-state-story-en-1080x1920-example.svg.asset.json';
-import fresno_state_story_source from '@/assets/sjb-player-profiles/chrome-v2-final/sjb-player-profile-fresno-state-story-en-1080x1920.pptx.asset.json';
+import south_alabama_feed_preview from '@/assets/sjb-player-profiles/jersey-v3/sjb-player-profile-south-alabama-feed-en-1080x1350-example.png.asset.json';
+import south_alabama_feed_blank from '@/assets/sjb-player-profiles/jersey-v3/sjb-player-profile-south-alabama-feed-en-1080x1350-blank.svg.asset.json';
+import south_alabama_feed_example from '@/assets/sjb-player-profiles/jersey-v3/sjb-player-profile-south-alabama-feed-en-1080x1350-example.svg.asset.json';
+import south_alabama_feed_source from '@/assets/sjb-player-profiles/jersey-v3/sjb-player-profile-south-alabama-feed-en-1080x1350.pptx.asset.json';
+import south_alabama_story_preview from '@/assets/sjb-player-profiles/jersey-v3/sjb-player-profile-south-alabama-story-en-1080x1920-example.png.asset.json';
+import south_alabama_story_blank from '@/assets/sjb-player-profiles/jersey-v3/sjb-player-profile-south-alabama-story-en-1080x1920-blank.svg.asset.json';
+import south_alabama_story_example from '@/assets/sjb-player-profiles/jersey-v3/sjb-player-profile-south-alabama-story-en-1080x1920-example.svg.asset.json';
+import south_alabama_story_source from '@/assets/sjb-player-profiles/jersey-v3/sjb-player-profile-south-alabama-story-en-1080x1920.pptx.asset.json';
+import fresno_state_feed_preview from '@/assets/sjb-player-profiles/jersey-v3/sjb-player-profile-fresno-state-feed-en-1080x1350-example.png.asset.json';
+import fresno_state_feed_blank from '@/assets/sjb-player-profiles/jersey-v3/sjb-player-profile-fresno-state-feed-en-1080x1350-blank.svg.asset.json';
+import fresno_state_feed_example from '@/assets/sjb-player-profiles/jersey-v3/sjb-player-profile-fresno-state-feed-en-1080x1350-example.svg.asset.json';
+import fresno_state_feed_source from '@/assets/sjb-player-profiles/jersey-v3/sjb-player-profile-fresno-state-feed-en-1080x1350.pptx.asset.json';
+import fresno_state_story_preview from '@/assets/sjb-player-profiles/jersey-v3/sjb-player-profile-fresno-state-story-en-1080x1920-example.png.asset.json';
+import fresno_state_story_blank from '@/assets/sjb-player-profiles/jersey-v3/sjb-player-profile-fresno-state-story-en-1080x1920-blank.svg.asset.json';
+import fresno_state_story_example from '@/assets/sjb-player-profiles/jersey-v3/sjb-player-profile-fresno-state-story-en-1080x1920-example.svg.asset.json';
+import fresno_state_story_source from '@/assets/sjb-player-profiles/jersey-v3/sjb-player-profile-fresno-state-story-en-1080x1920.pptx.asset.json';
 
 export interface SjbPlayerProfileTemplate { id: string; teamId: SjbTeamId; format: 'feed' | 'story'; width: number; height: number; preview: string; blank: string; example: string; source: string }
 export const SJB_PLAYER_PROFILE_TEMPLATES: readonly SjbPlayerProfileTemplate[] = [
