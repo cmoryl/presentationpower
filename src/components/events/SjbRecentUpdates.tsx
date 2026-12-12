@@ -1,5 +1,5 @@
 // Auto-advancing slider of the latest Bowl creations and refreshes.
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight, Download, Pause, Play } from "lucide-react";
 import { Button } from "@/design-system/element";
@@ -14,12 +14,14 @@ const navy = SJB_COLORS.find((c) => c.id === "navy")?.hex;
 const CARD =
   "group relative block w-72 shrink-0 snap-start overflow-hidden rounded-lg border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0";
 const STEP_MS = 4500;
+const YARDS = [10, 20, 30, 40, 50, 40, 30, 20];
 
 export function SjbRecentUpdates() {
   const userId = useSessionUser();
   const share = useRouterState({ select: state => state.location.pathname.startsWith("/share/") });
   const updates = SJB_RECENT_UPDATES.filter(update => canShowBowlAreaLink(update.link?.to, Boolean(userId), share));
   const track = useRef<HTMLDivElement>(null);
+  const field = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [playing, setPlaying] = useState(true);
@@ -45,10 +47,22 @@ export function SjbRecentUpdates() {
   const onScroll = () => {
     const el = track.current;
     if (!el) return;
+    field.current?.style.setProperty("--sx", `${el.scrollLeft}px`);
     const w = (el.children[0] as HTMLElement | undefined)?.offsetWidth ?? 1;
     const idx = Math.round(el.scrollLeft / (w + 16));
     if (idx !== active && Math.abs(idx - active) > 0 && !playing) setActive(Math.min(n - 1, idx));
   };
+
+  // Field rails: hash marks and yard numbers travel with the cards (each card sits on a yard line),
+  // and a gold marker runs to the card on show.
+  const rail = (side: "top" | "bottom") => (
+    <div aria-hidden className={`sjb-field-rail sjb-field-rail--${side}`}>
+      <div className="sjb-field-run">
+        {updates.map((u, idx) => <span key={u.title} className="sjb-field-yard" style={{ "--i": idx } as CSSProperties}>{YARDS[idx % YARDS.length]}</span>)}
+        <span className="sjb-field-marker" />
+      </div>
+    </div>
+  );
 
   return (
     <section aria-labelledby="bowl-recent" aria-roledescription="carousel" className="mt-8"
@@ -72,7 +86,9 @@ export function SjbRecentUpdates() {
           <Button variant="outline" size="icon" aria-label="Next update" onClick={() => go(active + 1)}><ChevronRight aria-hidden /></Button>
         </div>
       </div>
-      <div ref={track} onScroll={onScroll} data-recent-track className="sjb-site-band mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[max(1.25rem,calc(50vw-550px+2rem))] pb-3 pt-1 [scroll-padding-inline:max(1.25rem,calc(50vw-550px+2rem))] motion-reduce:scroll-auto [scrollbar-width:none]">
+      <div ref={field} data-recent-field className="sjb-site-band sjb-field mt-4" style={{ "--field": navy, "--field-mark": gold, "--at": active, "--n": n } as CSSProperties}>
+      {rail("top")}
+      <div ref={track} onScroll={onScroll} data-recent-track className="sjb-field-track flex snap-x snap-mandatory gap-4 overflow-x-auto py-4 motion-reduce:scroll-auto [scrollbar-width:none]">
         {updates.map((u, idx) => {
           const on = idx === active;
           const body = (
@@ -103,7 +119,9 @@ export function SjbRecentUpdates() {
           );
         })}
       </div>
-      <div className="mt-2 flex justify-center gap-1.5">
+      {rail("bottom")}
+      </div>
+      <div className="mt-3 flex justify-center gap-1.5">
         {updates.map((u, idx) => (
           <button key={u.title} type="button" aria-label={`Go to ${u.title}`} aria-current={idx === active}
             onClick={() => go(idx)} className={`h-1.5 rounded-full transition-all ${idx === active ? "w-6 bg-primary" : "w-1.5 bg-border"}`} />

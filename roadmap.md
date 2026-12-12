@@ -860,3 +860,4 @@
 - [x] Team pages: title band removed (menu only) and the team banner runs full width (2026-12-12).
 - [x] Bowl home banner: team slides drawn from the team-page layers; every slide enters with a layered wipe/settle (2026-12-12).
 - [x] Bowl home: recent updates slider runs full width; December 12 releases added (2026-12-12).
+- [x] Bowl home: recent updates bar framed with field lines (hash marks, yard numbers, gold marker) that travel with the cards (2026-12-12).
