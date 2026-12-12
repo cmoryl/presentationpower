@@ -66,9 +66,9 @@ export const SjbLink = forwardRef<HTMLAnchorElement, { page: SjbPage; hash?: str
     const share = useSjbShare();
     if (page === "event") {
       if (share) return null;
-      return <Link ref={ref} {...rest} to="/events/$eventId" params={{ eventId: "san-juan-bowl" }}>{children}</Link>;
+      return <Link ref={ref} preload="intent" {...rest} to="/events/$eventId" params={{ eventId: "san-juan-bowl" }}>{children}</Link>;
     }
-    return <Link ref={ref} {...rest} to={sjbPagePath(page, share)}>{children}</Link>;
+    return <Link ref={ref} preload="intent" {...rest} to={sjbPagePath(page, share)}>{children}</Link>;
   },
 );
 
@@ -129,7 +129,7 @@ function ShareShell({ children }: { children: ReactNode }) {
     <div className="min-h-dvh bg-background text-foreground">
       <header data-sjb-share-header className="sticky top-0 z-20 border-b border-border bg-background/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-6 py-3">
-          <Link to={SHARE_PATHS.kit} aria-label="San Juan Bowl brand kit" className="flex min-h-11 items-center gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-ring">
+          <Link to={SHARE_PATHS.kit} preload="intent" aria-label="San Juan Bowl brand kit" className="flex min-h-11 items-center gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-ring">
             <img src={logoColor.url} alt="" className="h-9 w-9" />
             <span className="text-[15px] font-bold">TransPerfect San Juan Bowl</span>
           </Link>
@@ -140,6 +140,7 @@ function ShareShell({ children }: { children: ReactNode }) {
               <Link
                 key={t.page}
                 to={SHARE_PATHS[t.page]}
+                preload="intent"
                 activeOptions={{ exact: true }}
                 aria-current={pathname === SHARE_PATHS[t.page] ? 'page' : undefined}
                 className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-md px-3 text-sm font-semibold text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"

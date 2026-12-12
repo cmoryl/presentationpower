@@ -1660,6 +1660,13 @@ body:has([data-sjb-shell-masthead]) [data-sjb-trail-masthead] { display: none; }
 [data-preview-role="module-preview"] svg[width] { width: revert; }
 [data-preview-role="module-preview"] svg[height] { height: revert; }
 
+/* Bowl navigation: native team/hash links glide, while route changes still use
+   the router's instant top/restore behavior. Reduced-motion visitors get jumps. */
+html:has(.sjb-content-theme) { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html:has(.sjb-content-theme) { scroll-behavior: auto; }
+}
+
 /* Bowl content controls use master-derived colours; Element chrome is outside. */
 .sjb-content-theme {
   --primary: var(--sjb-gold);
@@ -1669,3 +1676,20 @@ body:has([data-sjb-shell-masthead]) [data-sjb-trail-masthead] { display: none; }
   --ring: var(--sjb-navy);
 }
 .sjb-content-theme .text-primary { color: var(--sjb-navy); }
+
+/* Immediate, compositor-only press feedback avoids the feeling of a missed tap.
+   Individual translate/scale properties do not overwrite artwork transforms. */
+.sjb-content-theme :where(a[href], button, summary, [role="button"]):not(:disabled):not([aria-disabled="true"]) {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: color-mix(in srgb, var(--sjb-sky) 28%, transparent);
+}
+.sjb-content-theme :where(a[href], button, summary, [role="button"]):not(:disabled):not([aria-disabled="true"]):active {
+  translate: 0 1px;
+  scale: 0.985;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sjb-content-theme :where(a[href], button, summary, [role="button"]):active {
+    translate: none;
+    scale: none;
+  }
+}

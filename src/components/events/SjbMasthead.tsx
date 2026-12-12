@@ -160,7 +160,7 @@ export function SjbSiteNav({ className = "" }: { className?: string }) {
         <ul className="mx-auto flex w-max min-w-full justify-center gap-1 px-4 sm:px-8">
           <li>
             <Button asChild variant="ghost" className="sjb-site-nav-link h-auto min-w-20 flex-col gap-2 rounded-none border-b-[3px] px-3 py-4 text-[15px] font-bold italic uppercase text-white/75 hover:bg-white/5 hover:text-white" style={{ borderColor: top === "" ? gold : "transparent", color: top === "" ? gold : undefined }}>
-              <Link to="/events/$eventId" params={{ eventId: "san-juan-bowl" }} data-bowl-active={top === ""} aria-current={top === "" ? "page" : undefined}><SjbSectionIcon section="" className="size-6 shrink-0" />Overview</Link>
+              <Link to="/events/$eventId" params={{ eventId: "san-juan-bowl" }} preload="intent" data-bowl-active={top === ""} aria-current={top === "" ? "page" : undefined}><SjbSectionIcon section="" className="size-6 shrink-0" />Overview</Link>
             </Button>
           </li>
           {pillars.map((pillar) => {
@@ -184,7 +184,7 @@ export function SjbSiteNav({ className = "" }: { className?: string }) {
                           {i > 0 && <DropdownMenu.Separator className="my-1 h-px bg-border" />}
                           <DropdownMenu.Label className="flex items-center gap-2 px-3 pb-1 pt-2 text-xs font-semibold uppercase text-muted-foreground">{area.title}{area.comingSoon && <Badge variant="secondary" className="normal-case">Coming soon</Badge>}</DropdownMenu.Label>
                           {area.tools.map((tool) => <DropdownMenu.Item key={tool.label} asChild>
-                            <Link {...tool.link} className="block rounded px-3 py-2 outline-none data-highlighted:bg-muted focus-visible:ring-2 focus-visible:ring-ring">
+                            <Link {...tool.link} preload="intent" className="block rounded px-3 py-2 outline-none data-highlighted:bg-muted focus-visible:ring-2 focus-visible:ring-ring">
                               <span className="block text-sm font-semibold">{tool.label}</span>
                               <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">{tool.detail}</span>
                             </Link>

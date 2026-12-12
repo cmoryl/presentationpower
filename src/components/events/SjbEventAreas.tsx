@@ -80,7 +80,7 @@ export function SjbEventAreas() {
             <ul className="mt-3 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
               {area.tools.map(tool => <li key={tool.label}>
                 <Button asChild variant="ghost" className="h-auto min-h-12 w-full min-w-0 justify-between gap-3 whitespace-normal rounded-none border-b border-border px-0 py-3 text-left">
-                  <Link {...tool.link} title={tool.detail}><span className="min-w-0 text-sm">{tool.label.startsWith(`${area.title} · `) ? tool.label.slice(area.title.length + 3) : tool.label}</span><ArrowRight aria-hidden className="shrink-0" /><span className="sr-only"> — {tool.detail}</span></Link>
+                  <Link {...tool.link} preload="intent" title={tool.detail}><span className="min-w-0 text-sm">{tool.label.startsWith(`${area.title} · `) ? tool.label.slice(area.title.length + 3) : tool.label}</span><ArrowRight aria-hidden className="shrink-0" /><span className="sr-only"> — {tool.detail}</span></Link>
                 </Button>
               </li>)}
             </ul>

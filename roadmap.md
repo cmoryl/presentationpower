@@ -1,3 +1,7 @@
+## Bowl button and navigation smoothness · December 12
+- [x] Reproduced abrupt section jumps and missing press feedback; added motion-safe section scrolling, intent preloading and immediate Bowl control feedback without changing routes, artwork or permissions.
+- [x] Phone 390×844 and desktop 1303×1114 checks passed for animated section travel, team switching, dropdown navigation, browser Back, real press feedback, no overflow and no page errors; reduced-motion remained instant. Twenty-two focused tests and preview build pass.
+
 ## Bowl AI-visitor feedback improvements · December 12
 - [x] Keep active main-menu labels visible through sticky/phone layout changes; describe teams by game-day needs and distinguish social artwork from multi-size ad sets.
 - [x] Prioritize backdrop print PDF and complete ZIP, retaining editable originals/previews/Canva under a disclosure without changing files or release status.

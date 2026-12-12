@@ -44,17 +44,18 @@ export function SjbAreaPage({ title, caption, hero, sections, className = "", as
   const [activeSection, setActiveSection] = useState(sections[0]?.id ?? "");
   const navOffset = () => (nav.current && window.matchMedia?.("(min-width: 1024px)").matches ? 0 : nav.current?.offsetHeight ?? 0);
   const headerBottom = () => Math.max(0, ...[...document.querySelectorAll<HTMLElement>("[data-app-shell] > header, .sjb-site-nav--stuck")].map(h => h.getBoundingClientRect().bottom));
-  const align = (id: string) => {
+  const align = (id: string, behavior: ScrollBehavior = "instant") => {
     const target = document.getElementById(id);
     if (!target || !nav.current) return;
-    window.scrollBy({ top: target.getBoundingClientRect().top - headerBottom() - navOffset() - 16, behavior: "instant" });
+    window.scrollBy({ top: target.getBoundingClientRect().top - headerBottom() - navOffset() - 16, behavior });
     target.focus({ preventScroll: true });
   };
   const selectSection = (id: string) => {
     setActiveSection(id);
     window.history.replaceState(window.history.state, "", `#${id}`);
-    align(id);
-    window.setTimeout(() => align(id), 300); // re-align once late images settle
+    const behavior = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+    align(id, behavior);
+    window.setTimeout(() => align(id), 450); // correct any small offset once late images settle
   };
   // Keep the active pill visible in the scrolling row.
   useEffect(() => {

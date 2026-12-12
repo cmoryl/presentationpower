@@ -46,6 +46,17 @@ describe("Shared area section behavior", () => {
     act(() => vi.advanceTimersByTime(300));
     expect(document.activeElement?.id).toBe("open-items");
   });
+  it("glides to a chosen section without changing reduced-motion preferences", () => {
+    render();
+    act(() => container.querySelector<HTMLAnchorElement>('nav a[href="#live-files"]')?.click());
+    expect(window.scrollBy).toHaveBeenCalledWith(expect.objectContaining({ behavior: "smooth" }));
+  });
+  it("uses an instant section jump when reduced motion is requested", () => {
+    vi.stubGlobal("matchMedia", vi.fn().mockReturnValue({ matches: true }));
+    render();
+    act(() => container.querySelector<HTMLAnchorElement>('nav a[href="#live-files"]')?.click());
+    expect(window.scrollBy).toHaveBeenCalledWith(expect.objectContaining({ behavior: "instant" }));
+  });
   it("keeps active navigation in its own scroll container without scrolling the whole page", () => {
     const scrollIntoView = vi.fn();
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
