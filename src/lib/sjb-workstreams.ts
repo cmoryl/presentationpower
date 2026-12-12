@@ -70,8 +70,8 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     liveFile: { label: 'Layered team player profile sources', url: '/events/san-juan-bowl/teams/south-alabama#player-profiles' },
     previews: SJB_PLAYER_PROFILE_TEMPLATES.map(t => ({ label: `${t.teamId} · ${t.format} · Sample`, url: t.preview })),
     links: [...SJB_PLAYER_PROFILE_TEMPLATES.flatMap(t => [{ label: `${t.teamId} ${t.format} · Layered PowerPoint`, url: t.source }, { label: `${t.teamId} ${t.format} · Blank SVG`, url: t.blank }]), ...Object.entries(SJB_PLAYER_PROFILE_CANVA).map(([team, c]) => ({ label: `${team} · Canva concept draft`, url: c.url }))],
-    specs: ['Two teams; 1080 × 1350 feed and 1080 × 1920 Story. Each layered PowerPoint includes blank and sample pages; separate named SVG groups and unchanged supplied team-logo images.'],
-    direction: ['Reusable name, number, position, year, hometown, photo and three sourced-stat fields. No real roster data, invented statistics or player likeness. Canva drafts are separate concept layouts, not matching native masters.'],
+    specs: ['Chrome v2 trading-card edition; two teams, 1080 × 1350 feed and 1080 × 1920 Story. Each layered PowerPoint includes blank and sample pages; separate metallic-frame and illustrative-stadium picture layers, live text and unchanged supplied team logos. SVG keeps named vector groups.'],
+    direction: ['Original premium trading-card look with reflective frame and etched panels, not copied Topps artwork. Simulated foil, not a physical finish. Reusable name, number, position, year, hometown, photo and sourced-stat fields; no invented player or statistics. Earlier Canva drafts do not match Chrome v2; the new layered PowerPoint can be imported into Canva.'],
     open: ['Supply cleared player portraits and verified roster/statistics with season and source.', 'Designer and school approval before release.', 'South Alabama Canva page 1 is blank; Fresno Canva page 1 contains an invented Bowl badge that must be removed. Official team logos remain placeholders in Canva. Review and correct Canva drafts before roster rollout.'],
   },
   {

@@ -33,6 +33,7 @@ import { SJB_TAILGATE_DIMENSIONS } from './sjb-tailgate-dimensions';
 import { SJB_TAILGATE_B_CORRECTION, SJB_TAILGATE_B_CORRECTION_PIECES } from './sjb-tailgate-b-correction';
 import { SJB_TAILGATE_B_TEMPLATE, SJB_TAILGATE_B_TEMPLATE_PIECES } from './sjb-tailgate-b-template';
 import { SJB_APPLICATION_TEMPLATES } from './sjb-application-templates';
+import { SJB_PLAYER_PROFILE_TEMPLATES } from './sjb-player-profiles';
 
 export interface SjbDesignerFileLink { label: string; url: string; kind: 'canva' | 'source' | 'print' }
 export interface SjbDesignerFile {
@@ -55,6 +56,12 @@ const teamDesignerFile = (team: 'home' | 'away'): SjbDesignerFile => {
   };
 };
 const SJB_DESIGNER_FILE_SOURCES: readonly SjbDesignerFile[] = [
+  ...SJB_PLAYER_PROFILE_TEMPLATES.map(t => ({
+    id: `player-profile-${t.id}`, title: `${t.teamId === 'south-alabama' ? 'South Alabama' : 'Fresno State'} · Chrome player card · ${t.format}`,
+    area: 'Social & digital' as const, state: 'Review · Not for release', updated: '2026-12-12', image: t.preview,
+    note: 'Original metallic trading-card study with separate stadium, frame, unchanged team logo and live text layers. Portrait and verified roster/statistics pending. Simulated foil, not print certification. Earlier Canva concepts do not match this edition.',
+    files: [{ label: 'Layered PowerPoint · import into Canva', url: t.source, kind: 'source' as const }, { label: 'Blank SVG', url: t.blank, kind: 'source' as const }, { label: 'Example SVG', url: t.example, kind: 'source' as const }],
+  })),
   ...SJB_STEP_REPEAT_OPTIONS.flatMap(option => option.colours.map(colour => ({
     id: `step-repeat-${option.key}-${colour.key}`, title: `Step and repeat · ${option.name} · ${colour.name} · 8 × 8 ft`,
     area: 'Print & event materials' as const, state: 'In progress · Not for release', updated: '2026-12-11', image: colour.preview,

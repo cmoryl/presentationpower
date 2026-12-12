@@ -1,3 +1,8 @@
+## Bowl Chrome player-card styling · December 12
+- [x] Build original metallic trading-card templates for both teams in feed/Story sizes, with unchanged logos, separate layers and no invented player data.
+- [x] Update team previews, designer downloads and production notes; preserve earlier sources and identify older Canva concepts separately.
+- [x] Verified all four artwork previews, unchanged logo bytes, self-contained SVGs and source-layer bounds; both team pages pass phone 390×844 and desktop 1389×1114 with no overflow/page errors. Real phone download contains two slides with separate frame/stadium/logo/name layers; thirteen focused tests and preview build pass. Matching Chrome Canva masters remain pending; earlier concepts are labelled separately.
+
 ## Bowl player-profile templates · December 12
 - [x] Create layered feed and Story originals plus blank/sample pages for both teams, preserving supplied team logos and omitting real roster/statistical claims.
 - [x] Add Player profiles to both team pages and their section navigation, with SVG/PowerPoint downloads and staff-only Canva concept links; register review status.
