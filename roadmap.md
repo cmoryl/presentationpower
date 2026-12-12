@@ -1,3 +1,8 @@
+## Bowl AI-visitor feedback improvements · December 12
+- [x] Keep active main-menu labels visible through sticky/phone layout changes; describe teams by game-day needs and distinguish social artwork from multi-size ad sets.
+- [x] Prioritize backdrop print PDF and complete ZIP, retaining editable originals/previews/Canva under a disclosure without changing files or release status.
+- [x] Phone 440×807 and desktop 1440×1000 active-label bounds, team menu descriptions, social destinations and expanded source links verified without overflow/page errors; actual phone PDF downloaded and signature verified. Desktop repeat download timed out; social click-through timed out, so only destinations were verified. Twenty-two focused tests and preview build pass.
+
 ## First-time Bowl visitor navigation review · December 12
 - [x] Reproduce phone/desktop confusion: Signage omitted backdrops, social-set masthead said Brand kit, share menus hid choices and omitted Social sets.
 - [x] Restore backdrop discovery under Signage and Brand, correct social-set/asset/logo-page mastheads, and provide readable share labels, Social sets access, overflow arrows and current-page visibility; only one main category highlights at a time.

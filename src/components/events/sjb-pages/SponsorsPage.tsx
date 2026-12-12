@@ -6,6 +6,31 @@ import { SJB_STEP_REPEAT, SJB_STEP_REPEAT_COLOURS } from '@/lib/sjb-step-repeat'
 import { SjbNotForRelease } from './SjbNotForRelease';
 import { SjbBackdropOptions } from './SjbBackdropOptions';
 
+interface BackdropDownloadsProps {
+  name: string;
+  files: readonly { label: string; file: string; url: string }[];
+  canvaUrl: string;
+}
+
+function BackdropDownloads({ name, files, canvaUrl }: BackdropDownloadsProps) {
+  const pdf = files.find(f => f.file.endsWith('.pdf'));
+  const pack = files.find(f => f.file.endsWith('.zip'));
+  const other = files.filter(f => f !== pdf && f !== pack);
+  return <div className="mt-3 space-y-3">
+    <div className="flex flex-wrap gap-2">
+      {pdf && <Button asChild className="min-h-11"><a href={pdf.url} download={pdf.file} aria-label={`Download ${name} print PDF`}><Download aria-hidden />Download print PDF</a></Button>}
+      {pack && <Button asChild variant="outline" className="min-h-11"><a href={pack.url} download={pack.file} aria-label={`Download ${name} complete ZIP`}><Download aria-hidden />Complete ZIP</a></Button>}
+    </div>
+    <details>
+      <summary className="w-fit cursor-pointer py-2 text-sm font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring">Editable files & previews</summary>
+      <div className="mt-2 flex flex-wrap gap-2">
+        {other.map(f => <Button key={f.file} asChild variant="outline" className="min-h-11 h-auto whitespace-normal py-2 text-left"><a href={f.url} download={f.file}><Download aria-hidden className="size-4 shrink-0" />{f.label}</a></Button>)}
+        <Button asChild variant="outline" className="min-h-11"><a href={canvaUrl} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Live Canva file</a></Button>
+      </div>
+    </details>
+  </div>;
+}
+
 export function SponsorsPage() {
   return <SjbShell><main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
     <h1 className="text-3xl font-semibold">Sponsors</h1>
@@ -17,10 +42,7 @@ export function SponsorsPage() {
         <img src={SJB_STEP_REPEAT.preview} alt="Step and repeat backdrop with TransPerfect, San Juan Bowl and Share.com logos" className="block w-full" />
         <SjbNotForRelease variant="overlay" />
       </div>
-      <div className="mt-3 flex flex-wrap gap-2">
-        {SJB_STEP_REPEAT.files.map(f => <Button key={f.file} asChild variant="outline" size="sm"><a href={f.url} download={f.file}><Download aria-hidden className="size-4" />{f.label}</a></Button>)}
-        <Button asChild variant="outline" size="sm"><a href={SJB_STEP_REPEAT.canvaUrl} target="_blank" rel="noreferrer"><ExternalLink aria-hidden className="size-4" />Live Canva file</a></Button>
-      </div>
+      <BackdropDownloads name="White backdrop" files={SJB_STEP_REPEAT.files} canvaUrl={SJB_STEP_REPEAT.canvaUrl} />
       <h3 className="mt-8 text-lg font-semibold">Colour versions</h3>
       <p className="mt-1 text-sm text-muted-foreground">Light blue, yellow and navy versions use the same checkerboard grid. share.com has no box: navy letters with its pink dot on white and yellow, and its official white letters with the pink dot on light blue and navy. On light blue, TransPerfect and Casino del Mar are white too.</p>
       <div className="mt-4 grid gap-6 md:grid-cols-3">
@@ -30,10 +52,7 @@ export function SponsorsPage() {
             <img src={v.preview} alt={`${v.name} step and repeat backdrop`} loading="lazy" className="block w-full" />
             <SjbNotForRelease variant="overlay" />
           </div>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {v.files.map(f => <Button key={f.file} asChild variant="outline" size="sm"><a href={f.url} download={f.file}><Download aria-hidden className="size-4" />{f.label}</a></Button>)}
-            <Button asChild variant="outline" size="sm"><a href={v.canvaUrl} target="_blank" rel="noreferrer"><ExternalLink aria-hidden className="size-4" />Live Canva file</a></Button>
-          </div>
+          <BackdropDownloads name={`${v.name} backdrop`} files={v.files} canvaUrl={v.canvaUrl} />
         </article>)}
       </div>
       <SjbBackdropOptions />

@@ -27,7 +27,7 @@ const PLATE = SJB_STADIUM_RENDERS.find((r) => r.ratio === "2:1") ?? SJB_STADIUM_
 const SECTION: Record<string, string> = {
   "brand-kit": "Brand kit", designers: "Designer files", guide: "Brand guide", lettering: "Lettering spec",
   "single-colour": "Single-colour logos", billboards: "Digital billboards",
-  social: "Socials", "social-sets": "Social sets", assets: "Master assets", "logo-basics": "Logo one-sheet", app: "App backgrounds", sponsors: "Sponsors", "stadium-policies": "Stadium policies",
+  social: "Social artwork", "social-sets": "Multi-size ad sets", assets: "Master assets", "logo-basics": "Logo one-sheet", app: "App backgrounds", sponsors: "Sponsors", "stadium-policies": "Stadium policies",
   stadium: "Stadium", badges: "Attendee badges", tshirts: "T-shirts", production: "Production register",
   "email-banners": "Email banners", tailgate: "Tailgate", "main-stage": "Main stage", "creator-zone": "Creator Zone",
   "south-alabama": SJB_EVENT.away.name, "fresno-state": SJB_EVENT.home.name,
@@ -66,13 +66,22 @@ export function SjbSiteNav({ className = "" }: { className?: string }) {
     const nav = navRef.current;
     if (!nav) return;
     const measure = () => setEdges({ left: nav.scrollLeft > 2, right: nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 2 });
-    const observer = new ResizeObserver(measure);
+    const revealActive = () => {
+      const active = nav.querySelector<HTMLElement>('[data-bowl-active="true"]');
+      if (active) {
+        const box = active.getBoundingClientRect(), viewport = nav.getBoundingClientRect();
+        if (box.left < viewport.left) nav.scrollLeft += box.left - viewport.left - 8;
+        else if (box.right > viewport.right) nav.scrollLeft += box.right - viewport.right + 8;
+      }
+      measure();
+    };
+    const observer = new ResizeObserver(revealActive);
     observer.observe(nav);
     if (nav.firstElementChild) observer.observe(nav.firstElementChild);
     nav.addEventListener("scroll", measure, { passive: true });
-    measure();
+    revealActive();
     return () => { observer.disconnect(); nav.removeEventListener("scroll", measure); };
-  }, [share, userId]);
+  }, [share, userId, pathname, hash, stuck]);
   useEffect(() => {
     const nav = navRef.current;
     const active = nav?.querySelector<HTMLElement>('[data-bowl-active="true"]');

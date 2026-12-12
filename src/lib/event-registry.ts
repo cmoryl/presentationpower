@@ -510,10 +510,10 @@ export function readinessProgress(items: readonly ReadyItem[]): { ready: number;
 export type EventAreaGroup = { id: string; title: string; summary: string; comingSoon?: boolean; tools: (EventTool & { signedInOnly?: boolean })[] };
 export const SJB_EVENT_AREAS: EventAreaGroup[] = [
   {
-    id: "teams", title: "Teams", summary: "Official team marks, player imagery and campaign files.",
+    id: "teams", title: "Teams", summary: "Kickoff times, game-day information, team colours and artwork.",
     tools: [
-      { label: "South Alabama", detail: "Jaguars team assets and matchup pieces.", link: { to: "/events/san-juan-bowl/teams/south-alabama" } },
-      { label: "Fresno State", detail: "Bulldogs team assets and matchup pieces.", link: { to: "/events/san-juan-bowl/teams/fresno-state" } },
+      { label: "South Alabama", detail: "Jaguars kickoff times, game-day information, uniforms and team artwork.", link: { to: "/events/san-juan-bowl/teams/south-alabama" } },
+      { label: "Fresno State", detail: "Bulldogs kickoff times, game-day information, uniforms and team artwork.", link: { to: "/events/san-juan-bowl/teams/fresno-state" } },
     ],
   },
   {
@@ -549,9 +549,10 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
   },
   {
     id: "marketing",
-    title: "Socials",
-    summary: "Social campaigns, scheduling and email artwork.",
+    title: "Social artwork",
+    summary: "Campaign pictures, multi-size ad sets and email artwork.",
     tools: [
+      { label: "Multi-size ad sets", detail: "One campaign in matching post, story, billboard and ticket sizes, with language choices and downloads.", link: { to: "/events/san-juan-bowl/social-sets" } },
       ...SJB_SOCIAL_AREA_SECTIONS.filter(section => section.id !== "archive").map(section => ({ label: section.title, detail: section.sentence, link: { to: "/events/san-juan-bowl/social" as const, hash: section.id } })),
       { label: "Email banners", detail: "Twelve banners in Canva, with English and Spanish artwork and PNG downloads.", link: { to: "/events/san-juan-bowl/email-banners" } },
       { label: "Tagline treatments", detail: "Designer direction and pending artwork preview.", link: { to: "/events/san-juan-bowl/production", hash: "tagline" } },
