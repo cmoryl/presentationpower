@@ -1,0 +1,56 @@
+import type { SjbTeamId } from './sjb-team-assets';
+import saFeed from '@/assets/sjb-team-cards/sjb-team-southalabama-playercard-feed-en-1080x1350.jpg.asset.json';
+import saSquare from '@/assets/sjb-team-cards/sjb-team-southalabama-playercard-square-en-1080x1080.jpg.asset.json';
+import saStory from '@/assets/sjb-team-cards/sjb-team-southalabama-playercard-story-en-1080x1920.jpg.asset.json';
+import fsFeed from '@/assets/sjb-team-cards/sjb-team-fresnostate-playercard-feed-en-1080x1350.jpg.asset.json';
+import fsSquare from '@/assets/sjb-team-cards/sjb-team-fresnostate-playercard-square-en-1080x1080.jpg.asset.json';
+import fsStory from '@/assets/sjb-team-cards/sjb-team-fresnostate-playercard-story-en-1080x1920.jpg.asset.json';
+import sa04Square from '@/assets/sjb-team-cards/sjb-team-southalabama-socialbanner-04-davenport-square-en-1080x1080.jpg.asset.json';
+import sa04Story from '@/assets/sjb-team-cards/sjb-team-southalabama-socialbanner-04-davenport-story-en-1080x1920.jpg.asset.json';
+
+/** Designer-supplied live Canva player-card templates and player social banners (Dec 12, 2026). */
+export const SJB_TEAM_CARD_UPDATED = '2026-12-12';
+/** South Alabama always first / left, Fresno State second / right. */
+export const SJB_TEAM_CARD_ORDER: readonly SjbTeamId[] = ['south-alabama', 'fresno-state'];
+export const SJB_TEAM_CARD_NAMES: Record<SjbTeamId, string> = { 'south-alabama': 'South Alabama', 'fresno-state': 'Fresno State' };
+/** One live Canva design per team, holding 4:5, 1:1 and 9:16 pages. */
+export const SJB_TEAM_CARD_CANVA: Record<SjbTeamId, string> = {
+  'south-alabama': 'https://www.canva.com/d/-BfJcPs2JJpBXt9',
+  'fresno-state': 'https://www.canva.com/d/cU8d4q4M5QgRRfD',
+};
+export const SJB_PLAYER_CARD_CAPTION = 'Layered live Canva templates — swap the player photo with Replace, edit names, position, date, venue and stats. One design per team with 4:5, 1:1 and 9:16 pages.';
+export const SJB_SOCIAL_BANNER_NOTE = 'Spanish (ES) versions pending. Stats to be re-checked before posting. Team logo use pending approval.';
+
+interface Pointer { url: string; original_filename: string }
+export interface SjbPlayerCardTemplate { id: string; teamId: SjbTeamId; format: 'Feed' | 'Square' | 'Story'; ratio: '4:5' | '1:1' | '9:16'; width: number; height: number; image: string; file: string; canvaUrl: string }
+const card = (teamId: SjbTeamId, format: SjbPlayerCardTemplate['format'], ratio: SjbPlayerCardTemplate['ratio'], width: number, height: number, pointer: Pointer): SjbPlayerCardTemplate =>
+  ({ id: `player-card-${teamId}-${format.toLowerCase()}`, teamId, format, ratio, width, height, image: pointer.url, file: pointer.original_filename, canvaUrl: SJB_TEAM_CARD_CANVA[teamId] });
+export const SJB_PLAYER_CARD_TEMPLATES: readonly SjbPlayerCardTemplate[] = [
+  card('south-alabama', 'Feed', '4:5', 1080, 1350, saFeed),
+  card('south-alabama', 'Square', '1:1', 1080, 1080, saSquare),
+  card('south-alabama', 'Story', '9:16', 1080, 1920, saStory),
+  card('fresno-state', 'Feed', '4:5', 1080, 1350, fsFeed),
+  card('fresno-state', 'Square', '1:1', 1080, 1080, fsSquare),
+  card('fresno-state', 'Story', '9:16', 1080, 1920, fsStory),
+];
+
+export interface SjbPlayerBannerFile { url: string; file: string }
+export interface SjbPlayerSocialBanner { number: number; name: string; position: string; squareImg: SjbPlayerBannerFile; storyImg: SjbPlayerBannerFile }
+const file = (pointer: Pointer): SjbPlayerBannerFile => ({ url: pointer.url, file: pointer.original_filename });
+/** Square (1:1, 1080 × 1080) and Story (9:16, 1080 × 1920) only. Add a player by appending a row. */
+export const SJB_PLAYER_SOCIAL_BANNERS: Record<SjbTeamId, readonly SjbPlayerSocialBanner[]> = {
+  'south-alabama': [
+    { number: 4, name: 'Bishop Davenport', position: 'QB', squareImg: file(sa04Square), storyImg: file(sa04Story) },
+  ],
+  'fresno-state': [],
+};
+
+export interface SjbTeamCardAsset { id: string; teamId: SjbTeamId; title: string; file: string; url: string; width: number; height: number; canvaUrl: string; template: boolean }
+/** Flat projection for the asset index, Master Assets and team downloads. */
+export const SJB_TEAM_CARD_ASSETS: readonly SjbTeamCardAsset[] = [
+  ...SJB_PLAYER_CARD_TEMPLATES.map(t => ({ id: t.id, teamId: t.teamId, title: `${SJB_TEAM_CARD_NAMES[t.teamId]} · Player card template · ${t.format} ${t.ratio} · EN`, file: t.file, url: t.image, width: t.width, height: t.height, canvaUrl: t.canvaUrl, template: true })),
+  ...SJB_TEAM_CARD_ORDER.flatMap(teamId => SJB_PLAYER_SOCIAL_BANNERS[teamId].flatMap(p => ([['Square 1:1', p.squareImg, 1080, 1080], ['Story 9:16', p.storyImg, 1080, 1920]] as const).map(([label, img, width, height]) => ({
+    id: `social-banner-${teamId}-${String(p.number).padStart(2, '0')}-${label.split(' ')[0]!.toLowerCase()}`, teamId, title: `${SJB_TEAM_CARD_NAMES[teamId]} · Social banner · #${p.number} ${p.name}, ${p.position} · ${label} · EN`, file: img.file, url: img.url, width, height, canvaUrl: SJB_TEAM_CARD_CANVA[teamId], template: false,
+  })))),
+];
+export const SJB_TEAM_CARD_URLS: ReadonlySet<string> = new Set(SJB_TEAM_CARD_ASSETS.map(a => a.url));

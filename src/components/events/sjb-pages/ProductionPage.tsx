@@ -17,6 +17,7 @@ import { GiftCertificate } from "./GiftCertificate";
 import { EventSigns } from "./EventSigns";
 import { HotelElevators } from "./HotelElevators";
 import { TailgateStageArtwork } from "./TailgateStageArtwork";
+import { SjbPlayerCardTemplatesProduction } from "./SjbTeamCards";
 
 export function ProductionPage() {
   const isAdmin = useSjbIsAdmin();
@@ -33,7 +34,7 @@ export function ProductionPage() {
     <p className="mt-2 text-sm text-muted-foreground">Designer source files and restricted artwork remain available to authorised staff only.</p>
     <nav aria-label="Production sections" className="mt-6 flex flex-wrap gap-2">{SJB_PRODUCTION_GROUPS.map(group => <Button asChild variant="outline" size="sm" key={group.id}><a href={`#${group.id}`}>{group.title}</a></Button>)}</nav>
     {SJB_PRODUCTION_GROUPS.map(group => <section key={group.id} id={group.id} className="mt-10 scroll-mt-48"><h2 className="border-b border-border pb-3 text-2xl font-semibold">{group.title}</h2>{group.workstreams.flatMap(id => sjbProductionWorkstreams(false).filter(work => work.id === id)).map(work => <article key={work.id} id={work.id} className="scroll-mt-48 border-b border-border py-6"><h3 className="text-lg font-semibold">{work.name}</h3><SjbArtworkStatus status={work.status} />{work.id === "tailgate-dimensions" ? <TailgateAreaSummary /> : ["main-stage", "pennant-banners", "screen-loops"].includes(work.id) ? <MainStageAreaSummary work={work} /> : <div className="mt-4 grid gap-5 md:grid-cols-3"><WorkItems title="Specifications" items={work.specs} /><WorkItems title="Designer direction" items={work.direction} /><WorkItems title="Open items" items={work.open} /></div>}</article>)}</section>)}
-    {['event-signs', 'hotel-elevators', 'bar-takeovers', 'myke-towers', 'gift-certificate-files', 'team-trifold', 'creator-zone-references', 'el-gran-combo'].map(id => <section key={id} id={id} className="mt-8 scroll-mt-48"><h2 className="text-lg font-semibold">{id.replaceAll('-', ' ')}</h2><p className="mt-2 text-sm text-muted-foreground">Restricted files remain available to authorised staff.</p></section>)}
+    {['event-signs', 'hotel-elevators', 'bar-takeovers', 'myke-towers', 'gift-certificate-files', 'team-trifold', 'player-card-templates', 'creator-zone-references', 'el-gran-combo'].map(id => <section key={id} id={id} className="mt-8 scroll-mt-48"><h2 className="text-lg font-semibold">{id.replaceAll('-', ' ')}</h2><p className="mt-2 text-sm text-muted-foreground">Restricted files remain available to authorised staff.</p></section>)}
   </main></SjbShell>;
   return (
     <SjbShell>
@@ -45,6 +46,7 @@ export function ProductionPage() {
           {SJB_PRODUCTION_GROUPS.map((group) => <Button key={group.id} asChild variant="outline" size="sm"><a href={`#${group.id}`}>{group.title}</a></Button>)}
           <Button asChild variant="outline" size="sm"><a href="#event-signs">Wayfinding &amp; registration tables</a></Button>
           <Button asChild variant="outline" size="sm"><a href="#hotel-elevators">Sonesta elevators</a></Button>
+          <Button asChild variant="outline" size="sm"><a href="#player-card-templates">Player card templates</a></Button>
           <Button asChild variant="outline" size="sm"><a href="#screen-loops">Screen-loop animations</a></Button>
           <Button asChild variant="outline" size="sm"><a href="#bar-takeovers">Bar takeover videos</a></Button>
           <Button asChild variant="outline" size="sm"><a href="#creator-zone-references">Next-year references</a></Button>
@@ -104,6 +106,7 @@ export function ProductionPage() {
           <div id="el-gran-combo" className="mt-6 scroll-mt-48"><Button asChild variant="outline"><Link to="/events/san-juan-bowl/tailgate" hash="el-gran-combo">El Gran Combo materials · Open Tailgate area<ExternalLink aria-hidden /></Link></Button></div>
           <div className="mt-10"><MykeTowersMaterials /></div>
         </section>
+        <SjbPlayerCardTemplatesProduction />
         <section id="creator-zone-references" aria-labelledby="creator-zone-references-heading" className="mt-8 scroll-mt-48 border-y border-border py-6">
           <h2 id="creator-zone-references-heading" className="text-2xl font-semibold">Next-year references</h2>
           <p className="mt-2 text-sm text-muted-foreground">Bus-wrap studies for next year only. Social media influencer (Creator Zone) concepts now have their own page.</p>

@@ -4,7 +4,7 @@ import { Button } from '@/design-system/element';
 
 const SECTIONS = [
   ['overview', 'At a glance'], ['game-day', 'Game day'], ['uniform', 'Game-day look'],
-  ['marks', 'Official marks'], ['player-profiles', 'Player profiles'], ['imagery', 'Player imagery'], ['socials', 'Socials & ads'],
+  ['marks', 'Official marks'], ['player-card-templates', 'Player cards'], ['social-banners', 'Social banners'], ['player-profiles', 'Player profiles'], ['imagery', 'Player imagery'], ['socials', 'Socials & ads'],
   ['matchup', 'Matchup pieces'], ['downloads', 'Downloads'],
 ] as const;
 

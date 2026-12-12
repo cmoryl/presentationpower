@@ -1,0 +1,44 @@
+import { describe, expect, it } from 'vitest';
+import { SJB_PLAYER_CARD_TEMPLATES, SJB_PLAYER_SOCIAL_BANNERS, SJB_TEAM_CARD_ASSETS, SJB_TEAM_CARD_CANVA, SJB_TEAM_CARD_ORDER } from '../sjb-team-cards';
+import { SJB_ASSET_INDEX, indexedMasterAssets } from '../sjb-asset-index';
+import { sjbMasterAssets } from '../sjb-asset-selection';
+import { sjbTeamAssets } from '../sjb-team-assets';
+
+describe('team player cards and social banners', () => {
+  it('lists South Alabama first and gives each team its own live Canva file', () => {
+    expect(SJB_TEAM_CARD_ORDER).toEqual(['south-alabama', 'fresno-state']);
+    expect(SJB_TEAM_CARD_CANVA['south-alabama']).toBe('https://www.canva.com/d/-BfJcPs2JJpBXt9');
+    expect(SJB_TEAM_CARD_CANVA['fresno-state']).toBe('https://www.canva.com/d/cU8d4q4M5QgRRfD');
+  });
+  for (const [teamId, slug] of [['south-alabama', 'southalabama'], ['fresno-state', 'fresnostate']] as const) {
+    it(`${teamId} has Feed, Square and Story cards under their supplied names`, () => {
+      const rows = SJB_PLAYER_CARD_TEMPLATES.filter(t => t.teamId === teamId);
+      expect(rows.map(t => [t.ratio, t.width, t.height])).toEqual([['4:5', 1080, 1350], ['1:1', 1080, 1080], ['9:16', 1080, 1920]]);
+      for (const t of rows) {
+        expect(t.file).toBe(`sjb-team-${slug}-playercard-${t.format.toLowerCase()}-en-${t.width}x${t.height}.jpg`);
+        expect(t.image.endsWith(t.file)).toBe(true);
+        expect(t.canvaUrl).toBe(SJB_TEAM_CARD_CANVA[teamId]);
+      }
+    });
+  }
+  it('has #4 Bishop Davenport, QB for South Alabama and an empty Fresno State list', () => {
+    const [p, ...rest] = SJB_PLAYER_SOCIAL_BANNERS['south-alabama'];
+    expect(rest).toHaveLength(0);
+    expect([p?.number, p?.name, p?.position]).toEqual([4, 'Bishop Davenport', 'QB']);
+    expect(p?.squareImg.file).toBe('sjb-team-southalabama-socialbanner-04-davenport-square-en-1080x1080.jpg');
+    expect(p?.storyImg.file).toBe('sjb-team-southalabama-socialbanner-04-davenport-story-en-1080x1920.jpg');
+    expect(SJB_PLAYER_SOCIAL_BANNERS['fresno-state']).toEqual([]);
+  });
+  it('registers all 8 images as Current with their live Canva source, on team pages and share', () => {
+    expect(SJB_TEAM_CARD_ASSETS).toHaveLength(8);
+    const pub = indexedMasterAssets(sjbMasterAssets(), false, true);
+    for (const c of SJB_TEAM_CARD_ASSETS) {
+      const row = SJB_ASSET_INDEX.find(a => a.url === c.url);
+      expect(row?.status, c.file).toBe('Current');
+      expect(row?.sourceLiveFile, c.file).toBe(`Live Canva file · ${c.canvaUrl}`);
+      expect(row?.areas.includes('Print'), c.file).toBe(c.template);
+      expect(sjbTeamAssets(c.teamId, pub, false).some(a => a.url === c.url), c.file).toBe(true);
+      expect(sjbTeamAssets(c.teamId === 'south-alabama' ? 'fresno-state' : 'south-alabama', pub, false).some(a => a.url === c.url), c.file).toBe(false);
+    }
+  });
+});

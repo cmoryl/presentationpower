@@ -20,6 +20,8 @@ import { TeamBillboards } from './TeamBillboards';
 import { SjbTeamGameDay } from './SjbTeamGameDay';
 import { SjbTeamSectionNav } from './SjbTeamSectionNav';
 import { SjbPlayerProfileTemplates } from './SjbPlayerProfileTemplates';
+import { SjbPlayerCardTemplates, SjbPlayerSocialBanners } from './SjbTeamCards';
+import { SJB_TEAM_CARD_URLS } from '@/lib/sjb-team-cards';
 import { SJB_TEAM_PROFILES } from '@/lib/sjb-team-profile';
 import { SJB_TEAM_HELMETS, SJB_TEAM_HELMET_NOTE } from '@/lib/sjb-team-helmets';
 
@@ -36,8 +38,8 @@ export function TeamAssetsPage({ teamId }: TeamAssetsPageProps) {
   const assets = sjbTeamAssets(teamId, indexedMasterAssets(catalogue, staff, share).filter(a => !removedMaster.includes(a.id)), staff);
   const removedUrls = new Set(sjbMasterAssets(removedSet5).filter(a => removedMaster.includes(a.id)).map(a => a.url));
   const marks = SJB_TEAM_LOGO_LIBRARY.filter(m => m.team === side).map(m => ({ ...m, files: m.files.filter(f => !removedUrls.has(f.url)) })).filter(m => m.files.length > 0);
-  const images = assets.filter(a => /action|player/i.test(`${a.title} ${a.file}`));
-  const socials = assets.filter(a => a.areas.some(area => ['Socials', 'Billboards', 'Email'].includes(area)) && !images.includes(a) && !/logo/i.test(a.id));
+  const images = assets.filter(a => /action|player/i.test(`${a.title} ${a.file}`) && !SJB_TEAM_CARD_URLS.has(a.url));
+  const socials = assets.filter(a => a.areas.some(area => ['Socials', 'Billboards', 'Email'].includes(area)) && !images.includes(a) && !/logo/i.test(a.id) && !SJB_TEAM_CARD_URLS.has(a.url));
   const visibleSocials = socials.filter(a => a.language === lang || a.language === 'Bilingual' || a.language === 'none');
   const downloads = assets.map(a => a.original ?? { id: a.id, label: a.title, file: a.file, url: a.url, preview: a.preview, group: a.area, source: 'Existing team asset registry', note: a.status });
   const toolkit = side === 'away' ? SJB_EVENT.away.brandGuide : null;
@@ -82,6 +84,8 @@ export function TeamAssetsPage({ teamId }: TeamAssetsPageProps) {
       {toolkit && <Button asChild variant="outline" className="mt-5"><a href={toolkit.url} download={toolkit.filename}><Download aria-hidden />{toolkit.title} · {toolkit.pages} pages</a></Button>}
       {staff && side === 'away' && <Button asChild variant="outline" className="mt-3"><a href={SJB_TEAM_UNIVERSITY_GUIDE.url} download={SJB_TEAM_UNIVERSITY_GUIDE.filename}><Download aria-hidden />Institutional brand guide · Staff only</a></Button>}
     </section>
+    <SjbPlayerCardTemplates teamId={teamId} className={sectionClass} />
+    <SjbPlayerSocialBanners teamId={teamId} className={sectionClass} />
     <SjbPlayerProfileTemplates teamId={teamId} className={sectionClass} />
     <section id="imagery" className={sectionClass}><h2 className="text-2xl font-bold">Approved-source player imagery</h2>{images.length ? cards(images) : <p className="mt-4 text-muted-foreground">The player imagery used in the team campaign comes from the supplied athletics toolkit. No standalone player-photo download is registered.</p>}</section>
     <section id="socials" className={sectionClass}><div className="flex flex-wrap items-center justify-between gap-4"><h2 className="text-2xl font-bold">Team socials & ads</h2><div role="group" aria-label="Artwork language" className="flex gap-2">{(['EN','ES'] as const).map(l => <Button key={l} size="sm" variant={l === lang ? 'default' : 'outline'} aria-pressed={l === lang} onClick={() => setLang(l)}>{l}</Button>)}</div></div>{visibleSocials.length ? cards(visibleSocials) : <p className="mt-4 text-muted-foreground">No separate {lang} team-only files are registered. Shared matchup sets are linked below.</p>}<div className="mt-8"><TeamBillboards language={lang.toLowerCase()} excludedUrls={removedUrls} /></div></section>

@@ -1,5 +1,6 @@
 import { SJB_STEP_REPEAT } from "@/lib/sjb-step-repeat";
 import { SJB_PLAYER_PROFILE_TEMPLATES, SJB_PLAYER_PROFILE_CANVA } from './sjb-player-profiles';
+import { SJB_TEAM_CARD_ASSETS, SJB_TEAM_CARD_CANVA, SJB_TEAM_CARD_NAMES, SJB_TEAM_CARD_ORDER, SJB_TEAM_CARD_UPDATED } from './sjb-team-cards';
 import { SJB_PHOTO_WALL_DESIGN, SJB_LONG_SIGN_DESIGN, SJB_LONG_SIGN_INVERTED } from "./sjb-tailgate-photo-wall";
 import { SJB_TAILGATE_ENTRANCE_BANNER as EB } from './sjb-tailgate-entrance-banner';
 import { SJB_COLORS, SJB_EVENT } from "./san-juan-bowl";
@@ -82,6 +83,17 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     specs: ['Distressed jersey v3 trading-card edition; two teams, 1080 × 1350 feed and 1080 × 1920 Story. Each layered PowerPoint includes blank and sample pages; separate mesh/stitching, distressed stripe, metallic-frame and illustrative-stadium picture layers, live text including outlined placeholder 00, and unchanged supplied team logos. SVG keeps named vector groups. Earlier Chrome originals preserved.'],
     direction: ['Blend the existing jersey reference’s navy mesh, gold/aqua/white shoulder bands and outlined varsity numbers into the original trading-card frame. Wear stays on decorative ink, never supplied logos or roster text. Private jersey artwork is not embedded or newly exposed. Fabric and foil are simulated, not a physical finish. No invented player or statistics. Earlier Canva drafts do not match jersey v3; the new layered PowerPoint can be imported into Canva.'],
     open: ['Supply cleared player portraits and verified roster/statistics with season and source.', 'Designer and school approval before release.', 'South Alabama Canva page 1 is blank; Fresno Canva page 1 contains an invented Bowl badge that must be removed. Official team logos remain placeholders in Canva. Review and correct Canva drafts before roster rollout.'],
+  },
+  {
+    id: 'team-player-card-templates', name: 'Team player card templates & player social banners', tier: 3, status: 'live', updated: SJB_TEAM_CARD_UPDATED,
+    // Shown by its own side-by-side section on the production page.
+    hidden: true,
+    liveFile: { label: 'Live Canva player-card templates · one design per team', url: '/events/san-juan-bowl/production#player-card-templates' },
+    previews: SJB_TEAM_CARD_ASSETS.map(c => ({ label: c.title, url: c.url })),
+    links: SJB_TEAM_CARD_ORDER.map(team => ({ label: `${SJB_TEAM_CARD_NAMES[team]} · Live Canva file`, url: SJB_TEAM_CARD_CANVA[team] })),
+    specs: ['Designer-supplied layered Canva templates, English: Feed 4:5 1080 × 1350, Square 1:1 1080 × 1080 and Story 9:16 1080 × 1920 pages in one design per team. Player social banners are Square and Story only, one row per player.'],
+    direction: ['Swap the player photo with Replace; edit names, position, date, venue and stats. South Alabama first/left, Fresno State second/right. Canva links are public view. These live files are the baseline; the earlier generated jersey profile templates remain source material.'],
+    open: ['Spanish (ES) versions pending.', 'Stats to be re-checked before posting.', 'Team logo use pending approval.', 'Fresno State player banners to be supplied.'],
   },
   {
     id: 'application-template-refresh', name: 'AV and document templates · Styled source refresh', tier: 2, status: 'in review', updated: '2026-12-11',

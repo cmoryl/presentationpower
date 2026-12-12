@@ -78,3 +78,5 @@
 
 - Bowl single-team pages project access-filtered existing asset catalogues through `sjb-team-assets`, retaining persisted removals and share exclusions; all four routes use the same page body — why: team browsing must not duplicate files or widen release access.
 - Outside-vendor social handoffs project `sjb-vendor-packs` on app/share Social sets, with foldered ZIPs plus individual current PNGs and explicit EGC approval warnings; restricted artist originals, fonts and instructions stay excluded — why: account-free vendor access must not imply release approval or widen source access.
+
+- Team player cards and player social banners read `sjb-team-cards` (per-team Canva link, template sizes, per-player banner rows); team pages, their share mirrors, the production register section and the asset index all project it — why: adding a player is one data row, and both teams stay in South Alabama → Fresno State order.
