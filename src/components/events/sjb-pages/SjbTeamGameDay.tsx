@@ -1,0 +1,58 @@
+import { useEffect, useState } from 'react';
+import { CalendarPlus, ExternalLink, MapPin, Ticket } from 'lucide-react';
+import { Badge, Button } from '@/design-system/element';
+import { SJB_EVENT } from '@/lib/san-juan-bowl';
+import { SJB_FAN_TIMELINE } from '@/lib/sjb-game-day';
+
+/** Home-campus time zones used only to convert the announced kickoff instant. */
+export const SJB_TEAM_HOME_ZONE = {
+  away: { zone: 'America/Chicago', label: 'Mobile, Alabama time' },
+  home: { zone: 'America/Los_Angeles', label: 'Fresno, California time' },
+} as const;
+
+export function sjbKickoffIn(zone: string): string {
+  return new Intl.DateTimeFormat('en-US', { timeZone: zone, weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(new Date(SJB_EVENT.kickoffUtc));
+}
+
+function useCountdown() {
+  const [now, setNow] = useState<number | null>(null);
+  useEffect(() => { setNow(Date.now()); const t = setInterval(() => setNow(Date.now()), 60_000); return () => clearInterval(t); }, []);
+  if (now === null) return null;
+  const ms = new Date(SJB_EVENT.kickoffUtc).getTime() - now;
+  if (ms <= 0) return 'Game day has arrived';
+  const d = Math.floor(ms / 86_400_000), h = Math.floor(ms / 3_600_000) % 24, m = Math.floor(ms / 60_000) % 60;
+  return `${d} day${d === 1 ? '' : 's'} · ${h} hr · ${m} min to kickoff`;
+}
+
+export interface SjbTeamGameDayProps { side: 'away' | 'home'; teamName: string; className?: string }
+export function SjbTeamGameDay({ side, teamName, className }: SjbTeamGameDayProps) {
+  const countdown = useCountdown();
+  const home = SJB_TEAM_HOME_ZONE[side];
+  const times = [
+    ['San Juan (stadium)', SJB_EVENT.localKickoffLabel.replace(' · San Juan time', '')],
+    [home.label, sjbKickoffIn(home.zone)],
+    ['US Eastern', sjbKickoffIn('America/New_York')],
+  ] as const;
+  return <section id="game-day" aria-labelledby="game-day-title" className={className}>
+    <h2 id="game-day-title" className="text-2xl font-bold">Game day</h2>
+    <p className="mt-2 text-muted-foreground">{SJB_EVENT.datesLabel} · {SJB_EVENT.venue}, {SJB_EVENT.city}</p>
+    <p className="mt-3 text-lg font-semibold" aria-live="polite">{countdown ?? '\u00a0'}</p>
+    <div className="mt-5 grid gap-6 lg:grid-cols-2">
+      <div>
+        <h3 className="text-sm font-semibold uppercase text-muted-foreground">Kickoff for {teamName} fans</h3>
+        <dl className="mt-3 divide-y divide-border rounded-md border border-border">{times.map(([k, v]) => <div key={k} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3"><dt className="text-sm text-muted-foreground">{k}</dt><dd className="font-semibold">{v}</dd></div>)}</dl>
+      </div>
+      <div>
+        <h3 className="text-sm font-semibold uppercase text-muted-foreground">Fan timeline</h3>
+        <ol className="mt-3 divide-y divide-border rounded-md border border-border">{SJB_FAN_TIMELINE.map(e => <li key={e.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3"><span className="font-medium">{e.label}</span><span className="flex items-center gap-2 text-sm">{e.status === 'tbc' ? <Badge variant="outline">To be confirmed</Badge> : <span className="font-semibold">{e.timing}</span>}</span></li>)}</ol>
+        <p className="mt-2 text-xs text-muted-foreground">Only kickoff is announced. Other times will be added once the organisers confirm them.</p>
+      </div>
+    </div>
+    <div className="mt-6 grid gap-3 sm:flex sm:flex-wrap">
+      <Button asChild><a href={SJB_EVENT.ticketsUrl} target="_blank" rel="noreferrer"><Ticket aria-hidden />Buy tickets</a></Button>
+      <Button asChild variant="outline"><a href={SJB_EVENT.calendarUrl}><CalendarPlus aria-hidden />Add to calendar</a></Button>
+      <Button asChild variant="outline"><a href={SJB_EVENT.directionsUrl} target="_blank" rel="noreferrer"><MapPin aria-hidden />Directions</a></Button>
+      <Button asChild variant="outline"><a href={SJB_EVENT.websiteUrl} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Official website</a></Button>
+    </div>
+  </section>;
+}
