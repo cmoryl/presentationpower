@@ -866,3 +866,4 @@
 - [x] Bowl home: recent updates white title area removed, field lines kept (controls moved under the cards); Billboards page top redesigned (navy header, size shapes, jump links, set cards) (2026-12-12).
 - Bowl: written spec/direction/open-item lists fold into a closed "View more details" accordion (Production page and area pages)
 - Tailgate: two realistic entry photo-op wall scenes (golden hour; blue hour with fans) added to the photo wall section
+- Bowl: shared look across all Bowl pages (stripe under the title strip, navy page openings, slanted gold-marked headings, navy/gold menus and share tabs)

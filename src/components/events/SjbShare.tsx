@@ -11,6 +11,7 @@ import { Button } from '@/design-system/element';
 import { NEXT_APP_ORIGIN } from "@/lib/next-event";
 import logoColor from "@/assets/san-juan-bowl/sjb-logo-color.svg.asset.json";
 import { SJB_COLORS } from "@/lib/san-juan-bowl";
+import "@/styles/sjb-site-look.css";
 
 // Local tokens only: the outer Element navigation keeps its own theme.
 const bowlTokens = Object.fromEntries(SJB_COLORS.map(colour => [`--sjb-${colour.id}`, colour.hex])) as CSSProperties;
@@ -126,7 +127,7 @@ function ShareShell({ children }: { children: ReactNode }) {
     nav.scrollBy({ left: direction * nav.clientWidth * 0.75, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   };
   return (
-    <div className="min-h-dvh bg-background text-foreground">
+    <div className="min-h-dvh bg-background text-foreground" style={bowlTokens}>
       <header data-sjb-share-header className="sticky top-0 z-20 border-b border-border bg-background/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-6 py-3">
           <Link to={SHARE_PATHS.kit} preload="intent" aria-label="San Juan Bowl brand kit" className="flex min-h-11 items-center gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-ring">
@@ -144,7 +145,7 @@ function ShareShell({ children }: { children: ReactNode }) {
                 activeOptions={{ exact: true }}
                 aria-current={pathname === SHARE_PATHS[t.page] ? 'page' : undefined}
                 className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-md px-3 text-sm font-semibold text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
-                activeProps={{ className: "bg-muted !text-foreground" }}
+                activeProps={{ className: "!text-white" }}
               >
                 {t.label}
               </Link>
