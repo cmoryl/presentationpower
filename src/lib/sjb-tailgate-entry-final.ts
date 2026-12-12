@@ -18,6 +18,12 @@ import i04 from "@/assets/sjb-tailgate-entry/final/04_Portal-Entrada_ENTRADA-v2_
 import p05 from "@/assets/sjb-tailgate-entry/final/05_Entry-Photo-Op-Wall_20ft-x-12ft.pdf.asset.json";
 import i05 from "@/assets/sjb-tailgate-entry/final/05_Entry-Photo-Op-Wall_20ft-x-12ft.png.asset.json";
 
+import sceneVipGolden from "@/assets/sjb-tailgate-entry/scenes/SJB-Tailgate-VIP-Entrance_Scene_Golden-hour.jpg.asset.json";
+import sceneVipMidday from "@/assets/sjb-tailgate-entry/scenes/SJB-Tailgate-VIP-Entrance_Scene_Midday.jpg.asset.json";
+import sceneVipBlue from "@/assets/sjb-tailgate-entry/scenes/SJB-Tailgate-VIP-Entrance_Scene_Blue-hour.jpg.asset.json";
+import scenePortalV1 from "@/assets/sjb-tailgate-entry/scenes/SJB-Tailgate-Entrance-Portal_Scene_ENTRADA-v1.jpg.asset.json";
+import scenePortalV2 from "@/assets/sjb-tailgate-entry/scenes/SJB-Tailgate-Entrance-Portal_Scene_ENTRADA-v2.jpg.asset.json";
+
 export type SjbTailgateEntryGroup = "vip" | "barrier" | "portal" | "photo-wall";
 export interface SjbTailgateEntryFinalPiece {
   id: string; group: SjbTailgateEntryGroup; label: string;
@@ -63,3 +69,19 @@ export function tailgateEntryPieces(group: SjbTailgateEntryGroup) { return SJB_T
 
 /** Pointer paths of the entry-area versions these files replaced; the asset index keeps them out of every listing. */
 export const SJB_TAILGATE_ENTRY_SUPERSEDED_PATHS = /sjb-entrances\/vip-header\.|sjb-tailgate-live\/tailgate-live-(?:stadium-header|barrier|photo-wall)\.|sjb-tailgate-reviews\/tailgate-(?:stadium-header-review|barrier-review|photo-wall-study)\.|sjb-tailgate-photo-wall\/|sjb-tailgate-vector-svg-set|sjb-tailgate-entrance-navy-gold/;
+
+/** Realistic event scenes of the entry areas, for visualisation only. The plaza, truss and lighting are
+ *  AI-rendered from a to-scale elevation of the supplied sizes; the signs are the final print previews placed
+ *  at their own proportions, never stretched (scripts/sjb-tailgate-entry/scene_place.py). */
+export const SJB_TAILGATE_ENTRY_SCENES = {
+  title: "In the plaza · realistic scenes",
+  note: "Visualisation only, not a print file or a site survey. The surroundings, truss and lighting are AI-rendered from the supplied sizes; the signs are the final print files placed at their own proportions. The exact spot, the truss build and the surroundings are illustrative until the vendor confirms them.",
+  scenes: [
+    { id: "vip-golden-hour", groups: ["vip", "barrier"], pieces: ["01", "02"], label: "VIP entrance · golden hour", spec: "12 ft gate · 16 ft × 3 ft header · 7 ft 6 in × 3 ft barricade covers", image: sceneVipGolden.url, file: sceneVipGolden.original_filename },
+    { id: "vip-midday", groups: ["vip", "barrier"], pieces: ["01", "02"], label: "VIP entrance · midday", spec: "12 ft gate · 16 ft × 3 ft header · 7 ft 6 in × 3 ft barricade covers", image: sceneVipMidday.url, file: sceneVipMidday.original_filename },
+    { id: "vip-blue-hour", groups: ["vip", "barrier"], pieces: ["01", "02"], label: "VIP entrance · blue hour, crowd arriving", spec: "12 ft gate · 16 ft × 3 ft header · 7 ft 6 in × 3 ft barricade covers", image: sceneVipBlue.url, file: sceneVipBlue.original_filename },
+    { id: "portal-v2", groups: ["portal"], pieces: ["04"], label: "Stadium entrance portal · ENTRADA v2", spec: "42 ft × 13 ft structure · 40 ft × 4 ft header", image: scenePortalV2.url, file: scenePortalV2.original_filename },
+    { id: "portal-v1", groups: ["portal"], pieces: ["03"], label: "Stadium entrance portal · ENTRADA v1", spec: "42 ft × 13 ft structure · 40 ft × 4 ft header", image: scenePortalV1.url, file: scenePortalV1.original_filename },
+  ],
+} as const;
+export function tailgateEntryScenes(group: SjbTailgateEntryGroup) { return SJB_TAILGATE_ENTRY_SCENES.scenes.filter(scene => (scene.groups as readonly string[]).includes(group)); }

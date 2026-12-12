@@ -862,3 +862,4 @@
 - [x] Bowl home: recent updates slider runs full width; December 12 releases added (2026-12-12).
 - [x] Bowl home: recent updates bar framed with field lines (hash marks, yard numbers, gold marker) that travel with the cards (2026-12-12).
 - [x] Bowl home: recent updates field lines weathered (chipped paint, turf grain, mowing stripes, arrows, extra hash rows) (2026-12-12).
+- [x] Tailgate: realistic VIP entrance scenes (golden hour, midday, blue hour) and stadium entrance portal scenes (ENTRADA v1, v2) from the final print files; angled view not published, proportions did not hold (2026-12-12).

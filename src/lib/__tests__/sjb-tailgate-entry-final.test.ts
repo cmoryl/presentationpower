@@ -60,3 +60,19 @@ describe("Final Tailgate entry-area print files (December 12)", () => {
       expect(bowlAssetsForAccess(signedIn, share, admin).filter(a => old.has(a.url)).map(a => a.title)).toEqual([]);
   });
 });
+
+describe("Tailgate entry-area realistic scenes", () => {
+  it("shows three VIP entrance scenes and both ENTRADA portal versions, each with a saved picture", async () => {
+    const { SJB_TAILGATE_ENTRY_SCENES, tailgateEntryScenes } = await import("@/lib/sjb-tailgate-entry-final");
+    expect(tailgateEntryScenes("vip")).toHaveLength(3);
+    expect(tailgateEntryScenes("portal").map(scene => scene.id)).toEqual(["portal-v2", "portal-v1"]);
+    expect(tailgateEntryScenes("photo-wall")).toHaveLength(0);
+    for (const scene of SJB_TAILGATE_ENTRY_SCENES.scenes) { expect(scene.image).toMatch(/^\/__l5e\/assets-v1\//); expect(scene.file).toMatch(/\.jpg$/); }
+    expect(SJB_TAILGATE_ENTRY_SCENES.note).toMatch(/Visualisation only/);
+  });
+  it("states the supplied sizes on every scene", async () => {
+    const { tailgateEntryScenes } = await import("@/lib/sjb-tailgate-entry-final");
+    for (const scene of tailgateEntryScenes("vip")) expect(scene.spec).toContain("16 ft × 3 ft header");
+    for (const scene of tailgateEntryScenes("portal")) expect(scene.spec).toContain("40 ft × 4 ft header");
+  });
+});

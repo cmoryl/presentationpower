@@ -42,3 +42,4 @@
 - Byte-verified Bowl duplicate references resolve through `sjb-asset-canonical`; retain all immutable pointers and hosted copies — why: one active URL must not break issued historical links.
 
 - Bowl lifecycle annotations require recorded registry or explicit-label evidence; review suggestions live only in docs and never feed status or public access — why: metadata organisation must not invent approval.
+- Tailgate entry-area realistic scenes come from `SJB_TAILGATE_ENTRY_SCENES` and render inside the existing entry sections; artwork is placed on rendered placeholder panels at its own proportions by `scripts/sjb-tailgate-entry/scene_place.py`, never stretched or redrawn by an image model — why: a scene that distorts a sign misstates the print size.
