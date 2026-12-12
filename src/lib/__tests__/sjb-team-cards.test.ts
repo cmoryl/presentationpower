@@ -21,16 +21,22 @@ describe('team player cards and social banners', () => {
       }
     });
   }
-  it('has #4 Bishop Davenport, QB for South Alabama and an empty Fresno State list', () => {
+  it('has #4 Bishop Davenport, QB for South Alabama and four Fresno State players in the supplied order', () => {
     const [p, ...rest] = SJB_PLAYER_SOCIAL_BANNERS['south-alabama'];
     expect(rest).toHaveLength(0);
     expect([p?.number, p?.name, p?.position]).toEqual([4, 'Bishop Davenport', 'QB']);
     expect(p?.squareImg.file).toBe('sjb-team-southalabama-socialbanner-04-davenport-square-en-1080x1080.jpg');
     expect(p?.storyImg.file).toBe('sjb-team-southalabama-socialbanner-04-davenport-story-en-1080x1920.jpg');
-    expect(SJB_PLAYER_SOCIAL_BANNERS['fresno-state']).toEqual([]);
+    const fresno = SJB_PLAYER_SOCIAL_BANNERS['fresno-state'];
+    expect(fresno.map(f => [f.number, f.name, f.position])).toEqual([[7, 'Jayden Mandal', 'QB'], [5, 'Josiah Freeman', 'WR'], [6, 'Bryson Donelson', 'RB'], [11, 'Dylan Hampsten', 'DL']]);
+    for (const f of fresno) {
+      const slug = `${String(f.number).padStart(2, '0')}-${f.name.split(' ')[1]!.toLowerCase()}`;
+      expect(f.squareImg.file).toBe(`sjb-team-fresnostate-socialbanner-${slug}-square-en-1080x1080.jpg`);
+      expect(f.storyImg.file).toBe(`sjb-team-fresnostate-socialbanner-${slug}-story-en-1080x1920.jpg`);
+    }
   });
-  it('registers all 8 images as Current with their live Canva source, on team pages and share', () => {
-    expect(SJB_TEAM_CARD_ASSETS).toHaveLength(8);
+  it('registers all 16 images as Current with their live Canva source, on team pages and share', () => {
+    expect(SJB_TEAM_CARD_ASSETS).toHaveLength(16);
     const pub = indexedMasterAssets(sjbMasterAssets(), false, true);
     for (const c of SJB_TEAM_CARD_ASSETS) {
       const row = SJB_ASSET_INDEX.find(a => a.url === c.url);

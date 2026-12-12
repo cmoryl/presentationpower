@@ -14,6 +14,7 @@ import { SJB_TAILGATE_STAGE_PACKAGE } from "./sjb-tailgate-stage";
 import { SJB_TEAM_MATCHUP_STACKED } from "./sjb-team-matchup";
 import { SJB_HERO_PLATES } from "./sjb-hero-plates";
 import { SJB_MOBILE_TICKET_BANNER } from "./sjb-ticketera-sizes";
+import { SJB_PLAYER_CARD_TEMPLATES } from "./sjb-team-cards";
 
 export interface SjbRecentUpdate {
   title: string;
@@ -35,6 +36,13 @@ const bowlKitDate = new Date(`${bowlKit.released}T00:00:00Z`).toLocaleDateString
 });
 
 export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
+  {
+    title: "Player card templates + player social banners",
+    detail: "Player card templates + player social banners (square & story) added to team pages and Print.",
+    date: "Dec 12, 2026",
+    image: SJB_PLAYER_CARD_TEMPLATES[0]?.image ?? socialPosts.url,
+    link: { to: "/events/san-juan-bowl/teams/south-alabama", hash: "player-card-templates" },
+  },
   {
     title: "Approved: mobile ticket banner for Ticketera digital tickets",
     detail: "Apple Wallet 640 × 172 and Google Wallet 1,032 × 336, English and Spanish. Approved Dec 11, 2026.",

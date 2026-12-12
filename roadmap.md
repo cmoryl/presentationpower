@@ -827,4 +827,4 @@
 - [x] Verify 50 focused tests, full TypeScript, latest build and 15 public desktop/phone pages; record evidence and remaining failures in `docs/SJB-ENGINEERING-AUDIT-2026-12-11.md`.
 - [ ] Signed-in/admin browser verification remains blocked: no matching owner session and temporary test-user creation returns HTTP 500. Full suite retains 19 unrelated/stale failures in 12 files; do not rewrite expectations without a content-owner decision.
 - [x] Player card templates (live Canva, 3 sizes per team) and South Alabama #4 Davenport social banners on team pages, share mirrors, production register and asset index.
-- [ ] Fresno State player social banners: waiting on the four players' images (part 2).
+- [x] Fresno State player social banners: #7 Mandal, #5 Freeman, #6 Donelson, #11 Hampsten; recent-updates card added.

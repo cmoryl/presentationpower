@@ -7,6 +7,14 @@ import fsSquare from '@/assets/sjb-team-cards/sjb-team-fresnostate-playercard-sq
 import fsStory from '@/assets/sjb-team-cards/sjb-team-fresnostate-playercard-story-en-1080x1920.jpg.asset.json';
 import sa04Square from '@/assets/sjb-team-cards/sjb-team-southalabama-socialbanner-04-davenport-square-en-1080x1080.jpg.asset.json';
 import sa04Story from '@/assets/sjb-team-cards/sjb-team-southalabama-socialbanner-04-davenport-story-en-1080x1920.jpg.asset.json';
+import fs07Square from '@/assets/sjb-team-cards/sjb-team-fresnostate-socialbanner-07-mandal-square-en-1080x1080.jpg.asset.json';
+import fs07Story from '@/assets/sjb-team-cards/sjb-team-fresnostate-socialbanner-07-mandal-story-en-1080x1920.jpg.asset.json';
+import fs05Square from '@/assets/sjb-team-cards/sjb-team-fresnostate-socialbanner-05-freeman-square-en-1080x1080.jpg.asset.json';
+import fs05Story from '@/assets/sjb-team-cards/sjb-team-fresnostate-socialbanner-05-freeman-story-en-1080x1920.jpg.asset.json';
+import fs06Square from '@/assets/sjb-team-cards/sjb-team-fresnostate-socialbanner-06-donelson-square-en-1080x1080.jpg.asset.json';
+import fs06Story from '@/assets/sjb-team-cards/sjb-team-fresnostate-socialbanner-06-donelson-story-en-1080x1920.jpg.asset.json';
+import fs11Square from '@/assets/sjb-team-cards/sjb-team-fresnostate-socialbanner-11-hampsten-square-en-1080x1080.jpg.asset.json';
+import fs11Story from '@/assets/sjb-team-cards/sjb-team-fresnostate-socialbanner-11-hampsten-story-en-1080x1920.jpg.asset.json';
 
 /** Designer-supplied live Canva player-card templates and player social banners (Dec 12, 2026). */
 export const SJB_TEAM_CARD_UPDATED = '2026-12-12';
@@ -42,7 +50,12 @@ export const SJB_PLAYER_SOCIAL_BANNERS: Record<SjbTeamId, readonly SjbPlayerSoci
   'south-alabama': [
     { number: 4, name: 'Bishop Davenport', position: 'QB', squareImg: file(sa04Square), storyImg: file(sa04Story) },
   ],
-  'fresno-state': [],
+  'fresno-state': [
+    { number: 7, name: 'Jayden Mandal', position: 'QB', squareImg: file(fs07Square), storyImg: file(fs07Story) },
+    { number: 5, name: 'Josiah Freeman', position: 'WR', squareImg: file(fs05Square), storyImg: file(fs05Story) },
+    { number: 6, name: 'Bryson Donelson', position: 'RB', squareImg: file(fs06Square), storyImg: file(fs06Story) },
+    { number: 11, name: 'Dylan Hampsten', position: 'DL', squareImg: file(fs11Square), storyImg: file(fs11Story) },
+  ],
 };
 
 export interface SjbTeamCardAsset { id: string; teamId: SjbTeamId; title: string; file: string; url: string; width: number; height: number; canvaUrl: string; template: boolean }

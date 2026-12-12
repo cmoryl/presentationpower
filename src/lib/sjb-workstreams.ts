@@ -93,7 +93,7 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     links: SJB_TEAM_CARD_ORDER.map(team => ({ label: `${SJB_TEAM_CARD_NAMES[team]} · Live Canva file`, url: SJB_TEAM_CARD_CANVA[team] })),
     specs: ['Designer-supplied layered Canva templates, English: Feed 4:5 1080 × 1350, Square 1:1 1080 × 1080 and Story 9:16 1080 × 1920 pages in one design per team. Player social banners are Square and Story only, one row per player.'],
     direction: ['Swap the player photo with Replace; edit names, position, date, venue and stats. South Alabama first/left, Fresno State second/right. Canva links are public view. These live files are the baseline; the earlier generated jersey profile templates remain source material.'],
-    open: ['Spanish (ES) versions pending.', 'Stats to be re-checked before posting.', 'Team logo use pending approval.', 'Fresno State player banners to be supplied.'],
+    open: ['Spanish (ES) versions pending.', 'Stats to be re-checked before posting.', 'Team logo use pending approval.'],
   },
   {
     id: 'application-template-refresh', name: 'AV and document templates · Styled source refresh', tier: 2, status: 'in review', updated: '2026-12-11',
