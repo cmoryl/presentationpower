@@ -95,6 +95,24 @@
 .sjb-team-opponent:hover { box-shadow: 0 0 0 2px var(--sjb-gold); }
 .sjb-team-opponent > svg { color: var(--sjb-gold); }
 
+/* Downloads */
+.sjb-team-downloads > [aria-label="Selected asset downloads"] {
+  --background: var(--sjb-navy); --foreground: var(--sjb-white);
+  --secondary: color-mix(in srgb, var(--sjb-white) 12%, var(--sjb-navy)); --secondary-foreground: var(--sjb-white);
+  --accent: color-mix(in srgb, var(--sjb-white) 14%, var(--sjb-navy)); --accent-foreground: var(--sjb-white);
+  --muted: color-mix(in srgb, var(--sjb-white) 8%, var(--sjb-navy));
+  --border: color-mix(in srgb, var(--sjb-white) 22%, var(--sjb-navy)); --input: color-mix(in srgb, var(--sjb-white) 30%, var(--sjb-navy));
+  --primary: var(--sjb-gold); --primary-foreground: var(--sjb-navy); --ring: var(--sjb-gold);
+  color: var(--sjb-white); border: 0; border-bottom: 4px solid var(--sjb-gold); border-radius: 0.375rem; padding: 0.875rem 1rem;
+}
+.sjb-team-download-count { margin-left: 0.375rem; font-family: var(--font-mono, monospace); font-size: 0.75rem; font-weight: 500; opacity: 0.7; }
+.sjb-team-download-shelf { border-bottom: 2px solid var(--sjb-navy); }
+.sjb-team-download { background: var(--card); border: 1px solid var(--border); transition: translate 180ms ease, box-shadow 180ms ease, border-color 180ms ease; }
+.sjb-team-download:hover, .sjb-team-download:focus-within { translate: 0 -3px; border-color: var(--sjb-navy); box-shadow: 0 0 0 2px var(--sjb-gold), var(--shadow-md); }
+.sjb-team-download-thumb { background: var(--sjb-navy); color: var(--sjb-white); }
+.sjb-team-download-format { padding: 0.125rem 0.5rem; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; background: var(--sjb-gold); color: var(--sjb-navy); }
+.sjb-team-download h4 { font-family: inherit; }
+
 @media (max-width: 1023px) {
   .sjb-team-scoreboard > div:nth-child(odd) { border-left: 0; }
   .sjb-team-scoreboard > div:nth-child(n+3) { border-top: 1px solid var(--border); }
@@ -110,7 +128,7 @@
   .sjb-team-player-filters > button { flex: 1 1 auto; padding-inline: 0.5rem; font-size: 0.75rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sjb-team-player-tile, .sjb-team-player-tile img, .sjb-team-template, .sjb-team-asset, .sjb-team-link-tile { transition: none; }
-  .sjb-team-player-tile:hover, .sjb-team-template:hover { translate: none; }
+  .sjb-team-player-tile, .sjb-team-player-tile img, .sjb-team-template, .sjb-team-asset, .sjb-team-link-tile, .sjb-team-download { transition: none; }
+  .sjb-team-player-tile:hover, .sjb-team-template:hover, .sjb-team-download:hover, .sjb-team-download:focus-within { translate: none; }
   .sjb-team-player-tile:hover img { scale: none; }
 }
