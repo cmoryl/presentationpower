@@ -43,4 +43,5 @@
 
 - Bowl area pages use one section nav that is a sticky left "On this page" list on desktop and a sticky pill row on phones; the area-wide file strip sits last as "All area files" — why: sections must be reachable before long galleries.
 - Bowl pinned menus use a compact single row with explicit overflow arrows; active-item visibility scrolls only its own nav container — why: browsing must not hide destinations or jump the page while reading.
+- Final-shirt photographic examples use `sjb-shirt-mockups` and the existing private asset rewriter, with exact Illustrator artboard ink on generated blanks and admin-only rendering — why: realistic garment presentation must not redraw issued artwork or release private comps.
 - Bowl home area directory shows all six registry-owned groups by default with category/search filters and direct tool links; previews remain curated existing public examples and unavailable areas stay disabled — why: the home must reveal available material without expanding access or loading the full asset catalogue.

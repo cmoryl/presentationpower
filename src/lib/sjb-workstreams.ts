@@ -22,6 +22,7 @@ import { SJB_TEAM_LOGO_DOWNLOADS, SJB_TEAM_LOGO_LIBRARY, SJB_TEAM_UNIVERSITY_GUI
 import { SJB_TAILGATE_WHITE_BANNER } from "./sjb-event-signs";
 import { SJB_HOTEL_ELEVATORS } from "./sjb-hotel-elevators";
 import { SJB_APPROVED_SHIRT } from "./sjb-approved-shirt";
+import { SJB_SHIRT_MOCKUPS } from "./sjb-shirt-mockups";
 import elevatorTwoDoorsPack from "@/assets/sjb-hotel-elevators/sonesta-hotel-elevators-v4.zip.asset.json";
 import { SJB_VARSITY_ANIM_NOTE, SJB_VARSITY_CANVA_MASTER_WHITE, SJB_VARSITY_CANVA_MASTER_WHITE_ES, SJB_VARSITY_CANVA_MASTER, SJB_VARSITY_TEMPLATES } from "./sjb-social-varsity";
 import giftPrintEn from "@/assets/sjb-gift-certificate/SJB-Gift-Certificate-EN-Print-2up.pdf.asset.json";
@@ -65,6 +66,14 @@ export interface SjbWorkstream {
 const masterColours = ["navy", "gold", "sky"].map((id) => SJB_COLORS.find((colour) => colour.id === id)?.hex).join(" / ");
 
 export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
+  {
+    id: 'matchup-tee-photographic-comps', name: 'Matchup tee · Realistic garment examples', tier: 3, status: 'in review', updated: '2026-12-12', adminOnly: true,
+    liveFile: { label: 'Admin-only realistic shirt examples', url: '/events/san-juan-bowl/tshirts#shirt-mockups' },
+    previews: SJB_SHIRT_MOCKUPS.map(mockup => ({ label: `${mockup.label} · Review comp`, url: mockup.image })),
+    specs: ['Two 1152 × 1440 photographic garment comps: navy cotton studio flat lay and hanging shirt. Exact transparent artboard rendered from the final supplied Illustrator master; no generative logo or lettering redraw. Private storage, admin-only viewing; no download controls.'],
+    direction: ['Current issued artwork proportionally composited onto AI-made blank garments with cotton texture and lighting. Designer-authored placement and white ink details preserved. These are simulated products, not event photographs or production masters; the approved original remains unchanged.'],
+    open: ['TransPerfect visual review; garment colour, print size, inks and physical sample approval.', 'Admin browser verification depends on a working signed-in admin session.'],
+  },
   {
     id: 'team-player-profile-templates', name: 'Team player profile templates', tier: 3, status: 'in review', updated: '2026-12-12',
     liveFile: { label: 'Layered team player profile sources', url: '/events/san-juan-bowl/teams/south-alabama#player-profiles' },

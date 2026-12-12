@@ -1,3 +1,9 @@
+## Bowl realistic final-shirt examples · December 12
+- [x] Generate studio and hanging navy cotton blanks and composite the final Illustrator artboard unchanged, preserving transparent white ink and lettering; store both in private comp storage.
+- [x] Add a prominent admin-only Realistic shirt examples section before Merch Mart and a separate review workstream; keep original design approval and private earlier comps unchanged.
+- [x] Four access regression tests pass; public phone/desktop checks confirm private comps absent with no overflow or page errors; anonymous storage access denied and preview build OK. Both composed photographs visually inspected.
+- [ ] Verify admin image signing/enlargement in the live page: test-user creation returns HTTP 500 and no matching owner account is available; no access bypass used.
+
 ## Bowl Event areas redesign · December 12
 - [x] Replace the hidden one-category chooser with an all-areas visual directory, current artwork montages, search, optional category filters and direct links; preserve originals and access rules.
 - [x] Phone 390×844 and desktop 1389×1114: all 14 areas visible, category filtering, backdrop search/clear, disabled Creator Zone and real step-and-repeat navigation verified; no overflow or page errors. Thirteen focused navigation/access tests pass and preview build is OK.

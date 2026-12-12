@@ -7,6 +7,7 @@ import { SjbShirtPhotos } from "./SjbShirtPhotos";
 import { SjbLanyards } from "@/components/events/SjbLanyards";
 import { SJB_BADGE_SIZE } from "@/lib/sjb-merch-comps";
 import { SJB_APPROVED_SHIRT } from "@/lib/sjb-approved-shirt";
+import { SJB_SHIRT_MOCKUPS } from "@/lib/sjb-shirt-mockups";
 import { useSjbIsAdmin } from "@/components/events/SjbPrivateAssets";
 import { PlanZoomFrame } from "@/components/events/PlanZoomFrame";
 import merchMartPrices from "@/assets/sjb-merch/sjb-merch-mart-prices-v2.png.asset.json";
@@ -74,6 +75,16 @@ export function SjbShirtsPage() {
     <p className="mt-3 max-w-3xl text-sm text-muted-foreground">{SJB_APPROVED_SHIRT.note}</p>
     <div className="mt-6 max-w-3xl"><PlanZoomFrame label={SJB_APPROVED_SHIRT.title}><img src={SJB_APPROVED_SHIRT.preview} alt="Final San Juan Bowl matchup T-shirt artwork" className="h-auto w-full" /></PlanZoomFrame></div>
     <Button asChild className="mt-5"><a href={SJB_APPROVED_SHIRT.original} download={SJB_APPROVED_SHIRT.filename}><Download aria-hidden />Original Illustrator file</a></Button>
+    {isAdmin && <section id="shirt-mockups" aria-labelledby="shirt-mockups-heading" className="mt-12 scroll-mt-48 border-t border-border pt-8">
+      <h2 id="shirt-mockups-heading" className="text-2xl font-semibold text-foreground">Realistic shirt examples</h2>
+      <p className="mt-2 max-w-3xl text-sm text-muted-foreground">Final supplied artwork on AI-made navy cotton garments. Admin-only review comps, not product photographs or print approval; garment colour, print size and ink finish are illustrative.</p>
+      <div className="mt-6 grid gap-6 md:grid-cols-2">
+        {SJB_SHIRT_MOCKUPS.map(mockup => <figure key={mockup.id}>
+          <PlanZoomFrame label={`${mockup.label} · Review comp`}><img src={mockup.image} alt={`Final San Juan Bowl matchup artwork on a navy T-shirt · ${mockup.label.toLowerCase()} · illustrative review comp`} width={1152} height={1440} loading="lazy" className="aspect-[4/5] w-full object-contain" /></PlanZoomFrame>
+          <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm"><span className="font-semibold text-foreground">{mockup.label}</span><span className="text-xs text-muted-foreground">Review comp · Not for release</span></figcaption>
+        </figure>)}
+      </div>
+    </section>}
     <section id="merch-mart" className="mt-12 scroll-mt-48 border-t border-border pt-8">
       <h2 className="text-2xl font-semibold text-foreground">Merch Mart price sheet</h2>
       <p className="mt-2 max-w-3xl text-sm text-muted-foreground">Suggested prices in USD, A3 print. Review draft — final pricing and print approval pending.</p>
