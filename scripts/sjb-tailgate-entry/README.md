@@ -11,3 +11,6 @@ Realistic VIP entrance and stadium entrance portal scenes shown on the Tailgate 
    width:height for every panel (spec: 5.33, 2.5, 10).
 
 Angled views are not published: the image model did not hold the 18 x 12 ft gate proportions off-axis.
+
+The entry photo-op wall (20 x 12 ft, spec 1.67) is placed the same way; with people posing in front of it run
+`UNION=1 scene_place.py ...` so every visible piece of the placeholder counts as the one panel.

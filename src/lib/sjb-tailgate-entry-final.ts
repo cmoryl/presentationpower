@@ -22,6 +22,8 @@ import sceneVipGolden from "@/assets/sjb-tailgate-entry/scenes/SJB-Tailgate-VIP-
 import sceneVipMidday from "@/assets/sjb-tailgate-entry/scenes/SJB-Tailgate-VIP-Entrance_Scene_Midday.jpg.asset.json";
 import sceneVipBlue from "@/assets/sjb-tailgate-entry/scenes/SJB-Tailgate-VIP-Entrance_Scene_Blue-hour.jpg.asset.json";
 import scenePortalV1 from "@/assets/sjb-tailgate-entry/scenes/SJB-Tailgate-Entrance-Portal_Scene_ENTRADA-v1.jpg.asset.json";
+import sceneWallGolden from "@/assets/sjb-tailgate-entry/scenes/SJB-Tailgate-Entry-Photo-Wall_Scene_Golden-hour.jpg.asset.json";
+import sceneWallFans from "@/assets/sjb-tailgate-entry/scenes/SJB-Tailgate-Entry-Photo-Wall_Scene_Blue-hour-fans.jpg.asset.json";
 import scenePortalV2 from "@/assets/sjb-tailgate-entry/scenes/SJB-Tailgate-Entrance-Portal_Scene_ENTRADA-v2.jpg.asset.json";
 
 export type SjbTailgateEntryGroup = "vip" | "barrier" | "portal" | "photo-wall";
@@ -82,6 +84,8 @@ export const SJB_TAILGATE_ENTRY_SCENES = {
     { id: "vip-blue-hour", groups: ["vip", "barrier"], pieces: ["01", "02"], label: "VIP entrance · blue hour, crowd arriving", spec: "12 ft gate · 16 ft × 3 ft header · 7 ft 6 in × 3 ft barricade covers", image: sceneVipBlue.url, file: sceneVipBlue.original_filename },
     { id: "portal-v2", groups: ["portal"], pieces: ["04"], label: "Stadium entrance portal · ENTRADA v2", spec: "42 ft × 13 ft structure · 40 ft × 4 ft header", image: scenePortalV2.url, file: scenePortalV2.original_filename },
     { id: "portal-v1", groups: ["portal"], pieces: ["03"], label: "Stadium entrance portal · ENTRADA v1", spec: "42 ft × 13 ft structure · 40 ft × 4 ft header", image: scenePortalV1.url, file: scenePortalV1.original_filename },
+    { id: "photo-wall-golden-hour", groups: ["photo-wall"], pieces: ["05"], label: "Entry photo-op wall · golden hour", spec: "20 ft × 12 ft printed face on a freestanding truss frame", image: sceneWallGolden.url, file: sceneWallGolden.original_filename },
+    { id: "photo-wall-blue-hour", groups: ["photo-wall"], pieces: ["05"], label: "Entry photo-op wall · blue hour, fans posing", spec: "20 ft × 12 ft printed face on a freestanding truss frame", image: sceneWallFans.url, file: sceneWallFans.original_filename },
   ],
 } as const;
 export function tailgateEntryScenes(group: SjbTailgateEntryGroup) { return SJB_TAILGATE_ENTRY_SCENES.scenes.filter(scene => (scene.groups as readonly string[]).includes(group)); }

@@ -3,15 +3,17 @@ Each panel is found by colour, fitted with a four-corner quad and the real artwo
 people or objects in front of a panel stay in front. Prints each panel's measured width:height so the
 scene can be checked against the print spec (header 16:3 = 5.33, barricade cover 7.5:3 = 2.5, portal 40:4 = 10).
 Usage: place.py scene.png out.jpg header.png [barrier.png]"""
-import sys, cv2, numpy as np
+import sys, os, cv2, numpy as np
 scene=cv2.imread(sys.argv[1]); H,W=scene.shape[:2]
 import os
 FIT=os.environ.get('FIT','1')=='1'
 header=cv2.imread(sys.argv[3]); barrier=cv2.imread(sys.argv[4]) if len(sys.argv)>4 and sys.argv[4]!='-' else None
 hsv=cv2.cvtColor(scene,cv2.COLOR_BGR2HSV)
 m=((hsv[...,0]>138)&(hsv[...,0]<162)&(hsv[...,1]>170)&(hsv[...,2]>90)).astype(np.uint8)*255
-m=cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((5,5),np.uint8))
-n,lab,st,_=cv2.connectedComponentsWithStats(m)
+m=cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((3,3) if os.environ.get('UNION')=='1' else (5,5),np.uint8))
+if os.environ.get('UNION')=='1':   # one panel partly hidden by people: treat every placeholder pixel as the same panel
+    lab=(m>0).astype(np.int32); n=2; st=np.zeros((2,5),np.int64); st[1,4]=int((m>0).sum())
+else: n,lab,st,_=cv2.connectedComponentsWithStats(m)
 out=scene.astype(np.float32); V=hsv[...,2].astype(np.float32)
 panels=[]
 for i in range(1,n):

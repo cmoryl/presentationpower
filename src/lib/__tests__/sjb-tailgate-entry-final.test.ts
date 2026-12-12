@@ -66,7 +66,7 @@ describe("Tailgate entry-area realistic scenes", () => {
     const { SJB_TAILGATE_ENTRY_SCENES, tailgateEntryScenes } = await import("@/lib/sjb-tailgate-entry-final");
     expect(tailgateEntryScenes("vip")).toHaveLength(3);
     expect(tailgateEntryScenes("portal").map(scene => scene.id)).toEqual(["portal-v2", "portal-v1"]);
-    expect(tailgateEntryScenes("photo-wall")).toHaveLength(0);
+    expect(tailgateEntryScenes("photo-wall")).toHaveLength(2);
     for (const scene of SJB_TAILGATE_ENTRY_SCENES.scenes) { expect(scene.image).toMatch(/^\/__l5e\/assets-v1\//); expect(scene.file).toMatch(/\.jpg$/); }
     expect(SJB_TAILGATE_ENTRY_SCENES.note).toMatch(/Visualisation only/);
   });
@@ -74,5 +74,7 @@ describe("Tailgate entry-area realistic scenes", () => {
     const { tailgateEntryScenes } = await import("@/lib/sjb-tailgate-entry-final");
     for (const scene of tailgateEntryScenes("vip")) expect(scene.spec).toContain("16 ft × 3 ft header");
     for (const scene of tailgateEntryScenes("portal")) expect(scene.spec).toContain("40 ft × 4 ft header");
+    expect(tailgateEntryScenes("photo-wall").map(scene => scene.id)).toEqual(["photo-wall-golden-hour", "photo-wall-blue-hour"]);
+    for (const scene of tailgateEntryScenes("photo-wall")) expect(scene.spec).toContain("20 ft × 12 ft");
   });
 });
