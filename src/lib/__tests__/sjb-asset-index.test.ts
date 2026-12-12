@@ -35,7 +35,7 @@ describe('Bowl asset organisation', () => {
       expect(visible.find(asset => asset.url === url)?.areas).toContain('Signage');
     }
   });
-  it('adds exactly two editable diagonal reviews without changing the three current originals', () => {
+  it('lists the two released diagonal styles as current beside the three supplied originals', () => {
     expect(SJB_REGISTRATION_TABLE_WRAPS).toHaveLength(5);
     const reviews = SJB_REGISTRATION_TABLE_WRAPS.filter(face => !face.supplied);
     expect(reviews.map(face => face.colour)).toEqual(['sky', 'gold']);
@@ -43,7 +43,8 @@ describe('Bowl asset organisation', () => {
     for (const face of reviews) {
       expect(face.wIn).toBe(30); expect(face.hIn).toBe(30);
       expect(face.svg).toMatch(/\/table-wrap-side-cube-registration-(sky|gold)-diagonal-review\.svg$/);
-      expect(SJB_ASSET_INDEX.find(asset => asset.url === face.pdf)?.status).toBe('In progress');
+      expect(face.status).toBe('Released · December 12, 2026');
+      expect(SJB_ASSET_INDEX.find(asset => asset.url === face.pdf)?.status).toBe('Current');
       expect(sjbMasterAssets().some(asset => asset.url === face.svg)).toBe(true);
     }
   });

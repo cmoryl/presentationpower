@@ -69,13 +69,13 @@ const SJB_SUPPLIED_REGISTRATION_TABLE_WRAPS = [
   return { ...w, file, wIn: 30, hIn: 30, png: url(file, "png"), pdf: url(file, "pdf"), svg: "", supplied: true, status: "Current supplied original" };
 });
 
-/** Screenshot-led additions; supplied originals and approval states remain unchanged. */
+/** Screenshot-led additions, released by TransPerfect on 2026-12-12; supplied originals remain unchanged. */
 export const SJB_REGISTRATION_CUBE_REVIEWS = [
   { colour: "sky", title: "Registration cube · Blue diagonal style" },
   { colour: "gold", title: "Registration cube · Yellow diagonal style" },
 ].map(w => {
   const file = `table-wrap-side-cube-registration-${w.colour}-diagonal-review`;
-  return { ...w, file, wIn: 30, hIn: 30, png: url(file, "png"), pdf: url(file, "pdf"), svg: url(file, "svg"), supplied: false, status: "In progress · Not for release" };
+  return { ...w, file, wIn: 30, hIn: 30, png: url(file, "png"), pdf: url(file, "pdf"), svg: url(file, "svg"), supplied: false, status: "Released · December 12, 2026" };
 });
 export const SJB_REGISTRATION_CUBE_REVIEW_ZIP = url("registration-diagonal-review-sources", "zip");
 export const SJB_REGISTRATION_TABLE_WRAPS = [...SJB_SUPPLIED_REGISTRATION_TABLE_WRAPS, ...SJB_REGISTRATION_CUBE_REVIEWS];

@@ -1,4 +1,3 @@
-import { SjbNotForRelease } from "./SjbNotForRelease";
 import { Download } from "lucide-react";
 import { Button } from "@/design-system/element";
 import { SJB_EVENT_SIGNS, SJB_TAILGATE_LIVE_FILE as LIVE, SJB_TAILGATE_WHITE_BANNER as WHITE, SJB_FOOTBALL_WAYFINDING, SJB_REGISTRATION_TABLE_WRAPS } from "@/lib/sjb-event-signs";
@@ -42,11 +41,11 @@ export function EventSigns() {
       </article>
       <article className="mt-6 border-b border-border pb-6" aria-labelledby="registration-wraps-heading">
         <h3 id="registration-wraps-heading" className="text-lg font-semibold">Registration cubes · All styles</h3>
-        <p className="text-sm text-muted-foreground">30 × 30 in faces · Three supplied originals plus two diagonal review styles. Original files stay unchanged; new reviews require print approval and finishing confirmation.</p>
+        <p className="text-sm text-muted-foreground">30 × 30 in faces · Three supplied originals plus two diagonal styles released on December 12. Original files stay unchanged; bleed and finishing are set with the printer.</p>
         <div className="mt-4 grid gap-6 sm:grid-cols-3">
           {SJB_REGISTRATION_TABLE_WRAPS.map((w) => (
             <div key={w.file}>
-              <div className="relative flex items-center justify-center rounded-md bg-muted p-4"><img src={w.png} alt={w.title} loading="lazy" className="max-h-72 w-auto" />{!w.supplied && <SjbNotForRelease variant="overlay" />}</div>
+              <div className="relative flex items-center justify-center rounded-md bg-muted p-4"><img src={w.png} alt={w.title} loading="lazy" className="max-h-72 w-auto" /></div>
               <h4 className="mt-3 font-semibold">{w.title}</h4>
               {w.svg && <Button asChild size="sm" variant="outline" className="mt-2"><a href={w.svg} download={`${w.file}.svg`}><Download aria-hidden />Live editable SVG</a></Button>}
               <div className="mt-2 flex flex-wrap gap-2">

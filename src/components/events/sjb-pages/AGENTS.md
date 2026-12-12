@@ -68,7 +68,7 @@
 
 - On-field screen requirements share sjb-on-field-screens between the stage page and register; supplied display pixels remain separate from video raster and other stage LEDs — why: mismatched aspect ratios require vendor mapping, not stretched artwork.
 
-- Registration cube additions share SJB_REGISTRATION_TABLE_WRAPS across area previews, sources and Master Assets; screenshot-led SVG/PDF reviews remain distinct from unchanged supplied PDFs and native AI — why: previews and editable links must agree without implying production approval.
+- Registration cube additions share SJB_REGISTRATION_TABLE_WRAPS across area previews, sources and Master Assets; the two screenshot-led diagonal styles were released on 2026-12-12 and list as Current, still distinct from unchanged supplied PDFs and native AI — why: previews and editable links must agree, and a release does not turn a vector file into a native master.
 
 - `released` is a register status shown as "Released · Ready for production" with its own `production-released` group, and the asset index projects released workstreams as `Current`; the Sonesta elevator panels render released artwork with door guides only inside an optional disclosure — why: Chris released the elevators on December 9, so a review or not-for-release marking on them is wrong in every view.
 

@@ -152,8 +152,8 @@ project([...SJB_MOBILE_TICKET_BANNER, { label: 'Mobile ticket banner · full mas
 project(SJB_EMAIL_BANNERS, { area: 'Email', status: 'Current', public: true });
 project(SJB_EVENT_SIGNS, { area: 'Signage', status: 'Current' });
 for (const face of SJB_REGISTRATION_TABLE_WRAPS) {
-  project(face, { area: 'Signage', status: face.supplied ? 'Current' : 'In progress', public: true });
-  project(face, { area: 'Tailgate', status: face.supplied ? 'Current' : 'In progress', public: true });
+  project(face, { area: 'Signage', status: 'Current', public: true });
+  project(face, { area: 'Tailgate', status: 'Current', public: true });
 }
 project(SJB_FOOTBALL_WAYFINDING, { area: 'Signage', status: 'Current', public: true });
 project(SJB_FEATHER_FLAGS, { area: 'Signage', status: 'Current', public: true });
