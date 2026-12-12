@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SJB_TAILGATE_STAGE_FINAL, SJB_TAILGATE_STAGE_FINAL_OPEN_ITEMS, SJB_TAILGATE_STAGE_FINAL_PIECES } from "../sjb-tailgate-stage-final";
+import { SJB_TAILGATE_STAGE_FINAL, SJB_TAILGATE_STAGE_FINAL_OPEN_ITEMS, SJB_TAILGATE_STAGE_FINAL_PIECES, SJB_TAILGATE_STAGE_SCENES } from "../sjb-tailgate-stage-final";
 import { SJB_TAILGATE_STAGE_LOOKS } from "../sjb-tailgate-stage-looks";
 import { SJB_STAGE_ILLUSTRATOR_SETS } from "../sjb-stage-illustrator";
 import { SJB_SELECTABLE_ASSETS } from "../sjb-asset-selection";
@@ -48,5 +48,18 @@ describe("Final Tailgate stage print files (December 12)", () => {
     expect(SJB_DESIGNER_FILES.filter(f => f.files.some(file => old.has(file.url))).map(f => f.id)).toEqual([]);
     expect(bowlAssetsForAccess(true, false, true).filter(a => old.has(a.url)).map(a => a.title)).toEqual([]);
     expect(SJB_WORKSTREAMS.find(w => w.id === "tailgate-illustrator-templates")?.hidden).toBe(true);
+  });
+});
+
+describe("Tailgate stage realistic scenes", () => {
+  it("draws all four strips and both pennants at the same 20 ft length as the print files", () => {
+    const hung = SJB_TAILGATE_STAGE_FINAL_PIECES.filter(p => p.group === "strips" || p.group === "pennants");
+    expect(hung).toHaveLength(6);
+    expect(hung.every(p => p.hIn === SJB_TAILGATE_STAGE_SCENES.hungLengthFt * 12)).toBe(true);
+    expect(SJB_TAILGATE_STAGE_SCENES.hungLengthFt).toBe(20);
+  });
+  it("offers three scene options, each a saved picture", () => {
+    expect(SJB_TAILGATE_STAGE_SCENES.scenes.map(s => s.id)).toEqual(["golden-hour", "blue-hour", "midday"]);
+    expect(SJB_TAILGATE_STAGE_SCENES.scenes.every(s => s.image.startsWith("/__l5e/assets-v1/") && s.file.endsWith(".jpg"))).toBe(true);
   });
 });

@@ -1,7 +1,7 @@
 import { Download } from "lucide-react";
 import { Badge, Button } from "@/design-system/element";
 import { SJB_TAILGATE_STAGE_GROUPS } from "@/lib/sjb-tailgate-stage";
-import { SJB_TAILGATE_STAGE_FINAL as FINAL, SJB_TAILGATE_STAGE_FINAL_OPEN_ITEMS, SJB_TAILGATE_STAGE_FINAL_PIECES } from "@/lib/sjb-tailgate-stage-final";
+import { SJB_TAILGATE_STAGE_FINAL as FINAL, SJB_TAILGATE_STAGE_FINAL_OPEN_ITEMS, SJB_TAILGATE_STAGE_FINAL_PIECES, SJB_TAILGATE_STAGE_SCENES as SCENES } from "@/lib/sjb-tailgate-stage-final";
 import { ProductionVisuals } from "./ProductionVisuals";
 
 export interface TailgateStageLooksProps { className?: string }
@@ -17,6 +17,11 @@ export function TailgateStageLooks({ className }: TailgateStageLooksProps) {
         <Button asChild variant="outline" size="sm" className="min-h-11"><a href={FINAL.readme} download={FINAL.readmeFile}><Download aria-hidden />Print notes</a></Button>
       </div>
       <ProductionVisuals layout="wide" visuals={[{ label: "Proof sheet · all eight pieces at one common scale", image: FINAL.proof, source: `${FINAL.revision}. Finished sizes; viewing proof, not a print file.`, download: FINAL.proofFile, downloadLabel: "Proof sheet PNG" }]} />
+      <section className="mt-8" data-stage-scenes>
+        <h4 className="border-b border-border pb-2 text-base font-semibold">{SCENES.title} <span className="font-normal text-muted-foreground">· {SCENES.scenes.length} options</span></h4>
+        <p className="mt-2 max-w-4xl text-sm text-muted-foreground">{SCENES.note}</p>
+        <ProductionVisuals layout="wide" visuals={SCENES.scenes.map(scene => ({ label: scene.label, image: scene.image, source: "Realistic scene · final print files placed to scale · visualisation only", download: scene.file, downloadLabel: "Scene JPG" }))} />
+      </section>
       <div className="mt-8 space-y-8">
         {SJB_TAILGATE_STAGE_GROUPS.map(group => <section key={group.id} data-stage-group={group.id}>
           <h4 className="border-b border-border pb-2 text-base font-semibold">{group.title} <span className="font-normal text-muted-foreground">· {group.count}</span></h4>

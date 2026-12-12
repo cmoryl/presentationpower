@@ -855,3 +855,4 @@
 - [x] Registration cube diagonal styles (blue, yellow) released December 12: not-for-release labels removed, listed as current everywhere
 - [x] Unused Tailgate / Portón banners (dark live file, white review) unlisted everywhere December 12; archived only
 - [x] Schedule design demos (Feed, Story, Flyer drafts) removed from the Stadium page December 12
+- [x] Tailgate stage realistic scenes (golden hour, blue hour, midday) added to the stage section; banners redrawn at one scale so strips and pennants are all 20 ft (2026-12-12). Open: angled views need more image credits.

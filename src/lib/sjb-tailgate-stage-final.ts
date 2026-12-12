@@ -5,6 +5,9 @@
 import proof from "@/assets/sjb-tailgate-stage/final/00_Proof-Sheet_all-pieces.png.asset.json";
 import zip from "@/assets/sjb-tailgate-stage/final/SJB-Tailgate-Stage-PRINT.zip.asset.json";
 import readme from "@/assets/sjb-tailgate-stage/final/README_Print-Specs.txt.asset.json";
+import sceneGolden from "@/assets/sjb-tailgate-stage/scenes/SJB-Tailgate-Stage_Scene_Golden-hour.jpg.asset.json";
+import sceneBlue from "@/assets/sjb-tailgate-stage/scenes/SJB-Tailgate-Stage_Scene_Blue-hour.jpg.asset.json";
+import sceneMidday from "@/assets/sjb-tailgate-stage/scenes/SJB-Tailgate-Stage_Scene_Midday.jpg.asset.json";
 import p01 from "@/assets/sjb-tailgate-stage/final/01_Strip-Outer-LEFT_TRANSPERFECT_20in-x-20ft.pdf.asset.json";
 import i01 from "@/assets/sjb-tailgate-stage/final/01_Strip-Outer-LEFT_TRANSPERFECT_20in-x-20ft.png.asset.json";
 import p02 from "@/assets/sjb-tailgate-stage/final/02_Strip-Inner-LEFT_SJB-sky_20in-x-20ft.pdf.asset.json";
@@ -63,3 +66,18 @@ export const SJB_TAILGATE_STAGE_FINAL_OPEN_ITEMS = [
   "Vendor to confirm pennant and lower-front sizes: the comp is not drawn to scale for them, and these files follow the labelled 7 ft × 20 ft and 32 ft × 5 ft. A 7 ft pennant would fill the gap between the posts and a 20 ft pennant would reach the ground.",
   "Vendor to confirm bleed and hem or pole-pocket allowances: the files carry 1 in bleed (0.5 in on the badge); ½ in per edge was the allowance confirmed on December 9.",
 ] as const;
+
+/** Realistic event scenes of the stage, for visualisation only. The surroundings (plaza, truss, lighting) are
+ *  AI-rendered; the eight pieces are the final print previews placed at one common scale taken from the
+ *  32 ft lower front, so the four strips and both pennants are each 20 ft long (scripts/sjb-tailgate-stage/scene_place.py). */
+export const SJB_TAILGATE_STAGE_SCENES = {
+  title: "Stage in the plaza · realistic scenes",
+  note: "Visualisation only, not a print file or a site survey. The plaza, truss and lighting are AI-rendered; the banners are the final print files placed to scale: four strips 20 in × 20 ft, two pennants 7 ft × 20 ft, lower front 32 ft × 5 ft, badge 7 ft high. The stage structure itself is illustrative until the vendor confirms the build.",
+  /** Feet. Every hung piece shares this length in the scenes. */
+  hungLengthFt: 20,
+  scenes: [
+    { id: "golden-hour", label: "Golden hour · front view", image: sceneGolden.url, file: sceneGolden.original_filename },
+    { id: "blue-hour", label: "Blue hour · front view, stage lights on", image: sceneBlue.url, file: sceneBlue.original_filename },
+    { id: "midday", label: "Midday · front view", image: sceneMidday.url, file: sceneMidday.original_filename },
+  ],
+} as const;
