@@ -106,19 +106,19 @@ export function SjbHero() {
       {PLATES.map((p, n) => p.feature && <SjbHeroFeature key={p.id} id={p.feature} active={n === i} reduced={reduced} />)}
       <div className="relative mx-auto max-w-7xl px-6 pb-10 pt-[calc(var(--sjb-art-h)+1.5rem)] sm:px-10 sm:pb-14 min-[1200px]:pt-14">
         <div>
-          <p className="flex items-center gap-2 text-base font-bold italic uppercase tracking-wide" style={{ color: gold }}>
+          <p className="sjb-hero-rise flex items-center gap-2 text-base font-bold italic uppercase tracking-wide" style={{ color: gold }}>
             <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 motion-reduce:animate-none" style={{ background: gold }} /><span className="relative inline-flex h-2 w-2 rounded-full" style={{ background: gold }} /></span>
             {SJB_EVENT.matchupLabel}
           </p>
-          <div className="relative mt-4 max-w-[900px] min-[1200px]:max-w-[min(900px,calc(100vw-47.5rem))]">
+          <div className="sjb-hero-rise relative mt-4 max-w-[900px] [--d:120ms] min-[1200px]:max-w-[min(900px,calc(100vw-47.5rem))]">
             <h1 aria-label={SJB_EVENT.shortName}>
               <SjbHeroLettering face={colours.face} shadow={colours.shadow} aria-hidden className="block h-auto w-full" />
             </h1>
           </div>
-          <p className="mt-3 text-base font-medium uppercase tracking-wide text-white/90 sm:text-xl">{SJB_EVENT.venue} · {SJB_EVENT.city}</p>
-          <p className="text-base font-medium uppercase tracking-wide text-white/90 sm:text-xl">{SJB_EVENT.datesLabel} · {SJB_EVENT.kickoffLabel}</p>
-          <p className="text-sm font-medium uppercase text-white/80 sm:text-lg">{SJB_EVENT.localKickoffLabel}</p>
-          <nav aria-label="Official event actions" className="mt-5 max-w-2xl font-sans tracking-normal">
+          <p className="sjb-hero-rise mt-3 text-base font-medium uppercase tracking-wide text-white/90 [--d:260ms] sm:text-xl">{SJB_EVENT.venue} · {SJB_EVENT.city}</p>
+          <p className="sjb-hero-rise text-base font-medium uppercase tracking-wide text-white/90 [--d:320ms] sm:text-xl">{SJB_EVENT.datesLabel} · {SJB_EVENT.kickoffLabel}</p>
+          <p className="sjb-hero-rise text-sm font-medium uppercase text-white/80 [--d:380ms] sm:text-lg">{SJB_EVENT.localKickoffLabel}</p>
+          <nav aria-label="Official event actions" className="sjb-hero-rise mt-5 max-w-2xl font-sans tracking-normal [--d:480ms]">
             <div className="flex flex-wrap items-center gap-1.5">
               <Button asChild className="rounded-sm shadow-none"><a href={SJB_EVENT.ticketsUrl} target="_blank" rel="noopener noreferrer"><Ticket />Buy tickets<ExternalLink className="ml-1 opacity-70" /></a></Button>
               <Button asChild variant="ghost" className="rounded-sm text-icon-inverse hover:bg-icon-inverse/10 hover:text-icon-inverse"><a href={SJB_EVENT.websiteUrl} target="_blank" rel="noopener noreferrer"><ExternalLink />Official website</a></Button>
@@ -131,7 +131,7 @@ export function SjbHero() {
               <Button asChild variant="ghost" size="sm" className="rounded-sm text-icon-inverse hover:bg-icon-inverse/10 hover:text-icon-inverse"><a href={`mailto:${SJB_EVENT.contactEmail}`}><Mail />Contact</a></Button>
             </div>
           </nav>
-          <div className="mt-6 inline-block rounded-md border-2 p-2 sm:p-3" role="timer" aria-label="Countdown to kickoff"
+          <div className="sjb-hero-rise mt-6 inline-block rounded-md border-2 p-2 [--d:600ms] sm:p-3" role="timer" aria-label="Countdown to kickoff"
             style={{ borderColor: "#2a2a2a", background: "linear-gradient(#141414, #050505)", boxShadow: `0 10px 30px rgb(0 0 0 / .55), inset 0 0 0 1px ${gold}33` }}>
             <div className="mb-2 flex items-center justify-between px-1 text-sm font-bold italic uppercase tracking-[0.18em]">
               <span style={{ color: gold }}>Kickoff</span>

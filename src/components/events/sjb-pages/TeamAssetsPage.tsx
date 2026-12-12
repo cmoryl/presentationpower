@@ -4,7 +4,7 @@ import { ArrowRight, Download, ExternalLink } from 'lucide-react';
 import { Badge, Button } from '@/design-system/element';
 import { useSessionUser } from '@/hooks/use-session-user';
 import { SjbShell, SjbLink, useSjbShare } from '../SjbShare';
-import { SJB_EVENT } from '@/lib/san-juan-bowl';
+import { SJB_EVENT, SJB_LOGOS } from '@/lib/san-juan-bowl';
 import { sjbTeam, sjbTeamAssets, type SjbTeamId } from '@/lib/sjb-team-assets';
 import { SJB_TEAM_LOGO_LIBRARY, SJB_TEAM_UNIVERSITY_GUIDE } from '@/lib/sjb-team-logo-sources';
 import { sjbMasterAssets } from '@/lib/sjb-asset-selection';
@@ -21,6 +21,7 @@ import { SjbTeamSectionNav } from './SjbTeamSectionNav';
 import { SjbPlayerCardTemplates, SjbPlayerSocialBanners } from './SjbTeamCards';
 import { SJB_TEAM_CARD_URLS } from '@/lib/sjb-team-cards';
 import { SJB_TEAM_PAGE_HEROES } from '@/lib/sjb-team-page-heroes';
+import { SjbLayeredHero } from '../SjbLayeredHero';
 import { SJB_TEAM_PROFILES } from '@/lib/sjb-team-profile';
 import { SJB_TEAM_HELMETS, SJB_TEAM_HELMET_NOTE } from '@/lib/sjb-team-helmets';
 import { SJB_TEAM_TRIFOLD, sjbTeamTrifoldSheet } from '@/lib/sjb-team-trifold';
@@ -71,7 +72,7 @@ export function TeamAssetsPage({ teamId }: TeamAssetsPageProps) {
           })}
         </nav>
       </div>
-      <div className="sjb-team-artwork relative overflow-hidden bg-muted"><SjbNotForRelease variant="overlay" className="static! shadow-none!" /><img src={hero.src} width={hero.width} height={hero.height} alt={`${facts.name} ${facts.mascot} · ${SJB_EVENT.datesLabel} · ${SJB_EVENT.venue}`} className="aspect-[2880/1237] w-full object-cover" /></div>
+      <div className="sjb-team-artwork relative overflow-hidden bg-muted"><SjbNotForRelease variant="overlay" className="static! shadow-none!" /><SjbLayeredHero layers={hero.layers} teamLogo={hero.layers.teamLogoSrc} bowlLogo={SJB_LOGOS.find(l => l.id === 'dark')?.svg ?? ''} date={SJB_EVENT.datesLabel} venue={`${SJB_EVENT.venue} · ${SJB_EVENT.city}`} label={`${facts.name} ${facts.mascot} · ${SJB_EVENT.datesLabel} · ${SJB_EVENT.venue}`} /></div>
       <div className="sjb-team-identity flex flex-wrap items-end justify-between gap-5 pt-6 sm:pt-8"><div className="flex min-w-0 items-center gap-4 sm:gap-6"><span className="sjb-team-logo-chip flex h-20 w-24 shrink-0 items-center justify-center p-2 sm:h-28 sm:w-32"><img src={facts.logo.url} alt={`${facts.name} official supplied logo`} className="max-h-full max-w-full object-contain" /></span><div className="min-w-0"><p className="sjb-team-eyebrow mb-2">{facts.conference} · {side === 'away' ? 'Away team' : 'Home team'}</p><h1 className="text-5xl font-bold sm:text-7xl">{facts.name} <span className="sjb-team-mascot">{facts.mascot}</span></h1></div></div><div className="flex flex-wrap gap-2"><Button asChild size="lg"><a href="#social-banners">Player banners<ArrowRight aria-hidden /></a></Button><Button asChild size="lg" variant="outline"><a href="#game-day">Game day<ArrowRight aria-hidden /></a></Button></div></div>
       <dl className="sjb-team-scoreboard mt-6 grid grid-cols-2 lg:grid-cols-4">{scoreboard.map(([k, v]) => <div key={k} className="min-w-0 px-4 py-4"><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       <div aria-hidden className="sjb-team-stripe" />

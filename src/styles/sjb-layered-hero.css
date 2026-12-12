@@ -1,0 +1,50 @@
+/* Layered Bowl hero (SjbLayeredHero). Wide: the Canva artboard's own placement, read from --x/--y/--w/--h.
+   Narrower shapes re-place the same layers; nothing is stretched (every picture keeps its own proportions). */
+.sjb-lh-wrap { container-type: inline-size; }
+.sjb-lh { position: relative; overflow: hidden; aspect-ratio: 2880 / 1237; background: #0b0f2a; isolation: isolate; }
+.sjb-lh > * { position: absolute; margin: 0; }
+.sjb-lh-bg { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 53.3%; }
+.sjb-lh-scrim { inset: 0; background: rgb(11 15 42 / 0.62); clip-path: polygon(0 0, 59.03% 0, 47.92% 100%, 0 100%); }
+.sjb-lh-fade { display: none; }
+.sjb-lh-player { left: var(--x); bottom: 0; height: var(--h); width: auto; max-width: none; }
+.sjb-lh-plate, .sjb-lh-logo, .sjb-lh-crest { left: var(--x); top: var(--y); width: var(--w); height: auto; }
+.sjb-lh-date, .sjb-lh-venue { left: var(--x); top: var(--y); font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 700; text-transform: uppercase; line-height: 1; white-space: nowrap; }
+.sjb-lh-date { color: #fff; font-size: 3.6cqw; text-shadow: 0 0.06em 0.2em rgb(0 0 0 / 0.45); }
+.sjb-lh-venue { color: var(--sjb-gold, #ffd23f); font-size: 1.5cqw; letter-spacing: 0.02em; }
+
+/* Square: tablets and small windows. */
+@container (max-width: 640px) {
+  .sjb-lh-scrim { clip-path: none; background: linear-gradient(180deg, rgb(11 15 42 / 0.55), transparent 38%); }
+  .sjb-lh-fade { display: block; inset: 45% 0 0 0; background: linear-gradient(0deg, rgb(11 15 42 / 0.94) 8%, rgb(11 15 42 / 0.6) 45%, transparent); }
+  .sjb-lh-bg { object-position: 50% 50%; }
+  .sjb-lh-plate { left: 5%; top: 5%; width: 68%; }
+  .sjb-lh-crest { left: auto; right: 4%; top: 4%; width: 19%; }
+  .sjb-lh-player { left: auto; right: -3%; height: 76%; }
+  .sjb-lh-logo { left: 5%; top: auto; bottom: 19%; width: 23%; }
+  .sjb-lh-date { left: 5%; top: auto; bottom: 10%; font-size: 7.2cqw; }
+  .sjb-lh-venue { left: 5%; top: auto; bottom: 4.5%; font-size: 3.1cqw; }
+}
+@container (max-width: 900px) { .sjb-lh { aspect-ratio: 16 / 9; } }
+@container (max-width: 640px) { .sjb-lh { aspect-ratio: 1 / 1; } }
+@container (max-width: 440px) { .sjb-lh { aspect-ratio: 4 / 5; } .sjb-lh-logo { width: 20%; bottom: 18%; } }
+
+/* Entrance: each layer settles in once, in reading order. Held until the pictures have loaded. */
+@keyframes sjb-lh-bg { from { opacity: 0; transform: scale(1.08); } to { opacity: 1; transform: none; } }
+@keyframes sjb-lh-wipe { from { opacity: 0; transform: translateX(-6%); } to { opacity: 1; transform: none; } }
+@keyframes sjb-lh-left { from { opacity: 0; transform: translateX(-1.4rem); } to { opacity: 1; transform: none; } }
+@keyframes sjb-lh-right { from { opacity: 0; transform: translate(4%, 2%); } to { opacity: 1; transform: none; } }
+@keyframes sjb-lh-pop { from { opacity: 0; transform: scale(0.88); } to { opacity: 1; transform: none; } }
+@keyframes sjb-lh-up { from { opacity: 0; transform: translateY(0.8rem); } to { opacity: 1; transform: none; } }
+@keyframes sjb-lh-down { from { opacity: 0; transform: translateY(-0.8rem); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .sjb-lh > * { animation: 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both paused; }
+  .sjb-lh[data-ready] > * { animation-play-state: running; }
+  .sjb-lh-bg { animation-name: sjb-lh-bg; animation-duration: 1.4s; }
+  .sjb-lh-scrim, .sjb-lh-fade { animation-name: sjb-lh-wipe; animation-delay: 0.1s; }
+  .sjb-lh-player { animation-name: sjb-lh-right; animation-duration: 0.9s; animation-delay: 0.3s; }
+  .sjb-lh-plate { animation-name: sjb-lh-left; animation-delay: 0.25s; }
+  .sjb-lh-logo { animation-name: sjb-lh-pop; animation-delay: 0.5s; }
+  .sjb-lh-date { animation-name: sjb-lh-up; animation-delay: 0.6s; }
+  .sjb-lh-venue { animation-name: sjb-lh-up; animation-delay: 0.7s; }
+  .sjb-lh-crest { animation-name: sjb-lh-down; animation-delay: 0.75s; }
+}
