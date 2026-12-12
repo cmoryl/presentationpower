@@ -829,3 +829,4 @@
 - [x] Player card templates (live Canva, 3 sizes per team) and South Alabama #4 Davenport social banners on team pages, share mirrors, production register and asset index.
 - [x] Fresno State player social banners: #7 Mandal, #5 Freeman, #6 Donelson, #11 Hampsten; recent-updates card added.
 - [x] Production deep links (incl. #player-card-templates) now land on their section while artwork above loads; verified signed in on desktop and phone.
+- [x] Team pages: enlarged interactive viewer for player cards and banners, plus per-player jump links.
