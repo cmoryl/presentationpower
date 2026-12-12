@@ -29,13 +29,14 @@ export interface SjbAreaPageProps {
   /** Section id → preview picture; renders a visual card navigation grid. */
   navPreviews?: Readonly<Record<string, string>>;
   navigationVariant?: "default" | "compact";
+  openingVariant?: "default" | "compact";
 }
 
 export function areaInitialOpen(firstId: string | undefined, hash: string, ids: readonly string[]) {
   return new Set([...(firstId ? [firstId] : []), ...(ids.includes(hash) ? [hash] : [])]);
 }
 
-export function SjbAreaPage({ title, caption, hero, sections, className = "", assetArea, intro, navPreviews, navigationVariant = "default" }: SjbAreaPageProps) {
+export function SjbAreaPage({ title, caption, hero, sections, className = "", assetArea, intro, navPreviews, navigationVariant = "default", openingVariant = "default" }: SjbAreaPageProps) {
   const compact = navigationVariant === "compact";
   const location = useLocation();
   const nav = useRef<HTMLElement>(null);
@@ -100,6 +101,7 @@ export function SjbAreaPage({ title, caption, hero, sections, className = "", as
     return () => { window.clearInterval(poll); cancelAnimationFrame(frame); window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
   }, []);
   const counts = sections.reduce<Record<string, number>>((acc, section) => { acc[section.status] = (acc[section.status] ?? 0) + 1; return acc; }, {});
+  const overview = hero ? <figure><div className="overflow-hidden rounded-md border border-border bg-muted [&_img]:max-h-[60vh] [&_img]:object-contain"><PlanZoomFrame label={hero.label}><img src={hero.image} alt={hero.label} className="h-auto w-full" /></PlanZoomFrame></div><figcaption className="mt-2 text-xs text-muted-foreground">{hero.label}</figcaption></figure> : null;
   const pill = (section: SjbAreaSection, index: number) => <li key={section.id} className="shrink-0 lg:shrink"><a data-pill={section.id} href={`#${section.id}`} onClick={event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault(); selectSection(section.id);
@@ -111,8 +113,8 @@ export function SjbAreaPage({ title, caption, hero, sections, className = "", as
     {!compact && section.status !== "Current" && <span className="ml-auto hidden text-[10px] font-medium uppercase tracking-wide opacity-70 lg:inline">{section.status}</span>}
   </a></li>;
   return <SjbShell><main className={`mx-auto max-w-7xl px-4 py-6 sm:px-6 ${className}`}>
-    <header className="border-b border-border pb-6">
-      <h1 className="text-3xl font-semibold leading-tight sm:text-4xl">{title}</h1>
+    <header className={openingVariant === "compact" ? "sjb-page-intro" : "border-b border-border pb-6"}>
+      {openingVariant !== "compact" && <h1 className="text-3xl font-semibold leading-tight sm:text-4xl">{title}</h1>}
       <p className="mt-2 max-w-3xl text-base leading-relaxed text-muted-foreground">{caption}</p>
       {!compact && <dl className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
         <div className="flex items-baseline gap-2"><dt className="text-muted-foreground">Sections</dt><dd className="font-semibold tabular-nums">{sections.length}</dd></div>
@@ -142,7 +144,7 @@ export function SjbAreaPage({ title, caption, hero, sections, className = "", as
           </li>; })}</ul>
         </section>}
         <div className="mt-8">
-          {intro ? intro : hero ? <figure><div className="overflow-hidden rounded-md border border-border bg-muted [&_img]:max-h-[60vh] [&_img]:object-contain"><PlanZoomFrame label={hero.label}><img src={hero.image} alt={hero.label} className="h-auto w-full" /></PlanZoomFrame></div><figcaption className="mt-2 text-xs text-muted-foreground">{hero.label}</figcaption></figure> : null}
+          {intro ? intro : overview && openingVariant === "compact" ? <details className="border-b border-border pb-4"><summary className="cursor-pointer py-3 focus-visible:outline-2 focus-visible:outline-ring">View area overview artwork</summary>{overview}</details> : overview}
         </div>
         <div>{sections.map((section, index) => <section key={section.id} id={section.id} data-area-section tabIndex={-1} aria-labelledby={`${section.id}-title`} className="border-t border-border py-10 first:border-t-0 focus:outline-none">
           <header className="mb-6 flex items-start gap-4">

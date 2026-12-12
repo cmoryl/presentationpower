@@ -236,6 +236,7 @@ export function SjbMasthead() {
   }, []);
   const seg = parts[parts.length - 1] ?? "brand-kit";
   const title = SECTION[seg] ?? "Brand kit";
+  const TitleTag = ["tailgate", "production", "creator-zone", "stadium"].includes(seg) ? "h1" : "p";
   const navy = hex("navy"), gold = hex("gold"), sky = hex("sky");
   const logo = SJB_LOGOS.find((l) => l.id === "dark");
   // Team pages open straight on their own full-width banner: menu only, no title band.
@@ -253,9 +254,9 @@ export function SjbMasthead() {
           <div className="min-w-0 flex-1">
             <SjbHeroLettering face={colours.face} shadow={colours.shadow}
               role="img" aria-label={SJB_EVENT.shortName} className="sjb-mh-letter block h-auto w-full max-w-[220px] sm:max-w-[280px]" />
-            <p className="sjb-mh-title mt-3 text-5xl font-bold italic uppercase leading-[0.92] sm:text-6xl lg:text-7xl">
+            <TitleTag className="sjb-mh-title mt-3 text-5xl font-bold italic uppercase leading-[0.92] sm:text-6xl lg:text-7xl">
               {title}
-            </p>
+            </TitleTag>
             <p className="sjb-mh-date mt-3 text-sm font-medium uppercase tracking-wide text-white/85">
               <span style={{ color: gold }}>{SJB_EVENT.datesLabel}</span> · {SJB_EVENT.venue} · {SJB_EVENT.city}
             </p>

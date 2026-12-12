@@ -39,7 +39,7 @@ export function StadiumPage() {
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="text-xs font-semibold uppercase text-muted-foreground">Proposed areas · concept study</p>
-              <h1 id="sjb-pregame-title" className="text-2xl font-semibold">Outdoor pre-game precinct</h1>
+              <h2 id="sjb-pregame-title" className="text-2xl font-semibold">Outdoor pre-game precinct</h2>
             </div>
             <Button asChild variant="outline"><a href={pregameConcept} download="san-juan-bowl-pregame-concept.jpg"><Download className="size-4" />Download pre-game concept</a></Button>
           </div>

@@ -1,4 +1,3 @@
-import { withSjbTrail } from "@/components/events/SjbBreadcrumbs";
 // Source-based interactive stadium concept; separate BoothHUB model retained.
 import { createFileRoute } from "@tanstack/react-router";
 import { StadiumPage } from "@/components/events/sjb-pages/StadiumPage";
@@ -15,5 +14,5 @@ export const Route = createFileRoute("/events/san-juan-bowl_/stadium")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  component: withSjbTrail(StadiumPage),
+  component: StadiumPage,
 });

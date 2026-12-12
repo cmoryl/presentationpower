@@ -41,8 +41,7 @@ export function ProductionPage() {
     return () => { cancelAnimationFrame(frame); stop(); };
   }, [userId, hash]);
   if (!userId) return <SjbShell><main className="mx-auto max-w-6xl px-6 py-10 text-foreground">
-    <h1 className="text-3xl font-semibold">Production register</h1>
-    <p className="mt-2 text-sm text-muted-foreground">Designer source files and restricted artwork remain available to authorised staff only.</p>
+    <header className="sjb-page-intro"><p className="text-sm text-muted-foreground">Designer source files and restricted artwork remain available to authorised staff only.</p></header>
     <nav aria-label="Production sections" className="mt-6 flex flex-wrap gap-2">{SJB_PRODUCTION_GROUPS.map(group => <Button asChild variant="outline" size="sm" key={group.id}><a href={`#${group.id}`}>{group.title}</a></Button>)}</nav>
     {SJB_PRODUCTION_GROUPS.map(group => <section key={group.id} id={group.id} className="mt-10 scroll-mt-48"><h2 className="border-b border-border pb-3 text-2xl font-semibold">{group.title}</h2>{group.workstreams.flatMap(id => sjbProductionWorkstreams(false).filter(work => work.id === id)).map(work => <article key={work.id} id={work.id} className="scroll-mt-48 border-b border-border py-6"><h3 className="text-lg font-semibold">{work.name}</h3><SjbArtworkStatus status={work.status} />{work.id === "tailgate-dimensions" ? <TailgateAreaSummary /> : <SjbWorkDetails className="mt-4" groups={[{ title: "Specifications", items: work.specs }, { title: "Designer direction", items: work.direction }, { title: "Open items", items: work.open }]} />}</article>)}</section>)}
     {['event-signs', 'hotel-elevators', 'bar-takeovers', 'myke-towers', 'gift-certificate-files', 'team-trifold', 'player-card-templates', 'creator-zone-references', 'el-gran-combo'].map(id => <section key={id} id={id} className="mt-8 scroll-mt-48"><h2 className="text-lg font-semibold">{id.replaceAll('-', ' ')}</h2><p className="mt-2 text-sm text-muted-foreground">Restricted files remain available to authorised staff.</p></section>)}
@@ -50,8 +49,7 @@ export function ProductionPage() {
   return (
     <SjbShell>
       <main className="mx-auto max-w-6xl px-6 py-10 text-foreground">
-        <h1 className="text-3xl font-semibold">Production register</h1>
-        <p className="mt-2 text-sm text-muted-foreground">Internal · Designer live files, standing direction and open production items.</p>
+        <header className="sjb-page-intro"><p className="text-sm text-muted-foreground">Internal · Designer live files, standing direction and open production items.</p></header>
         <div className="mt-4 flex flex-wrap items-center gap-3"><SjbArtworkStatus status="live" /><SjbArtworkStatus status="in progress" /><SjbArtworkStatus status="concept" /><span className="text-xs text-muted-foreground">File status is not designer or vendor approval.</span></div>
         <nav aria-label="Production sections" className="mt-6 flex flex-wrap gap-2">
           {SJB_PRODUCTION_GROUPS.map((group) => <Button key={group.id} asChild variant="outline" size="sm"><a href={`#${group.id}`}>{group.title}</a></Button>)}
