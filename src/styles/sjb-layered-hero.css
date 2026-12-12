@@ -48,3 +48,35 @@
   .sjb-lh-venue { animation-name: sjb-lh-up; animation-delay: 0.7s; }
   .sjb-lh-crest { animation-name: sjb-lh-down; animation-delay: 0.75s; }
 }
+
+/* ---- Bowl home rotation: layered slides ------------------------------------------------------
+   Each slide fades as a whole; inside it the layers settle in one after another every time the
+   slide becomes current. Team slides use the team-page Canva layers; single-picture slides wipe. */
+.sjb-hs { opacity: 0; transition: opacity 0.9s ease; }
+.sjb-hs[data-active] { opacity: 1; }
+.sjb-hs-photo { opacity: 0; transition: opacity 1.8s ease-out; }
+.sjb-hs-photo[data-active] { opacity: 0.9; }
+.sjb-hs-team > * { position: absolute; }
+.sjb-hs-bg { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 53%; }
+.sjb-hs-scrim { inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--navy) 35%, transparent), transparent 45%); }
+.sjb-hs-player { right: 2%; bottom: 0; height: 100%; width: auto; max-width: none; }
+.sjb-hs-plate { left: 4%; bottom: 13%; width: 50%; height: auto; filter: drop-shadow(0 0.5rem 1rem rgb(0 0 0 / 0.45)); }
+.sjb-hs-logo { left: 4%; top: 24%; height: 30%; width: auto; filter: drop-shadow(0 0.3rem 0.8rem rgb(0 0 0 / 0.5)); }
+@media (min-width: 1200px) {
+  .sjb-hs-scrim { background: linear-gradient(100deg, var(--navy) 22%, color-mix(in srgb, var(--navy) 82%, transparent) 42%, transparent 72%); }
+  .sjb-hs-player { right: 3%; height: 95%; }
+  .sjb-hs-plate { left: calc(100% - 44rem); bottom: 8%; width: 24rem; }
+  .sjb-hs-logo { left: calc(100% - 43rem); top: auto; bottom: 31%; height: 19%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sjb-hs-photo { transform: scale(1.06); clip-path: polygon(120% 0, 120% 0, 108% 100%, 108% 100%); transition: opacity 1.8s ease-out, transform 1.8s ease-out, clip-path 0s 1.8s; }
+  .sjb-hs-photo[data-active] { transform: none; clip-path: polygon(-12% 0, 120% 0, 108% 100%, -24% 100%); transition: opacity 0.6s ease-out, transform 1.8s ease-out, clip-path 1.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .sjb-hs-wipe { clip-path: polygon(120% 0, 120% 0, 108% 100%, 108% 100%); transition: clip-path 0s 0.9s; }
+  .sjb-hs[data-active] .sjb-hs-wipe { clip-path: polygon(-12% 0, 120% 0, 108% 100%, -24% 100%); transition: clip-path 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.05s; }
+  .sjb-hs-l { opacity: 0; transition: opacity 0.3s ease, transform 0s 0.9s; }
+  .sjb-hs[data-active] .sjb-hs-l { opacity: 1; transform: none; transition: opacity 0.7s ease var(--d, 0s), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s); }
+  .sjb-hs-bg { transform: scale(1.08); }
+  .sjb-hs-player { transform: translate(5%, 2%); --d: 0.25s; }
+  .sjb-hs-plate { transform: translateX(-1.6rem); --d: 0.45s; }
+  .sjb-hs-logo { transform: scale(0.86); --d: 0.65s; }
+}

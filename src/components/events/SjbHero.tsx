@@ -95,7 +95,7 @@ export function SjbHero() {
       {/* Everything below the menu shares one stage, so key art never slides under the menu bar. */}
       <div className="relative overflow-hidden">
       {PLATES.map((p, n) => p.feature ? null : (
-        <div key={p.id} aria-hidden className={`absolute inset-0 transition-[opacity,transform] duration-[1800ms] ease-out motion-reduce:transform-none ${n === i ? "scale-100 opacity-90" : "scale-[1.06] opacity-0"}`}>
+        <div key={p.id} aria-hidden data-active={n === i || undefined} data-hero-slide={p.id} className="sjb-hs-photo absolute inset-0">
           <img src={p.src ?? ""} alt="" loading={n === FIRST_PHOTO ? "eager" : "lazy"} {...(n === FIRST_PHOTO ? { fetchPriority: "high" as const } : {})}
             className={`h-full w-full object-cover object-[right_center] ${reduced ? "" : n % 2 ? "sjb-kenburns sjb-kenburns--rev" : "sjb-kenburns"}`} />
         </div>
@@ -171,7 +171,7 @@ export function SjbHero() {
       </div>
       <div className="relative flex min-h-6 justify-end px-6 sm:px-10">
         {PLATES.map((p, n) => p.plate && (
-          <div key={p.id} aria-hidden={n !== i} className={`absolute bottom-0 right-6 text-sm font-bold italic uppercase tracking-wide transition-opacity duration-[1800ms] sm:right-10 ${n === i ? "opacity-100" : "pointer-events-none opacity-0"}`}>
+          <div key={p.id} aria-hidden={n !== i} className={`absolute bottom-0 right-6 text-sm font-bold italic uppercase tracking-wide transition-[opacity,transform] duration-700 motion-reduce:transform-none sm:right-10 ${n === i ? "translate-y-0 opacity-100 delay-500" : "pointer-events-none translate-y-2 opacity-0"}`}>
             {(() => {
               const body = <><span style={{ color: gold }}>{p.plate.label}</span>{p.plate.place && <span className="text-white/75"> · {p.plate.place}</span>}</>;
               if (p.feature) return linkable && p.plate.link

@@ -858,3 +858,4 @@
 - [x] Tailgate stage realistic scenes (golden hour, blue hour, midday) added to the stage section; banners redrawn at one scale so strips and pennants are all 20 ft (2026-12-12). Open: angled views need more image credits.
 - [x] Removed the incorrect shop. sponsor from the sponsors page and Bowl menu (2026-12-12).
 - [x] Team pages: title band removed (menu only) and the team banner runs full width (2026-12-12).
+- [x] Bowl home banner: team slides drawn from the team-page layers; every slide enters with a layered wipe/settle (2026-12-12).
