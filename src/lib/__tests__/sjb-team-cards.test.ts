@@ -28,22 +28,25 @@ describe('team player cards and social banners', () => {
     expect(p?.squareImg.file).toBe('sjb-team-southalabama-socialbanner-04-davenport-square-en-1080x1080.jpg');
     expect(p?.storyImg.file).toBe('sjb-team-southalabama-socialbanner-04-davenport-story-en-1080x1920.jpg');
     const fresno = SJB_PLAYER_SOCIAL_BANNERS['fresno-state'];
-    expect(fresno.map(f => [f.number, f.name, f.position])).toEqual([[7, 'Jayden Mandal', 'QB'], [5, 'Josiah Freeman', 'WR'], [6, 'Bryson Donelson', 'RB'], [11, 'Dylan Hampsten', 'DL']]);
+    expect(fresno.map(f => [f.number, f.name, f.position])).toEqual([[7, 'Jayden Mandal', 'QB'], [5, 'Josiah Freeman', 'WR'], [6, 'Bryson Donelson', 'RB'], [11, 'Dylan Hampsten', 'DL'], [2, 'Rayshon Luke', 'RB']]);
+    const luke = fresno.find(f => f.number === 2);
+    expect(luke?.canvaUrl).toBe('https://www.canva.com/d/PwdLrmxxo6PccX4');
+    expect(luke?.review).toContain('496 yards, 5.2 per carry, 3 TD');
     for (const f of fresno) {
       const slug = `${String(f.number).padStart(2, '0')}-${f.name.split(' ')[1]!.toLowerCase()}`;
       expect(f.squareImg.file).toBe(`sjb-team-fresnostate-socialbanner-${slug}-square-en-1080x1080.jpg`);
       expect(f.storyImg.file).toBe(`sjb-team-fresnostate-socialbanner-${slug}-story-en-1080x1920.jpg`);
     }
   });
-  it('registers all 16 images as Current with their live Canva source, on team pages and share', () => {
-    expect(SJB_TEAM_CARD_ASSETS).toHaveLength(16);
+  it('registers all 18 images, supplied ones as Current and template-built ones as In progress, with their live Canva source, on team pages and share', () => {
+    expect(SJB_TEAM_CARD_ASSETS).toHaveLength(18);
     const pub = indexedMasterAssets(sjbMasterAssets(), false, true);
     for (const c of SJB_TEAM_CARD_ASSETS) {
       const row = SJB_ASSET_INDEX.find(a => a.url === c.url);
-      expect(row?.status, c.file).toBe('Current');
+      expect(row?.status, c.file).toBe(c.review ? 'In progress' : 'Current');
       expect(row?.sourceLiveFile, c.file).toBe(`Live Canva file · ${c.canvaUrl}`);
       expect(row?.areas.includes('Print'), c.file).toBe(c.template);
-      expect(sjbTeamAssets(c.teamId, pub, false).some(a => a.url === c.url), c.file).toBe(true);
+      expect(sjbTeamAssets(c.teamId, pub, false).some(a => a.url === c.url), c.file).toBe(!c.review);
       expect(sjbTeamAssets(c.teamId === 'south-alabama' ? 'fresno-state' : 'south-alabama', pub, false).some(a => a.url === c.url), c.file).toBe(false);
     }
   });

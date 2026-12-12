@@ -15,6 +15,8 @@ import fs06Square from '@/assets/sjb-team-cards/sjb-team-fresnostate-socialbanne
 import fs06Story from '@/assets/sjb-team-cards/sjb-team-fresnostate-socialbanner-06-donelson-story-en-1080x1920.jpg.asset.json';
 import fs11Square from '@/assets/sjb-team-cards/sjb-team-fresnostate-socialbanner-11-hampsten-square-en-1080x1080.jpg.asset.json';
 import fs11Story from '@/assets/sjb-team-cards/sjb-team-fresnostate-socialbanner-11-hampsten-story-en-1080x1920.jpg.asset.json';
+import fs02Square from '@/assets/sjb-team-cards/sjb-team-fresnostate-socialbanner-02-luke-square-en-1080x1080.jpg.asset.json';
+import fs02Story from '@/assets/sjb-team-cards/sjb-team-fresnostate-socialbanner-02-luke-story-en-1080x1920.jpg.asset.json';
 
 /** Designer-supplied live Canva player-card templates and player social banners (Dec 12, 2026). */
 export const SJB_TEAM_CARD_UPDATED = '2026-12-12';
@@ -43,7 +45,13 @@ export const SJB_PLAYER_CARD_TEMPLATES: readonly SjbPlayerCardTemplate[] = [
 ];
 
 export interface SjbPlayerBannerFile { url: string; file: string }
-export interface SjbPlayerSocialBanner { number: number; name: string; position: string; squareImg: SjbPlayerBannerFile; storyImg: SjbPlayerBannerFile }
+export interface SjbPlayerSocialBanner {
+  number: number; name: string; position: string; squareImg: SjbPlayerBannerFile; storyImg: SjbPlayerBannerFile;
+  /** This player's own editable Canva copy; defaults to the team template. */
+  canvaUrl?: string;
+  /** Built from the template outside the designer's file: shown as awaiting review, not Current. */
+  review?: string;
+}
 const file = (pointer: Pointer): SjbPlayerBannerFile => ({ url: pointer.url, file: pointer.original_filename });
 /** Square (1:1, 1080 × 1080) and Story (9:16, 1080 × 1920) only. Add a player by appending a row. */
 export const SJB_PLAYER_SOCIAL_BANNERS: Record<SjbTeamId, readonly SjbPlayerSocialBanner[]> = {
@@ -55,15 +63,17 @@ export const SJB_PLAYER_SOCIAL_BANNERS: Record<SjbTeamId, readonly SjbPlayerSoci
     { number: 5, name: 'Josiah Freeman', position: 'WR', squareImg: file(fs05Square), storyImg: file(fs05Story) },
     { number: 6, name: 'Bryson Donelson', position: 'RB', squareImg: file(fs06Square), storyImg: file(fs06Story) },
     { number: 11, name: 'Dylan Hampsten', position: 'DL', squareImg: file(fs11Square), storyImg: file(fs11Story) },
+    { number: 2, name: 'Rayshon Luke', position: 'RB', squareImg: file(fs02Square), storyImg: file(fs02Story), canvaUrl: 'https://www.canva.com/d/PwdLrmxxo6PccX4',
+      review: 'Awaiting TransPerfect review. Built Dec 12 from the live template with the supplied action photo and the tri-fold rushing stats (496 yards, 5.2 per carry, 3 TD); the 2 was drawn to match the other banners.' },
   ],
 };
 
-export interface SjbTeamCardAsset { id: string; teamId: SjbTeamId; title: string; file: string; url: string; width: number; height: number; canvaUrl: string; template: boolean }
+export interface SjbTeamCardAsset { id: string; teamId: SjbTeamId; title: string; file: string; url: string; width: number; height: number; canvaUrl: string; template: boolean; review: boolean }
 /** Flat projection for the asset index, Master Assets and team downloads. */
 export const SJB_TEAM_CARD_ASSETS: readonly SjbTeamCardAsset[] = [
-  ...SJB_PLAYER_CARD_TEMPLATES.map(t => ({ id: t.id, teamId: t.teamId, title: `${SJB_TEAM_CARD_NAMES[t.teamId]} · Player card template · ${t.format} ${t.ratio} · EN`, file: t.file, url: t.image, width: t.width, height: t.height, canvaUrl: t.canvaUrl, template: true })),
+  ...SJB_PLAYER_CARD_TEMPLATES.map(t => ({ id: t.id, teamId: t.teamId, title: `${SJB_TEAM_CARD_NAMES[t.teamId]} · Player card template · ${t.format} ${t.ratio} · EN`, file: t.file, url: t.image, width: t.width, height: t.height, canvaUrl: t.canvaUrl, template: true, review: false })),
   ...SJB_TEAM_CARD_ORDER.flatMap(teamId => SJB_PLAYER_SOCIAL_BANNERS[teamId].flatMap(p => ([['Square 1:1', p.squareImg, 1080, 1080], ['Story 9:16', p.storyImg, 1080, 1920]] as const).map(([label, img, width, height]) => ({
-    id: `social-banner-${teamId}-${String(p.number).padStart(2, '0')}-${label.split(' ')[0]!.toLowerCase()}`, teamId, title: `${SJB_TEAM_CARD_NAMES[teamId]} · Social banner · #${p.number} ${p.name}, ${p.position} · ${label} · EN`, file: img.file, url: img.url, width, height, canvaUrl: SJB_TEAM_CARD_CANVA[teamId], template: false,
+    id: `social-banner-${teamId}-${String(p.number).padStart(2, '0')}-${label.split(' ')[0]!.toLowerCase()}`, teamId, title: `${SJB_TEAM_CARD_NAMES[teamId]} · Social banner · #${p.number} ${p.name}, ${p.position} · ${label} · EN`, file: img.file, url: img.url, width, height, canvaUrl: p.canvaUrl ?? SJB_TEAM_CARD_CANVA[teamId], template: false, review: Boolean(p.review),
   })))),
 ];
 export const SJB_TEAM_CARD_URLS: ReadonlySet<string> = new Set(SJB_TEAM_CARD_ASSETS.map(a => a.url));

@@ -204,7 +204,7 @@ export const SJB_SELECTABLE_CORE_ASSETS: readonly SjbSelectableAsset[] = [
   ...SJB_FRESNO_ACTION_PHOTOS.map(photo => ({ id: photo.id, label: photo.label, file: photo.file, url: photo.image, preview: photo.preview, group: 'Team-fresno-action', source: `TransPerfect-supplied original JPG · ${photo.width} × ${photo.height} px`, note: SJB_FRESNO_ACTION_PERMISSION.note })),
   ...MYKE_TOWERS_BILLBOARD_ASSETS,
   ...EMAIL_BANNER_ASSETS,
-  ...SJB_TEAM_CARD_ASSETS.map(c => ({ id: c.id, label: c.title, file: c.file, url: c.url, preview: c.url, group: c.template ? 'Team-player-card-templates' : 'Team-player-social-banners', source: `Live Canva file · ${c.canvaUrl}`, note: `Current · ${c.width} × ${c.height} px JPG from the live Canva template. Team logo use pending approval.` })),
+  ...SJB_TEAM_CARD_ASSETS.map(c => ({ id: c.id, label: c.title, file: c.file, url: c.url, preview: c.url, group: c.template ? 'Team-player-card-templates' : 'Team-player-social-banners', source: `Live Canva file · ${c.canvaUrl}`, note: `${c.review ? 'In progress · awaiting review' : 'Current'} · ${c.width} × ${c.height} px JPG from the live Canva template. Team logo use pending approval.` })),
 ];
 
 /** Public master catalogue with persisted Set 5 and admin gallery removals applied before display or ZIP selection. */

@@ -830,3 +830,5 @@
 - [x] Fresno State player social banners: #7 Mandal, #5 Freeman, #6 Donelson, #11 Hampsten; recent-updates card added.
 - [x] Production deep links (incl. #player-card-templates) now land on their section while artwork above loads; verified signed in on desktop and phone.
 - [x] Team pages: enlarged interactive viewer for player cards and banners, plus per-player jump links.
+- [x] Fresno State #2 Rayshon Luke banners built from the live template with tri-fold stats (awaiting review).
+- [x] Fresno State #0 and #88 banners skipped (no tri-fold stats, owner decision Dec 12); #1 left out until the player is identified.

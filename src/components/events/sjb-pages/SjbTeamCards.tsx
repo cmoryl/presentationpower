@@ -92,7 +92,8 @@ export function SjbPlayerSocialBanners({ teamId, className }: SjbPlayerSocialBan
     {players.length > 0 && <nav aria-label={`${team} players`} className="mt-4 flex flex-wrap gap-2">{players.map(p => <Button asChild key={p.number} variant="outline" size="sm" className="min-h-11"><a href={`#player-${p.number}`}>#{p.number} {p.name} · {p.position}</a></Button>)}</nav>}
     {players.length === 0 ? <p className="mt-4 text-muted-foreground">{team} player banners to follow.</p> : <div className="mt-5 divide-y divide-border border-y border-border">{players.map(p => <article key={p.number} id={`player-${p.number}`} className="scroll-mt-48 py-6">
       <div className="flex flex-wrap items-center justify-between gap-3"><h3 className="text-lg font-semibold">#{p.number} {p.name} · {p.position}</h3>
-        <Button asChild size="sm"><a href={SJB_TEAM_CARD_CANVA[teamId]} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Edit in Canva</a></Button></div>
+        <Button asChild size="sm"><a href={p.canvaUrl ?? SJB_TEAM_CARD_CANVA[teamId]} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Edit in Canva</a></Button></div>
+      {p.review && <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted-foreground"><Badge variant="outline">Awaiting review</Badge>{p.review}</p>}
       <div className="mt-4 grid max-w-3xl grid-cols-[16fr_9fr] items-start gap-4 sm:gap-6">
         <BannerFigure img={p.squareImg} label="Square 1:1" width={1080} height={1080} alt={`${team} #${p.number} ${p.name} square social banner`} onOpen={viewer.open} />
         <BannerFigure img={p.storyImg} label="Story 9:16" width={1080} height={1920} alt={`${team} #${p.number} ${p.name} Story social banner`} onOpen={viewer.open} />
