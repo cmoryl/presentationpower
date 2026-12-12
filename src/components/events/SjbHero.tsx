@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useSessionUser } from "@/hooks/use-session-user";
-import { CalendarPlus, ExternalLink, Ticket, Palette, RotateCcw, MapPin, BadgeCheck, Handshake, Mail } from "lucide-react";
+import { CalendarPlus, ExternalLink, Ticket, MapPin, BadgeCheck, Handshake, Mail } from "lucide-react";
 import { Button } from "@/design-system/element";
 import "@fontsource/barlow-condensed/500.css";
 import "@fontsource/barlow-condensed/700.css";
@@ -14,8 +14,7 @@ import { SJB_HERO_PLATES, type SjbHeroPlate } from "@/lib/sjb-hero-plates";
 import { SjbHeroFeature, type SjbHeroFeatureId } from "./SjbHeroFeature";
 import { SjbSiteNav } from "./SjbMasthead";
 import { SjbHeroLettering } from "./SjbHeroLettering";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { readSjbHeroColours, SJB_HERO_COLOUR_KEY, SJB_HERO_DEFAULT_COLOURS, type SjbHeroColours } from "@/lib/sjb-hero-colours";
+import { readSjbHeroColours, SJB_HERO_COLOUR_KEY, SJB_HERO_DEFAULT_COLOURS } from "@/lib/sjb-hero-colours";
 
 const hex = (id: string) => SJB_COLORS.find((c) => c.id === id)?.hex ?? "#000";
 // Dec 16, 2026 7:30 p.m. ET (EST, UTC-5) per SJB_EVENT.kickoffLabel.
@@ -56,14 +55,11 @@ function useNow() {
 export function SjbHero() {
   const now = useNow();
   const [i, setI] = useState(0);
-  const [colours, setColours] = useState<SjbHeroColours>(SJB_HERO_DEFAULT_COLOURS);
+  // Lettering colours come from the supplied artwork; the hero offers no editor.
+  const [colours, setColours] = useState(SJB_HERO_DEFAULT_COLOURS);
   useEffect(() => {
     try { setColours(readSjbHeroColours(localStorage.getItem(SJB_HERO_COLOUR_KEY))); } catch { /* Storage may be disabled. */ }
   }, []);
-  const updateColours = (next: SjbHeroColours) => {
-    setColours(next);
-    try { localStorage.setItem(SJB_HERO_COLOUR_KEY, JSON.stringify(next)); } catch { /* Keep the live preview editable. */ }
-  };
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
   const userId = useSessionUser();
@@ -116,25 +112,6 @@ export function SjbHero() {
             <h1 aria-label={SJB_EVENT.shortName}>
               <SjbHeroLettering face={colours.face} shadow={colours.shadow} aria-hidden className="block h-auto w-full" />
             </h1>
-            {userId ? <div className="mt-1 flex justify-end font-sans">
-              <Popover>
-                <PopoverTrigger asChild>
-                  <Button variant="ghost" size="icon" aria-label="Edit hero lettering colours" title="Edit hero lettering colours" className="text-white/75 hover:bg-white/10 hover:text-white"><Palette className="size-4" /></Button>
-                </PopoverTrigger>
-                <PopoverContent align="end" className="w-72 font-sans">
-                  <p className="mb-3 text-sm font-semibold">Hero lettering colours</p>
-                  <div className="flex gap-6">
-                    <label className="flex flex-col gap-2 text-sm">Letter face<input aria-label="Letter face colour" type="color" value={colours.face} onChange={(e) => updateColours({ ...colours, face: e.target.value })} className="h-9 w-20 cursor-pointer rounded border border-border bg-background" /></label>
-                    <label className="flex flex-col gap-2 text-sm">Letter shadow<input aria-label="Letter shadow colour" type="color" value={colours.shadow} onChange={(e) => updateColours({ ...colours, shadow: e.target.value })} className="h-9 w-20 cursor-pointer rounded border border-border bg-background" /></label>
-                  </div>
-                  <div className="mt-4 flex items-center gap-2">
-                    <Button size="sm" variant="secondary" onClick={() => updateColours({ ...colours, face: gold })}><span aria-hidden className="size-3 rounded-sm" style={{ background: gold }} />Yellow</Button>
-                    <Button size="sm" variant="ghost" onClick={() => updateColours(SJB_HERO_DEFAULT_COLOURS)}><RotateCcw className="size-4" />Reset</Button>
-                  </div>
-                  <p className="mt-3 text-xs text-muted-foreground">Colour preference saved in this browser.</p>
-                </PopoverContent>
-              </Popover>
-            </div> : null}
           </div>
           <p className="mt-3 text-base font-medium uppercase tracking-wide text-white/90 sm:text-xl">{SJB_EVENT.venue} · {SJB_EVENT.city}</p>
           <p className="text-base font-medium uppercase tracking-wide text-white/90 sm:text-xl">{SJB_EVENT.datesLabel} · {SJB_EVENT.kickoffLabel}</p>

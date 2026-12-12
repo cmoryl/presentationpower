@@ -1,3 +1,7 @@
+## Bowl hero edit control removed · December 12
+- [x] Removed the hero lettering-colour editor (palette button, colour pickers, Yellow/Reset) from the event home; lettering keeps the supplied artwork colours and the shared read-only preference.
+- [x] Signed-in desktop 1303×1114 and phone 390×844 checks: no edit control, lettering and hero actions intact, no page errors; twelve focused tests and typecheck pass.
+
 ## Bowl navigation at the very top · December 12
 - [x] Moved the existing six-pillar menu above the overview hero and inner-page mastheads; preserved links, active states, sticky behavior and the single public share navigation.
 - [x] Phone 390×844 and desktop 1303×1114 checks passed: menu at y=1 above branding, inner-page dropdown travel, sticky return at y=0, no overflow/page errors. Twenty-two focused tests and preview build pass.
