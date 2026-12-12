@@ -86,7 +86,7 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     liveFile: { label: 'Admin-only realistic shirt examples', url: '/events/san-juan-bowl/tshirts#shirt-mockups' },
     previews: SJB_SHIRT_MOCKUPS.map(mockup => ({ label: `${mockup.label} · Review comp`, url: mockup.image })),
     specs: ['Two 1152 × 1440 photographic garment comps: navy cotton studio flat lay and hanging shirt. Exact transparent artboard rendered from the final supplied Illustrator master; no generative logo or lettering redraw. Private storage, admin-only viewing; no download controls.'],
-    direction: ['Current issued artwork proportionally composited onto AI-made blank garments with cotton texture and lighting. Designer-authored placement and white ink details preserved. These are simulated products, not event photographs or production masters; the approved original remains unchanged.'],
+    direction: ['December 12: print reduced on both examples to about half the chest width (was about two thirds) after TransPerfect review that the logos read too large; same supplied artwork, scaled proportionally, earlier versions kept in private storage.', 'Current issued artwork proportionally composited onto AI-made blank garments with cotton texture and lighting. Designer-authored placement and white ink details preserved. These are simulated products, not event photographs or production masters; the approved original remains unchanged.'],
     open: ['TransPerfect visual review; garment colour, print size, inks and physical sample approval.', 'Admin browser verification depends on a working signed-in admin session.'],
   },
   {

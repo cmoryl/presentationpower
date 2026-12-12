@@ -849,3 +849,4 @@
 - [x] Main stage removed from the Bowl (area, page, menus, hero link); on-field screens and halftime materials kept in Production
 - [x] Bowl home banner: title, menu, logo and label no longer overlap the slide artwork (2026-12-12)
 - [x] Bowl event page: Event areas rebuilt as a category explorer with link search (2026-12-12)
+- [x] Bowl shirt examples: print made smaller on the flat-lay and hanging shirts (2026-12-12)
