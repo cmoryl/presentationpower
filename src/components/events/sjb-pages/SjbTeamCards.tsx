@@ -5,8 +5,7 @@ import { Badge, Button } from '@/design-system/element';
 import type { SjbTeamId } from '@/lib/sjb-team-assets';
 import {
   SJB_PLAYER_CARD_CAPTION, SJB_PLAYER_CARD_TEMPLATES, SJB_PLAYER_SOCIAL_BANNERS, SJB_SOCIAL_BANNER_NOTE,
-  SJB_TEAM_CARD_ASSETS, SJB_TEAM_CARD_CANVA, SJB_TEAM_CARD_NAMES, SJB_TEAM_CARD_ORDER, type SjbPlayerBannerFile, type SjbPlayerCardTemplate,
-} from '@/lib/sjb-team-cards';
+  SJB_TEAM_CARD_ASSETS, SJB_TEAM_CARD_CANVA, SJB_TEAM_CARD_NAMES, SJB_TEAM_CARD_ORDER, type SjbPlayerBannerFile, type SjbPlayerCardTemplate, sjbPlayerKey } from '@/lib/sjb-team-cards';
 
 /** Enlarged viewer over one team's cards and banners: arrows, keyboard, thumbnails, download and live Canva link. */
 function useTeamCardViewer(teamId: SjbTeamId) {
@@ -89,8 +88,8 @@ export function SjbPlayerSocialBanners({ teamId, className }: SjbPlayerSocialBan
   const viewer = useTeamCardViewer(teamId);
   return <section id="social-banners" className={className}>
     <h2 className="text-2xl font-bold">Social banners — players</h2>
-    {players.length > 0 && <nav aria-label={`${team} players`} className="mt-4 flex flex-wrap gap-2">{players.map(p => <Button asChild key={p.number} variant="outline" size="sm" className="min-h-11"><a href={`#player-${p.number}`}>#{p.number} {p.name} · {p.position}</a></Button>)}</nav>}
-    {players.length === 0 ? <p className="mt-4 text-muted-foreground">{team} player banners to follow.</p> : <div className="mt-5 divide-y divide-border border-y border-border">{players.map(p => <article key={p.number} id={`player-${p.number}`} className="scroll-mt-48 py-6">
+    {players.length > 0 && <nav aria-label={`${team} players`} className="mt-4 flex flex-wrap gap-2">{players.map(p => <Button asChild key={sjbPlayerKey(p)} variant="outline" size="sm" className="min-h-11"><a href={`#player-${sjbPlayerKey(p)}`}>#{p.number} {p.name} · {p.position}</a></Button>)}</nav>}
+    {players.length === 0 ? <p className="mt-4 text-muted-foreground">{team} player banners to follow.</p> : <div className="mt-5 divide-y divide-border border-y border-border">{players.map(p => <article key={sjbPlayerKey(p)} id={`player-${sjbPlayerKey(p)}`} className="scroll-mt-48 py-6">
       <div className="flex flex-wrap items-center justify-between gap-3"><h3 className="text-lg font-semibold">#{p.number} {p.name} · {p.position}</h3>
         <Button asChild size="sm"><a href={p.canvaUrl ?? SJB_TEAM_CARD_CANVA[teamId]} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Edit in Canva</a></Button></div>
       {p.review && <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted-foreground"><Badge variant="outline">Awaiting review</Badge>{p.review}</p>}

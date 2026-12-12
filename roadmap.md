@@ -833,3 +833,4 @@
 - [x] Fresno State #2 Rayshon Luke banners built from the live template with tri-fold stats (awaiting review).
 - [x] Fresno State #0 and #88 banners skipped (no tri-fold stats, owner decision Dec 12); #1 left out until the player is identified.
 - [x] Older jersey-style "Player profile templates" withdrawn from team pages, share mirrors, designer files and the production register (owner, Dec 12); source files stay archived.
+- [x] Fresno State banners added from the new named studio photos: #0 Avit, #87 Appleget, #5 S. Harris, #3 Martin (own Canva copies, awaiting review). #1 McClain/Thunderbird have only polo headshots; Laffitte, Jacks, K. Harris, Noonan have photos but no tri-fold stats.

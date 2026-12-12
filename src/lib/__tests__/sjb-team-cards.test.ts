@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SJB_PLAYER_CARD_TEMPLATES, SJB_PLAYER_SOCIAL_BANNERS, SJB_TEAM_CARD_ASSETS, SJB_TEAM_CARD_CANVA, SJB_TEAM_CARD_ORDER } from '../sjb-team-cards';
+import { SJB_PLAYER_CARD_TEMPLATES, SJB_PLAYER_SOCIAL_BANNERS, SJB_TEAM_CARD_ASSETS, SJB_TEAM_CARD_CANVA, SJB_TEAM_CARD_ORDER, sjbPlayerKey } from '../sjb-team-cards';
 import { SJB_ASSET_INDEX, indexedMasterAssets } from '../sjb-asset-index';
 import { sjbMasterAssets } from '../sjb-asset-selection';
 import { sjbTeamAssets } from '../sjb-team-assets';
@@ -28,7 +28,7 @@ describe('team player cards and social banners', () => {
     expect(p?.squareImg.file).toBe('sjb-team-southalabama-socialbanner-04-davenport-square-en-1080x1080.jpg');
     expect(p?.storyImg.file).toBe('sjb-team-southalabama-socialbanner-04-davenport-story-en-1080x1920.jpg');
     const fresno = SJB_PLAYER_SOCIAL_BANNERS['fresno-state'];
-    expect(fresno.map(f => [f.number, f.name, f.position])).toEqual([[7, 'Jayden Mandal', 'QB'], [5, 'Josiah Freeman', 'WR'], [6, 'Bryson Donelson', 'RB'], [11, 'Dylan Hampsten', 'DL'], [2, 'Rayshon Luke', 'RB']]);
+    expect(fresno.map(f => [f.number, f.name, f.position])).toEqual([[7, 'Jayden Mandal', 'QB'], [5, 'Josiah Freeman', 'WR'], [6, 'Bryson Donelson', 'RB'], [11, 'Dylan Hampsten', 'DL'], [2, 'Rayshon Luke', 'RB'], [0, 'Ezekiel Avit', 'WR'], [87, 'Jake Appleget', 'TE'], [5, 'Simeon Harris', 'NKL'], [3, 'Khristian Martin', 'QB']]);
     const luke = fresno.find(f => f.number === 2);
     expect(luke?.canvaUrl).toBe('https://www.canva.com/d/PwdLrmxxo6PccX4');
     expect(luke?.review).toContain('496 yards, 5.2 per carry, 3 TD');
@@ -38,8 +38,16 @@ describe('team player cards and social banners', () => {
       expect(f.storyImg.file).toBe(`sjb-team-fresnostate-socialbanner-${slug}-story-en-1080x1920.jpg`);
     }
   });
-  it('registers all 18 images, supplied ones as Current and template-built ones as In progress, with their live Canva source, on team pages and share', () => {
-    expect(SJB_TEAM_CARD_ASSETS).toHaveLength(18);
+  it('keeps asset ids and player anchors unique when two players share a number', () => {
+    const ids = SJB_TEAM_CARD_ASSETS.map(a => a.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    const keys = SJB_PLAYER_SOCIAL_BANNERS['fresno-state'].map(sjbPlayerKey);
+    expect(new Set(keys).size).toBe(keys.length);
+    expect(keys).toContain('05');
+    expect(keys).toContain('05-harris');
+  });
+  it('registers all 26 images, supplied ones as Current and template-built ones as In progress, with their live Canva source, on team pages and share', () => {
+    expect(SJB_TEAM_CARD_ASSETS).toHaveLength(26);
     const pub = indexedMasterAssets(sjbMasterAssets(), false, true);
     for (const c of SJB_TEAM_CARD_ASSETS) {
       const row = SJB_ASSET_INDEX.find(a => a.url === c.url);

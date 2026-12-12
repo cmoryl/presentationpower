@@ -17,6 +17,14 @@ import fs11Square from '@/assets/sjb-team-cards/sjb-team-fresnostate-socialbanne
 import fs11Story from '@/assets/sjb-team-cards/sjb-team-fresnostate-socialbanner-11-hampsten-story-en-1080x1920.jpg.asset.json';
 import fs02Square from '@/assets/sjb-team-cards/sjb-team-fresnostate-socialbanner-02-luke-square-en-1080x1080.jpg.asset.json';
 import fs02Story from '@/assets/sjb-team-cards/sjb-team-fresnostate-socialbanner-02-luke-story-en-1080x1920.jpg.asset.json';
+import fs00Square from '@/assets/sjb-team-cards/sjb-team-fresnostate-socialbanner-00-avit-square-en-1080x1080.jpg.asset.json';
+import fs00Story from '@/assets/sjb-team-cards/sjb-team-fresnostate-socialbanner-00-avit-story-en-1080x1920.jpg.asset.json';
+import fs87Square from '@/assets/sjb-team-cards/sjb-team-fresnostate-socialbanner-87-appleget-square-en-1080x1080.jpg.asset.json';
+import fs87Story from '@/assets/sjb-team-cards/sjb-team-fresnostate-socialbanner-87-appleget-story-en-1080x1920.jpg.asset.json';
+import fs05hSquare from '@/assets/sjb-team-cards/sjb-team-fresnostate-socialbanner-05-harris-square-en-1080x1080.jpg.asset.json';
+import fs05hStory from '@/assets/sjb-team-cards/sjb-team-fresnostate-socialbanner-05-harris-story-en-1080x1920.jpg.asset.json';
+import fs03Square from '@/assets/sjb-team-cards/sjb-team-fresnostate-socialbanner-03-martin-square-en-1080x1080.jpg.asset.json';
+import fs03Story from '@/assets/sjb-team-cards/sjb-team-fresnostate-socialbanner-03-martin-story-en-1080x1920.jpg.asset.json';
 
 /** Designer-supplied live Canva player-card templates and player social banners (Dec 12, 2026). */
 export const SJB_TEAM_CARD_UPDATED = '2026-12-12';
@@ -51,6 +59,8 @@ export interface SjbPlayerSocialBanner {
   canvaUrl?: string;
   /** Built from the template outside the designer's file: shown as awaiting review, not Current. */
   review?: string;
+  /** Set when another listed player shares the jersey number, so ids and page anchors stay unique. */
+  slug?: string;
 }
 const file = (pointer: Pointer): SjbPlayerBannerFile => ({ url: pointer.url, file: pointer.original_filename });
 /** Square (1:1, 1080 × 1080) and Story (9:16, 1080 × 1920) only. Add a player by appending a row. */
@@ -65,15 +75,25 @@ export const SJB_PLAYER_SOCIAL_BANNERS: Record<SjbTeamId, readonly SjbPlayerSoci
     { number: 11, name: 'Dylan Hampsten', position: 'DL', squareImg: file(fs11Square), storyImg: file(fs11Story) },
     { number: 2, name: 'Rayshon Luke', position: 'RB', squareImg: file(fs02Square), storyImg: file(fs02Story), canvaUrl: 'https://www.canva.com/d/PwdLrmxxo6PccX4',
       review: 'Awaiting TransPerfect review. Built Dec 12 from the live template with the supplied action photo and the tri-fold rushing stats (496 yards, 5.2 per carry, 3 TD); the 2 was drawn to match the other banners.' },
+    { number: 0, name: 'Ezekiel Avit', position: 'WR', squareImg: file(fs00Square), storyImg: file(fs00Story), canvaUrl: 'https://www.canva.com/d/L_hGahyDEZOq3-G',
+      review: 'Awaiting TransPerfect review. Built Dec 12 from the live template with his supplied studio photo and the tri-fold receiving stats (458 yards, 17.0 per catch, 5 TD); the 0 was drawn to match the other banners.' },
+    { number: 87, name: 'Jake Appleget', position: 'TE', squareImg: file(fs87Square), storyImg: file(fs87Story), canvaUrl: 'https://www.canva.com/d/WMy2ZKdnIAsSwCP',
+      review: 'Awaiting TransPerfect review. Built Dec 12 from the live template with his supplied studio photo and the tri-fold receiving stats (287 yards, 15.1 per catch, 19 catches); the 87 was drawn to match the other banners.' },
+    { number: 5, name: 'Simeon Harris', position: 'NKL', slug: 'harris', squareImg: file(fs05hSquare), storyImg: file(fs05hStory), canvaUrl: 'https://www.canva.com/d/YZtZSSRRoYv2nGb',
+      review: 'Awaiting TransPerfect review. Built Dec 12 from the live template with his supplied studio photo and the tri-fold defensive stats (54 tackles, 4 interceptions, 4.5 tackles for loss); the 5 was drawn to match the other banners.' },
+    { number: 3, name: 'Khristian Martin', position: 'QB', squareImg: file(fs03Square), storyImg: file(fs03Story), canvaUrl: 'https://www.canva.com/d/GQFPiCjGfTVP4z1',
+      review: 'Awaiting TransPerfect review. Built Dec 12 from the live template with his supplied studio photo and the tri-fold passing stats (148 yards, 10 completions, 1 TD); the 3 was drawn to match the other banners.' },
   ],
 };
 
+/** Stable per-player key for ids and anchors: the two-digit number, plus the surname slug when a number is shared. */
+export const sjbPlayerKey = (p: SjbPlayerSocialBanner): string => `${String(p.number).padStart(2, '0')}${p.slug ? `-${p.slug}` : ''}`;
 export interface SjbTeamCardAsset { id: string; teamId: SjbTeamId; title: string; file: string; url: string; width: number; height: number; canvaUrl: string; template: boolean; review: boolean }
 /** Flat projection for the asset index, Master Assets and team downloads. */
 export const SJB_TEAM_CARD_ASSETS: readonly SjbTeamCardAsset[] = [
   ...SJB_PLAYER_CARD_TEMPLATES.map(t => ({ id: t.id, teamId: t.teamId, title: `${SJB_TEAM_CARD_NAMES[t.teamId]} · Player card template · ${t.format} ${t.ratio} · EN`, file: t.file, url: t.image, width: t.width, height: t.height, canvaUrl: t.canvaUrl, template: true, review: false })),
   ...SJB_TEAM_CARD_ORDER.flatMap(teamId => SJB_PLAYER_SOCIAL_BANNERS[teamId].flatMap(p => ([['Square 1:1', p.squareImg, 1080, 1080], ['Story 9:16', p.storyImg, 1080, 1920]] as const).map(([label, img, width, height]) => ({
-    id: `social-banner-${teamId}-${String(p.number).padStart(2, '0')}-${label.split(' ')[0]!.toLowerCase()}`, teamId, title: `${SJB_TEAM_CARD_NAMES[teamId]} · Social banner · #${p.number} ${p.name}, ${p.position} · ${label} · EN`, file: img.file, url: img.url, width, height, canvaUrl: p.canvaUrl ?? SJB_TEAM_CARD_CANVA[teamId], template: false, review: Boolean(p.review),
+    id: `social-banner-${teamId}-${sjbPlayerKey(p)}-${label.split(' ')[0]!.toLowerCase()}`, teamId, title: `${SJB_TEAM_CARD_NAMES[teamId]} · Social banner · #${p.number} ${p.name}, ${p.position} · ${label} · EN`, file: img.file, url: img.url, width, height, canvaUrl: p.canvaUrl ?? SJB_TEAM_CARD_CANVA[teamId], template: false, review: Boolean(p.review),
   })))),
 ];
 export const SJB_TEAM_CARD_URLS: ReadonlySet<string> = new Set(SJB_TEAM_CARD_ASSETS.map(a => a.url));
