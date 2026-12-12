@@ -8,6 +8,7 @@ import { SJB_PRODUCTION_GROUPS, sjbProductionWorkstreams } from "@/lib/sjb-works
 import { useSessionUser } from "@/hooks/use-session-user";
 import { SJB_BUS_WRAP_REFERENCES, SJB_PRODUCTION_PRINT_MATERIALS, SJB_PRODUCTION_VISUALS } from "@/lib/sjb-production-visuals";
 import { ProductionVisuals } from "./ProductionVisuals";
+import { SjbWorkDetails } from "./SjbWorkDetails";
 import { MykeTowersMaterials } from "./MykeTowersMaterials";
 import { SJB_BUS_WINDOW_PACKAGE } from "@/lib/sjb-bus-windows";
 import { TailgateAreaSummary } from "./TailgateAreaSummary";
@@ -43,7 +44,7 @@ export function ProductionPage() {
     <h1 className="text-3xl font-semibold">Production register</h1>
     <p className="mt-2 text-sm text-muted-foreground">Designer source files and restricted artwork remain available to authorised staff only.</p>
     <nav aria-label="Production sections" className="mt-6 flex flex-wrap gap-2">{SJB_PRODUCTION_GROUPS.map(group => <Button asChild variant="outline" size="sm" key={group.id}><a href={`#${group.id}`}>{group.title}</a></Button>)}</nav>
-    {SJB_PRODUCTION_GROUPS.map(group => <section key={group.id} id={group.id} className="mt-10 scroll-mt-48"><h2 className="border-b border-border pb-3 text-2xl font-semibold">{group.title}</h2>{group.workstreams.flatMap(id => sjbProductionWorkstreams(false).filter(work => work.id === id)).map(work => <article key={work.id} id={work.id} className="scroll-mt-48 border-b border-border py-6"><h3 className="text-lg font-semibold">{work.name}</h3><SjbArtworkStatus status={work.status} />{work.id === "tailgate-dimensions" ? <TailgateAreaSummary /> : <div className="mt-4 grid gap-5 md:grid-cols-3"><WorkItems title="Specifications" items={work.specs} /><WorkItems title="Designer direction" items={work.direction} /><WorkItems title="Open items" items={work.open} /></div>}</article>)}</section>)}
+    {SJB_PRODUCTION_GROUPS.map(group => <section key={group.id} id={group.id} className="mt-10 scroll-mt-48"><h2 className="border-b border-border pb-3 text-2xl font-semibold">{group.title}</h2>{group.workstreams.flatMap(id => sjbProductionWorkstreams(false).filter(work => work.id === id)).map(work => <article key={work.id} id={work.id} className="scroll-mt-48 border-b border-border py-6"><h3 className="text-lg font-semibold">{work.name}</h3><SjbArtworkStatus status={work.status} />{work.id === "tailgate-dimensions" ? <TailgateAreaSummary /> : <SjbWorkDetails className="mt-4" groups={[{ title: "Specifications", items: work.specs }, { title: "Designer direction", items: work.direction }, { title: "Open items", items: work.open }]} />}</article>)}</section>)}
     {['event-signs', 'hotel-elevators', 'bar-takeovers', 'myke-towers', 'gift-certificate-files', 'team-trifold', 'player-card-templates', 'creator-zone-references', 'el-gran-combo'].map(id => <section key={id} id={id} className="mt-8 scroll-mt-48"><h2 className="text-lg font-semibold">{id.replaceAll('-', ' ')}</h2><p className="mt-2 text-sm text-muted-foreground">Restricted files remain available to authorised staff.</p></section>)}
   </main></SjbShell>;
   return (
@@ -89,11 +90,7 @@ export function ProductionPage() {
                     <p className="mt-2 text-sm font-medium">Download the unchanged reference images individually below or from each enlarged preview.</p>
                     <ProductionVisuals visuals={SJB_BUS_WRAP_REFERENCES} layout="wide" />
                   </section>}
-                  {work.id !== "tailgate-dimensions" && <div className="mt-4 grid gap-5 md:grid-cols-3">
-                    <WorkItems title="Specifications" items={work.specs} />
-                    <WorkItems title="Designer direction" items={work.direction} />
-                    <WorkItems title="Open items" items={work.open} />
-                  </div>}
+                  {work.id !== "tailgate-dimensions" && <SjbWorkDetails className="mt-4" groups={[{ title: "Specifications", items: work.specs }, { title: "Designer direction", items: work.direction }, { title: "Open items", items: work.open }]} />}
                 </article>
               ))}
             </div>
@@ -139,9 +136,4 @@ export function ProductionPage() {
       </main>
     </SjbShell>
   );
-}
-
-function WorkItems({ title, items }: { title: string; items: string[] }) {
-  if (!items.length) return null;
-  return <div><h4 className="text-sm font-semibold">{title}</h4><ul className="mt-2 list-disc space-y-2 pl-4 text-sm text-muted-foreground">{items.map((item) => <li key={item} className="break-words">{item}</li>)}</ul></div>;
 }

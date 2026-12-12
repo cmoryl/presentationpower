@@ -3,6 +3,7 @@ import { Button } from "@/design-system/element";
 import { ExternalLink } from "lucide-react";
 import type { SjbWorkstream } from "@/lib/sjb-workstreams";
 import { SjbArtworkStatus } from "./SjbArtworkStatus";
+import { SjbWorkDetails } from "./SjbWorkDetails";
 
 export interface SjbAreaWorkstreamProps { work: SjbWorkstream; variant?: "full" | "files" }
 export function areaSourceUrl(url: string) {
@@ -21,6 +22,6 @@ export function SjbAreaWorkstream({ work, variant = "full" }: SjbAreaWorkstreamP
       {work.links?.filter(link => link.url !== "#creator-zone-references").map(link => <Button asChild variant="outline" size="sm" className="h-auto min-h-8 max-w-full whitespace-normal text-left" key={`${link.url}-${link.label}`}><a href={areaSourceUrl(link.url)} {...(link.url.startsWith("https://") ? { target: "_blank", rel: "noreferrer" } : {})}>{link.label}<ExternalLink aria-hidden /></a></Button>)}
     </div>}
     {!userId && variant === "files" && <p className="text-sm text-muted-foreground">Designer source files remain restricted to authorised staff.</p>}
-    {variant === "full" && <div className="grid gap-6 md:grid-cols-2">{([["Specifications", work.specs], ["Designer direction", work.direction]] as const).map(([title, items]) => <div key={title}><h3 className="text-base font-semibold">{title}</h3><ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-muted-foreground">{items.map(item => <li className="break-words" key={item}>{item}</li>)}</ul></div>)}</div>}
+    {variant === "full" && <SjbWorkDetails groups={[{ title: "Specifications", items: work.specs }, { title: "Designer direction", items: work.direction }]} />}
   </div>;
 }
