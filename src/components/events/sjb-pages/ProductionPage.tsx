@@ -26,8 +26,17 @@ export function ProductionPage() {
   // Cross-page menu links can arrive before the confirmed session renders the target.
   useEffect(() => {
     if (!hash) return;
-    const frame = requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView({ block: "start" }));
-    return () => cancelAnimationFrame(frame);
+    // Artwork above the target keeps loading after the first jump and pushes it away, so
+    // re-align while the page settles; stop as soon as the reader scrolls or presses a key.
+    const align = () => document.getElementById(hash)?.scrollIntoView({ block: "start", behavior: "instant" });
+    let frame = requestAnimationFrame(align);
+    const observer = new ResizeObserver(() => { cancelAnimationFrame(frame); frame = requestAnimationFrame(align); });
+    observer.observe(document.body);
+    const stop = () => { observer.disconnect(); clearTimeout(timer); for (const type of events) window.removeEventListener(type, stop); };
+    const events = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+    for (const type of events) window.addEventListener(type, stop, { passive: true });
+    const timer = setTimeout(stop, 8000);
+    return () => { cancelAnimationFrame(frame); stop(); };
   }, [userId, hash]);
   if (!userId) return <SjbShell><main className="mx-auto max-w-6xl px-6 py-10 text-foreground">
     <h1 className="text-3xl font-semibold">Production register</h1>

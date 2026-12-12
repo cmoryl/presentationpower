@@ -828,3 +828,4 @@
 - [ ] Signed-in/admin browser verification remains blocked: no matching owner session and temporary test-user creation returns HTTP 500. Full suite retains 19 unrelated/stale failures in 12 files; do not rewrite expectations without a content-owner decision.
 - [x] Player card templates (live Canva, 3 sizes per team) and South Alabama #4 Davenport social banners on team pages, share mirrors, production register and asset index.
 - [x] Fresno State player social banners: #7 Mandal, #5 Freeman, #6 Donelson, #11 Hampsten; recent-updates card added.
+- [x] Production deep links (incl. #player-card-templates) now land on their section while artwork above loads; verified signed in on desktop and phone.
