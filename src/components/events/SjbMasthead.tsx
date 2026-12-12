@@ -5,7 +5,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { useSessionUser } from "@/hooks/use-session-user";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Badge, Button } from "@/design-system/element";
 import { sjbNavPillars } from "@/lib/sjb-nav-pillars";
 import "@fontsource/barlow-condensed/500.css";
@@ -67,6 +67,9 @@ export function SjbSiteNav({ className = "" }: { className?: string }) {
     if (!nav) return;
     const measure = () => setEdges({ left: nav.scrollLeft > 2, right: nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 2 });
     const revealActive = () => {
+      // Opening a menu can resize the page when its scrollbar is locked.
+      // Keep its trigger in place rather than scrolling back to the current page.
+      if (nav.querySelector('[data-state="open"]')) { measure(); return; }
       const active = nav.querySelector<HTMLElement>('[data-bowl-active="true"]');
       if (active) {
         const box = active.getBoundingClientRect(), viewport = nav.getBoundingClientRect();
@@ -171,26 +174,41 @@ export function SjbSiteNav({ className = "" }: { className?: string }) {
                   <DropdownMenu.Trigger asChild>
                     <Button variant="ghost" disabled={pillar.disabled}
                       data-bowl-active={active}
-                      className="sjb-site-nav-link h-auto min-w-20 flex-col gap-2 rounded-none border-b-[3px] px-3 py-4 text-[15px] font-bold italic uppercase text-white/75 hover:bg-white/5 hover:text-white focus-visible:outline-white"
+                      className="sjb-site-nav-link group h-auto min-w-20 flex-col gap-2 rounded-none border-b-[3px] px-3 py-4 text-[15px] font-bold italic uppercase text-white/75 hover:bg-white/5 hover:text-white data-[state=open]:bg-white/10 data-[state=open]:text-white focus-visible:outline-white"
                       style={{ borderColor: active ? gold : "transparent", color: active ? gold : undefined }}>
                       <SjbSectionIcon section={pillar.icon} className="size-6 shrink-0" />
-                      <span className="flex items-center gap-1 whitespace-nowrap">{pillar.label}<ChevronDown className="size-3" aria-hidden /></span>
+                      <span className="flex items-center gap-1 whitespace-nowrap">{pillar.label}<ChevronDown className="size-3 motion-safe:transition-transform group-data-[state=open]:rotate-180" aria-hidden /></span>
                     </Button>
                   </DropdownMenu.Trigger>
                   <DropdownMenu.Portal>
-                    <DropdownMenu.Content align="start" sideOffset={6} collisionPadding={12} className="z-50 max-h-[75dvh] w-[22rem] max-w-[calc(100vw-24px)] overflow-y-auto rounded-md border border-border bg-popover p-2 text-popover-foreground shadow-lg">
+                    <DropdownMenu.Content aria-label={pillar.label} align="start" sticky="always" sideOffset={8} collisionPadding={12} className="z-50 flex max-h-[min(80dvh,var(--radix-dropdown-menu-content-available-height))] w-[26rem] max-w-[calc(100vw-24px)] flex-col overflow-hidden rounded-md border border-border bg-popover text-popover-foreground shadow-xl motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-95">
+                      <div className="flex shrink-0 items-center gap-3 border-b border-border bg-muted/50 px-4 py-3">
+                        <SjbSectionIcon section={pillar.icon} className="size-6 shrink-0 text-foreground" />
+                        <span className="min-w-0 flex-1 text-base font-semibold">{pillar.label}</span>
+                        <DropdownMenu.Item asChild>
+                          <Button variant="ghost" size="icon" aria-label="Close Bowl menu" title="Close Bowl menu" className="size-11 shrink-0 data-highlighted:bg-muted"><X className="size-5" aria-hidden /></Button>
+                        </DropdownMenu.Item>
+                      </div>
+                      <div className="min-h-0 overflow-y-auto overscroll-contain p-2">
                       {pillar.areas.map((area, i) => (
                         <DropdownMenu.Group key={area.id}>
-                          {i > 0 && <DropdownMenu.Separator className="my-1 h-px bg-border" />}
-                          <DropdownMenu.Label className="flex items-center gap-2 px-3 pb-1 pt-2 text-xs font-semibold uppercase text-muted-foreground">{area.title}{area.comingSoon && <Badge variant="secondary" className="normal-case">Coming soon</Badge>}</DropdownMenu.Label>
-                          {area.tools.map((tool) => <DropdownMenu.Item key={tool.label} asChild>
-                            <Link {...tool.link} preload="intent" className="block rounded px-3 py-2 outline-none data-highlighted:bg-muted focus-visible:ring-2 focus-visible:ring-ring">
-                              <span className="block text-sm font-semibold">{tool.label}</span>
-                              <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">{tool.detail}</span>
+                          {i > 0 && <DropdownMenu.Separator className="mx-3 my-2 h-px bg-border" />}
+                          <DropdownMenu.Label className="flex flex-wrap items-center gap-2 px-3 pb-2 pt-3 text-xs font-semibold uppercase text-muted-foreground">{area.title}{area.comingSoon && <Badge variant="secondary" className="normal-case">Coming soon</Badge>}</DropdownMenu.Label>
+                          {area.tools.map((tool) => {
+                            const current = tool.link.to === pathname && (tool.link.hash ?? "") === hash;
+                            return <DropdownMenu.Item key={tool.label} asChild>
+                            <Link {...tool.link} preload="intent" aria-current={current ? "location" : undefined} className="group flex min-h-14 items-center gap-3 rounded px-3 py-3 outline-none hover:bg-muted data-highlighted:bg-muted aria-[current=location]:bg-muted focus-visible:ring-2 focus-visible:ring-ring motion-safe:transition-colors">
+                              <span className="min-w-0 flex-1">
+                                <span className="block text-sm font-semibold leading-5">{tool.label}</span>
+                                <span className="mt-1 block text-sm leading-5 text-muted-foreground">{tool.detail}</span>
+                              </span>
+                              {current ? <Check className="size-4 shrink-0 text-foreground" aria-hidden /> : <ArrowRight className="size-4 shrink-0 text-muted-foreground motion-safe:transition-transform group-hover:translate-x-0.5" aria-hidden />}
                             </Link>
-                          </DropdownMenu.Item>)}
+                          </DropdownMenu.Item>;
+                          })}
                         </DropdownMenu.Group>
                       ))}
+                      </div>
                     </DropdownMenu.Content>
                   </DropdownMenu.Portal>
                 </DropdownMenu.Root>
