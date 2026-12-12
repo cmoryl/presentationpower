@@ -1,3 +1,7 @@
+## Bowl team navigation · December 12
+- [x] Add visible team switching and return links, sticky section choices, current-section highlighting and back-to-heading navigation.
+- [x] Verify app/share team switching, Game day/Downloads jumps, sideways menu scrolling and browser Back at 390×844 and 1303×1114; 13 focused tests pass, no overflow or page errors, preview build OK. Artwork and access unchanged.
+
 ## Outside designers without Canva access (December 9)
 - [x] Label every public PowerPoint export as a Canva-importable editable copy and explain the no-Canva workflow in the public directory and master PDF.
 - [x] Build exact Illustrator-editable SVG packages for the twelve Myke Towers and four included El Gran Combo campaign designs; lettering is outlined to avoid font substitution, embedded source images are preserved and packages are not claimed as native AI files.

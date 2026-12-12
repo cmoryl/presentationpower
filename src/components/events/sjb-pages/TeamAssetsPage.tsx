@@ -18,6 +18,7 @@ import { AssetSelectionProvider, AssetSelect } from './AssetSelection';
 import { SjbNotForRelease } from './SjbNotForRelease';
 import { TeamBillboards } from './TeamBillboards';
 import { SjbTeamGameDay } from './SjbTeamGameDay';
+import { SjbTeamSectionNav } from './SjbTeamSectionNav';
 import { SJB_TEAM_PROFILES } from '@/lib/sjb-team-profile';
 import { SJB_TEAM_HELMETS, SJB_TEAM_HELMET_NOTE } from '@/lib/sjb-team-helmets';
 
@@ -49,11 +50,22 @@ export function TeamAssetsPage({ teamId }: TeamAssetsPageProps) {
     <div className="space-y-3 p-4"><Badge variant="outline">{a.language === 'none' ? a.formats.join(' / ').toUpperCase() : a.language}</Badge><h3 className="text-base font-semibold">{a.title.replace(/SJB/g, 'San Juan Bowl')}</h3>{a.status === 'In progress' && <SjbNotForRelease />}<p className="text-sm text-muted-foreground">{a.sizeLabel}</p><Button asChild variant="outline" size="sm"><a href={a.url} download={a.file}><Download aria-hidden />Download</a></Button></div>
   </article>)}</div>;
   return <SjbShell><main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-    <header>
+    <header id="team-top" className="scroll-mt-48">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <SjbLink page={share ? 'kit' : 'event'} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:underline">← {share ? 'Bowl brand kit' : 'Bowl overview'}</SjbLink>
+        <nav aria-label="Choose team" className="flex min-w-0 gap-2">
+          {(['south-alabama', 'fresno-state'] as const).map(id => {
+            const team = sjbTeam(id).facts;
+            return <Button asChild key={id} variant={id === teamId ? 'default' : 'outline'} className="min-h-11 h-auto px-3 py-2 text-sm">
+              <SjbLink page={id} aria-current={id === teamId ? 'page' : undefined}><img src={team.logo.url} alt="" className="h-6 w-7 shrink-0 object-contain" /><span>{team.name}</span></SjbLink>
+            </Button>;
+          })}
+        </nav>
+      </div>
       {plate && <div className="relative overflow-hidden rounded-md bg-muted"><img src={plate.src} alt={`${facts.name} ${facts.mascot} · campaign key art`} className="aspect-[2880/1237] w-full object-cover object-right" /><SjbNotForRelease variant="overlay" /></div>}
       <div className="flex items-center gap-5 py-6"><img src={facts.logo.url} alt={`${facts.name} official supplied logo`} className="h-24 w-28 object-contain" /><div className="min-w-0"><p className="text-sm font-medium text-muted-foreground">{facts.conference}</p><h1 className="text-3xl font-bold sm:text-4xl">{facts.name}</h1><p className="text-xl text-muted-foreground">{facts.mascot}</p></div></div>
-      <nav aria-label="Team sections" className="flex flex-wrap gap-x-6 gap-y-1 border-y border-border py-2">{[['overview','At a glance'],['game-day','Game day'],['uniform','Game-day look'],['marks','Official marks'],['imagery','Player imagery'],['socials','Socials & ads'],['matchup','Matchup pieces'],['downloads','Downloads']].map(([id,title]) => <a key={id} href={`#${id}`} className="inline-flex min-h-11 items-center text-sm font-medium hover:underline focus-visible:outline-2 focus-visible:outline-ring">{title}</a>)}</nav>
     </header>
+    <SjbTeamSectionNav teamName={facts.name} />
     <section id="overview" className={sectionClass}><h2 className="text-2xl font-bold">At a glance</h2>
       <dl className="mt-5 grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">{[['Conference', facts.conference], ['Side in every layout', profile.layoutSide], ['Game', `${SJB_EVENT.matchupLabel}`], ['Kickoff', `${SJB_EVENT.datesLabel} · ${SJB_EVENT.localKickoffLabel}`], ['Venue', `${SJB_EVENT.venue}, ${SJB_EVENT.city}`], ['Opponent', `${other.name} ${other.mascot}`]].map(([k, v]) => <div key={k} className="min-w-0 border-l-2 border-primary pl-3"><dt className="text-xs font-medium uppercase text-muted-foreground">{k}</dt><dd className="mt-1 font-semibold">{v}</dd></div>)}</dl>
       <h3 className="mt-8 text-lg font-semibold">Team colours</h3>
