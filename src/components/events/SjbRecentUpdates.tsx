@@ -11,6 +11,7 @@ import { canShowBowlAreaLink } from "@/lib/sjb-main-stage-area";
 
 const gold = SJB_COLORS.find((c) => c.id === "gold")?.hex;
 const navy = SJB_COLORS.find((c) => c.id === "navy")?.hex;
+const sky = SJB_COLORS.find((c) => c.id === "sky")?.hex;
 const CARD =
   "group relative block w-72 shrink-0 snap-start overflow-hidden rounded-lg border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0";
 const STEP_MS = 4500;
@@ -24,6 +25,8 @@ export function SjbRecentUpdates() {
   const field = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  // Card under the pointer or keyboard focus: its yard numbers and field lines light up.
+  const [hover, setHover] = useState<number | null>(null);
   const [playing, setPlaying] = useState(true);
   const n = updates.length;
 
@@ -53,13 +56,16 @@ export function SjbRecentUpdates() {
     if (idx !== active && Math.abs(idx - active) > 0 && !playing) setActive(Math.min(n - 1, idx));
   };
 
+  const touch = (idx: number) => ({ onMouseEnter: () => setHover(idx), onMouseLeave: () => setHover(null), onFocus: () => setHover(idx), onBlur: () => setHover(null) });
+
   // Field rails: hash marks and yard numbers travel with the cards (each card sits on a yard line),
   // and a gold marker runs to the card on show.
   const rail = (side: "top" | "bottom") => (
     <div aria-hidden className={`sjb-field-rail sjb-field-rail--${side}`}>
       <div className="sjb-field-run">
-        {updates.map((u, idx) => <span key={u.title} className="sjb-field-yard" style={{ "--i": idx } as CSSProperties}>{YARDS[idx % YARDS.length]}</span>)}
+        {updates.map((u, idx) => <span key={u.title} className="sjb-field-yard" data-on={idx === hover ? "" : undefined} style={{ "--i": idx } as CSSProperties}>{YARDS[idx % YARDS.length]}</span>)}
         <span className="sjb-field-marker" />
+        <span className="sjb-field-hover" />
       </div>
     </div>
   );
@@ -69,7 +75,7 @@ export function SjbRecentUpdates() {
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}
       onKeyDown={(e) => { if (e.key === "ArrowRight") go(active + 1); if (e.key === "ArrowLeft") go(active - 1); }}>
-      <div ref={field} data-recent-field className="sjb-site-band sjb-field" style={{ "--field": navy, "--field-mark": gold, "--at": active, "--n": n } as CSSProperties}>
+      <div ref={field} data-recent-field className="sjb-site-band sjb-field" data-hovering={hover === null ? undefined : ""} style={{ "--field": navy, "--field-mark": gold, "--field-hover": sky, "--at": active, "--hv": hover ?? active, "--n": n } as CSSProperties}>
       {rail("top")}
       <div ref={track} onScroll={onScroll} data-recent-track className="sjb-field-track flex snap-x snap-mandatory gap-4 overflow-x-auto py-4 motion-reduce:scroll-auto [scrollbar-width:none]">
         {updates.map((u, idx) => {
@@ -96,9 +102,9 @@ export function SjbRecentUpdates() {
           );
           const cls = `${CARD} ${on ? "border-primary shadow-md" : "border-border"}`;
           return u.file ? (
-            <a key={u.title} href={u.file.href} download={u.file.download} className={cls}>{body}</a>
+            <a key={u.title} href={u.file.href} download={u.file.download} className={cls} {...touch(idx)}>{body}</a>
           ) : (
-            <Link key={u.title} {...u.link} className={cls}>{body}</Link>
+            <Link key={u.title} {...u.link} className={cls} {...touch(idx)}>{body}</Link>
           );
         })}
       </div>
