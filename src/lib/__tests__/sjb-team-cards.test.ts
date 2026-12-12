@@ -23,17 +23,18 @@ describe('team player cards and social banners', () => {
   }
   it('has #4 Bishop Davenport, QB for South Alabama and four Fresno State players in the supplied order', () => {
     const [p, ...rest] = SJB_PLAYER_SOCIAL_BANNERS['south-alabama'];
-    expect(rest).toHaveLength(0);
+    expect(rest).toHaveLength(16);
+    expect(rest.every(r => r.review?.includes('without a player photo'))).toBe(true);
     expect([p?.number, p?.name, p?.position]).toEqual([4, 'Bishop Davenport', 'QB']);
     expect(p?.squareImg.file).toBe('sjb-team-southalabama-socialbanner-04-davenport-square-en-1080x1080.jpg');
     expect(p?.storyImg.file).toBe('sjb-team-southalabama-socialbanner-04-davenport-story-en-1080x1920.jpg');
     const fresno = SJB_PLAYER_SOCIAL_BANNERS['fresno-state'];
-    expect(fresno.map(f => [f.number, f.name, f.position])).toEqual([[7, 'Jayden Mandal', 'QB'], [5, 'Josiah Freeman', 'WR'], [6, 'Bryson Donelson', 'RB'], [11, 'Dylan Hampsten', 'DL'], [2, 'Rayshon Luke', 'RB'], [0, 'Ezekiel Avit', 'WR'], [87, 'Jake Appleget', 'TE'], [5, 'Simeon Harris', 'NKL'], [3, 'Khristian Martin', 'QB']]);
+    expect(fresno.map(f => [f.number, f.name, f.position])).toEqual([[7, 'Jayden Mandal', 'QB'], [5, 'Josiah Freeman', 'WR'], [6, 'Bryson Donelson', 'RB'], [11, 'Dylan Hampsten', 'DL'], [2, 'Rayshon Luke', 'RB'], [0, 'Ezekiel Avit', 'WR'], [87, 'Jake Appleget', 'TE'], [5, 'Simeon Harris', 'NKL'], [3, 'Khristian Martin', 'QB'], [1, 'Jahlil McClain', 'WR'], [1, "K'vion Thunderbird", 'LB'], [24, 'Julius Gillick', 'RB'], [27, 'Gerayas Grimes', 'DB'], [35, 'Tytus Khajavi', 'LB'], [38, 'Manaki Watanabe', 'K'], [41, 'Nick Verdugo', 'P'], [10, "Jordan Malau'ulu", 'WR']]);
     const luke = fresno.find(f => f.number === 2);
     expect(luke?.canvaUrl).toBe('https://www.canva.com/d/PwdLrmxxo6PccX4');
     expect(luke?.review).toContain('496 yards, 5.2 per carry, 3 TD');
     for (const f of fresno) {
-      const slug = `${String(f.number).padStart(2, '0')}-${f.name.split(' ')[1]!.toLowerCase()}`;
+      const slug = `${String(f.number).padStart(2, '0')}-${f.name.split(' ')[1]!.toLowerCase().replace(/[^a-z]/g, '')}`;
       expect(f.squareImg.file).toBe(`sjb-team-fresnostate-socialbanner-${slug}-square-en-1080x1080.jpg`);
       expect(f.storyImg.file).toBe(`sjb-team-fresnostate-socialbanner-${slug}-story-en-1080x1920.jpg`);
     }
@@ -45,9 +46,19 @@ describe('team player cards and social banners', () => {
     expect(new Set(keys).size).toBe(keys.length);
     expect(keys).toContain('05');
     expect(keys).toContain('05-harris');
+    expect(keys).toContain('01-mcclain');
+    expect(keys).toContain('01-thunderbird');
+    const sa = SJB_PLAYER_SOCIAL_BANNERS['south-alabama'].map(sjbPlayerKey);
+    expect(new Set(sa).size).toBe(sa.length);
+    expect(sa).toContain('02-henderson');
+    expect(sa).toContain('02-jonesthomas');
   });
-  it('registers all 26 images, supplied ones as Current and template-built ones as In progress, with their live Canva source, on team pages and share', () => {
-    expect(SJB_TEAM_CARD_ASSETS).toHaveLength(26);
+  it('covers every player in the tri-fold stats tables for both teams', () => {
+    expect(SJB_PLAYER_SOCIAL_BANNERS['south-alabama'].map(p => p.name)).toEqual(['Bishop Davenport', 'PJ Martin', 'Anthony Eager', 'Jayvon Henderson', 'Jeremiah Jones-Thomas', 'Keenan Phillips', 'Jared Hollins', 'Trae Stevenson', 'Brendan Jenkins', 'Mase Lewis', "Trae'von Dunbar", 'Damyrion Darby', 'Xavious Anderson Jr.', 'Davis Little', 'Dylan Freebury', 'Aleksi Pulkkinen', 'Jordan Williams']);
+    expect(SJB_PLAYER_SOCIAL_BANNERS['fresno-state']).toHaveLength(17);
+  });
+  it('registers all 74 images, supplied ones as Current and template-built ones as In progress, with their live Canva source, on team pages and share', () => {
+    expect(SJB_TEAM_CARD_ASSETS).toHaveLength(74);
     const pub = indexedMasterAssets(sjbMasterAssets(), false, true);
     for (const c of SJB_TEAM_CARD_ASSETS) {
       const row = SJB_ASSET_INDEX.find(a => a.url === c.url);
