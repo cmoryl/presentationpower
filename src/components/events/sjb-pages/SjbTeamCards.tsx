@@ -1,15 +1,15 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { ChevronLeft, ChevronRight, Download, ExternalLink, Maximize2 } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { ChevronLeft, ChevronRight, Download, ExternalLink } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
-import { Badge, Button } from '@/design-system/element';
+import { Button } from '@/design-system/element';
 import type { SjbTeamId } from '@/lib/sjb-team-assets';
 import {
   SJB_PLAYER_CARD_CAPTION, SJB_PLAYER_CARD_TEMPLATES, SJB_PLAYER_SOCIAL_BANNERS, SJB_SOCIAL_BANNER_NOTE,
   SJB_TEAM_CARD_ASSETS, SJB_TEAM_CARD_CANVA, SJB_TEAM_CARD_NAMES, SJB_TEAM_CARD_ORDER, type SjbPlayerBannerFile, type SjbPlayerCardTemplate, sjbPlayerKey } from '@/lib/sjb-team-cards';
 
 /** Enlarged viewer over one team's cards and banners: arrows, keyboard, thumbnails, download and live Canva link. */
-function useTeamCardViewer(teamId: SjbTeamId) {
-  const items = useMemo(() => SJB_TEAM_CARD_ASSETS.filter(a => a.teamId === teamId), [teamId]);
+function useTeamCardViewer(teamId: SjbTeamId, templatesOnly = false) {
+  const items = useMemo(() => SJB_TEAM_CARD_ASSETS.filter(a => a.teamId === teamId && (!templatesOnly || a.template)), [teamId, templatesOnly]);
   const [index, setIndex] = useState<number | null>(null);
   const open = useCallback((url: string) => { const i = items.findIndex(a => a.url === url); if (i >= 0) setIndex(i); }, [items]);
   const step = useCallback((by: number) => setIndex(i => i === null ? i : (i + by + items.length) % items.length), [items.length]);
@@ -39,67 +39,101 @@ function useTeamCardViewer(teamId: SjbTeamId) {
   return { open, dialog };
 }
 
-function ViewButton({ onOpen, label, children }: { onOpen: () => void; label: string; children: ReactNode }) {
-  return <button type="button" onClick={onOpen} aria-label={label} className="group relative block w-full cursor-pointer bg-muted p-3 focus-visible:outline-2 focus-visible:outline-ring">
-    {children}
-    <span aria-hidden className="pointer-events-none absolute right-4 top-4 flex size-9 items-center justify-center rounded-full bg-background/90 text-foreground opacity-80 shadow-md transition-opacity group-hover:opacity-100"><Maximize2 className="size-4" /></span>
-  </button>;
-}
-
 function TemplateCard({ t, onOpen }: { t: SjbPlayerCardTemplate; onOpen: (url: string) => void }) {
   const team = SJB_TEAM_CARD_NAMES[t.teamId];
-  return <article className="min-w-0 overflow-hidden rounded-md border border-border bg-card">
-    <ViewButton onOpen={() => onOpen(t.image)} label={`View ${team} ${t.format} player card larger`}><img src={t.image} alt={`${team} player card template · ${t.format} ${t.ratio}`} width={t.width} height={t.height} loading="lazy" className="mx-auto h-auto w-full" style={{ aspectRatio: `${t.width} / ${t.height}` }} /></ViewButton>
-    <div className="space-y-3 p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold">{t.format} · {t.ratio}</h3><Badge variant="outline">{t.width} × {t.height}</Badge></div>
-      <div className="flex flex-wrap gap-2">
-        <Button asChild size="sm"><a href={t.canvaUrl} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Open live Canva file</a></Button>
-        <Button asChild variant="outline" size="sm"><a href={t.image} download={t.file} aria-label={`Download ${team} ${t.format} player card JPG`}><Download aria-hidden />Download JPG</a></Button>
-      </div>
-    </div>
-  </article>;
+  return <figure className="min-w-0 shrink-0">
+    <button type="button" onClick={() => onOpen(t.image)} aria-label={`View ${team} ${t.format} player card larger`} className="block cursor-pointer overflow-hidden rounded-sm bg-muted focus-visible:outline-2 focus-visible:outline-ring">
+      <img src={t.image} alt={`${team} player card template · ${t.format} ${t.ratio}`} width={t.width} height={t.height} loading="lazy" className="h-32 w-auto sm:h-56" /></button>
+    <figcaption className="mt-2 flex items-center justify-between gap-2 text-sm"><span><span className="block font-semibold">{t.format}<span className="hidden sm:inline"> · {t.ratio}</span></span><span className="hidden text-xs text-muted-foreground sm:block">{t.width} × {t.height}</span></span>
+      <Button asChild variant="ghost" size="icon" className="size-11"><a href={t.image} download={t.file} aria-label={`Download ${team} ${t.format} player card JPG`} title="Download JPG"><Download aria-hidden /></a></Button></figcaption>
+  </figure>;
 }
 
 export interface SjbPlayerCardTemplatesProps { teamId: SjbTeamId; className?: string }
 /** Designer's live Canva player-card templates for one team: Feed, Square and Story at true proportions. */
 export function SjbPlayerCardTemplates({ teamId, className }: SjbPlayerCardTemplatesProps) {
-  const viewer = useTeamCardViewer(teamId);
+  const viewer = useTeamCardViewer(teamId, true);
   return <section id="player-card-templates" className={className}>
-    <h2 className="text-2xl font-bold">Player card templates</h2>
-    <p className="mt-2 text-sm text-muted-foreground">{SJB_PLAYER_CARD_CAPTION} Select a card to view it larger.</p>
-    <div className="mt-5 grid items-start gap-5 sm:grid-cols-3">{SJB_PLAYER_CARD_TEMPLATES.filter(t => t.teamId === teamId).map(t => <TemplateCard key={t.id} t={t} onOpen={viewer.open} />)}</div>
+    <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-2xl font-bold">Player card templates</h2>
+      <Button asChild size="sm" className="min-h-11"><a href={SJB_TEAM_CARD_CANVA[teamId]} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Open live Canva file</a></Button></div>
+    <p className="mt-2 max-w-3xl text-sm text-muted-foreground">{SJB_PLAYER_CARD_CAPTION} Select a card to view it larger.</p>
+    <div className="mt-5 flex flex-wrap items-end gap-x-3 gap-y-5 sm:gap-x-6">{SJB_PLAYER_CARD_TEMPLATES.filter(t => t.teamId === teamId).map(t => <TemplateCard key={t.id} t={t} onOpen={viewer.open} />)}</div>
     {viewer.dialog}
   </section>;
 }
 
-function BannerFigure({ img, label, width, height, alt, onOpen }: { img: SjbPlayerBannerFile; label: string; width: number; height: number; alt: string; onOpen: (url: string) => void }) {
-  return <figure className="min-w-0">
-    <ViewButton onOpen={() => onOpen(img.url)} label={`View ${alt} larger`}><img src={img.url} alt={alt} width={width} height={height} loading="lazy" className="mx-auto h-auto w-full" style={{ aspectRatio: `${width} / ${height}` }} /></ViewButton>
-    <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2"><span className="text-sm font-medium">{label} · {width} × {height}</span>
-      <Button asChild variant="outline" size="sm"><a href={img.url} download={img.file} aria-label={`Download ${alt} JPG`}><Download aria-hidden />Download</a></Button></figcaption>
+const PLAYER_GROUPS = [['all', 'All'], ['offense', 'Offense'], ['defense', 'Defense'], ['special', 'Special teams']] as const;
+type PlayerGroup = typeof PLAYER_GROUPS[number][0];
+/** Unit a listed position belongs to; anything unrecognised stays visible under All only. */
+export function sjbPlayerGroup(position: string): Exclude<PlayerGroup, 'all'> | null {
+  if (/^(QB|RB|WR|TE|OL)$/.test(position)) return 'offense';
+  if (/^(DL|LB|DB|CB|S|NKL)$/.test(position)) return 'defense';
+  if (/^(K|P)$/.test(position)) return 'special';
+  return null;
+}
+const PLAYERS_SHOWN_FIRST = 10;
+
+function BannerFigure({ img, label, width, height, alt }: { img: SjbPlayerBannerFile; label: string; width: number; height: number; alt: string }) {
+  return <figure className="flex min-w-0 flex-col items-center">
+    <img key={img.url} src={img.url} alt={alt} width={width} height={height} className="h-auto max-h-[52dvh] w-auto max-w-full bg-muted object-contain" />
+    <figcaption className="mt-2 flex w-full flex-wrap items-center justify-between gap-2"><span className="text-sm font-medium">{label} · {width} × {height}</span>
+      <Button asChild variant="outline" size="sm" className="min-h-11"><a href={img.url} download={img.file} aria-label={`Download ${alt} JPG`}><Download aria-hidden />Download</a></Button></figcaption>
   </figure>;
 }
 
 export interface SjbPlayerSocialBannersProps { teamId: SjbTeamId; className?: string }
-/** Player social banners: one row per player, Square and Story side by side. */
+/** Player social banners: a compact player grid; each player opens with Square and Story side by side. */
 export function SjbPlayerSocialBanners({ teamId, className }: SjbPlayerSocialBannersProps) {
   const players = SJB_PLAYER_SOCIAL_BANNERS[teamId];
   const team = SJB_TEAM_CARD_NAMES[teamId];
-  const viewer = useTeamCardViewer(teamId);
+  const [group, setGroup] = useState<PlayerGroup>('all');
+  const [showAll, setShowAll] = useState(false);
+  const [openKey, setOpenKey] = useState<string | null>(null);
+  const listed = useMemo(() => group === 'all' ? players : players.filter(p => sjbPlayerGroup(p.position) === group), [players, group]);
+  const visible = showAll ? listed : listed.slice(0, PLAYERS_SHOWN_FIRST);
+  const openIndex = openKey === null ? -1 : listed.findIndex(p => sjbPlayerKey(p) === openKey);
+  const current = openIndex >= 0 ? listed[openIndex] : undefined;
+  const step = useCallback((by: number) => setOpenKey(k => { const i = listed.findIndex(p => sjbPlayerKey(p) === k); const next = listed[(i + by + listed.length) % listed.length]; return i < 0 || !next ? k : sjbPlayerKey(next); }), [listed]);
+  useEffect(() => {
+    // A shared link to one player opens that player straight away.
+    const key = window.location.hash.startsWith('#player-') ? window.location.hash.slice('#player-'.length) : '';
+    if (key && players.some(p => sjbPlayerKey(p) === key)) { setShowAll(true); setOpenKey(key); }
+  }, [players]);
+  useEffect(() => {
+    if (!current) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [current, step]);
   return <section id="social-banners" className={className}>
-    <h2 className="text-2xl font-bold">Social banners — players</h2>
-    {players.length > 0 && <nav aria-label={`${team} players`} className="mt-4 flex flex-wrap gap-2">{players.map(p => <Button asChild key={sjbPlayerKey(p)} variant="outline" size="sm" className="min-h-11"><a href={`#player-${sjbPlayerKey(p)}`}>#{p.number} {p.name} · {p.position}</a></Button>)}</nav>}
-    {players.length === 0 ? <p className="mt-4 text-muted-foreground">{team} player banners to follow.</p> : <div className="mt-5 divide-y divide-border border-y border-border">{players.map(p => <article key={sjbPlayerKey(p)} id={`player-${sjbPlayerKey(p)}`} className="scroll-mt-48 py-6">
-      <div className="flex flex-wrap items-center justify-between gap-3"><h3 className="text-lg font-semibold">#{p.number} {p.name} · {p.position}</h3>
-        <Button asChild size="sm"><a href={p.canvaUrl ?? SJB_TEAM_CARD_CANVA[teamId]} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Edit in Canva</a></Button></div>
-      {p.review && <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted-foreground"><Badge variant="outline">Awaiting review</Badge>{p.review}</p>}
-      <div className="mt-4 grid max-w-3xl grid-cols-[16fr_9fr] items-start gap-4 sm:gap-6">
-        <BannerFigure img={p.squareImg} label="Square 1:1" width={1080} height={1080} alt={`${team} #${p.number} ${p.name} square social banner`} onOpen={viewer.open} />
-        <BannerFigure img={p.storyImg} label="Story 9:16" width={1080} height={1920} alt={`${team} #${p.number} ${p.name} Story social banner`} onOpen={viewer.open} />
-      </div>
-    </article>)}</div>}
-    <p className="mt-4 border-l-2 border-primary pl-3 text-sm text-muted-foreground">{SJB_SOCIAL_BANNER_NOTE}</p>
-    {viewer.dialog}
+    <div className="flex flex-wrap items-end justify-between gap-3"><div><h2 className="text-2xl font-bold">Social banners — players</h2>
+      {players.length > 0 && <p className="mt-1 text-sm text-muted-foreground">{players.length} {players.length === 1 ? 'player' : 'players'} · Square and Story for each. Select a player to view, download or edit.</p>}</div>
+      {players.length > PLAYERS_SHOWN_FIRST / 2 && <div role="group" aria-label="Show players by unit" className="flex flex-wrap gap-2">{PLAYER_GROUPS.map(([id, label]) => <Button key={id} size="sm" className="min-h-11" variant={id === group ? 'default' : 'outline'} aria-pressed={id === group} onClick={() => { setGroup(id); setShowAll(false); }}>{label}</Button>)}</div>}</div>
+    {players.length === 0 ? <p className="mt-4 text-muted-foreground">{team} player banners to follow.</p> : <>
+      <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">{visible.map(p => <li key={sjbPlayerKey(p)} id={`player-${sjbPlayerKey(p)}`} className="min-w-0 scroll-mt-48">
+        <button type="button" onClick={() => setOpenKey(sjbPlayerKey(p))} aria-label={`View #${p.number} ${p.name}, ${p.position}: square and Story banners`} className="group block w-full cursor-pointer overflow-hidden rounded-md border border-border bg-card text-left hover:border-primary focus-visible:outline-2 focus-visible:outline-ring">
+          <img src={p.squareImg.url} alt="" width={1080} height={1080} loading="lazy" className="aspect-square w-full bg-muted object-cover" />
+          <span className="block p-2.5"><span className="block truncate text-sm font-semibold">#{p.number} {p.name}</span>
+            <span className="mt-0.5 flex items-center justify-between gap-2 text-xs text-muted-foreground"><span>{p.position}</span>{p.review && <span>Awaiting review</span>}</span></span>
+        </button></li>)}</ul>
+      {listed.length === 0 && <p className="mt-4 text-muted-foreground">No {team} players listed in this group yet.</p>}
+      {listed.length > PLAYERS_SHOWN_FIRST && <Button variant="outline" className="mt-4 min-h-11" aria-expanded={showAll} onClick={() => setShowAll(v => !v)}>{showAll ? 'Show fewer players' : `Show all ${listed.length} players`}</Button>}
+    </>}
+    <p className="mt-5 border-l-2 border-primary pl-3 text-sm text-muted-foreground">{SJB_SOCIAL_BANNER_NOTE}</p>
+    <Dialog open={Boolean(current)} onOpenChange={o => { if (!o) setOpenKey(null); }}>
+      {current && <DialogContent data-player-banner-viewer className="flex max-h-[96dvh] w-[calc(100vw-1rem)] max-w-4xl flex-col gap-3 overflow-y-auto p-4 sm:p-6">
+        <DialogTitle className="pr-8 text-base sm:text-lg">#{current.number} {current.name} · {current.position}</DialogTitle>
+        <DialogDescription>{team} · {openIndex + 1} of {listed.length}{current.review ? ` · ${current.review}` : ''}</DialogDescription>
+        <div className="grid grid-cols-[16fr_9fr] items-start gap-3 sm:gap-6">
+          <BannerFigure img={current.squareImg} label="Square 1:1" width={1080} height={1080} alt={`${team} #${current.number} ${current.name} square social banner`} />
+          <BannerFigure img={current.storyImg} label="Story 9:16" width={1080} height={1920} alt={`${team} #${current.number} ${current.name} Story social banner`} />
+        </div>
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
+          <Button asChild size="sm" className="min-h-11"><a href={current.canvaUrl ?? SJB_TEAM_CARD_CANVA[teamId]} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Edit in Canva</a></Button>
+          {listed.length > 1 && <div className="flex gap-2"><Button variant="outline" size="sm" className="min-h-11" onClick={() => step(-1)}><ChevronLeft aria-hidden />Previous player</Button><Button variant="outline" size="sm" className="min-h-11" onClick={() => step(1)}>Next player<ChevronRight aria-hidden /></Button></div>}
+        </div>
+      </DialogContent>}
+    </Dialog>
   </section>;
 }
 

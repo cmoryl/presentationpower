@@ -69,4 +69,11 @@ describe('team player cards and social banners', () => {
       expect(sjbTeamAssets(c.teamId === 'south-alabama' ? 'fresno-state' : 'south-alabama', pub, false).some(a => a.url === c.url), c.file).toBe(false);
     }
   });
+  it('places every listed player in the offense, defense or special teams group', async () => {
+    const { sjbPlayerGroup } = await import('@/components/events/sjb-pages/SjbTeamCards');
+    for (const p of Object.values(SJB_PLAYER_SOCIAL_BANNERS).flat()) expect(sjbPlayerGroup(p.position), `${p.name} ${p.position}`).not.toBeNull();
+    expect(sjbPlayerGroup('QB')).toBe('offense');
+    expect(sjbPlayerGroup('LB')).toBe('defense');
+    expect(sjbPlayerGroup('K')).toBe('special');
+  });
 });
