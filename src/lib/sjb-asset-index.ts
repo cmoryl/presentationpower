@@ -39,6 +39,7 @@ import { SJB_EL_GRAN_COMBO_CANVA } from './sjb-el-gran-combo';
 import { SJB_MOBILE_TICKET_BANNER, SJB_MOBILE_TICKET_BANNER_ZIP, SJB_MOBILE_TICKET_BANNER_RELEASE } from './sjb-ticketera-sizes';
 import { SJB_FRESNO_ACTION_PHOTOS, SJB_FRESNO_ACTION_PERMISSION } from './sjb-fresno-action';
 import { SJB_TEAM_CARD_ASSETS, SJB_TEAM_CARD_UPDATED } from './sjb-team-cards';
+import { SJB_MERCH_PRICING } from './sjb-merch-prices';
 import { SJB_ASSET_STATUSES } from './sjb-asset-shared';
 import type { SjbAssetArea, SjbAssetKind, SjbAssetLanguage, SjbAssetStatus, SjbIndexedAsset } from './sjb-asset-shared';
 export { SJB_ASSET_AREAS, SJB_ASSET_STATUSES, SJB_ASSET_KINDS, filterBowlAssets } from './sjb-asset-shared';
@@ -52,7 +53,7 @@ export function inferBowlArea(text: string): SjbAssetArea {
   const t = text.toLowerCase();
   if (/mobile-ticket-banner/.test(t)) return 'Ticketing';
   if (/sjb-team-cards\/|player-card-templates|player-social-banners/.test(t)) return 'Socials';
-  if (/tailgate/.test(t)) return 'Tailgate';
+  if (/tailgate|merch-mercado/.test(t)) return 'Tailgate';
   if (/creator/.test(t)) return 'Creator Zone';
   if (/screen-loop/.test(t)) return 'Billboards';
   if (/main-stage|pennant/.test(t)) return 'Main stage';
@@ -163,6 +164,8 @@ project(SJB_TAILGATE_WHITE_BANNER, { area: 'Signage', status: 'Test', public: tr
 project(SJB_EL_GRAN_COMBO_CANVA, { area: 'Tailgate', status: 'In progress' });
 // Designer's live Canva player cards and player banners: team-page pieces; templates are also print/production pieces.
 for (const c of SJB_TEAM_CARD_ASSETS) add(c.url, { id: c.id, title: c.title, area: 'Socials', areas: c.template ? ['Socials', 'Print'] : ['Socials'], kind: 'artwork', status: c.review ? 'In progress' : 'Current', language: 'EN', sizeLabel: `${c.width} × ${c.height} px`, formats: ['jpg'], sourceLiveFile: `Live Canva file · ${c.canvaUrl}`, updated: SJB_TEAM_CARD_UPDATED, preview: c.url, file: c.file, registered: true, public: true });
+// Merch Mercado price lists and tag sheet (Dec 12): public previews of the live Canva file, listed under Tailgate, Print and Apparel.
+for (const m of [...SJB_MERCH_PRICING.lists, SJB_MERCH_PRICING.tags]) add(m.image, { id: m.id, title: `Merch Mercado · ${m.label}`, area: 'Tailgate', areas: ['Tailgate', 'Print', 'Apparel'], kind: 'artwork', status: 'Current', language: 'Bilingual', sizeLabel: `${m.width} × ${m.height} px preview · ${m.size}`, formats: ['jpg'], sourceLiveFile: `Live Canva file · ${SJB_MERCH_PRICING.canva.url}`, updated: SJB_MERCH_PRICING.updated, preview: m.image, file: m.file, registered: true, public: true });
 for (const original of sjbMasterAssets()) {
   const prior = rows.get(original.url);
   add(original.url, { id: original.id, title: original.label, area: inferBowlArea(`${original.group} ${original.label}`), status: prior?.status !== 'Unlabeled' && prior?.status ? prior.status : classifyBowlAsset(`${original.group} ${original.label} ${original.note}`), public: true, registered: true, original, preview: original.preview, file: original.file, kind: /reference|construction/i.test(original.group) ? 'reference' : /\.ai$|\.psd$|\.zip$/i.test(original.file) ? 'live source' : 'artwork', sourceLiveFile: prior?.sourceLiveFile ?? original.source, language: language(`${original.label} ${original.file}`) });

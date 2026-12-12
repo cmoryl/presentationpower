@@ -20,3 +20,4 @@
 
 - Approved public shirt artwork resolves through `sjb-approved-shirt` for the event page, Production and Master Assets; earlier comps stay behind the existing admin gate — why: releasing one issued design must not expose unrelated private concepts.
 - Badge and credential views omit live-source controls; the credential workstream retains only a source label, not an edit URL — why: live-file links must not return through admin pages or asset projections while stored originals remain private and examples show VOID with request-only availability.
+- Merch Mercado price lists, tags and the price table render through `SjbMerchMercado` on the Tailgate and merchandise pages and read `sjb-merch-prices` only — why: prices, the register and listed previews must not drift apart.

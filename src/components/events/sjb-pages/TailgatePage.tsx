@@ -18,6 +18,8 @@ import { SJB_PHOTO_WALL_DESIGN as PW, SJB_LONG_SIGN_DESIGN as LS, SJB_LONG_SIGN_
 import { SJB_TAILGATE_ENTRANCE_BANNER as EB } from '@/lib/sjb-tailgate-entrance-banner';
 import { SJB_TAILGATE_CONCEPT as TC } from '@/lib/sjb-tailgate-concept';
 import { SJB_EL_GRAN_COMBO_CANVA } from '@/lib/sjb-el-gran-combo';
+import { SJB_MERCH_PRICING } from '@/lib/sjb-merch-prices';
+import { SjbMerchMercado } from '@/components/events/sjb-merch/SjbMerchMercado';
 
 type Section = (typeof SJB_TAILGATE_SECTIONS)[number];
 export interface TailgatePageProps { className?: string }
@@ -33,6 +35,7 @@ export function TailgatePage({ className = "" }: TailgatePageProps) {
     "photo-wall": conceptPreview("photo-wall"),
     "vip-entrance": conceptPreview("vip-entrance"),
     signs: SJB_TAILGATE_LIVE_FILE.png,
+    "merch-mercado": SJB_MERCH_PRICING.lists[0].image,
     "el-gran-combo": SJB_EL_GRAN_COMBO_CANVA[0]?.previews[0]?.image ?? "",
     "live-files": SF.proof,
   };
@@ -94,6 +97,7 @@ function TailgateSectionContent({ section }: { section: Section }) {
     <ProductionVisuals notForRelease="In progress · Not for release" layout="wide" visuals={[{ label: SJB_VIP_HEADER.label, image: SJB_VIP_HEADER.image, source: `${SJB_VIP_HEADER.wIn} × ${SJB_VIP_HEADER.hIn} in. ${SJB_VIP_HEADER.note}`, files: [{ label: 'Live editable SVG', url: SJB_VIP_HEADER.svg, download: 'sjb-vip-header-navy-en-es-192x36in-review.svg' }, { label: 'Review PDF', url: SJB_VIP_HEADER.pdf, download: 'sjb-vip-header-navy-en-es-192x36in-review.pdf' }] }]} />
     <ProductionVisuals layout="wide" visuals={SJB_ENTRANCE_REFERENCES.filter(ref => ref.id === 'vip-dimensions').map(ref => ({ label: ref.label, image: ref.image, source: ref.note, download: 'sjb-vip-dimensions-supplied-reference.png' }))} />
   </>;
+  if (section.id === "merch-mercado") return <SjbMerchMercado />;
   if (section.id === "el-gran-combo") return userId ? <ElGranComboMaterials id="tailgate-artist-originals" /> : <p className="text-sm text-muted-foreground">El Gran Combo pre-game performance · Artist originals and approval contacts remain restricted to authorised staff.</p>;
   if (section.id === "signs") return <>
     <ProductionVisuals layout="wide" visuals={[

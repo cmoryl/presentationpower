@@ -20,3 +20,4 @@ description: San Juan Bowl design-session sync, expression tiers and production 
 
 - New download names use sjb-<area>-<piece>-<variant>-<lang>-<size>.<ext>; never rename existing hosted files — why: new handoffs need predictable names without breaking issued links.
 - Asset browsing projects existing registries through sjb-asset-index; storage identity never grants public access — why: organisation must preserve source authority and public exclusions.
+- Merch Mercado prices come only from `src/lib/sjb-merch-prices.ts`; a price change is applied to that file, the Canva list pages and the matching tag together. The tag-style price lists are the masters (old table-style sheet retired, kept as an earlier reference). Its live Canva link is a public view link shown to everyone, `/share` included (Chris, 2026-12-12).

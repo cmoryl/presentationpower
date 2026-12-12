@@ -10,6 +10,8 @@ import { SJB_APPROVED_SHIRT } from "@/lib/sjb-approved-shirt";
 import { SJB_SHIRT_MOCKUPS } from "@/lib/sjb-shirt-mockups";
 import { useSjbIsAdmin } from "@/components/events/SjbPrivateAssets";
 import { PlanZoomFrame } from "@/components/events/PlanZoomFrame";
+import { SJB_MERCH_PRICING } from "@/lib/sjb-merch-prices";
+import { SjbMerchMercado } from "./SjbMerchMercado";
 import merchMartPrices from "@/assets/sjb-merch/sjb-merch-mart-prices-v2.png.asset.json";
 
 const MERCH_MART_CANVA = "https://www.canva.com/d/n1b2J2kEm_jyFI6";
@@ -86,13 +88,18 @@ export function SjbShirtsPage() {
       </div>
     </section>}
     <section id="merch-mart" className="mt-12 scroll-mt-48 border-t border-border pt-8">
-      <h2 className="text-2xl font-semibold text-foreground">Merch Mart price sheet</h2>
-      <p className="mt-2 max-w-3xl text-sm text-muted-foreground">Suggested prices in USD, A3 print. Review draft — final pricing and print approval pending.</p>
-      <div className="mt-5 max-w-md"><PlanZoomFrame label="Merch Mart price sheet"><img src={merchMartPrices.url} alt="San Juan Bowl Merch Mart suggested price sheet" className="h-auto w-full" /></PlanZoomFrame></div>
-      <div className="mt-5 flex flex-wrap gap-3">
-        <Button asChild><a href={MERCH_MART_CANVA} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Live Canva file</a></Button>
-        <Button asChild variant="outline"><a href={merchMartPrices.url} download="sjb-merch-mart-prices.png"><Download aria-hidden />PNG preview</a></Button>
-      </div>
+      <h2 className="text-2xl font-semibold text-foreground">{SJB_MERCH_PRICING.title}</h2>
+      <p className="mt-2 text-sm text-muted-foreground">Tailgate · Merch Mercado · Updated {SJB_MERCH_PRICING.updated}</p>
+      <SjbMerchMercado className="mt-4" />
+      <details className="mt-10 border-t border-border pt-4">
+        <summary className="cursor-pointer text-sm font-medium">Earlier table-style price sheet · Retired</summary>
+        <p className="mt-2 max-w-3xl text-sm text-muted-foreground">Earlier table-style sheet, A3 print, kept for reference only. Its prices are superseded by the table above, including the adult T-shirt at $25.</p>
+        <div className="mt-5 max-w-md"><PlanZoomFrame label="Merch Mart price sheet"><img src={merchMartPrices.url} alt="San Juan Bowl Merch Mart suggested price sheet" className="h-auto w-full" /></PlanZoomFrame></div>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <Button asChild><a href={MERCH_MART_CANVA} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Live Canva file</a></Button>
+          <Button asChild variant="outline"><a href={merchMartPrices.url} download="sjb-merch-mart-prices.png"><Download aria-hidden />PNG preview</a></Button>
+        </div>
+      </details>
     </section>
     {isAdmin && <details className="mt-12 border-t border-border pt-5"><summary className="cursor-pointer font-semibold">Earlier shirt comps · Admin only</summary><SjbShirtsAdminPage /></details>}
   </main>;

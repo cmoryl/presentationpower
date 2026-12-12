@@ -45,6 +45,7 @@ import { SJB_TAILGATE_B_CORRECTION } from "./sjb-tailgate-b-correction";
 import { SJB_TAILGATE_B_TEMPLATE } from "./sjb-tailgate-b-template";
 import { SJB_TAILGATE_SUPERSEDED_NOTE } from "./sjb-tailgate-live-layouts";
 import { SJB_APPLICATION_REFRESH } from './sjb-application-refresh';
+import { SJB_MERCH_PRICING as MERCH, SJB_MERCH_PRICE_COUNT, SJB_MERCH_PRICE_SECTIONS } from './sjb-merch-prices';
 
 export interface SjbWorkstream {
   id: string;
@@ -69,6 +70,19 @@ export interface SjbWorkstream {
 const masterColours = ["navy", "gold", "sky"].map((id) => SJB_COLORS.find((colour) => colour.id === id)?.hex).join(" / ");
 
 export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
+  {
+    id: MERCH.id, name: 'Merch Mercado pricing · Price lists & price tags', tier: 2, status: 'live', updated: MERCH.updated,
+    liveFile: { label: `Live Canva file · “${MERCH.canva.title}” · ${MERCH.canva.pages} pages`, url: MERCH.canva.url },
+    previews: [...MERCH.lists, MERCH.tags].map(m => ({ label: m.label, url: m.image })),
+    links: [{ label: 'Tailgate · Merch Mercado prices', url: '/events/san-juan-bowl/tailgate#merch-mercado' }, { label: 'Merchandise page · Price lists & tags', url: '/events/san-juan-bowl/tshirts#merch-mart' }],
+    specs: [
+      ...MERCH.pageMap.map(part => `Canva pages ${part.pages}: ${part.label} · ${part.detail}.`),
+      MERCH.style,
+      `${SJB_MERCH_PRICE_COUNT} items in USD across ${SJB_MERCH_PRICE_SECTIONS.length} sections (${SJB_MERCH_PRICE_SECTIONS.map(s => `${s.en} / ${s.es}`).join('; ')}); the price table reads the single price data file.`,
+    ],
+    direction: [`December 12: done and updated. ${MERCH.rules.slice(0, 3).join(' ')}`, MERCH.rules[3], 'The live Canva link is a public view link shown to everyone, share pages included.'],
+    open: [],
+  },
   {
     id: 'matchup-tee-photographic-comps', name: 'Matchup tee · Realistic garment examples', tier: 3, status: 'in review', updated: '2026-12-12', adminOnly: true,
     liveFile: { label: 'Admin-only realistic shirt examples', url: '/events/san-juan-bowl/tshirts#shirt-mockups' },
@@ -400,7 +414,7 @@ export const SJB_PRODUCTION_GROUPS = [
   { id: "production-apparel", title: "Apparel & jerseys", workstreams: ["matchup-tee", "flag-football-jerseys"] },
   { id: "production-released", title: "Released · Ready for production", workstreams: ["hotel-elevators"] },
   { id: "production-signage", title: "Signs, stage & transport", workstreams: ["tailgate-dimensions", "main-stage", "pennant-banners", "feather-flags", "bus-wraps"] },
-  { id: "print-materials", title: "Print materials & team tri-fold", workstreams: ["team-trifold", "gift-certificate", "application-template-refresh"] },
+  { id: "print-materials", title: "Print materials & team tri-fold", workstreams: ["team-trifold", "gift-certificate", "merch-mercado-pricing", "application-template-refresh"] },
   { id: "production-campaigns", title: "Campaigns & screens", workstreams: ["tagline", "screen-loops", "app-backgrounds", "sonesta-screen", "home-hero-grounds", "teams"] },
   { id: "production-identity", title: "Core identity", workstreams: ["logo-one-sheet", "bowl-icon"] },
 ] as const;

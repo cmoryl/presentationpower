@@ -842,3 +842,4 @@
 - [x] Refine both team pages with editorial section headings, active icon navigation, a game-day band and calmer player tiles; artwork, downloads, approval notices and share parity preserved. Both public team mirrors verified at desktop/phone sizes, artwork loaded, player next/previous and filters working; 13 related tests pass.
 - [x] Team pages bolder game-day redesign (Dec 12): navy header band with team name, scoreboard strip and team-colour stripe; countdown tiles; navy player tiles and template stage; artwork, links, downloads and share parity unchanged. Share pages checked at desktop/phone.
 - [x] Team downloads area: shelves, picture tiles, file-type filters, navy selection bar
+- [x] Merch Mercado pricing set: price lists, tags, live Canva link, bilingual price table, register and decisions entry

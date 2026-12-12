@@ -113,6 +113,16 @@
 .sjb-team-download-format { padding: 0.125rem 0.5rem; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; background: var(--sjb-gold); color: var(--sjb-navy); }
 .sjb-team-download h4 { font-family: inherit; }
 
+/* Merch Mercado price table (Tailgate and merchandise pages) */
+.sjb-merch-map { border: 1px solid var(--border); border-left: 4px solid var(--sjb-gold, var(--primary)); background: var(--card); }
+.sjb-merch-table { border: 1px solid var(--border); background: var(--card); }
+.sjb-merch-caption { background: var(--sjb-navy, var(--foreground)); border-bottom: 4px solid var(--sjb-gold, var(--primary)); }
+.sjb-merch-caption-en { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-style: italic; font-size: 1.375rem; line-height: 1.1; text-transform: uppercase; color: var(--sjb-gold, var(--background)); }
+.sjb-merch-caption-es { margin-top: 0.125rem; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sjb-white, var(--background)); }
+.sjb-merch-table tbody tr + tr { border-top: 1px solid var(--border); }
+.sjb-merch-table tbody tr:nth-child(even) { background: var(--muted); }
+.sjb-merch-price { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.375rem; font-variant-numeric: tabular-nums; color: var(--sjb-navy, var(--foreground)); }
+
 @media (max-width: 1023px) {
   .sjb-team-scoreboard > div:nth-child(odd) { border-left: 0; }
   .sjb-team-scoreboard > div:nth-child(n+3) { border-top: 1px solid var(--border); }
