@@ -222,6 +222,7 @@ export function SjbMasthead() {
   const logo = SJB_LOGOS.find((l) => l.id === "dark");
   return (
     <header data-sjb-masthead className="sjb-site-band relative overflow-hidden text-white" style={{ background: navy, fontFamily: SJB_BOWL_FONT }}>
+      <SjbSiteNav className="sjb-site-nav--top" />
       {PLATE && <img src={PLATE.src} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover object-[center_60%] opacity-80" />}
       <div aria-hidden className="absolute inset-0" style={{ background: `linear-gradient(100deg, ${navy} 20%, ${navy}cc 50%, transparent 95%)` }} />
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.08] mix-blend-overlay" style={{ backgroundImage: SJB_GRIT }} />
@@ -239,7 +240,6 @@ export function SjbMasthead() {
         </div>
         {logo && <img src={logo.svg} alt="San Juan Bowl logo" className="h-16 w-16 shrink-0 object-contain sm:h-28 sm:w-28" />}
       </div>
-      <SjbSiteNav />
     </header>
   );
 }

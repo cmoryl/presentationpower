@@ -95,6 +95,7 @@ export function SjbHero() {
     <section ref={heroRef} data-sjb-masthead aria-label={SJB_EVENT.name}
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)} onBlur={(e) => { if (!heroRef.current?.contains(e.relatedTarget as Node)) setPaused(false); }} style={{ background: navy, fontFamily: BOWL_FONT }} className="sjb-site-band relative overflow-hidden text-white">
+      <SjbSiteNav className="sjb-site-nav--top" />
       {PLATES.map((p, n) => p.feature ? null : (
         <div key={p.id} aria-hidden className={`absolute inset-0 transition-[opacity,transform] duration-[1800ms] ease-out motion-reduce:transform-none ${n === i ? "scale-100 opacity-90" : "scale-[1.06] opacity-0"}`}>
           <img src={p.src ?? ""} alt="" loading={n === FIRST_PHOTO ? "eager" : "lazy"} {...(n === FIRST_PHOTO ? { fetchPriority: "high" as const } : {})}
@@ -213,7 +214,6 @@ export function SjbHero() {
           </button>
         ))}
       </div>
-      <SjbSiteNav />
     </section>
   );
 }

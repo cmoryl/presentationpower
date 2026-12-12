@@ -1,3 +1,7 @@
+## Bowl navigation at the very top · December 12
+- [x] Moved the existing six-pillar menu above the overview hero and inner-page mastheads; preserved links, active states, sticky behavior and the single public share navigation.
+- [x] Phone 390×844 and desktop 1303×1114 checks passed: menu at y=1 above branding, inner-page dropdown travel, sticky return at y=0, no overflow/page errors. Twenty-two focused tests and preview build pass.
+
 ## Bowl button and navigation smoothness · December 12
 - [x] Reproduced abrupt section jumps and missing press feedback; added motion-safe section scrolling, intent preloading and immediate Bowl control feedback without changing routes, artwork or permissions.
 - [x] Phone 390×844 and desktop 1303×1114 checks passed for animated section travel, team switching, dropdown navigation, browser Back, real press feedback, no overflow and no page errors; reduced-motion remained instant. Twenty-two focused tests and preview build pass.
