@@ -24,8 +24,8 @@ import p11 from '@/assets/sjb-canva-editable/teams-announcement-billboards-four-
 import d11 from '@/assets/sjb-canva-editable/teams-announcement-billboards-four-sizes-en-es-zaoa0.pdf.asset.json';
 import p12 from '@/assets/sjb-canva-editable/teams-announcement-billboards-four-sizes-en-es-akrxc.pptx.asset.json';
 import d12 from '@/assets/sjb-canva-editable/teams-announcement-billboards-four-sizes-en-es-akrxc.pdf.asset.json';
-import p13 from '@/assets/sjb-canva-editable/team-tri-fold-rosters-stats-z8yne-2026-12-10.pptx.asset.json';
-import d13 from '@/assets/sjb-canva-editable/team-tri-fold-rosters-stats-z8yne-2026-12-10.pdf.asset.json';
+import p13 from '@/assets/sjb-team-trifold/sjb-print-team-trifold-rosters-stats-en-11x8.5in.pptx.asset.json';
+import d13 from '@/assets/sjb-team-trifold/sjb-print-team-trifold-rosters-stats-en-11x8.5in.pdf.asset.json';
 import p14 from '@/assets/sjb-canva-editable/billboard-gold-player-footer-date-es-bqvkg.pptx.asset.json';
 import d14 from '@/assets/sjb-canva-editable/billboard-gold-player-footer-date-es-bqvkg.pdf.asset.json';
 import p15 from '@/assets/sjb-canva-editable/billboard-gold-player-en-kadeu.pptx.asset.json';

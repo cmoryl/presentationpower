@@ -45,6 +45,7 @@ import { SJB_TAILGATE_B_CORRECTION } from "./sjb-tailgate-b-correction";
 import { SJB_TAILGATE_B_TEMPLATE } from "./sjb-tailgate-b-template";
 import { SJB_TAILGATE_SUPERSEDED_NOTE } from "./sjb-tailgate-live-layouts";
 import { SJB_APPLICATION_REFRESH } from './sjb-application-refresh';
+import { SJB_TEAM_TRIFOLD as TRIFOLD } from './sjb-team-trifold';
 import { SJB_MERCH_PRICING as MERCH, SJB_MERCH_PRICE_COUNT, SJB_MERCH_PRICE_SECTIONS } from './sjb-merch-prices';
 
 export interface SjbWorkstream {
@@ -256,12 +257,13 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     open: ["Separate school approval and vendor print certification are not recorded. Garment sizes, fabric, inks, underbase, separations, finishing and physical samples remain unconfirmed."],
   },
   {
-    id: "team-trifold", name: "Team tri-fold · Rosters + stats", tier: 2, status: "in progress", updated: "2026-12-08",
-    liveFile: { label: "Canva · SJB Tri-Fold · Rosters + Stats · 11x8.5 · LIVE MASTER", url: "https://www.canva.com/d/YKFk0h1REyThkc6" },
-    previews: [{ label: "VOID render · Tri-fold outside", url: "private:sjb-comps/sjb-void/void-trifold-1.jpg" }, { label: "VOID render · Tri-fold inside", url: "private:sjb-comps/sjb-void/void-trifold-2.jpg" }],
-    specs: ["Two pages (outside and inside), 11 × 8.5 in letter landscape, tri-fold.", "VOID-stamped review renders shown (admin only); not for print."],
-    direction: ["December 8: TransPerfect shared the live Canva master; listed in Production only, not on public event pages or Master Assets."],
-    open: ["Roster and stat accuracy, team approvals, fold/panel measurements, bleed and printer specs are not recorded."],
+    id: "team-trifold", name: "Team tri-fold · Rosters + stats", tier: 2, status: "released", updated: TRIFOLD.released,
+    liveFile: { label: `Canva · ${TRIFOLD.canva.title}`, url: TRIFOLD.canva.url },
+    previews: TRIFOLD.sheets.map(sheet => ({ label: `${sheet.name} · Released sheet`, url: sheet.image })),
+    links: [...TRIFOLD.sheets.map(sheet => ({ label: `${sheet.name} · PNG · 300 dpi`, url: sheet.png })), { label: TRIFOLD.pdf.label, url: TRIFOLD.pdf.url }, { label: TRIFOLD.pptx.label, url: TRIFOLD.pptx.url }],
+    specs: ["Two pages, one per team (Canva page 1 Fresno State, page 2 South Alabama), 11 × 8.5 in letter landscape, tri-fold: notes panel, 2026 roster and 2026 stats.", TRIFOLD.note],
+    direction: ["December 12: TransPerfect confirmed the tri-folds are final and released them. The live Canva file, both team sheets, the PDF and an editable PowerPoint copy are shown to everyone on the team pages, Master Assets and designer files. The earlier VOID review renders are no longer listed.", "December 8: TransPerfect shared the live Canva master."],
+    open: ["Printer bleed, fold/panel measurements and paper are not recorded; the released files carry no bleed or crop marks.", "The footer on both sheets reads Fresno State vs. South Alabama; site wording leads with South Alabama. Artwork is unchanged until separately revised.", "Team logo use approval is not recorded."],
   },
   {
     id: "main-stage", name: "Main stage", tier: 2, status: "in progress", updated: "2026-12-09",

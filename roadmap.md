@@ -843,3 +843,4 @@
 - [x] Team pages bolder game-day redesign (Dec 12): navy header band with team name, scoreboard strip and team-colour stripe; countdown tiles; navy player tiles and template stage; artwork, links, downloads and share parity unchanged. Share pages checked at desktop/phone.
 - [x] Team downloads area: shelves, picture tiles, file-type filters, navy selection bar
 - [x] Merch Mercado pricing set: price lists, tags, live Canva link, bilingual price table, register and decisions entry
+- [x] Team tri-fold released: live Canva file and final sheets on team pages, listings and register\n

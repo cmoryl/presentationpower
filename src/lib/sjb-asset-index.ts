@@ -40,6 +40,7 @@ import { SJB_MOBILE_TICKET_BANNER, SJB_MOBILE_TICKET_BANNER_ZIP, SJB_MOBILE_TICK
 import { SJB_FRESNO_ACTION_PHOTOS, SJB_FRESNO_ACTION_PERMISSION } from './sjb-fresno-action';
 import { SJB_TEAM_CARD_ASSETS, SJB_TEAM_CARD_UPDATED } from './sjb-team-cards';
 import { SJB_MERCH_PRICING } from './sjb-merch-prices';
+import { SJB_TEAM_TRIFOLD } from './sjb-team-trifold';
 import { SJB_ASSET_STATUSES } from './sjb-asset-shared';
 import type { SjbAssetArea, SjbAssetKind, SjbAssetLanguage, SjbAssetStatus, SjbIndexedAsset } from './sjb-asset-shared';
 export { SJB_ASSET_AREAS, SJB_ASSET_STATUSES, SJB_ASSET_KINDS, filterBowlAssets } from './sjb-asset-shared';
@@ -164,6 +165,9 @@ project(SJB_TAILGATE_WHITE_BANNER, { area: 'Signage', status: 'Test', public: tr
 project(SJB_EL_GRAN_COMBO_CANVA, { area: 'Tailgate', status: 'In progress' });
 // Designer's live Canva player cards and player banners: team-page pieces; templates are also print/production pieces.
 for (const c of SJB_TEAM_CARD_ASSETS) add(c.url, { id: c.id, title: c.title, area: 'Socials', areas: c.template ? ['Socials', 'Print'] : ['Socials'], kind: 'artwork', status: c.review ? 'In progress' : 'Current', language: 'EN', sizeLabel: `${c.width} × ${c.height} px`, formats: ['jpg'], sourceLiveFile: `Live Canva file · ${c.canvaUrl}`, updated: SJB_TEAM_CARD_UPDATED, preview: c.url, file: c.file, registered: true, public: true });
+// Released team tri-fold (Dec 12): each team's sheet plus the two-team PDF and PowerPoint, public under Print.
+for (const t of SJB_TEAM_TRIFOLD.sheets) add(t.png, { id: `team-trifold-${t.team}`, title: `${t.name} · ${SJB_TEAM_TRIFOLD.title}`, area: 'Print', areas: ['Print'], kind: 'artwork', status: 'Current', language: 'EN', sizeLabel: `${t.width} × ${t.height} px · ${SJB_TEAM_TRIFOLD.size}`, formats: ['png'], sourceLiveFile: `Live Canva file · ${SJB_TEAM_TRIFOLD.canva.url}`, updated: SJB_TEAM_TRIFOLD.released, preview: t.image, file: t.file, registered: true, public: true });
+for (const f of [SJB_TEAM_TRIFOLD.pdf, SJB_TEAM_TRIFOLD.pptx]) add(f.url, { id: `team-trifold-${f.file.split('.').pop()}`, title: `${SJB_TEAM_TRIFOLD.title} · ${f.label}`, area: 'Print', areas: ['Print'], kind: f.file.endsWith('.pptx') ? 'live source' : 'artwork', status: 'Current', language: 'EN', sizeLabel: SJB_TEAM_TRIFOLD.size, formats: [f.file.split('.').pop() ?? 'pdf'], sourceLiveFile: `Live Canva file · ${SJB_TEAM_TRIFOLD.canva.url}`, updated: SJB_TEAM_TRIFOLD.released, preview: SJB_TEAM_TRIFOLD.sheets[0].image, file: f.file, registered: true, public: true });
 // Merch Mercado price lists and tag sheet (Dec 12): public previews of the live Canva file, listed under Tailgate, Print and Apparel.
 for (const m of [...SJB_MERCH_PRICING.lists, SJB_MERCH_PRICING.tags]) add(m.image, { id: m.id, title: `Merch Mercado · ${m.label}`, area: 'Tailgate', areas: ['Tailgate', 'Print', 'Apparel'], kind: 'artwork', status: 'Current', language: 'Bilingual', sizeLabel: `${m.width} × ${m.height} px preview · ${m.size}`, formats: ['jpg'], sourceLiveFile: `Live Canva file · ${SJB_MERCH_PRICING.canva.url}`, updated: SJB_MERCH_PRICING.updated, preview: m.image, file: m.file, registered: true, public: true });
 for (const original of sjbMasterAssets()) {

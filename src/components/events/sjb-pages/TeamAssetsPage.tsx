@@ -1,7 +1,6 @@
 import { useState, type CSSProperties } from 'react';
-import { Link } from '@tanstack/react-router';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { ArrowRight, Download } from 'lucide-react';
+import { ArrowRight, Download, ExternalLink } from 'lucide-react';
 import { Badge, Button } from '@/design-system/element';
 import { useSessionUser } from '@/hooks/use-session-user';
 import { SjbShell, SjbLink, useSjbShare } from '../SjbShare';
@@ -24,6 +23,8 @@ import { SJB_TEAM_CARD_URLS } from '@/lib/sjb-team-cards';
 import { SJB_TEAM_PAGE_HEROES } from '@/lib/sjb-team-page-heroes';
 import { SJB_TEAM_PROFILES } from '@/lib/sjb-team-profile';
 import { SJB_TEAM_HELMETS, SJB_TEAM_HELMET_NOTE } from '@/lib/sjb-team-helmets';
+import { SJB_TEAM_TRIFOLD, sjbTeamTrifoldSheet } from '@/lib/sjb-team-trifold';
+import { PlanZoomFrame } from '@/components/events/PlanZoomFrame';
 
 export interface TeamAssetsPageProps { teamId: SjbTeamId }
 export function TeamAssetsPage({ teamId }: TeamAssetsPageProps) {
@@ -47,6 +48,7 @@ export function TeamAssetsPage({ teamId }: TeamAssetsPageProps) {
   const profile = SJB_TEAM_PROFILES[teamId];
   const other = sjbTeam(profile.otherTeam).facts;
   const helmet = SJB_TEAM_HELMETS.find(h => h.team === side);
+  const trifold = sjbTeamTrifoldSheet(teamId);
   const colours: readonly { name: string; pms: string; hex: string | null }[] = facts.colors;
   const teamInk = { '--team-a': colours[0]?.hex ?? 'var(--sjb-navy)', '--team-b': colours[1]?.hex ?? 'var(--sjb-navy)' } as CSSProperties;
   const scoreboard = [['Kickoff', SJB_EVENT.localKickoffLabel], ['Date', SJB_EVENT.datesLabel], ['Venue', SJB_EVENT.venue], ['Side in every layout', profile.layoutSide]] as const;
@@ -98,8 +100,16 @@ export function TeamAssetsPage({ teamId }: TeamAssetsPageProps) {
       <SjbLink page="billboards" className="sjb-team-link-tile flex min-h-16 items-center justify-between gap-3 px-4 py-3 font-semibold">VS & digital billboards<ArrowRight aria-hidden className="size-4" /></SjbLink>
       <SjbLink page="tshirts" className="sjb-team-link-tile flex min-h-16 items-center justify-between gap-3 px-4 py-3 font-semibold">{SJB_APPROVED_SHIRT.title}<ArrowRight aria-hidden className="size-4" /></SjbLink>
       <SjbLink page="social-sets" className="sjb-team-link-tile flex min-h-16 items-center justify-between gap-3 px-4 py-3 font-semibold">Social sets · EN / ES<ArrowRight aria-hidden className="size-4" /></SjbLink>
-      {staff && <Link to="/events/san-juan-bowl/production" hash="team-trifold" preload="intent" className="sjb-team-link-tile flex min-h-16 items-center justify-between gap-3 px-4 py-3 font-semibold">Team tri-fold · Internal review<ArrowRight aria-hidden className="size-4" /></Link>}
-    </div>{staff && <div className="mt-5 grid gap-4 sm:grid-cols-2">{SJB_SOCIAL_SETS.filter(s => s.id.startsWith('team-matchup')).map(s => <article key={s.id} className="overflow-hidden rounded-md border border-border"><img src={s.cover} alt={s.title} loading="lazy" className="h-52 w-full object-contain bg-muted" /><div className="space-y-3 p-4"><h3 className="font-semibold">{s.title}</h3><SjbNotForRelease /><SjbLink page="social-sets" hash={`set-${s.id}`} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline">Open full set<ArrowRight aria-hidden className="size-4" /></SjbLink></div></article>)}</div>}</section>
+    </div>{trifold && <article id="team-trifold" className="sjb-team-asset mt-6 grid scroll-mt-28 gap-5 overflow-hidden rounded-md border border-border bg-card p-4 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:p-5">
+      <PlanZoomFrame label={`${facts.name} · ${SJB_TEAM_TRIFOLD.title}`}><img src={trifold.image} alt={`${facts.name} team tri-fold with the 2026 roster and stats`} width={1650} height={1275} loading="lazy" className="h-auto w-full" /></PlanZoomFrame>
+      <div className="min-w-0 space-y-3"><Badge variant="outline">Released · {SJB_TEAM_TRIFOLD.released}</Badge><h3>{SJB_TEAM_TRIFOLD.title}</h3><p className="text-sm text-muted-foreground">{SJB_TEAM_TRIFOLD.size}. {SJB_TEAM_TRIFOLD.note}</p>
+        <div className="flex flex-wrap gap-2">
+          <Button asChild size="sm"><a href={SJB_TEAM_TRIFOLD.canva.url} target="_blank" rel="noopener noreferrer"><ExternalLink aria-hidden />Live Canva file</a></Button>
+          <Button asChild variant="outline" size="sm"><a href={trifold.png} download={trifold.file}><Download aria-hidden />{facts.name} · PNG</a></Button>
+          <Button asChild variant="outline" size="sm"><a href={SJB_TEAM_TRIFOLD.pdf.url} download={SJB_TEAM_TRIFOLD.pdf.file}><Download aria-hidden />{SJB_TEAM_TRIFOLD.pdf.label}</a></Button>
+          <Button asChild variant="outline" size="sm"><a href={SJB_TEAM_TRIFOLD.pptx.url} download={SJB_TEAM_TRIFOLD.pptx.file}><Download aria-hidden />{SJB_TEAM_TRIFOLD.pptx.label}</a></Button>
+        </div></div>
+    </article>}{staff && <div className="mt-5 grid gap-4 sm:grid-cols-2">{SJB_SOCIAL_SETS.filter(s => s.id.startsWith('team-matchup')).map(s => <article key={s.id} className="overflow-hidden rounded-md border border-border"><img src={s.cover} alt={s.title} loading="lazy" className="h-52 w-full object-contain bg-muted" /><div className="space-y-3 p-4"><h3 className="font-semibold">{s.title}</h3><SjbNotForRelease /><SjbLink page="social-sets" hash={`set-${s.id}`} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline">Open full set<ArrowRight aria-hidden className="size-4" /></SjbLink></div></article>)}</div>}</section>
     <section id="downloads" className={sectionClass}><h2 className="text-2xl font-bold">Downloads</h2><p className="mb-6 mt-2 text-muted-foreground">Every {facts.name} file in one place. Tick the ones you need for a single ZIP, or download them one by one.</p><SjbTeamDownloads teamName={facts.name} rows={assets.map((a, i) => ({ asset: downloads[i]!, sizeLabel: a.sizeLabel }))} /></section>
     <aside className="border-l-4 border-primary bg-muted p-5"><h2 className="font-semibold">Approval notes</h2><ul className="mt-2 list-disc space-y-2 pl-5 text-sm text-muted-foreground"><li>Team logo use approval not recorded.</li><li>Player-photo use is approved-source but composited, to be confirmed with each school.</li></ul></aside>
     <SjbLink page={profile.otherTeam} className="sjb-team-dark sjb-team-opponent mt-8 flex items-center justify-between gap-4 rounded-md p-5 sm:p-7"><span className="flex min-w-0 items-center gap-4 sm:gap-6"><span className="sjb-team-logo-chip flex h-16 w-20 shrink-0 items-center justify-center p-2 sm:h-20 sm:w-24"><img src={other.logo.url} alt="" className="max-h-full max-w-full object-contain" /></span><span className="min-w-0"><span className="sjb-team-eyebrow block">Up next · the opponent</span><span className="sjb-team-display mt-1 block text-3xl sm:text-4xl">{other.name} {other.mascot}</span></span></span><ArrowRight aria-hidden className="size-6 shrink-0" /></SjbLink>

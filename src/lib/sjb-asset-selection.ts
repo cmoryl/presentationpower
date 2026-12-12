@@ -5,6 +5,7 @@ import { SJB_VIP_HEADER } from './sjb-entrances';
 import { SJB_FRESNO_ACTION_PHOTOS, SJB_FRESNO_ACTION_PERMISSION } from './sjb-fresno-action';
 import { SJB_TEAM_CARD_ASSETS } from './sjb-team-cards';
 import { SJB_MERCH_PRICING } from './sjb-merch-prices';
+import { SJB_TEAM_TRIFOLD } from './sjb-team-trifold';
 import { SJB_TEAM_ANNOUNCE_POSTS, SJB_TEAM_ANNOUNCE_LIVE } from './sjb-social-reveal';
 import { SJB_ILLUSTRATOR_PIECES } from './sjb-master-assets';
 import { SJB_COMPONENTS } from './san-juan-logo-construction';
@@ -203,6 +204,8 @@ export const SJB_SELECTABLE_CORE_ASSETS: readonly SjbSelectableAsset[] = [
   ...SJB_FRESNO_ACTION_PHOTOS.map(photo => ({ id: photo.id, label: photo.label, file: photo.file, url: photo.image, preview: photo.preview, group: 'Team-fresno-action', source: `TransPerfect-supplied original JPG · ${photo.width} × ${photo.height} px`, note: SJB_FRESNO_ACTION_PERMISSION.note })),
   ...MYKE_TOWERS_BILLBOARD_ASSETS,
   ...EMAIL_BANNER_ASSETS,
+  ...SJB_TEAM_TRIFOLD.sheets.map(t => ({ id: `team-trifold-${t.team}`, label: `${t.name} · ${SJB_TEAM_TRIFOLD.title}`, file: t.file, url: t.png, preview: t.image, group: 'Print-team-trifold', source: `Live Canva file · ${SJB_TEAM_TRIFOLD.canva.url}`, note: `Current · Released December 12 · ${t.width} × ${t.height} px PNG · ${SJB_TEAM_TRIFOLD.size}. No bleed or crop marks.` })),
+  ...[SJB_TEAM_TRIFOLD.pdf, SJB_TEAM_TRIFOLD.pptx].map(f => ({ id: `team-trifold-${f.file.split('.').pop()}`, label: `${SJB_TEAM_TRIFOLD.title} · ${f.label}`, file: f.file, url: f.url, preview: SJB_TEAM_TRIFOLD.sheets[0].image, group: 'Print-team-trifold', source: `Live Canva file · ${SJB_TEAM_TRIFOLD.canva.url}`, note: `Current · Released December 12 · ${SJB_TEAM_TRIFOLD.size}. No bleed or crop marks.` })),
   ...[...SJB_MERCH_PRICING.lists, SJB_MERCH_PRICING.tags].map(m => ({ id: m.id, label: `Merch Mercado · ${m.label}`, file: m.file, url: m.image, preview: m.image, group: 'Tailgate-merch-mercado-pricing', source: `Live Canva file · ${SJB_MERCH_PRICING.canva.url}`, note: `Current · ${m.width} × ${m.height} px JPG preview of the live Canva file · ${m.size} · English + Spanish.` })),
   ...SJB_TEAM_CARD_ASSETS.map(c => ({ id: c.id, label: c.title, file: c.file, url: c.url, preview: c.url, group: c.template ? 'Team-player-card-templates' : 'Team-player-social-banners', source: `Live Canva file · ${c.canvaUrl}`, note: `${c.review ? 'In progress · awaiting review' : 'Current'} · ${c.width} × ${c.height} px JPG from the live Canva template. Team logo use pending approval.` })),
 ];

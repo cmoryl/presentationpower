@@ -578,7 +578,7 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
     id: "print", title: "Print materials", summary: "Posters, flyers, tabletop pieces and napkins.",
     tools: [
       { label: "All print materials", detail: "Saved artwork previews and source files; not press-ready masters.", link: { to: "/events/san-juan-bowl/production", hash: "print-materials" } },
-      { label: "Team tri-fold · Rosters & stats", detail: "Live Canva master and VOID review previews; internal only.", link: { to: "/events/san-juan-bowl/production", hash: "team-trifold" } },
+      { label: "Team tri-fold · Rosters & stats", detail: "Released: live Canva file, both team sheets, PDF and editable PowerPoint.", link: { to: "/events/san-juan-bowl/production", hash: "team-trifold" } },
       { label: "Player card templates", detail: "Live Canva templates for both teams in feed, square and Story sizes.", link: { to: "/events/san-juan-bowl/production", hash: "player-card-templates" } },
       { label: "Posters", detail: "18 × 24 in artwork and Canva sources.", link: { to: "/events/san-juan-bowl/production", hash: "print-DAHbYLnqkFo" } },
       { label: "Flyers", detail: "5 × 7 in artwork and Canva sources.", link: { to: "/events/san-juan-bowl/production", hash: "print-DAHcsOLENOk" } },
