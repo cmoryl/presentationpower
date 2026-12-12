@@ -9,7 +9,6 @@ export function areaSourceUrl(url: string) {
   if (!url.startsWith("#")) return url;
   if (url === "#creator-zone-kits" || url === "#creator-zone-demos") return `/events/san-juan-bowl/creator-zone${url}`;
   if (url === "#el-gran-combo") return `/events/san-juan-bowl/tailgate${url}`;
-  if (url === "#bar-takeovers") return `/events/san-juan-bowl/main-stage#screen-loops`;
   return `/events/san-juan-bowl/production${url}`;
 }
 export function SjbAreaWorkstream({ work, variant = "full" }: SjbAreaWorkstreamProps) {

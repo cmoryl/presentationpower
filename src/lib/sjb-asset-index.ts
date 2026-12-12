@@ -56,7 +56,8 @@ export function inferBowlArea(text: string): SjbAssetArea {
   if (/tailgate|merch-mercado/.test(t)) return 'Tailgate';
   if (/creator/.test(t)) return 'Creator Zone';
   if (/screen-loop/.test(t)) return 'Billboards';
-  if (/main-stage|pennant/.test(t)) return 'Main stage';
+  if (/pennant/.test(t)) return 'Signage';
+  if (/halftime|on-field/.test(t)) return 'Stadium';
   if (/email/.test(t)) return 'Email';
   if (/billboard/.test(t)) return 'Billboards';
   if (/credential|badge/.test(t)) return 'Credentials';
@@ -98,7 +99,7 @@ function add(url: string, meta: Partial<SjbIndexedAsset> = {}) {
 }
 // Comic Burst large-format set: shared brand graphic for every area, signed-in only (public: false), listed first so area strips surface it.
 for (const burst of SJB_COMIC_BURST_SET) {
-  add(burst.svg, { id: burst.id, title: burst.title, area: 'Brand', areas: ['Brand', 'Signage', 'Socials', 'Apparel', 'Billboards', 'Tailgate', 'Main stage'], kind: 'vector graphic', status: 'Current', language: 'none', sizeLabel: `${burst.width} × ${burst.height} px · ${burst.ratio}`, formats: ['svg'], sourceLiveFile: SJB_COMIC_BURST_SOURCE, updated: SJB_COMIC_BURST_DATE, preview: burst.previewJpg, file: burst.file, registered: true, public: false, original: { id: burst.id, label: burst.title, file: burst.file, url: burst.svg, preview: burst.previewJpg, group: 'Comic-burst-large-format', source: `${SJB_COMIC_BURST_SOURCE} · SVG (layered, editable, transparent background)`, note: `${burst.use} ${SJB_COMIC_BURST_NOTE}` } });
+  add(burst.svg, { id: burst.id, title: burst.title, area: 'Brand', areas: ['Brand', 'Signage', 'Socials', 'Apparel', 'Billboards', 'Tailgate'], kind: 'vector graphic', status: 'Current', language: 'none', sizeLabel: `${burst.width} × ${burst.height} px · ${burst.ratio}`, formats: ['svg'], sourceLiveFile: SJB_COMIC_BURST_SOURCE, updated: SJB_COMIC_BURST_DATE, preview: burst.previewJpg, file: burst.file, registered: true, public: false, original: { id: burst.id, label: burst.title, file: burst.file, url: burst.svg, preview: burst.previewJpg, group: 'Comic-burst-large-format', source: `${SJB_COMIC_BURST_SOURCE} · SVG (layered, editable, transparent background)`, note: `${burst.use} ${SJB_COMIC_BURST_NOTE}` } });
 }
 for (const [path, pointer] of Object.entries(pointers)) add(pointer.url, { area: inferBowlArea(path), title: pointer.original_filename ?? path.split('/').pop()?.replace('.asset.json', '') ?? 'Asset', file: pointer.original_filename ?? path.split('/').pop()?.replace('.asset.json', '') ?? 'asset', bytes: pointer.size, updated: pointer.created_at, paths: [path.replace('../', 'src/')] });
 for (const asset of bundled) add(asset.url, { area: inferBowlArea(asset.path), title: asset.title, file: asset.title, bytes: asset.size, paths: [asset.path] });
@@ -169,6 +170,8 @@ for (const t of SJB_TEAM_TRIFOLD.sheets) add(t.png, { id: `team-trifold-${t.team
 for (const f of [SJB_TEAM_TRIFOLD.pdf, SJB_TEAM_TRIFOLD.pptx]) add(f.url, { id: `team-trifold-${f.file.split('.').pop()}`, title: `${SJB_TEAM_TRIFOLD.title} · ${f.label}`, area: 'Print', areas: ['Print'], kind: f.file.endsWith('.pptx') ? 'live source' : 'artwork', status: 'Current', language: 'EN', sizeLabel: SJB_TEAM_TRIFOLD.size, formats: [f.file.split('.').pop() ?? 'pdf'], sourceLiveFile: `Live Canva file · ${SJB_TEAM_TRIFOLD.canva.url}`, updated: SJB_TEAM_TRIFOLD.released, preview: SJB_TEAM_TRIFOLD.sheets[0].image, file: f.file, registered: true, public: true });
 // Superseded entry-area versions (Dec 12): kept in storage, listed nowhere.
 for (const [path, pointer] of Object.entries(pointers)) if (SJB_TAILGATE_ENTRY_SUPERSEDED_PATHS.test(path)) add(pointer.url, { status: 'Retired' });
+// The main-stage render was withdrawn with the Main stage area (Dec 12).
+for (const [path, pointer] of Object.entries(pointers)) if (/sjb-hero-03-main-stage/.test(path)) add(pointer.url, { status: 'Retired' });
 // The old table-style Merch Mart price sheets were withdrawn on Dec 12; stored files stay, listed nowhere.
 for (const [path, pointer] of Object.entries(pointers)) if (/sjb-merch-mart-prices/.test(path)) add(pointer.url, { status: 'Retired' });
 // Merch Mercado price lists and tag sheet (Dec 12): public previews of the live Canva file, listed under Tailgate, Print and Apparel.

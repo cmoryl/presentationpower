@@ -29,7 +29,7 @@ const SECTION: Record<string, string> = {
   "single-colour": "Single-colour logos", billboards: "Digital billboards",
   social: "Social artwork", "social-sets": "Multi-size ad sets", assets: "Master assets", "logo-basics": "Logo one-sheet", app: "App backgrounds", sponsors: "Sponsors", "stadium-policies": "Stadium policies",
   stadium: "Stadium", badges: "Attendee badges", tshirts: "T-shirts", production: "Production register",
-  "email-banners": "Email banners", tailgate: "Tailgate", "main-stage": "Main stage", "creator-zone": "Creator Zone",
+  "email-banners": "Email banners", tailgate: "Tailgate", "creator-zone": "Creator Zone",
   "south-alabama": SJB_EVENT.away.name, "fresno-state": SJB_EVENT.home.name,
 };
 

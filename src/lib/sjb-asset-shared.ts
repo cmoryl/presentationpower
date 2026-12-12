@@ -1,6 +1,6 @@
 import type { SjbSelectableAsset } from './sjb-asset-selection';
 
-export const SJB_ASSET_AREAS = ['Brand', 'Tailgate', 'Main stage', 'Creator Zone', 'Socials', 'Print', 'Signage', 'Event materials', 'Stadium', 'Billboards', 'Email', 'Credentials', 'Apparel', 'Ticketing'] as const;
+export const SJB_ASSET_AREAS = ['Brand', 'Tailgate', 'Creator Zone', 'Socials', 'Print', 'Signage', 'Event materials', 'Stadium', 'Billboards', 'Email', 'Credentials', 'Apparel', 'Ticketing'] as const;
 export type SjbAssetArea = typeof SJB_ASSET_AREAS[number];
 export const SJB_ASSET_STATUSES = ['Current', 'Test', 'In progress', 'Superseded', 'Retired', 'Reference', 'Parked', 'Unlabeled'] as const;
 export type SjbAssetStatus = typeof SJB_ASSET_STATUSES[number];

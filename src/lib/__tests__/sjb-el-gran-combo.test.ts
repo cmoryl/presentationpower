@@ -8,7 +8,7 @@ describe("El Gran Combo supplied artist handoff", () => {
     expect(SJB_EL_GRAN_COMBO_BILLBOARDS.map((design) => design.id)).toEqual(["DAHcyktT4bA", "DAHcyt-6Qy4", "DAHctmHxKwc", "DAHct7mfcRU"]);
     expect(SJB_EL_GRAN_COMBO_BILLBOARDS.flatMap((design) => design.previews)).toHaveLength(6);
     for (const design of SJB_EL_GRAN_COMBO_BILLBOARDS) expect(SJB_EL_GRAN_COMBO_CANVA).toContain(design);
-    expect(SJB_WORKSTREAMS.find((work) => work.id === "main-stage")?.links).toContainEqual({ label: "El Gran Combo · Digital billboard group banners", url: "/events/san-juan-bowl/billboards#el-gran-combo-billboards" });
+    expect(SJB_WORKSTREAMS.find((work) => work.id === "halftime-on-field-screens")?.links).toContainEqual({ label: "El Gran Combo · Digital billboard group banners", url: "/events/san-juan-bowl/billboards#el-gran-combo-billboards" });
   });
   it("records only the supplied pre-game tailgate context, with no invented timing", () => {
     expect(SJB_EL_GRAN_COMBO).toMatchObject({ artist: "El Gran Combo de Puerto Rico", phase: "Pre-game", area: "Tailgate stage area", startTime: null, duration: null });
@@ -39,13 +39,13 @@ describe("El Gran Combo supplied artist handoff", () => {
   it("offers the performance section while keeping its artist handoff restricted", () => {
     expect(sjbEventAreas(true).flatMap((area) => area.tools).some((tool) => tool.link.hash === "el-gran-combo")).toBe(true);
     expect(sjbEventAreas(false).flatMap((area) => area.tools).some((tool) => tool.link.hash === "el-gran-combo")).toBe(true);
-    expect(SJB_WORKSTREAMS.find((work) => work.id === "main-stage")?.links).toContainEqual({ label: "El Gran Combo · Pre-game tailgate performance materials", url: "#el-gran-combo" });
+    expect(SJB_WORKSTREAMS.find((work) => work.id === "halftime-on-field-screens")?.links).toContainEqual({ label: "El Gran Combo · Pre-game tailgate performance materials", url: "#el-gran-combo" });
     expect(SJB_WORKSTREAMS).toHaveLength(18);
   });
   it("records the five verified Canva documents in the existing stage register without granting approval", () => {
     expect(SJB_EL_GRAN_COMBO_CANVA.map((design) => design.id)).toEqual(["DAHcrvCO2xU", "DAHcyktT4bA", "DAHcyt-6Qy4", "DAHctmHxKwc", "DAHct7mfcRU"]);
     for (const { label, url } of SJB_EL_GRAN_COMBO_CANVA) {
-      expect(SJB_WORKSTREAMS.find((work) => work.id === "main-stage")?.links).toContainEqual({ label, url });
+      expect(SJB_WORKSTREAMS.find((work) => work.id === "halftime-on-field-screens")?.links).toContainEqual({ label, url });
     }
     expect(SJB_EL_GRAN_COMBO_POLICY.promotionApproval).toBe("not-recorded");
   });

@@ -1,5 +1,5 @@
 /** These working areas are not released for public browsing. */
-export const SJB_COMING_SOON_AREAS = ["main-stage", "creator-zone", "production"] as const;
+export const SJB_COMING_SOON_AREAS = ["creator-zone", "production"] as const;
 
 export function isBowlComingSoonPath(path: string | undefined): boolean {
   const pathname = path?.split(/[?#]/)[0];

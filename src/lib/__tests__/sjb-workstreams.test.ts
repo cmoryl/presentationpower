@@ -55,7 +55,7 @@ describe("Bowl design-session governance", () => {
       ["credentials", 2, "live"],
       ["matchup-tee", 3, "live"],
       ["team-trifold", 2, "released"],
-      ["main-stage", 2, "in progress"],
+      ["halftime-on-field-screens", 2, "in progress"],
       ["pennant-banners", 2, "in progress"],
       ["creator-zone", 3, "concept"],
       ["screen-loops", 3, "live"],

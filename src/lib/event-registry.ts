@@ -1,6 +1,5 @@
 import { SJB_SOCIAL_AREA_SECTIONS } from "./sjb-social-area";
 import { isBowlComingSoonPath, SJB_COMING_SOON_AREAS } from "./sjb-coming-soon";
-import { SJB_MAIN_STAGE_PATH, SJB_MAIN_STAGE_SECTIONS } from "./sjb-main-stage-area";
 import { SJB_TAILGATE_AREA_TOOLS, SJB_TAILGATE_PATH, SJB_TAILGATE_SECTIONS } from "./sjb-tailgate-area";
 // One registry of events, so every event — London, San Francisco and each one
 // started from "Start a new event" — gets the same home page with the same tabs.
@@ -532,10 +531,6 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
   {
     id: "tailgate", title: "Tailgate", summary: "Stage, entrances, barriers, signs, artist materials and designer live files.",
     tools: SJB_TAILGATE_AREA_TOOLS.map(([label, hash]) => ({ label, detail: SJB_TAILGATE_SECTIONS.find(section => section.id === hash)?.sentence ?? "", link: { to: SJB_TAILGATE_PATH, hash } })),
-  },
-  {
-    id: "main-stage", title: "Main stage", summary: "Stage master, pennants, saved screen loops and outstanding delivery requirements.",
-    tools: SJB_MAIN_STAGE_SECTIONS.map(section => ({ label: section.title, detail: section.sentence, link: { to: SJB_MAIN_STAGE_PATH, hash: section.id } })),
   },
   {
     id: "creator-zone", title: "Creator Zone", summary: "Social media influencer area concepts: walls, backdrops and editable test kits — not approved production artwork.",

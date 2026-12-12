@@ -28,15 +28,15 @@ const SLIDE_MS = 7000;
 const plate = (id: string): Plate[] => SJB_HERO_PLATES.filter((p) => p.id === id).map((p) => ({ id: p.id, src: p.src, label: p.label, plate: p }));
 const vsPlate = SJB_HERO_PLATES.find((p) => p.id === "vs");
 // Order: VS, South Alabama, Fresno State, Tailgate, Pre-game, Halftime, Creator Zone, Merch Mercado, Beach, San Juan.
-// December 11: the AI in-game field render and the main-stage render are held out of
-// the hero at Chris's request; both plates stay in SJB_HERO_PLATES for the register.
+// December 11: the AI in-game field render is held out of
+// the hero at Chris's request and stays in SJB_HERO_PLATES for the register. There is no main stage (December 12).
 const PLATES: Plate[] = [
   { id: "teams", feature: "teams", area: "Stadium", label: SJB_EVENT.matchupLabel, plate: { label: SJB_EVENT.matchupLabel, ...(vsPlate?.link ? { link: vsPlate.link } : {}) } },
   { id: "team-south-alabama", feature: "team-south-alabama", label: SJB_EVENT.away.name, plate: { label: SJB_EVENT.away.name, link: "/events/san-juan-bowl/teams/south-alabama" } },
   { id: "team-fresno-state", feature: "team-fresno-state", label: SJB_EVENT.home.name, plate: { label: SJB_EVENT.home.name, link: "/events/san-juan-bowl/teams/fresno-state" } },
   ...plate("tailgate"),
   { id: "pregame", feature: "pregame", area: "Tailgate", label: "Pre-game · El Gran Combo", plate: { label: "Pre-game · El Gran Combo", link: "/events/san-juan-bowl/tailgate" } },
-  { id: "halftime", feature: "halftime", area: "Main stage", label: "Halftime · Myke Towers", plate: { label: "Halftime · Myke Towers", link: "/events/san-juan-bowl/main-stage" } },
+  { id: "halftime", feature: "halftime", area: "Halftime", label: "Halftime · Myke Towers", plate: { label: "Halftime · Myke Towers" } },
   ...plate("creator-zone"), ...plate("merch-mercado"), ...plate("beach"), ...plate("old-san-juan"),
 ];
 // The rotation now opens on a feature slide, so the eager copy is the first photo plate.
@@ -173,7 +173,7 @@ export function SjbHero() {
             {(() => {
               const body = <><span style={{ color: gold }}>{p.plate.label}</span>{p.plate.place && <span className="text-white/75"> · {p.plate.place}</span>}</>;
               if (p.feature) return linkable && p.plate.link
-                ? <Link to={p.feature === "team-south-alabama" ? "/events/san-juan-bowl/teams/south-alabama" : p.feature === "team-fresno-state" ? "/events/san-juan-bowl/teams/fresno-state" : p.feature === "teams" ? "/events/san-juan-bowl/stadium" : p.feature === "pregame" ? "/events/san-juan-bowl/tailgate" : "/events/san-juan-bowl/main-stage"} tabIndex={n === i ? 0 : -1} aria-label={p.feature.startsWith("team-") ? `Open ${p.label} team assets` : `Open ${p.area} area`} className="inline-flex size-8 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-white" style={{ background: gold }}><ArrowRight className="size-4" style={{ color: navy }} /></Link>
+                ? <Link to={p.feature === "team-south-alabama" ? "/events/san-juan-bowl/teams/south-alabama" : p.feature === "team-fresno-state" ? "/events/san-juan-bowl/teams/fresno-state" : p.feature === "teams" ? "/events/san-juan-bowl/stadium" : p.feature === "pregame" ? "/events/san-juan-bowl/tailgate" : "/events/san-juan-bowl/stadium"} tabIndex={n === i ? 0 : -1} aria-label={p.feature.startsWith("team-") ? `Open ${p.label} team assets` : `Open ${p.area} area`} className="inline-flex size-8 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-white" style={{ background: gold }}><ArrowRight className="size-4" style={{ color: navy }} /></Link>
                 : null;
               return linkable && p.plate.link
                 ? <a href={p.plate.link} tabIndex={n === i ? 0 : -1} className="inline-flex items-center gap-1.5 hover:underline focus-visible:outline-2 focus-visible:outline-white">{body}<ArrowRight className="size-4" style={{ color: gold }} /></a>

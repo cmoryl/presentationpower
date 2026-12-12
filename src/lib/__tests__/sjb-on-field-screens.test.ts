@@ -14,7 +14,7 @@ describe('Supplied on-field screen requirements', () => {
     expect(brief.artwork).toEqual({ minDpi: 72, maxDpi: 300 });
   });
   it('projects requirements and unresolved delivery decisions into the register', () => {
-    const work = SJB_WORKSTREAMS.find(row => row.id === 'main-stage');
+    const work = SJB_WORKSTREAMS.find(row => row.id === 'halftime-on-field-screens');
     for (const spec of SJB_ON_FIELD_SCREEN_SPECS) expect(work?.specs).toContain(spec);
     for (const item of SJB_ON_FIELD_SCREEN_OPEN_ITEMS) expect(work?.open).toContain(item);
     expect(work?.status).toBe('in progress');

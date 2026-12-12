@@ -36,16 +36,16 @@
 
 - Varsity Print styles and languages extend the existing ten-template registry; the shared frames section selects matching previews, downloads and public Canva masters, while PSD sources remain Cream-only — why: new styles must not duplicate template entries or mislabel layered files.
 
-- Tailgate, Main stage and Creator Zone use `SjbAreaPage` with existing registry content, hash-opened sections, Live files and register checklists; Production uses area summaries, public Stadium retains `TailgateStageLooks`, and Creator Zone artwork remains admin-only — why: one browsing pattern must preserve public shares, source authority and approval boundaries.
+- Tailgate and Creator Zone use `SjbAreaPage` with existing registry content, hash-opened sections, Live files and register checklists; Production uses area summaries, public Stadium retains `TailgateStageLooks`, and Creator Zone artwork remains admin-only — why: one browsing pattern must preserve public shares, source authority and approval boundaries.
 
 - New Bowl download names use `sjb-<area>-<piece>-<variant>-<lang>-<size>.<ext>`; existing hosted names stay unchanged — why: predictable handoffs must not break issued links.
 - Asset filters and area counts project source registries through `sjb-asset-index`; unresolved lifecycle stays Unlabeled and public Master Assets retains its existing curated catalogue — why: organisation cannot imply approval or expand public access.
 
-- Bowl browsing remains public except Main stage, Creator Zone and Production working content, which mounts only after a confirmed signed-in session; their visitor pages and menus show Coming soon — why: unreleased areas must not expose content while staff retain existing tools and independent file/edit permissions.
+- Bowl browsing remains public except Creator Zone and Production working content, which mounts only after a confirmed signed-in session; their visitor pages and menus show Coming soon — why: unreleased areas must not expose content while staff retain existing tools and independent file/edit permissions.
 
 - Look B reference-match reviews use a separate versioned registry and retain original B downloads; generated grounds and original vector logos remain distinct, with native-detail limits explicit — why: visual fidelity work must not overwrite issued files or imply raster print certification.
 
-- Main stage digital-template availability derives from its own register, never campaign billboard or animation registries; legacy campaign playback remains separately labelled — why: saved campaign files do not establish stage assignment or delivered screen templates.
+- The Bowl has no main stage: no Main stage area, route, menu entry, asset area or register row exists; the supplied on-field screen brief and halftime materials live in the `halftime-on-field-screens` Production row, and pennant banners and screen loops keep their own rows — why: the owner confirmed on December 12 there is no main stage, and campaign animations must still never be presented as screen templates.
 
 - Giveaway examples share `sjb-gift-examples` across public galleries; live sources stay out of handoff and asset browsing — why: VOID samples must never offer redeemable or editable files.
 - Myke Towers campaign availability reads `SJB_MYKE_TOWERS_RELEASE` across billboard, source and asset-index projections, and performer pictures come only from `SJB_MYKE_TOWERS_SOURCE_PHOTOS` (newest first, earlier originals retained) — why: design/source permission must not be mistaken for campaign release, and a newer supplied photograph must reach every surface without dropping the issued earlier source.

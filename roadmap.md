@@ -846,3 +846,4 @@
 - [x] Old table-style Merch Mart price sheet taken off the merchandise page and all listings (files kept in storage)
 - [x] Tailgate entry areas: final VIP header, barricade cover, ENTRADA portal and photo-op wall print files listed; earlier versions unlisted (files kept)
 - [x] Team pages: smaller preview tiles in the approved-source player imagery listing
+- [x] Main stage removed from the Bowl (area, page, menus, hero link); on-field screens and halftime materials kept in Production

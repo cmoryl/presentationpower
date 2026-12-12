@@ -9,7 +9,7 @@ vi.mock("@/hooks/use-session-user", () => ({ useSessionUser: () => session.userI
 vi.mock("./SjbShare", () => ({ SjbShell: ({ children }: { children: React.ReactNode }) => <>{children}</> }));
 
 describe("Coming-soon content access", () => {
-  it.each(["Main stage", "Creator Zone", "Production"])("withholds %s working content until a session is confirmed", title => {
+  it.each(["Creator Zone", "Production"])("withholds %s working content until a session is confirmed", title => {
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
     const container = document.createElement("div");
     const root = createRoot(container);

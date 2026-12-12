@@ -5,7 +5,7 @@ import { sjbEventAreas, type EventAreaGroup } from "./event-registry";
 export const SJB_NAV_PILLARS = [
   { id: "brand", label: "Brand & assets", icon: "brand-kit", areas: ["brand", "sponsors"] },
   { id: "digital", label: "Campaigns & digital", icon: "social", areas: ["marketing", "app"] },
-  { id: "staging", label: "Staging & precinct", icon: "tailgate", areas: ["tailgate", "main-stage", "creator-zone"] },
+  { id: "staging", label: "Staging & precinct", icon: "tailgate", areas: ["tailgate", "creator-zone"] },
   { id: "signage", label: "Signage & print", icon: "billboards", areas: ["signage", "print", "creator-references"] },
   { id: "gameday", label: "Game day & apparel", icon: "stadium", areas: ["teams", "venue", "event-materials"] },
   { id: "production", label: "Production & share", icon: "production", areas: ["production", "share"] },

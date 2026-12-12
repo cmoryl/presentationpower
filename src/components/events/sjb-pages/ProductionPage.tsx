@@ -11,7 +11,8 @@ import { ProductionVisuals } from "./ProductionVisuals";
 import { MykeTowersMaterials } from "./MykeTowersMaterials";
 import { SJB_BUS_WINDOW_PACKAGE } from "@/lib/sjb-bus-windows";
 import { TailgateAreaSummary } from "./TailgateAreaSummary";
-import { MainStageAreaSummary } from "./MainStageAreaSummary";
+import { OnFieldScreenBrief } from "./OnFieldScreenBrief";
+import { BarTakeoverVideos, ScreenLoopAnimations } from "./ScreenLoopAnimations";
 import { SjbArtworkStatus } from "./SjbArtworkStatus";
 import { GiftCertificate } from "./GiftCertificate";
 import { EventSigns } from "./EventSigns";
@@ -42,7 +43,7 @@ export function ProductionPage() {
     <h1 className="text-3xl font-semibold">Production register</h1>
     <p className="mt-2 text-sm text-muted-foreground">Designer source files and restricted artwork remain available to authorised staff only.</p>
     <nav aria-label="Production sections" className="mt-6 flex flex-wrap gap-2">{SJB_PRODUCTION_GROUPS.map(group => <Button asChild variant="outline" size="sm" key={group.id}><a href={`#${group.id}`}>{group.title}</a></Button>)}</nav>
-    {SJB_PRODUCTION_GROUPS.map(group => <section key={group.id} id={group.id} className="mt-10 scroll-mt-48"><h2 className="border-b border-border pb-3 text-2xl font-semibold">{group.title}</h2>{group.workstreams.flatMap(id => sjbProductionWorkstreams(false).filter(work => work.id === id)).map(work => <article key={work.id} id={work.id} className="scroll-mt-48 border-b border-border py-6"><h3 className="text-lg font-semibold">{work.name}</h3><SjbArtworkStatus status={work.status} />{work.id === "tailgate-dimensions" ? <TailgateAreaSummary /> : ["main-stage", "pennant-banners", "screen-loops"].includes(work.id) ? <MainStageAreaSummary work={work} /> : <div className="mt-4 grid gap-5 md:grid-cols-3"><WorkItems title="Specifications" items={work.specs} /><WorkItems title="Designer direction" items={work.direction} /><WorkItems title="Open items" items={work.open} /></div>}</article>)}</section>)}
+    {SJB_PRODUCTION_GROUPS.map(group => <section key={group.id} id={group.id} className="mt-10 scroll-mt-48"><h2 className="border-b border-border pb-3 text-2xl font-semibold">{group.title}</h2>{group.workstreams.flatMap(id => sjbProductionWorkstreams(false).filter(work => work.id === id)).map(work => <article key={work.id} id={work.id} className="scroll-mt-48 border-b border-border py-6"><h3 className="text-lg font-semibold">{work.name}</h3><SjbArtworkStatus status={work.status} />{work.id === "tailgate-dimensions" ? <TailgateAreaSummary /> : <div className="mt-4 grid gap-5 md:grid-cols-3"><WorkItems title="Specifications" items={work.specs} /><WorkItems title="Designer direction" items={work.direction} /><WorkItems title="Open items" items={work.open} /></div>}</article>)}</section>)}
     {['event-signs', 'hotel-elevators', 'bar-takeovers', 'myke-towers', 'gift-certificate-files', 'team-trifold', 'player-card-templates', 'creator-zone-references', 'el-gran-combo'].map(id => <section key={id} id={id} className="mt-8 scroll-mt-48"><h2 className="text-lg font-semibold">{id.replaceAll('-', ' ')}</h2><p className="mt-2 text-sm text-muted-foreground">Restricted files remain available to authorised staff.</p></section>)}
   </main></SjbShell>;
   return (
@@ -74,10 +75,12 @@ export function ProductionPage() {
                     <div className="flex flex-wrap items-center gap-2"><SjbArtworkStatus status={work.status} /><time className="text-sm text-muted-foreground" dateTime={work.updated}>{work.updated}</time></div>
                   </div>
                   <p className="mt-2 break-words text-sm text-muted-foreground">{work.liveFile.label}</p>
-                  {!["tailgate-dimensions", "main-stage", "pennant-banners", "screen-loops"].includes(work.id) && work.liveFile.url && <Button asChild variant="outline" size="sm" className="mt-2"><a href={work.liveFile.url} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Open live file</a></Button>}
-                  {!["tailgate-dimensions", "main-stage", "pennant-banners", "screen-loops"].includes(work.id) && work.links?.length ? <div className="mt-3 flex flex-wrap gap-2">{work.links.map((link) => <Button key={link.url} asChild variant="outline" size="sm"><a href={link.url} {...(link.url.startsWith("https://") ? { target: "_blank", rel: "noreferrer" } : {})}><ExternalLink aria-hidden />{link.label}</a></Button>)}</div> : null}
+                  {work.id !== "tailgate-dimensions" && work.liveFile.url && <Button asChild variant="outline" size="sm" className="mt-2"><a href={work.liveFile.url} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />Open live file</a></Button>}
+                  {work.id !== "tailgate-dimensions" && work.links?.length ? <div className="mt-3 flex flex-wrap gap-2">{work.links.map((link) => <Button key={link.url} asChild variant="outline" size="sm"><a href={link.url} {...(link.url.startsWith("https://") ? { target: "_blank", rel: "noreferrer" } : {})}><ExternalLink aria-hidden />{link.label}</a></Button>)}</div> : null}
                   {work.id === "bus-wraps" && <div className="mt-4"><Button asChild variant="outline" size="sm"><a href={SJB_BUS_WINDOW_PACKAGE.url} download={SJB_BUS_WINDOW_PACKAGE.filename}><Download aria-hidden />Download current bus-window package · ZIP</a></Button><p className="mt-2 text-sm text-muted-foreground">This year’s supplied package: three bus-pair layouts, 49 full-size panel PDFs and printer instructions. Originals unchanged; review the open release checks below before printing.</p></div>}
-                  {work.id === "tailgate-dimensions" ? <TailgateStageArtwork /> : work.id === "hotel-elevators" ? <HotelElevators /> : ["main-stage", "pennant-banners", "screen-loops"].includes(work.id) ? <MainStageAreaSummary work={work} /> : <ProductionVisuals layout={work.id === "feather-flags" ? "portrait" : work.id === "bus-wraps" ? "wide" : "standard"} visuals={(SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === work.id)?.visuals ?? []).filter((v) => isAdmin || (work.id !== "creator-zone" && !isSjbPrivateUrl(v.image)))} missing={SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === work.id)?.missing ?? null} />}
+                  {work.id === "tailgate-dimensions" ? <TailgateStageArtwork /> : work.id === "hotel-elevators" ? <HotelElevators /> : <ProductionVisuals layout={work.id === "feather-flags" ? "portrait" : work.id === "bus-wraps" ? "wide" : "standard"} visuals={(SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === work.id)?.visuals ?? []).filter((v) => isAdmin || (work.id !== "creator-zone" && !isSjbPrivateUrl(v.image)))} missing={SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === work.id)?.missing ?? null} />}
+                  {work.id === "halftime-on-field-screens" && <div className="mt-5"><OnFieldScreenBrief /></div>}
+                  {work.id === "screen-loops" && <div id="bar-takeovers" className="mt-6 scroll-mt-48 space-y-6"><ScreenLoopAnimations /><BarTakeoverVideos /></div>}
                   {work.id === "bus-wraps" && <section id="bus-wrap-references" aria-labelledby="bus-wrap-references-heading" className="mt-8 scroll-mt-48 border-t border-border pt-6">
                     <p className="mb-3 border-l-4 border-primary pl-3 text-sm font-semibold">FUTURE REFERENCE ONLY · NOT THIS YEAR’S PRINT PACKAGE</p>
                     <h4 id="bus-wrap-references-heading" className="text-2xl font-semibold">Next-year references · Bus-wrap studies</h4>
@@ -86,7 +89,7 @@ export function ProductionPage() {
                     <p className="mt-2 text-sm font-medium">Download the unchanged reference images individually below or from each enlarged preview.</p>
                     <ProductionVisuals visuals={SJB_BUS_WRAP_REFERENCES} layout="wide" />
                   </section>}
-                  {!["tailgate-dimensions", "main-stage", "pennant-banners", "screen-loops"].includes(work.id) && <div className="mt-4 grid gap-5 md:grid-cols-3">
+                  {work.id !== "tailgate-dimensions" && <div className="mt-4 grid gap-5 md:grid-cols-3">
                     <WorkItems title="Specifications" items={work.specs} />
                     <WorkItems title="Designer direction" items={work.direction} />
                     <WorkItems title="Open items" items={work.open} />

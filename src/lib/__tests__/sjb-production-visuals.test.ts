@@ -16,10 +16,10 @@ describe("Bowl production artwork references", () => {
   });
   it("covers every production workstream without inventing missing designer files", () => {
     expect(SJB_PRODUCTION_VISUALS.map((entry) => entry.workstreamId)).toEqual(SJB_WORKSTREAMS.map((work) => work.id));
-    expect(SJB_PRODUCTION_VISUALS.filter((entry) => entry.visuals.length).map((entry) => entry.workstreamId)).toEqual(["tailgate-dimensions", "logo-one-sheet", "credentials", "matchup-tee", "team-trifold", "main-stage", "creator-zone", "bus-wraps", "feather-flags", "lanyards", "gift-certificate", "social-varsity-print"]);
+    expect(SJB_PRODUCTION_VISUALS.filter((entry) => entry.visuals.length).map((entry) => entry.workstreamId)).toEqual(["tailgate-dimensions", "logo-one-sheet", "credentials", "matchup-tee", "team-trifold", "halftime-on-field-screens", "creator-zone", "bus-wraps", "feather-flags", "lanyards", "gift-certificate", "social-varsity-print"]);
     expect(SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === "matchup-tee")?.visuals).toHaveLength(1);
     expect(SJB_PRODUCTION_VISUALS.find((entry) => entry.workstreamId === "screen-loops")?.visuals).toEqual([]);
-    expect(SJB_WORKSTREAMS.find((work) => work.id === "main-stage")?.liveFile.url).toBeUndefined();
+    expect(SJB_WORKSTREAMS.find((work) => work.id === "halftime-on-field-screens")?.liveFile.url).toBeUndefined();
   });
   it("keeps the four supplied Creator Zone interactive wall URLs", () => {
     expect(SJB_WORKSTREAMS.find((work) => work.id === "creator-zone")?.links?.filter((link) => link.url.startsWith("https://")).map((link) => link.url)).toEqual([

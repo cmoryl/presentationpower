@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { SJB_ASSET_AREAS } from '../sjb-asset-shared';
 import { SJB_ASSET_INDEX, filterBowlAssets, bowlAssetsForAccess, indexedMasterAssets, unfiledBowlAssets, newBowlDownloadName } from '../sjb-asset-index';
 import { SJB_EVENT_AREAS } from '../event-registry';
 import { SJB_RECENT_UPDATES } from '../sjb-recent-updates';
@@ -73,12 +74,15 @@ describe('Bowl asset organisation', () => {
   it('names only new downloads with the agreed fields', () => {
     expect(newBowlDownloadName('Tailgate', 'stage strip', 'A', 'EN', '20x240in', 'PDF')).toBe('sjb-tailgate-stage-strip-a-en-20x240in.pdf');
   });
-  it('does not classify existing campaign screen videos as Main stage assets', () => {
+  it('files existing campaign screen videos under Billboards and uses no Main stage area', () => {
     for (const loop of SJB_SCREEN_LOOPS) {
       const asset = SJB_ASSET_INDEX.find(item => item.url === loop.video);
       expect(asset).toBeDefined();
       expect(asset?.areas).toContain('Billboards');
       expect(asset?.areas).not.toContain('Main stage');
+    }
+    expect(SJB_ASSET_AREAS as readonly string[]).not.toContain('Main stage');
+    {
     }
   });
 });
