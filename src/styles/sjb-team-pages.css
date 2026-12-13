@@ -193,3 +193,27 @@
   .sjb-team-nav::after { right: 0; background: linear-gradient(270deg, var(--sjb-navy), transparent); }
   .sjb-team-nav[data-more-left]::before, .sjb-team-nav[data-more-right]::after { opacity: 1; }
 }
+
+/* Team section menu from tablets up (December 13): no sideways scroll. All ten sections sit in one navy bar as equal
+   columns (two rows of five on narrower screens), icon over a condensed italic label, with a gold marker and a
+   team-colour foot on the section being read. The scroll arrows and extra up arrow are not needed here. */
+@media (min-width: 48rem) {
+  .sjb-team-nav { padding: 0; border: 0; border-bottom: 4px solid var(--sjb-gold); background: var(--sjb-navy); box-shadow: 0 10px 24px rgb(0 0 0 / 0.22); }
+  .sjb-team-nav::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--team-a) 0 40%, var(--sjb-white) 40% 60%, var(--team-b) 60% 100%); }
+  .sjb-team-nav > div { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; padding: 3px 0 0; overflow: visible; }
+  .sjb-team-nav-arrow, .sjb-team-nav-top { display: none; }
+  .sjb-team-nav-link { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem; height: auto; min-height: 3.5rem; padding: 0.5rem 0.25rem; border: 0; border-left: 1px solid rgb(255 255 255 / 0.08); white-space: normal; text-align: center;
+    font: italic 700 1rem/1 "Barlow Condensed", sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: color-mix(in srgb, var(--sjb-white) 74%, transparent); transition: color 0.2s ease, background-color 0.2s ease; }
+  .sjb-team-nav-link svg { width: 1.05rem; height: 1.05rem; color: var(--sjb-gold); opacity: 0.75; transition: transform 0.25s ease, opacity 0.2s ease; }
+  .sjb-team-nav-link::after { content: ""; position: absolute; inset: auto 18% 0 18%; height: 4px; background: var(--sjb-gold); transform: skewX(-20deg) scaleX(0); transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .sjb-team-nav-link:hover { background: rgb(255 255 255 / 0.07); color: var(--sjb-white); }
+  .sjb-team-nav-link:hover svg { opacity: 1; transform: translateY(-2px); }
+  .sjb-team-nav-link:hover::after { transform: skewX(-20deg) scaleX(0.5); }
+  .sjb-team-nav-link[aria-current="location"] { background: rgb(255 255 255 / 0.1); color: var(--sjb-gold); }
+  .sjb-team-nav-link[aria-current="location"] svg { opacity: 1; }
+  .sjb-team-nav-link[aria-current="location"]::after { transform: skewX(-20deg) scaleX(1); }
+  .sjb-team-nav-link:focus-visible { outline: 2px solid var(--sjb-white); outline-offset: -3px; }
+}
+@media (min-width: 68rem) { .sjb-team-nav > div { grid-template-columns: repeat(10, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .sjb-team-nav-link, .sjb-team-nav-link svg, .sjb-team-nav-link::after { transition: none; } }
+@media (min-width: 68rem) and (max-width: 89.99rem) { .sjb-team-nav-link { font-size: 0.875rem; letter-spacing: 0.03em; white-space: nowrap; } }
