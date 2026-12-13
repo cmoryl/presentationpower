@@ -15,6 +15,7 @@ import { SjbHeroFeature, SjbHeroPhoto, type SjbHeroFeatureId } from "./SjbHeroFe
 import { SjbSiteNav } from "./SjbMasthead";
 import { SjbHeroLettering } from "./SjbHeroLettering";
 import { readSjbHeroColours, SJB_HERO_COLOUR_KEY, SJB_HERO_DEFAULT_COLOURS } from "@/lib/sjb-hero-colours";
+import { useSjbLang } from "@/lib/sjb-language";
 
 const hex = (id: string) => SJB_COLORS.find((c) => c.id === id)?.hex ?? "#000";
 // Dec 16, 2026 7:30 p.m. ET (EST, UTC-5) per SJB_EVENT.kickoffLabel.
@@ -53,6 +54,7 @@ function useNow() {
 }
 
 export function SjbHero() {
+  const lang = useSjbLang();
   const now = useNow();
   const [i, setI] = useState(0);
   // Lettering colours come from the supplied artwork; the hero offers no editor.
@@ -83,10 +85,10 @@ export function SjbHero() {
   }, [i]);
   const left = now == null ? null : Math.max(0, KICKOFF - now);
   const parts = left == null ? null : [
-    ["Days", Math.floor(left / 864e5)],
-    ["Hrs", Math.floor(left / 36e5) % 24],
+    [lang === "es" ? "Días" : "Days", Math.floor(left / 864e5)],
+    [lang === "es" ? "H" : "Hrs", Math.floor(left / 36e5) % 24],
     ["Min", Math.floor(left / 6e4) % 60],
-    ["Sec", Math.floor(left / 1e3) % 60],
+    [lang === "es" ? "Seg" : "Sec", Math.floor(left / 1e3) % 60],
   ] as const;
   const logo = SJB_LOGOS.find((l) => l.id === "dark");
   const navy = hex("navy"), gold = hex("gold");
@@ -144,7 +146,7 @@ export function SjbHero() {
               <span className="text-white/60">{SJB_EVENT.datesLabel}</span>
             </div>
             <div className="flex items-end gap-1.5 sm:gap-2">
-              {(parts ?? [["Days", "--"], ["Hrs", "--"], ["Min", "--"], ["Sec", "--"]]).map(([label, v], n) => (
+              {(parts ?? [[lang === "es" ? "Días" : "Days", "--"], [lang === "es" ? "H" : "Hrs", "--"], ["Min", "--"], [lang === "es" ? "Seg" : "Sec", "--"]]).map(([label, v], n) => (
                 <div key={label} className="flex items-end gap-1.5 sm:gap-2">
                   {n > 0 && <span aria-hidden className="pb-7 text-3xl font-bold sm:text-4xl" style={{ color: `${gold}aa` }}>:</span>}
                   <div className="text-center">
@@ -152,7 +154,7 @@ export function SjbHero() {
                       style={{ borderColor: "#333", background: "repeating-linear-gradient(0deg, #0b0b0b 0 2px, #000 2px 4px)" }}>
                       <div className="font-mono text-4xl font-bold tabular-nums leading-none sm:text-5xl"
                         style={{ color: gold, textShadow: `0 0 6px ${gold}cc, 0 0 18px ${gold}66` }}>
-                        {typeof v === "number" ? String(v).padStart(label === "Days" ? 3 : 2, "0") : v}
+                        {typeof v === "number" ? String(v).padStart(n === 0 ? 3 : 2, "0") : v}
                       </div>
                       <div aria-hidden className="absolute inset-x-0 top-1/2 h-px bg-black/80" />
                     </div>

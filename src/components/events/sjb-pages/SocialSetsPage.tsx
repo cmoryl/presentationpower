@@ -24,7 +24,7 @@ export function SocialSetsPage({ className = "" }: SocialSetsPageProps) {
     </div>
     <nav aria-label="Sets" className="mt-6 grid gap-4 sm:grid-cols-2">
       {SJB_SOCIAL_SETS.map(set => <a key={set.id} href={`#set-${set.id}`} className="group flex gap-4 rounded-md border border-border bg-card p-3 hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring">
-        <img src={set.cover} alt="" className="h-24 w-24 shrink-0 rounded object-cover" loading="lazy" />
+        <img src={set.items.find(item => item.lang === lang)?.image ?? set.cover} alt="" className="h-24 w-24 shrink-0 rounded object-cover" loading="lazy" />
         <span className="min-w-0"><span className="block font-semibold">{set.title}</span><span className="mt-1 block text-sm text-muted-foreground">{set.summary}</span><span className="mt-2 inline-block"><Badge variant="outline">{set.released ? "Ready to post" : "Not ready to post yet"}</Badge></span></span>
       </a>)}
     </nav>

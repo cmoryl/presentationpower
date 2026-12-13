@@ -199,4 +199,9 @@ body:has([data-sjb-dock]) .sjb-area-nav--field .sjb-area-jump:is(:hover, :focus-
 .sjb-lang-option[aria-pressed="true"] { background: var(--sjb-gold); color: var(--sjb-navy); }
 .sjb-lang-option:focus-visible { outline: 2px solid var(--sjb-gold); outline-offset: 2px; }
 .sjb-sheet .sjb-lang-option { min-height: 2.75rem; }
+/* The public share header is light, so its switch uses navy ink rather than the dark-nav white. */
+.sjb-lang--share { margin-inline: 0; border-color: color-mix(in srgb, var(--sjb-navy) 30%, transparent); }
+.sjb-lang--share .sjb-lang-option { color: var(--sjb-navy); }
+.sjb-lang--share .sjb-lang-option:hover { background: color-mix(in srgb, var(--sjb-navy) 8%, transparent); color: var(--sjb-navy); }
+.sjb-lang--share .sjb-lang-option[aria-pressed="true"] { background: var(--sjb-gold); color: var(--sjb-navy); }
 @media (prefers-reduced-motion: reduce) { .sjb-lang-option { transition: none; } }

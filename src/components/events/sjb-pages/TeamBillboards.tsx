@@ -3,6 +3,7 @@ import { Button } from "@/design-system/element";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { useSjbShare } from "@/components/events/SjbShare";
 import { SJB_TEAM_BILLBOARDS } from "@/lib/sjb-team-billboards";
+import { sjbLanguageFirst, useSjbLang } from "@/lib/sjb-language";
 
 export interface TeamBillboardsProps {
   language: string;
@@ -11,7 +12,8 @@ export interface TeamBillboardsProps {
 
 export function TeamBillboards({ language, excludedUrls }: TeamBillboardsProps) {
   const share = useSjbShare();
-  const boards = SJB_TEAM_BILLBOARDS.filter((board) => !excludedUrls?.has(board.image) && (language === "all" || board.lang === language));
+  const siteLang = useSjbLang();
+  const boards = sjbLanguageFirst(SJB_TEAM_BILLBOARDS.filter((board) => !excludedUrls?.has(board.image) && (language === "all" || board.lang === language)), siteLang, board => board.lang);
   return <section id="team-billboards" aria-labelledby="team-billboards-heading" className="scroll-mt-48 space-y-6">
     <div className="space-y-2">
       <p className="text-xs font-semibold uppercase tracking-wide text-primary">New · Teams announced</p>

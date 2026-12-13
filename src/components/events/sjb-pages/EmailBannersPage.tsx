@@ -12,8 +12,10 @@ import { SJB_EVENT } from "@/lib/san-juan-bowl";
 import { SJB_EMAIL_AD_SETS } from "@/lib/sjb-email-ad-sets";
 import { SjbNotForRelease } from "./SjbNotForRelease";
 import { downloadCleanSjbSocial } from "@/lib/sjb-social-download";
+import { sjbItemLang, sjbLanguageFirst, useSjbLang } from "@/lib/sjb-language";
 
 export function EmailBannersPage() {
+  const siteLang = useSjbLang();
   return (
     <SjbShell>
       <div className="mx-auto max-w-5xl space-y-8 px-6 py-8 text-[#03002C]">
@@ -56,7 +58,7 @@ export function EmailBannersPage() {
                   ? <p className="mt-1 text-[12px] font-semibold text-[#03002C]">{set.release.label}</p>
                   : <SjbNotForRelease label={set.release.label} className="mt-2" />}
                 <ul className="mt-3 grid gap-5 sm:grid-cols-2">
-                  {set.banners.map((x) => (
+                  {sjbLanguageFirst(set.banners, siteLang, x => x.lang).map((x) => (
                     <li key={x.id} className="rounded-xl border border-[#03002C]/12 bg-white p-4 shadow-sm">
                       <img src={x.image} alt={`${set.title} email banner, ${x.lang === "en" ? "English" : "Spanish"}`} width={800} height={350} loading="lazy" className="w-full rounded-md border border-[#03002C]/10" />
                       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
@@ -79,7 +81,7 @@ export function EmailBannersPage() {
             All {SJB_EMAIL_BANNERS.length} banners
           </h2>
           <ul className="mt-4 grid gap-5 sm:grid-cols-2">
-            {SJB_EMAIL_BANNERS.map((b) => (
+            {sjbLanguageFirst(SJB_EMAIL_BANNERS, siteLang, b => sjbItemLang({ language: b.languageLabel })).map((b) => (
               <li key={b.id} className="rounded-xl border border-[#03002C]/12 bg-white p-4 shadow-sm">
                 <img
                   src={b.image}

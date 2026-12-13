@@ -19,12 +19,14 @@ import { TailgateSourceDownloads } from './TailgateSourceDownloads';
 import { SJB_EL_GRAN_COMBO_CANVA } from '@/lib/sjb-el-gran-combo';
 import { SJB_MERCH_PRICING } from '@/lib/sjb-merch-prices';
 import { SjbMerchMercado } from '@/components/events/sjb-merch/SjbMerchMercado';
+import { useSjbLang } from '@/lib/sjb-language';
 
 type Section = (typeof SJB_TAILGATE_SECTIONS)[number];
 export interface TailgatePageProps { className?: string }
 
 
 export function TailgatePage({ className = "" }: TailgatePageProps) {
+  const lang = useSjbLang();
   const navPreviews: Record<string, string> = {
     stage: SF.proof,
     "entrance-portal": tailgateEntryPieces("portal")[1]?.image ?? "",
@@ -38,7 +40,7 @@ export function TailgatePage({ className = "" }: TailgatePageProps) {
   };
   return <SjbAreaPage openingVariant="compact" assetArea="Tailgate" className={className} title={`Tailgate · ${SJB_EVENT.tailgateVenue}`}
     hero={{ image: SF.proof, label: "Final Tailgate stage print pieces at one common scale" }}
-    caption={`El Gran Combo pre-game stage · ${SJB_EVENT.tailgateVenue} · ${new Date(SJB_EVENT.datesLabel).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}`}
+    caption={`El Gran Combo pre-game stage · ${SJB_EVENT.tailgateVenue} · ${new Date(SJB_EVENT.datesLabel).toLocaleDateString(lang === 'es' ? 'es-PR' : 'en-US', { month: "short", day: "numeric", timeZone: "UTC" })}`}
     navPreviews={navPreviews} navigationVariant="compact"
     sections={SJB_TAILGATE_SECTIONS.map(section => ({ ...section, content: <TailgateSectionContent section={section} /> }))} />;
 }

@@ -1,7 +1,9 @@
 import { SJB_GIFT_EXAMPLES, SJB_GIFT_AVAILABILITY } from '@/lib/sjb-gift-examples';
+import { sjbLanguageFirst, useSjbLang } from '@/lib/sjb-language';
 export { SJB_GIFT_EXAMPLES } from '@/lib/sjb-gift-examples';
 
 export function GiftCertificateExamples() {
+  const siteLang = useSjbLang();
   return (
     <section id="gift-certificate-examples" aria-labelledby="gift-examples-title" className="mt-10 border-b border-border pb-10">
       <h2 id="gift-examples-title" className="text-2xl font-bold">Gift certificates · Bar giveaway</h2>
@@ -13,7 +15,7 @@ export function GiftCertificateExamples() {
         <div key={v.version} className="mt-6">
           <h3 className="font-semibold">{v.version}</h3>
           <div className="mt-3 grid gap-4 md:grid-cols-2">
-            {v.images.map((i) => (
+            {sjbLanguageFirst(v.images, siteLang, i => i.lang === 'Español' ? 'es' : 'en').map((i) => (
               <figure key={i.url} className="border border-border bg-muted p-3">
                 <img src={i.url} alt={`VOID example gift certificate · ${v.version} · ${i.lang}`} loading="lazy" className="w-full" />
                 <figcaption className="mt-2 text-sm font-medium">{i.lang} · VOID example</figcaption>

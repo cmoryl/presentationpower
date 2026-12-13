@@ -6,6 +6,7 @@ import { createContext, forwardRef, useContext, useEffect, useRef, useState, typ
 import { Link, useRouterState } from "@tanstack/react-router";
 import { AppShell } from "@/components/AppShell";
 import { SjbMasthead } from "./SjbMasthead";
+import { SjbLanguageSwitch } from "./SjbLanguage";
 import { Check, ChevronLeft, ChevronRight, Link2 } from "lucide-react";
 import { Button } from '@/design-system/element';
 import { NEXT_APP_ORIGIN } from "@/lib/next-event";
@@ -135,6 +136,7 @@ function ShareShell({ children }: { children: ReactNode }) {
             <img src={logoColor.url} alt="" className="h-9 w-9" />
             <span className="text-[15px] font-bold">TransPerfect San Juan Bowl</span>
           </Link>
+          <SjbLanguageSwitch className="sjb-lang--share ml-auto" />
           <div className="flex w-full min-w-0 items-center gap-1 max-md:hidden">
           {edges.left && <Button variant="ghost" size="icon" aria-label="Previous Bowl pages" title="Previous Bowl pages" className="shrink-0" onClick={() => browse(-1)}><ChevronLeft aria-hidden /></Button>}
           <nav ref={navRef} aria-label="Bowl pages" className="flex min-w-0 flex-1 gap-1 overflow-x-auto overscroll-x-contain pb-1 [scrollbar-width:none]">

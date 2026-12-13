@@ -6,13 +6,18 @@ import { useEffect, useRef, useSyncExternalStore } from "react";
 export type SjbLang = "en" | "es";
 const KEY = "sjb-lang";
 const listeners = new Set<() => void>();
+let sessionChoice: SjbLang = "en";
 
 export function getSjbLang(): SjbLang {
   if (typeof window === "undefined") return "en";
-  try { return window.localStorage.getItem(KEY) === "es" ? "es" : "en"; } catch { return "en"; }
+  try {
+    const stored = window.localStorage.getItem(KEY);
+    return stored === "es" || stored === "en" ? stored : sessionChoice;
+  } catch { return sessionChoice; }
 }
 export function setSjbLang(lang: SjbLang): void {
-  try { window.localStorage.setItem(KEY, lang); } catch { /* private mode: choice lasts for this page only */ }
+  sessionChoice = lang;
+  try { window.localStorage.setItem(KEY, lang); } catch { /* Storage-disabled browsers keep the choice for this session. */ }
   for (const listener of listeners) listener();
 }
 function subscribe(listener: () => void): () => void {

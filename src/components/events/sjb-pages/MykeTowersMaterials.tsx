@@ -3,8 +3,10 @@ import { Button } from "@/design-system/element";
 import { SJB_MYKE_TOWERS, SJB_MYKE_TOWERS_BILLBOARDS, SJB_MYKE_TOWERS_RELEASE, SJB_MYKE_TOWERS_SOURCE_PHOTOS } from "@/lib/sjb-myke-towers";
 import { ProductionVisuals } from "./ProductionVisuals";
 import { SjbNotForRelease } from "./SjbNotForRelease";
+import { sjbLanguageFirst, useSjbLang } from "@/lib/sjb-language";
 
 export function MykeTowersMaterials() {
+  const siteLang = useSjbLang();
   const sizes = [...new Set(SJB_MYKE_TOWERS_BILLBOARDS.map((b) => b.label))];
   return (
     <section id="myke-towers" aria-labelledby="myke-towers-heading" className="scroll-mt-48 border-t border-border pt-6 text-foreground" data-export-ignore="true">
@@ -23,7 +25,7 @@ export function MykeTowersMaterials() {
       <h3 className="mt-8 text-lg font-semibold">Live Canva designs &amp; examples</h3>
       <p className="mt-2 text-sm text-muted-foreground">Twelve Canva files from TransPerfect's "MT 1080x1080" template look: six sizes in English and Spanish. Pictures are saved exports with hidden metadata removed; open Canva for the live file.</p>
       <div className="mt-3 divide-y divide-border">{sizes.map((size) => {
-        const boards = SJB_MYKE_TOWERS_BILLBOARDS.filter((b) => b.label === size);
+        const boards = sjbLanguageFirst(SJB_MYKE_TOWERS_BILLBOARDS.filter((b) => b.label === size), siteLang, b => b.lang);
         const wide = (boards[0]?.w ?? 1) / (boards[0]?.h ?? 1) > 2;
         return <section key={size} aria-label={size} className="py-6">
           <div className="flex flex-wrap items-center justify-between gap-3">

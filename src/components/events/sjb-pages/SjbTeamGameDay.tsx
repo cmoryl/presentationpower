@@ -3,6 +3,7 @@ import { CalendarPlus, ExternalLink, MapPin, Ticket, Clock3 } from 'lucide-react
 import { Badge, Button } from '@/design-system/element';
 import { SJB_EVENT } from '@/lib/san-juan-bowl';
 import { SJB_FAN_TIMELINE } from '@/lib/sjb-game-day';
+import { useSjbLang, type SjbLang } from '@/lib/sjb-language';
 
 /** Home-campus time zones used only to convert the announced kickoff instant. */
 export const SJB_TEAM_HOME_ZONE = {
@@ -10,33 +11,36 @@ export const SJB_TEAM_HOME_ZONE = {
   home: { zone: 'America/Los_Angeles', label: 'Fresno, California time' },
 } as const;
 
-export function sjbKickoffIn(zone: string): string {
-  return new Intl.DateTimeFormat('en-US', { timeZone: zone, weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(new Date(SJB_EVENT.kickoffUtc));
+export function sjbKickoffIn(zone: string, lang: SjbLang = 'en'): string {
+  return new Intl.DateTimeFormat(lang === 'es' ? 'es-PR' : 'en-US', { timeZone: zone, weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(new Date(SJB_EVENT.kickoffUtc));
 }
 
-function useCountdown() {
+function useCountdown(lang: SjbLang) {
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => { setNow(Date.now()); const t = setInterval(() => setNow(Date.now()), 60_000); return () => clearInterval(t); }, []);
   if (now === null) return null;
   const ms = new Date(SJB_EVENT.kickoffUtc).getTime() - now;
   if (ms <= 0) return { arrived: true as const };
   const d = Math.floor(ms / 86_400_000), h = Math.floor(ms / 3_600_000) % 24, m = Math.floor(ms / 60_000) % 60;
-  return { arrived: false as const, parts: [[d, d === 1 ? 'day' : 'days'], [h, 'hr'], [m, 'min']] as const, label: `${d} day${d === 1 ? '' : 's'} · ${h} hr · ${m} min to kickoff` };
+  const days = lang === 'es' ? (d === 1 ? 'día' : 'días') : (d === 1 ? 'day' : 'days');
+  const label = lang === 'es' ? `${d} ${days} · ${h} h · ${m} min para la patada inicial` : `${d} ${days} · ${h} hr · ${m} min to kickoff`;
+  return { arrived: false as const, parts: [[d, days], [h, lang === 'es' ? 'h' : 'hr'], [m, 'min']] as const, label };
 }
 
 export interface SjbTeamGameDayProps { side: 'away' | 'home'; teamName: string; className?: string }
 export function SjbTeamGameDay({ side, teamName, className }: SjbTeamGameDayProps) {
-  const countdown = useCountdown();
+  const lang = useSjbLang();
+  const countdown = useCountdown(lang);
   const home = SJB_TEAM_HOME_ZONE[side];
   const times = [
     ['San Juan (stadium)', SJB_EVENT.localKickoffLabel.replace(' · San Juan time', '')],
-    [home.label, sjbKickoffIn(home.zone)],
-    ['US Eastern', sjbKickoffIn('America/New_York')],
+    [home.label, sjbKickoffIn(home.zone, lang)],
+    ['US Eastern', sjbKickoffIn('America/New_York', lang)],
   ] as const;
   return <section id="game-day" aria-labelledby="game-day-title" className={`sjb-team-gameday sjb-team-dark sjb-team-bleed ${className ?? ''}`}>
     <div className="flex flex-wrap items-start justify-between gap-4"><div><h2 id="game-day-title" className="text-2xl font-bold">Game day</h2><p className="mt-2 text-sm text-muted-foreground">{SJB_EVENT.datesLabel} · {SJB_EVENT.venue}, {SJB_EVENT.city}</p></div><div className="sjb-team-countdown" role="timer" aria-live="polite" aria-label={countdown ? (countdown.arrived ? 'Game day has arrived' : countdown.label) : 'Time to kickoff'}>
       <p className="sjb-team-eyebrow flex items-center gap-2"><Clock3 aria-hidden className="size-4 shrink-0" />{countdown?.arrived ? 'Game day has arrived' : 'To kickoff'}</p>
-      {!countdown?.arrived && <div aria-hidden className="mt-2 flex gap-2">{(countdown?.parts ?? [['–', 'days'], ['–', 'hr'], ['–', 'min']] as const).map(([n, unit]) => <span key={unit} className="sjb-team-count"><span className="sjb-team-display">{n}</span><span>{unit}</span></span>)}</div>}
+      {!countdown?.arrived && <div aria-hidden className="mt-2 flex gap-2">{(countdown?.parts ?? [['–', lang === 'es' ? 'días' : 'days'], ['–', lang === 'es' ? 'h' : 'hr'], ['–', 'min']] as const).map(([n, unit]) => <span key={unit} className="sjb-team-count"><span className="sjb-team-display">{n}</span><span>{unit}</span></span>)}</div>}
     </div></div>
     <div className="mt-5 grid gap-6 lg:grid-cols-2">
       <div>

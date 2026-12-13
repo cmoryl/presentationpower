@@ -8,6 +8,7 @@ import { SJB_TALENT_TICKETERA, SJB_ENTERTAINMENT_TICKETERA, SJB_TICKETERA_RELEAS
 import { useCanvaSynced } from "@/lib/use-canva-sync";
 import { SjbNotForRelease } from "./SjbNotForRelease";
 import { SJB_TEAM_MATCHUP_RELEASE, SJB_TEAM_MATCHUP_SIDE, SJB_TEAM_MATCHUP_STACKED } from "@/lib/sjb-team-matchup";
+import { sjbLanguageFirst, useSjbLang } from "@/lib/sjb-language";
 
 export interface TalentBannerBillboardsProps {
   language: string;
@@ -25,11 +26,12 @@ const SETS = {
 } as const;
 
 export function TalentBannerBillboards({ language, kind = "all", set = "talent" }: TalentBannerBillboardsProps) {
+  const siteLang = useSjbLang();
   const base = SETS[set];
   const tk = kind === "ticketera";
   const cfg = tk ? { ...base, id: `${base.id}-ticketera`, title: `${base.title} · Ticketera sizes`, release: SJB_TICKETERA_RELEASE, rows: base.ticketera } : base;
   const share = useSjbShare();
-  const boards = cfg.rows.filter((board) => language === "all" || board.lang === language).filter((board) => kind === "all" || tk || board.kind === kind);
+  const boards = sjbLanguageFirst(cfg.rows.filter((board) => language === "all" || board.lang === language).filter((board) => kind === "all" || tk || board.kind === kind), siteLang, board => board.lang);
   const synced = useCanvaSynced(boards.map(board => board.id));
   const formats = tk
     ? "the seven Ticketera platform sizes (wide, square and Vivenu covers, Apple and Google Wallet images, eblast body and Coliseo dashboard), each its own Canva file, with the date and kickoff time removed as Ticketera requires for these sizes"

@@ -27,9 +27,11 @@ export function BillboardsPage() {
   const synced = useCanvaSynced(SJB_SELECTED_BILLBOARDS.map(board => board.id));
   const art = (id: string) => synced(id, selectedBillboardArtwork(id));
   const boards = sjbLanguageFirst(SJB_SELECTED_BILLBOARDS.filter(b => lang === "all" || b.lang === lang), siteLang, b => (b.lang === "es" ? "es" : "en"));
-  // Set previews come from the same saved artwork each section shows below.
-  const first = SJB_SELECTED_BILLBOARDS[0];
-  const preview: Record<string, string | undefined> = { talent: wide(SJB_TALENT_BANNER), matchup: wide(SJB_ENTERTAINMENT_BANNER), teams: SJB_TEAM_BILLBOARDS[0]?.image, selected: first && art(first.id), looks: SJB_BILLBOARD_BANNERS[0]?.image };
+  // Set previews come from the same saved artwork each section shows below, in the chosen language first.
+  const previewLang: "en" | "es" = lang === "all" ? siteLang : lang === "es" ? "es" : "en";
+  const prefer = <T extends { lang: "en" | "es" }>(rows: readonly T[]) => sjbLanguageFirst(rows, previewLang, row => row.lang);
+  const first = boards[0] ?? SJB_SELECTED_BILLBOARDS[0];
+  const preview: Record<string, string | undefined> = { talent: wide(prefer(SJB_TALENT_BANNER)), matchup: wide(prefer(SJB_ENTERTAINMENT_BANNER)), teams: prefer(SJB_TEAM_BILLBOARDS)[0]?.image, selected: first && art(first.id), looks: prefer(SJB_BILLBOARD_BANNERS)[0]?.image };
   return <SjbShell>
     <div className="mx-auto max-w-7xl space-y-12 px-4 py-6 sm:px-6">
       <header className="border-b border-border pb-5" data-billboards-header>

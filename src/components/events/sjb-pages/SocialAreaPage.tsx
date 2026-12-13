@@ -29,15 +29,15 @@ export function SocialAreaPage() {
   const [language, setLanguage] = useState<'en' | 'es'>('en');
   useFollowSjbLang(setLanguage);
   const matchup = [...SJB_TEAM_MATCHUP_STACKED, ...SJB_TEAM_MATCHUP_SIDE].filter(item => item.kind === 'social');
-  const talent = SJB_TALENT_BANNER.filter(s => s.lang === 'en' && s.kind === 'social');
+  const talent = SJB_TALENT_BANNER.filter(s => s.lang === language && s.kind === 'social');
   const recent = sjbLatestFirst([
-    ...[SJB_TEAM_MATCHUP_STACKED, SJB_TEAM_MATCHUP_SIDE].flatMap((set, index) => set.filter(item => item.lang === 'en' && item.w === 1080 && item.h === 1350).map(item => ({ id: item.id, updated: SJB_SOCIAL_UPLOAD_DATES.matchup, key: item.id, image: item.image, title: `Team matchup · ${index === 0 ? 'Stacked' : 'Side-by-side'}`, tag: 'Team matchup', ready: false, hash: 'latest-uploads' }))),
+    ...[SJB_TEAM_MATCHUP_STACKED, SJB_TEAM_MATCHUP_SIDE].flatMap((set, index) => set.filter(item => item.lang === language && item.w === 1080 && item.h === 1350).map(item => ({ id: item.id, updated: SJB_SOCIAL_UPLOAD_DATES.matchup, key: item.id, image: item.image, title: `Team matchup · ${index === 0 ? 'Stacked' : 'Side-by-side'}`, tag: 'Team matchup', ready: false, hash: 'latest-uploads' }))),
     ...SJB_TEAM_ANNOUNCE_POSTS.slice(0, 2).map(p => ({ id: p.key, updated: SJB_SOCIAL_UPLOAD_DATES.announcement, key: p.key, image: p.url, title: p.nameEn, tag: 'Team reveal', ready: true, hash: 'ready-to-post' })),
     ...talent.slice(0, 2).map(t => ({ id: t.id, updated: SJB_SOCIAL_UPLOAD_DATES.performers, key: t.id, image: t.image, title: `Talent banner · ${t.label}`, tag: 'Performers', ready: false, hash: 'performers' })),
   ]).slice(0, 4);
-  const board = SJB_SELECTED_BILLBOARDS[0];
+  const board = SJB_SELECTED_BILLBOARDS.find(item => item.lang === language) ?? SJB_SELECTED_BILLBOARDS[0];
   const previews: Record<string, string> = {
-    'latest-uploads': matchup.find(item => item.lang === 'en' && item.h === 1350)?.image ?? '',
+    'latest-uploads': matchup.find(item => item.lang === language && item.h === 1350)?.image ?? '',
     'ready-to-post': SJB_TEAM_ANNOUNCE_POSTS[0]?.url ?? '',
     'team-reveals': SJB_TEAM_ANNOUNCE_POSTS[1]?.url ?? SJB_TEAM_ANNOUNCE_POSTS[0]?.url ?? '',
     performers: talent[0]?.image ?? '',

@@ -950,3 +950,9 @@
 ## English / Spanish Bowl version · December 13
 - [x] Language switch in the Bowl menu (remembered per visitor) that changes page wording (about 3,200 phrases collected from the public pages and menus; machine-translated, not yet reviewed by a Spanish speaker; signed-in-only wording and text inside pictures stay English).
 - [x] Where a Spanish file exists, show the Spanish artwork first when Spanish is chosen (social sets, team socials, reveals, frames, ticket banners, development imagery follow the choice; billboards and Master Assets list Spanish first).
+
+## Spanish Bowl full verification · December 13
+- [x] Add the language switch to desktop shared pages; sort every mixed-language gallery and cover Spanish-first without hiding English files.
+- [x] Review all 3,216 dictionary entries independently; apply contextual corrections while preserving supplied slogans, staff labels, names, numbers and dimensions (zero integrity mismatches).
+- [x] Translate dynamic countdowns, calendar labels, kickoff times and split filter labels structurally; retain the choice when browser storage is unavailable.
+- [ ] Complete the 41-route desktop/phone audit and interaction checks; staff-only browser verification is blocked by the temporary-account service returning HTTP 500.

@@ -9,6 +9,7 @@ import { sjbCalendarCover } from "@/lib/sjb-calendar-demo";
 import { SjbDemoChip } from "@/components/events/SjbDemoSequence";
 import { useCanvaSynced } from "@/lib/use-canva-sync";
 import type { SjbCalendarFormat } from "@/lib/sjb-calendar-formats";
+import { useSjbLang } from "@/lib/sjb-language";
 
 const MONTHS = [
   { y: 2026, m: 10, label: "November 2026" },
@@ -29,6 +30,8 @@ export interface SjbInteractiveCalendarProps {
 }
 
 export function SjbInteractiveCalendar({ mode, format, onOpen, undated, posts: allPosts }: SjbInteractiveCalendarProps) {
+  const lang = useSjbLang();
+  const es = lang === "es";
   const synced = useCanvaSynced(allPosts.map(post => sjbCalendarDesign(post.n, mode, "1350")?.id));
   const [today, setToday] = useState<string | null>(null);
   useEffect(() => {
@@ -53,7 +56,9 @@ export function SjbInteractiveCalendar({ mode, format, onOpen, undated, posts: a
     return m;
   }, [allPosts]);
 
-  const { y, m, label } = MONTHS[monthIdx] ?? { y: 2026, m: 11, label: "December 2026" };
+  const { y, m, label: englishLabel } = MONTHS[monthIdx] ?? { y: 2026, m: 11, label: "December 2026" };
+  const label = es ? englishLabel.replace("November", "Noviembre").replace("December", "Diciembre") : englishLabel;
+  const weekdays = es ? ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"] : WEEKDAYS;
   const first = new Date(Date.UTC(y, m, 1)).getUTCDay();
   const days = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
   const cells: (number | null)[] = [...Array(first).fill(null), ...Array.from({ length: days }, (_, i) => i + 1)];
@@ -93,15 +98,15 @@ export function SjbInteractiveCalendar({ mode, format, onOpen, undated, posts: a
           <Button variant="ghost" size="icon" aria-label="Previous month" disabled={monthIdx === 0} onClick={() => go(monthIdx - 1)} className="text-background hover:bg-background/10 hover:text-background"><ChevronLeft /></Button>
           <h2 key={label} className="sjb-cal-title min-w-[12ch] text-2xl font-bold uppercase italic tracking-wide">{label}</h2>
           <Button variant="ghost" size="icon" aria-label="Next month" disabled={monthIdx === MONTHS.length - 1} onClick={() => go(monthIdx + 1)} className="text-background hover:bg-background/10 hover:text-background"><ChevronRight /></Button>
-          <span className="rounded bg-white/10 px-2 py-1 text-xs font-medium">{monthCount} post{monthCount === 1 ? "" : "s"}</span>
-          {today && today <= GAME_DAY_ISO && <span className="ml-auto text-sm"><b className="text-background">{daysBetween(today, GAME_DAY_ISO)}</b> days to kickoff</span>}
+          <span className="rounded bg-white/10 px-2 py-1 text-xs font-medium">{monthCount} {es ? (monthCount === 1 ? "publicación" : "publicaciones") : `post${monthCount === 1 ? "" : "s"}`}</span>
+          {today && today <= GAME_DAY_ISO && <span className="ml-auto text-sm"><b className="text-background">{daysBetween(today, GAME_DAY_ISO)}</b> {es ? "días para la patada inicial" : "days to kickoff"}</span>}
         </div>
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_18rem]">
         <div className="overflow-x-auto rounded-b-md border border-t-0 border-border">
           <div ref={gridRef} key={label} role="grid" aria-label={label} className="sjb-cal-grid grid min-w-0 grid-cols-7">
-            {WEEKDAYS.map((d) => <div key={d} role="columnheader" className="border-b border-border bg-muted px-2 py-1.5 text-xs font-semibold uppercase text-muted-foreground">{d}</div>)}
+            {weekdays.map((d) => <div key={d} role="columnheader" className="border-b border-border bg-muted px-2 py-1.5 text-xs font-semibold uppercase text-muted-foreground">{d}</div>)}
             {cells.map((d, i) => {
               if (!d) return <div key={i} className="min-h-20 border-b border-r border-border bg-muted/40 sm:min-h-32" />;
               const dIso = iso(y, m, d);
@@ -109,7 +114,7 @@ export function SjbInteractiveCalendar({ mode, format, onOpen, undated, posts: a
               const game = dIso === GAME_DAY_ISO, isToday = dIso === today, past = !!today && dIso < today, sel = selected === dIso;
               return (
                 <div key={i} role="gridcell" tabIndex={0} data-day={dIso} aria-selected={sel}
-                  aria-label={`${d} ${label}${game ? ", game day" : ""}${isToday ? ", today" : ""}, ${posts.length} posts`}
+                  aria-label={es ? `${d} ${label}${game ? ", día del juego" : ""}${isToday ? ", hoy" : ""}, ${posts.length} ${posts.length === 1 ? "publicación" : "publicaciones"}` : `${d} ${label}${game ? ", game day" : ""}${isToday ? ", today" : ""}, ${posts.length} posts`}
                   onClick={() => setSelected(sel ? null : dIso)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSelected(sel ? null : dIso); } else onKey(e, d); }}
                   className={`sjb-cal-cell group relative min-w-0 min-h-20 cursor-pointer border-b border-r border-border p-1 outline-none transition-colors focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary sm:min-h-32 sm:p-2 ${past ? "bg-muted/20" : "bg-background"} ${sel ? "bg-primary/5 ring-2 ring-inset ring-primary" : "hover:bg-primary/[0.03]"} ${game ? "sjb-cal-game" : ""}`}>
                   <div className="mb-1 flex items-center justify-between text-xs">
@@ -123,7 +128,7 @@ export function SjbInteractiveCalendar({ mode, format, onOpen, undated, posts: a
                         <span className="mt-1 hidden items-start gap-1 sm:flex"><span className={`mt-1 h-1.5 w-1.5 shrink-0 rounded-full ${STATUS_DOT[p.status] ?? "bg-muted-foreground/50"}`} aria-hidden /><span className="line-clamp-2">{p.title}</span></span>
                       </div>
                     ))}
-                    {posts.length > 2 && <span className="block text-[11px] font-medium text-primary">+{posts.length - 2} more</span>}
+                    {posts.length > 2 && <span className="block text-[11px] font-medium text-primary">+{posts.length - 2} {es ? "más" : "more"}</span>}
                   </div>
                 </div>
               );
@@ -135,14 +140,14 @@ export function SjbInteractiveCalendar({ mode, format, onOpen, undated, posts: a
           {selected ? (
             <div key={selected} className="sjb-cal-panel rounded-md border border-border bg-card p-4">
               <div className="mb-3 flex items-center justify-between">
-                <h3 className="font-semibold text-foreground">{selected === "undated" ? "No date yet" : new Date(`${selected}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "UTC" })}</h3>
+                <h3 className="font-semibold text-foreground">{selected === "undated" ? "No date yet" : new Date(`${selected}T12:00:00Z`).toLocaleDateString(es ? "es-PR" : "en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "UTC" })}</h3>
                 <Button variant="ghost" size="icon" aria-label="Close day" onClick={() => setSelected(null)}><X /></Button>
               </div>
               {selPosts.length === 0 ? <p className="text-sm text-muted-foreground">No matching posts scheduled.</p> : (
                 <ul className="space-y-4">
                   {selPosts.map((p) => (
                     <li key={p.itemId} className="space-y-2">
-                      <Button variant="ghost" className="h-auto w-full p-0" onClick={() => onOpen(p.itemId)} aria-label={`Review ${p.title}`}><span className="block w-full">{preview(p, 160)}</span></Button>
+                      <Button variant="ghost" className="h-auto w-full p-0" onClick={() => onOpen(p.itemId)} aria-label={`${es ? "Revisar" : "Review"} ${p.title}`}><span className="block w-full">{preview(p, 160)}</span></Button>
                       <p className="text-sm font-semibold text-foreground">#{p.n} · {p.title}</p>
                       <p className="text-xs text-muted-foreground">{p.phase} · {p.status} · {p.channel}</p>
                       <p className="text-xs text-foreground/80">{p.brief}</p>
@@ -156,7 +161,7 @@ export function SjbInteractiveCalendar({ mode, format, onOpen, undated, posts: a
           ) : (
             <div className="rounded-md border border-dashed border-border p-4 text-sm text-muted-foreground">
               No day selected.
-              {undated.length > 0 && <Button variant="outline" size="sm" className="mt-3 w-full" onClick={() => setSelected("undated")}>{undated.length} posts with no date yet</Button>}
+              {undated.length > 0 && <Button variant="outline" size="sm" className="mt-3 w-full" onClick={() => setSelected("undated")}>{undated.length} {es ? "publicaciones sin fecha" : "posts with no date yet"}</Button>}
             </div>
           )}
         </aside>
