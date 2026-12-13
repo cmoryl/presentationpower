@@ -6,35 +6,11 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Search, X } from "lucide-react";
 import { Button, Input } from "@/design-system/element";
 import { sjbNavPillars, type SjbNavPillar } from "@/lib/sjb-nav-pillars";
-import { SJB_COLORS, SJB_EVENT, SJB_LOGOS } from "@/lib/san-juan-bowl";
+import { SJB_COLORS } from "@/lib/san-juan-bowl";
 import "@fontsource/barlow-condensed/700-italic.css";
-import { SJB_APP_BACKGROUNDS } from "@/lib/sjb-app-backgrounds";
-import { SJB_TAILGATE_CONCEPT } from "@/lib/sjb-tailgate-concept";
-import { SJB_STEP_REPEAT, SJB_STEP_REPEAT_COLOURS } from "@/lib/sjb-step-repeat";
-import { SJB_APPROVED_SHIRT } from "@/lib/sjb-approved-shirt";
-import { SJB_TEAM_ANNOUNCE_POSTS } from "@/lib/sjb-social-reveal";
-import { SJB_SELECTED_BILLBOARDS, selectedBillboardScene } from "@/lib/sjb-selected-billboards";
-import fieldPlacement from "@/assets/san-juan-bowl/stadium-field-placement.jpg.asset.json";
-import coachBoard from "@/assets/sjb-bus-wrap-references/coach-wrap-concept-board.png.asset.json";
+import { SJB_AREA_SCENES, SJB_AREA_SCENE_NOTE } from "@/lib/sjb-area-scenes";
 import { useSessionUser } from "@/hooks/use-session-user";
 import { SjbSectionIcon } from "./SjbSectionIcon";
-
-/** Existing public examples only. Unhosted/restricted area masters have no substitute. */
-const AREA_EXAMPLES: Record<string, { images: readonly string[]; caption: string }> = {
-  brand: { images: [SJB_LOGOS[0].svg], caption: "Supplied Bowl logo" },
-  sponsors: { images: [SJB_STEP_REPEAT.preview, ...SJB_STEP_REPEAT_COLOURS.map(item => item.preview)], caption: "Step-and-repeat colour options · In review" },
-  marketing: { images: SJB_TEAM_ANNOUNCE_POSTS.slice(0, 4).map(post => post.url), caption: "Saved team announcement posts" },
-  app: { images: SJB_APP_BACKGROUNDS.map(item => item.image), caption: "App cover & splash · Review artwork" },
-  tailgate: { images: [SJB_TAILGATE_CONCEPT.pages.find(page => page.id === "stage")?.image ?? ""], caption: "Designer stage render · Not for print" },
-  signage: { images: SJB_SELECTED_BILLBOARDS.slice(0, 2).map(board => selectedBillboardScene(board.id, "day")), caption: "Saved billboard mockups · Illustrative" },
-  print: { images: ["/downloads/sjb-gift-certificate/examples/SJB-Gift-Certificate-EN-50-VOID-Example.jpg"], caption: "Gift certificate · VOID example" },
-  teams: { images: [SJB_EVENT.away.logo.url, SJB_EVENT.home.logo.url], caption: "Supplied team marks · Approval pending" },
-  venue: { images: [fieldPlacement.url], caption: "Supplied field placement · Conceptual" },
-  "event-materials": { images: [SJB_APPROVED_SHIRT.preview], caption: "Current supplied matchup shirt" },
-  "creator-references": { images: [coachBoard.url], caption: "Supplied bus-wrap study · Future reference" },
-  production: { images: [SJB_TAILGATE_CONCEPT.pages.find(page => page.id === "entrance-portal")?.image ?? ""], caption: "Designer entrance render · Not for print" },
-  share: { images: [SJB_LOGOS[0].svg, SJB_TEAM_ANNOUNCE_POSTS[0]?.url ?? ""], caption: "Public brand kit & saved artwork" },
-};
 
 type SjbNavTool = SjbNavPillar["areas"][number]["tools"][number];
 const hex = (id: string) => SJB_COLORS.find((c) => c.id === id)?.hex ?? "#000";
@@ -113,16 +89,15 @@ export function SjbEventAreas() {
           </div>
           <div className="mt-5 grid gap-5">
             {active.areas.map((area, index) => {
-              const example = AREA_EXAMPLES[area.id];
-              const images = area.tools.length ? example?.images.filter(Boolean) ?? [] : [];
+              const scene = area.tools.length ? SJB_AREA_SCENES[area.id] : undefined;
               const first = area.tools[0];
-              const picture = <div className={`sjb-areas-picture grid aspect-[16/10] w-full gap-1.5 overflow-hidden p-2.5 ${images.length > 1 ? "grid-cols-2" : "grid-cols-1"} ${images.length > 2 ? "grid-rows-2" : "grid-rows-1"}`}>
-                {images.length ? images.map(image => <img key={image} src={image} alt="" loading="lazy" className="h-full min-h-0 w-full min-w-0 object-contain" />) : <span className="flex flex-col items-center justify-center gap-2 text-muted-foreground"><SjbSectionIcon section={active.icon} className="h-7 w-7" /><span className="text-xs">{first ? "Preview to follow" : "Coming soon"}</span></span>}
+              const picture = <div className="sjb-areas-picture aspect-[16/10] w-full overflow-hidden">
+                {scene ? <img src={scene.image} alt={`${area.title}: ${scene.caption}`} loading="lazy" className="h-full w-full object-cover" /> : <span className="flex h-full flex-col items-center justify-center gap-2 text-muted-foreground"><SjbSectionIcon section={active.icon} className="h-7 w-7" /><span className="text-xs">{first ? "Preview to follow" : "Coming soon"}</span></span>}
               </div>;
               return <article key={area.id} aria-label={area.title} className="sjb-areas-row grid min-w-0 gap-4 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] sm:gap-6">
                 <div className={`min-w-0 ${first ? "" : "hidden sm:block"}`}>
                   {first ? <Link {...first.link} preload="intent" aria-label={`Explore ${area.title}`} className="block rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">{picture}</Link> : picture}
-                  {example && images.length > 0 && <p className="mt-1.5 text-[11px] leading-snug text-muted-foreground">{example.caption}</p>}
+                  {scene && <p className="mt-1.5 text-[11px] leading-snug text-muted-foreground" title={SJB_AREA_SCENE_NOTE}>{scene.caption} · <span className="whitespace-nowrap">Realistic example</span></p>}
                 </div>
                 <div className="min-w-0">
                   <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
