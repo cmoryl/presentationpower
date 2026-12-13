@@ -170,23 +170,3 @@ body:has([data-sjb-dock]) :is(section, article, div, h2, h3)[id] { scroll-margin
   body:has([data-sjb-dock]) .sjb-stadium-nav li > p { display: none; }
   body:has([data-sjb-dock]) .sjb-stadium-nav li > div { margin: 0; gap: 0; }
 }
-
-/* ── Keep going: previous / next page band at the foot of every Bowl page ──── */
-.sjb-flow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); background: var(--sjb-navy); color: var(--sjb-white); border-top: 4px solid var(--sjb-gold); font-family: "Barlow Condensed", sans-serif; }
-.sjb-flow-link { display: flex; min-height: 5.5rem; align-items: center; gap: 0.75rem; padding: 1rem clamp(1rem, 4vw, 3rem); -webkit-tap-highlight-color: transparent; transition: background-color 0.18s ease, color 0.18s ease; }
-.sjb-flow-prev { color: rgb(255 255 255 / 0.72); border-right: 1px solid rgb(255 255 255 / 0.16); }
-.sjb-flow-next { justify-content: flex-end; text-align: right; background: linear-gradient(100deg, transparent 0 12%, rgb(255 255 255 / 0.07) 12%); }
-.sjb-flow-next svg { color: var(--sjb-gold); transition: translate 0.18s ease; }
-.sjb-flow-link:is(:hover, :active) { background-color: rgb(255 255 255 / 0.1); color: var(--sjb-white); }
-.sjb-flow-next:hover svg { translate: 4px 0; }
-.sjb-flow-link:focus-visible { outline: 2px solid var(--sjb-white); outline-offset: -4px; }
-.sjb-flow-eyebrow { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sjb-gold); }
-.sjb-flow-prev .sjb-flow-eyebrow { color: inherit; }
-.sjb-flow-title { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 0.2rem; font-size: clamp(1.35rem, 5vw, 2.25rem); font-weight: 700; font-style: italic; line-height: 1; text-transform: uppercase; }
-.sjb-flow-prev .sjb-flow-title { font-size: clamp(1rem, 3.5vw, 1.35rem); }
-@media (prefers-reduced-motion: reduce) { .sjb-flow-link, .sjb-flow-next svg { transition: none; } .sjb-flow-next:hover svg { translate: none; } }
-@media print { .sjb-flow { display: none; } }
-/* The band's Next arrow stays clear of the back-to-top tab; long names wrap instead of cutting off. */
-.sjb-flow-next { padding-right: 8rem; }
-.sjb-flow-next .sjb-flow-title { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.02; }
-@media (max-width: 47.99rem) { .sjb-flow-next { padding-right: 4.75rem; } .sjb-flow { grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); } .sjb-flow-prev { padding-inline: 0.75rem; gap: 0.4rem; } }

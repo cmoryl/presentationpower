@@ -913,3 +913,7 @@
 - [x] Recent updates cards: gold-ruled date, condensed italic title (two lines) and description held to three lines so every card is the same height (December 13).
 - [x] Team pages on phones: section strip pinned to the very top as a slim navy bar in the Bowl look, swipe to browse; extra arrows removed (December 13).
 - [x] Event areas: pointing at a sub-area link swaps the card picture to that link's own realistic example (29 new pictures + reused stage/entrance/merch/flag scenes); private, restricted and Sonesta-screen links keep the main picture (December 13).
+
+## Bowl continuous visual flow · December 13
+- [x] Blend the recent-updates turf into the entire Event areas section and its listings; remove the mistaken page-to-page band, preserving the existing menus and links.
+- [x] Verify category changes, search and continuous backgrounds at 390 and 1195 px; no overflow or page errors, seven focused tests pass.

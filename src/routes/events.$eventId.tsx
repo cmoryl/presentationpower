@@ -139,7 +139,7 @@ function EventHome() {
 
   return (
     <AppShell>
-      <div className={`mx-auto max-w-[1100px] px-5 pb-24 sm:px-8 ${isBowl ? "pt-0" : "pt-8"}`}>
+      <div className={`mx-auto max-w-[1100px] px-5 sm:px-8 ${isBowl ? "pt-0" : "pt-8 pb-24"}`}>
         {!isBowl && <Link
           to="/events"
           className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#03002C]/70 hover:text-[#03002C]"

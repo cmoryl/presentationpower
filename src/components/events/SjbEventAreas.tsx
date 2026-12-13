@@ -54,9 +54,9 @@ export function SjbEventAreas() {
   const totalLinks = pillars.reduce((n, p) => n + p.areas.reduce((m, area) => m + area.tools.length, 0), 0);
 
   return (
-    <section aria-labelledby="bowl-areas" data-bowl-areas className="sjb-areas" style={{ "--sjb-navy": navy, "--sjb-gold": gold, "--sjb-sky": hex("sky"), "--sjb-white": "#fff" } as CSSProperties}>
+    <section aria-labelledby="bowl-areas" data-bowl-areas className="sjb-site-band sjb-team-dark sjb-areas" style={{ "--sjb-navy": navy, "--sjb-gold": gold, "--sjb-sky": hex("sky"), "--sjb-white": hex("white"), "--areas-turf": `url(${sidelineTurf.url})` } as CSSProperties}>
       {/* AI-rendered navy turf (decoration only) runs from under the slider controls through this band. Opening band: title, search and the six categories as pennant tabs. */}
-      <div className="sjb-site-band sjb-team-dark sjb-areas-band px-[max(1.25rem,calc(50vw-550px+2rem))] pt-10" style={{ "--areas-turf": `url(${sidelineTurf.url})` } as CSSProperties}>
+      <div className="sjb-areas-band px-[max(1.25rem,calc(50vw-550px+2rem))] pt-10">
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div className="min-w-0">
             <p className="sjb-team-eyebrow">Explore the Bowl · {plural(totalLinks, "link")}</p>
@@ -74,19 +74,17 @@ export function SjbEventAreas() {
           {pillars.map(p => {
             const on = !search && p.id === active?.id;
             const links = p.areas.reduce((n, area) => n + area.tools.length, 0);
-            return <button key={p.id} type="button" aria-pressed={on} aria-controls="bowl-area-choices" onClick={() => { setPillarId(p.id); setQuery(""); }} className="sjb-areas-tab">
+            return <Button key={p.id} type="button" variant="ghost" aria-pressed={on} aria-controls="bowl-area-choices" onClick={() => { setPillarId(p.id); setQuery(""); }} className="sjb-areas-tab">
               <SjbSectionIcon section={p.icon} className="h-5 w-5 shrink-0" />
               <span className="min-w-0">
                 <span className="sjb-areas-tab-label">{p.label}</span>
                 <span className="sjb-areas-tab-count">{links ? plural(links, "link") : "Coming soon"}</span>
               </span>
-            </button>;
+            </Button>;
           })}
         </div>
       </div>
-      <div aria-hidden className="sjb-site-band sjb-areas-stripe" />
-
-      <div id="bowl-area-choices" className="min-w-0 pt-8">
+      <div id="bowl-area-choices" className="sjb-areas-choices mx-auto min-w-0 max-w-[1100px] px-5 pt-8 pb-12 sm:px-8">
         {search ? <>
           <p role="status" className="text-sm text-muted-foreground">{results.length ? `${results.length} ${results.length === 1 ? "match" : "matches"} for “${query.trim()}”` : `Nothing matches “${query.trim()}”.`}</p>
           {results.length
