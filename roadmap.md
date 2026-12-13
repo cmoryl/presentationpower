@@ -910,3 +910,4 @@
 - [x] Bowl home banner: Game day, Tailgate, Creator Zone, Merch Mercado and Beach pictures re-rendered clean with the current designs placed unchanged; earlier versions retired (December 13). San Juan fort picture left as is.
 - [x] Bowl home banner: Myke Towers, El Gran Combo and VS slides get the clean backgrounds; new layered slide with both performers together; team and VS slides unchanged otherwise (December 13).
 - [x] Recent updates bar + Event areas: one rendered navy turf ground runs from under the slider controls through the whole Event areas opening band (December 13).
+- [x] Recent updates cards: gold-ruled date, condensed italic title (two lines) and description held to three lines so every card is the same height (December 13).

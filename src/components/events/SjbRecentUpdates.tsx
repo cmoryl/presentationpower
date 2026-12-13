@@ -8,6 +8,7 @@ import { SJB_COLORS } from "@/lib/san-juan-bowl";
 import { useSessionUser } from "@/hooks/use-session-user";
 import { SjbNotForRelease } from "@/components/events/sjb-pages/SjbNotForRelease";
 import { canShowBowlAreaLink } from "@/lib/sjb-area-links";
+import "@fontsource/barlow-condensed/700-italic.css";
 import endzoneSanJuan from "@/assets/sjb-recent-field/sjb-endzone-san-juan-turf.webp.asset.json";
 import endzoneBowl from "@/assets/sjb-recent-field/sjb-endzone-bowl-turf.webp.asset.json";
 
@@ -115,13 +116,13 @@ export function SjbRecentUpdates() {
                 <img src={u.image} alt="" loading="lazy" className="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" />
                 {/not for release/i.test(u.detail) && <SjbNotForRelease variant="overlay" />}{idx === 0 && !/not for release/i.test(u.detail) && <span className="absolute left-2 top-2 rounded px-1.5 py-0.5 text-[10px] font-bold uppercase" style={{ background: gold, color: navy }}>New</span>}
               </div>
-              <div className="p-4">
-                {u.date && <p className="text-xs font-semibold text-primary">{u.date}</p>}
-                <p className="mt-1 flex items-center gap-1.5 font-semibold text-foreground group-hover:text-primary">
-                  {u.file && <Download aria-hidden className="h-3.5 w-3.5 shrink-0 text-primary" />}
+              <div className="sjb-recent-text p-4 pb-5">
+                <p className="sjb-recent-date">{u.date ?? "\u00a0"}</p>
+                <p className="sjb-recent-title">
+                  {u.file && <Download aria-hidden className="mr-1.5 inline h-3.5 w-3.5 -translate-y-px" />}
                   {u.title}
                 </p>
-                <p className="text-[13px] text-muted-foreground">{u.detail}</p>
+                <p className="sjb-recent-detail" title={u.detail}>{u.detail}</p>
               </div>
               <div aria-hidden className="absolute inset-x-0 bottom-0 h-1 bg-border">
                 {on && <div key={`${active}-${playing && !paused}`} className={playing && !paused ? "sjb-progress h-full" : "h-full w-full"}
