@@ -16,7 +16,6 @@ import { SJB_ENTRANCE_REFERENCES } from '@/lib/sjb-entrances';
 import { SJB_TAILGATE_ENTRY_FINAL as EF, tailgateEntryPieces } from '@/lib/sjb-tailgate-entry-final';
 import { TailgateEntryFinal } from './TailgateEntryFinal';
 import { TailgateSourceDownloads } from './TailgateSourceDownloads';
-import { SJB_TAILGATE_CONCEPT as TC } from '@/lib/sjb-tailgate-concept';
 import { SJB_EL_GRAN_COMBO_CANVA } from '@/lib/sjb-el-gran-combo';
 import { SJB_MERCH_PRICING } from '@/lib/sjb-merch-prices';
 import { SjbMerchMercado } from '@/components/events/sjb-merch/SjbMerchMercado';
@@ -24,11 +23,9 @@ import { SjbMerchMercado } from '@/components/events/sjb-merch/SjbMerchMercado';
 type Section = (typeof SJB_TAILGATE_SECTIONS)[number];
 export interface TailgatePageProps { className?: string }
 
-const conceptPreview = (id: string) => TC.pages.find(page => page.id === id)?.image ?? "";
 
 export function TailgatePage({ className = "" }: TailgatePageProps) {
   const navPreviews: Record<string, string> = {
-    concept: conceptPreview("cover"),
     stage: SF.proof,
     "entrance-portal": tailgateEntryPieces("portal")[1]?.image ?? "",
     barriers: tailgateEntryPieces("barrier")[0]?.image ?? "",
@@ -52,10 +49,6 @@ function DownloadLink({ url, filename, children }: { url: string; filename: stri
 
 function TailgateSectionContent({ section }: { section: Section }) {
   const userId = useSessionUser();
-  if (section.id === "concept") return <>
-    <ProductionVisuals notForRelease={TC.status} layout="wide" visuals={TC.pages.map(page => ({ label: page.label, image: page.image, source: TC.note, download: `sjb-tailgate-concept-${page.id}.jpg` }))} />
-    <div className="mt-3 flex flex-wrap gap-2"><DownloadLink url={TC.liveFile.url} filename={TC.liveFile.filename}>{TC.liveFile.label}</DownloadLink></div>
-  </>;
   if (section.id === "stage") return <TailgateStageLooks />;
   if (section.id === "entrance-portal") return <>
     <TailgateEntryFinal group="portal" />

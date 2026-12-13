@@ -25,11 +25,11 @@ describe("One internal Tailgate area", () => {
     expect(isPublicNoLoginPath("/share/san-juan-bowl/stadium")).toBe(true);
     expect(loginUrl({ next: `${SJB_TAILGATE_PATH}#stage` })).toBe("/auth?next=%2Fevents%2Fsan-juan-bowl%2Ftailgate%23stage");
   });
-  it("places nine visitor-accessible tools immediately after Brand & logos with real section anchors", () => {
+  it("places eight visitor-accessible tools immediately after Brand & logos with real section anchors", () => {
     expect(SJB_EVENT_AREAS.slice(1, 3).map(area => area.id)).toEqual(["brand", "tailgate"]);
     const area = SJB_EVENT_AREAS.find(item => item.id === "tailgate");
     expect(area?.tools.map(tool => [tool.label, tool.link.hash])).toEqual(SJB_TAILGATE_AREA_TOOLS);
-    expect(area?.tools).toHaveLength(9);
+    expect(area?.tools).toHaveLength(8);
     for (const tool of area?.tools ?? []) {
       expect(tool.signedInOnly).not.toBe(true);
       expect(tool.link.to).toBe(SJB_TAILGATE_PATH);
@@ -38,9 +38,13 @@ describe("One internal Tailgate area", () => {
     expect(sjbEventAreas(false).some(item => item.id === "tailgate")).toBe(true);
     expect(sjbEventAreas(true).some(item => item.id === "tailgate")).toBe(true);
   });
-  it("orders all ten sections without moving artist material into Event materials", () => {
-    expect(SJB_TAILGATE_SECTIONS.map(section => section.id)).toEqual(["stage", "entrance-portal", "barriers", "photo-wall", "vip-entrance", "signs", "merch-mercado", "concept", "el-gran-combo", "live-files", "open-items"]);
+  it("orders all sections without moving artist material into Event materials", () => {
+    expect(SJB_TAILGATE_SECTIONS.map(section => section.id)).toEqual(["stage", "entrance-portal", "barriers", "photo-wall", "vip-entrance", "signs", "merch-mercado", "el-gran-combo", "live-files", "open-items"]);
     expect(SJB_EVENT_AREAS.find(area => area.id === "event-materials")?.tools.some(tool => tool.label.includes("El Gran Combo"))).toBe(false);
+  });
+  it("lists no concept renderings now the Tailgate pieces are final", () => {
+    expect(SJB_TAILGATE_SECTIONS.some(section => (section.id as string) === "concept")).toBe(false);
+    expect(SJB_TAILGATE_AREA_TOOLS.some(([, id]) => (id as string) === "concept")).toBe(false);
   });
   it("keeps venue facts and existing exact-size files in their authorities", () => {
     expect(SJB_EVENT.tailgateVenue).toBe("Plaza de la Independencia");

@@ -112,7 +112,6 @@ export const SJB_AREA_LINK_SCENES: Record<string, SjbAreaScene> = {
   "/share/san-juan-bowl/billboards": { image: lShareBillboards.url, caption: "Public billboards on a studio monitor" },
   "/share/san-juan-bowl/assets": { image: lShareAssets.url, caption: "Public master assets on a laptop" },
   "/events/san-juan-bowl/sponsors#step-and-repeat": { image: SJB_STEP_REPEAT_SCENES.scenes[3].image, caption: "Step-and-repeat backdrop, navy ground" },
-  "/events/san-juan-bowl/tailgate#concept": { image: entry("vip-midday"), caption: "VIP entrance with the final print files · midday" },
   "/events/san-juan-bowl/tailgate#entrance-portal": { image: entry("portal-v2"), caption: "Stadium entrance portal · ENTRADA v2" },
   "/events/san-juan-bowl/tailgate#barriers": { image: entry("vip-golden-hour"), caption: "Barricade covers at the VIP entrance" },
   "/events/san-juan-bowl/tailgate#photo-wall": { image: entry("photo-wall-golden-hour"), caption: "Entry photo-op wall with the final print file" },
