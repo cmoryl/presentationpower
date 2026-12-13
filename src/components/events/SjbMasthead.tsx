@@ -182,28 +182,29 @@ export function SjbSiteNav({ className = "" }: { className?: string }) {
                     </Button>
                   </DropdownMenu.Trigger>
                   <DropdownMenu.Portal>
-                    <DropdownMenu.Content aria-label={pillar.label} align="start" sticky="always" sideOffset={8} collisionPadding={12} className="z-50 flex max-h-[min(80dvh,var(--radix-dropdown-menu-content-available-height))] w-[26rem] max-w-[calc(100vw-24px)] flex-col overflow-hidden rounded-md border border-border bg-popover text-popover-foreground shadow-xl motion-safe:animate-in motion-safe:fade-in-0 motion-safe:zoom-in-95">
-                      <div className="flex shrink-0 items-center gap-3 border-b border-border bg-muted/50 px-4 py-3">
-                        <SjbSectionIcon section={pillar.icon} className="size-6 shrink-0 text-foreground" />
-                        <span className="min-w-0 flex-1 text-base font-semibold">{pillar.label}</span>
+                    <DropdownMenu.Content aria-label={pillar.label} align="start" sticky="always" sideOffset={8} collisionPadding={12} style={Object.fromEntries(SJB_COLORS.map(c => [`--sjb-${c.id}`, c.hex])) as CSSProperties} className="sjb-submenu z-50 flex max-h-[min(80dvh,var(--radix-dropdown-menu-content-available-height))] max-w-[calc(100vw-24px)] flex-col overflow-hidden motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-top-2">
+                      <div className="sjb-submenu-head grid shrink-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
+                        <SjbSectionIcon section={pillar.icon} className="size-7 shrink-0" />
+                        <span className="sjb-submenu-title min-w-0">{pillar.label}</span>
                         <DropdownMenu.Item asChild>
-                          <Button variant="ghost" size="icon" aria-label="Close Bowl menu" title="Close Bowl menu" className="size-11 shrink-0 data-highlighted:bg-muted"><X className="size-5" aria-hidden /></Button>
+                          <Button variant="ghost" size="icon" aria-label="Close Bowl menu" title="Close Bowl menu" className="sjb-submenu-close size-11 shrink-0 rounded-none"><X className="size-5" aria-hidden /></Button>
                         </DropdownMenu.Item>
                       </div>
-                      <div className="min-h-0 overflow-y-auto overscroll-contain p-2">
+                      <div className="sjb-submenu-body min-h-0 overflow-y-auto overscroll-contain">
                       {pillar.areas.map((area, i) => (
                         <DropdownMenu.Group key={area.id}>
-                          {i > 0 && <DropdownMenu.Separator className="mx-3 my-2 h-px bg-border" />}
-                          <DropdownMenu.Label className="flex flex-wrap items-center gap-2 px-3 pb-2 pt-3 text-xs font-semibold uppercase text-muted-foreground">{area.title}{area.comingSoon && <Badge variant="secondary" className="normal-case">Coming soon</Badge>}</DropdownMenu.Label>
-                          {area.tools.map((tool) => {
+                          {i > 0 && <DropdownMenu.Separator className="sjb-submenu-separator" />}
+                          <DropdownMenu.Label className="sjb-submenu-label grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2"><span className="min-w-0">{area.title}</span>{area.comingSoon && <Badge variant="secondary" className="normal-case">Coming soon</Badge>}</DropdownMenu.Label>
+                          {area.tools.map((tool, index) => {
                             const current = tool.link.to === pathname && (tool.link.hash ?? "") === hash;
                             return <DropdownMenu.Item key={tool.label} asChild>
-                            <Link {...tool.link} preload="intent" aria-current={current ? "location" : undefined} className="group flex min-h-14 items-center gap-3 rounded px-3 py-3 outline-none hover:bg-muted data-highlighted:bg-muted aria-[current=location]:bg-muted focus-visible:ring-2 focus-visible:ring-ring motion-safe:transition-colors">
-                              <span className="min-w-0 flex-1">
-                                <span className="block text-sm font-semibold leading-5">{tool.label}</span>
-                                <span className="mt-1 block text-sm leading-5 text-muted-foreground">{tool.detail}</span>
+                            <Link {...tool.link} preload="intent" aria-current={current ? "location" : undefined} className="sjb-submenu-link group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 outline-none motion-safe:transition-colors">
+                              <span className="sjb-submenu-number" aria-hidden>{String(index + 1).padStart(2, '0')}</span>
+                              <span className="min-w-0">
+                                <span className="sjb-submenu-link-title block">{tool.label}</span>
+                                <span className="sjb-submenu-detail mt-1 block">{tool.detail}</span>
                               </span>
-                              {current ? <Check className="size-4 shrink-0 text-foreground" aria-hidden /> : <ArrowRight className="size-4 shrink-0 text-muted-foreground motion-safe:transition-transform group-hover:translate-x-0.5" aria-hidden />}
+                              {current ? <Check className="sjb-submenu-arrow size-4 shrink-0" aria-hidden /> : <ArrowRight className="sjb-submenu-arrow size-4 shrink-0 motion-safe:transition-transform group-hover:translate-x-0.5" aria-hidden />}
                             </Link>
                           </DropdownMenu.Item>;
                           })}
