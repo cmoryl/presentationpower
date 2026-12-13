@@ -18,7 +18,27 @@
 }
 /* Nothing floats over an open menu, viewer or enlarged picture. */
 body:has([data-sjb-dock]):has([role="dialog"][data-state="open"]) button[aria-label="Back to top"] { display: none; }
-@media print { .sjb-dock { display: none !important; } }
+@media print { .sjb-dock, .sjb-top { display: none !important; } }
+/* Back to top in the Bowl look: slanted navy pennant, gold base line, italic caption. */
+body:has([data-sjb-dock]) button[aria-label="Back to top"]:not(.sjb-top) { display: none; }
+.sjb-top {
+  display: flex; align-items: center; gap: 0.25rem; min-height: 3rem; padding: 0.375rem 1.125rem 0.5rem 0.875rem; isolation: isolate;
+  color: var(--sjb-gold); font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-style: italic; font-size: 1.25rem; line-height: 1;
+  letter-spacing: 0.04em; text-transform: uppercase; -webkit-tap-highlight-color: transparent;
+  transition: translate 220ms ease, opacity 220ms ease, color 160ms ease;
+}
+.sjb-top::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; transform: skewX(-14deg); border-radius: 0.25rem;
+  background: var(--sjb-navy); border: 2px solid color-mix(in srgb, var(--sjb-white) 32%, var(--sjb-navy)); border-bottom: 5px solid var(--sjb-gold);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.35); transition: background-color 160ms ease, border-color 160ms ease;
+}
+.sjb-top svg { width: 1.375rem; height: 1.375rem; stroke-width: 3; transition: translate 160ms ease; }
+.sjb-top:hover { color: var(--sjb-navy); }
+.sjb-top:hover::before { background: var(--sjb-gold); border-color: var(--sjb-gold); border-bottom-color: var(--sjb-white); }
+.sjb-top:hover svg { translate: 0 -3px; }
+.sjb-top:focus-visible { outline: none; }
+.sjb-top:focus-visible::before { outline: 3px solid var(--sjb-white); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .sjb-top, .sjb-top::before, .sjb-top svg { transition: none; } .sjb-top:hover svg { translate: none; } }
 .sjb-dock-tab {
   position: relative; display: flex; min-width: 0; min-height: 3.75rem; flex-direction: column; align-items: center; justify-content: center; gap: 0.2rem;
   padding: 0.4rem 0.15rem 0.35rem; color: rgb(255 255 255 / 0.78); -webkit-tap-highlight-color: transparent; touch-action: manipulation;

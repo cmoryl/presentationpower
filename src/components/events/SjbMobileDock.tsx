@@ -12,6 +12,7 @@ import { SJB_COLORS, SJB_EVENT } from "@/lib/san-juan-bowl";
 import { useSessionUser } from "@/hooks/use-session-user";
 import { SjbSectionIcon } from "./SjbSectionIcon";
 import { SJB_SHARE_TABS, sjbPagePath } from "./SjbShare";
+import { BackToTop } from "@/components/BackToTop";
 import "@/styles/sjb-mobile.css";
 
 const tokens = Object.fromEntries(SJB_COLORS.map((c) => [`--sjb-${c.id}`, c.hex])) as CSSProperties;
@@ -78,6 +79,8 @@ export function SjbMobileDock() {
 
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
+      {/* Bowl-styled back-to-top; the generic round one is hidden on Bowl pages (sjb-mobile.css). */}
+      <BackToTop className="sjb-top" style={tokens} label="Top" />
       <nav data-sjb-dock aria-label="San Juan Bowl quick menu" className="sjb-dock" style={tokens}>
         {tabs.map((t) => {
           const current = pathname.replace(/\/$/, "") === t.to;
