@@ -893,3 +893,4 @@
 - [x] PowerPoint/PDF copies saved for the four step-and-repeat Canva files and the two app backgrounds; calendar colour check and London map check corrected (all 3,145 checks pass).
 - [ ] Protected-preview loading/retry not checked signed in (test sign-in unavailable).
 - [ ] Vendor and approval checks (bleed, tri-fold marks, #18 name, school-logo and artist approvals) wait on TransPerfect and vendors.
+- [x] Feather flags: three realistic scenes (golden hour, midday, blue hour) with all three supplied designs at 24.5 × 105.5 in, listed under Production → Feather flags, designer files, Master Assets and recent updates; visualisation only, flag shape/die line still with the vendor.
