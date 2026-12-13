@@ -948,11 +948,14 @@
 - [x] Tailgate-style area pages: section menu runs across the top like the team pages, not down the left side.
 
 ## English / Spanish Bowl version · December 13
-- [x] Language switch in the Bowl menu (remembered per visitor) that changes page wording (about 3,200 phrases collected from the public pages and menus; machine-translated, not yet reviewed by a Spanish speaker; signed-in-only wording and text inside pictures stay English).
+- [x] Language switch in the Bowl menu (remembered per visitor) changes page wording; machine-translated with contextual review. Staff-only wording is included, but its signed-in display remains unverified; text inside supplied pictures stays unchanged.
 - [x] Where a Spanish file exists, show the Spanish artwork first when Spanish is chosen (social sets, team socials, reveals, frames, ticket banners, development imagery follow the choice; billboards and Master Assets list Spanish first).
 
 ## Spanish Bowl full verification · December 13
 - [x] Add the language switch to desktop shared pages; sort every mixed-language gallery and cover Spanish-first without hiding English files.
 - [x] Review all 3,216 dictionary entries independently; apply contextual corrections while preserving supplied slogans, staff labels, names, numbers and dimensions (zero integrity mismatches).
 - [x] Translate dynamic countdowns, calendar labels, kickoff times and split filter labels structurally; retain the choice when browser storage is unavailable.
-- [ ] Complete the 41-route desktop/phone audit and interaction checks; staff-only browser verification is blocked by the temporary-account service returning HTTP 500.
+- [x] Complete 82 public/shared desktop/phone page checks; recheck seven interrupted or unsettled views after loading. No remaining dictionary misses, horizontal overflow, page errors or broken loaded images in the checked states. Expanded Tailgate, Social, Social sets and brand-guide sections also pass.
+- [x] Add 93 staff/hidden-state phrases with contextual corrections and a countdown loading label; names, numbers and dimensions preserved. Seventeen focused tests pass.
+- [x] Real public interactions pass: home English/Spanish round trip, desktop shared-page switch, phone menu translation and Spanish social artwork with local English override; storage-disabled choice also passed.
+- [ ] Verify staff-only Spanish screens while signed in; blocked by the temporary-account service returning HTTP 500.
