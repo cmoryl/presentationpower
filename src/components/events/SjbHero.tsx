@@ -1,6 +1,6 @@
 // San Juan Bowl landing hero: crossfading stadium plates, live kickoff countdown.
 // Facts come only from SJB_EVENT; colours only from SJB_COLORS.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowRight, Pause, Play } from "lucide-react";
 import { useSessionUser } from "@/hooks/use-session-user";
@@ -101,17 +101,17 @@ export function SjbHero() {
         const dx = t.clientX - from.x, dy = t.clientY - from.y;
         if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 2) setI((v) => (v + (dx < 0 ? 1 : PLATES.length - 1)) % PLATES.length);
       }}
-      onFocus={() => setPaused(true)} onBlur={(e) => { if (!heroRef.current?.contains(e.relatedTarget as Node)) setPaused(false); }} style={{ background: navy, fontFamily: BOWL_FONT }} className="sjb-site-band relative overflow-hidden text-white [--sjb-art-h:58vw] sm:[--sjb-art-h:min(43vw,420px)] min-[1200px]:[--sjb-art-h:0px]">
+      onFocus={() => setPaused(true)} onBlur={(e) => { if (!heroRef.current?.contains(e.relatedTarget as Node)) setPaused(false); }} style={{ background: navy, fontFamily: BOWL_FONT, "--sjb-gold": gold, "--sjb-navy": navy } as CSSProperties} className="sjb-site-band sjb-hero relative overflow-hidden text-white [--sjb-art-h:58vw] sm:[--sjb-art-h:min(43vw,420px)] min-[1200px]:[--sjb-art-h:0px]">
       <SjbSiteNav className="sjb-site-nav--top" />
       {/* Everything below the menu shares one stage, so key art never slides under the menu bar. */}
-      <div className="relative overflow-hidden">
+      <div className="sjb-hero-stage relative overflow-hidden">
       {PLATES.map((p, n) => p.feature ? null : <SjbHeroPhoto key={p.id} id={p.id} src={p.src ?? ""} active={n === i} eager={n === FIRST_PHOTO} reverse={n % 2 === 1} />)}
-      <div aria-hidden className="absolute inset-0" style={{ background: `linear-gradient(100deg, ${navy} 15%, ${navy}cc 45%, transparent 85%)` }} />
+      <div aria-hidden className="sjb-hero-wash absolute inset-0" style={{ background: `linear-gradient(100deg, ${navy} 15%, ${navy}cc 45%, transparent 85%)` }} />
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.08] mix-blend-overlay" style={{ backgroundImage: GRIT }} />
       <div aria-hidden className="pointer-events-none absolute inset-0" style={{ boxShadow: "inset 0 0 140px 30px rgb(0 0 0 / 0.55)" }} />
       {PLATES.map((p, n) => p.feature && <SjbHeroFeature key={p.id} id={p.feature} active={n === i} reduced={reduced} />)}
-      <div className="relative mx-auto max-w-7xl px-6 pb-10 pt-[calc(var(--sjb-art-h)+1.5rem)] sm:px-10 sm:pb-14 min-[1200px]:pt-14">
-        <div>
+      <div className="sjb-hero-copy relative mx-auto max-w-7xl px-6 pb-10 pt-[calc(var(--sjb-art-h)+1.5rem)] sm:px-10 sm:pb-14 min-[1200px]:pt-14">
+        <div className="sjb-hero-stack">
           <p className="sjb-hero-rise flex items-center gap-2 text-base font-bold italic uppercase tracking-wide" style={{ color: gold }}>
             <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 motion-reduce:animate-none" style={{ background: gold }} /><span className="relative inline-flex h-2 w-2 rounded-full" style={{ background: gold }} /></span>
             {SJB_EVENT.matchupLabel}
@@ -124,20 +124,20 @@ export function SjbHero() {
           <p className="sjb-hero-rise mt-3 text-base font-medium uppercase tracking-wide text-white/90 [--d:260ms] sm:text-xl">{SJB_EVENT.venue} · {SJB_EVENT.city}</p>
           <p className="sjb-hero-rise text-base font-medium uppercase tracking-wide text-white/90 [--d:320ms] sm:text-xl">{SJB_EVENT.datesLabel} · {SJB_EVENT.kickoffLabel}</p>
           <p className="sjb-hero-rise text-sm font-medium uppercase text-white/80 [--d:380ms] sm:text-lg">{SJB_EVENT.localKickoffLabel}</p>
-          <nav aria-label="Official event actions" className="sjb-hero-rise mt-5 max-w-2xl font-sans tracking-normal [--d:480ms]">
-            <div className="flex flex-wrap items-center gap-1.5">
+          <nav aria-label="Official event actions" className="sjb-hero-actions sjb-hero-rise mt-5 max-w-2xl font-sans tracking-normal [--d:480ms]">
+            <div className="sjb-hero-actions-main flex flex-wrap items-center gap-1.5">
               <Button asChild className="rounded-sm shadow-none"><a href={SJB_EVENT.ticketsUrl} target="_blank" rel="noopener noreferrer"><Ticket />Buy tickets<ExternalLink className="ml-1 opacity-70" /></a></Button>
               <Button asChild variant="ghost" className="rounded-sm text-icon-inverse hover:bg-icon-inverse/10 hover:text-icon-inverse"><a href={SJB_EVENT.websiteUrl} target="_blank" rel="noopener noreferrer"><ExternalLink />Official website</a></Button>
               <Button asChild variant="ghost" className="rounded-sm text-icon-inverse hover:bg-icon-inverse/10 hover:text-icon-inverse"><a href={SJB_EVENT.calendarUrl}><CalendarPlus />Add to calendar</a></Button>
             </div>
-            <div className="mt-3 flex flex-wrap items-center gap-x-1 gap-y-1 rounded-md bg-black/45 p-1 backdrop-blur-sm sm:inline-flex">
+            <div className="sjb-hero-actions-more mt-3 flex flex-wrap items-center gap-x-1 gap-y-1 rounded-md bg-black/45 p-1 backdrop-blur-sm sm:inline-flex">
               <Button asChild variant="ghost" size="sm" className="rounded-sm text-icon-inverse hover:bg-icon-inverse/10 hover:text-icon-inverse"><a href={SJB_EVENT.directionsUrl} target="_blank" rel="noopener noreferrer"><MapPin />Directions</a></Button>
               <Button asChild variant="ghost" size="sm" className="rounded-sm text-icon-inverse hover:bg-icon-inverse/10 hover:text-icon-inverse"><a href={SJB_EVENT.mediaUrl} target="_blank" rel="noopener noreferrer"><BadgeCheck />Media credentials</a></Button>
               <Button asChild variant="ghost" size="sm" className="rounded-sm text-icon-inverse hover:bg-icon-inverse/10 hover:text-icon-inverse"><a href={SJB_EVENT.sponsorshipUrl} target="_blank" rel="noopener noreferrer"><Handshake />Sponsorship</a></Button>
               <Button asChild variant="ghost" size="sm" className="rounded-sm text-icon-inverse hover:bg-icon-inverse/10 hover:text-icon-inverse"><a href={`mailto:${SJB_EVENT.contactEmail}`}><Mail />Contact</a></Button>
             </div>
           </nav>
-          <div className="sjb-hero-rise mt-6 inline-block rounded-md border-2 p-2 [--d:600ms] sm:p-3" role="timer" aria-label="Countdown to kickoff"
+          <div className="sjb-hero-clock sjb-hero-rise mt-6 inline-block rounded-md border-2 p-2 [--d:600ms] sm:p-3" role="timer" aria-label="Countdown to kickoff"
             style={{ borderColor: "#2a2a2a", background: "linear-gradient(#141414, #050505)", boxShadow: `0 10px 30px rgb(0 0 0 / .55), inset 0 0 0 1px ${gold}33` }}>
             <div className="mb-2 flex items-center justify-between px-1 text-sm font-bold italic uppercase tracking-[0.18em]">
               <span style={{ color: gold }}>Kickoff</span>
@@ -175,7 +175,7 @@ export function SjbHero() {
           </div>
         )}
       </div>
-      <div className="relative flex min-h-6 justify-end px-6 sm:px-10">
+      <div className="sjb-hero-caption relative flex min-h-6 justify-end px-6 sm:px-10">
         {PLATES.map((p, n) => p.plate && (
           <div key={p.id} aria-hidden={n !== i} className={`absolute bottom-0 right-6 text-sm font-bold italic uppercase tracking-wide transition-[opacity,transform] duration-700 motion-reduce:transform-none sm:right-10 ${n === i ? "translate-y-0 opacity-100 delay-500" : "pointer-events-none translate-y-2 opacity-0"}`}>
             {(() => {
@@ -190,7 +190,7 @@ export function SjbHero() {
           </div>
         ))}
       </div>
-      <div data-allow-small-tap className="relative flex items-center gap-1.5 px-6 pb-2 pt-0 sm:px-10">
+      <div data-allow-small-tap className="sjb-hero-markers relative flex items-center gap-1.5 px-6 pb-2 pt-0 sm:px-10">
         <button type="button" data-hero-pause aria-pressed={held} aria-label={held ? "Play the slides" : "Pause the slides"} onClick={() => setHeld((v) => !v)}
           className="-ml-3 grid size-11 shrink-0 place-items-center text-white/80 hover:text-white focus-visible:outline-2 focus-visible:outline-white">
           {held ? <Play className="size-4" aria-hidden /> : <Pause className="size-4" aria-hidden />}

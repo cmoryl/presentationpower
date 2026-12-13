@@ -251,7 +251,7 @@ export function SjbMasthead() {
         <div aria-hidden className="sjb-mh-scrim absolute inset-0" style={{ "--mh-navy": navy } as CSSProperties} />
         <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.08] mix-blend-overlay" style={{ backgroundImage: SJB_GRIT }} />
         <div aria-hidden className="pointer-events-none absolute inset-0" style={{ boxShadow: "inset 0 0 120px 20px rgb(0 0 0 / 0.45)" }} />
-        <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-7 sm:px-8 sm:py-10">
+        <div className="sjb-mh-inner relative mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-7 sm:px-8 sm:py-10">
           <div className="min-w-0 flex-1">
             <SjbHeroLettering face={colours.face} shadow={colours.shadow}
               role="img" aria-label={SJB_EVENT.shortName} className="sjb-mh-letter block h-auto w-full max-w-[220px] sm:max-w-[280px]" />

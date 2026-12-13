@@ -923,3 +923,8 @@
 - [x] Fix: Back gesture closes the menu; menu search covers this page's sections; sideways phones get the bottom bar and a full-height menu; six area categories as a two-column grid; home banner swipe, Pause button and taller slide markers; labels fit at 320 px and enlarged text; touch tablets get 16 px fields, 11 px text floor and 44 px buttons.
 - [ ] Not done: signed-in pages unchecked (no sign-in available); team banners load 2160 px pictures on phones (about 4 s blank on a slow link); team title clips at 150% text size; menu search does not look inside other pages.
 - [x] Bowl home banner: combined El Gran Combo + Myke Towers slide removed at the owner's request; separate pre-game and halftime slides stay (December 13).
+
+## Bowl banners made for phones · December 13
+- [x] Home banner on phones: key art as the poster, slide markers and Pause right under it, facts, full-width kickoff clock, one full-width Buy tickets button and six action tiles, all on the first screen at 393 px.
+- [x] Page banners on phones: lettering and a small logo share the top row, page title gets the full width, date and venue on one line where they fit.
+- [ ] Team page banners on phones keep their existing poster layout; lighter phone pictures still to make.
