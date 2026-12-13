@@ -932,3 +932,4 @@
 ## Merch Mercado cargo-container hero correction · December 13
 - [x] Replace the generic kiosk hero with a clean cinematic cargo-container scene using the supplied Burst wrap elevation unchanged; retain illustrative status, original files and existing rotation behaviour.
 - [x] Verify the new hero on desktop and phone and refresh asset-inventory checks (24 tests pass; image loaded at 1316 and 393 px without overflow or page errors).
+- [x] Correct the exposed container end with the supplied matching side elevation, preserving foreground clothing and the existing front design.
