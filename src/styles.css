@@ -1793,3 +1793,20 @@ html:has(.sjb-content-theme) { scroll-behavior: smooth; }
 .sjb-areas-link:hover .sjb-areas-link-arrow, .sjb-areas-link:focus-visible .sjb-areas-link-arrow { background: var(--sjb-navy); color: var(--sjb-gold); translate: 2px 0; }
 @media (prefers-reduced-motion: reduce) { .sjb-areas-tab, .sjb-areas-tab::before, .sjb-areas-row, .sjb-areas-link, .sjb-areas-link-arrow { transition: none; } .sjb-areas-tab:hover, .sjb-areas-link:hover .sjb-areas-link-arrow { translate: none; } }
 @media (min-width: 1024px) { .sjb-areas-tabs { overflow: visible; } .sjb-areas-tab { flex: 1 1 0; min-width: 0; gap: 0.55rem; padding-inline: 0.9rem; } .sjb-areas-tab-label { white-space: normal; font-size: 1.1rem; } }
+
+/* Protected Bowl previews: never show a broken-picture glyph while the signed link is on its way. */
+img[src^="private:"] {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'/%3E");
+  color: transparent;
+  background: var(--muted);
+}
+html[data-sjb-private="loading"] img[src^="private:"] {
+  background: linear-gradient(100deg, var(--muted) 30%, color-mix(in oklab, var(--muted) 60%, white) 50%, var(--muted) 70%) 0 0 / 200% 100%;
+  animation: sjb-private-shimmer 1.4s linear infinite;
+}
+@keyframes sjb-private-shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { html[data-sjb-private="loading"] img[src^="private:"] { animation: none; } }
+
+/* Bowl review notices: the brand red is 4.06:1 under small white text; this deeper mix clears WCAG AA (4.5:1). */
+.sjb-notice-red { background-color: color-mix(in oklab, var(--destructive) 80%, black); }
+.sjb-notice-red-text { color: color-mix(in oklab, var(--destructive) 76%, black); }

@@ -79,7 +79,7 @@ export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
   },
   {
     title: "Tailgate entry areas · Final print files",
-    detail: "The final VIP entrance header, barricade cover, ENTRADA entrance portal and photo-op wall, with the proof sheet and print notes. Earlier versions are no longer listed.",
+    detail: "The final VIP entrance header, barricade cover, ENTRADA entrance portal and photo-op wall, with the proof sheet and print notes. Realistic scenes show the VIP entrance, both portal versions and the photo wall in place (visualisation only). Earlier versions are no longer listed.",
     date: "Dec 12, 2026",
     image: SJB_TAILGATE_ENTRY_FINAL.proof,
     link: { to: "/events/san-juan-bowl/tailgate", hash: "vip-entrance" },
@@ -92,18 +92,25 @@ export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
     link: { to: "/events/san-juan-bowl/teams/south-alabama", hash: "player-card-templates" },
   },
   {
+    title: "Team announcement posts · every size",
+    detail: "English and Spanish square, feed, story and link sizes. Approved for release Dec 12, 2026.",
+    date: "Dec 12, 2026",
+    image: SJB_TEAM_MATCHUP_STACKED.find(s => s.kind === "social" && s.lang === "en")?.image ?? socialPosts.url,
+    link: { to: "/events/san-juan-bowl/social" },
+  },
+  {
+    title: "Bowl pages · One banner, new Event areas and a phone menu",
+    detail: "Every Bowl page opens with one menu and one animated banner, Event areas is a category explorer, and phones get a bottom bar with a slide-up menu and search.",
+    date: "Dec 12, 2026",
+    image: stadiumHome,
+    link: { to: "/events/$eventId", params: { eventId: "san-juan-bowl" } },
+  },
+  {
     title: "Approved: mobile ticket banner for Ticketera digital tickets",
     detail: "Apple Wallet 640 × 172 and Google Wallet 1,032 × 336, English and Spanish. Approved Dec 11, 2026.",
     date: "Dec 11, 2026",
     image: SJB_MOBILE_TICKET_BANNER[0]?.image ?? socialPosts.url,
     link: { to: "/events/san-juan-bowl/social", hash: "mobile-ticket-banner" },
-  },
-  {
-    title: "Team announcement posts · every size",
-    detail: "English and Spanish square, feed, story and link sizes. Approved for release Dec 12, 2026.",
-    date: "Dec 11, 2026",
-    image: SJB_TEAM_MATCHUP_STACKED.find(s => s.kind === "social" && s.lang === "en")?.image ?? socialPosts.url,
-    link: { to: "/events/san-juan-bowl/social" },
   },
   {
     title: "South Alabama · 2026 team brand toolkit",

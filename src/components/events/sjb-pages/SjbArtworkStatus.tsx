@@ -14,7 +14,7 @@ const labels: Record<SjbArtworkStatusProps["status"], string> = {
 
 export const SjbArtworkStatus = forwardRef<HTMLSpanElement, SjbArtworkStatusProps>(
   function SjbArtworkStatus({ status, className = "", ...props }, ref) {
-    return <span ref={ref} {...props} className={`inline-flex items-center gap-2 border-l-2 px-2 py-1 text-xs font-semibold ${status === "in progress" ? "border-destructive bg-destructive px-3 py-1.5 text-sm font-bold uppercase text-destructive-foreground" : "border-primary bg-muted text-foreground"} ${className}`}>
+    return <span ref={ref} {...props} className={`inline-flex items-center gap-2 border-l-2 px-2 py-1 text-xs font-semibold ${status === "in progress" ? "border-destructive bg-destructive sjb-notice-red px-3 py-1.5 text-sm font-bold uppercase text-destructive-foreground" : "border-primary bg-muted text-foreground"} ${className}`}>
       <span className={`size-1.5 shrink-0 ${status === "in progress" ? "bg-destructive-foreground" : "bg-primary"}`} aria-hidden />{labels[status]}
     </span>;
   },

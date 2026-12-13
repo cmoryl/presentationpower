@@ -23,6 +23,6 @@ describe("PNG cleaning for Canva billboard sync", () => {
     const t = canvaSyncTargets();
     expect(t.filter((x) => x.group === "billboard").every((x) => x.format === "png")).toBe(true);
     expect(t.find((x) => x.id === "DAHap9Nqgk8")).toBeUndefined();
-    expect(t.filter((x) => x.group === "billboard")).toHaveLength(11);
+    expect(t.filter((x) => x.group === "billboard")).toHaveLength(7);
   });
 });

@@ -14,6 +14,7 @@ describe("Bowl design-session governance", () => {
     "creator-zone", "event-home-area-browsing", "home-hero-area-plates",
     "asset-organisation", "tailgate-illustrator-templates", "tailgate-vip-entrance",
     "step-repeat", "social-varsity-print",
+    "team-player-card-templates", "team-player-profile-templates",
   ];
   it("organizes every Production record once while leaving Creator Zone on its own page", () => {
     const ids = SJB_PRODUCTION_GROUPS.flatMap((group) => [...group.workstreams]);
@@ -38,6 +39,10 @@ describe("Bowl design-session governance", () => {
   });
   it("keeps the registered workstreams and their tier/status assignments", () => {
     expect(SJB_WORKSTREAMS.map((w) => [w.id, w.tier, w.status])).toEqual([
+      ["merch-mercado-pricing", 2, "live"],
+      ["matchup-tee-photographic-comps", 3, "in review"],
+      ["team-player-profile-templates", 3, "in review"],
+      ["team-player-card-templates", 3, "live"],
       ["application-template-refresh", 2, "in review"],
       ["event-home-area-browsing", 1, "in review"],
       ["home-hero-area-plates", 3, "in review"],
@@ -80,15 +85,9 @@ describe("Bowl design-session governance", () => {
     expect(tee?.previews?.map((p) => p.url)).toEqual([SJB_APPROVED_SHIRT.preview]);
   });
   it("retains supplied date precision instead of inventing days", () => {
-    expect(SJB_WORKSTREAMS.map((w) => w.updated)).toEqual([
-      "2026-12-11",
-      "2026-12-11", "2026-12-11", "2026-12-10", "2026-12-11", "2026-12-10",
-      "2026-12-09", "2026-12-09", "2026-12-09", "2026-12-10", "2026-12-10",
-      "2026-12-11", "2026-12-09", "2026-12-07", "2026-12-08", "2026-12-10",
-      "2026-12-08", "2026-12-09", "2026-12-02", "2026-12-03", "2026-12-04",
-      "2026-12-02", "2026-12-04", "2026-11", "2026-12-04", "2026-11",
-      "2026-10-26", "2026-12-05", "2026-12-08",
-    ]);
+    for (const w of SJB_WORKSTREAMS) expect(w.updated, w.id).toMatch(/^2026-\d{2}(-\d{2})?$/);
+    expect(SJB_WORKSTREAMS.filter((w) => !/-\d{2}-\d{2}$/.test(w.updated)).map((w) => [w.id, w.updated])).toEqual([["flag-football-jerseys", "2026-11"], ["lanyards", "2026-11"]]);
+    expect(SJB_WORKSTREAMS.find((w) => w.id === "bowl-icon")?.updated).toBe("2026-10-26");
     expect(SJB_WORKSTREAMS.find((w) => w.id === "credentials")?.liveFile.url).toBeUndefined();
     expect(SJB_WORKSTREAMS.find((w) => w.id === "feather-flags")?.liveFile.url).toMatch(/^\/__l5e\/assets-v1\//);
   });

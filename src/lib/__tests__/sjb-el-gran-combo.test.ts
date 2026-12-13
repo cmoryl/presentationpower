@@ -2,13 +2,18 @@ import { describe, expect, it } from "vitest";
 import { SJB_EL_GRAN_COMBO, SJB_EL_GRAN_COMBO_POLICY, SJB_EL_GRAN_COMBO_PHOTOS, SJB_EL_GRAN_COMBO_LOGO, SJB_EL_GRAN_COMBO_ILLUSTRATION, SJB_EL_GRAN_COMBO_FONTS, SJB_EL_GRAN_COMBO_CANVA, SJB_EL_GRAN_COMBO_BILLBOARDS } from "../sjb-el-gran-combo";
 import { sjbEventAreas } from "../event-registry";
 import { SJB_WORKSTREAMS } from "../sjb-workstreams";
+import { SJB_DESIGNER_FILES } from "../sjb-designer-files";
+
+// No Main stage (December 12): the register row keeps halftime only; El Gran Combo lives on Tailgate and in designer files.
+const halftimeLinks = () => SJB_WORKSTREAMS.find((work) => work.id === "halftime-on-field-screens")?.links ?? [];
+const designerUrls = () => SJB_DESIGNER_FILES.flatMap((file) => file.files.map((link) => link.url));
 
 describe("El Gran Combo supplied artist handoff", () => {
   it("reuses the four existing display masters and six previews in the billboard area", () => {
     expect(SJB_EL_GRAN_COMBO_BILLBOARDS.map((design) => design.id)).toEqual(["DAHcyktT4bA", "DAHcyt-6Qy4", "DAHctmHxKwc", "DAHct7mfcRU"]);
     expect(SJB_EL_GRAN_COMBO_BILLBOARDS.flatMap((design) => design.previews)).toHaveLength(6);
     for (const design of SJB_EL_GRAN_COMBO_BILLBOARDS) expect(SJB_EL_GRAN_COMBO_CANVA).toContain(design);
-    expect(SJB_WORKSTREAMS.find((work) => work.id === "halftime-on-field-screens")?.links).toContainEqual({ label: "El Gran Combo · Digital billboard group banners", url: "/events/san-juan-bowl/billboards#el-gran-combo-billboards" });
+    expect(halftimeLinks().some((link) => /el gran combo/i.test(link.label))).toBe(false);
   });
   it("records only the supplied pre-game tailgate context, with no invented timing", () => {
     expect(SJB_EL_GRAN_COMBO).toMatchObject({ artist: "El Gran Combo de Puerto Rico", phase: "Pre-game", area: "Tailgate stage area", startTime: null, duration: null });
@@ -39,13 +44,13 @@ describe("El Gran Combo supplied artist handoff", () => {
   it("offers the performance section while keeping its artist handoff restricted", () => {
     expect(sjbEventAreas(true).flatMap((area) => area.tools).some((tool) => tool.link.hash === "el-gran-combo")).toBe(true);
     expect(sjbEventAreas(false).flatMap((area) => area.tools).some((tool) => tool.link.hash === "el-gran-combo")).toBe(true);
-    expect(SJB_WORKSTREAMS.find((work) => work.id === "halftime-on-field-screens")?.links).toContainEqual({ label: "El Gran Combo · Pre-game tailgate performance materials", url: "#el-gran-combo" });
-    expect(SJB_WORKSTREAMS).toHaveLength(18);
+    expect(halftimeLinks().map((link) => link.url)).toEqual(["#myke-towers"]);
   });
-  it("records the five verified Canva documents in the existing stage register without granting approval", () => {
+  it("keeps the five verified Canva documents in the designer files without granting approval", () => {
     expect(SJB_EL_GRAN_COMBO_CANVA.map((design) => design.id)).toEqual(["DAHcrvCO2xU", "DAHcyktT4bA", "DAHcyt-6Qy4", "DAHctmHxKwc", "DAHct7mfcRU"]);
     for (const { label, url } of SJB_EL_GRAN_COMBO_CANVA) {
-      expect(SJB_WORKSTREAMS.find((work) => work.id === "halftime-on-field-screens")?.links).toContainEqual({ label, url });
+      expect(label).toMatch(/^El Gran Combo/);
+      expect(designerUrls()).toContain(url);
     }
     expect(SJB_EL_GRAN_COMBO_POLICY.promotionApproval).toBe("not-recorded");
   });

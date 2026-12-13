@@ -887,3 +887,9 @@
 ## Bowl phone and tablet experience
 - [x] Audit 26 Bowl pages at 360, 390 and 768 px (overflow, touch sizes, small text, broken pictures, errors); add the phone bottom bar with slide-up menu, search and on-this-page jumps; fix oversized slide markers and off-screen slider controls; 44 px action links, 11 px text floor, wrapping buttons; player names in full on phone tiles; Social calendar and Sonesta banner titles.
 - [ ] Signed-in-only pages (Production, Creator Zone, T-shirt comps) not checked on phone: test sign-in unavailable.
+
+## Bowl review follow-up (December 13)
+- [x] Superseded production notes separated from current direction; protected-preview loading and retry; one title on signed-out Production/Creator Zone; Tailgate leads with final files; recent updates refreshed; notice contrast; the 14 failing Bowl checks reconciled.
+- [ ] Save PowerPoint/PDF copies for the four step-and-repeat Canva files and the two app backgrounds (needs Canva exports).
+- [ ] Protected-preview loading/retry not checked signed in (test sign-in unavailable).
+- [ ] Vendor and approval checks (bleed, tri-fold marks, #18 name, school-logo and artist approvals) wait on TransPerfect and vendors.

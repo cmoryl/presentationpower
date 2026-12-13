@@ -39,7 +39,7 @@ describe("One internal Tailgate area", () => {
     expect(sjbEventAreas(true).some(item => item.id === "tailgate")).toBe(true);
   });
   it("orders all ten sections without moving artist material into Event materials", () => {
-    expect(SJB_TAILGATE_SECTIONS.map(section => section.id)).toEqual(["concept", "stage", "entrance-portal", "barriers", "photo-wall", "vip-entrance", "signs", "merch-mercado", "el-gran-combo", "live-files", "open-items"]);
+    expect(SJB_TAILGATE_SECTIONS.map(section => section.id)).toEqual(["stage", "entrance-portal", "barriers", "photo-wall", "vip-entrance", "signs", "merch-mercado", "concept", "el-gran-combo", "live-files", "open-items"]);
     expect(SJB_EVENT_AREAS.find(area => area.id === "event-materials")?.tools.some(tool => tool.label.includes("El Gran Combo"))).toBe(false);
   });
   it("keeps venue facts and existing exact-size files in their authorities", () => {

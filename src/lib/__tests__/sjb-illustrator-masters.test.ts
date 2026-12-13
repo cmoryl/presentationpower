@@ -10,8 +10,10 @@ describe('Bowl social Illustrator packages', () => {
     expect(missing).toEqual([]);
   });
 
-  it('packages only exist for designs in the social gallery', () => {
+  it('packages exist only for gallery designs and the sixteen performer campaign designs', () => {
     const ids = new Set(SJB_CANVA_GALLERY.map(d => d.id));
-    expect(sjbIllustratorMasterIds().filter(id => !ids.has(id))).toEqual([]);
+    // Performer campaign packages stay saved while their designs sit outside the social gallery.
+    const performer = ['DAHcrvCO2xU', 'DAHctmHxKwc', 'DAHcyktT4bA', 'DAHcyt-6Qy4', 'DAHdKQUr9hs', 'DAHdL-wOhdA', 'DAHdL0OfcGw', 'DAHdL1GNliI', 'DAHdL2Ij0Wg', 'DAHdL6LXOU8', 'DAHdL8RoXZo', 'DAHdL94OE6Y', 'DAHdL9w7Xb8', 'DAHdLyR18YA', 'DAHdLynN9q0', 'DAHdLzKyrsI'];
+    expect(sjbIllustratorMasterIds().filter(id => !ids.has(id)).sort()).toEqual([...performer].sort());
   });
 });

@@ -44,7 +44,7 @@ export function SjbHeroFeature({ id, active }: { id: SjbHeroFeatureId; active: b
           <img src={plateSrc(PLATE_ID[id])} alt="" loading="lazy"
             className={`sjb-kenburns absolute inset-0 h-full w-full object-cover object-[right_center] ${DRIFT_REVERSE[id] ? "sjb-kenburns--rev" : ""}`} />
         </div>}
-        <span className="absolute left-4 top-4 z-10 rounded-sm bg-destructive px-2 py-1 font-sans text-xs font-bold uppercase tracking-wide text-destructive-foreground">In progress · Not for release</span>
+        <span className="absolute left-4 top-4 z-10 rounded-sm bg-destructive sjb-notice-red px-2 py-1 font-sans text-xs font-bold uppercase tracking-wide text-destructive-foreground">In progress · Not for release</span>
         {/* Fade the band into the navy copy area on narrow screens. */}
         <div className="absolute inset-x-0 bottom-0 h-16 min-[1200px]:hidden" style={{ background: `linear-gradient(transparent, ${navy})` }} />
       </div>

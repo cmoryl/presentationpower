@@ -15,7 +15,7 @@ export function SjbComingSoon({ title, children }: SjbComingSoonProps) {
   if (canOpenBowlWorkingArea(userId)) return <>{children}</>;
   return <SjbShell><main className="mx-auto min-h-80 max-w-6xl px-4 py-12 sm:px-6">
     <Badge variant="secondary">Coming soon</Badge>
-    <h1 className="mt-4 text-3xl font-semibold">{title}</h1>
-    <p className="mt-3 text-muted-foreground">This area is coming soon and is not open to the public.</p>
+    {/* The banner above already carries the page title; one title per page. */}
+    <p className="mt-4 text-lg text-foreground">{title} is coming soon and is not open to the public.</p>
   </main></SjbShell>;
 }

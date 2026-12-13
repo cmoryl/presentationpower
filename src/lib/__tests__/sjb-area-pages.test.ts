@@ -35,8 +35,8 @@ describe("Shared Bowl areas", () => {
     expect(SJB_WORKSTREAMS.flatMap(work => work.links ?? []).some(link => link.url.includes("main-stage"))).toBe(false);
     expect(isBowlComingSoonPath("/events/san-juan-bowl/main-stage")).toBe(false);
   });
-  it("leaves the six uncovered signage tools, including the Sonesta large screen", () => {
-    expect(SJB_EVENT_AREAS.find(area => area.id === "signage")?.tools.map(tool => tool.link.to === "/events/san-juan-bowl/billboards" ? "billboards" : tool.link.hash ?? tool.link.to)).toEqual(["billboards", "event-signs", "hotel-elevators", "/events/san-juan-bowl/sonesta-screen", "feather-flags", "bus-wraps"]);
+  it("leaves the seven uncovered signage tools, including the Sonesta large screen and step and repeat", () => {
+    expect(SJB_EVENT_AREAS.find(area => area.id === "signage")?.tools.map(tool => tool.link.to === "/events/san-juan-bowl/billboards" ? "billboards" : tool.link.hash ?? tool.link.to)).toEqual(["billboards", "event-signs", "hotel-elevators", "/events/san-juan-bowl/sonesta-screen", "step-and-repeat", "feather-flags", "bus-wraps"]);
   });
   it("preserves the three Creator Zone anchors and adds live files and checklist", () => {
     expect(SJB_CREATOR_AREA_SECTIONS.map(section => section.id)).toEqual(["creator-zone", "creator-zone-demos", "creator-zone-kits", "live-files", "open-items"]);

@@ -20,7 +20,8 @@ describe('evidence-only asset lifecycle', () => {
     for (const asset of unknown) {
       expect(asset.statusEvidence).toBeNull();
       const row = indexed.get(asset.canonicalUrl);
-      if (row) expect(row.status).toBe('Unlabeled');
+      // A later owner decision may withdraw a file; nothing else may gain a label without evidence.
+      if (row) expect(['Unlabeled', 'Retired']).toContain(row.status);
     }
   });
   it('exports the actual projected index for the offline source audit when requested', () => {

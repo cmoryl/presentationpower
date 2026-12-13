@@ -97,3 +97,26 @@ The first signed-in desktop/phone sweep captured 12 broken credential previews o
 This review changed no app appearance, artwork, downloads, approval status, access rules or backend records. Only this report and the review roadmap were added/updated. Tests cover Bowl-specific files, not the entire repository. No manual build/typecheck was run; the available preview log reports build OK.
 
 The 58 checks are representative page checks, not every image, accordion, Canva document, export format or internal anchor. Download verification covered the two final ZIP packages and the tri-fold PDF; it did not certify every file or the printed output. Public Canva links were observed, not opened in Canva to verify account permissions; the current project instructions contain different dated sharing directions, so edit-looking URLs alone were not classified as a security breach. The published domain, database policies and the managed Canva sync were not independently audited in this turn.
+
+## Follow-up · fixes applied December 13, 2026
+
+Worked through the cleanup order above. Artwork, downloads, approvals and access were not changed.
+
+| # | Item | Result |
+| --- | --- | --- |
+| 1 | Scene inventory | Already current (regenerated with the step-and-repeat scenes); the inventory check passes. |
+| 1 | Conflicting production notes | The Fresno-left note, the "restore a main-stage render" item and the old stage-look/entry-review instructions are now marked as superseded history and shown in a separate closed "Earlier history" fold; the current South Alabama-left rule stands alone. No artwork flipped, no file restored. |
+| 2 | Protected previews | A loading placeholder replaces the broken-picture icon while links are fetched, the request retries twice, and a "did not load · Retry" notice appears if it still fails. **Not verified signed in** (test sign-in unavailable). |
+| 3 | Banner labels | Sonesta screen and Social calendar banners carry their own names. |
+| 3 | Signed-out duplicate titles | Production and Creator Zone show one title (the banner) plus a single Coming soon line. Verified. |
+| 3 | Tailgate first view | The final Stage files now lead; Concept renderings moved after Merch Mercado. Verified. |
+| 4 | Recent updates | Entry-area card mentions its scenes; team-announcement card dated December 12; new card for the one-banner pages, Event areas and phone menu. |
+| 4 | Notice contrast | The red "In progress · Not for release" labels use a deeper red (about 6:1 with white, was 4.06:1). |
+| 5 | The 14 failed checks | All now pass. Outdated snapshots were replaced with checks of the current decisions (seven active billboards, withdrawn halftime ad set, no Main stage, hidden records, withdrawn files). The admin-only T-shirt examples record was missing from the Production page groups and is now under Apparel. |
+
+### Still open
+
+- **Six live Canva files have no saved PowerPoint/PDF copy:** the four step-and-repeat colours and the two app backgrounds (cover photo, splash screen). The check now names these six so any new gap fails.
+- **El Gran Combo links are not in the Production register** since the Main stage row was removed; they remain on Tailgate and in designer files.
+- Two checks outside this review still fail: the parked Social calendar header colours (a light/dark colour guard) and a London map export check.
+- Section 6 (vendor and approval checks: bleed, tri-fold marks, #18 name, school-logo and artist approvals) is unchanged and still needs people, not code.

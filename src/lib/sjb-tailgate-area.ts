@@ -3,7 +3,7 @@ import { SJB_WORKSTREAMS } from "./sjb-workstreams";
 
 export const SJB_TAILGATE_PATH = "/events/san-juan-bowl/tailgate" as const;
 export const SJB_TAILGATE_SECTIONS = [
-  { id: "concept", title: "Concept renderings", icon: "stadium", status: "In progress", sentence: "TransPerfect's live concept boards showing the VIP entrance, entrance portal, photo wall and stage in place." },
+  // Final print files lead; the earlier concept boards follow the current pieces.
   { id: "stage", title: "Stage", icon: "stadium", status: "Current", sentence: "Final print files: four strips, two team pennants, the lower front and the top badge." },
   { id: "entrance-portal", title: "Stadium entrance portal", icon: "stadium", status: "Current", sentence: "Final print files: the 40 ft × 4 ft ENTRADA portal in two versions, with the supplied location reference." },
   { id: "barriers", title: "Lightweight barriers", icon: "billboards", status: "Current", sentence: "Final print file: the 7 ft 6 in × 3 ft barricade cover." },
@@ -11,6 +11,7 @@ export const SJB_TAILGATE_SECTIONS = [
   { id: "vip-entrance", title: "VIP entrance", icon: "stadium", status: "Current", sentence: "Final print file: the 16 ft × 3 ft VIP entrance header, with the supplied dimensions." },
   { id: "signs", title: "Tailgate signs", icon: "billboards", status: "Current", sentence: "Football wayfinding signs and registration table faces and cubes." },
   { id: "merch-mercado", title: "Merch Mercado · Price lists & price tags", icon: "production", status: "Current", sentence: "Bilingual price lists, 30 item price tags, the live Canva file and the price table in USD." },
+  { id: "concept", title: "Concept renderings", icon: "stadium", status: "In progress", sentence: "TransPerfect's live concept boards showing the VIP entrance, entrance portal, photo wall and stage in place." },
   { id: "el-gran-combo", title: "El Gran Combo performance", icon: "social", status: "Waiting", sentence: "Official artist originals, usage rules, approval contacts and existing Canva designs stay together." },
   { id: "live-files", title: "Live files and dimensions", icon: "production", status: "Current", sentence: "Unchanged designer sources and supplied measurements remain separate from print approval." },
   { id: "open-items", title: "Open items", icon: "production", status: "Waiting", sentence: "Outstanding designer decisions and vendor specifications from the production register." },
