@@ -159,6 +159,7 @@ just the result, and nobody undoes a settled choice in good faith.
 Entry format:
 
 ```
+
 ### YYYY-MM — Title
 **Area:** surface, family or system the choice governs.
 **Options tested:** the real alternatives, including the ones we rejected.
@@ -454,26 +455,74 @@ zones are event decisions that change without touching the source.
 zone rectangles).
 **Applies to:** every venue map that marks event zones on supplied plans.
 
-## 2026-12-09 — Look B reference review is separately versioned
-Decision: keep A current and original B/C intact; publish a partial B reference review with original vector identity and labelled raster decorative grounds. Rejected enlarging the 1920 × 1085 screenshot as a print master and publishing generated logo fragments. Reopen full front/rear adaptation when faithful artwork and vendor face specifications are available; no production release inferred.
+### 2026-12-09 — Look B reference review is separately versioned
+**Area:** TransPerfect San Juan Bowl.
+**Options tested:** Rejected enlarging the 1920 × 1085 screenshot as a print master and publishing generated logo fragments.
+**Chosen:** keep A current and original B/C intact; publish a partial B reference review with original vector identity and labelled raster decorative grounds.
+**Would change if:** Reopen full front/rear adaptation when faithful artwork and vendor face specifications are available; no production release inferred.
+**Applies to:** TransPerfect San Juan Bowl; the reasoning carries to any event with the same kind of material.
 
-## 2026-12-11 — Bowl runtime and build weight use checked projections
-Decision: public area strips load their own generated public-only area file; staff load the full catalogue on demand, and the full index reads one generated pointer inventory. Rejected sending the full registry to every visitor and deleting historical pointer/source records for speed. Parity tests require exact agreement with the existing public catalogue and source pointer glob. Reopen only if the catalogue gains live user-authored records that cannot be regenerated safely; approvals, hosted originals and access rules remain unchanged.
+### 2026-12-11 — Bowl runtime and build weight use checked projections
+**Area:** TransPerfect San Juan Bowl.
+**Options tested:** Rejected sending the full registry to every visitor and deleting historical pointer/source records for speed. Parity tests require exact agreement with the existing public catalogue and source pointer glob.
+**Chosen:** public area strips load their own generated public-only area file; staff load the full catalogue on demand, and the full index reads one generated pointer inventory.
+**Would change if:** Reopen only if the catalogue gains live user-authored records that cannot be regenerated safely; approvals, hosted originals and access rules remain unchanged.
+**Applies to:** TransPerfect San Juan Bowl; the reasoning carries to any event with the same kind of material.
 
-## 2026-12-11 — Matchup wording leads with South Alabama
-Decision: site matchup copy reads "South Alabama vs. Fresno State" (`SJB_EVENT.matchupLabel` / `matchupLabelEs`), matching the South-Alabama-left side rule. Rejected keeping the announcement's "Fresno State vs. South Alabama" order, which read against every layout. `SJB_EVENT.home`/`away` facts and the "Pac-12 vs. Sun Belt" conference label are unchanged; saved artwork, issued downloads and approved social captions keep their own order until separately revised.
+### 2026-12-11 — Matchup wording leads with South Alabama
+**Area:** TransPerfect San Juan Bowl.
+**Options tested:** Rejected keeping the announcement's "Fresno State vs. South Alabama" order, which read against every layout. `SJB_EVENT.home`/`away` facts and the "Pac-12 vs. Sun Belt" conference label are unchanged; saved artwork, issued downloads and approved social captions keep their own order until separately revised.
+**Chosen:** site matchup copy reads "South Alabama vs. Fresno State" (`SJB_EVENT.matchupLabel` / `matchupLabelEs`), matching the South-Alabama-left side rule.
+**Applies to:** TransPerfect San Juan Bowl; the reasoning carries to any event with the same kind of material.
 
-## 2026-12-12 — Merch Mercado pricing: tag-style lists are the masters
-Decision: the tag-style "giveaway card" price lists and the 30 item price tags in the live Canva file "San Juan Bowl 2026_Price Lists V2" (pages 1–4 lists, 5–34 tags) are the Merch Mercado masters; prices are read from one data file (`src/lib/sjb-merch-prices.ts`). Adult T-shirt confirmed at $25 (all four lists and its tag corrected). Visor and Mesh Bag ($18 each) added under Accessories with their own tags (Canva pages 33–34). Rejected keeping the earlier table-style price sheet as a master: it is retired and kept only as a labelled earlier reference (it still shows the superseded adult T-shirt price). Rule: any future price change is applied to the data file, the list pages and the matching tag together. The Canva link is a public view link shown to everyone, share pages included. Reopen when: a price, item or section changes, or a vendor needs a different list size.
+### 2026-12-12 — Merch Mercado pricing: tag-style lists are the masters
+**Area:** TransPerfect San Juan Bowl.
+**Options tested:** Rejected keeping the earlier table-style price sheet as a master: it is retired and kept only as a labelled earlier reference (it still shows the superseded adult T-shirt price). Rule: any future price change is applied to the data file, the list pages and the matching tag together. The Canva link is a public view link shown to everyone, share pages included.
+**Chosen:** the tag-style "giveaway card" price lists and the 30 item price tags in the live Canva file "San Juan Bowl 2026_Price Lists V2" (pages 1–4 lists, 5–34 tags) are the Merch Mercado masters; prices are read from one data file (`src/lib/sjb-merch-prices.ts`). Adult T-shirt confirmed at $25 (all four lists and its tag corrected). Visor and Mesh Bag ($18 each) added under Accessories with their own tags (Canva pages 33–34).
+**Would change if:** Reopen when: a price, item or section changes, or a vendor needs a different list size.
+**Applies to:** TransPerfect San Juan Bowl; the reasoning carries to any event with the same kind of material.
 
-## 2026-12-12 — Team tri-fold released
-Decision: TransPerfect confirmed the team tri-folds (rosters + stats, 11 × 8.5 in, one sheet per team) are final. The register entry moves from in progress to released; the live Canva file, both team sheets (300 dpi PNG), the two-team PDF and an editable PowerPoint copy are public on the team pages, Master Assets, designer files and the Print listing, read from `src/lib/sjb-team-trifold.ts`. Rejected keeping the VOID-stamped admin renders as the only preview: they are no longer listed (stored files unchanged). Released files are unchanged exports of the live master with export metadata removed; no bleed or crop marks were added. Open: printer bleed/fold specifications, team logo approval, and the sheet footer still reads "Fresno State vs. South Alabama" while site wording leads with South Alabama. Reopen when: a roster or stat changes, or a printer supplies bleed/fold specifications.
+### 2026-12-12 — Team tri-fold released
+**Area:** TransPerfect San Juan Bowl.
+**Options tested:** Rejected keeping the VOID-stamped admin renders as the only preview: they are no longer listed (stored files unchanged). Released files are unchanged exports of the live master with export metadata removed; no bleed or crop marks were added. Open: printer bleed/fold specifications, team logo approval, and the sheet footer still reads "Fresno State vs. South Alabama" while site wording leads with South Alabama.
+**Chosen:** TransPerfect confirmed the team tri-folds (rosters + stats, 11 × 8.5 in, one sheet per team) are final. The register entry moves from in progress to released; the live Canva file, both team sheets (300 dpi PNG), the two-team PDF and an editable PowerPoint copy are public on the team pages, Master Assets, designer files and the Print listing, read from `src/lib/sjb-team-trifold.ts`.
+**Would change if:** Reopen when: a roster or stat changes, or a printer supplies bleed/fold specifications.
+**Applies to:** TransPerfect San Juan Bowl; the reasoning carries to any event with the same kind of material.
 
-## 2026-12-12 — Old Merch Mart price sheet taken off the site
-Decision: the earlier table-style price sheet is no longer shown on the merchandise page or in any listing; only the tag-style Merch Mercado lists and tags are. Rejected keeping it as a folded "earlier reference" (it carried the superseded adult T-shirt price). Stored files are unchanged. Reopen only if the owner asks for the old sheet back.
+### 2026-12-12 — Old Merch Mart price sheet taken off the site
+**Area:** TransPerfect San Juan Bowl.
+**Options tested:** Rejected keeping it as a folded "earlier reference" (it carried the superseded adult T-shirt price). Stored files are unchanged.
+**Chosen:** the earlier table-style price sheet is no longer shown on the merchandise page or in any listing; only the tag-style Merch Mercado lists and tags are.
+**Would change if:** Reopen only if the owner asks for the old sheet back.
+**Applies to:** TransPerfect San Juan Bowl; the reasoning carries to any event with the same kind of material.
 
-## 2026-12-12 — Tailgate entry areas show only the final print files
-Decision: the VIP entrance header (16 × 3 ft), verja liviana barricade cover (7 ft 6 in × 3 ft), portal de entrada ENTRADA v1 and v2 (40 × 4 ft) and photo-op wall (20 × 12 ft) from SJB-Tailgate-Entry-Areas-PRINT.zip are the only versions listed, served exactly as supplied. Rejected: keeping the earlier header review, barrier/header/photo-wall layouts, TAILGATE/PORTÓN entrance banner, long-sign reviews and vector set under an "earlier versions" fold (the owner has asked three times today for old versions to come down once a final exists). Concept boards stay as their own section. Open with the vendor: which ENTRADA version prints (or both faces), hems/grommets/pole pockets, and whether 20 × 12 ft is the wall's printed face. Reopen if the owner asks for an earlier version back or the vendor returns different sizes.
+### 2026-12-12 — Tailgate entry areas show only the final print files
+**Area:** TransPerfect San Juan Bowl.
+**Options tested:** Rejected: keeping the earlier header review, barrier/header/photo-wall layouts, TAILGATE/PORTÓN entrance banner, long-sign reviews and vector set under an "earlier versions" fold (the owner has asked three times today for old versions to come down once a final exists). Concept boards stay as their own section. Open with the vendor: which ENTRADA version prints (or both faces), hems/grommets/pole pockets, and whether 20 × 12 ft is the wall's printed face.
+**Chosen:** the VIP entrance header (16 × 3 ft), verja liviana barricade cover (7 ft 6 in × 3 ft), portal de entrada ENTRADA v1 and v2 (40 × 4 ft) and photo-op wall (20 × 12 ft) from SJB-Tailgate-Entry-Areas-PRINT.zip are the only versions listed, served exactly as supplied.
+**Would change if:** Reopen if the owner asks for an earlier version back or the vendor returns different sizes.
+**Applies to:** TransPerfect San Juan Bowl; the reasoning carries to any event with the same kind of material.
 
-## 2026-12-12 — The Bowl has no main stage
-Decision: TransPerfect confirmed there is no main stage, so the Main stage area, its page, menu and hero links, asset area and stage-master register notes were removed. The supplied on-field screen brief and Myke Towers halftime materials stay in Production under "Halftime show & on-field screens"; pennant banners and saved screen loops keep their own rows; the Tailgate stage is unaffected. Supersedes the 2026-12-09 entry "Main stage digital templates remain separate". Rejected: leaving the area as "Coming soon" (it advertised something that does not exist). Reopen only if a main stage is added to the event.
+### 2026-12-12 — The Bowl has no main stage
+**Area:** TransPerfect San Juan Bowl.
+**Options tested:** Rejected: leaving the area as "Coming soon" (it advertised something that does not exist).
+**Chosen:** TransPerfect confirmed there is no main stage, so the Main stage area, its page, menu and hero links, asset area and stage-master register notes were removed. The supplied on-field screen brief and Myke Towers halftime materials stay in Production under "Halftime show & on-field screens"; pennant banners and saved screen loops keep their own rows; the Tailgate stage is unaffected. Supersedes the 2026-12-09 entry "Main stage digital templates remain separate".
+**Would change if:** Reopen only if a main stage is added to the event.
+**Applies to:** TransPerfect San Juan Bowl; the reasoning carries to any event with the same kind of material.
+
+### 2026-12-12 — Realistic scenes place the real print file on a to-scale guide
+**Area:** TransPerfect San Juan Bowl stage, entrance, photo wall, step-and-repeat and flag scenes.
+**Options tested:** asking the image model to draw the sign itself (it redraws logos and wording); warping artwork onto a freely rendered scene (banner lengths came out about 15 ft instead of 20 ft); angled camera views (the model did not hold the gate proportions off-axis in three attempts).
+**Chosen:** draw a to-scale elevation from the supplied sizes with every print face in flat magenta, have the model render only the setting, then place the final print preview on each face at its own proportions with one common scale, and check rendered against specified width-to-height before publishing. Front views only.
+**Why:** it is the only route that keeps the artwork unstretched, the sizes true to each other, and logos untouched.
+**Would change if:** a surveyed 3D model of the venue exists, which would allow accurate angled views.
+**Applies to:** every event scene or mockup that shows supplied print artwork; scenes are always labelled visualisation only and are never print files.
+
+### 2026-12-12 — Bowl flags are tapered feather flags
+**Area:** TransPerfect San Juan Bowl feather flags.
+**Options tested:** straight-sided rectangular pole banners, chosen first because the supplied pages are 24.5 × 105.5 in rectangles.
+**Chosen:** feather (beach) flags with a curved top along the pole and a bottom that tapers back to the pole; the supplied design is scaled to its page without stretching and the outline trims it.
+**Why:** the owner confirmed the flag style; a rectangular page is the artwork area, not the finished shape.
+**Would change if:** the vendor supplies a die line with a different outline.
+**Applies to:** all Bowl flag scenes, mockups and listings; ask for the finished shape whenever a supplied page is a plain rectangle.
+

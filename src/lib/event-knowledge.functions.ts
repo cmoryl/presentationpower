@@ -46,11 +46,11 @@ export const syncEventKnowledge = createServerFn({ method: "POST" })
     const { supabase, userId } = context;
     await assertBrandTeam(supabase as never, userId);
 
-    const { embedEventKnowledge, embeddingLiteral, harvestLondonKnowledge, recordRow } =
+    const { embedEventKnowledge, embeddingLiteral, harvestEventKnowledge, recordRow } =
       await import("@/lib/event-knowledge.server");
     const { EVENT_KNOWLEDGE_EMBEDDING_MODEL } = await import("@/lib/event-knowledge");
 
-    const all = harvestLondonKnowledge();
+    const all = harvestEventKnowledge();
     const records = all.slice(data.offset, data.offset + SYNC_SLICE);
     if (!records.length) {
       return { total: all.length, offset: all.length, written: 0, embedded: 0, pending: 0, done: true, failures: [] as string[] };

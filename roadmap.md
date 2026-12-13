@@ -894,3 +894,4 @@
 - [ ] Protected-preview loading/retry not checked signed in (test sign-in unavailable).
 - [ ] Vendor and approval checks (bleed, tri-fold marks, #18 name, school-logo and artist approvals) wait on TransPerfect and vendors.
 - [x] Feather flags: three realistic scenes (golden hour, midday, blue hour) drawn as tapered feather (beach) flags with all three supplied designs at 24.5 × 105.5 in, listed under Production → Feather flags, designer files, Master Assets and recent updates; visualisation only, die line still with the vendor.
+- [x] Event knowledge: Bowl log entries rewritten in the form the sync reads, December 12 scene/flag/withdrawal lessons added, Bowl playbook (14 entries) added to the sync. Open: an admin runs the sync on the Event knowledge page and reviews the 23 Bowl learning signals on Approvals (needs a signed-in admin).

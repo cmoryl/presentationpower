@@ -416,15 +416,51 @@ Source: `next-london-2026-design-audit-in-depth_v4.pdf`. Grades and blocking fig
 **Rule now:** Check both area cards and built-in event tabs; unbuilt Bowl tools stay unavailable rather than linking to NEXT.
 **Enforced by:** `sjb-event-links.test.ts` and the legacy sign-route redirect.
 
-## 2026-11-12 — Bowl carousel shields cropped inside their Canva frames
-- Shield image frames had been zoom-cropped, cutting the sun/base and crowding the top edge. Fix: `update_fill` with the same asset resets the crop; never use `resize_element` on images (it crops). Keep ≥44px top clearance on 1080-wide pages.
-- Canva caps daily exports; Set 4 story master DAHap9Nqgk8 is fixed in Canva but its downloaded pictures still need refreshing.
+### 2026-11-12 — Bowl carousel shields cropped inside their Canva frames
+**Context:** Bowl social carousels edited in Canva.
+**What happened:** shield image frames had been zoom-cropped, cutting the sun and base and crowding the top edge. Canva also caps daily exports; Set 4 story master DAHap9Nqgk8 was fixed in Canva while its downloaded pictures still needed refreshing.
+**Rule now:** reset a crop with `update_fill` using the same asset; never use `resize_element` on images (it crops). Keep at least 44 px top clearance on 1080-wide pages, and plan refreshes around the daily export allowance.
+**Enforced by:** judgement only.
 
-## 2026-12-07 — Retry failed Canva export signatures before lowering quality
-- Two corrected credential PNG exports returned `SignatureDoesNotMatch`; a fresh combined export produced valid full-resolution URLs. Keep the master edit, retry the export, and never substitute a small thumbnail for the 1536 × 2304 proof.
+### 2026-12-07 — Retry failed Canva export signatures before lowering quality
+**Context:** Bowl credential PNG exports.
+**What happened:** two corrected exports returned `SignatureDoesNotMatch`; a fresh combined export produced valid full-resolution links.
+**Rule now:** keep the master edit and retry the export; never substitute a small thumbnail for the full-size proof.
+**Enforced by:** judgement only.
 
-## 2026-12-09 — AI stage references are not printable masters
-Look B decorative renders introduced shield fragments, sun rays and a different front-panel layout even with explicit no-logo prompts. Rejected these candidates rather than substituting generated identity artwork. Retain original vector logos/type, inspect every surface, and disclose native-detail limits; 4K and DPI metadata do not establish large-format print readiness.
+### 2026-12-09 — AI stage references are not printable masters
+**Context:** Bowl Tailgate stage Look B decorative renders.
+**What happened:** renders introduced shield fragments, sun rays and a different front-panel layout even with explicit no-logo prompts; the candidates were rejected rather than substituting generated identity artwork.
+**Rule now:** retain original vector logos and type, inspect every surface, and disclose native-detail limits; 4K size and DPI metadata do not establish large-format print readiness.
+**Enforced by:** judgement only.
 
-## 2026-12-11 — Bowl picture checks must report incomplete results
-A Canva check with some failed designs could still say every picture matched, and the latest-picture route used a year-long immutable cache even though its URL serves newer revisions. Record the Canva source revision separately from publication time, make every freshness path use that same revision, revalidate latest-picture requests, and state exactly how many checks failed. Generated asset projections must have parity tests so reducing page/build weight cannot change catalogue access or contents.
+### 2026-12-11 — Bowl picture checks must report incomplete results
+**Context:** Canva-to-site picture sync.
+**What happened:** a check with some failed designs could still say every picture matched, and the latest-picture route used a year-long cache although its address serves newer revisions.
+**Rule now:** record the Canva source revision separately from publication time, make every freshness path use that revision, revalidate latest-picture requests, and state exactly how many checks failed. Generated asset projections need parity tests.
+**Enforced by:** canva-sync tests and the pointer-inventory and area-public parity tests.
+
+### 2026-12-12 — A banner's length must be drawn, not left to the render
+**Context:** Tailgate stage realistic scenes.
+**What happened:** the two inner strips stopped at the stage deck, about 15 ft instead of the specified 20 ft; the owner spotted it.
+**Rule now:** draw every piece on one common scale from the supplied sizes and compare rendered with specified proportions for each piece before showing a scene.
+**Enforced by:** `scripts/sjb-tailgate-stage/scene_place.py` ratio print-out and the stage scene tests.
+
+### 2026-12-12 — A rectangular supplied page is not the finished shape
+**Context:** Bowl feather flag scenes.
+**What happened:** the flags were first shown as straight-sided banners because the supplied pages are rectangles; the owner corrected them to tapered feather (beach) flags.
+**Rule now:** when a piece's name implies a shaped product (feather flag, pennant, die-cut), ask or show the shaped outline and say the die line is unconfirmed; never present the page rectangle as the product.
+**Enforced by:** `sjb-feather-flag-scenes.test.ts` and the Bowl feather flag memory.
+
+### 2026-12-12 — Old versions must leave every listing, not only the page
+**Context:** Bowl retirements (profile templates, price sheet, stage versions, unused banners).
+**What happened:** items taken off a page kept reappearing through the asset index, Master Assets or a hidden workstream, and the owner had to ask again.
+**Rule now:** a withdrawal is applied to the page, the register, the asset index, designer files and selection together, with a permanent test; stored files stay archived.
+**Enforced by:** the per-retirement tests named in `src/components/events/AGENTS.md`.
+
+### 2026-12-12 — Never guess a player's name, position or stats
+**Context:** Fresno State and South Alabama player cards.
+**What happened:** supplied photos included players with no name or shared jersey numbers; cards were built only once the Canva template or tri-fold confirmed the facts, and the rest were skipped at the owner's word.
+**Rule now:** people facts come from a supplied roster, live file or the owner; unknowns are asked, never inferred from a photo or the web.
+**Enforced by:** judgement only.
+

@@ -43,3 +43,4 @@
 
 - Bowl lifecycle annotations require recorded registry or explicit-label evidence; review suggestions live only in docs and never feed status or public access — why: metadata organisation must not invent approval.
 - Tailgate entry-area realistic scenes come from `SJB_TAILGATE_ENTRY_SCENES` and render inside the existing entry sections; artwork is placed on rendered placeholder panels at its own proportions by `scripts/sjb-tailgate-entry/scene_place.py`, never stretched or redrawn by an image model — why: a scene that distorts a sign misstates the print size.
+- Event knowledge sync harvests `harvestEventKnowledge()` (London data and logs plus `docs/SJB-EVENT-PLAYBOOK.md`); log entries need `### date — Title` + bold field lines — why: other forms are skipped (`event-knowledge-logs.test.ts`).

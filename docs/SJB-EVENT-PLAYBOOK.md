@@ -1,0 +1,89 @@
+# TransPerfect San Juan Bowl — event playbook
+
+How the Bowl build is organised, what materials it holds and the rules that shaped it, written so a new event can
+start from the same logic. Each entry is read by the event knowledge sync (same entry format as the lessons log).
+It describes the build; it does not approve anything, and sizes are precedent, never a new venue's truth.
+
+### 2026-12 — Playbook: one facts authority per event
+**Context:** Dates, venue, kickoff, teams, website links and logo files for the Bowl.
+**What happened:** every page, countdown, schedule and download reads the same event facts file (`src/lib/san-juan-bowl.ts`, `SJB_EVENT`); colours and logo rules come from the same place.
+**Rule now:** a new event starts by creating its single facts file from announced sources, with source links kept; nothing else may repeat a date, venue, colour or logo. Month-only dates stay month-only.
+**Enforced by:** Bowl event-fact and registry tests.
+
+### 2026-12 — Playbook: the event home and its areas
+**Context:** How visitors find Bowl material.
+**What happened:** the event home lists areas from one registry, grouped into six menu pillars: Teams; Brand & logos; Tailgate; Creator Zone; Social artwork; App; Sponsors; Print materials; Signage & screens; Event materials; References; Stadium & game day; Production register; Share with others. Each area appears in exactly one pillar and unbuilt tools stay blank rather than borrowing another event's pages.
+**Rule now:** define the area list first, derive every menu from it, and never link an unbuilt area to another event's tool. Remove an area everywhere when it does not exist (the Bowl has no main stage).
+**Enforced by:** area-page, nav-pillar and event-link tests.
+
+### 2026-12 — Playbook: the full materials list of a stadium event
+**Context:** What the Bowl needed, as a starting checklist for a comparable event.
+**What happened:** materials built or registered: logo set and one-sheet, brand guide PDF and brand kit; social frames, campaign looks, carousels, stories, calendar and captions in English and Spanish; digital billboards in four screen sizes and multi-size ad sets; app cover and splash; team pages with player cards, social banners, hero banners, matchup sets and a roster/stats tri-fold; Tailgate stage print set (strips, pennants, lower front, top badge), VIP entrance header, barricade covers, entrance portal, photo wall and registration cubes; step-and-repeat backdrops; feather flags, pennant banners, wayfinding signs, bus window graphics; hotel elevator panels and hotel screen; on-field screens and halftime material; screen loops and bar-takeover videos; credentials and lanyards; merchandise, T-shirts, price lists and price tags; gift certificate; sponsor logos; Creator Zone concepts; stadium and game-day schedule.
+**Rule now:** ask for this list at kickoff and mark each line needed, not needed or unknown, so nothing is invented and nothing is discovered late.
+**Enforced by:** the production register.
+
+### 2026-12 — Playbook: three tiers of expression
+**Context:** How far any piece may depart from the logo.
+**What happened:** Tier 1 core identity keeps the supplied badge and all clear-space, minimum-size and one-colour rules. Tier 2 brand applications (signage, stage, flags, credentials, bus windows, lanyards) use flat logo-style fills and thick outlines with no gradients or glow. Tier 3 campaign and merchandise (tees, Creator Zone, billboards, screen loops) may use designer-led restyled lettering and photoreal elements only when the lead designer authored or signed them off.
+**Rule now:** classify every new piece into a tier before designing it; nobody but the lead designer restyles the badge.
+**Enforced by:** production register tier field.
+
+### 2026-12 — Playbook: the production register
+**Context:** Tracking every deliverable.
+**What happened:** each workstream carries a tier, status (concept, exploratory, in progress, live, released), the designer's live file, direction notes, open items, previews and links. Replaced notes are kept in a separate Earlier history fold rather than deleted, and conflicting notes are reconciled to the current rule.
+**Rule now:** every new or changed deliverable updates its register entry in the same change; the designer's latest live file is always the baseline.
+**Enforced by:** workstream tests.
+
+### 2026-12 — Playbook: from live design file to a listed download
+**Context:** How a picture reaches the site.
+**What happened:** artwork is exported from the team Canva account or supplied as print files, AI and camera metadata is stripped, the file is stored once and referenced by a pointer, registered in its own data file, then projected into the asset index, Master Assets, designer files and the area pages. A pointer inventory and public-area projections are regenerated and checked for exact parity. Daily sync re-exports only designs whose Canva revision is newer.
+**Rule now:** one registry per kind of material, every other listing derived from it; strip metadata before publishing; name new downloads `<event>-<area>-<piece>-<variant>-<lang>-<size>`; never rename issued files.
+**Enforced by:** pointer-inventory, area-public, asset-index and metadata checks.
+
+### 2026-12 — Playbook: release states and withdrawals
+**Context:** What visitors may treat as final.
+**What happened:** pieces show In progress · Not for release until the owner says they are final; then they are marked Released or Approved with the date. When finals arrive, only the finals are listed and earlier versions are unlisted everywhere while stored files stay archived. Withdrawn directions (old campaign sets, old templates, unused banners) follow the same path.
+**Rule now:** never infer approval; record who released what and when; a withdrawal removes the item from every listing at once and adds a permanent test.
+**Enforced by:** retirement and release tests.
+
+### 2026-12 — Playbook: public, shared and private
+**Context:** Who sees what.
+**What happened:** sign-in is required by default; a share link mirrors the public pages for outside designers and vendors with live Canva view links and curated source downloads. Credentials, T-shirt comps, Creator Zone comps, restricted artist originals, licensed stock originals and internal file locations stay signed-in only; the production register has no share page.
+**Rule now:** decide visibility per registry, mirror every public page on the share link, and keep internal storage paths and edit links off shared pages.
+**Enforced by:** share-route and designer-file tests.
+
+### 2026-12 — Playbook: teams, people and third-party marks
+**Context:** Matchup material.
+**What happened:** the away team sits left and the home team right in every layout by owner rule, with wording to match; only supplied team logos are used, unchanged, and school approval is recorded separately. Player cards use confirmed names, positions and stats only. Sponsors are only those supplied; performer material follows each artist's written restrictions and is never treated as artist-approved because it is saved.
+**Rule now:** collect the side rule, supplied logos, rosters, sponsor list, licences and artist restrictions before designing; unknown people facts are asked, never guessed.
+**Enforced by:** team, sponsor and performer tests.
+
+### 2026-12 — Playbook: print finals and vendor checks
+**Context:** Stage, entrance, flags, tri-fold and step-and-repeat print files.
+**What happened:** final print files are served exactly as supplied with their stated sizes; discrepancies are reported, not corrected silently (stage bleed 1 in against an earlier ½ in allowance; tri-fold without bleed, crop or fold marks; flag die line unconfirmed). Structure sizes are kept separate from print-area sizes.
+**Rule now:** keep supplied dimensions in one reference, state every unverified vendor item beside the download, and never present a preview or scene as a print master.
+**Enforced by:** final-file tests and open-item notes in the register.
+
+### 2026-12 — Playbook: prices and other facts that change together
+**Context:** Merch Mercado price lists and tags.
+**What happened:** prices live in one bilingual data file; the list pages and the matching item tag are changed together with it, and the superseded sheet was withdrawn.
+**Rule now:** any fact printed in more than one place gets one data file and a change-together rule.
+**Enforced by:** merchandise price tests.
+
+### 2026-12 — Playbook: page look and navigation
+**Context:** How the event pages feel.
+**What happened:** the Bowl presents as its own micro-site: one menu at the top, one layered animated banner per page, slanted condensed headings, team pages in team colours, a recent-updates bar on the home page, and on phones a bottom bar with a slide-up menu. Long detail lists fold behind View more.
+**Rule now:** one menu and one banner per page; layered banners that rearrange per screen shape; phone navigation within thumb reach; folds for detail the visitor does not need at once.
+**Enforced by:** visual checks at desktop, tablet and phone widths.
+
+### 2026-12 — Playbook: recent updates and periodic full review
+**Context:** Keeping the build honest as it grows.
+**What happened:** each release adds a dated card to the recent-updates bar; a full review walked every page at two widths, ran all checks and produced a prioritised fix list, which was then worked through with follow-up notes.
+**Rule now:** add an update card with each release and run a full page-and-checks review at milestones, separating what was fixed from what waits on people.
+**Enforced by:** recent-update tests and the dated review documents.
+
+### 2026-12 — Playbook: what to collect at kickoff
+**Context:** Starting a new event from this model.
+**What happened:** the Bowl's late questions were about things nobody had supplied: finished shapes, bleed, die lines, rosters, sponsor lists, approvals and which versions were final.
+**Rule now:** at kickoff collect the announced facts with sources, logo masters and colour values, venue and structure dimensions, the materials checklist, languages, participants and rosters, sponsors and licences, who releases work, vendor specifications (bleed, marks, die lines, finished shapes) and who may see what.
+**Enforced by:** judgement only.

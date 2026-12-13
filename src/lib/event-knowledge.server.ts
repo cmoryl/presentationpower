@@ -7,6 +7,7 @@
 
 import decisionsMarkdown from "../../docs/EVENT-DECISIONS.md?raw";
 import lessonsMarkdown from "../../docs/EVENT-LESSONS.md?raw";
+import bowlPlaybookMarkdown from "../../docs/SJB-EVENT-PLAYBOOK.md?raw";
 
 import {
   EVENT_KNOWLEDGE_EMBEDDING_MODEL,
@@ -24,6 +25,7 @@ import {
   type HarvestVenue,
 } from "@/lib/event-knowledge";
 import { LONDON_PANELS, LONDON_STYLES, LONDON_VENUE } from "@/lib/next-london-signage";
+import { SJB_EVENT } from "@/lib/san-juan-bowl";
 import { NEXT_VENUE_TEMPLATES, venueTemplateFor } from "@/lib/next-venue-templates";
 
 /** Google's embedding endpoint caps a batch at 100 inputs. */
@@ -87,6 +89,22 @@ export function harvestLondonKnowledge(): EventKnowledgeRecord[] {
     ...lessonRecords(LONDON_HARVEST_VENUE, parseEventLessons(lessonsMarkdown)),
     ...decisionRecords(LONDON_HARVEST_VENUE, parseEventDecisions(decisionsMarkdown)),
   ];
+}
+
+export const BOWL_HARVEST_VENUE: HarvestVenue = {
+  eventId: SJB_EVENT.id,
+  city: SJB_EVENT.city,
+  venue: SJB_EVENT.venue,
+};
+
+/** The Bowl playbook: how that event is organised and what it holds, as searchable records. */
+export function harvestBowlPlaybook(): EventKnowledgeRecord[] {
+  return lessonRecords(BOWL_HARVEST_VENUE, parseEventLessons(bowlPlaybookMarkdown));
+}
+
+/** Everything the sync writes: the London harvest and logs, then the Bowl playbook. */
+export function harvestEventKnowledge(): EventKnowledgeRecord[] {
+  return [...harvestLondonKnowledge(), ...harvestBowlPlaybook()];
 }
 
 /** Raw decision-log entries, so the playbook can list them without a round trip. */
