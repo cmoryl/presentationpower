@@ -878,3 +878,8 @@
 
 ## Step-and-repeat realistic scenes
 - [x] Create four current Option B colour scenes, preserve square artwork and existing release status, add enlarged viewing/downloads on Sponsors and share, and update source/asset/register listings; desktop/phone enlargement and actual JPG downloads verified.
+
+## Mid-gray final-shirt examples
+- [x] Add flat-lay and hanging mid-gray examples using unchanged final Illustrator ink; retain navy examples and admin-only private storage, with no new public downloads.
+- [x] Four focused tests pass; public desktop/phone pages retain the original and exclude private comps, anonymous image access is denied, both composed gray images visually inspected, and preview build is OK.
+- [ ] Signed-in admin visual check blocked by test-user service HTTP 500; no access bypass used.

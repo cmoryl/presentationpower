@@ -16,7 +16,7 @@ vi.mock("./SjbShirtPhotos", () => ({ SjbShirtPhotos: () => null }));
 vi.mock("@/components/events/SjbLanyards", () => ({ SjbLanyards: () => null }));
 
 describe("Badge and credential live sources withheld", () => {
-  it("keeps both new shirt comps private and absent for non-admins", () => {
+  it("keeps navy and mid-gray shirt comps private and absent for non-admins", () => {
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
     access.admin = false;
     const container = document.createElement("div");
@@ -24,21 +24,22 @@ describe("Badge and credential live sources withheld", () => {
     try {
       act(() => root.render(<SjbShirtsPage />));
       expect(container.querySelector('#shirt-mockups')).toBeNull();
-      expect(SJB_SHIRT_MOCKUPS).toHaveLength(2);
+      expect(SJB_SHIRT_MOCKUPS).toHaveLength(4);
+      expect(SJB_SHIRT_MOCKUPS.filter(mockup => mockup.colour === 'Mid gray').map(mockup => mockup.id)).toEqual(['studio-mid-gray', 'hanger-mid-gray']);
       for (const mockup of SJB_SHIRT_MOCKUPS) {
         expect(mockup.image.startsWith('private:sjb-comps/sjb-shirt-audit/')).toBe(true);
         expect(container.querySelector(`img[src="${mockup.image}"]`)).toBeNull();
       }
     } finally { access.admin = true; act(() => root.unmount()); vi.unstubAllGlobals(); }
   });
-  it("offers admins both shirt review images but no comp downloads", () => {
+  it("offers admins all four shirt review images but no comp downloads", () => {
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
     const container = document.createElement("div");
     const root = createRoot(container);
     try {
       act(() => root.render(<SjbShirtsPage />));
       const section = container.querySelector('#shirt-mockups');
-      expect(section?.querySelectorAll('img')).toHaveLength(2);
+      expect(section?.querySelectorAll('img')).toHaveLength(4);
       expect(section?.querySelectorAll('[download]')).toHaveLength(0);
       const work = SJB_WORKSTREAMS.find(w => w.id === 'matchup-tee-photographic-comps');
       expect(work?.adminOnly).toBe(true);
