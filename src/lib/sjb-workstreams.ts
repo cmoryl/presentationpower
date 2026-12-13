@@ -130,13 +130,13 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     open: ['TransPerfect usability review.', 'Creator Zone examples remain restricted; show Preview to follow rather than substitute hero imagery.'],
   },
   {
-    id: 'home-hero-area-plates', name: 'Event home hero — area plate rotation', tier: 3, status: 'in review', updated: '2026-12-11',
+    id: 'home-hero-area-plates', name: 'Event home hero — area plate rotation', tier: 3, status: 'in review', updated: '2026-12-13',
     liveFile: { label: 'Seven graded 21:9 plates · 2880 × 1237 WebP (artistic renders)' },
     previews: SJB_HERO_PLATES.map((p) => ({ label: p.label, url: p.src })),
     links: [{ label: 'Bowl home', url: '/events/san-juan-bowl' }],
     specs: ['2880 × 1237 WebP, 21:9, one shared colour grade, left side darkened for the copy. Provenance: artistic render, not event photography.'],
-    direction: ['7 cinematic area plates in one grade; teams and talent feature slides kept', 'December 11: the AI in-game field render and the stage render are taken out of the home hero rotation at Chris\'s request. Both plates stay in the registry and in this record; nothing was deleted.'],
-    open: ["Swap the Merch Mercado plate for Chris's real wrap/stage renders when hosted; Beach plate has no area page yet", "The game-day field render is held out of the hero; restore it here on request. The main-stage render was withdrawn on December 12 (the Bowl has no Main stage) and is not to be restored."],
+    direction: ['December 13: Merch Mercado now uses the supplied Burst cargo-container elevation composited unchanged into a clean blue-hour cinematic setting. Generic kiosks and freestanding price-board hero retired. Screenshot-resolution artwork, generated surroundings and illustrative installation only; not event photography or a print master.', '7 cinematic area plates in one grade; teams and talent feature slides kept', 'December 11: the AI in-game field render and the stage render are taken out of the home hero rotation at Chris\'s request. Both plates stay in the registry and in this record; nothing was deleted.'],
+    open: ["Replace screenshot-resolution container artwork with the full-resolution supplied wrap when hosted; verify installation geometry with the vendor. Beach plate has no area page yet", "The game-day field render is held out of the hero; restore it here on request. The main-stage render was withdrawn on December 12 (the Bowl has no Main stage) and is not to be restored."],
   },
   {
     id: 'home-hero-grounds', name: 'Bowl home hero · team & talent backgrounds', tier: 3, status: 'in progress', updated: '2026-12-10',

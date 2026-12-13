@@ -928,3 +928,7 @@
 - [x] Home banner on phones: key art as the poster, slide markers and Pause right under it, facts, full-width kickoff clock, one full-width Buy tickets button and six action tiles, all on the first screen at 393 px.
 - [x] Page banners on phones: lettering and a small logo share the top row, page title gets the full width, date and venue on one line where they fit.
 - [ ] Team page banners on phones keep their existing poster layout; lighter phone pictures still to make.
+
+## Merch Mercado cargo-container hero correction · December 13
+- [x] Replace the generic kiosk hero with a clean cinematic cargo-container scene using the supplied Burst wrap elevation unchanged; retain illustrative status, original files and existing rotation behaviour.
+- [x] Verify the new hero on desktop and phone and refresh asset-inventory checks (24 tests pass; image loaded at 1316 and 393 px without overflow or page errors).
