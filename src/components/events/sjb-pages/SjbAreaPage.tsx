@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocation } from "@tanstack/react-router";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, ChevronDown } from "lucide-react";
 import { Badge } from "@/design-system/element";
 import { SjbShell } from "@/components/events/SjbShare";
 import { SjbSectionIcon } from "@/components/events/SjbSectionIcon";
@@ -43,6 +43,14 @@ export function SjbAreaPage({ title, caption, hero, sections, className = "", as
   const sectionsRef = useRef(sections);
   sectionsRef.current = sections;
   const [activeSection, setActiveSection] = useState(sections[0]?.id ?? "");
+  useEffect(() => {
+    const breakpoint = window.matchMedia?.("(min-width: 1024px)");
+    if (!breakpoint) return;
+    const update = () => { const disclosure = nav.current?.querySelector("details"); if (disclosure) disclosure.open = breakpoint.matches; };
+    update();
+    breakpoint.addEventListener?.("change", update);
+    return () => breakpoint.removeEventListener?.("change", update);
+  }, []);
   const navOffset = () => (nav.current && window.matchMedia?.("(min-width: 1024px)").matches ? 0 : nav.current?.offsetHeight ?? 0);
   const headerBottom = () => Math.max(0, ...[...document.querySelectorAll<HTMLElement>("[data-app-shell] > header, .sjb-site-nav--stuck")].map(h => h.getBoundingClientRect().bottom));
   const align = (id: string, behavior: ScrollBehavior = "instant") => {
@@ -52,6 +60,8 @@ export function SjbAreaPage({ title, caption, hero, sections, className = "", as
     target.focus({ preventScroll: true });
   };
   const selectSection = (id: string) => {
+    const disclosure = nav.current?.querySelector("details");
+    if (disclosure && !window.matchMedia?.("(min-width: 1024px)").matches) disclosure.open = false;
     setActiveSection(id);
     window.history.replaceState(window.history.state, "", `#${id}`);
     const behavior = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
@@ -106,11 +116,11 @@ export function SjbAreaPage({ title, caption, hero, sections, className = "", as
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault(); selectSection(section.id);
     }} aria-current={activeSection === section.id ? "location" : undefined}
-    className="group flex items-center gap-2 rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring aria-[current=location]:bg-primary aria-[current=location]:text-primary-foreground lg:rounded-md lg:border-l-2 lg:border-transparent lg:px-3 lg:py-2 lg:aria-[current=location]:border-primary lg:aria-[current=location]:bg-muted lg:aria-[current=location]:text-foreground motion-reduce:transition-none">
-    {!compact && <span aria-hidden className="hidden w-5 shrink-0 font-mono text-xs tabular-nums lg:inline">{String(index + 1).padStart(2, "0")}</span>}
-    {!compact && <SjbSectionIcon section={section.icon} className="size-4 shrink-0" />}
-    <span className="whitespace-nowrap lg:whitespace-normal lg:leading-snug">{section.title}</span>
-    {!compact && section.status !== "Current" && <span className="ml-auto hidden text-[10px] font-medium uppercase tracking-wide opacity-70 lg:inline">{section.status}</span>}
+    className="sjb-area-jump group">
+    <span aria-hidden className="sjb-area-jump-number">{String(index + 1).padStart(2, "0")}</span>
+    <SjbSectionIcon section={section.icon} className="sjb-area-jump-icon size-4 shrink-0" />
+    <span className="sjb-area-jump-label">{section.title}</span>
+    <ArrowDown aria-hidden className="sjb-area-jump-arrow size-3 shrink-0" />
   </a></li>;
   return <SjbShell><main className={`mx-auto max-w-7xl px-4 py-6 sm:px-6 ${className}`}>
     <header className={openingVariant === "compact" ? "sjb-page-intro" : "border-b border-border pb-6"}>
@@ -121,10 +131,13 @@ export function SjbAreaPage({ title, caption, hero, sections, className = "", as
         {Object.entries(counts).map(([status, n]) => <div key={status} className="flex items-baseline gap-2"><dt className="text-muted-foreground">{status}</dt><dd className="font-semibold tabular-nums">{n}</dd></div>)}
       </dl>}
     </header>
-    <div className={compact ? "lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-8" : "lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10"}>
-      <nav ref={nav} aria-label={`${title.split(" · ")[0]} sections`} className="sjb-area-nav sticky top-[var(--sjb-area-nav-top,0px)] z-10 -mx-4 border-b border-border bg-background/95 backdrop-blur sm:-mx-6 lg:mx-0 lg:mt-6 lg:pt-4 lg:max-h-[calc(100vh-var(--sjb-area-nav-top,0px)-2rem)] lg:self-start lg:overflow-y-auto lg:border-b-0 lg:bg-transparent lg:backdrop-blur-none">
-        <p className="hidden px-3 pb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground lg:block">On this page</p>
-        <ul className="flex gap-1 overflow-x-auto px-4 py-2 [scrollbar-width:none] sm:px-6 lg:flex-col lg:overflow-visible lg:px-0 lg:py-0">{sections.map(pill)}</ul>
+    <div className={compact ? "lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-8" : "lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-10"}>
+      <nav ref={nav} aria-label={`${title.split(" · ")[0]} sections`} className="sjb-area-nav sjb-area-nav--field">
+        <p className="sjb-area-nav-heading">On this page <span>{String(sections.length).padStart(2, "0")}</span></p>
+        <details className="sjb-area-nav-disclosure">
+          <summary className="sjb-area-nav-summary"><span className="sjb-area-nav-summary-copy"><span>On this page</span><strong>{sections.find(section => section.id === activeSection)?.title ?? title}</strong></span><ChevronDown aria-hidden className="size-5 shrink-0" /></summary>
+          <ul>{sections.map(pill)}</ul>
+        </details>
       </nav>
       <div className="min-w-0">
         {navPreviews && <section aria-labelledby="area-browse" className="mt-6">

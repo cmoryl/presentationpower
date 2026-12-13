@@ -27,19 +27,23 @@ afterEach(() => { act(() => root.unmount()); container.remove(); vi.useRealTimer
 function render(navPreviews?: Readonly<Record<string, string>>) { act(() => root.render(<SjbAreaPage title="Tailgate" caption="Existing stage" sections={sections} navPreviews={navPreviews} />)); }
 
 describe("Shared area section behavior", () => {
-  it("shows every section open with no fold-open toggles or dropdown", () => {
+  it("keeps every content section open independently of the navigation chooser", () => {
     render();
-    expect(container.querySelectorAll("details").length).toBe(0);
+    expect(container.querySelectorAll("[data-area-section] details").length).toBe(0);
     expect(container.querySelector("select")).toBeNull();
     expect([...container.querySelectorAll("[data-area-section]")].map(item => item.id)).toEqual(["stage", "live-files", "open-items"]);
   });
   it("focuses and marks a section selected from the tabs", () => {
     render();
+    const chooser = container.querySelector("nav details");
+    if (!(chooser instanceof HTMLDetailsElement)) throw new Error("Missing section chooser");
+    chooser.open = true;
     const link = container.querySelector<HTMLAnchorElement>('nav a[href="#live-files"]');
     act(() => link?.click());
     act(() => vi.advanceTimersByTime(300));
     expect(document.activeElement?.id).toBe("live-files");
     expect(link?.getAttribute("aria-current")).toBe("location");
+    expect(chooser.open).toBe(false);
   });
   it("honors an incoming anchor", () => {
     route.hash = "open-items"; render();
