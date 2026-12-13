@@ -1727,25 +1727,20 @@ html:has(.sjb-content-theme) { scroll-behavior: smooth; }
 .sjb-field-track { padding-inline: var(--pad); scroll-padding-inline: var(--pad); position: relative; }
 /* End zones at both ends of the recent-updates field: diagonal paint, a goal line with pylons and chalk lettering.
    They fill the side space beside the first and last card, so they only appear where that space is wide enough. */
-.sjb-endzone { position: absolute; top: 0; bottom: 0; width: calc(var(--pad) - 1rem); container-type: inline-size; overflow: hidden; display: grid; place-items: center;
-  background: repeating-linear-gradient(-55deg, color-mix(in srgb, var(--field-mark) 13%, transparent) 0 0.7rem, transparent 0.7rem 1.8rem); transition: background-color 0.3s ease; }
-.sjb-endzone--left { left: 0; border-right: 6px solid #f4f1e6; }
-.sjb-endzone--right { left: calc(var(--pad) + var(--n) * var(--step)); border-left: 6px solid #f4f1e6; }
-.sjb-endzone::before, .sjb-endzone::after { content: ""; position: absolute; width: 0.55rem; height: 0.55rem; background: var(--field-mark); box-shadow: 0 0 0.5rem var(--field-mark); transition: scale 0.3s ease; }
-.sjb-endzone::before { top: 0.3rem; } .sjb-endzone::after { bottom: 0.3rem; }
-.sjb-endzone--left::before, .sjb-endzone--left::after { right: 0.2rem; }
-.sjb-endzone--right::before, .sjb-endzone--right::after { left: 0.2rem; }
-.sjb-endzone-word { grid-area: 1 / 1; writing-mode: vertical-rl; white-space: nowrap; font: italic 800 clamp(1.75rem, 34cqi, 4.25rem)/1 "Barlow Condensed", sans-serif; letter-spacing: 0.14em; text-transform: uppercase;
-  color: #f4f1e6; opacity: 0.5; -webkit-mask-image: var(--chalk); mask-image: var(--chalk); transition: opacity 0.3s ease, scale 0.3s ease; }
-.sjb-endzone--left .sjb-endzone-word { rotate: 180deg; }
-.sjb-endzone-word--egg { opacity: 0; scale: 0.85; color: var(--field-mark); font-size: clamp(1.5rem, 28cqi, 3.5rem); -webkit-mask-image: none; mask-image: none; filter: drop-shadow(0 0 0.6rem var(--field-mark)); }
-.sjb-endzone:hover { background-color: color-mix(in srgb, var(--field-mark) 10%, transparent); }
-.sjb-endzone:hover .sjb-endzone-word { opacity: 0; }
+.sjb-endzone { position: absolute; top: 0; bottom: 0; width: calc(var(--pad) - 1rem); container-type: size; overflow: hidden; display: grid; place-items: center; }
+.sjb-endzone--left { left: 0; }
+.sjb-endzone--right { left: calc(var(--pad) + var(--n) * var(--step)); }
+/* Rendered turf picture: full band height, held against the goal-line side, squeezed only when the space is narrower than the picture, and faded out towards the page edge. */
+.sjb-endzone-art { position: absolute; top: 0; bottom: 0; width: min(100cqw, calc(100cqh * var(--ar))); background-size: 100% 100%; background-repeat: no-repeat; filter: brightness(0.86) saturate(0.95); transition: filter 0.4s ease, scale 0.6s ease; }
+.sjb-endzone--left .sjb-endzone-art { right: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%); mask-image: linear-gradient(90deg, transparent, #000 22%); transform-origin: right center; }
+.sjb-endzone--right .sjb-endzone-art { left: 0; -webkit-mask-image: linear-gradient(270deg, transparent, #000 22%); mask-image: linear-gradient(270deg, transparent, #000 22%); transform-origin: left center; }
+.sjb-endzone-word--egg { position: relative; grid-area: 1 / 1; writing-mode: vertical-rl; white-space: nowrap; font: italic 800 clamp(1.5rem, 26cqw, 3.5rem)/1 "Barlow Condensed", sans-serif; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0; scale: 0.85; color: var(--field-mark); filter: drop-shadow(0 0 0.6rem var(--field-mark)) drop-shadow(0 0.15rem 0.3rem #000); transition: opacity 0.3s ease, scale 0.3s ease; }
+.sjb-endzone--left .sjb-endzone-word--egg { rotate: 180deg; }
+.sjb-endzone:hover .sjb-endzone-art { filter: brightness(0.42) saturate(1.2); scale: 1.04; }
 .sjb-endzone:hover .sjb-endzone-word--egg { opacity: 1; scale: 1; }
-.sjb-endzone:hover::before, .sjb-endzone:hover::after { scale: 1.5; }
-@container (max-width: 5.5rem) { .sjb-endzone-word { display: none; } }
+@container (max-width: 5.5rem) { .sjb-endzone-art, .sjb-endzone-word--egg { display: none; } }
 @media (max-width: 47.99rem) { .sjb-endzone { display: none; } }
-@media (prefers-reduced-motion: reduce) { .sjb-endzone, .sjb-endzone-word, .sjb-endzone::before, .sjb-endzone::after { transition: none; } .sjb-endzone-word--egg { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .sjb-endzone-art, .sjb-endzone-word--egg { transition: none; } .sjb-endzone:hover .sjb-endzone-art { scale: 1; } .sjb-endzone-word--egg { scale: 1; } }
 .sjb-field-rail { position: relative; height: 2.75rem; overflow: hidden; }
 /* sideline: a thick painted stripe, chipped */
 .sjb-field-rail::before { content: ""; position: absolute; inset-inline: 0; height: 5px; background: #f4f1e6; background-position-x: calc(var(--sx) * -1);

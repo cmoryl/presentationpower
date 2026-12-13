@@ -8,6 +8,8 @@ import { SJB_COLORS } from "@/lib/san-juan-bowl";
 import { useSessionUser } from "@/hooks/use-session-user";
 import { SjbNotForRelease } from "@/components/events/sjb-pages/SjbNotForRelease";
 import { canShowBowlAreaLink } from "@/lib/sjb-area-links";
+import endzoneSanJuan from "@/assets/sjb-recent-field/sjb-endzone-san-juan-turf.webp.asset.json";
+import endzoneBowl from "@/assets/sjb-recent-field/sjb-endzone-bowl-turf.webp.asset.json";
 
 const gold = SJB_COLORS.find((c) => c.id === "gold")?.hex;
 const navy = SJB_COLORS.find((c) => c.id === "navy")?.hex;
@@ -108,8 +110,9 @@ export function SjbRecentUpdates() {
           );
         })}
         {/* End zones past the first and last card (kept after the cards so card positions stay 0…n-1). Decorative; pointing at one calls the touchdown. */}
-        <div aria-hidden data-endzone="left" className="sjb-endzone sjb-endzone--left"><span className="sjb-endzone-word">San Juan</span><span className="sjb-endzone-word sjb-endzone-word--egg">Touchdown!</span></div>
-        <div aria-hidden data-endzone="right" className="sjb-endzone sjb-endzone--right"><span className="sjb-endzone-word">Bowl</span><span className="sjb-endzone-word sjb-endzone-word--egg">Touchdown!</span></div>
+        {/* End zones: AI-rendered turf pictures (decoration only, not event photography). */}
+        <div aria-hidden data-endzone="left" className="sjb-endzone sjb-endzone--left"><div className="sjb-endzone-art" style={{ backgroundImage: `url(${endzoneSanJuan.url})`, "--ar": 0.4627 } as CSSProperties} /><span className="sjb-endzone-word--egg">Touchdown!</span></div>
+        <div aria-hidden data-endzone="right" className="sjb-endzone sjb-endzone--right"><div className="sjb-endzone-art" style={{ backgroundImage: `url(${endzoneBowl.url})`, "--ar": 0.5073 } as CSSProperties} /><span className="sjb-endzone-word--egg">Touchdown!</span></div>
       </div>
       {rail("bottom")}
       </div>
