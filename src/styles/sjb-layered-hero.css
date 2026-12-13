@@ -80,3 +80,15 @@
   .sjb-hs-plate { transform: translateX(-1.6rem); --d: 0.45s; }
   .sjb-hs-logo { transform: scale(0.86); --d: 0.65s; }
 }
+
+/* Key-art slides (VS, pre-game, halftime) cut into four full-artboard layers that restack to the finished picture. */
+.sjb-hs-k { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+/* Far background push: starts once a slide has settled (data-kb), on its own properties so it never fights the entry transform. */
+@keyframes sjb-hs-push { to { scale: 1.1; translate: var(--kx, -2%) var(--ky, -1.2%); } }
+.sjb-hs-far[data-rev] { --kx: 2%; --ky: -1%; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-kb] .sjb-hs-far { animation: sjb-hs-push 16s ease-in-out infinite alternate; will-change: scale, translate; }
+  .sjb-hs-k-bg { transform: scale(1.08); }
+  .sjb-hs-k-people { transform: translate(3%, 2.5%); --d: 0.35s; }
+  .sjb-hs-k-lettering { transform: scale(0.82); --d: 0.6s; }
+}

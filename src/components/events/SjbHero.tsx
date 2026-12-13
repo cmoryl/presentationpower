@@ -11,7 +11,7 @@ import "@fontsource/barlow-condensed/700.css";
 import "@fontsource/barlow-condensed/700-italic.css";
 import { SJB_EVENT, SJB_COLORS, SJB_LOGOS } from "@/lib/san-juan-bowl";
 import { SJB_HERO_PLATES, type SjbHeroPlate } from "@/lib/sjb-hero-plates";
-import { SjbHeroFeature, type SjbHeroFeatureId } from "./SjbHeroFeature";
+import { SjbHeroFeature, SjbHeroPhoto, type SjbHeroFeatureId } from "./SjbHeroFeature";
 import { SjbSiteNav } from "./SjbMasthead";
 import { SjbHeroLettering } from "./SjbHeroLettering";
 import { readSjbHeroColours, SJB_HERO_COLOUR_KEY, SJB_HERO_DEFAULT_COLOURS } from "@/lib/sjb-hero-colours";
@@ -94,12 +94,7 @@ export function SjbHero() {
       <SjbSiteNav className="sjb-site-nav--top" />
       {/* Everything below the menu shares one stage, so key art never slides under the menu bar. */}
       <div className="relative overflow-hidden">
-      {PLATES.map((p, n) => p.feature ? null : (
-        <div key={p.id} aria-hidden data-active={n === i || undefined} data-hero-slide={p.id} className="sjb-hs-photo absolute inset-0">
-          <img src={p.src ?? ""} alt="" loading={n === FIRST_PHOTO ? "eager" : "lazy"} {...(n === FIRST_PHOTO ? { fetchPriority: "high" as const } : {})}
-            className={`h-full w-full object-cover object-[right_center] ${reduced ? "" : n % 2 ? "sjb-kenburns sjb-kenburns--rev" : "sjb-kenburns"}`} />
-        </div>
-      ))}
+      {PLATES.map((p, n) => p.feature ? null : <SjbHeroPhoto key={p.id} id={p.id} src={p.src ?? ""} active={n === i} eager={n === FIRST_PHOTO} reverse={n % 2 === 1} />)}
       <div aria-hidden className="absolute inset-0" style={{ background: `linear-gradient(100deg, ${navy} 15%, ${navy}cc 45%, transparent 85%)` }} />
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.08] mix-blend-overlay" style={{ backgroundImage: GRIT }} />
       <div aria-hidden className="pointer-events-none absolute inset-0" style={{ boxShadow: "inset 0 0 140px 30px rgb(0 0 0 / 0.55)" }} />

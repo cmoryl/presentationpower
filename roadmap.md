@@ -904,3 +904,4 @@
 - [x] 5. Private previews prepare only what the page shows
 - [x] 6. 25 old progress notes, the build-state folder and two stale Canva sign-in records cleared; abandoned sign-in attempts now clear themselves
 - [ ] Signed-in admin check of private previews (T-shirts, Creator Zone) blocked: test sign-in unavailable
+- [x] Home banner: VS, pre-game and halftime slides cut into background, artwork, people and lettering layers; on every slide only the far background keeps a slow push once the slide has settled (December 13).
