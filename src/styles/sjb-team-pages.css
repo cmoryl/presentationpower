@@ -177,3 +177,19 @@
 
 /* Team banner runs edge to edge, directly under the Bowl menu. */
 .sjb-team-hero-bleed { width: 100%; background: var(--sjb-navy, #0b0f2a); }
+
+/* Team section strip on phones: pinned to the very top as a slim navy bar in the Bowl look. Swipe to browse (edge fades show there is more);
+   the arrow buttons and the extra up arrow are dropped because the bottom bar and the TOP pennant already cover them. */
+@media (max-width: 47.99rem) {
+  .sjb-team-nav { margin-inline: calc(50% - 50vw); padding-inline: 0; border: 0; border-bottom: 3px solid var(--sjb-gold); background: color-mix(in srgb, var(--sjb-navy) 96%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 8px 20px rgb(0 0 0 / 0.28); }
+  .sjb-team-nav > div { gap: 0; padding-block: 0; padding-inline: 0.5rem; scroll-padding-inline: 2rem; }
+  .sjb-team-nav-arrow, .sjb-team-nav-top { display: none; }
+  .sjb-team-nav-link { min-height: 2.75rem; padding-inline: 0.8rem; border-bottom: 0; font: italic 700 0.95rem/1 "Barlow Condensed", sans-serif; letter-spacing: 0.05em; text-transform: uppercase; color: color-mix(in srgb, var(--sjb-white) 72%, transparent); }
+  .sjb-team-nav-link svg { width: 0.95rem; height: 0.95rem; }
+  .sjb-team-nav-link:hover { background: transparent; color: var(--sjb-white); }
+  .sjb-team-nav-link[aria-current="location"] { background: transparent; color: var(--sjb-gold); }
+  .sjb-team-nav::before, .sjb-team-nav::after { content: ""; position: absolute; top: 0; bottom: 0; width: 2.25rem; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 0.2s ease; }
+  .sjb-team-nav::before { left: 0; background: linear-gradient(90deg, var(--sjb-navy), transparent); }
+  .sjb-team-nav::after { right: 0; background: linear-gradient(270deg, var(--sjb-navy), transparent); }
+  .sjb-team-nav[data-more-left]::before, .sjb-team-nav[data-more-right]::after { opacity: 1; }
+}

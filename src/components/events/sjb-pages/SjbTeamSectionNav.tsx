@@ -33,8 +33,15 @@ export function SjbTeamSectionNav({ teamName }: SjbTeamSectionNavProps) {
       const shareHeader = document.querySelector<HTMLElement>('[data-sjb-share-header]');
       const appHeader = document.querySelector<HTMLElement>('[data-app-shell] > header');
       const siteNav = document.querySelector<HTMLElement>('.sjb-site-nav');
-      const offset = shareHeader?.getBoundingClientRect().height
-        ?? ((appHeader?.getBoundingClientRect().height ?? 0) + (siteNav?.getBoundingClientRect().height ?? 0));
+      // Only headers that are actually pinned push this bar down: on phones the Bowl menu scrolls away
+      // (the bottom bar takes over), so the section strip sits at the very top of the screen.
+      const pinned = (element: HTMLElement | null) => {
+        if (!element) return 0;
+        const position = getComputedStyle(element).position;
+        const stuck = position === 'sticky' || position === 'fixed' || Boolean(element.querySelector('.sjb-site-nav--stuck')) || element.classList.contains('sjb-site-nav--stuck');
+        return stuck || !window.matchMedia('(max-width: 47.99rem)').matches ? element.getBoundingClientRect().height : 0;
+      };
+      const offset = shareHeader ? pinned(shareHeader) : pinned(appHeader) + pinned(siteNav);
       setTop(offset);
       const clearance = offset + nav.getBoundingClientRect().height + 16;
       let current = targets[0]?.id ?? 'overview';
@@ -86,14 +93,14 @@ export function SjbTeamSectionNav({ teamName }: SjbTeamSectionNavProps) {
     });
   };
 
-  return <nav ref={bar} aria-label="Team sections" style={{ top }} className="sjb-team-nav sticky z-10 -mx-4 flex items-center border-y border-border bg-background px-2 shadow-sm sm:-mx-6 sm:px-4">
-    {edges.left && <Button variant="ghost" size="icon" aria-label="Previous team sections" title="Previous team sections" className="shrink-0" onClick={() => browse(-1)}><ChevronLeft aria-hidden /></Button>}
+  return <nav ref={bar} aria-label="Team sections" style={{ top }} data-more-left={edges.left ? "" : undefined} data-more-right={edges.right ? "" : undefined} className="sjb-team-nav sticky z-10 -mx-4 flex items-center border-y border-border bg-background px-2 shadow-sm sm:-mx-6 sm:px-4">
+    {edges.left && <Button variant="ghost" size="icon" aria-label="Previous team sections" title="Previous team sections" className="sjb-team-nav-arrow shrink-0" onClick={() => browse(-1)}><ChevronLeft aria-hidden /></Button>}
     <div ref={row} className="flex min-w-0 flex-1 gap-1 overflow-x-auto overscroll-x-contain py-2 [scrollbar-width:none]">
       {SECTIONS.map(([id, label, Icon]) => <Button asChild key={id} variant="ghost" className="sjb-team-nav-link min-h-11 shrink-0 whitespace-nowrap">
         <a href={`#${id}`} aria-current={active === id ? 'location' : undefined}><Icon aria-hidden />{label}</a>
       </Button>)}
     </div>
-    {edges.right && <Button variant="ghost" size="icon" aria-label="Next team sections" title="Next team sections" className="shrink-0" onClick={() => browse(1)}><ChevronRight aria-hidden /></Button>}
-    <Button asChild variant="ghost" size="icon" className="ml-1 shrink-0 border-l border-border" title="Back to team heading"><a href="#team-top" aria-label="Back to team heading"><ArrowUp aria-hidden /></a></Button>
+    {edges.right && <Button variant="ghost" size="icon" aria-label="Next team sections" title="Next team sections" className="sjb-team-nav-arrow shrink-0" onClick={() => browse(1)}><ChevronRight aria-hidden /></Button>}
+    <Button asChild variant="ghost" size="icon" className="sjb-team-nav-top ml-1 shrink-0 border-l border-border" title="Back to team heading"><a href="#team-top" aria-label="Back to team heading"><ArrowUp aria-hidden /></a></Button>
   </nav>;
 }
