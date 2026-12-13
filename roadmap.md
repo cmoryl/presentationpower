@@ -890,6 +890,6 @@
 
 ## Bowl review follow-up (December 13)
 - [x] Superseded production notes separated from current direction; protected-preview loading and retry; one title on signed-out Production/Creator Zone; Tailgate leads with final files; recent updates refreshed; notice contrast; the 14 failing Bowl checks reconciled.
-- [ ] Save PowerPoint/PDF copies for the four step-and-repeat Canva files and the two app backgrounds (needs Canva exports).
+- [x] PowerPoint/PDF copies saved for the four step-and-repeat Canva files and the two app backgrounds; calendar colour check and London map check corrected (all 3,145 checks pass).
 - [ ] Protected-preview loading/retry not checked signed in (test sign-in unavailable).
 - [ ] Vendor and approval checks (bleed, tri-fold marks, #18 name, school-logo and artist approvals) wait on TransPerfect and vendors.

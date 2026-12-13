@@ -95,7 +95,8 @@ describe("London map exports are editable", () => {
     "%s — Illustrator file keeps paths and live text",
     async (_t, floor) => {
       const res = await buildQeiiPlanAi(floor, { showUse: true, showMarks: true });
-      const pdf = new TextDecoder("latin1").decode(res.bytes);
+      // True byte-for-byte reading: TextDecoder("latin1") is windows-1252 and would turn the 0x92 apostrophe back into a curly quote.
+      const pdf = Buffer.from(res.bytes).toString("latin1");
       const copy = copyOf(floor);
 
       // Live vector: real path operators, not one placed picture. Forms are

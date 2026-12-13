@@ -120,3 +120,18 @@ Worked through the cleanup order above. Artwork, downloads, approvals and access
 - **El Gran Combo links are not in the Production register** since the Main stage row was removed; they remain on Tailgate and in designer files.
 - Two checks outside this review still fail: the parked Social calendar header colours (a light/dark colour guard) and a London map export check.
 - Section 6 (vendor and approval checks: bleed, tri-fold marks, #18 name, school-logo and artist approvals) is unchanged and still needs people, not code.
+
+## Second follow-up · December 13, 2026
+
+- **Six missing PowerPoint/PDF copies: done.** The four step-and-repeat colours (Option B grid) and the two app backgrounds (cover photo, splash screen) were exported from their live Canva files and now appear beside their Canva links in the designer files. Author name and hidden "AI-generated" labels were removed from the files. Three of the twelve downloads were tested (HTTP 200, valid file type).
+  - The step-and-repeat PDFs are Canva-size convenience copies (about 52 in square), **not** the 8 × 8 ft print files; the existing print PDFs on the Sponsors page remain the ones for the printer.
+  - The four step-and-repeat Canva files were matched by title ("San Juan Bowl step and repeat 8x8 ft · <colour> · Option B grid"), since the short links on the site cannot be opened by a script.
+- **El Gran Combo in the Production register:** already covered. The Tailgate row links to "El Gran Combo · Pre-game performance materials"; no change needed.
+- **Social calendar header colour check: passes.** Same colours on screen; they are now named as an intentional navy band.
+- **London map export check: passes.** The exported file was already correct (the apostrophe in STOREY’S GATE is written properly); the check was reading the file with the wrong decoder. No London export code changed.
+- **All checks in the shared code and event pages now pass: 528 files, 3,145 checks.**
+
+### Still open (needs people)
+
+- Protected-preview loading and Retry notice not seen working signed in.
+- Vendor and approval items: stage bleed, tri-fold marks and folds, the #18 name (Mase vs Masey Lewis), school-logo and artist approvals.

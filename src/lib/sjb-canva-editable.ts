@@ -76,7 +76,26 @@ import p37 from '@/assets/sjb-canva-editable/el-gran-combo-1472-1280-t6qy4.pptx.
 import d37 from '@/assets/sjb-canva-editable/el-gran-combo-1472-1280-t6qy4.pdf.asset.json';
 
 /** Public editable exports (PowerPoint + PDF) of every public Bowl Canva design, so anyone can edit without Canva access. Exported December 9, 2026, metadata stripped. */
+// December 13 review: step-and-repeat (Option B, four colours) and app backgrounds; convenience copies at Canva export size, not print files.
+import rp0 from '@/assets/sjb-canva-editable/sjb-signage-step-repeat-white-en-8x8ft.pptx.asset.json';
+import rd0 from '@/assets/sjb-canva-editable/sjb-signage-step-repeat-white-en-8x8ft.pdf.asset.json';
+import rp1 from '@/assets/sjb-canva-editable/sjb-signage-step-repeat-sky-en-8x8ft.pptx.asset.json';
+import rd1 from '@/assets/sjb-canva-editable/sjb-signage-step-repeat-sky-en-8x8ft.pdf.asset.json';
+import rp2 from '@/assets/sjb-canva-editable/sjb-signage-step-repeat-yellow-en-8x8ft.pptx.asset.json';
+import rd2 from '@/assets/sjb-canva-editable/sjb-signage-step-repeat-yellow-en-8x8ft.pdf.asset.json';
+import rp3 from '@/assets/sjb-canva-editable/sjb-signage-step-repeat-navy-en-8x8ft.pptx.asset.json';
+import rd3 from '@/assets/sjb-canva-editable/sjb-signage-step-repeat-navy-en-8x8ft.pdf.asset.json';
+import rp4 from '@/assets/sjb-canva-editable/sjb-app-cover-navy-en-800x512.pptx.asset.json';
+import rd4 from '@/assets/sjb-canva-editable/sjb-app-cover-navy-en-800x512.pdf.asset.json';
+import rp5 from '@/assets/sjb-canva-editable/sjb-app-splash-navy-en-430x932.pptx.asset.json';
+import rd5 from '@/assets/sjb-canva-editable/sjb-app-splash-navy-en-430x932.pdf.asset.json';
 export const SJB_CANVA_EDITABLE: Record<string, { pptx: string; pdf: string }> = {
+  'DAHddG_aGcU': { pptx: rp0.url, pdf: rd0.url },
+  'DAHddB5zk_4': { pptx: rp1.url, pdf: rd1.url },
+  'DAHddLlHzFw': { pptx: rp2.url, pdf: rd2.url },
+  'DAHddJQPw6Q': { pptx: rp3.url, pdf: rd3.url },
+  'DAHdQYKN8K8': { pptx: rp4.url, pdf: rd4.url },
+  'DAHdQSjHd54': { pptx: rp5.url, pdf: rd5.url },
   'DAHch0uZhy0': { pptx: p0.url, pdf: d0.url },
   'DAHbYLnqkFo': { pptx: p1.url, pdf: d1.url },
   'DAHcsOLENOk': { pptx: p2.url, pdf: d2.url },
@@ -117,6 +136,12 @@ export const SJB_CANVA_EDITABLE: Record<string, { pptx: string; pdf: string }> =
   'DAHcyt-6Qy4': { pptx: p37.url, pdf: d37.url },
 };
 const SHORT_TO_ID: Record<string, string> = {
+  'https://www.canva.com/d/aWDqyiTsh2u0eQu': 'DAHddG_aGcU',
+  'https://www.canva.com/d/wnHUPgwDeD2Hez9': 'DAHddB5zk_4',
+  'https://www.canva.com/d/LcQ288kPjiHtQy3': 'DAHddLlHzFw',
+  'https://www.canva.com/d/GPxCSUtU8Fi0wx6': 'DAHddJQPw6Q',
+  'https://www.canva.com/d/UrUga4Czlbc4932': 'DAHdQYKN8K8',
+  'https://www.canva.com/d/A5WO8VwvEHWac7k': 'DAHdQSjHd54',
   'https://www.canva.com/d/HIqhmqMOJ0W6-tW': 'DAHch0uZhy0',
   'https://www.canva.com/d/37mKceqzDSH9TVk': 'DAHbYLnqkFo',
   'https://www.canva.com/d/c8z-O7lhheTyYnx': 'DAHcsOLENOk',

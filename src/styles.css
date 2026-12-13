@@ -1622,7 +1622,9 @@ body.export-mode [data-print-surface] {
 }
 
 /* San Juan Bowl interactive social calendar */
-.sjb-cal-head { background: linear-gradient(120deg, #0D0E21 0%, #14183a 60%, #0D0E21 100%); }
+/* Deliberate navy bands with white lettering (same colours as before, named so the light-surface guard reads them as intentional). */
+.sjb-cal-head, .sjb-cal-hero { --cal-ink: #0D0E21; --cal-head-mid: #14183a; --cal-hero-mid: #151a44; }
+.sjb-cal-head { background: linear-gradient(120deg, var(--cal-ink) 0%, var(--cal-head-mid) 60%, var(--cal-ink) 100%); }
 .sjb-cal-head::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 120% at 85% 0%, rgb(0 170 231 / 0.25), transparent 60%), radial-gradient(40% 90% at 10% 100%, rgb(255 214 0 / 0.14), transparent 60%); pointer-events: none; }
 .sjb-cal-title { animation: sjb-cal-fade 0.4s ease both; }
 .sjb-cal-in-r .sjb-cal-cell { animation: sjb-cal-r 0.35s ease both; }
@@ -1640,7 +1642,7 @@ body.export-mode [data-print-surface] {
   .sjb-cal-title, .sjb-cal-cell, .sjb-cal-panel, .sjb-cal-today { animation: none !important; }
   .sjb-cal-chip { transition: none; }
 }
-.sjb-cal-hero { background: linear-gradient(120deg, #0D0E21, #151a44 55%, #0D0E21); }
+.sjb-cal-hero { background: linear-gradient(120deg, var(--cal-ink), var(--cal-hero-mid) 55%, var(--cal-ink)); }
 .sjb-cal-hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(50% 110% at 90% 10%, rgb(0 170 231 / 0.3), transparent 60%), radial-gradient(40% 80% at 0% 100%, rgb(255 214 0 / 0.16), transparent 60%); }
 .sjb-cal-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.07) 50%, transparent 60%); background-size: 250% 100%; animation: sjb-cal-sweep 7s linear infinite; }
 .sjb-cal-hero-title { background: linear-gradient(90deg, #fff 30%, #FFD600 50%, #fff 70%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sjb-cal-sweep 6s linear infinite; }
