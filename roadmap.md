@@ -937,3 +937,6 @@
 ## Merch Mercado foreground display · December 13
 - [x] Add a lively merchandise layout in front of the current wrapped container, preserving the supplied front/end artwork and illustrative status.
 - [x] Check the revised picture and the home slide at 1316 and 393 px (loaded, no overflow or page errors); refresh asset checks (26 existing tests plus the new retirement check pass). Supplied wrap retained; generated merchandise remains illustrative, not approved product artwork.
+
+## Merch Mercado fully staged shop · December 13
+- [x] Replace the sparse two-table view with a fully staged shop in front of the wrapped container (tiered tables, mannequins, cap wall, racks, shelving, checkout); supplied front and end artwork placed unchanged; earlier picture retired; illustrative only.

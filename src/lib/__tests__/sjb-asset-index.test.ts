@@ -16,6 +16,12 @@ describe('Bowl asset organisation', () => {
     expect(old.every(asset => asset.status === 'Retired')).toBe(true);
     expect(filterBowlAssets(SJB_ASSET_INDEX).some(asset => asset.url.includes('sjb-hero-merch-mercado-container-burst-sided-en-2880x1237'))).toBe(false);
   });
+  it('keeps the sparse two-table container hero archived after the fully staged replacement', () => {
+    const old = SJB_ASSET_INDEX.filter(asset => asset.url.includes('sjb-hero-merch-mercado-container-market-en-2880x1237'));
+    expect(old.length).toBeGreaterThan(0);
+    expect(old.every(asset => asset.status === 'Retired')).toBe(true);
+    expect(filterBowlAssets(SJB_ASSET_INDEX).some(asset => asset.url.includes('sjb-hero-merch-mercado-container-market-en-2880x1237'))).toBe(false);
+  });
   it('keeps Unfiled hidden by default and out of every visitor catalogue', () => {
     expect(unfiledBowlAssets(false, false, false)).toEqual([]);
     expect(unfiledBowlAssets(true, true, true)).toEqual([]);
