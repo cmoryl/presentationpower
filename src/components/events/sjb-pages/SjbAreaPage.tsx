@@ -30,13 +30,14 @@ export interface SjbAreaPageProps {
   navPreviews?: Readonly<Record<string, string>>;
   navigationVariant?: "default" | "compact";
   openingVariant?: "default" | "compact";
+  browseVariant?: "default" | "artwork";
 }
 
 export function areaInitialOpen(firstId: string | undefined, hash: string, ids: readonly string[]) {
   return new Set([...(firstId ? [firstId] : []), ...(ids.includes(hash) ? [hash] : [])]);
 }
 
-export function SjbAreaPage({ title, caption, hero, sections, className = "", assetArea, intro, navPreviews, navigationVariant = "default", openingVariant = "default" }: SjbAreaPageProps) {
+export function SjbAreaPage({ title, caption, hero, sections, className = "", assetArea, intro, navPreviews, navigationVariant = "default", openingVariant = "default", browseVariant = "default" }: SjbAreaPageProps) {
   const compact = navigationVariant === "compact";
   const location = useLocation();
   const nav = useRef<HTMLElement>(null);
@@ -122,11 +123,11 @@ export function SjbAreaPage({ title, caption, hero, sections, className = "", as
     <span className="sjb-area-jump-label">{section.title}</span>
     <ArrowDown aria-hidden className="sjb-area-jump-arrow size-3 shrink-0" />
   </a></li>;
-  return <SjbShell><main className={`mx-auto max-w-7xl px-4 py-6 sm:px-6 ${className}`}>
+  return <SjbShell><main data-area-browse={browseVariant} className={`mx-auto max-w-7xl px-4 py-6 sm:px-6 ${className}`}>
     <header className={openingVariant === "compact" ? "sjb-page-intro" : "border-b border-border pb-6"}>
       {openingVariant !== "compact" && <h1 className="text-3xl font-semibold leading-tight sm:text-4xl">{title}</h1>}
       <p className="mt-2 max-w-3xl text-base leading-relaxed text-muted-foreground">{caption}</p>
-      {!compact && <dl className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+      {!compact && browseVariant !== "artwork" && <dl className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
         <div className="flex items-baseline gap-2"><dt className="text-muted-foreground">Sections</dt><dd className="font-semibold tabular-nums">{sections.length}</dd></div>
         {Object.entries(counts).map(([status, n]) => <div key={status} className="flex items-baseline gap-2"><dt className="text-muted-foreground">{status}</dt><dd className="font-semibold tabular-nums">{n}</dd></div>)}
       </dl>}
@@ -140,18 +141,19 @@ export function SjbAreaPage({ title, caption, hero, sections, className = "", as
         </details>
       </nav>
       <div className="min-w-0">
-        {navPreviews && <section aria-labelledby="area-browse" className="mt-6">
-          <h2 id="area-browse" className="text-lg font-semibold">{compact ? "Explore Tailgate" : "Find what you need"}</h2>
-          {!compact && <p className="mt-1 text-sm text-muted-foreground">Choose a section to jump straight to its artwork, files or checklist.</p>}
-          <ul aria-label="Section categories" className="mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-3 [scrollbar-width:none] sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:pb-0 xl:grid-cols-3">{sections.map(section => { const img = navPreviews[section.id]; return <li key={section.id} className="w-[82%] shrink-0 snap-start sm:w-auto sm:shrink">
-            <a href={`#${section.id}`} onClick={event => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); selectSection(section.id); }} className="group flex h-full flex-col overflow-hidden rounded-md border border-border bg-card transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none">
-              <span className={`flex items-center justify-center overflow-hidden bg-muted ${compact ? "aspect-[4/3] p-2" : "aspect-[16/10] p-3"}`}>
+        {navPreviews && <section aria-labelledby="area-browse" className="sjb-area-browse mt-6">
+          <h2 id="area-browse" className="text-lg font-semibold">{compact ? "Explore Tailgate" : browseVariant === "artwork" ? "Explore the artwork" : "Find what you need"}</h2>
+          {!compact && browseVariant !== "artwork" && <p className="mt-1 text-sm text-muted-foreground">Choose a section to jump straight to its artwork, files or checklist.</p>}
+          <ul aria-label="Section categories" className="sjb-area-category-grid mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-3 [scrollbar-width:none] sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:pb-0 xl:grid-cols-3">{sections.map((section, index) => { const img = navPreviews[section.id]; return <li key={section.id} className="w-[82%] shrink-0 snap-start sm:w-auto sm:shrink">
+            <a href={`#${section.id}`} onClick={event => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); selectSection(section.id); }} className="sjb-area-category group flex h-full flex-col overflow-hidden rounded-md border border-border bg-card transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none">
+              <span className={`sjb-area-category-preview flex items-center justify-center overflow-hidden bg-muted ${compact ? "aspect-[4/3] p-2" : "aspect-[16/10] p-3"}`}>
+                {browseVariant === "artwork" && <span aria-hidden className="sjb-area-category-number">{String(index + 1).padStart(2, "0")}</span>}
                 {img ? <img src={img} alt="" loading="lazy" className="h-full w-full object-contain" /> : <span className="flex flex-col items-center gap-2 text-muted-foreground"><SjbSectionIcon section={section.icon} className="size-9" /><span className="text-xs font-medium">Open section</span></span>}
               </span>
-              {compact ? <span className="flex min-h-14 items-center justify-between gap-3 px-3 py-3"><span className="text-sm font-medium leading-snug">{section.title}</span><ArrowDown aria-hidden className="size-4 shrink-0 text-muted-foreground" /></span> : <span className="flex flex-1 flex-col gap-2 p-4">
-                <span className="flex flex-wrap items-center gap-2"><span className="font-semibold">{section.title}</span><Badge variant={section.status === "Current" ? "default" : "outline"}>{section.status}</Badge></span>
-                <span className="flex-1 text-sm leading-relaxed text-muted-foreground">{section.sentence}</span>
-                <span className="mt-auto flex items-center justify-between border-t border-border pt-3 text-xs font-semibold">Jump to section<ArrowDown aria-hidden className="size-4 transition-transform group-hover:translate-y-0.5 motion-reduce:transition-none" /></span>
+              {compact ? <span className="flex min-h-14 items-center justify-between gap-3 px-3 py-3"><span className="text-sm font-medium leading-snug">{section.title}</span><ArrowDown aria-hidden className="size-4 shrink-0 text-muted-foreground" /></span> : <span className="sjb-area-category-body flex flex-1 flex-col gap-2 p-4">
+                <span className="sjb-area-category-heading flex flex-wrap items-center gap-2"><span className="sjb-area-category-title font-semibold">{section.title}</span>{browseVariant === "artwork" ? <span className="sjb-area-category-status" data-status={section.status}>{section.status}</span> : <Badge variant={section.status === "Current" ? "default" : "outline"}>{section.status}</Badge>}</span>
+                <span className="sjb-area-category-description flex-1 text-sm leading-relaxed text-muted-foreground">{section.sentence}</span>
+                <span className="sjb-area-category-action mt-auto flex items-center justify-between border-t border-border pt-3 text-xs font-semibold">{browseVariant === "artwork" ? "View artwork & files" : "Jump to section"}<ArrowDown aria-hidden className="size-4 transition-transform group-hover:translate-y-0.5 motion-reduce:transition-none" /></span>
               </span>}
             </a>
           </li>; })}</ul>
