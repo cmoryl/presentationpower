@@ -933,3 +933,7 @@
 - [x] Replace the generic kiosk hero with a clean cinematic cargo-container scene using the supplied Burst wrap elevation unchanged; retain illustrative status, original files and existing rotation behaviour.
 - [x] Verify the new hero on desktop and phone and refresh asset-inventory checks (24 tests pass; image loaded at 1316 and 393 px without overflow or page errors).
 - [x] Correct the exposed container end with the supplied matching side elevation, preserving foreground clothing and the existing front design.
+
+## Merch Mercado foreground display · December 13
+- [x] Add a lively merchandise layout in front of the current wrapped container, preserving the supplied front/end artwork and illustrative status.
+- [x] Check the revised picture and the home slide at 1316 and 393 px (loaded, no overflow or page errors); refresh asset checks (26 existing tests plus the new retirement check pass). Supplied wrap retained; generated merchandise remains illustrative, not approved product artwork.

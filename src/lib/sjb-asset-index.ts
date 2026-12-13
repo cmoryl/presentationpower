@@ -182,6 +182,7 @@ for (const [path, pointer] of Object.entries(pointers)) if (/sjb-hero-0(1-game-d
 // Generic kiosk hero replaced by the supplied cargo-container style on December 13.
 for (const [path, pointer] of Object.entries(pointers)) if (/sjb-hero-05-merch-mercado-clean-2880x1237/.test(path)) add(pointer.url, { status: 'Retired' });
 for (const [path, pointer] of Object.entries(pointers)) if (/sjb-hero-merch-mercado-container-burst-en-2880x1237/.test(path)) add(pointer.url, { status: 'Retired' });
+for (const [path, pointer] of Object.entries(pointers)) if (/sjb-hero-merch-mercado-container-burst-sided-en-2880x1237/.test(path)) add(pointer.url, { status: 'Retired' });
 // Unused Tailgate / Portón banners (dark live file, white review, artboard extract) left every listing on December 12; archive only.
 for (const [path, pointer] of Object.entries(pointers)) if (/sjb-event-signs-tailgate\/(tailgate-live-file|tailgate-banner-white-wrap-review)|sjb-illustrator-pieces\/tailgate-artboard-1/.test(path)) add(pointer.url, { status: 'Retired' });
 // The old table-style Merch Mart price sheets were withdrawn on Dec 12; stored files stay, listed nowhere.

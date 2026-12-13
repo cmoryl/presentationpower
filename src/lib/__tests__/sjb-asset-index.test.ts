@@ -10,6 +10,12 @@ import { SJB_FEATHER_FLAGS } from '../sjb-feather-flags';
 import { SJB_TAILGATE_SOURCES } from '../sjb-tailgate-sources';
 import { SJB_DESIGNER_FILES } from '../sjb-designer-files';
 describe('Bowl asset organisation', () => {
+  it('keeps the empty-front container hero archived after the merchandise-display replacement', () => {
+    const old = SJB_ASSET_INDEX.filter(asset => asset.url.includes('sjb-hero-merch-mercado-container-burst-sided-en-2880x1237'));
+    expect(old.length).toBeGreaterThan(0);
+    expect(old.every(asset => asset.status === 'Retired')).toBe(true);
+    expect(filterBowlAssets(SJB_ASSET_INDEX).some(asset => asset.url.includes('sjb-hero-merch-mercado-container-burst-sided-en-2880x1237'))).toBe(false);
+  });
   it('keeps Unfiled hidden by default and out of every visitor catalogue', () => {
     expect(unfiledBowlAssets(false, false, false)).toEqual([]);
     expect(unfiledBowlAssets(true, true, true)).toEqual([]);
