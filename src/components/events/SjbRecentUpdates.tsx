@@ -113,7 +113,8 @@ export function SjbRecentUpdates() {
       <div className="mt-3 flex items-center justify-center gap-3">
         <Button variant="ghost" size="icon" aria-label="Previous update" onClick={() => go(active - 1)}><ChevronLeft aria-hidden /></Button>
         <Button variant="ghost" size="icon" aria-label={playing ? "Pause slider" : "Play slider"} onClick={() => setPlaying((p) => !p)}>{playing ? <Pause aria-hidden /> : <Play aria-hidden />}</Button>
-        <div className="flex justify-center gap-1.5">
+        <p aria-live="off" className="min-w-16 text-center text-sm font-semibold tabular-nums text-muted-foreground sm:hidden">{active + 1} / {n}</p>
+        <div className="hidden max-w-[70vw] flex-wrap justify-center gap-1.5 sm:flex">
         {updates.map((u, idx) => (
           <button key={u.title} type="button" aria-label={`Go to ${u.title}`} aria-current={idx === active}
             onClick={() => go(idx)} className={`h-1.5 rounded-full transition-all ${idx === active ? "w-6 bg-primary" : "w-1.5 bg-border"}`} />

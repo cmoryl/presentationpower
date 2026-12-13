@@ -1,0 +1,148 @@
+// Phone-only Bowl navigation: a thumb-reach bar fixed to the bottom of every Bowl page
+// (app and share) with a slide-up menu of every section plus jump links for the page on
+// show. Destinations come from the existing registries (sjbNavPillars, SJB_SHARE_TABS);
+// nothing here grants access or adds a destination of its own.
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { Link, useRouterState } from "@tanstack/react-router";
+import * as Dialog from "@radix-ui/react-dialog";
+import { ArrowRight, Menu, Search, X } from "lucide-react";
+import { isBowlWorkspacePath } from "@/lib/sjb-workspace";
+import { sjbNavPillars } from "@/lib/sjb-nav-pillars";
+import { SJB_COLORS, SJB_EVENT } from "@/lib/san-juan-bowl";
+import { useSessionUser } from "@/hooks/use-session-user";
+import { SjbSectionIcon } from "./SjbSectionIcon";
+import { SJB_SHARE_TABS, sjbPagePath } from "./SjbShare";
+import "@/styles/sjb-mobile.css";
+
+const tokens = Object.fromEntries(SJB_COLORS.map((c) => [`--sjb-${c.id}`, c.hex])) as CSSProperties;
+
+interface Jump { id: string; label: string }
+
+/** Headed sections of the page on show, read when the menu opens. */
+function readPageSections(): Jump[] {
+  const seen = new Set<string>();
+  const out: Jump[] = [];
+  document.querySelectorAll<HTMLElement>("[id]").forEach((el) => {
+    if (el.closest('nav, [role="dialog"], [data-sjb-dock]') || el.getClientRects().length === 0) return;
+    const heading = el.matches("h2") ? el : el.querySelector<HTMLElement>(":scope > h2, :scope > header h2, :scope > div > h2");
+    const label = heading?.textContent?.replace(/\s+/g, " ").trim();
+    if (!label || label.length > 48 || seen.has(label)) return;
+    seen.add(label);
+    out.push({ id: el.id, label });
+  });
+  return out.slice(0, 24);
+}
+
+export function SjbMobileDock() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const hash = useRouterState({ select: (s) => s.location.hash.replace(/^#/, "") });
+  const userId = useSessionUser();
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [jumps, setJumps] = useState<Jump[]>([]);
+  const bowl = isBowlWorkspacePath(pathname);
+  const share = pathname.startsWith("/share/");
+
+  useEffect(() => { setOpen(false); }, [pathname, hash]);
+  useEffect(() => { if (open) { setQuery(""); setJumps(readPageSections()); } }, [open]);
+
+  const groups = useMemo(() => {
+    if (!bowl) return [];
+    if (share) return [{ id: "pages", label: "Bowl pages", icon: "brand-kit", links: SJB_SHARE_TABS.map((t) => ({ key: t.page, label: t.label, detail: "", area: "", link: { to: sjbPagePath(t.page, true) } })) }];
+    return sjbNavPillars(Boolean(userId)).filter((p) => !p.disabled).map((p) => ({
+      id: p.id, label: p.label, icon: p.icon,
+      links: p.areas.flatMap((a) => a.tools.map((t) => ({ key: `${a.id}-${t.label}`, label: t.label, detail: t.detail, area: a.title, link: t.link }))),
+    }));
+  }, [bowl, share, userId]);
+
+  if (!bowl) return null;
+
+  const q = query.trim().toLowerCase();
+  const shown = groups.map((g) => ({ ...g, links: q ? g.links.filter((l) => `${l.label} ${l.detail} ${l.area} ${g.label}`.toLowerCase().includes(q)) : g.links })).filter((g) => g.links.length > 0);
+  const teamPath = (team: "south-alabama" | "fresno-state") => sjbPagePath(team, share);
+  const homePath = share ? sjbPagePath("kit", true) : "/events/san-juan-bowl";
+  const tabs = [
+    { key: "home", to: homePath, label: share ? "Brand kit" : "Overview", icon: <SjbSectionIcon section={share ? "brand-kit" : ""} className="size-6" /> },
+    // South Alabama always sits left of Fresno State.
+    { key: "away", to: teamPath("south-alabama"), label: SJB_EVENT.away.name, icon: <span className="sjb-dock-logo"><img src={SJB_EVENT.away.logo.url} alt="" /></span> },
+    { key: "home-team", to: teamPath("fresno-state"), label: SJB_EVENT.home.name, icon: <span className="sjb-dock-logo"><img src={SJB_EVENT.home.logo.url} alt="" /></span> },
+  ];
+  const jump = (id: string) => {
+    setOpen(false);
+    window.setTimeout(() => {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      history.replaceState(history.state, "", `#${id}`);
+    }, 80);
+  };
+
+  return (
+    <Dialog.Root open={open} onOpenChange={setOpen}>
+      <nav data-sjb-dock aria-label="San Juan Bowl quick menu" className="sjb-dock" style={tokens}>
+        {tabs.map((t) => {
+          const current = pathname.replace(/\/$/, "") === t.to;
+          return (
+            <Link key={t.key} to={t.to} preload="intent" activeOptions={{ exact: true, includeHash: false, includeSearch: false }} aria-current={current ? "page" : undefined} className="sjb-dock-tab">
+              {t.icon}<span className="sjb-dock-label">{t.label}</span>
+            </Link>
+          );
+        })}
+        <Dialog.Trigger asChild>
+          <button type="button" className="sjb-dock-tab" aria-label="Open the full Bowl menu">
+            <Menu className="size-6" aria-hidden /><span className="sjb-dock-label">Menu</span>
+          </button>
+        </Dialog.Trigger>
+      </nav>
+      <Dialog.Portal>
+        <Dialog.Overlay className="sjb-sheet-overlay" />
+        <Dialog.Content className="sjb-sheet" style={tokens} aria-describedby={undefined}>
+          <div className="sjb-sheet-head">
+            <span aria-hidden className="sjb-sheet-grip" />
+            <div className="flex items-center gap-3">
+              <Dialog.Title className="sjb-sheet-title min-w-0 flex-1 truncate">{SJB_EVENT.shortName}</Dialog.Title>
+              <Dialog.Close className="sjb-sheet-close" aria-label="Close menu"><X className="size-5" aria-hidden /></Dialog.Close>
+            </div>
+            <label className="sjb-sheet-search">
+              <Search className="size-4 shrink-0" aria-hidden />
+              <span className="sr-only">Search Bowl sections</span>
+              <input type="search" inputMode="search" enterKeyHint="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Find a section, file or page" />
+            </label>
+          </div>
+          <div className="sjb-sheet-body">
+            {!q && jumps.length > 1 && (
+              <section aria-label="On this page">
+                <h3 className="sjb-sheet-eyebrow">On this page</h3>
+                <ul className="sjb-sheet-jumps">
+                  {jumps.map((j) => <li key={j.id}><button type="button" onClick={() => jump(j.id)}>{j.label}</button></li>)}
+                </ul>
+              </section>
+            )}
+            {shown.map((g) => (
+              <section key={g.id} aria-label={g.label}>
+                <h3 className="sjb-sheet-eyebrow"><SjbSectionIcon section={g.icon} className="size-4 shrink-0" />{g.label}</h3>
+                <ul>
+                  {g.links.map((l) => {
+                    const linkHash = "hash" in l.link ? (l.link.hash ?? "") : "";
+                    const current = l.link.to === pathname && linkHash === hash;
+                    return (
+                      <li key={l.key}>
+                        <Link {...l.link} preload="intent" aria-current={current ? "location" : undefined} onClick={() => setOpen(false)} className="sjb-sheet-link">
+                          <span className="min-w-0 flex-1">
+                            <span className="block font-semibold leading-5">{l.label}</span>
+                            {l.detail && <span className="mt-0.5 line-clamp-2 block text-[13px] leading-[18px] opacity-70">{l.detail}</span>}
+                          </span>
+                          <ArrowRight className="size-4 shrink-0 opacity-60" aria-hidden />
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            ))}
+            {shown.length === 0 && <p className="px-1 py-6 text-sm opacity-70">Nothing matches “{query}”.</p>}
+          </div>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}

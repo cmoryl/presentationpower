@@ -184,12 +184,13 @@ export function SjbHero() {
           </div>
         ))}
       </div>
-      <div className="relative flex gap-1.5 px-6 pb-4 pt-2 sm:px-10">
+      <div data-allow-small-tap className="relative flex gap-1.5 px-6 pb-4 pt-2 sm:px-10">
         {PLATES.map((p, n) => (
           <button key={p.id} type="button" aria-label={p.plate ? `Show ${p.plate.label}` : p.label ? `Show ${p.label} background` : `Show background ${n + 1}`} aria-current={n === i}
-            onClick={() => setI(n)} className="relative h-1 w-8 overflow-hidden rounded-full focus-visible:outline-2 focus-visible:outline-white"
-            style={{ background: "rgba(255,255,255,.3)" }}>
+            onClick={() => setI(n)} className="relative h-6 min-w-0 flex-1 max-w-8 focus-visible:outline-2 focus-visible:outline-white">
+            <span aria-hidden className="absolute inset-x-0 top-1/2 block h-1 -translate-y-1/2 overflow-hidden rounded-full" style={{ background: "rgba(255,255,255,.3)" }}>
             {n === i && <span key={`${i}`} aria-hidden className="sjb-progress absolute inset-y-0 left-0" style={{ background: gold, animationDuration: `${SLIDE_MS}ms`, animationPlayState: paused ? "paused" : "running" }} />}
+            </span>
           </button>
         ))}
       </div>

@@ -29,7 +29,7 @@ const SECTION: Record<string, string> = {
   "single-colour": "Single-colour logos", billboards: "Digital billboards",
   social: "Social artwork", "social-sets": "Multi-size ad sets", assets: "Master assets", "logo-basics": "Logo one-sheet", app: "App backgrounds", sponsors: "Sponsors", "stadium-policies": "Stadium policies",
   stadium: "Stadium", badges: "Attendee badges", tshirts: "T-shirts", production: "Production register",
-  "email-banners": "Email banners", tailgate: "Tailgate", "creator-zone": "Creator Zone",
+  "email-banners": "Email banners", "social-calendar": "Social calendar", "sonesta-screen": "Sonesta screen", tailgate: "Tailgate", "creator-zone": "Creator Zone",
   "south-alabama": SJB_EVENT.away.name, "fresno-state": SJB_EVENT.home.name,
 };
 
@@ -112,7 +112,8 @@ export function SjbSiteNav({ className = "" }: { className?: string }) {
     const update = () => {
       const sentinel = sentinelRef.current;
       if (!sentinel) return;
-      const next = sentinel.getBoundingClientRect().top < line;
+      // Phones use the bottom quick menu instead, so the row stays in the page there.
+      const next = window.innerWidth >= 768 && sentinel.getBoundingClientRect().top < line;
       stuckRef.current = next;
       setStuck((prev) => (prev === next ? prev : next));
     };

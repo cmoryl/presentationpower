@@ -1,0 +1,97 @@
+/* San Juan Bowl on phones and touch tablets. Presentation only: sizes, spacing and the bottom
+   quick menu. Every rule is scoped to pages that carry the Bowl dock (app and share, with or without a page shell), so no other workspace changes.
+   Colours come from the Bowl master tokens (--sjb-*). */
+
+/* ── Bottom quick menu (phones) ───────────────────────────────────────────── */
+.sjb-dock { display: none; }
+@media (max-width: 47.99rem) {
+  .sjb-dock {
+    position: fixed; inset: auto 0 0; z-index: 40; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 0 max(0.25rem, env(safe-area-inset-left)) env(safe-area-inset-bottom) max(0.25rem, env(safe-area-inset-right));
+    background: color-mix(in srgb, var(--sjb-navy) 94%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-top: 3px solid var(--sjb-gold); box-shadow: 0 -10px 28px rgb(0 0 0 / 0.35);
+    font-family: "Barlow Condensed", sans-serif;
+  }
+  body:has([data-sjb-dock]) { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
+  /* The page's back-to-top button rides above the bar. */
+  body:has([data-sjb-dock]) button[aria-label="Back to top"] { bottom: calc(4.75rem + env(safe-area-inset-bottom)); right: 0.75rem; }
+}
+/* Nothing floats over an open menu, viewer or enlarged picture. */
+body:has([data-sjb-dock]):has([role="dialog"][data-state="open"]) button[aria-label="Back to top"] { display: none; }
+@media print { .sjb-dock { display: none !important; } }
+.sjb-dock-tab {
+  position: relative; display: flex; min-width: 0; min-height: 3.75rem; flex-direction: column; align-items: center; justify-content: center; gap: 0.2rem;
+  padding: 0.4rem 0.15rem 0.35rem; color: rgb(255 255 255 / 0.78); -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  transition: color 0.18s ease, background-color 0.18s ease, transform 0.12s ease;
+}
+.sjb-dock-tab:active { transform: scale(0.94); background: rgb(255 255 255 / 0.08); }
+.sjb-dock-tab:focus-visible { outline: 2px solid var(--sjb-white); outline-offset: -3px; }
+.sjb-dock-tab[aria-current="page"], .sjb-dock-tab[data-state="open"] { color: var(--sjb-gold); }
+.sjb-dock-tab[aria-current="page"]::before {
+  content: ""; position: absolute; top: -3px; left: 22%; right: 22%; height: 3px; background: var(--sjb-white); transform: skewX(-20deg);
+}
+.sjb-dock-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8125rem; font-weight: 700; font-style: italic; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; }
+/* Team marks sit on a plain white chip, whole and undistorted. */
+.sjb-dock-logo { display: grid; place-items: center; inline-size: 2.1rem; block-size: 1.5rem; border-radius: 3px; background: #fff; padding: 2px 3px; transform: skewX(-10deg); }
+.sjb-dock-logo img { max-inline-size: 100%; max-block-size: 100%; object-fit: contain; transform: skewX(10deg); }
+
+/* ── Slide-up menu ────────────────────────────────────────────────────────── */
+.sjb-sheet-overlay { position: fixed; inset: 0; z-index: 50; background: rgb(3 0 44 / 0.62); backdrop-filter: blur(2px); }
+.sjb-sheet {
+  position: fixed; inset: auto 0 0; z-index: 51; display: flex; height: 88dvh; flex-direction: column; overflow: hidden;
+  border-radius: 1rem 1rem 0 0; background: var(--background); color: var(--foreground); box-shadow: 0 -18px 50px rgb(0 0 0 / 0.45);
+}
+@media (min-width: 48rem) { .sjb-sheet { left: 50%; right: auto; width: 32rem; translate: -50% 0; } }
+.sjb-sheet-head { flex-shrink: 0; padding: 0.5rem 1rem 0.9rem; background: var(--sjb-navy); color: var(--sjb-white); border-bottom: 4px solid var(--sjb-gold); }
+.sjb-sheet-grip { display: block; inline-size: 2.5rem; block-size: 4px; margin: 0 auto 0.5rem; border-radius: 99px; background: rgb(255 255 255 / 0.35); }
+.sjb-sheet-title { font-family: "Barlow Condensed", sans-serif; font-size: 1.75rem; font-weight: 700; font-style: italic; line-height: 1; text-transform: uppercase; }
+.sjb-sheet-close { display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; flex-shrink: 0; border-radius: 4px; color: inherit; }
+.sjb-sheet-close:is(:hover, :focus-visible) { background: rgb(255 255 255 / 0.12); outline: none; }
+.sjb-sheet-search { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; margin-top: 0.6rem; padding-inline: 0.8rem; border: 1px solid rgb(255 255 255 / 0.28); border-radius: 4px; background: rgb(255 255 255 / 0.08); }
+.sjb-sheet-search:focus-within { border-color: var(--sjb-gold); }
+/* 16px keeps iOS from zooming the page when the field is tapped. */
+.sjb-sheet-search input { min-width: 0; flex: 1; background: transparent; color: inherit; font-size: 16px; outline: none; }
+.sjb-sheet-search input::placeholder { color: rgb(255 255 255 / 0.6); }
+.sjb-sheet-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 0.5rem 1rem calc(1.25rem + env(safe-area-inset-bottom)); }
+.sjb-sheet-eyebrow { display: flex; align-items: center; gap: 0.5rem; margin: 1rem 0 0.35rem; font-family: "Barlow Condensed", sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sjb-navy); }
+.sjb-sheet-eyebrow::after { content: ""; flex: 1; block-size: 2px; background: linear-gradient(90deg, var(--sjb-gold), transparent); }
+.sjb-sheet-jumps { display: flex; gap: 0.4rem; margin-inline: -1rem; padding: 0.15rem 1rem 0.35rem; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+.sjb-sheet-jumps li { flex-shrink: 0; scroll-snap-align: start; }
+.sjb-sheet-jumps button { min-height: 2.75rem; padding-inline: 0.9rem; border: 1px solid var(--border); border-radius: 4px; background: var(--card); font-size: 0.875rem; font-weight: 600; white-space: nowrap; }
+.sjb-sheet-jumps button:active { background: var(--sjb-navy); color: var(--sjb-white); }
+.sjb-sheet-link { display: flex; min-height: 3.25rem; align-items: center; gap: 0.75rem; padding: 0.55rem 0.5rem 0.55rem 0.75rem; border-bottom: 1px solid var(--border); font-size: 0.9375rem; -webkit-tap-highlight-color: transparent; }
+.sjb-sheet-link:active { background: var(--muted); }
+.sjb-sheet-link:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+.sjb-sheet-link[aria-current="location"] { box-shadow: inset 4px 0 var(--sjb-gold); background: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes sjb-sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+  @keyframes sjb-sheet-fade { from { opacity: 0; } to { opacity: 1; } }
+  .sjb-sheet[data-state="open"] { animation: sjb-sheet-up 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .sjb-sheet-overlay[data-state="open"] { animation: sjb-sheet-fade 0.2s ease; }
+}
+@media (prefers-reduced-motion: reduce) { .sjb-dock-tab { transition: none; } .sjb-dock-tab:active { transform: none; } }
+
+/* ── Touch comfort across Bowl pages ──────────────────────────────────────── */
+/* Section anchors land clear of the top edge. */
+body:has([data-sjb-dock]) :is(section, article, div, h2, h3)[id] { scroll-margin-top: 1rem; }
+@media (max-width: 30rem), (max-width: 64rem) and (pointer: coarse) {
+  /* Download and action links get the same 44px floor the buttons already have. */
+  body:has([data-sjb-dock]) :is(a.inline-flex, a[data-pill], a.rounded-full, a.rounded-md, a.rounded-sm):not([data-allow-small-tap]):not(:is(.sjb-dock, .sjb-site-nav, .sjb-sheet) *) { min-height: 44px; }
+  body:has([data-sjb-dock]) a.inline-flex:not(.rounded-full, [class*="border"], [class*="bg-"]):not(:is(.sjb-dock, .sjb-site-nav, .sjb-sheet) *) { align-items: center; }
+  body:has([data-sjb-dock]) summary:not(:is(.sjb-dock, .sjb-site-nav, .sjb-sheet) *) { min-height: 44px; display: flex; align-items: center; }
+  body:has([data-sjb-dock]) summary:not(:is(.sjb-dock, .sjb-site-nav, .sjb-sheet) *)::-webkit-details-marker { display: none; }
+  body:has([data-sjb-dock]) :is(input[type="checkbox"], input[type="radio"]):not(:is(.sjb-dock, .sjb-site-nav, .sjb-sheet) *) { inline-size: 1.5rem; block-size: 1.5rem; }
+  body:has([data-sjb-dock]) :is(a, button, summary, label):not(:is(.sjb-dock, .sjb-site-nav, .sjb-sheet) *) { touch-action: manipulation; -webkit-tap-highlight-color: rgb(255 208 0 / 0.18); }
+}
+@media (max-width: 30rem) {
+  /* Long button labels wrap inside the screen instead of running past its edge. */
+  body:has([data-sjb-dock]) :is(a, button).inline-flex:not(:is(.sjb-dock, .sjb-site-nav, .sjb-sheet) *) { max-width: 100%; }
+  body:has([data-sjb-dock]) :is(a, button).inline-flex.whitespace-nowrap:not(:is(.sjb-dock, .sjb-site-nav, .sjb-sheet) *) { white-space: normal; height: auto; text-align: left; }
+  /* Smallest labels stay readable. */
+  body:has([data-sjb-dock]) :is(.text-\[10px\], .text-\[9px\]):not(:is(.sjb-dock, .sjb-site-nav, .sjb-sheet) *) { font-size: 11px; }
+  body:has([data-sjb-dock]) :is(.sjb-areas-tab-count, .sjb-team-switch-meta) { font-size: 11px; }
+  /* Side-scrolling rows glide and stop on a card. */
+  body:has([data-sjb-dock]) .overflow-x-auto:not(:is(.sjb-dock, .sjb-site-nav, .sjb-sheet) *) { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  /* Form fields at 16px so iOS does not zoom the page on focus. */
+  body:has([data-sjb-dock]) :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea):not(:is(.sjb-dock, .sjb-site-nav, .sjb-sheet) *) { font-size: 16px; }
+}

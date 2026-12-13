@@ -82,7 +82,8 @@ export const SJB_LETTERING_SPEC_VISIBLE = false;
 /** Hidden for now by request: the Stadium 3D tab on the public share pages. */
 export const SJB_SHARE_STADIUM_VISIBLE = false;
 
-const TABS: { page: Exclude<SjbPage, "event">; label: string }[] = [
+/** Public share pages, in menu order; also read by the phone quick menu. */
+export const SJB_SHARE_TABS: { page: Exclude<SjbPage, "event">; label: string }[] = [
   { page: "kit", label: "Brand kit" },
   { page: "south-alabama", label: "South Alabama" },
   { page: "fresno-state", label: "Fresno State" },
@@ -128,8 +129,8 @@ function ShareShell({ children }: { children: ReactNode }) {
   };
   return (
     <div className="min-h-dvh bg-background text-foreground" style={bowlTokens}>
-      <header data-sjb-share-header className="sticky top-0 z-20 border-b border-border bg-background/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-6 py-3">
+      <header data-sjb-share-header className="z-20 border-b border-border bg-background/95 backdrop-blur md:sticky md:top-0">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2 sm:px-6 sm:py-3">
           <Link to={SHARE_PATHS.kit} preload="intent" aria-label="San Juan Bowl brand kit" className="flex min-h-11 items-center gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-ring">
             <img src={logoColor.url} alt="" className="h-9 w-9" />
             <span className="text-[15px] font-bold">TransPerfect San Juan Bowl</span>
@@ -137,7 +138,7 @@ function ShareShell({ children }: { children: ReactNode }) {
           <div className="flex w-full min-w-0 items-center gap-1">
           {edges.left && <Button variant="ghost" size="icon" aria-label="Previous Bowl pages" title="Previous Bowl pages" className="shrink-0" onClick={() => browse(-1)}><ChevronLeft aria-hidden /></Button>}
           <nav ref={navRef} aria-label="Bowl pages" className="flex min-w-0 flex-1 gap-1 overflow-x-auto overscroll-x-contain pb-1 [scrollbar-width:none]">
-            {TABS.map((t) => (
+            {SJB_SHARE_TABS.map((t) => (
               <Link
                 key={t.page}
                 to={SHARE_PATHS[t.page]}

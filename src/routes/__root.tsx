@@ -21,6 +21,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { ToastAssertiveLiveRegion, installToastA11y } from "@/lib/toast-a11y";
 import { UxDebugDock } from "@/components/debug/UxDebugDock";
 import { BackToTop } from "@/components/BackToTop";
+import { SjbMobileDock } from "@/components/events/SjbMobileDock";
 import { ConnectionBanner } from "@/components/ConnectionBanner";
 import { supabase } from "@/integrations/supabase/client";
 import { LOGIN_PATH, isPublicNoLoginPath, loginUrl, requiresSignInPath, confirmSignedOut } from "@/lib/sign-out";
@@ -282,6 +283,8 @@ function RootComponent() {
       <ToastAssertiveLiveRegion />
       {/* Back-to-top appears on every scrollable page once the user scrolls past the fold. */}
       <BackToTop />
+      {/* Phone quick menu; renders only inside the San Juan Bowl pages. */}
+      <SjbMobileDock />
       {/* Debugging Workflow recorder — renders nothing unless explicitly enabled. */}
       <UxDebugDock />
     </QueryClientProvider>

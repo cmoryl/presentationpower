@@ -883,3 +883,7 @@
 - [x] Add flat-lay and hanging mid-gray examples using unchanged final Illustrator ink; retain navy examples and admin-only private storage, with no new public downloads.
 - [x] Four focused tests pass; public desktop/phone pages retain the original and exclude private comps, anonymous image access is denied, both composed gray images visually inspected, and preview build is OK.
 - [ ] Signed-in admin visual check blocked by test-user service HTTP 500; no access bypass used.
+
+## Bowl phone and tablet experience
+- [x] Audit 26 Bowl pages at 360, 390 and 768 px (overflow, touch sizes, small text, broken pictures, errors); add the phone bottom bar with slide-up menu, search and on-this-page jumps; fix oversized slide markers and off-screen slider controls; 44 px action links, 11 px text floor, wrapping buttons; player names in full on phone tiles; Social calendar and Sonesta banner titles.
+- [ ] Signed-in-only pages (Production, Creator Zone, T-shirt comps) not checked on phone: test sign-in unavailable.
