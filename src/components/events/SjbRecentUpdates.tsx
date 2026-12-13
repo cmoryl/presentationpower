@@ -107,6 +107,9 @@ export function SjbRecentUpdates() {
             <Link key={u.title} {...u.link} className={cls} {...touch(idx)}>{body}</Link>
           );
         })}
+        {/* End zones past the first and last card (kept after the cards so card positions stay 0…n-1). Decorative; pointing at one calls the touchdown. */}
+        <div aria-hidden data-endzone="left" className="sjb-endzone sjb-endzone--left"><span className="sjb-endzone-word">San Juan</span><span className="sjb-endzone-word sjb-endzone-word--egg">Touchdown!</span></div>
+        <div aria-hidden data-endzone="right" className="sjb-endzone sjb-endzone--right"><span className="sjb-endzone-word">Bowl</span><span className="sjb-endzone-word sjb-endzone-word--egg">Touchdown!</span></div>
       </div>
       {rail("bottom")}
       </div>

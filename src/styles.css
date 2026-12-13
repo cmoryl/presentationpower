@@ -1724,7 +1724,28 @@ html:has(.sjb-content-theme) { scroll-behavior: smooth; }
   background-position: 0 0, 0 0, calc(var(--pad) - var(--sx)) 0; }
 /* turf grain */
 .sjb-field::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--grain); background-position-x: calc(var(--sx) * -1); opacity: 0.5; mix-blend-mode: soft-light; }
-.sjb-field-track { padding-inline: var(--pad); scroll-padding-inline: var(--pad); }
+.sjb-field-track { padding-inline: var(--pad); scroll-padding-inline: var(--pad); position: relative; }
+/* End zones at both ends of the recent-updates field: diagonal paint, a goal line with pylons and chalk lettering.
+   They fill the side space beside the first and last card, so they only appear where that space is wide enough. */
+.sjb-endzone { position: absolute; top: 0; bottom: 0; width: calc(var(--pad) - 1rem); container-type: inline-size; overflow: hidden; display: grid; place-items: center;
+  background: repeating-linear-gradient(-55deg, color-mix(in srgb, var(--field-mark) 13%, transparent) 0 0.7rem, transparent 0.7rem 1.8rem); transition: background-color 0.3s ease; }
+.sjb-endzone--left { left: 0; border-right: 6px solid #f4f1e6; }
+.sjb-endzone--right { left: calc(var(--pad) + var(--n) * var(--step)); border-left: 6px solid #f4f1e6; }
+.sjb-endzone::before, .sjb-endzone::after { content: ""; position: absolute; width: 0.55rem; height: 0.55rem; background: var(--field-mark); box-shadow: 0 0 0.5rem var(--field-mark); transition: scale 0.3s ease; }
+.sjb-endzone::before { top: 0.3rem; } .sjb-endzone::after { bottom: 0.3rem; }
+.sjb-endzone--left::before, .sjb-endzone--left::after { right: 0.2rem; }
+.sjb-endzone--right::before, .sjb-endzone--right::after { left: 0.2rem; }
+.sjb-endzone-word { grid-area: 1 / 1; writing-mode: vertical-rl; white-space: nowrap; font: italic 800 clamp(1.75rem, 34cqi, 4.25rem)/1 "Barlow Condensed", sans-serif; letter-spacing: 0.14em; text-transform: uppercase;
+  color: #f4f1e6; opacity: 0.5; -webkit-mask-image: var(--chalk); mask-image: var(--chalk); transition: opacity 0.3s ease, scale 0.3s ease; }
+.sjb-endzone--left .sjb-endzone-word { rotate: 180deg; }
+.sjb-endzone-word--egg { opacity: 0; scale: 0.85; color: var(--field-mark); font-size: clamp(1.5rem, 28cqi, 3.5rem); -webkit-mask-image: none; mask-image: none; filter: drop-shadow(0 0 0.6rem var(--field-mark)); }
+.sjb-endzone:hover { background-color: color-mix(in srgb, var(--field-mark) 10%, transparent); }
+.sjb-endzone:hover .sjb-endzone-word { opacity: 0; }
+.sjb-endzone:hover .sjb-endzone-word--egg { opacity: 1; scale: 1; }
+.sjb-endzone:hover::before, .sjb-endzone:hover::after { scale: 1.5; }
+@container (max-width: 5.5rem) { .sjb-endzone-word { display: none; } }
+@media (max-width: 47.99rem) { .sjb-endzone { display: none; } }
+@media (prefers-reduced-motion: reduce) { .sjb-endzone, .sjb-endzone-word, .sjb-endzone::before, .sjb-endzone::after { transition: none; } .sjb-endzone-word--egg { scale: 1; } }
 .sjb-field-rail { position: relative; height: 2.75rem; overflow: hidden; }
 /* sideline: a thick painted stripe, chipped */
 .sjb-field-rail::before { content: ""; position: absolute; inset-inline: 0; height: 5px; background: #f4f1e6; background-position-x: calc(var(--sx) * -1);
