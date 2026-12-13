@@ -908,3 +908,4 @@
 - [x] Recent updates field: end zones are now AI-rendered turf pictures ("SAN JUAN" left, "BOWL" right) with pylons; decoration only, hover still shows "TOUCHDOWN!" (December 13).
 - [x] Event areas on the Bowl home: every area card shows a realistic example picture (ten new AI-rendered settings with existing artwork placed unchanged, four reused from the stage, entrance, step-and-repeat and flag scenes); South Alabama left on the teams picture (December 13).
 - [x] Bowl home banner: Game day, Tailgate, Creator Zone, Merch Mercado and Beach pictures re-rendered clean with the current designs placed unchanged; earlier versions retired (December 13). San Juan fort picture left as is.
+- [x] Bowl home banner: Myke Towers, El Gran Combo and VS slides get the clean backgrounds; new layered slide with both performers together; team and VS slides unchanged otherwise (December 13).

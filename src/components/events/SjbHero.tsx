@@ -27,7 +27,7 @@ type Plate = { id: string; src?: string; feature?: SjbHeroFeatureId; label?: str
 const SLIDE_MS = 7000;
 const plate = (id: string): Plate[] => SJB_HERO_PLATES.filter((p) => p.id === id).map((p) => ({ id: p.id, src: p.src, label: p.label, plate: p }));
 const vsPlate = SJB_HERO_PLATES.find((p) => p.id === "vs");
-// Order: VS, South Alabama, Fresno State, Tailgate, Pre-game, Halftime, Creator Zone, Merch Mercado, Beach, San Juan.
+// Order: VS, South Alabama, Fresno State, Tailgate, Pre-game, Halftime, both performers, Creator Zone, Merch Mercado, Beach, San Juan.
 // December 11: the AI in-game field render is held out of
 // the hero at Chris's request and stays in SJB_HERO_PLATES for the register. There is no main stage (December 12).
 const PLATES: Plate[] = [
@@ -37,6 +37,7 @@ const PLATES: Plate[] = [
   ...plate("tailgate"),
   { id: "pregame", feature: "pregame", area: "Tailgate", label: "Pre-game · El Gran Combo", plate: { label: "Pre-game · El Gran Combo", link: "/events/san-juan-bowl/tailgate" } },
   { id: "halftime", feature: "halftime", area: "Halftime", label: "Halftime · Myke Towers", plate: { label: "Halftime · Myke Towers" } },
+  { id: "performers", feature: "performers", area: "Entertainment", label: "Pre-game & halftime shows", plate: { label: "El Gran Combo · Myke Towers" } },
   ...plate("creator-zone"), ...plate("merch-mercado"), ...plate("beach"), ...plate("old-san-juan"),
 ];
 // The rotation now opens on a feature slide, so the eager copy is the first photo plate.
