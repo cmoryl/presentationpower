@@ -959,3 +959,8 @@
 - [x] Add 93 staff/hidden-state phrases with contextual corrections and a countdown loading label; names, numbers and dimensions preserved. Seventeen focused tests pass.
 - [x] Real public interactions pass: home English/Spanish round trip, desktop shared-page switch, phone menu translation and Spanish social artwork with local English override; storage-disabled choice also passed.
 - [ ] Verify staff-only Spanish screens while signed in; blocked by the temporary-account service returning HTTP 500.
+
+## VIP exit sign · December 13
+- [x] Add supplied SALIDA PDF and full preview beside the VIP entrance; retain the issued five-piece ZIP/proof unchanged.
+- [x] Update Master Assets, designer sources, production register and bilingual recent updates.
+- [x] Desktop/phone show the complete sign with no overflow or page errors; downloaded PDF matches supplied bytes. Twelve registry/recent-update checks pass; rendered PDF preview visually inspected with no clipping.

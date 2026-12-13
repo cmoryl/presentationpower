@@ -1,6 +1,6 @@
 import { Download } from "lucide-react";
 import { Badge, Button } from "@/design-system/element";
-import { SJB_TAILGATE_ENTRY_FINAL as FINAL, SJB_TAILGATE_ENTRY_FINAL_OPEN_ITEMS, SJB_TAILGATE_ENTRY_SCENES as SCENES, tailgateEntryPieces, tailgateEntryScenes, type SjbTailgateEntryGroup } from "@/lib/sjb-tailgate-entry-final";
+import { SJB_TAILGATE_ENTRY_FINAL as FINAL, SJB_TAILGATE_ENTRY_FINAL_OPEN_ITEMS, SJB_TAILGATE_ENTRY_SCENES as SCENES, SJB_VIP_EXIT_HEADER, tailgateEntryPieces, tailgateEntryScenes, type SjbTailgateEntryGroup } from "@/lib/sjb-tailgate-entry-final";
 import { ProductionVisuals } from "./ProductionVisuals";
 
 export interface TailgateEntryFinalProps { group: SjbTailgateEntryGroup; className?: string }
@@ -15,7 +15,11 @@ export function TailgateEntryFinal({ group, className }: TailgateEntryFinalProps
   return (
     <div className={className} data-entry-final={group}>
       <div className="flex flex-wrap items-center gap-3"><Badge>{FINAL.status}</Badge><span className="text-sm text-muted-foreground">{FINAL.revision}</span></div>
-      <ProductionVisuals layout="wide" visuals={pieces.map(piece => ({ label: piece.label, image: piece.image, source: `${feet(piece.wIn)} × ${feet(piece.hIn)} finished · ${piece.bleedIn} in bleed · ${piece.note}`, files: [{ label: "Print PDF · CMYK vector", url: piece.pdf, download: piece.file }] }))} />
+      <ProductionVisuals layout="wide" visuals={pieces.filter(piece => piece.id !== SJB_VIP_EXIT_HEADER.id).map(piece => ({ label: piece.label, image: piece.image, source: `${feet(piece.wIn)} × ${feet(piece.hIn)} finished · ${piece.bleedIn} in bleed · ${piece.note}`, files: [{ label: "Print PDF · CMYK vector", url: piece.pdf, download: piece.file }] }))} />
+      {group === "vip" && <div className="mt-6" data-vip-exit>
+        <Badge>Supplied print file · December 13</Badge>
+        <ProductionVisuals layout="wide" visuals={[{ label: SJB_VIP_EXIT_HEADER.label, image: SJB_VIP_EXIT_HEADER.image, source: SJB_VIP_EXIT_HEADER.note, files: [{ label: "VIP exit header · Print PDF", url: SJB_VIP_EXIT_HEADER.pdf, download: SJB_VIP_EXIT_HEADER.file }] }]} />
+      </div>}
       {scenes.length > 0 && <div className="mt-6" data-entry-scenes={group}>
         <h4 className="border-b border-border pb-2 text-base font-semibold">{SCENES.title} <span className="font-normal text-muted-foreground">· {scenes.length} options</span></h4>
         <p className="mt-2 max-w-4xl text-sm text-muted-foreground">{SCENES.note}</p>

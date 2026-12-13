@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SJB_TAILGATE_ENTRY_FINAL, SJB_TAILGATE_ENTRY_FINAL_OPEN_ITEMS, SJB_TAILGATE_ENTRY_FINAL_PIECES } from "../sjb-tailgate-entry-final";
+import { SJB_TAILGATE_ENTRY_FINAL, SJB_TAILGATE_ENTRY_FINAL_OPEN_ITEMS, SJB_TAILGATE_ENTRY_FINAL_PIECES, SJB_VIP_EXIT_HEADER, tailgateEntryPieces } from "../sjb-tailgate-entry-final";
 import { SJB_TAILGATE_DIMENSIONS as d } from "../sjb-tailgate-dimensions";
 import { SJB_TAILGATE_LIVE_LAYOUTS } from "../sjb-tailgate-live-layouts";
 import { SJB_TAILGATE_REVIEWS_ARCHIVE } from "../sjb-tailgate-reviews";
@@ -13,6 +13,15 @@ import { SJB_WORKSTREAMS } from "../sjb-workstreams";
 import { bowlAssetsForAccess } from "../sjb-asset-index";
 
 describe("Final Tailgate entry-area print files (December 12)", () => {
+  it("adds the supplied 16 × 3 ft VIP exit separately without changing the issued five-piece package", () => {
+    expect([SJB_VIP_EXIT_HEADER.wIn, SJB_VIP_EXIT_HEADER.hIn]).toEqual([192, 36]);
+    expect(SJB_VIP_EXIT_HEADER.file).toBe("01_VIP-Exit-Header_16ft-x-3ft.pdf");
+    expect(tailgateEntryPieces("vip").map(p => p.id)).toEqual(["tailgate-entry-final-01", "tailgate-entry-final-vip-exit"]);
+    expect(SJB_TAILGATE_ENTRY_FINAL_PIECES).toHaveLength(5);
+    expect(SJB_SELECTABLE_ASSETS.some(a => a.url === SJB_VIP_EXIT_HEADER.pdf)).toBe(true);
+    expect(SJB_PUBLIC_DESIGNER_FILES.find(f => f.id === "tailgate-vip-exit")?.files[0]?.url).toBe(SJB_VIP_EXIT_HEADER.pdf);
+    expect(SJB_WORKSTREAMS.find(w => w.id === "tailgate-vip-entrance")?.links?.some(l => l.url === SJB_VIP_EXIT_HEADER.pdf)).toBe(true);
+  });
   it("records the five supplied pieces at their finished sizes with 1 in bleed", () => {
     expect(SJB_TAILGATE_ENTRY_FINAL_PIECES.map(p => [p.file, p.wIn, p.hIn, p.bleedIn])).toEqual([
       ["01_VIP-Entrance-Header_16ft-x-3ft.pdf", 192, 36, 1],

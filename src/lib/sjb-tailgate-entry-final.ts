@@ -26,6 +26,9 @@ import sceneWallGolden from "@/assets/sjb-tailgate-entry/scenes/SJB-Tailgate-Ent
 import sceneWallFans from "@/assets/sjb-tailgate-entry/scenes/SJB-Tailgate-Entry-Photo-Wall_Scene_Blue-hour-fans.jpg.asset.json";
 import scenePortalV2 from "@/assets/sjb-tailgate-entry/scenes/SJB-Tailgate-Entrance-Portal_Scene_ENTRADA-v2.jpg.asset.json";
 
+import exitPdf from "@/assets/sjb-tailgate-entry/exit/01_VIP-Exit-Header_16ft-x-3ft.pdf.asset.json";
+import exitPreview from "@/assets/sjb-tailgate-entry/exit/sjb-tailgate-vip-exit-es-16ft-x-3ft.png.asset.json";
+
 export type SjbTailgateEntryGroup = "vip" | "barrier" | "portal" | "photo-wall";
 export interface SjbTailgateEntryFinalPiece {
   id: string; group: SjbTailgateEntryGroup; label: string;
@@ -67,7 +70,12 @@ export const SJB_TAILGATE_ENTRY_FINAL_OPEN_ITEMS = [
   "Vendor to confirm the photo-op wall's 20 ft × 12 ft is the printed face, not the outside of the truss.",
 ] as const;
 
-export function tailgateEntryPieces(group: SjbTailgateEntryGroup) { return SJB_TAILGATE_ENTRY_FINAL_PIECES.filter(p => p.group === group); }
+/** December 13 supplement, separate from the issued December 12 ZIP and proof. */
+export const SJB_VIP_EXIT_HEADER = {
+  ...piece("vip-exit", "vip", "VIP exit header · SALIDA", 192, 36, "Supplied December 13, unchanged. PDF page is 194 × 38 in, including a 1 in allowance around the named 16 × 3 ft finished size. TrimBox is not separately defined; confirm trim and finishing with the printer. Separate download, not included in the December 12 ZIP or proof sheet.", exitPdf, exitPreview),
+  updated: "2026-12-13",
+} as const;
+export function tailgateEntryPieces(group: SjbTailgateEntryGroup) { return [...SJB_TAILGATE_ENTRY_FINAL_PIECES, SJB_VIP_EXIT_HEADER].filter(p => p.group === group); }
 
 /** Pointer paths of the entry-area versions these files replaced; the asset index keeps them out of every listing. */
 export const SJB_TAILGATE_ENTRY_SUPERSEDED_PATHS = /sjb-entrances\/vip-header\.|sjb-tailgate-live\/tailgate-live-(?:stadium-header|barrier|photo-wall)\.|sjb-tailgate-reviews\/tailgate-(?:stadium-header-review|barrier-review|photo-wall-study)\.|sjb-tailgate-photo-wall\/|sjb-tailgate-vector-svg-set|sjb-tailgate-entrance-navy-gold/;

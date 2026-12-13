@@ -1,4 +1,4 @@
-import { SJB_TAILGATE_ENTRY_FINAL, SJB_TAILGATE_ENTRY_FINAL_PIECES, SJB_TAILGATE_ENTRY_SUPERSEDED_PATHS } from './sjb-tailgate-entry-final';
+import { SJB_TAILGATE_ENTRY_FINAL, SJB_TAILGATE_ENTRY_FINAL_PIECES, SJB_TAILGATE_ENTRY_SUPERSEDED_PATHS, SJB_VIP_EXIT_HEADER } from './sjb-tailgate-entry-final';
 import { SJB_STEP_REPEAT_SCENES } from './sjb-step-repeat-scenes';
 import { SJB_FEATHER_FLAG_SCENES } from './sjb-feather-flag-scenes';
 import { SJB_TAILGATE_STAGE_FINAL, SJB_TAILGATE_STAGE_FINAL_PIECES } from './sjb-tailgate-stage-final';
@@ -129,6 +129,7 @@ project(SJB_PUBLIC_DESIGNER_FILES, { area: 'Brand', public: true });
 // Final stage print files (Dec 12) are the only stage version listed; earlier looks, templates and re-layouts stay archived, unlisted.
 project(SJB_TAILGATE_STAGE_FINAL_PIECES, { area: 'Tailgate', status: 'Current', kind: 'artwork', public: true, sourceLiveFile: 'TransPerfect · stage sat.ai · final print files', updated: SJB_TAILGATE_STAGE_FINAL.updated });
 project({ title: SJB_TAILGATE_STAGE_FINAL.title, image: SJB_TAILGATE_STAGE_FINAL.proof, zip: SJB_TAILGATE_STAGE_FINAL.zip }, { area: 'Tailgate', status: 'Current', public: true, updated: SJB_TAILGATE_STAGE_FINAL.updated });
+project(SJB_VIP_EXIT_HEADER, { area: 'Tailgate', status: 'Current', kind: 'artwork', public: true, sourceLiveFile: 'TransPerfect · Supplied VIP exit PDF · December 13', updated: SJB_VIP_EXIT_HEADER.updated });
 // Final entry-area print files (Dec 12) are the only VIP header, barricade cover, entrance portal and photo wall listed;
 // earlier reviews, studies and re-layouts stay archived, unlisted.
 project(SJB_TAILGATE_ENTRY_FINAL_PIECES, { area: 'Tailgate', status: 'Current', kind: 'artwork', public: true, sourceLiveFile: 'TransPerfect · full new copy saturday to export.ai · final print files', updated: SJB_TAILGATE_ENTRY_FINAL.updated });

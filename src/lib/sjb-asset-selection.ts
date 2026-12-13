@@ -1,4 +1,4 @@
-import { SJB_TAILGATE_ENTRY_FINAL, SJB_TAILGATE_ENTRY_FINAL_PIECES } from './sjb-tailgate-entry-final';
+import { SJB_TAILGATE_ENTRY_FINAL, SJB_TAILGATE_ENTRY_FINAL_PIECES, SJB_VIP_EXIT_HEADER } from './sjb-tailgate-entry-final';
 import { SJB_STEP_REPEAT_SCENES } from './sjb-step-repeat-scenes';
 import { SJB_FEATHER_FLAG_SCENES } from './sjb-feather-flag-scenes';
 import { SJB_TAILGATE_STAGE_FINAL, SJB_TAILGATE_STAGE_FINAL_PIECES } from './sjb-tailgate-stage-final';
@@ -168,6 +168,7 @@ const TEAM_LOGO_SOURCE_ASSETS: readonly SjbSelectableAsset[] = SJB_TEAM_LOGO_DOW
 
 /** Everything except availability-dependent Set 5 artwork. */
 export const SJB_SELECTABLE_CORE_ASSETS: readonly SjbSelectableAsset[] = [
+  { id: SJB_VIP_EXIT_HEADER.id, label: SJB_VIP_EXIT_HEADER.label, file: SJB_VIP_EXIT_HEADER.file, url: SJB_VIP_EXIT_HEADER.pdf, preview: SJB_VIP_EXIT_HEADER.image, group: 'Tailgate-vip-exit', source: 'TransPerfect · Supplied December 13 · Spanish artwork', note: SJB_VIP_EXIT_HEADER.note },
   ...SJB_STEP_REPEAT_SCENES.scenes.map(scene => ({ id: `step-repeat-scene-${scene.id}`, label: `Step and repeat scene · ${scene.label}`, file: scene.file, url: scene.image, preview: scene.image, group: 'Step-repeat-scenes', source: 'TransPerfect · Illustrative scene · Not for print', note: SJB_STEP_REPEAT_SCENES.note })),
   ...SJB_FEATHER_FLAG_SCENES.scenes.map(scene => ({ id: `feather-flag-scene-${scene.id}`, label: `Feather flag scene · ${scene.label}`, file: scene.file, url: scene.image, preview: scene.image, group: 'Feather-flag-scenes', source: 'TransPerfect · Illustrative scene · Not for print', note: SJB_FEATHER_FLAG_SCENES.note })),
   { id: `${SS.id}-png`, label: `${SS.title} · VS · PNG`, file: `${SS.filename}.png`, url: SS.image, preview: SS.image, group: 'Sonesta-screen', source: SS.status, note: SS.note },

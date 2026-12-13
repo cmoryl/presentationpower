@@ -1,4 +1,4 @@
-import { SJB_TAILGATE_ENTRY_FINAL, SJB_TAILGATE_ENTRY_FINAL_PIECES, SJB_TAILGATE_ENTRY_FINAL_OPEN_ITEMS } from './sjb-tailgate-entry-final';
+import { SJB_TAILGATE_ENTRY_FINAL, SJB_TAILGATE_ENTRY_FINAL_PIECES, SJB_TAILGATE_ENTRY_FINAL_OPEN_ITEMS, SJB_VIP_EXIT_HEADER } from './sjb-tailgate-entry-final';
 import { SJB_STEP_REPEAT_SCENES } from './sjb-step-repeat-scenes';
 import { SJB_FEATHER_FLAG_SCENES } from './sjb-feather-flag-scenes';
 /** Designer handoff is a projection of existing sources, never a second artwork authority. */
@@ -84,6 +84,7 @@ const SJB_DESIGNER_FILE_SOURCES: readonly SjbDesignerFile[] = [
   { id: 'tailgate-entry-final', title: SJB_TAILGATE_ENTRY_FINAL.title, area: 'Signage', state: SJB_TAILGATE_ENTRY_FINAL.status, updated: SJB_TAILGATE_ENTRY_FINAL.updated, image: SJB_TAILGATE_ENTRY_FINAL.proof, note: `${SJB_TAILGATE_ENTRY_FINAL.provenance} ${SJB_TAILGATE_ENTRY_FINAL_OPEN_ITEMS.join(' ')}`, files: [{ label: 'All final print files · ZIP', url: SJB_TAILGATE_ENTRY_FINAL.zip, kind: 'print' }, { label: 'Print notes', url: SJB_TAILGATE_ENTRY_FINAL.readme, kind: 'source' }, { label: 'Proof sheet · all pieces', url: SJB_TAILGATE_ENTRY_FINAL.proof, kind: 'source' }, ...SJB_TAILGATE_ENTRY_FINAL_PIECES.map(piece => ({ label: `${piece.label} · Print PDF`, url: piece.pdf, kind: 'print' as const }))] },
   { id: 'tailgate-stage-final', title: SJB_TAILGATE_STAGE_FINAL.title, area: 'Signage', state: SJB_TAILGATE_STAGE_FINAL.status, updated: SJB_TAILGATE_STAGE_FINAL.updated, image: SJB_TAILGATE_STAGE_FINAL.proof, note: `${SJB_TAILGATE_STAGE_FINAL.provenance} ${SJB_TAILGATE_STAGE_FINAL_OPEN_ITEMS.join(' ')}`, files: [{ label: 'All final print files · ZIP', url: SJB_TAILGATE_STAGE_FINAL.zip, kind: 'print' }, { label: 'Print notes', url: SJB_TAILGATE_STAGE_FINAL.readme, kind: 'source' }, { label: 'Proof sheet · all pieces', url: SJB_TAILGATE_STAGE_FINAL.proof, kind: 'source' }, ...SJB_TAILGATE_STAGE_FINAL_PIECES.map(piece => ({ label: `${piece.label} · Print PDF`, url: piece.pdf, kind: 'print' as const }))] },
   ...SJB_WORKSTREAMS.filter(w => w.id === 'tailgate-dimensions').map(w => ({ id: w.id, title: 'Tailgate · Supplied dimension reference', area: 'Signage' as const, state: 'Supplied measurement reference · not artwork', updated: SJB_TAILGATE_DIMENSIONS.received, note: [...w.specs, ...w.open].join(' '), files: [{ label: 'Unchanged supplied dimension PDF', url: SJB_TAILGATE_DIMENSIONS.source, kind: 'source' as const }] })),
+  { id: 'tailgate-vip-exit', title: SJB_VIP_EXIT_HEADER.label, area: 'Signage', state: 'Supplied print file · December 13', updated: SJB_VIP_EXIT_HEADER.updated, image: SJB_VIP_EXIT_HEADER.image, note: SJB_VIP_EXIT_HEADER.note, files: [{ label: 'VIP exit header · Print PDF', url: SJB_VIP_EXIT_HEADER.pdf, kind: 'print' }] },
   teamDesignerFile('home'),
   teamDesignerFile('away'),
   { id: 'south-alabama-university-guide', title: SJB_TEAM_UNIVERSITY_GUIDE.title, area: 'Team brand sources', state: 'Supplied institutional reference · staff only', updated: '2026-12-08', image: SJB_TEAM_LOGO_LIBRARY.find(entry => entry.id === 'south-primary')?.preview, note: SJB_TEAM_UNIVERSITY_GUIDE.note, files: [{ label: `Unchanged original PDF · ${SJB_TEAM_UNIVERSITY_GUIDE.pages} pages`, url: SJB_TEAM_UNIVERSITY_GUIDE.url, kind: 'source' }] },
@@ -150,6 +151,7 @@ const PUBLIC_SOURCE_IDS = new Set([
   'tailgate-review-set',
   'tailgate-stage-final',
   'tailgate-entry-final',
+  'tailgate-vip-exit',
   'football-wayfinding',
   'tailgate-live-layouts',
   'tailgate-superseded-layouts',
