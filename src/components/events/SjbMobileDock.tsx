@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowRight, ChevronDown, MapPin, Menu, Search, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronDown, MapPin, Menu, Search, X } from "lucide-react";
 import { isBowlWorkspacePath } from "@/lib/sjb-workspace";
 import { sjbNavPillars } from "@/lib/sjb-nav-pillars";
 import { SJB_COLORS, SJB_EVENT } from "@/lib/san-juan-bowl";
@@ -84,6 +84,20 @@ export function SjbMobileDock() {
     { key: "away", to: teamPath("south-alabama"), label: SJB_EVENT.away.name, icon: <span className="sjb-dock-logo"><img src={SJB_EVENT.away.logo.url} alt="" /></span> },
     { key: "home-team", to: teamPath("fresno-state"), label: SJB_EVENT.home.name, icon: <span className="sjb-dock-logo"><img src={SJB_EVENT.home.logo.url} alt="" /></span> },
   ];
+  // Reading order across the Bowl: Overview, then each page once in menu order. The band at the
+  // foot of every page offers the page before and the page after, so nobody has to open the menu.
+  const flow: { to: string; label: string; group: string; exact: boolean }[] = [{ to: homePath, label: share ? "Brand kit" : "Overview", group: SJB_EVENT.shortName, exact: true }];
+  const whole = (link: object) => !("hash" in link && link.hash);
+  // A page is named by its own link where the menu has one, not by a link to one part of it.
+  groups.forEach((g) => g.links.forEach((l) => {
+    const to = String(l.link.to);
+    const seen = flow.find((f) => f.to === to);
+    if (!seen) flow.push({ to, label: l.label, group: g.label, exact: whole(l.link) });
+    else if (!seen.exact && whole(l.link)) { seen.label = l.label; seen.exact = true; }
+  }));
+  const at = flow.findIndex((f) => f.to === pathname.replace(/\/$/, ""));
+  const prev = at > 0 ? flow[at - 1] : undefined;
+  const next = at >= 0 ? flow[(at + 1) % flow.length] : undefined;
   const onTab = tabs.some((t) => pathname.replace(/\/$/, "") === t.to);
   const jump = (id: string) => {
     setOpen(false);
@@ -98,6 +112,20 @@ export function SjbMobileDock() {
     <Dialog.Root open={open} onOpenChange={setOpen}>
       {/* Bowl-styled back-to-top; the generic round one is hidden on Bowl pages (sjb-mobile.css). */}
       <BackToTop className="sjb-top" style={tokens} label="Top" />
+      {next && (
+        <nav data-sjb-flow aria-label="Continue through the Bowl" className="sjb-flow" style={tokens}>
+          {prev ? (
+            <Link to={prev.to} preload="intent" className="sjb-flow-link sjb-flow-prev">
+              <ArrowLeft className="size-5 shrink-0" aria-hidden />
+              <span className="min-w-0"><span className="sjb-flow-eyebrow">Previous</span><span className="sjb-flow-title">{prev.label}</span></span>
+            </Link>
+          ) : <span />}
+          <Link to={next.to} preload="intent" className="sjb-flow-link sjb-flow-next">
+            <span className="min-w-0"><span className="sjb-flow-eyebrow">Next up · {next.group}</span><span className="sjb-flow-title">{next.label}</span></span>
+            <ArrowRight className="size-6 shrink-0" aria-hidden />
+          </Link>
+        </nav>
+      )}
       <nav data-sjb-dock aria-label="San Juan Bowl quick menu" className="sjb-dock" style={tokens}>
         {tabs.map((t) => {
           const current = pathname.replace(/\/$/, "") === t.to;
