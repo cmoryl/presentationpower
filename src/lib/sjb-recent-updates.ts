@@ -115,13 +115,6 @@ export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
     link: { to: "/events/san-juan-bowl/social", hash: "mobile-ticket-banner" },
   },
   {
-    title: "South Alabama · 2026 team brand toolkit",
-    detail: "The supplied 17-page guide is now public with its original PDF, official asset libraries, confirmed colours and football-specific usage guidance.",
-    date: "Dec 6, 2026",
-    image: "/downloads/sjb-team-brand/south-alabama/guide-cover.jpg",
-    link: { to: "/events/san-juan-bowl/social", hash: "team-reveal" },
-  },
-  {
     title: "Gift certificate examples",
     detail: "1-item, $50 and $25 bar-giveaway certificates in English and Spanish, shown as VOID-stamped examples.",
     date: "Dec 6, 2026",
@@ -141,13 +134,6 @@ export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
     date: "Nov 15, 2026",
     image: animationPreview.url,
     link: { to: "/events/san-juan-bowl/brand-kit", hash: "animations" },
-  },
-  {
-    title: "Event home",
-    detail: "Animated stadium hero with the live kickoff countdown and styled area cards.",
-    date: "Nov 12, 2026",
-    image: stadiumHome,
-    link: { to: "/events/$eventId", params: { eventId: "san-juan-bowl" } },
   },
   { title: "Stadium policies", detail: "English and Spanish poster, refreshed from Canva.", date: "Nov 9, 2026", image: policiesEn.url, link: { to: "/events/san-juan-bowl/stadium-policies" } },
   {
