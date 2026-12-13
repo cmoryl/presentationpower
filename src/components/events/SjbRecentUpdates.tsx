@@ -32,13 +32,40 @@ export function SjbRecentUpdates() {
   const [playing, setPlaying] = useState(true);
   const n = updates.length;
 
+  // Glide to a card with an eased, timed scroll. Snapping is switched off while it runs (snap plus
+  // browser smooth scrolling stutters), and a touch, wheel or press hands control straight back.
+  const glide = useRef<number | null>(null);
+  const stopGlide = useCallback(() => {
+    if (glide.current !== null) cancelAnimationFrame(glide.current);
+    glide.current = null;
+    if (track.current) track.current.style.scrollSnapType = "";
+  }, []);
+  useEffect(() => stopGlide, [stopGlide]);
   const go = useCallback((idx: number) => {
     const el = track.current;
     const next = (idx + n) % n;
     const card = el?.children[next] as HTMLElement | undefined;
-    if (el && card) el.scrollTo({ left: card.offsetLeft - el.offsetLeft - parseFloat(getComputedStyle(el).paddingLeft || "0"), behavior: "smooth" });
     setActive(next);
-  }, [n]);
+    if (!el || !card) return;
+    const to = Math.max(0, Math.min(card.offsetLeft - el.offsetLeft - parseFloat(getComputedStyle(el).paddingLeft || "0"), el.scrollWidth - el.clientWidth));
+    const from = el.scrollLeft;
+    stopGlide();
+    if (Math.abs(to - from) < 1) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.scrollLeft = to; return; }
+    // One card takes about a second; the long run back to the start is slower but capped.
+    const ms = Math.min(2200, 950 + Math.max(0, Math.abs(to - from) - 320) * 0.35);
+    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    el.style.scrollSnapType = "none";
+    let start = 0;
+    const frame = (now: number) => {
+      if (!start) start = now;
+      const t = Math.min(1, (now - start) / ms);
+      el.scrollLeft = from + (to - from) * ease(t);
+      if (t < 1) glide.current = requestAnimationFrame(frame);
+      else { glide.current = null; el.style.scrollSnapType = ""; }
+    };
+    glide.current = requestAnimationFrame(frame);
+  }, [n, stopGlide]);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
@@ -79,7 +106,7 @@ export function SjbRecentUpdates() {
       onKeyDown={(e) => { if (e.key === "ArrowRight") go(active + 1); if (e.key === "ArrowLeft") go(active - 1); }}>
       <div ref={field} data-recent-field className="sjb-site-band sjb-field" data-hovering={hover === null ? undefined : ""} style={{ "--field": navy, "--field-mark": gold, "--field-hover": sky, "--at": active, "--hv": hover ?? active, "--n": n } as CSSProperties}>
       {rail("top")}
-      <div ref={track} onScroll={onScroll} data-recent-track className="sjb-field-track flex snap-x snap-mandatory gap-4 overflow-x-auto py-4 motion-reduce:scroll-auto [scrollbar-width:none]">
+      <div ref={track} onScroll={onScroll} onWheel={stopGlide} onTouchStart={stopGlide} onPointerDown={stopGlide} data-recent-track className="sjb-field-track flex snap-x snap-mandatory gap-4 overflow-x-auto py-4 motion-reduce:scroll-auto [scrollbar-width:none]">
         {updates.map((u, idx) => {
           const on = idx === active;
           const body = (

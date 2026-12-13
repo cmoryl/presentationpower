@@ -1763,7 +1763,7 @@ html:has(.sjb-content-theme) { scroll-behavior: smooth; }
 /* direction arrow beside each number, as painted on a real field */
 .sjb-field-yard::before { content: ""; width: 0; height: 0; border-block: 0.3rem solid transparent; border-right: 0.5rem solid #f4f1e6; }
 .sjb-field-rail--bottom .sjb-field-yard { rotate: 180deg; translate: 0 -60%; left: calc(var(--pad) + var(--i) * var(--step) + 14.2rem); }
-.sjb-field-marker { position: absolute; left: calc(var(--pad) + var(--at) * var(--step)); width: 18rem; height: 0.25rem; background: var(--field-mark); box-shadow: 0 0 0.8rem var(--field-mark); transition: left 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.sjb-field-marker { position: absolute; left: calc(var(--pad) + var(--at) * var(--step)); width: 18rem; height: 0.25rem; background: var(--field-mark); box-shadow: 0 0 0.8rem var(--field-mark); transition: left 0.95s cubic-bezier(0.65, 0, 0.35, 1); }
 .sjb-field-rail--top .sjb-field-marker { bottom: 0; }
 .sjb-field-rail--bottom .sjb-field-marker { top: 0; }
 /* Pointer or keyboard on a card: its yard numbers turn gold and grow, a sky bar runs to it and the sidelines warm up. */
