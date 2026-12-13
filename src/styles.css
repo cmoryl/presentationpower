@@ -1799,8 +1799,9 @@ html:has(.sjb-content-theme) { scroll-behavior: smooth; }
 .sjb-sideline-dot[data-on] { background: var(--field-mark); box-shadow: 0 0 0.5rem var(--field-mark); }
 .sjb-areas { position: relative; isolation: isolate; }
 .sjb-areas::before { content: ""; position: absolute; inset: -5.75rem 0 0; z-index: -1; pointer-events: none; background-color: var(--sjb-navy);
-  background-image: linear-gradient(180deg, color-mix(in srgb, var(--sjb-navy) 30%, transparent), color-mix(in srgb, var(--sjb-navy) 78%, transparent) 36rem, var(--sjb-navy) 100%), var(--areas-turf, none);
-  background-size: auto, 100% auto; background-position: top center; background-repeat: no-repeat; }
+  /* The turf picture is 21:9, so it is about 43% of its width tall: the navy wash reaches solid just above the picture's own foot at every width, never a hard edge. */
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--sjb-navy) 30%, transparent), color-mix(in srgb, var(--sjb-navy) 62%, transparent) max(14vw, 10rem), color-mix(in srgb, var(--sjb-navy) 90%, transparent) max(28vw, 20rem), var(--sjb-navy) max(39vw, 27.5rem)), var(--areas-turf, none);
+  background-size: auto, max(100%, 70rem) auto; background-position: top center; background-repeat: no-repeat; }
 .sjb-areas-band { position: relative; margin-top: 0; }
 .sjb-areas-choices { position: relative; }
 .sjb-areas-choices::before { content: ""; display: block; height: 1px; margin-bottom: 2rem; background: linear-gradient(90deg, var(--sjb-gold), color-mix(in srgb, var(--sjb-white) 20%, transparent) 45%, transparent); }
