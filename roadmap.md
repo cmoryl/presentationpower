@@ -940,3 +940,6 @@
 
 ## Merch Mercado fully staged shop · December 13
 - [x] Replace the sparse two-table view with a fully staged shop in front of the wrapped container (tiered tables, mannequins, cap wall, racks, shelving, checkout); supplied front and end artwork placed unchanged; earlier picture retired; illustrative only.
+
+## Creator Zone is next year only · December 13
+- [x] Creator Zone taken off the home banner, the menus and Event areas; it is listed only under Next year (with the bus-wrap studies) and its page and register row are titled Next year. Files, access and concept status unchanged.

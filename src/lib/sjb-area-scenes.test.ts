@@ -5,12 +5,12 @@ import { SJB_NAV_PILLARS, sjbNavPillars } from "./sjb-nav-pillars";
 describe("Bowl event-area example scenes", () => {
   it("gives every event area on the home page one example picture", () => {
     const ids = SJB_NAV_PILLARS.flatMap(p => [...p.areas]);
-    expect(ids).toHaveLength(14);
+    expect(ids).toHaveLength(13);
     for (const id of ids) expect(SJB_AREA_SCENES[id]?.image, id).toBeTruthy();
     expect(Object.keys(SJB_AREA_SCENES).sort()).toEqual([...ids].sort());
   });
-  it("labels the Creator Zone and stadium pictures as not the real thing", () => {
-    expect(SJB_AREA_SCENES["creator-zone"]?.caption).toContain("not a Creator Zone design");
+  it("has no Creator Zone card and labels the stadium picture as not the real thing", () => {
+    expect(SJB_AREA_SCENES["creator-zone"]).toBeUndefined();
     expect(SJB_AREA_SCENES["venue"]?.caption).toContain("not the stadium");
   });
   it("keys every sub-area picture to a link that is actually on the home page", () => {

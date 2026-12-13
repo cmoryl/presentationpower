@@ -183,6 +183,8 @@ for (const [path, pointer] of Object.entries(pointers)) if (/sjb-hero-0(1-game-d
 for (const [path, pointer] of Object.entries(pointers)) if (/sjb-hero-05-merch-mercado-clean-2880x1237/.test(path)) add(pointer.url, { status: 'Retired' });
 for (const [path, pointer] of Object.entries(pointers)) if (/sjb-hero-merch-mercado-container-burst-en-2880x1237/.test(path)) add(pointer.url, { status: 'Retired' });
 for (const [path, pointer] of Object.entries(pointers)) if (/sjb-hero-merch-mercado-container-burst-sided-en-2880x1237/.test(path)) add(pointer.url, { status: 'Retired' });
+// Creator Zone is a next-year reference only (December 13): its banner and area pictures left the current listings.
+for (const [path, pointer] of Object.entries(pointers)) if (/sjb-hero-04-creator-zone-clean-2880x1237|sjb-area-creator-zone-scene-1600x1000/.test(path)) add(pointer.url, { status: 'Retired' });
 // Sparse two-table market view replaced by the fully staged shop on December 13.
 for (const [path, pointer] of Object.entries(pointers)) if (/sjb-hero-merch-mercado-container-market-en-2880x1237/.test(path)) add(pointer.url, { status: 'Retired' });
 // Unused Tailgate / Portón banners (dark live file, white review, artboard extract) left every listing on December 12; archive only.

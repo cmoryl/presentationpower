@@ -7,7 +7,6 @@ import marketing from "@/assets/sjb-area-scenes/sjb-area-marketing-scene-1600x10
 import app from "@/assets/sjb-area-scenes/sjb-area-app-scene-1600x1000.jpg.asset.json";
 import print from "@/assets/sjb-area-scenes/sjb-area-print-scene-1600x1000.jpg.asset.json";
 import creatorReferences from "@/assets/sjb-area-scenes/sjb-area-creator-references-scene-1600x1000.jpg.asset.json";
-import creatorZone from "@/assets/sjb-area-scenes/sjb-area-creator-zone-scene-1600x1000.jpg.asset.json";
 import teams from "@/assets/sjb-area-scenes/sjb-area-teams-scene-1600x1000.jpg.asset.json";
 import venue from "@/assets/sjb-area-scenes/sjb-area-venue-scene-1600x1000.jpg.asset.json";
 import eventMaterials from "@/assets/sjb-area-scenes/sjb-area-event-materials-scene-1600x1000.jpg.asset.json";
@@ -28,10 +27,9 @@ export const SJB_AREA_SCENES: Record<string, SjbAreaScene> = {
   marketing: { image: marketing.url, caption: "Approved team matchup story on a phone" },
   app: { image: app.url, caption: "App splash screen · review artwork" },
   tailgate: { image: SJB_TAILGATE_STAGE_SCENES.scenes[0].image, caption: "Tailgate stage with the final print files" },
-  "creator-zone": { image: creatorZone.url, caption: "Supplied Bowl logo in a creator setting · not a Creator Zone design" },
   signage: { image: SJB_FEATHER_FLAG_SCENES.scenes[0].image, caption: "Feather flags in the plaza" },
   print: { image: print.url, caption: "Gift certificate · VOID example" },
-  "creator-references": { image: creatorReferences.url, caption: "Supplied bus-wrap study · future reference" },
+  "creator-references": { image: creatorReferences.url, caption: "Supplied bus-wrap study · next-year reference" },
   teams: { image: teams.url, caption: "Approved side-by-side matchup on a screen" },
   venue: { image: venue.url, caption: "Stadium policies poster · generic walkway, not the stadium" },
   "event-materials": { image: eventMaterials.url, caption: "Final matchup T-shirt artwork as a proof sheet" },

@@ -60,7 +60,6 @@ export function ProductionPage() {
           <Button asChild variant="outline" size="sm"><a href="#screen-loops">Screen-loop animations</a></Button>
           <Button asChild variant="outline" size="sm"><a href="#bar-takeovers">Bar takeover videos</a></Button>
           <Button asChild variant="outline" size="sm"><a href="#creator-zone-references">Next-year references</a></Button>
-          <Button asChild variant="outline" size="sm"><a href="/events/san-juan-bowl/creator-zone">Creator Zone · Influencer concepts</a></Button>
           <Button asChild variant="outline" size="sm"><Link to="/events/san-juan-bowl/tailgate" hash="el-gran-combo">El Gran Combo · Pre-game</Link></Button>
           <Button asChild variant="outline" size="sm"><a href="#myke-towers">Myke Towers · Halftime</a></Button>
         </nav>
@@ -118,7 +117,7 @@ export function ProductionPage() {
         <SjbPlayerCardTemplatesProduction />
         <section id="creator-zone-references" aria-labelledby="creator-zone-references-heading" className="mt-8 scroll-mt-48 border-y border-border py-6">
           <h2 id="creator-zone-references-heading" className="text-2xl font-semibold">Next-year references</h2>
-          <p className="mt-2 text-sm text-muted-foreground">Bus-wrap studies for next year only. Social media influencer (Creator Zone) concepts now have their own page.</p>
+          <p className="mt-2 text-sm text-muted-foreground">For next year only: bus-wrap studies and the Creator Zone social media influencer area. Neither is part of this year’s event.</p>
           <div className="mt-5 grid gap-6 md:grid-cols-3">
             {[
               { hash: "bus-wrap-references", title: "Next year · Bus-wrap studies", status: "FUTURE REFERENCE ONLY", detail: "Four supplied examples. Not this year’s bus-window print package or approved future artwork.", image: SJB_BUS_WRAP_REFERENCES[0]?.image },
@@ -130,7 +129,7 @@ export function ProductionPage() {
               <Button asChild variant="outline" size="sm" className="mt-3"><a href={`#${reference.hash}`}><ArrowDown aria-hidden />View examples &amp; files</a></Button>
             </article>)}
           </div>
-          <Button asChild variant="outline" size="sm" className="mt-5"><a href="/events/san-juan-bowl/creator-zone">Creator Zone · Influencer concepts page<ExternalLink aria-hidden /></a></Button>
+          <Button asChild variant="outline" size="sm" className="mt-5"><a href="/events/san-juan-bowl/creator-zone">Next year · Creator Zone influencer concepts<ExternalLink aria-hidden /></a></Button>
         </section>
 
       </main>

@@ -18,7 +18,8 @@ describe("Focused Bowl area browsing", () => {
       expect(staging).toBeDefined();
       act(() => staging?.click());
       const creator = Array.from(container.querySelectorAll("button")).find(button => button.textContent?.includes("Creator Zone"));
-      expect(creator?.disabled).toBe(true);
+      expect(creator).toBeUndefined();
+      expect(container.textContent ?? "").not.toMatch(/creator zone/i);
       expect(container.querySelector('a[href*="creator-zone"]')).toBeNull();
       expect(container.querySelector('a[href*="main-stage"]')).toBeNull();
     } finally { act(() => root.unmount()); vi.unstubAllGlobals(); }

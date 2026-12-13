@@ -533,16 +533,6 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
     tools: SJB_TAILGATE_AREA_TOOLS.map(([label, hash]) => ({ label, detail: SJB_TAILGATE_SECTIONS.find(section => section.id === hash)?.sentence ?? "", link: { to: SJB_TAILGATE_PATH, hash } })),
   },
   {
-    id: "creator-zone", title: "Creator Zone", summary: "Social media influencer area concepts: walls, backdrops and editable test kits — not approved production artwork.",
-    tools: [
-      { label: "Creator Zone · Influencer concepts page", detail: "Designer baseline, interactive walls and open requirements.", link: { to: "/events/san-juan-bowl/creator-zone", hash: "creator-zone" } },
-      { label: "Creator Zone · Wall & backdrop demos", detail: "Eleven saved demo references with previews and Canva sources.", link: { to: "/events/san-juan-bowl/creator-zone", hash: "creator-zone-demos" } },
-      { label: "Creator Zone · Editable test kits", detail: "Twelve supplied Football / Fun test comps with AI and SVG source packs.", link: { to: "/events/san-juan-bowl/creator-zone", hash: "creator-zone-kits" } },
-      { label: "Creator Zone · Live files", detail: "Existing designer locations and Canva concept links.", link: { to: "/events/san-juan-bowl/creator-zone", hash: "live-files" } },
-      { label: "Creator Zone · Open items", detail: "Unresolved requirements from the production register.", link: { to: "/events/san-juan-bowl/creator-zone", hash: "open-items" } },
-    ],
-  },
-  {
     id: "marketing",
     title: "Social artwork",
     summary: "Campaign pictures, multi-size ad sets and email artwork.",
@@ -607,9 +597,14 @@ export const SJB_EVENT_AREAS: EventAreaGroup[] = [
     ],
   },
   {
-    id: "creator-references", title: "References", summary: "Separate future bus-wrap studies — not approved production artwork.",
+    id: "creator-references", title: "Next year", summary: "Future references only: bus-wrap studies and the Creator Zone influencer area — not approved production artwork.",
     tools: [
       { label: "Next-year references · Bus wraps", detail: "Four future studies, separate from this year’s bus-window artwork.", link: { to: "/events/san-juan-bowl/production", hash: "bus-wrap-references" } },
+      { label: "Next year · Creator Zone · Influencer concepts page", detail: "Designer baseline, interactive walls and open requirements.", link: { to: "/events/san-juan-bowl/creator-zone", hash: "creator-zone" } },
+      { label: "Next year · Creator Zone · Wall & backdrop demos", detail: "Eleven saved demo references with previews and Canva sources.", link: { to: "/events/san-juan-bowl/creator-zone", hash: "creator-zone-demos" } },
+      { label: "Next year · Creator Zone · Editable test kits", detail: "Twelve supplied Football / Fun test comps with AI and SVG source packs.", link: { to: "/events/san-juan-bowl/creator-zone", hash: "creator-zone-kits" } },
+      { label: "Next year · Creator Zone · Live files", detail: "Existing designer locations and Canva concept links.", link: { to: "/events/san-juan-bowl/creator-zone", hash: "live-files" } },
+      { label: "Next year · Creator Zone · Open items", detail: "Unresolved requirements from the production register.", link: { to: "/events/san-juan-bowl/creator-zone", hash: "open-items" } },
     ],
   },
   {

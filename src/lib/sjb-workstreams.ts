@@ -131,7 +131,7 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
   },
   {
     id: 'home-hero-area-plates', name: 'Event home hero — area plate rotation', tier: 3, status: 'in review', updated: '2026-12-13',
-    liveFile: { label: 'Seven graded 21:9 plates · 2880 × 1237 WebP (artistic renders)' },
+    liveFile: { label: 'Five graded 21:9 plates · 2880 × 1237 WebP (artistic renders)' },
     previews: SJB_HERO_PLATES.map((p) => ({ label: p.label, url: p.src })),
     links: [{ label: 'Bowl home', url: '/events/san-juan-bowl' }],
     specs: ['2880 × 1237 WebP, 21:9, one shared colour grade, left side darkened for the copy. Provenance: artistic render, not event photography.'],
@@ -280,7 +280,7 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     open: ["Beach set not yet in Dropbox.", "Wording is placeholder.", "Beach edition uses sand and tint colours outside the brand palette.", "No bleed, pole pocket or grommets drawn."],
   },
   {
-    id: "creator-zone", name: "Creator Zone (influencer area)", tier: 3, status: "concept", updated: "2026-12-03",
+    id: "creator-zone", name: "Next year · Creator Zone (influencer area)", tier: 3, status: "concept", updated: "2026-12-03",
     liveFile: { label: "Canva interactive walls and booth kits" },
     previews: SJB_RECENT_CANVA_ADMIN_BACKDROPS.filter((design) => ["DAHcnBwf_mM", "DAHcnGeNFN4"].includes(design.id)).flatMap((design) => design.pages.map((page) => ({ label: `${design.title} · ${page.label}`, url: page.image }))),
     links: [

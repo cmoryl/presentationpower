@@ -1,12 +1,12 @@
-// Event home hero area plates: seven graded 21:9 artistic renders (Tier 3,
+// Event home hero area plates: five graded 21:9 artistic renders (Tier 3,
 // provenance 'artistic-render', not event photography). Venue/city from SJB_EVENT.
-// Game day, Tailgate, Creator Zone, Merch Mercado and Beach were re-rendered clean on 2026-12-13: brand-new settings,
+// Game day, Tailgate, Merch Mercado and Beach were re-rendered clean on 2026-12-13: brand-new settings,
 // with the final stage scene, price lists, feather flags and supplied logo placed unchanged
 // (scripts/sjb-hero-plates). Earlier weathered versions stay stored but retired.
+// The Creator Zone plate left the banner on 2026-12-13: Creator Zone is a next-year reference only.
 import { SJB_EVENT } from "./san-juan-bowl";
 import gameDay from "@/assets/sjb-hero-plates/sjb-hero-01-game-day-clean-2880x1237.webp.asset.json";
 import tailgate from "@/assets/sjb-hero-plates/sjb-hero-02-tailgate-clean-2880x1237.webp.asset.json";
-import creatorZone from "@/assets/sjb-hero-plates/sjb-hero-04-creator-zone-clean-2880x1237.webp.asset.json";
 import merch from "@/assets/sjb-hero-plates/sjb-hero-merch-mercado-container-staged-en-2880x1237.webp.asset.json";
 import beach from "@/assets/sjb-hero-plates/sjb-hero-06-beach-clean-2880x1237.webp.asset.json";
 import vs from "@/assets/sjb-hero-plates/sjb-hero-08-vs.webp.asset.json";
@@ -24,7 +24,6 @@ export const SJB_HERO_PLATES_PROVENANCE = "artistic-render" as const;
 export const SJB_HERO_PLATES: readonly SjbHeroPlate[] = [
   { id: "game-day", label: "Game day", place: SJB_EVENT.venue, src: gameDay.url, link: "/events/san-juan-bowl/stadium" },
   { id: "tailgate", label: "Tailgate", place: "Plaza de la Independencia", src: tailgate.url, link: "/events/san-juan-bowl/tailgate" },
-  { id: "creator-zone", label: "Creator Zone", src: creatorZone.url, link: "/events/san-juan-bowl/creator-zone" },
   { id: "merch-mercado", label: "Merch Mercado", place: "Tailgate", src: merch.url, link: "/events/san-juan-bowl/tailgate" },
   { id: "beach", label: "Beach", src: beach.url },
   { id: "old-san-juan", label: SJB_EVENT.city, src: oldSanJuan.url },

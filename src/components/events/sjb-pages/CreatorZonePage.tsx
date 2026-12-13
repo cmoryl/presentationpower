@@ -22,7 +22,7 @@ export function CreatorZonePage() {
     "creator-zone-kits": SJB_CREATOR_ZONE_KIT_OVERVIEWS[0]?.image ?? "",
     "live-files": baseline?.url ?? "",
   } : {};
-  return <SjbAreaPage openingVariant="compact" assetArea="Creator Zone" title="Creator Zone · Social media influencer concepts" caption="Concept designs for the influencer area · Not approved production artwork"
+  return <SjbAreaPage openingVariant="compact" assetArea="Creator Zone" title="Next year · Creator Zone influencer concepts" caption="Next-year reference only · Concept designs for the influencer area · Not approved production artwork"
     {...(isAdmin && baseline ? { hero: { image: baseline.url, label: baseline.label } } : {})}
     navPreviews={navPreviews}
     sections={SJB_CREATOR_AREA_SECTIONS.map(section => ({ ...section, content:
