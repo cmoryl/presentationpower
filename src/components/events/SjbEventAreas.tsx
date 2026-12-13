@@ -9,7 +9,7 @@ import { Button, Input } from "@/design-system/element";
 import { sjbNavPillars, type SjbNavPillar } from "@/lib/sjb-nav-pillars";
 import { SJB_COLORS } from "@/lib/san-juan-bowl";
 import "@fontsource/barlow-condensed/700-italic.css";
-import { SJB_AREA_SCENES, SJB_AREA_SCENE_NOTE } from "@/lib/sjb-area-scenes";
+import { SJB_AREA_LINK_SCENES, SJB_AREA_SCENES, SJB_AREA_SCENE_NOTE, sjbAreaLinkKey } from "@/lib/sjb-area-scenes";
 import { useSessionUser } from "@/hooks/use-session-user";
 import { SjbSectionIcon } from "./SjbSectionIcon";
 
@@ -23,6 +23,11 @@ export function SjbEventAreas() {
   const [pillarId, setPillarId] = useState(pillars[0]?.id ?? "");
   const [query, setQuery] = useState("");
   const search = query.trim().toLowerCase();
+  // Link under the pointer or keyboard focus: its own example replaces the card picture while it is pointed at.
+  const [pointed, setPointed] = useState<{ area: string; key: string } | null>(null);
+  const linkScene = (tool: SjbNavTool) => SJB_AREA_LINK_SCENES[sjbAreaLinkKey(tool.link as { to: string; hash?: string })];
+  // Fetch a card's link pictures the first time the card is pointed at, so the swap is instant.
+  const warm = (tools: readonly SjbNavTool[]) => { for (const tool of tools) { const scene = linkScene(tool); if (scene) new Image().src = scene.image; } };
   const navy = hex("navy"), gold = hex("gold");
   const active = pillars.find(p => p.id === pillarId) ?? pillars[0];
   const shortLabel = (areaTitle: string, label: string) => label.startsWith(`${areaTitle} · `) ? label.slice(areaTitle.length + 3) : label;
@@ -32,8 +37,11 @@ export function SjbEventAreas() {
     return area.tools.filter(tool => areaHit || `${tool.label} ${tool.detail}`.toLowerCase().includes(search)).map(tool => ({ pillar: p, area, tool }));
   }));
 
-  const linkRow = (areaTitle: string, tool: SjbNavTool, prefix?: string) => <li key={`${prefix ?? ""}${tool.label}`} className="min-w-0">
-    <Link {...tool.link} preload="intent" title={tool.detail} className="sjb-areas-link group">
+  const linkRow = (areaTitle: string, tool: SjbNavTool, prefix?: string, areaId?: string) => {
+    const key = sjbAreaLinkKey(tool.link as { to: string; hash?: string });
+    const point = areaId && linkScene(tool) ? { onMouseEnter: () => setPointed({ area: areaId, key }), onMouseLeave: () => setPointed(null), onFocus: () => setPointed({ area: areaId, key }), onBlur: () => setPointed(null) } : {};
+    return <li key={`${prefix ?? ""}${tool.label}`} className="min-w-0">
+    <Link {...tool.link} preload="intent" title={tool.detail} className="sjb-areas-link group" {...point}>
       <span className="min-w-0 flex-1">
         {prefix && <span className="block text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{prefix}</span>}
         <span className="block text-sm font-semibold text-foreground">{shortLabel(areaTitle, tool.label)}</span>
@@ -42,6 +50,7 @@ export function SjbEventAreas() {
       <span aria-hidden className="sjb-areas-link-arrow"><ArrowRight className="h-4 w-4" /></span>
     </Link>
   </li>;
+  };
   const totalLinks = pillars.reduce((n, p) => n + p.areas.reduce((m, area) => m + area.tools.length, 0), 0);
 
   return (
@@ -92,13 +101,15 @@ export function SjbEventAreas() {
             {active.areas.map((area, index) => {
               const scene = area.tools.length ? SJB_AREA_SCENES[area.id] : undefined;
               const first = area.tools[0];
-              const picture = <div className="sjb-areas-picture aspect-[16/10] w-full overflow-hidden">
+              const swap = pointed?.area === area.id ? SJB_AREA_LINK_SCENES[pointed.key] : undefined;
+              const picture = <div className="sjb-areas-picture relative aspect-[16/10] w-full overflow-hidden">
+                {scene && swap && <img key={swap.image} src={swap.image} alt="" className="sjb-areas-swap absolute inset-0 h-full w-full object-cover" />}
                 {scene ? <img src={scene.image} alt={`${area.title}: ${scene.caption}`} loading="lazy" className="h-full w-full object-cover" /> : <span className="flex h-full flex-col items-center justify-center gap-2 text-muted-foreground"><SjbSectionIcon section={active.icon} className="h-7 w-7" /><span className="text-xs">{first ? "Preview to follow" : "Coming soon"}</span></span>}
               </div>;
-              return <article key={area.id} aria-label={area.title} className="sjb-areas-row grid min-w-0 gap-4 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] sm:gap-6">
+              return <article key={area.id} aria-label={area.title} onMouseEnter={() => warm(area.tools)} onFocus={() => warm(area.tools)} className="sjb-areas-row grid min-w-0 gap-4 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] sm:gap-6">
                 <div className={`min-w-0 ${first ? "" : "hidden sm:block"}`}>
                   {first ? <Link {...first.link} preload="intent" aria-label={`Explore ${area.title}`} className="block rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">{picture}</Link> : picture}
-                  {scene && <p className="mt-1.5 text-[11px] leading-snug text-muted-foreground" title={SJB_AREA_SCENE_NOTE}>{scene.caption} · <span className="whitespace-nowrap">Realistic example</span></p>}
+                  {scene && <p className="mt-1.5 text-[11px] leading-snug text-muted-foreground" title={SJB_AREA_SCENE_NOTE} aria-live="off">{(swap ?? scene).caption} · <span className="whitespace-nowrap">Realistic example</span></p>}
                 </div>
                 <div className="min-w-0">
                   <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
@@ -113,7 +124,7 @@ export function SjbEventAreas() {
                       ? <Button asChild size="sm" className="sjb-areas-open shrink-0"><Link {...first.link} preload="intent">Open<span className="sr-only"> {area.title}</span><ArrowUpRight className="h-4 w-4" /></Link></Button>
                       : <Button disabled variant="outline" size="sm" className="shrink-0"><span className="sr-only">{area.title} · </span>Coming soon</Button>}
                   </div>
-                  {first && <ul className="mt-3 grid gap-x-6 gap-y-1 sm:grid-cols-2 xl:grid-cols-3">{area.tools.map(tool => linkRow(area.title, tool))}</ul>}
+                  {first && <ul className="mt-3 grid gap-x-6 gap-y-1 sm:grid-cols-2 xl:grid-cols-3">{area.tools.map(tool => linkRow(area.title, tool, undefined, area.id))}</ul>}
                 </div>
               </article>;
             })}

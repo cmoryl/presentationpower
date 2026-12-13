@@ -1822,6 +1822,10 @@ html:has(.sjb-content-theme) { scroll-behavior: smooth; }
 .sjb-areas-num { flex-shrink: 0; margin-top: 0.1rem; padding: 0.2rem 0.5rem 0.25rem; background: var(--sjb-navy); color: var(--sjb-gold); font: italic 700 1.1rem/1 "Barlow Condensed", sans-serif; border-bottom: 2px solid var(--sjb-gold); }
 .sjb-areas-picture img { transition: scale 0.5s ease; }
 .sjb-areas-row:hover .sjb-areas-picture img { scale: 1.04; }
+/* A pointed-at link fades its own example in over the card picture. */
+.sjb-areas-swap { z-index: 1; animation: sjb-areas-swap 0.35s ease both; }
+@keyframes sjb-areas-swap { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sjb-areas-swap { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .sjb-areas-picture img { transition: none; } .sjb-areas-row:hover .sjb-areas-picture img { scale: 1; } }
 .sjb-areas-open { background: var(--sjb-navy); color: var(--sjb-gold); font: italic 700 1rem/1 "Barlow Condensed", sans-serif; letter-spacing: 0.06em; text-transform: uppercase; }
 .sjb-areas-open:hover { background: var(--sjb-gold); color: var(--sjb-navy); }

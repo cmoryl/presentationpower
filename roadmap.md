@@ -912,3 +912,4 @@
 - [x] Recent updates bar + Event areas: one rendered navy turf ground runs from under the slider controls through the whole Event areas opening band (December 13).
 - [x] Recent updates cards: gold-ruled date, condensed italic title (two lines) and description held to three lines so every card is the same height (December 13).
 - [x] Team pages on phones: section strip pinned to the very top as a slim navy bar in the Bowl look, swipe to browse; extra arrows removed (December 13).
+- [x] Event areas: pointing at a sub-area link swaps the card picture to that link's own realistic example (29 new pictures + reused stage/entrance/merch/flag scenes); private, restricted and Sonesta-screen links keep the main picture (December 13).
