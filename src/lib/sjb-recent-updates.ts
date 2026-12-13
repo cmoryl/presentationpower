@@ -42,7 +42,7 @@ const bowlKitDate = new Date(`${bowlKit.released}T00:00:00Z`).toLocaleDateString
 });
 
 export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
-  { title: 'Feather flags · Realistic scenes', detail: 'All three flag designs side by side at golden hour, midday and blue hour. Supplied artwork at its real proportions, illustrative surroundings, with enlarged viewing and scene downloads.', date: 'Dec 12, 2026', image: SJB_FEATHER_FLAG_SCENES.scenes[0].image, link: { to: '/events/san-juan-bowl/production', hash: 'feather-flag-scenes' } },
+  { title: 'Feather flags · Realistic scenes', detail: 'All three designs as tapered feather flags, side by side at golden hour, midday and blue hour. Supplied artwork at its real proportions, illustrative surroundings, with enlarged viewing and scene downloads.', date: 'Dec 12, 2026', image: SJB_FEATHER_FLAG_SCENES.scenes[0].image, link: { to: '/events/san-juan-bowl/production', hash: 'feather-flag-scenes' } },
   { title: 'Step and repeat · Realistic scenes', detail: 'White and light blue outdoors; yellow and navy in a reception setting. Current square artwork, illustrative surroundings, with enlarged viewing and scene downloads.', date: 'Dec 12, 2026', image: SJB_STEP_REPEAT_SCENES.scenes[0].image, link: { to: '/events/san-juan-bowl/sponsors', hash: 'step-and-repeat-scenes' } },
   {
     title: "Tailgate stage · Final print files",

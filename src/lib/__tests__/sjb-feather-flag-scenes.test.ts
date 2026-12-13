@@ -10,6 +10,8 @@ describe('Feather flag illustrative scenes', () => {
     expect(SJB_FEATHER_FLAG_SCENES.scenes.map(s => s.id)).toEqual(['golden-hour', 'midday', 'blue-hour']);
     expect(SJB_FEATHER_FLAG_SCENES.sizeLabel).toBe('24.5 × 105.5 in each');
     expect(SJB_FEATHER_FLAG_SCENES.note.startsWith('Visualisation only')).toBe(true);
+    expect(SJB_FEATHER_FLAG_SCENES.note).toContain('feather (beach) flags');
+    expect(SJB_FEATHER_FLAG_SCENES.note).toContain('tapers back to the pole');
   });
   it('registers every scene as a separate picture and leaves the flag work in progress', () => {
     const work = SJB_WORKSTREAMS.find(w => w.id === 'feather-flags');
