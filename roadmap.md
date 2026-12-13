@@ -875,3 +875,6 @@
 
 ## Current Bowl build review · December 13 UTC
 - [x] Review current app and public-share pages, desktop/phone layouts, navigation, artwork, downloads, release labels and Bowl-specific tests; record confirmed findings without changing artwork or approvals. Report: docs/SJB-CURRENT-REVIEW-2026-12-13.md (58 page checks, 565 passing / 14 failing Bowl checks; no app changes).
+
+## Step-and-repeat realistic scenes
+- [x] Create four current Option B colour scenes, preserve square artwork and existing release status, add enlarged viewing/downloads on Sponsors and share, and update source/asset/register listings; desktop/phone enlargement and actual JPG downloads verified.

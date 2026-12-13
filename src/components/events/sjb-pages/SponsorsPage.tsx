@@ -5,6 +5,8 @@ import { SJB_SPONSORS } from '@/lib/sjb-sponsors';
 import { SJB_STEP_REPEAT, SJB_STEP_REPEAT_COLOURS } from '@/lib/sjb-step-repeat';
 import { SjbNotForRelease } from './SjbNotForRelease';
 import { SjbBackdropOptions } from './SjbBackdropOptions';
+import { SJB_STEP_REPEAT_SCENES } from '@/lib/sjb-step-repeat-scenes';
+import { ProductionVisuals } from './ProductionVisuals';
 
 interface BackdropDownloadsProps {
   name: string;
@@ -38,6 +40,11 @@ export function SponsorsPage() {
     <section id="step-and-repeat" className="mt-8 scroll-mt-40">
       <h2 className="text-xl font-semibold">Step and repeat · {SJB_STEP_REPEAT.sizeLabel}</h2>
       <p className="mt-1 text-sm text-muted-foreground">TransPerfect, San Juan Bowl, share.com and Casino del Mar in an even 6 × 6 checkerboard (Option B, chosen by the team): the Bowl shield alternates with sponsor logos sized to equal visual weight. Each version has a live Canva file where logos can be moved or resized. Bleed and finishing to be confirmed with the printer.</p>
+      <section id="step-and-repeat-scenes" data-step-repeat-scenes className="mt-6 scroll-mt-40">
+        <h3 className="text-lg font-semibold">{SJB_STEP_REPEAT_SCENES.title}</h3>
+        <p className="mt-2 max-w-4xl text-sm text-muted-foreground">{SJB_STEP_REPEAT_SCENES.note}</p>
+        <ProductionVisuals layout="wide" visuals={SJB_STEP_REPEAT_SCENES.scenes.map(scene => ({ label: scene.label, image: scene.image, source: `${SJB_STEP_REPEAT_SCENES.sizeLabel} · Current Option B artwork · Visualisation only`, download: scene.file, downloadLabel: 'Scene JPG' }))} />
+      </section>
       <div className="relative mt-4 max-w-xl overflow-hidden rounded-md border border-border pt-8 sm:pt-9">
         <img src={SJB_STEP_REPEAT.preview} alt="Step and repeat backdrop with TransPerfect, San Juan Bowl and Share.com logos" className="block w-full" />
         <SjbNotForRelease variant="overlay" />

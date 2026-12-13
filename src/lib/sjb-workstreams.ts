@@ -1,6 +1,7 @@
 import { SJB_TAILGATE_STAGE_FINAL, SJB_TAILGATE_STAGE_FINAL_PIECES, SJB_TAILGATE_STAGE_FINAL_OPEN_ITEMS } from './sjb-tailgate-stage-final';
 import { SJB_TEAM_PAGE_HEROES } from './sjb-team-page-heroes';
 import { SJB_STEP_REPEAT } from "@/lib/sjb-step-repeat";
+import { SJB_STEP_REPEAT_SCENES } from './sjb-step-repeat-scenes';
 import { SJB_PLAYER_PROFILE_TEMPLATES, SJB_PLAYER_PROFILE_CANVA } from './sjb-player-profiles';
 import { SJB_TEAM_CARD_ASSETS, SJB_TEAM_CARD_CANVA, SJB_TEAM_CARD_NAMES, SJB_TEAM_CARD_ORDER, SJB_TEAM_CARD_UPDATED } from './sjb-team-cards';
 import { SJB_COLORS, SJB_EVENT } from "./san-juan-bowl";
@@ -208,9 +209,10 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     open: [...SJB_TAILGATE_STAGE_FINAL_OPEN_ITEMS, ...SJB_TAILGATE_ENTRY_FINAL_OPEN_ITEMS, "Vendor to confirm quantities, substrate, seams, pockets, grommets, installation and proof before production. TransPerfect's review and vendor print approval are not recorded."],
   },
   {
-    id: "step-repeat", name: "Step and repeat · 8 × 8 ft", tier: 2, status: "in progress", updated: "2026-12-11",
+    id: "step-repeat", name: "Step and repeat · 8 × 8 ft", tier: 2, status: "in progress", updated: "2026-12-12",
     liveFile: { label: "sjb-step-repeat-8x8ft.svg (vector, 1:1 at 96 × 96 in)" },
-    links: SJB_STEP_REPEAT.files.map((f) => ({ label: f.label, url: f.url })),
+    previews: SJB_STEP_REPEAT_SCENES.scenes.map(scene => ({ label: `Visualisation only · ${scene.label}`, url: scene.image })),
+    links: [...SJB_STEP_REPEAT.files.map((f) => ({ label: f.label, url: f.url })), ...SJB_STEP_REPEAT_SCENES.scenes.map(scene => ({ label: `Scene JPG · ${scene.label} · Not for print`, url: scene.image }))],
     specs: ["96 × 96 in; 48 staggered placements with each of four marks appearing 12 times.", "Bowl badge 8.5 in tall; TransPerfect wordmark 12 in wide; official share.com wordmark 10.5 in wide, unchanged cream/pink paths from the official website. Separate navy contrast plates on white, sky and yellow; navy has no additional plate."],
     direction: ["December 11 v4: replaced the incorrect supplied share. mark with the full share.com SVG from https://share.com/assets/share-header-logo-D_aYexg4.svg, preserving its paths and colours. Balanced offset rows replace the former obvious diagonal cycle. White, sky, yellow and navy previews, SVGs, 96-inch PDFs and matching ZIPs refreshed together. Original files preserved; not a print approval.", "December 10: TransPerfect asked for an 8 × 8 ft step and repeat with the TransPerfect, Bowl and Share.com logos; Casino del Mar added the same day as a vector redraw of the supplied PNG; light blue, yellow and navy versions added with logos switched per ground. The earlier one-place-per-row diagonal pattern is superseded by v4."],
     open: ["Confirm bleed, pole pockets/grommets and material with the printer.", "Confirm Share.com approves placement."],

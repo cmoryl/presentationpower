@@ -1,4 +1,5 @@
 import { SJB_TAILGATE_ENTRY_FINAL, SJB_TAILGATE_ENTRY_FINAL_PIECES } from './sjb-tailgate-entry-final';
+import { SJB_STEP_REPEAT_SCENES } from './sjb-step-repeat-scenes';
 import { SJB_TAILGATE_STAGE_FINAL, SJB_TAILGATE_STAGE_FINAL_PIECES } from './sjb-tailgate-stage-final';
 import { SJB_TEAM_HELMETS, SJB_TEAM_HELMET_NOTE } from "@/lib/sjb-team-helmets";
 import { SJB_STAGE_ILLUSTRATOR_SETS } from './sjb-stage-illustrator';
@@ -166,6 +167,7 @@ const TEAM_LOGO_SOURCE_ASSETS: readonly SjbSelectableAsset[] = SJB_TEAM_LOGO_DOW
 
 /** Everything except availability-dependent Set 5 artwork. */
 export const SJB_SELECTABLE_CORE_ASSETS: readonly SjbSelectableAsset[] = [
+  ...SJB_STEP_REPEAT_SCENES.scenes.map(scene => ({ id: `step-repeat-scene-${scene.id}`, label: `Step and repeat scene · ${scene.label}`, file: scene.file, url: scene.image, preview: scene.image, group: 'Step-repeat-scenes', source: 'TransPerfect · Illustrative scene · Not for print', note: SJB_STEP_REPEAT_SCENES.note })),
   { id: `${SS.id}-png`, label: `${SS.title} · VS · PNG`, file: `${SS.filename}.png`, url: SS.image, preview: SS.image, group: 'Sonesta-screen', source: SS.status, note: SS.note },
   { id: `${SS.id}-svg`, label: `${SS.title} · earlier welcome design · SVG`, file: `${SS.previous.filename}.svg`, url: SS.previous.svg, preview: SS.previous.image, group: 'Sonesta-screen', source: SS.status, note: 'Earlier welcome-burst vector design, kept for reference.' },
   ...SJB_APP_BACKGROUNDS.map(output => ({ id: `app-${output.id}`, label: `App · ${output.title}`, file: output.file, url: output.image, preview: output.image, group: 'App-backgrounds', source: 'Saved Canva artwork · refreshed December 10', note: `${output.width} × ${output.height} px · metadata-clean PNG. Original live Canva design retained.` })),

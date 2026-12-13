@@ -1,4 +1,5 @@
 import { SJB_TAILGATE_ENTRY_FINAL, SJB_TAILGATE_ENTRY_FINAL_PIECES, SJB_TAILGATE_ENTRY_FINAL_OPEN_ITEMS } from './sjb-tailgate-entry-final';
+import { SJB_STEP_REPEAT_SCENES } from './sjb-step-repeat-scenes';
 /** Designer handoff is a projection of existing sources, never a second artwork authority. */
 import { SJB_TAILGATE_STAGE_FINAL, SJB_TAILGATE_STAGE_FINAL_PIECES, SJB_TAILGATE_STAGE_FINAL_OPEN_ITEMS } from './sjb-tailgate-stage-final';
 import { sjbCanvaDesignId, sjbCanvaEditable } from './sjb-canva-editable';
@@ -57,6 +58,7 @@ const teamDesignerFile = (team: 'home' | 'away'): SjbDesignerFile => {
   };
 };
 const SJB_DESIGNER_FILE_SOURCES: readonly SjbDesignerFile[] = [
+  ...SJB_STEP_REPEAT_SCENES.scenes.map(scene => ({ id: `step-repeat-scene-${scene.id}`, title: `Step and repeat scene · ${scene.label}`, area: 'Print & event materials' as const, state: 'Visualisation only · Not for print', updated: SJB_STEP_REPEAT_SCENES.updated, image: scene.image, note: SJB_STEP_REPEAT_SCENES.note, files: [{ label: 'Scene JPG · Visualisation only', url: scene.image, kind: 'source' as const }] })),
   ...SJB_STEP_REPEAT_OPTIONS.flatMap(option => option.colours.map(colour => ({
     id: `step-repeat-${option.key}-${colour.key}`, title: `Step and repeat · ${option.name} · ${colour.name} · 8 × 8 ft`,
     area: 'Print & event materials' as const, state: 'In progress · Not for release', updated: '2026-12-11', image: colour.preview,

@@ -19,6 +19,7 @@ import { SJB_TEAM_TRIFOLD } from "./sjb-team-trifold";
 import { SJB_MERCH_PRICING } from "./sjb-merch-prices";
 import { SJB_REGISTRATION_CUBE_REVIEWS } from "./sjb-event-signs";
 import { SJB_TEAM_PAGE_HEROES } from "./sjb-team-page-heroes";
+import { SJB_STEP_REPEAT_SCENES } from './sjb-step-repeat-scenes';
 
 export interface SjbRecentUpdate {
   title: string;
@@ -40,6 +41,7 @@ const bowlKitDate = new Date(`${bowlKit.released}T00:00:00Z`).toLocaleDateString
 });
 
 export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
+  { title: 'Step and repeat · Realistic scenes', detail: 'White and light blue outdoors; yellow and navy in a reception setting. Current square artwork, illustrative surroundings, with enlarged viewing and scene downloads.', date: 'Dec 12, 2026', image: SJB_STEP_REPEAT_SCENES.scenes[0].image, link: { to: '/events/san-juan-bowl/sponsors', hash: 'step-and-repeat-scenes' } },
   {
     title: "Tailgate stage · Final print files",
     detail: "The final stage set: four strips, two team pennants, the lower front and the top badge, with the proof sheet, print notes and three realistic plaza scenes showing the files to scale and a realistic scene of each piece in place. Earlier versions are no longer listed.",
