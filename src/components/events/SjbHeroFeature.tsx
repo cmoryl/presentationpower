@@ -18,7 +18,6 @@ const DRIFT_REVERSE: Record<SjbHeroFeatureId, boolean> = {
   "team-fresno-state": false,
   pregame: true,
   halftime: false,
-  performers: true,
 };
 
 const TEAM: Partial<Record<SjbHeroFeatureId, SjbTeamId>> = { "team-south-alabama": "south-alabama", "team-fresno-state": "fresno-state" };
