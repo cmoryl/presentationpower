@@ -116,7 +116,7 @@ export function SjbHero() {
             <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 motion-reduce:animate-none" style={{ background: gold }} /><span className="relative inline-flex h-2 w-2 rounded-full" style={{ background: gold }} /></span>
             {SJB_EVENT.matchupLabel}
           </p>
-          <div className="sjb-hero-rise relative mt-4 max-w-[900px] [--d:120ms] min-[1200px]:max-w-[min(900px,calc(100vw-47.5rem))]">
+          <div className="sjb-hero-wordmark sjb-hero-rise relative mt-4 max-w-[900px] [--d:120ms] min-[1200px]:max-w-[min(900px,calc(100vw-47.5rem))]">
             <h1 aria-label={SJB_EVENT.shortName}>
               <SjbHeroLettering face={colours.face} shadow={colours.shadow} aria-hidden className="block h-auto w-full" />
             </h1>
@@ -169,7 +169,7 @@ export function SjbHero() {
             width, so 10px around a 64px mark, 12px around 80px, 20px around
             128px. It leads the stack on phone and sits top-right on desktop. */}
         {logo && (
-          <div className={`absolute right-3 top-3 z-10 p-2.5 transition-opacity duration-700 sm:right-6 sm:top-6 sm:p-3 md:p-5 lg:right-10 ${PLATES[i]?.feature ? "opacity-0" : ""}`}>
+          <div className={`sjb-hero-logo absolute right-3 top-3 z-10 p-2.5 transition-opacity duration-700 sm:right-6 sm:top-6 sm:p-3 md:p-5 lg:right-10 ${PLATES[i]?.feature ? "opacity-0" : ""}`}>
             <img src={logo.svg} alt="TransPerfect San Juan Bowl logo — white-outline mark for dark backgrounds"
               className="h-16 w-16 object-contain sm:h-20 sm:w-20 md:h-28 md:w-28" />
           </div>
