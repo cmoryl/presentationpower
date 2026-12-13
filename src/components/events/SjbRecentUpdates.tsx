@@ -10,6 +10,7 @@ import { SjbNotForRelease } from "@/components/events/sjb-pages/SjbNotForRelease
 import { canShowBowlAreaLink } from "@/lib/sjb-area-links";
 import endzoneSanJuan from "@/assets/sjb-recent-field/sjb-endzone-san-juan-turf.webp.asset.json";
 import endzoneBowl from "@/assets/sjb-recent-field/sjb-endzone-bowl-turf.webp.asset.json";
+import sidelineTurf from "@/assets/sjb-recent-field/sjb-sideline-turf.webp.asset.json";
 
 const gold = SJB_COLORS.find((c) => c.id === "gold")?.hex;
 const navy = SJB_COLORS.find((c) => c.id === "navy")?.hex;
@@ -143,14 +144,15 @@ export function SjbRecentUpdates() {
       </div>
       {rail("bottom")}
       </div>
-      <div className="mt-3 flex items-center justify-center gap-3">
+      {/* Sideline apron: AI-rendered navy turf (decoration only) carrying the controls, fading into the Event areas band below. */}
+      <div data-recent-sideline className="sjb-site-band sjb-sideline flex items-center justify-center gap-3" style={{ "--field": navy, "--field-mark": gold, backgroundImage: `url(${sidelineTurf.url})` } as CSSProperties}>
         <Button variant="ghost" size="icon" aria-label="Previous update" onClick={() => go(active - 1)}><ChevronLeft aria-hidden /></Button>
         <Button variant="ghost" size="icon" aria-label={playing ? "Pause slider" : "Play slider"} onClick={() => setPlaying((p) => !p)}>{playing ? <Pause aria-hidden /> : <Play aria-hidden />}</Button>
-        <p aria-live="off" className="min-w-16 text-center text-sm font-semibold tabular-nums text-muted-foreground sm:hidden">{active + 1} / {n}</p>
+        <p aria-live="off" className="min-w-16 text-center text-sm font-semibold tabular-nums text-white/80 sm:hidden">{active + 1} / {n}</p>
         <div className="hidden max-w-[70vw] flex-wrap justify-center gap-1.5 sm:flex">
         {updates.map((u, idx) => (
           <button key={u.title} type="button" aria-label={`Go to ${u.title}`} aria-current={idx === active}
-            onClick={() => go(idx)} className={`h-1.5 rounded-full transition-all ${idx === active ? "w-6 bg-primary" : "w-1.5 bg-border"}`} />
+            onClick={() => go(idx)} data-on={idx === active ? "" : undefined} className={`sjb-sideline-dot h-1.5 rounded-full transition-all ${idx === active ? "w-6" : "w-1.5"}`} />
         ))}
       </div>
         <Button variant="ghost" size="icon" aria-label="Next update" onClick={() => go(active + 1)}><ChevronRight aria-hidden /></Button>

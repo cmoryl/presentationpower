@@ -1782,7 +1782,15 @@ html:has(.sjb-content-theme) { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { .sjb-field-marker, .sjb-field-hover, .sjb-field-yard, .sjb-field-yard::before, .sjb-field-rail::before { transition: none; } .sjb-field-yard[data-on] { scale: none; } }
 
 /* Bowl home · Event areas: navy opening band with pennant category tabs, then the chosen category's areas. */
-.sjb-areas-band { position: relative; margin-top: 2.5rem; background-image: repeating-linear-gradient(115deg, transparent 0 46px, color-mix(in srgb, var(--sjb-white) 3.5%, transparent) 46px 92px); }
+/* Recent updates · sideline apron: rendered navy turf under the field carrying the slider controls; its foot fades to the Event areas navy. */
+.sjb-sideline { position: relative; isolation: isolate; padding-block: 1.1rem 2.4rem; background-color: var(--field); background-size: cover; background-position: center; color: #fff; }
+.sjb-sideline::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, color-mix(in srgb, #000 38%, transparent), transparent 22%, transparent 45%, var(--field) 100%); }
+.sjb-sideline button { color: #fff; }
+.sjb-sideline button:hover, .sjb-sideline button:focus-visible { background: color-mix(in srgb, #fff 14%, transparent); color: var(--field-mark); }
+.sjb-sideline-dot { background: color-mix(in srgb, #fff 38%, transparent); }
+.sjb-sideline-dot:hover { background: #fff; }
+.sjb-sideline-dot[data-on] { background: var(--field-mark); box-shadow: 0 0 0.5rem var(--field-mark); }
+.sjb-areas-band { position: relative; margin-top: 0; background-image: repeating-linear-gradient(115deg, transparent 0 46px, color-mix(in srgb, var(--sjb-white) 3.5%, transparent) 46px 92px); }
 .sjb-areas-title { display: flex; align-items: center; gap: 0.9rem; }
 .sjb-areas-title::before, .sjb-areas-heading::before { content: ""; flex-shrink: 0; width: 0.6rem; height: 0.8em; background: var(--sjb-gold); transform: skewX(-14deg); }
 .sjb-areas-heading { display: flex; align-items: center; gap: 0.7rem; }
