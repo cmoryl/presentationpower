@@ -1,6 +1,7 @@
 // Shared San Juan Bowl micro-site masthead: one dark game-night band (stadium
 // plate, grit, Light-social lettering) plus the Bowl section nav, so every Bowl
 // page reads as one site inside Element. Facts only from SJB_EVENT.
+import { SjbLanguageSwitch } from "./SjbLanguage";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useSessionUser } from "@/hooks/use-session-user";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
@@ -220,6 +221,7 @@ export function SjbSiteNav({ className = "" }: { className?: string }) {
         </ul>
         </nav>
         {edges.right && <Button variant="ghost" size="icon" aria-label="Next Bowl sections" title="Next Bowl sections" onClick={() => browse(1)} className="shrink-0 rounded-none text-white hover:bg-white/10 hover:text-white"><ChevronRight aria-hidden /></Button>}
+        <SjbLanguageSwitch className="sjb-lang--nav" />
       </div>
     </>
   );

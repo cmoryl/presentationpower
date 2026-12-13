@@ -1,3 +1,4 @@
+import { useFollowSjbLang, sjbLanguageFirst } from "@/lib/sjb-language";
 import { useState } from "react";
 import { Download, ExternalLink } from "lucide-react";
 import { SjbShareLinkButton, SjbShell } from "@/components/events/SjbShare";
@@ -21,10 +22,11 @@ const wide = (rows: readonly { kind: string; image: string }[]) => rows.find(row
 
 export function BillboardsPage() {
   const [lang, setLang] = useState("all");
+  const siteLang = useFollowSjbLang(() => {});
   const [tod, setTod] = useState<"day" | "dusk">("day");
   const synced = useCanvaSynced(SJB_SELECTED_BILLBOARDS.map(board => board.id));
   const art = (id: string) => synced(id, selectedBillboardArtwork(id));
-  const boards = SJB_SELECTED_BILLBOARDS.filter(b => lang === "all" || b.lang === lang);
+  const boards = sjbLanguageFirst(SJB_SELECTED_BILLBOARDS.filter(b => lang === "all" || b.lang === lang), siteLang, b => (b.lang === "es" ? "es" : "en"));
   // Set previews come from the same saved artwork each section shows below.
   const first = SJB_SELECTED_BILLBOARDS[0];
   const preview: Record<string, string | undefined> = { talent: wide(SJB_TALENT_BANNER), matchup: wide(SJB_ENTERTAINMENT_BANNER), teams: SJB_TEAM_BILLBOARDS[0]?.image, selected: first && art(first.id), looks: SJB_BILLBOARD_BANNERS[0]?.image };
@@ -107,7 +109,7 @@ export function BillboardsPage() {
       <section id="billboard-looks" aria-labelledby="bb-banners" className="scroll-mt-48 space-y-6">
         <h2 id="bb-banners" className="text-xl font-semibold">Digital billboard banners</h2>
         <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2">
-          {SJB_BILLBOARD_BANNERS.filter(b => lang === "all" || b.lang === lang).map(b => <figure key={b.id} className="space-y-3">
+          {sjbLanguageFirst(SJB_BILLBOARD_BANNERS.filter(b => lang === "all" || b.lang === lang), siteLang, b => (b.lang === "es" ? "es" : "en")).map(b => <figure key={b.id} className="space-y-3">
             <Dialog>
               <DialogTrigger asChild><Button variant="ghost" className="h-auto w-full p-0 hover:bg-transparent" aria-label={`Enlarge banner ${b.w} × ${b.h} ${b.lang}`}><img src={b.image} width={b.w} height={b.h} alt={b.alt} className="h-auto w-full rounded-sm border border-border" /></Button></DialogTrigger>
               <DialogContent className="max-w-[min(96vw,1600px)] p-3"><DialogTitle className="text-sm">{b.look} · {b.w.toLocaleString()} × {b.h.toLocaleString()}</DialogTitle><img src={b.image} alt={b.alt} className="max-h-[85vh] w-full object-contain" /></DialogContent>

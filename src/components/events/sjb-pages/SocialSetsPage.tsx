@@ -1,3 +1,4 @@
+import { useFollowSjbLang } from "@/lib/sjb-language";
 import { useState } from "react";
 import { Download, ExternalLink } from "lucide-react";
 import { Badge, Button } from "@/design-system/element";
@@ -12,6 +13,7 @@ export interface SocialSetsPageProps { className?: string }
 export function SocialSetsPage({ className = "" }: SocialSetsPageProps) {
   const share = useSjbShare();
   const [lang, setLang] = useState<"en" | "es">("en");
+  useFollowSjbLang(setLang);
   return <SjbShell><main className={`mx-auto max-w-6xl px-4 py-6 sm:px-6 ${className}`}>
     <h1 className="text-3xl font-bold">Social sets</h1>
     <p className="mt-2 max-w-2xl text-muted-foreground">Each set is one ad made in every size you need. Pick a set, choose a language, then download the picture for the place you're posting.</p>

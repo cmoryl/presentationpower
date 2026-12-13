@@ -1,3 +1,4 @@
+import { useFollowSjbLang } from "@/lib/sjb-language";
 import { useState } from "react";
 import { Download } from "lucide-react";
 import { Button } from "@/design-system/element";
@@ -6,6 +7,7 @@ import { SJB_MOBILE_TICKET_BANNER, SJB_MOBILE_TICKET_BANNER_DESCRIPTION, SJB_MOB
 /** Approved Ticketera digital-ticket header strip; always listed first among Ticketera sizes. */
 export function SjbMobileTicketBanner() {
   const [lang, setLang] = useState<"en" | "es">("en");
+  useFollowSjbLang(setLang);
   const items = SJB_MOBILE_TICKET_BANNER.filter(i => i.lang === lang);
   return <section id="mobile-ticket-banner" aria-labelledby="mobile-ticket-banner-heading" className="mb-10 scroll-mt-48 space-y-4">
     <div className="flex flex-wrap items-start justify-between gap-3">

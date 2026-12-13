@@ -52,7 +52,7 @@ export function SjbAreaPage({ title, caption, hero, sections, className = "", as
     breakpoint.addEventListener?.("change", update);
     return () => breakpoint.removeEventListener?.("change", update);
   }, []);
-  const navOffset = () => (nav.current && window.matchMedia?.("(min-width: 1024px)").matches ? 0 : nav.current?.offsetHeight ?? 0);
+  const navOffset = () => nav.current?.offsetHeight ?? 0;
   const headerBottom = () => Math.max(0, ...[...document.querySelectorAll<HTMLElement>("[data-app-shell] > header, .sjb-site-nav--stuck")].map(h => h.getBoundingClientRect().bottom));
   const align = (id: string, behavior: ScrollBehavior = "instant") => {
     const target = document.getElementById(id);
@@ -132,7 +132,7 @@ export function SjbAreaPage({ title, caption, hero, sections, className = "", as
         {Object.entries(counts).map(([status, n]) => <div key={status} className="flex items-baseline gap-2"><dt className="text-muted-foreground">{status}</dt><dd className="font-semibold tabular-nums">{n}</dd></div>)}
       </dl>}
     </header>
-    <div className={compact ? "lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-8" : "lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-10"}>
+    <div>
       <nav ref={nav} aria-label={`${title.split(" · ")[0]} sections`} className="sjb-area-nav sjb-area-nav--field">
         <p className="sjb-area-nav-heading">On this page <span>{String(sections.length).padStart(2, "0")}</span></p>
         <details className="sjb-area-nav-disclosure">

@@ -1,3 +1,4 @@
+import { useFollowSjbLang } from '@/lib/sjb-language';
 import { forwardRef, useState, type HTMLAttributes } from 'react';
 import { Download, FolderOpen, LoaderCircle } from 'lucide-react';
 import { toast } from 'sonner';
@@ -30,6 +31,7 @@ function SetDownloads({ set }: { set: SjbDevelopmentSet }) {
 export interface SocialDevelopmentImageryProps extends HTMLAttributes<HTMLElement> {}
 export const SocialDevelopmentImagery = forwardRef<HTMLElement, SocialDevelopmentImageryProps>(function SocialDevelopmentImagery({ className = '', ...props }, ref) {
   const [lang, setLang] = useState<'en' | 'es'>('en');
+  useFollowSjbLang(setLang);
   return <section ref={ref} {...props} className={`min-w-0 ${className}`} aria-labelledby="development-imagery-title">
     <div className="flex flex-wrap items-center justify-between gap-3"><h2 id="development-imagery-title" className="text-2xl font-bold">{lang === 'en' ? 'Development imagery · By social set' : 'Imágenes de desarrollo · Por colección'}</h2><div className="flex gap-1" aria-label="Imagery language"><Button size="sm" variant={lang === 'en' ? 'default' : 'outline'} aria-pressed={lang === 'en'} onClick={() => setLang('en')}>EN</Button><Button size="sm" variant={lang === 'es' ? 'default' : 'outline'} aria-pressed={lang === 'es'} onClick={() => setLang('es')}>ES</Button></div></div>
     <p className="mt-2 text-sm text-muted-foreground">{lang === 'en' ? 'Native-size extracted imagery · Metadata-clean downloads · Source snapshots, not print approval' : 'Imágenes extraídas a tamaño original · Descargas sin metadatos · No implica aprobación de impresión'}</p>

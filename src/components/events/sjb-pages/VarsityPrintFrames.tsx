@@ -1,3 +1,4 @@
+import { useFollowSjbLang } from "@/lib/sjb-language";
 import { useState } from "react";
 import { Download, ExternalLink, Layers } from "lucide-react";
 import { Button } from "@/design-system/element";
@@ -10,6 +11,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 export interface VarsityPrintFramesProps { hideCanva?: boolean }
 export function VarsityPrintFrames({ hideCanva = false }: VarsityPrintFramesProps) {
   const [lang, setLang] = useState<Lang>("en");
+  useFollowSjbLang(setLang);
   const [style, setStyle] = useState<"cream" | "white">("cream");
   const white = style === "white";
   const es = lang === "es";

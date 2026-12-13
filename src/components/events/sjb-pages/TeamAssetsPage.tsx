@@ -1,3 +1,4 @@
+import { useFollowSjbLang } from '@/lib/sjb-language';
 import { useState, type CSSProperties } from 'react';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { ArrowRight, Download, ExternalLink } from 'lucide-react';
@@ -37,6 +38,7 @@ export function TeamAssetsPage({ teamId }: TeamAssetsPageProps) {
   const { facts, side } = sjbTeam(teamId);
   const hero = SJB_TEAM_PAGE_HEROES[teamId];
   const [lang, setLang] = useState<'EN' | 'ES'>('EN');
+  useFollowSjbLang(site => setLang(site === 'es' ? 'ES' : 'EN'));
   const catalogue = sjbMasterAssets(removedSet5, removedMaster);
   const assets = sjbTeamAssets(teamId, indexedMasterAssets(catalogue, staff, share).filter(a => !removedMaster.includes(a.id)), staff);
   const removedUrls = new Set(sjbMasterAssets(removedSet5).filter(a => removedMaster.includes(a.id)).map(a => a.url));

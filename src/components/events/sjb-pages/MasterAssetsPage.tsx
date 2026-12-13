@@ -1,3 +1,4 @@
+import { sjbLanguageFirst, useSjbLang } from '@/lib/sjb-language';
 import { useLocation } from '@tanstack/react-router';
 import { useSessionUser } from '@/hooks/use-session-user';
 import { SJB_ASSET_INDEX, SJB_ASSET_AREAS, SJB_ASSET_STATUSES, SJB_ASSET_KINDS, indexedMasterAssets, filterBowlAssets } from '@/lib/sjb-asset-index';
@@ -76,7 +77,8 @@ export function MasterAssetsPage() {
     const removed = new Set(removedMaster);
     return sjbMasterAssets(removedSet5).filter(asset => removed.has(asset.id));
   }, [removedSet5, removedMaster]);
-  const filteredAssets = assets.filter(asset => { const row = indexed.get(asset.url); return !row || filterBowlAssets([row], { area, status, kind, language, showArchive }).length > 0; });
+  const siteLang = useSjbLang();
+  const filteredAssets = sjbLanguageFirst(assets.filter(asset => { const row = indexed.get(asset.url); return !row || filterBowlAssets([row], { area, status, kind, language, showArchive }).length > 0; }), siteLang, asset => { const declared = indexed.get(asset.url)?.language; return declared === 'ES' ? 'es' : declared === 'EN' ? 'en' : null; });
   const artwork = groupSjbArtwork(filteredAssets);
   const extraGroups = [...new Set(assets.map(asset => asset.group))].filter(id => !groups.some(group => group.id === id)).map(id => ({ id, name: id.replace(/^Area-/, ''), note: 'Existing area registry · Original files and release restrictions unchanged.', zip: '' }));
   const availableGroups = [...groups, ...extraGroups].filter(group => filteredAssets.some(asset => asset.group === group.id));

@@ -2,6 +2,7 @@
 // (app and share) with a slide-up menu of every section plus jump links for the page on
 // show. Destinations come from the existing registries (sjbNavPillars, SJB_SHARE_TABS);
 // nothing here grants access or adds a destination of its own.
+import { SjbLanguageSwitch, SjbTranslator } from "./SjbLanguage";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import * as Dialog from "@radix-ui/react-dialog";
@@ -112,6 +113,7 @@ export function SjbMobileDock() {
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       {/* Bowl-styled back-to-top; the generic round one is hidden on Bowl pages (sjb-mobile.css). */}
+      <SjbTranslator />
       <BackToTop className="sjb-top" style={tokens} label="Top" />
       <nav data-sjb-dock aria-label="San Juan Bowl quick menu" className="sjb-dock" style={tokens}>
         {tabs.map((t) => {
@@ -135,6 +137,7 @@ export function SjbMobileDock() {
             <span aria-hidden className="sjb-sheet-grip" />
             <div className="flex items-center gap-3">
               <Dialog.Title className="sjb-sheet-title min-w-0 flex-1 truncate">{SJB_EVENT.shortName}</Dialog.Title>
+              <SjbLanguageSwitch />
               <Dialog.Close className="sjb-sheet-close" aria-label="Close menu"><X className="size-5" aria-hidden /></Dialog.Close>
             </div>
             <label className="sjb-sheet-search">

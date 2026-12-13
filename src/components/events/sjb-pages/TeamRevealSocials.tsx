@@ -1,3 +1,4 @@
+import { useFollowSjbLang } from "@/lib/sjb-language";
 import { useState } from "react";
 import { Download, ExternalLink } from "lucide-react";
 import { Button } from "@/design-system/element";
@@ -16,6 +17,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 /** Public section: the current matchup reveal (home LEFT, away RIGHT). Canva links are open to all users, /share included. The Georgia Southern set is archived in data, not shown. */
 export function TeamRevealSocials() {
   const [lang, setLang] = useState<Lang>("en");
+  useFollowSjbLang(setLang);
   const es = lang === "es";
   const share = useSjbShare();
   const title = `${SJB_EVENT.home.name} vs ${SJB_EVENT.away.name}`;

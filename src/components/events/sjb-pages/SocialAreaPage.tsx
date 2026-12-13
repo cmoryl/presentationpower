@@ -1,3 +1,4 @@
+import { useFollowSjbLang } from '@/lib/sjb-language';
 import { Button, Badge } from '@/design-system/element';
 import { useState } from 'react';
 import { Link } from '@tanstack/react-router';
@@ -26,6 +27,7 @@ import { SJB_SELECTED_BILLBOARDS, selectedBillboardArtwork } from '@/lib/sjb-sel
 export function SocialAreaPage() {
   const share = useSjbShare(); const user = useSessionUser();
   const [language, setLanguage] = useState<'en' | 'es'>('en');
+  useFollowSjbLang(setLanguage);
   const matchup = [...SJB_TEAM_MATCHUP_STACKED, ...SJB_TEAM_MATCHUP_SIDE].filter(item => item.kind === 'social');
   const talent = SJB_TALENT_BANNER.filter(s => s.lang === 'en' && s.kind === 'social');
   const recent = sjbLatestFirst([
