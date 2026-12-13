@@ -10,7 +10,6 @@ import { SjbNotForRelease } from "@/components/events/sjb-pages/SjbNotForRelease
 import { canShowBowlAreaLink } from "@/lib/sjb-area-links";
 import endzoneSanJuan from "@/assets/sjb-recent-field/sjb-endzone-san-juan-turf.webp.asset.json";
 import endzoneBowl from "@/assets/sjb-recent-field/sjb-endzone-bowl-turf.webp.asset.json";
-import sidelineTurf from "@/assets/sjb-recent-field/sjb-sideline-turf.webp.asset.json";
 
 const gold = SJB_COLORS.find((c) => c.id === "gold")?.hex;
 const navy = SJB_COLORS.find((c) => c.id === "navy")?.hex;
@@ -144,8 +143,8 @@ export function SjbRecentUpdates() {
       </div>
       {rail("bottom")}
       </div>
-      {/* Sideline apron: AI-rendered navy turf (decoration only) carrying the controls, fading into the Event areas band below. */}
-      <div data-recent-sideline className="sjb-site-band sjb-sideline flex items-center justify-center gap-3" style={{ "--field": navy, "--field-mark": gold, backgroundImage: `url(${sidelineTurf.url})` } as CSSProperties}>
+      {/* Sideline apron carrying the controls: transparent, so the Event areas band's rendered turf (drawn up under it) shows through as one ground. */}
+      <div data-recent-sideline className="sjb-site-band sjb-sideline flex items-center justify-center gap-3" style={{ "--field": navy, "--field-mark": gold } as CSSProperties}>
         <Button variant="ghost" size="icon" aria-label="Previous update" onClick={() => go(active - 1)}><ChevronLeft aria-hidden /></Button>
         <Button variant="ghost" size="icon" aria-label={playing ? "Pause slider" : "Play slider"} onClick={() => setPlaying((p) => !p)}>{playing ? <Pause aria-hidden /> : <Play aria-hidden />}</Button>
         <p aria-live="off" className="min-w-16 text-center text-sm font-semibold tabular-nums text-white/80 sm:hidden">{active + 1} / {n}</p>

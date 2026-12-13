@@ -2,6 +2,7 @@
 // link at once; search jumps straight to matching links across all categories.
 // Destinations and access remain registry-owned.
 import { useState, type CSSProperties } from "react";
+import sidelineTurf from "@/assets/sjb-recent-field/sjb-sideline-turf.webp.asset.json";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Search, X } from "lucide-react";
 import { Button, Input } from "@/design-system/element";
@@ -45,8 +46,8 @@ export function SjbEventAreas() {
 
   return (
     <section aria-labelledby="bowl-areas" data-bowl-areas className="sjb-areas" style={{ "--sjb-navy": navy, "--sjb-gold": gold, "--sjb-sky": hex("sky"), "--sjb-white": "#fff" } as CSSProperties}>
-      {/* Navy opening band: title, search and the six categories as pennant tabs. */}
-      <div className="sjb-site-band sjb-team-dark sjb-areas-band px-[max(1.25rem,calc(50vw-550px+2rem))] pt-10">
+      {/* AI-rendered navy turf (decoration only) runs from under the slider controls through this band. Opening band: title, search and the six categories as pennant tabs. */}
+      <div className="sjb-site-band sjb-team-dark sjb-areas-band px-[max(1.25rem,calc(50vw-550px+2rem))] pt-10" style={{ "--areas-turf": `url(${sidelineTurf.url})` } as CSSProperties}>
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div className="min-w-0">
             <p className="sjb-team-eyebrow">Explore the Bowl · {plural(totalLinks, "link")}</p>
