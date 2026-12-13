@@ -872,3 +872,6 @@
 - Bowl home: Event areas restyled (navy opening band, pennant category tabs, gold/white/sky stripe, numbered area rows)
 - Bowl pages: one menu + one layered animated banner per page; the second navy title band is now a slim intro line
 - [x] Apply the shared compact layered opening to Tailgate, Production, Creator Zone and Stadium; preserve artwork in expandable overviews and existing access restrictions.
+
+## Current Bowl build review · December 13 UTC
+- [x] Review current app and public-share pages, desktop/phone layouts, navigation, artwork, downloads, release labels and Bowl-specific tests; record confirmed findings without changing artwork or approvals. Report: docs/SJB-CURRENT-REVIEW-2026-12-13.md (58 page checks, 565 passing / 14 failing Bowl checks; no app changes).
