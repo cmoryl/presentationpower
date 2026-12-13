@@ -917,3 +917,8 @@
 ## Bowl continuous visual flow · December 13
 - [x] Blend the recent-updates turf into the entire Event areas section and its listings; remove the mistaken page-to-page band, preserving the existing menus and links.
 - [x] Verify category changes, search and continuous backgrounds at 390 and 1195 px; no overflow or page errors, seven focused tests pass.
+
+## Bowl phone interaction review · December 13
+- [x] Review 41 Bowl pages signed out at 320, 393, 430, 852x393 (sideways) and 768 px touch, plus enlarged text, reduced motion, menu, Back gesture, search, jumps and keyboard-open height.
+- [x] Fix: Back gesture closes the menu; menu search covers this page's sections; sideways phones get the bottom bar and a full-height menu; six area categories as a two-column grid; home banner swipe, Pause button and taller slide markers; labels fit at 320 px and enlarged text; touch tablets get 16 px fields, 11 px text floor and 44 px buttons.
+- [ ] Not done: signed-in pages unchecked (no sign-in available); team banners load 2160 px pictures on phones (about 4 s blank on a slow link); team title clips at 150% text size; menu search does not look inside other pages.

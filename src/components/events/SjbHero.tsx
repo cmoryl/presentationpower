@@ -2,7 +2,7 @@
 // Facts come only from SJB_EVENT; colours only from SJB_COLORS.
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Pause, Play } from "lucide-react";
 import { useSessionUser } from "@/hooks/use-session-user";
 import { CalendarPlus, ExternalLink, Ticket, MapPin, BadgeCheck, Handshake, Mail } from "lucide-react";
 import { Button } from "@/design-system/element";
@@ -61,7 +61,11 @@ export function SjbHero() {
   useEffect(() => {
     try { setColours(readSjbHeroColours(localStorage.getItem(SJB_HERO_COLOUR_KEY))); } catch { /* Storage may be disabled. */ }
   }, []);
-  const [paused, setPaused] = useState(false);
+  const [hoverPaused, setPaused] = useState(false);
+  // Touch has no hover, so the slides also stop on a visible Pause button and move on a sideways swipe.
+  const [held, setHeld] = useState(false);
+  const paused = hoverPaused || held;
+  const swipe = useRef<{ x: number; y: number } | null>(null);
   const [reduced, setReduced] = useState(false);
   const userId = useSessionUser();
   const { pathname } = useLocation();
@@ -91,6 +95,13 @@ export function SjbHero() {
   return (
     <section ref={heroRef} data-sjb-masthead aria-label={SJB_EVENT.name}
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
+      onTouchStart={(e) => { const t = e.touches[0]; swipe.current = t ? { x: t.clientX, y: t.clientY } : null; }}
+      onTouchEnd={(e) => {
+        const from = swipe.current, t = e.changedTouches[0]; swipe.current = null;
+        if (!from || !t || PLATES.length < 2) return;
+        const dx = t.clientX - from.x, dy = t.clientY - from.y;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 2) setI((v) => (v + (dx < 0 ? 1 : PLATES.length - 1)) % PLATES.length);
+      }}
       onFocus={() => setPaused(true)} onBlur={(e) => { if (!heroRef.current?.contains(e.relatedTarget as Node)) setPaused(false); }} style={{ background: navy, fontFamily: BOWL_FONT }} className="sjb-site-band relative overflow-hidden text-white [--sjb-art-h:58vw] sm:[--sjb-art-h:min(43vw,420px)] min-[1200px]:[--sjb-art-h:0px]">
       <SjbSiteNav className="sjb-site-nav--top" />
       {/* Everything below the menu shares one stage, so key art never slides under the menu bar. */}
@@ -180,10 +191,14 @@ export function SjbHero() {
           </div>
         ))}
       </div>
-      <div data-allow-small-tap className="relative flex gap-1.5 px-6 pb-4 pt-2 sm:px-10">
+      <div data-allow-small-tap className="relative flex items-center gap-1.5 px-6 pb-2 pt-0 sm:px-10">
+        <button type="button" data-hero-pause aria-pressed={held} aria-label={held ? "Play the slides" : "Pause the slides"} onClick={() => setHeld((v) => !v)}
+          className="-ml-3 grid size-11 shrink-0 place-items-center text-white/80 hover:text-white focus-visible:outline-2 focus-visible:outline-white">
+          {held ? <Play className="size-4" aria-hidden /> : <Pause className="size-4" aria-hidden />}
+        </button>
         {PLATES.map((p, n) => (
           <button key={p.id} type="button" aria-label={p.plate ? `Show ${p.plate.label}` : p.label ? `Show ${p.label} background` : `Show background ${n + 1}`} aria-current={n === i}
-            onClick={() => setI(n)} className="relative h-6 min-w-0 flex-1 max-w-8 focus-visible:outline-2 focus-visible:outline-white">
+            onClick={() => setI(n)} className="relative h-11 min-w-0 flex-1 max-w-8 focus-visible:outline-2 focus-visible:outline-white">
             <span aria-hidden className="absolute inset-x-0 top-1/2 block h-1 -translate-y-1/2 overflow-hidden rounded-full" style={{ background: "rgba(255,255,255,.3)" }}>
             {n === i && <span key={`${i}`} aria-hidden className="sjb-progress absolute inset-y-0 left-0" style={{ background: gold, animationDuration: `${SLIDE_MS}ms`, animationPlayState: paused ? "paused" : "running" }} />}
             </span>

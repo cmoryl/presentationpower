@@ -46,6 +46,18 @@ export function SjbMobileDock() {
   const share = pathname.startsWith("/share/");
 
   useEffect(() => { setOpen(false); }, [pathname, hash]);
+  // The phone Back gesture closes the open menu instead of leaving the page: the menu holds one history
+  // entry of its own (added past the router, same address), handed back when it closes any other way.
+  useEffect(() => {
+    if (!open) return;
+    try { History.prototype.pushState.call(window.history, { ...(window.history.state ?? {}), sjbMenu: true }, ""); } catch { return; }
+    const onPop = () => setOpen(false);
+    window.addEventListener("popstate", onPop);
+    return () => {
+      window.removeEventListener("popstate", onPop);
+      if ((window.history.state as { sjbMenu?: boolean } | null)?.sjbMenu) window.history.back();
+    };
+  }, [open]);
   // Bowl colours for the page's own phone section strips (sjb-mobile.css), which sit outside this component.
   useEffect(() => {
     if (!bowl) return;
@@ -76,6 +88,7 @@ export function SjbMobileDock() {
 
   const q = query.trim().toLowerCase();
   const shown = groups.map((g) => ({ ...g, links: q ? g.links.filter((l) => `${l.label} ${l.detail} ${l.area} ${g.label}`.toLowerCase().includes(q)) : g.links })).filter((g) => g.links.length > 0);
+  const shownJumps = q ? jumps.filter((j) => j.label.toLowerCase().includes(q)) : jumps;
   const teamPath = (team: "south-alabama" | "fresno-state") => sjbPagePath(team, share);
   const homePath = share ? sjbPagePath("kit", true) : "/events/san-juan-bowl";
   const tabs = [
@@ -86,11 +99,13 @@ export function SjbMobileDock() {
   ];
   const onTab = tabs.some((t) => pathname.replace(/\/$/, "") === t.to);
   const jump = (id: string) => {
+    // The menu's own history entry becomes the section's address, so Back returns to where the visitor was.
+    const { sjbMenu: _menu, ...state } = (window.history.state ?? {}) as Record<string, unknown>;
+    window.history.replaceState(state, "", `#${id}`);
     setOpen(false);
     window.setTimeout(() => {
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-      history.replaceState(history.state, "", `#${id}`);
     }, 80);
   };
 
@@ -130,13 +145,13 @@ export function SjbMobileDock() {
           </div>
           <div className="sjb-sheet-body">
             {!q && here && (
-              <p className="sjb-sheet-here"><MapPin className="size-4 shrink-0" aria-hidden /><span className="min-w-0 truncate">You are in <strong>{here.g.label}</strong>{here.l.label !== here.g.label && <> · {here.l.label}</>}</span></p>
+              <p className="sjb-sheet-here"><MapPin className="size-4 shrink-0" aria-hidden /><span className="min-w-0">You are in <strong>{here.g.label}</strong>{here.l.label !== here.g.label && <> · {here.l.label}</>}</span></p>
             )}
-            {!q && jumps.length > 1 && (
+            {shownJumps.length > 0 && (q || jumps.length > 1) && (
               <section aria-label="On this page">
-                <h3 className="sjb-sheet-eyebrow">Jump to on this page</h3>
+                <h3 className="sjb-sheet-eyebrow">{q ? "On this page" : "Jump to on this page"}</h3>
                 <ul className="sjb-sheet-jumps">
-                  {jumps.map((j) => <li key={j.id}><button type="button" onClick={() => jump(j.id)}>{j.label}</button></li>)}
+                  {shownJumps.map((j) => <li key={j.id}><button type="button" onClick={() => jump(j.id)}>{j.label}</button></li>)}
                 </ul>
               </section>
             )}
@@ -147,7 +162,7 @@ export function SjbMobileDock() {
                 <section key={g.id} aria-label={g.label} className="sjb-sheet-group" data-open={expanded || undefined} data-here={hereGroup === g.id || undefined}>
                   <button type="button" className="sjb-sheet-group-head" aria-expanded={expanded} aria-controls={`sjb-sheet-${g.id}`} onClick={() => setOpenGroup(expanded ? null : g.id)}>
                     <span className="sjb-sheet-group-icon"><SjbSectionIcon section={g.icon} className="size-5" /></span>
-                    <span className="min-w-0 flex-1 truncate text-left">{g.label}</span>
+                    <span className="sjb-sheet-group-label min-w-0 flex-1 text-left">{g.label}</span>
                     <span className="sjb-sheet-group-count">{g.links.length}</span>
                     <ChevronDown className="sjb-sheet-group-chevron size-5 shrink-0" aria-hidden />
                   </button>
@@ -158,7 +173,7 @@ export function SjbMobileDock() {
                         const current = l.link.to === pathname && linkHash === hash;
                         return (
                           <li key={l.key}>
-                            <Link {...l.link} preload="intent" aria-current={current ? "location" : undefined} onClick={() => setOpen(false)} className="sjb-sheet-link">
+                            <Link {...l.link} replace preload="intent" aria-current={current ? "location" : undefined} onClick={() => { if (current) setOpen(false); }} className="sjb-sheet-link">
                               <span className="min-w-0 flex-1">
                                 <span className="block font-semibold leading-5">{l.label}</span>
                                 {l.detail && <span className="mt-0.5 line-clamp-1 block text-[13px] leading-[18px] opacity-70">{l.detail}</span>}
@@ -173,7 +188,7 @@ export function SjbMobileDock() {
                 </section>
               );
             })}
-            {shown.length === 0 && <p className="px-1 py-6 text-sm opacity-70">Nothing matches “{query}”.</p>}
+            {shown.length === 0 && shownJumps.length === 0 && <p className="px-1 py-6 text-sm opacity-70">Nothing matches “{query}”.</p>}
           </div>
         </Dialog.Content>
       </Dialog.Portal>
