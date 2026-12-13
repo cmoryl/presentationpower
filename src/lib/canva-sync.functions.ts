@@ -83,6 +83,7 @@ export const listCanvaSyncStatus = createServerFn({ method: "GET" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { canvaSyncTargets } = await import("@/lib/canva-sync-targets");
     const { SJB_CALENDAR_PICTURE_SAVED_AT } = await import("@/lib/sjb-social-calendar");
+    const { canvaFreshness, canvaSavedAt } = await import("@/lib/canva-sync-freshness");
     const targets = canvaSyncTargets();
     const { data, error } = await supabaseAdmin.from("canva_asset_sync").select("design_id, canva_updated_at, source_updated_at, synced_at, checked_at, last_error").in("design_id", targets.map((t) => t.id));
     if (error) throw new Error("Canva picture status could not be loaded. Please try again.");
@@ -90,9 +91,9 @@ export const listCanvaSyncStatus = createServerFn({ method: "GET" })
     return targets.map((t) => {
       const r = rows.get(t.id);
       const bundled = SJB_CALENDAR_PICTURE_SAVED_AT[t.id] ?? null;
-      const saved = r?.source_updated_at ?? r?.synced_at ?? bundled;
+      const saved = canvaSavedAt(r, bundled);
       const edited = r?.canva_updated_at ?? null;
-      const status = !edited ? "unchecked" : !saved || new Date(edited) > new Date(saved) ? "needs-update" : "up-to-date";
+      const status = canvaFreshness(edited, saved);
       return { id: t.id, group: t.group, canvaEditedAt: edited, siteSavedAt: saved, savedBy: r?.synced_at ? "sync" : bundled ? "original" : null, checkedAt: r?.checked_at ?? null, error: r?.last_error ?? null, status } as const;
     });
   });

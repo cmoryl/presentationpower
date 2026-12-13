@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { SJB_EVENT_AREAS, sjbEventAreas } from "../event-registry";
-import { canShowBowlAreaLink } from "../sjb-main-stage-area";
+import { canShowBowlAreaLink } from "../sjb-area-links";
 import { SJB_NAV_PILLARS } from "../sjb-nav-pillars";
 import { SJB_HERO_PLATES } from "../sjb-hero-plates";
 import { SJB_CREATOR_AREA_SECTIONS } from "../sjb-creator-area";

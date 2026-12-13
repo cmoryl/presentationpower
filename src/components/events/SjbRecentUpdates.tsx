@@ -7,7 +7,7 @@ import { SJB_RECENT_UPDATES } from "@/lib/sjb-recent-updates";
 import { SJB_COLORS } from "@/lib/san-juan-bowl";
 import { useSessionUser } from "@/hooks/use-session-user";
 import { SjbNotForRelease } from "@/components/events/sjb-pages/SjbNotForRelease";
-import { canShowBowlAreaLink } from "@/lib/sjb-main-stage-area";
+import { canShowBowlAreaLink } from "@/lib/sjb-area-links";
 
 const gold = SJB_COLORS.find((c) => c.id === "gold")?.hex;
 const navy = SJB_COLORS.find((c) => c.id === "navy")?.hex;

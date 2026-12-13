@@ -6198,6 +6198,13 @@ export type Database = {
       can_edit_signs: { Args: { _user_id: string }; Returns: boolean }
       can_edit_venue: { Args: { _user_id: string }; Returns: boolean }
       can_publish_event_assets: { Args: { _user_id: string }; Returns: boolean }
+      canva_sync_stored_files: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          created_at: string
+          name: string
+        }[]
+      }
       display_names: {
         Args: { _ids: string[] }
         Returns: {

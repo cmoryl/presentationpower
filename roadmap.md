@@ -895,3 +895,12 @@
 - [ ] Vendor and approval checks (bleed, tri-fold marks, #18 name, school-logo and artist approvals) wait on TransPerfect and vendors.
 - [x] Feather flags: three realistic scenes (golden hour, midday, blue hour) drawn as tapered feather (beach) flags with all three supplied designs at 24.5 × 105.5 in, listed under Production → Feather flags, designer files, Master Assets and recent updates; visualisation only, die line still with the vendor.
 - [x] Event knowledge: Bowl log entries rewritten in the form the sync reads, December 12 scene/flag/withdrawal lessons added, Bowl playbook (14 entries) added to the sync. Open: an admin runs the sync on the Event knowledge page and reviews the 23 Bowl learning signals on Approvals (needs a signed-in admin).
+
+## Bowl server-side clean-up (December 13)
+- [x] 1. Saved-picture address answers only for designs the pages show (withdrawn design refused, current one served: checked)
+- [x] 2. Seven unused Bowl components/modules and the old social template data deleted; main-stage leftover renamed to area links. Kept as archive records used by checks: Set 5 prompts, Tailgate B reference, old photo-wall review list
+- [x] 3. Withdrawn designs' stored pictures and records removed (374 → 76 records, 335 → 65 files, 163 MB → 32 MB); each update now clears the copy it replaces and the daily run tidies the rest
+- [x] 4. One shared out-of-date decision for the check, the queue and the Admin list
+- [x] 5. Private previews prepare only what the page shows
+- [x] 6. 25 old progress notes, the build-state folder and two stale Canva sign-in records cleared; abandoned sign-in attempts now clear themselves
+- [ ] Signed-in admin check of private previews (T-shirts, Creator Zone) blocked: test sign-in unavailable

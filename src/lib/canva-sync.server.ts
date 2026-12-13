@@ -5,6 +5,7 @@ import { accessToken, designUpdatedAt, exportDesign } from "@/lib/canva.server";
 import { hasAiLabel, isPng, stripJpegMetadata, stripPngMetadata } from "@/lib/strip-image-metadata";
 import { canvaSyncTarget, canvaSyncTargets } from "@/lib/canva-sync-targets";
 import { SJB_CALENDAR_PICTURE_SAVED_AT } from "@/lib/sjb-social-calendar";
+import { canvaFreshness, canvaSavedAt } from "@/lib/canva-sync-freshness";
 
 export type SyncCheck = { id: string; changed: boolean; canvaUpdatedAt: string | null; error?: string };
 
@@ -21,16 +22,15 @@ export async function checkDesigns(ids: string[]): Promise<SyncCheck[]> {
   const token = await accessToken();
   const { data: rows, error: readError } = await supabaseAdmin.from("canva_asset_sync").select("design_id, synced_at, source_updated_at").in("design_id", ids);
   if (readError) throw new Error("Saved Canva picture dates could not be read");
-  const synced = new Map((rows ?? []).map((r) => [r.design_id, r.source_updated_at ?? r.synced_at]));
+  const saved = new Map((rows ?? []).map((r) => [r.design_id, r]));
   return pool(ids, 2, async (id) => {
     try {
       const edited = await designUpdatedAt(token, id);
       if (edited == null) return { id, changed: false, canvaUpdatedAt: null, error: "Not found in the shared Canva account" };
-      const base = synced.get(id) ?? SJB_CALENDAR_PICTURE_SAVED_AT[id] ?? null;
-      const baseMs = base ? new Date(base).getTime() : 0;
+      const base = canvaSavedAt(saved.get(id), SJB_CALENDAR_PICTURE_SAVED_AT[id]);
       const { error: saveError } = await supabaseAdmin.from("canva_asset_sync").upsert({ design_id: id, canva_updated_at: new Date(edited).toISOString(), checked_at: new Date().toISOString(), last_error: null });
       if (saveError) throw new Error("The Canva check result could not be saved");
-      return { id, changed: edited > baseMs, canvaUpdatedAt: new Date(edited).toISOString() };
+      return { id, changed: canvaFreshness(edited, base) === "needs-update", canvaUpdatedAt: new Date(edited).toISOString() };
     } catch (e) {
       return { id, changed: false, canvaUpdatedAt: null, error: (e as Error).message };
     }
@@ -43,7 +43,7 @@ export type SyncResult =
 
 export async function syncDesigns(ids: string[]): Promise<SyncResult[]> {
   const token = await accessToken();
-  const { data: rows, error: readError } = await supabaseAdmin.from("canva_asset_sync").select("design_id, synced_at, bytes, canva_updated_at").in("design_id", ids);
+  const { data: rows, error: readError } = await supabaseAdmin.from("canva_asset_sync").select("design_id, synced_at, bytes, canva_updated_at, storage_path, page_paths").in("design_id", ids);
   if (readError) throw new Error("Previous Canva picture state could not be read");
   const prev = new Map((rows ?? []).map((r) => [r.design_id, r]));
   return pool(ids, 2, async (id): Promise<SyncResult> => {
@@ -79,6 +79,9 @@ export async function syncDesigns(ids: string[]): Promise<SyncResult[]> {
       if (latestEdited == null) throw new Error("The Canva source revision could not be verified after export");
       const { error } = await supabaseAdmin.from("canva_asset_sync").upsert({ design_id: id, synced_at: now, source_updated_at: new Date(sourceEdited).toISOString(), canva_updated_at: new Date(latestEdited).toISOString(), storage_path: path, page_paths: paths, format: t.format, bytes: clean.length, last_error: null, checked_at: now });
       if (error) throw new Error(error.message);
+      // The copy this one replaced is no longer shown anywhere; the daily clean-up catches any that fail here.
+      const replaced = [p?.storage_path, ...(p?.page_paths ?? [])].filter((old): old is string => !!old && !paths.includes(old));
+      if (replaced.length) await supabaseAdmin.storage.from("canva-sync").remove([...new Set(replaced)]);
       return { id, ok: true, bytes: clean.length, previousBytes: p?.bytes ?? null, previousSyncedAt: p?.synced_at ?? null, canvaUpdatedAt: p?.canva_updated_at ?? null, syncedAt: now,
         verified: [`${paths.length} page${paths.length > 1 ? "s" : ""} read back intact`, `Valid ${t.format.toUpperCase()} picture${paths.length > 1 ? "s" : ""}`, "No hidden AI labels"] };
     } catch (e) {
@@ -150,11 +153,7 @@ export const BG_CHECK_PER_RUN = 120;
 export const BG_SYNC_PER_RUN = 25;
 
 export function pendingIds(rows: { design_id: string; canva_updated_at: string | null; source_updated_at?: string | null; synced_at: string | null }[], bundled: Record<string, string>) {
-  return rows.filter((r) => {
-    if (!r.canva_updated_at) return false;
-    const base = r.source_updated_at ?? r.synced_at ?? bundled[r.design_id] ?? null;
-    return !base || new Date(r.canva_updated_at).getTime() > new Date(base).getTime();
-  }).map((r) => r.design_id);
+  return rows.filter((r) => canvaFreshness(r.canva_updated_at, canvaSavedAt(r, bundled[r.design_id])) === "needs-update").map((r) => r.design_id);
 }
 
 const isLimit = (m: string) => /\[429\]|rate limit|quota|limit/i.test(m);
@@ -182,6 +181,13 @@ export async function runBackgroundSync(trigger: "daily" | "manual") {
     }
   } catch (e) {
     stopped = (e as Error).message; problems.push({ id: null, error: stopped });
+  }
+  // Housekeeping: drop withdrawn designs' pictures and copies a newer update replaced.
+  try {
+    const { cleanCanvaStorage } = await import("@/lib/canva-sync-cleanup.server");
+    await cleanCanvaStorage();
+  } catch (e) {
+    problems.push({ id: null, error: (e as Error).message });
   }
   const { data: after, error: remainingReadError } = await supabaseAdmin.from("canva_asset_sync").select("design_id, canva_updated_at, source_updated_at, synced_at").in("design_id", ids);
   if (remainingReadError) throw new Error("Remaining Canva updates could not be read");

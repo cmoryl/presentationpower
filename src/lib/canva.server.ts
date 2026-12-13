@@ -29,6 +29,8 @@ export async function buildAuthorizeUrl(userId: string, origin: string, returnTo
   const challenge = b64url(
     new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier))),
   );
+  // Sign-in attempts are only valid for 15 minutes; abandoned ones are cleared here.
+  await supabaseAdmin.from("canva_oauth_states").delete().lt("created_at", new Date(Date.now() - 24 * 3600_000).toISOString());
   const { error } = await supabaseAdmin
     .from("canva_oauth_states")
     .insert({ state, verifier, user_id: userId, return_to: returnTo });
