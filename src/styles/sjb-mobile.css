@@ -46,8 +46,8 @@ body:has([data-sjb-dock]) button[aria-label="Back to top"]:not(.sjb-top) { displ
 }
 .sjb-dock-tab:active { transform: scale(0.94); background: rgb(255 255 255 / 0.08); }
 .sjb-dock-tab:focus-visible { outline: 2px solid var(--sjb-white); outline-offset: -3px; }
-.sjb-dock-tab[aria-current="page"], .sjb-dock-tab[data-state="open"] { color: var(--sjb-gold); }
-.sjb-dock-tab[aria-current="page"]::before {
+.sjb-dock-tab[aria-current="page"], .sjb-dock-tab[data-state="open"], .sjb-dock-tab[data-here] { color: var(--sjb-gold); }
+.sjb-dock-tab[aria-current="page"]::before, .sjb-dock-tab[data-here]::before {
   content: ""; position: absolute; top: -3px; left: 22%; right: 22%; height: 3px; background: var(--sjb-white); transform: skewX(-20deg);
 }
 .sjb-dock-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8125rem; font-weight: 700; font-style: italic; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; }
@@ -79,6 +79,26 @@ body:has([data-sjb-dock]) button[aria-label="Back to top"]:not(.sjb-top) { displ
 .sjb-sheet-jumps li { flex-shrink: 0; scroll-snap-align: start; }
 .sjb-sheet-jumps button { min-height: 2.75rem; padding-inline: 0.9rem; border: 1px solid var(--border); border-radius: 4px; background: var(--card); font-size: 0.875rem; font-weight: 600; white-space: nowrap; }
 .sjb-sheet-jumps button:active { background: var(--sjb-navy); color: var(--sjb-white); }
+/* Where you are, then one row per Bowl section that opens its own links. */
+.sjb-sheet-here { display: flex; align-items: center; gap: 0.5rem; margin: 0.6rem 0 0; padding: 0.6rem 0.75rem; border-left: 4px solid var(--sjb-gold); background: var(--muted); font-size: 0.875rem; }
+.sjb-sheet-group { margin-top: 0.4rem; }
+.sjb-sheet-group-head {
+  display: flex; inline-size: 100%; min-height: 3.5rem; align-items: center; gap: 0.75rem; padding: 0.4rem 0.75rem 0.4rem 0.5rem; border-radius: 4px;
+  background: var(--sjb-navy); color: var(--sjb-white); border-bottom: 3px solid transparent; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  font-family: "Barlow Condensed", sans-serif; font-size: 1.2rem; font-weight: 700; font-style: italic; letter-spacing: 0.03em; text-transform: uppercase;
+}
+.sjb-sheet-group-head:active { filter: brightness(1.35); }
+.sjb-sheet-group-head:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.sjb-sheet-group[data-open] .sjb-sheet-group-head, .sjb-sheet-group[data-here] .sjb-sheet-group-head { border-bottom-color: var(--sjb-gold); }
+.sjb-sheet-group[data-here] .sjb-sheet-group-head { color: var(--sjb-gold); }
+.sjb-sheet-group-icon { display: grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem; flex-shrink: 0; border-radius: 3px; background: rgb(255 255 255 / 0.1); transform: skewX(-10deg); }
+.sjb-sheet-group-icon > * { transform: skewX(10deg); }
+.sjb-sheet-group-count { min-inline-size: 1.75rem; padding: 0.15rem 0.4rem; border-radius: 3px; background: rgb(255 255 255 / 0.14); color: var(--sjb-white); font-size: 0.9rem; font-style: normal; text-align: center; }
+.sjb-sheet-group-chevron { transition: rotate 0.2s ease; }
+.sjb-sheet-group[data-open] .sjb-sheet-group-chevron { rotate: 180deg; }
+.sjb-sheet-group > ul { margin: 0 0 0.5rem; border: 1px solid var(--border); border-top: 0; border-radius: 0 0 4px 4px; }
+.sjb-sheet-group > ul > li:last-child .sjb-sheet-link { border-bottom: 0; }
+@media (prefers-reduced-motion: reduce) { .sjb-sheet-group-chevron { transition: none; } }
 .sjb-sheet-link { display: flex; min-height: 3.25rem; align-items: center; gap: 0.75rem; padding: 0.55rem 0.5rem 0.55rem 0.75rem; border-bottom: 1px solid var(--border); font-size: 0.9375rem; -webkit-tap-highlight-color: transparent; }
 .sjb-sheet-link:active { background: var(--muted); }
 .sjb-sheet-link:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
@@ -114,4 +134,39 @@ body:has([data-sjb-dock]) :is(section, article, div, h2, h3)[id] { scroll-margin
   body:has([data-sjb-dock]) .overflow-x-auto:not(:is(.sjb-dock, .sjb-site-nav, .sjb-sheet) *) { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
   /* Form fields at 16px so iOS does not zoom the page on focus. */
   body:has([data-sjb-dock]) :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea):not(:is(.sjb-dock, .sjb-site-nav, .sjb-sheet) *) { font-size: 16px; }
+}
+
+/* ── One menu on phones ───────────────────────────────────────────────────── */
+/* The bottom bar is the Bowl menu on phones, so the wide section row at the top steps aside,
+   and every page's own section strip takes the same slim navy bar the team pages use. */
+@media (max-width: 47.99rem) {
+  body:has([data-sjb-dock]) .sjb-site-nav { display: none; }
+  /* Back to top: a small arrow tab that stays off buttons and prices. */
+  .sjb-top { min-height: 2.75rem; padding: 0.3rem 0.75rem 0.45rem; }
+  .sjb-top > span { display: none; }
+  body:has([data-sjb-dock]) button[aria-label="Back to top"].sjb-top { right: 0.6rem; opacity: 0.92; }
+  body:has([data-sjb-dock]) button[aria-label="Back to top"].sjb-top.pointer-events-none { opacity: 0; }
+
+  body:has([data-sjb-dock]) :is(.sjb-area-nav, .sjb-stadium-nav, div:has(> nav[aria-label$="rand kit sections"])) {
+    border: 0; border-bottom: 3px solid var(--sjb-gold); background: color-mix(in srgb, var(--sjb-navy) 96%, transparent);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 8px 20px rgb(0 0 0 / 0.28);
+  }
+  body:has([data-sjb-dock]) :is(.sjb-area-nav, .sjb-stadium-nav, div:has(> nav[aria-label$="rand kit sections"]))::after {
+    content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 2.25rem; pointer-events: none; background: linear-gradient(270deg, var(--sjb-navy), transparent);
+  }
+  body:has([data-sjb-dock]) :is(.sjb-area-nav, .sjb-stadium-nav) ul { gap: 0; padding-block: 0; padding-inline: 0.5rem 2rem; }
+  body:has([data-sjb-dock]) div:has(> nav[aria-label$="rand kit sections"]) nav > div { justify-content: flex-start; padding-inline: 0.5rem 2rem; }
+  body:has([data-sjb-dock]) :is(.sjb-area-nav, .sjb-stadium-nav, div:has(> nav[aria-label$="rand kit sections"])) nav,
+  body:has([data-sjb-dock]) .sjb-area-nav ul { scrollbar-width: none; }
+  body:has([data-sjb-dock]) :is(.sjb-area-nav, .sjb-stadium-nav, div:has(> nav[aria-label$="rand kit sections"])) a {
+    flex-direction: row; gap: 0.35rem; min-width: 0; min-height: 2.75rem; height: auto; padding: 0 0.8rem; border: 0; border-radius: 0; background: transparent; box-shadow: none;
+    font: italic 700 0.95rem/1 "Barlow Condensed", sans-serif; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap;
+    color: color-mix(in srgb, var(--sjb-white) 72%, transparent);
+  }
+  body:has([data-sjb-dock]) :is(.sjb-area-nav, .sjb-stadium-nav, div:has(> nav[aria-label$="rand kit sections"])) a svg { width: 0.95rem; height: 0.95rem; }
+  body:has([data-sjb-dock]) :is(.sjb-area-nav, .sjb-stadium-nav, div:has(> nav[aria-label$="rand kit sections"])) a[aria-current="location"] { color: var(--sjb-gold); box-shadow: inset 0 -3px var(--sjb-white); }
+  /* Stadium groups run on one line; a thin divider keeps the groups apart. */
+  body:has([data-sjb-dock]) .sjb-stadium-nav li { display: flex; align-items: center; margin: 0; padding-right: 0.4rem; border-color: rgb(255 255 255 / 0.22); }
+  body:has([data-sjb-dock]) .sjb-stadium-nav li > p { display: none; }
+  body:has([data-sjb-dock]) .sjb-stadium-nav li > div { margin: 0; gap: 0; }
 }

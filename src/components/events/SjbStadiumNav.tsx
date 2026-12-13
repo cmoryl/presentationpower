@@ -60,7 +60,7 @@ export const SjbStadiumNav = forwardRef<HTMLElement, SjbStadiumNavProps>(functio
     setActive(id);
   };
 
-  return <div ref={container} className="sticky top-[var(--stadium-nav-top,0px)] z-10 border-y bg-background shadow-sm">
+  return <div ref={container} className="sjb-stadium-nav sticky top-[var(--stadium-nav-top,0px)] z-10 border-y bg-background shadow-sm">
     <nav ref={ref} aria-label="Stadium subsections" className={`overflow-x-auto ${className}`} {...props}>
       <ul className="flex w-max min-w-full gap-5 px-3 py-3 sm:gap-6">
         {groups.map((group) => <li key={group.label} className="space-y-2 border-r pr-5 last:border-0 last:pr-0">

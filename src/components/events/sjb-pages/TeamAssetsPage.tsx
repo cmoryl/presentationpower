@@ -61,7 +61,7 @@ export function TeamAssetsPage({ teamId }: TeamAssetsPageProps) {
   return <SjbShell><div data-sjb-team-hero className="sjb-team-hero-bleed relative overflow-hidden"><SjbNotForRelease variant="overlay" className="static! shadow-none!" /><SjbLayeredHero layers={hero.layers} teamLogo={hero.layers.teamLogoSrc} bowlLogo={SJB_LOGOS.find(l => l.id === 'dark')?.svg ?? ''} date={SJB_EVENT.datesLabel} venue={`${SJB_EVENT.venue} · ${SJB_EVENT.city}`} label={`${facts.name} ${facts.mascot} · ${SJB_EVENT.datesLabel} · ${SJB_EVENT.venue}`} /></div><main data-sjb-team-page={teamId} style={teamInk} className="sjb-team-page mx-auto max-w-6xl px-4 pb-10 sm:px-6">
     <header id="team-top" className="sjb-team-header sjb-team-dark sjb-team-bleed scroll-mt-48 pt-5">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <SjbLink page={share ? 'kit' : 'event'} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground hover:underline">← {share ? 'Bowl brand kit' : 'Bowl overview'}</SjbLink>
+        <SjbLink page={share ? 'kit' : 'event'} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground hover:underline max-md:hidden">← {share ? 'Bowl brand kit' : 'Bowl overview'}</SjbLink>
         <nav aria-label="Choose team" className="sjb-team-switch flex min-w-0 max-w-full">
           {(['south-alabama', 'fresno-state'] as const).map(id => {
             const team = sjbTeam(id).facts;

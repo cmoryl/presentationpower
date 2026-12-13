@@ -135,7 +135,7 @@ function ShareShell({ children }: { children: ReactNode }) {
             <img src={logoColor.url} alt="" className="h-9 w-9" />
             <span className="text-[15px] font-bold">TransPerfect San Juan Bowl</span>
           </Link>
-          <div className="flex w-full min-w-0 items-center gap-1">
+          <div className="flex w-full min-w-0 items-center gap-1 max-md:hidden">
           {edges.left && <Button variant="ghost" size="icon" aria-label="Previous Bowl pages" title="Previous Bowl pages" className="shrink-0" onClick={() => browse(-1)}><ChevronLeft aria-hidden /></Button>}
           <nav ref={navRef} aria-label="Bowl pages" className="flex min-w-0 flex-1 gap-1 overflow-x-auto overscroll-x-contain pb-1 [scrollbar-width:none]">
             {SJB_SHARE_TABS.map((t) => (

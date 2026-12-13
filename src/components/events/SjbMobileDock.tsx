@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowRight, Menu, Search, X } from "lucide-react";
+import { ArrowRight, ChevronDown, MapPin, Menu, Search, X } from "lucide-react";
 import { isBowlWorkspacePath } from "@/lib/sjb-workspace";
 import { sjbNavPillars } from "@/lib/sjb-nav-pillars";
 import { SJB_COLORS, SJB_EVENT } from "@/lib/san-juan-bowl";
@@ -41,11 +41,18 @@ export function SjbMobileDock() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [jumps, setJumps] = useState<Jump[]>([]);
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
   const bowl = isBowlWorkspacePath(pathname);
   const share = pathname.startsWith("/share/");
 
   useEffect(() => { setOpen(false); }, [pathname, hash]);
-  useEffect(() => { if (open) { setQuery(""); setJumps(readPageSections()); } }, [open]);
+  // Bowl colours for the page's own phone section strips (sjb-mobile.css), which sit outside this component.
+  useEffect(() => {
+    if (!bowl) return;
+    const body = document.body;
+    Object.entries(tokens).forEach(([k, v]) => body.style.setProperty(k, String(v)));
+    return () => Object.keys(tokens).forEach((k) => body.style.removeProperty(k));
+  }, [bowl]);
 
   const groups = useMemo(() => {
     if (!bowl) return [];
@@ -55,6 +62,15 @@ export function SjbMobileDock() {
       links: p.areas.flatMap((a) => a.tools.map((t) => ({ key: `${a.id}-${t.label}`, label: t.label, detail: t.detail, area: a.title, link: t.link }))),
     }));
   }, [bowl, share, userId]);
+
+  // Where the visitor is: the link matching this page (and its #section when one does), else the page alone.
+  const here = useMemo(() => {
+    const all = groups.flatMap((g) => g.links.map((l) => ({ g, l })));
+    const samePage = all.filter(({ l }) => l.link.to === pathname.replace(/\/$/, ""));
+    return samePage.find(({ l }) => ("hash" in l.link ? (l.link.hash ?? "") : "") === hash) ?? samePage[0] ?? null;
+  }, [groups, pathname, hash]);
+  const hereGroup = here?.g.id ?? null;
+  useEffect(() => { if (open) { setQuery(""); setJumps(readPageSections()); setOpenGroup(hereGroup ?? (groups.length === 1 ? (groups[0]?.id ?? null) : null)); } }, [open, hereGroup, groups]);
 
   if (!bowl) return null;
 
@@ -68,6 +84,7 @@ export function SjbMobileDock() {
     { key: "away", to: teamPath("south-alabama"), label: SJB_EVENT.away.name, icon: <span className="sjb-dock-logo"><img src={SJB_EVENT.away.logo.url} alt="" /></span> },
     { key: "home-team", to: teamPath("fresno-state"), label: SJB_EVENT.home.name, icon: <span className="sjb-dock-logo"><img src={SJB_EVENT.home.logo.url} alt="" /></span> },
   ];
+  const onTab = tabs.some((t) => pathname.replace(/\/$/, "") === t.to);
   const jump = (id: string) => {
     setOpen(false);
     window.setTimeout(() => {
@@ -91,7 +108,7 @@ export function SjbMobileDock() {
           );
         })}
         <Dialog.Trigger asChild>
-          <button type="button" className="sjb-dock-tab" aria-label="Open the full Bowl menu">
+          <button type="button" className="sjb-dock-tab" data-here={!onTab || undefined} aria-label="Open the full Bowl menu">
             <Menu className="size-6" aria-hidden /><span className="sjb-dock-label">Menu</span>
           </button>
         </Dialog.Trigger>
@@ -112,36 +129,50 @@ export function SjbMobileDock() {
             </label>
           </div>
           <div className="sjb-sheet-body">
+            {!q && here && (
+              <p className="sjb-sheet-here"><MapPin className="size-4 shrink-0" aria-hidden /><span className="min-w-0 truncate">You are in <strong>{here.g.label}</strong>{here.l.label !== here.g.label && <> · {here.l.label}</>}</span></p>
+            )}
             {!q && jumps.length > 1 && (
               <section aria-label="On this page">
-                <h3 className="sjb-sheet-eyebrow">On this page</h3>
+                <h3 className="sjb-sheet-eyebrow">Jump to on this page</h3>
                 <ul className="sjb-sheet-jumps">
                   {jumps.map((j) => <li key={j.id}><button type="button" onClick={() => jump(j.id)}>{j.label}</button></li>)}
                 </ul>
               </section>
             )}
-            {shown.map((g) => (
-              <section key={g.id} aria-label={g.label}>
-                <h3 className="sjb-sheet-eyebrow"><SjbSectionIcon section={g.icon} className="size-4 shrink-0" />{g.label}</h3>
-                <ul>
-                  {g.links.map((l) => {
-                    const linkHash = "hash" in l.link ? (l.link.hash ?? "") : "";
-                    const current = l.link.to === pathname && linkHash === hash;
-                    return (
-                      <li key={l.key}>
-                        <Link {...l.link} preload="intent" aria-current={current ? "location" : undefined} onClick={() => setOpen(false)} className="sjb-sheet-link">
-                          <span className="min-w-0 flex-1">
-                            <span className="block font-semibold leading-5">{l.label}</span>
-                            {l.detail && <span className="mt-0.5 line-clamp-2 block text-[13px] leading-[18px] opacity-70">{l.detail}</span>}
-                          </span>
-                          <ArrowRight className="size-4 shrink-0 opacity-60" aria-hidden />
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
-            ))}
+            {!q && shown.length > 1 && <h3 className="sjb-sheet-eyebrow">All Bowl sections</h3>}
+            {shown.map((g) => {
+              const expanded = Boolean(q) || openGroup === g.id;
+              return (
+                <section key={g.id} aria-label={g.label} className="sjb-sheet-group" data-open={expanded || undefined} data-here={hereGroup === g.id || undefined}>
+                  <button type="button" className="sjb-sheet-group-head" aria-expanded={expanded} aria-controls={`sjb-sheet-${g.id}`} onClick={() => setOpenGroup(expanded ? null : g.id)}>
+                    <span className="sjb-sheet-group-icon"><SjbSectionIcon section={g.icon} className="size-5" /></span>
+                    <span className="min-w-0 flex-1 truncate text-left">{g.label}</span>
+                    <span className="sjb-sheet-group-count">{g.links.length}</span>
+                    <ChevronDown className="sjb-sheet-group-chevron size-5 shrink-0" aria-hidden />
+                  </button>
+                  {expanded && (
+                    <ul id={`sjb-sheet-${g.id}`}>
+                      {g.links.map((l) => {
+                        const linkHash = "hash" in l.link ? (l.link.hash ?? "") : "";
+                        const current = l.link.to === pathname && linkHash === hash;
+                        return (
+                          <li key={l.key}>
+                            <Link {...l.link} preload="intent" aria-current={current ? "location" : undefined} onClick={() => setOpen(false)} className="sjb-sheet-link">
+                              <span className="min-w-0 flex-1">
+                                <span className="block font-semibold leading-5">{l.label}</span>
+                                {l.detail && <span className="mt-0.5 line-clamp-1 block text-[13px] leading-[18px] opacity-70">{l.detail}</span>}
+                              </span>
+                              <ArrowRight className="size-4 shrink-0 opacity-60" aria-hidden />
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                </section>
+              );
+            })}
             {shown.length === 0 && <p className="px-1 py-6 text-sm opacity-70">Nothing matches “{query}”.</p>}
           </div>
         </Dialog.Content>

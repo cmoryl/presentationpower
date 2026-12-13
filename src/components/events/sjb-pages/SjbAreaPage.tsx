@@ -122,7 +122,7 @@ export function SjbAreaPage({ title, caption, hero, sections, className = "", as
       </dl>}
     </header>
     <div className={compact ? "lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-8" : "lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10"}>
-      <nav ref={nav} aria-label={`${title.split(" · ")[0]} sections`} className="sticky top-[var(--sjb-area-nav-top,0px)] z-10 -mx-4 border-b border-border bg-background/95 backdrop-blur sm:-mx-6 lg:mx-0 lg:mt-6 lg:pt-4 lg:max-h-[calc(100vh-var(--sjb-area-nav-top,0px)-2rem)] lg:self-start lg:overflow-y-auto lg:border-b-0 lg:bg-transparent lg:backdrop-blur-none">
+      <nav ref={nav} aria-label={`${title.split(" · ")[0]} sections`} className="sjb-area-nav sticky top-[var(--sjb-area-nav-top,0px)] z-10 -mx-4 border-b border-border bg-background/95 backdrop-blur sm:-mx-6 lg:mx-0 lg:mt-6 lg:pt-4 lg:max-h-[calc(100vh-var(--sjb-area-nav-top,0px)-2rem)] lg:self-start lg:overflow-y-auto lg:border-b-0 lg:bg-transparent lg:backdrop-blur-none">
         <p className="hidden px-3 pb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground lg:block">On this page</p>
         <ul className="flex gap-1 overflow-x-auto px-4 py-2 [scrollbar-width:none] sm:px-6 lg:flex-col lg:overflow-visible lg:px-0 lg:py-0">{sections.map(pill)}</ul>
       </nav>
