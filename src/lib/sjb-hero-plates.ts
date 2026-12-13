@@ -1,11 +1,14 @@
 // Event home hero area plates: seven graded 21:9 artistic renders (Tier 3,
 // provenance 'artistic-render', not event photography). Venue/city from SJB_EVENT.
+// Game day, Tailgate, Creator Zone, Merch Mercado and Beach were re-rendered clean on 2026-12-13: brand-new settings,
+// with the final stage scene, price lists, feather flags and supplied logo placed unchanged
+// (scripts/sjb-hero-plates). Earlier weathered versions stay stored but retired.
 import { SJB_EVENT } from "./san-juan-bowl";
-import gameDay from "@/assets/sjb-hero-plates/sjb-hero-01-game-day.webp.asset.json";
-import tailgate from "@/assets/sjb-hero-plates/sjb-hero-02-tailgate.webp.asset.json";
-import creatorZone from "@/assets/sjb-hero-plates/sjb-hero-04-creator-zone.webp.asset.json";
-import merch from "@/assets/sjb-hero-plates/sjb-hero-05-merch-mercado.webp.asset.json";
-import beach from "@/assets/sjb-hero-plates/sjb-hero-06-beach.webp.asset.json";
+import gameDay from "@/assets/sjb-hero-plates/sjb-hero-01-game-day-clean-2880x1237.webp.asset.json";
+import tailgate from "@/assets/sjb-hero-plates/sjb-hero-02-tailgate-clean-2880x1237.webp.asset.json";
+import creatorZone from "@/assets/sjb-hero-plates/sjb-hero-04-creator-zone-clean-2880x1237.webp.asset.json";
+import merch from "@/assets/sjb-hero-plates/sjb-hero-05-merch-mercado-clean-2880x1237.webp.asset.json";
+import beach from "@/assets/sjb-hero-plates/sjb-hero-06-beach-clean-2880x1237.webp.asset.json";
 import vs from "@/assets/sjb-hero-plates/sjb-hero-08-vs.webp.asset.json";
 import vsKeyart from "@/assets/sjb-hero-plates/sjb-hero-08-vs-keyart.webp.asset.json";
 import pregame from "@/assets/sjb-hero-plates/sjb-hero-10-pregame-el-gran-combo.webp.asset.json";

@@ -176,6 +176,8 @@ for (const f of [SJB_TEAM_TRIFOLD.pdf, SJB_TEAM_TRIFOLD.pptx]) add(f.url, { id: 
 for (const [path, pointer] of Object.entries(pointers)) if (SJB_TAILGATE_ENTRY_SUPERSEDED_PATHS.test(path)) add(pointer.url, { status: 'Retired' });
 // The main-stage render was withdrawn with the Main stage area (Dec 12).
 for (const [path, pointer] of Object.entries(pointers)) if (/sjb-hero-03-main-stage/.test(path)) add(pointer.url, { status: 'Retired' });
+// Earlier home-banner renders replaced on 2026-12-13 by the clean versions built from the current designs.
+for (const [path, pointer] of Object.entries(pointers)) if (/sjb-hero-0(1-game-day|2-tailgate|4-creator-zone|5-merch-mercado|6-beach)\.webp/.test(path)) add(pointer.url, { status: 'Retired' });
 // Unused Tailgate / Portón banners (dark live file, white review, artboard extract) left every listing on December 12; archive only.
 for (const [path, pointer] of Object.entries(pointers)) if (/sjb-event-signs-tailgate\/(tailgate-live-file|tailgate-banner-white-wrap-review)|sjb-illustrator-pieces\/tailgate-artboard-1/.test(path)) add(pointer.url, { status: 'Retired' });
 // The old table-style Merch Mart price sheets were withdrawn on Dec 12; stored files stay, listed nowhere.
