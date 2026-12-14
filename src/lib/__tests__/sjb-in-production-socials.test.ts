@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { SJB_IN_PRODUCTION_SOCIALS } from "../sjb-in-production-socials";
 import { SJB_SOCIAL_AREA_SECTIONS } from "../sjb-social-area";
 import { SJB_PRODUCTION_GROUPS, SJB_WORKSTREAMS } from "../sjb-workstreams";
+import { SJB_EVENT } from "../san-juan-bowl";
 
 describe("Bowl in-production socials", () => {
   it("adds the post-game planning section to Socials and the Production register", () => {
@@ -15,5 +16,20 @@ describe("Bowl in-production socials", () => {
       updated: "2026-12-14",
     });
     expect(SJB_PRODUCTION_GROUPS.find((group) => group.id === "production-campaigns")?.workstreams).toContain(SJB_IN_PRODUCTION_SOCIALS.id);
+  });
+
+  it("plans a separate Player cards subsection for both announced teams", () => {
+    const { playerCards } = SJB_IN_PRODUCTION_SOCIALS;
+    expect(playerCards).toMatchObject({ id: "in-production-player-cards", title: "Player cards" });
+    expect(playerCards.items.map((item) => item.id)).toEqual(["south-alabama", "fresno-state"]);
+    expect(playerCards.items.map((item) => item.title)).toEqual([
+      `${SJB_EVENT.away.name} player cards`,
+      `${SJB_EVENT.home.name} player cards`,
+    ]);
+
+    const work = SJB_WORKSTREAMS.find((item) => item.id === SJB_IN_PRODUCTION_SOCIALS.id);
+    expect(work?.specs).toEqual(expect.arrayContaining(playerCards.items.map((item) => `${item.title}: ${item.detail}`)));
+    expect(work?.direction.join(" ")).toContain("Player cards");
+    expect(work?.open.join(" ")).toContain("approved photography");
   });
 });

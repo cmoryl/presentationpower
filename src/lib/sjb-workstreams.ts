@@ -409,9 +409,9 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     id: SJB_IN_PRODUCTION_SOCIALS.id, name: SJB_IN_PRODUCTION_SOCIALS.title, tier: 3, status: "in progress", updated: "2026-12-14",
     liveFile: { label: "Planning section · live source files and artwork to follow" },
     links: [{ label: "Socials · In-production socials", url: "/events/san-juan-bowl/social#in-production-socials" }],
-    specs: [...SJB_IN_PRODUCTION_SOCIALS.items.map(item => `${item.title}: ${item.detail}`), "English and Spanish versions are planned for every post-game piece."],
-    direction: ["December 14: added a shared planning area for post-game marketing; no result, winner, player statistic or artwork has been invented or published.", "Add confirmed post-game information only after the game; preserve English and Spanish versions and existing approval rules."],
-    open: ["Confirmed final score, outcome, player recognition and verified statistics.", "Designer artwork and live source files for each planned post-game piece.", "Release approval before any post-game creative moves to Ready to post."],
+    specs: [...SJB_IN_PRODUCTION_SOCIALS.items.map(item => `${item.title}: ${item.detail}`), ...SJB_IN_PRODUCTION_SOCIALS.playerCards.items.map(item => `${item.title}: ${item.detail}`), "English and Spanish versions are planned for every post-game piece."],
+    direction: ["December 14: added a shared planning area for post-game marketing; no result, winner, player statistic or artwork has been invented or published.", "December 14: added a dedicated Player cards subsection for South Alabama and Fresno State; player selections, photography and statistics remain unconfirmed.", "Add confirmed post-game information only after the game; preserve English and Spanish versions and existing approval rules."],
+    open: ["Confirmed final score, outcome, player recognition and verified statistics.", "Confirmed player selections and approved photography for South Alabama and Fresno State player cards.", "Designer artwork and live source files for each planned post-game piece.", "Release approval before any post-game creative moves to Ready to post."],
   },
 ];
 

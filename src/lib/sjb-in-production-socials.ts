@@ -1,3 +1,5 @@
+import { SJB_EVENT } from "./san-juan-bowl";
+
 export const SJB_IN_PRODUCTION_SOCIALS = {
   id: "in-production-socials",
   title: "In-production socials",
@@ -10,4 +12,13 @@ export const SJB_IN_PRODUCTION_SOCIALS = {
     { id: "standout-players", title: "MVP & standout players", detail: "Confirmed player recognition, names and verified statistics." },
     { id: "recap-thanks", title: "Recap & thank-you", detail: "Game highlights, event recap and closing thank-you creative." },
   ],
+  playerCards: {
+    id: "in-production-player-cards",
+    title: "Player cards",
+    note: "Post-game player cards will be added here with confirmed player selections, approved photography and verified statistics. English and Spanish versions are planned for both teams.",
+    items: [
+      { id: "south-alabama", title: `${SJB_EVENT.away.name} player cards`, detail: `Confirmed ${SJB_EVENT.away.name} players, approved photography and verified post-game statistics.` },
+      { id: "fresno-state", title: `${SJB_EVENT.home.name} player cards`, detail: `Confirmed ${SJB_EVENT.home.name} players, approved photography and verified post-game statistics.` },
+    ],
+  },
 } as const;
