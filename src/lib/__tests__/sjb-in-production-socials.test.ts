@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SJB_IN_PRODUCTION_SOCIALS } from "../sjb-in-production-socials";
+import { SJB_IN_PRODUCTION_PLAYER_CARD_EXAMPLES, SJB_IN_PRODUCTION_SOCIALS } from "../sjb-in-production-socials";
 import { SJB_SOCIAL_AREA_SECTIONS } from "../sjb-social-area";
 import { SJB_PRODUCTION_GROUPS, SJB_WORKSTREAMS } from "../sjb-workstreams";
 import { SJB_EVENT } from "../san-juan-bowl";
@@ -31,5 +31,18 @@ describe("Bowl in-production socials", () => {
     expect(work?.specs).toEqual(expect.arrayContaining(playerCards.items.map((item) => `${item.title}: ${item.detail}`)));
     expect(work?.direction.join(" ")).toContain("Player cards");
     expect(work?.open.join(" ")).toContain("approved photography");
+  });
+
+  it("shows existing Square and Story template examples for both teams", () => {
+    expect(SJB_IN_PRODUCTION_PLAYER_CARD_EXAMPLES.map((card) => [card.teamId, card.format, card.width, card.height])).toEqual([
+      ["south-alabama", "Square", 1080, 1080],
+      ["south-alabama", "Story", 1080, 1920],
+      ["fresno-state", "Square", 1080, 1080],
+      ["fresno-state", "Story", 1080, 1920],
+    ]);
+    expect(SJB_IN_PRODUCTION_SOCIALS.playerCards.exampleNote).toContain("not post-game results");
+    expect(SJB_WORKSTREAMS.find((work) => work.id === SJB_IN_PRODUCTION_SOCIALS.id)?.specs).toContain(
+      "Player card examples: existing Square 1:1 (1080 × 1080) and Story 9:16 (1080 × 1920) template artwork for both teams; not post-game results.",
+    );
   });
 });

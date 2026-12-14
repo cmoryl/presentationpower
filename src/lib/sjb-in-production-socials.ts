@@ -1,4 +1,5 @@
 import { SJB_EVENT } from "./san-juan-bowl";
+import { SJB_PLAYER_CARD_TEMPLATES } from "./sjb-team-cards";
 
 export const SJB_IN_PRODUCTION_SOCIALS = {
   id: "in-production-socials",
@@ -16,9 +17,15 @@ export const SJB_IN_PRODUCTION_SOCIALS = {
     id: "in-production-player-cards",
     title: "Player cards",
     note: "Post-game player cards will be added here with confirmed player selections, approved photography and verified statistics. English and Spanish versions are planned for both teams.",
+    exampleNote: "Current template examples in Square 1:1 and Story 9:16. Examples only — not post-game results or confirmed player selections.",
     items: [
       { id: "south-alabama", title: `${SJB_EVENT.away.name} player cards`, detail: `Confirmed ${SJB_EVENT.away.name} players, approved photography and verified post-game statistics.` },
       { id: "fresno-state", title: `${SJB_EVENT.home.name} player cards`, detail: `Confirmed ${SJB_EVENT.home.name} players, approved photography and verified post-game statistics.` },
     ],
   },
 } as const;
+
+/** Existing designer templates only: the two player-social sizes requested for this planning area. */
+export const SJB_IN_PRODUCTION_PLAYER_CARD_EXAMPLES = SJB_PLAYER_CARD_TEMPLATES.filter(
+  card => card.format === "Square" || card.format === "Story",
+);

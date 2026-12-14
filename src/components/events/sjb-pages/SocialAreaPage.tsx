@@ -24,7 +24,7 @@ import { SJB_TALENT_BANNER } from '@/lib/sjb-talent-banner';
 import { SJB_PERFORMER_FRAME_LOOKS } from '@/lib/sjb-performer-frames';
 import { SjbMobileTicketBanner } from './SjbMobileTicketBanner';
 import { SJB_SELECTED_BILLBOARDS, selectedBillboardArtwork } from '@/lib/sjb-selected-billboards';
-import { SJB_IN_PRODUCTION_SOCIALS } from '@/lib/sjb-in-production-socials';
+import { SJB_IN_PRODUCTION_PLAYER_CARD_EXAMPLES, SJB_IN_PRODUCTION_SOCIALS } from '@/lib/sjb-in-production-socials';
 export function SocialAreaPage() {
   const share = useSjbShare(); const user = useSessionUser();
   const [language, setLanguage] = useState<'en' | 'es'>('en');
@@ -55,7 +55,17 @@ export function SocialAreaPage() {
       <section id={SJB_IN_PRODUCTION_SOCIALS.playerCards.id} aria-labelledby={`${SJB_IN_PRODUCTION_SOCIALS.playerCards.id}-title`} className="mt-8 scroll-mt-32 border-t border-border pt-6">
         <h3 id={`${SJB_IN_PRODUCTION_SOCIALS.playerCards.id}-title`} className="text-xl font-semibold">{SJB_IN_PRODUCTION_SOCIALS.playerCards.title}</h3>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{SJB_IN_PRODUCTION_SOCIALS.playerCards.note}</p>
-        <ul className="mt-5 grid gap-4 sm:grid-cols-2">{SJB_IN_PRODUCTION_SOCIALS.playerCards.items.map(item => <li key={item.id} className="flex min-h-44 flex-col rounded-md border border-border bg-card p-4"><Badge variant="outline" className="self-start">In progress</Badge><h4 className="mt-4 text-base font-semibold">{item.title}</h4><p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{item.detail}</p><p className="mt-4 border-t border-border pt-3 text-xs font-medium text-muted-foreground">Preview to follow</p></li>)}</ul>
+        <p className="mt-2 max-w-3xl text-sm font-medium leading-relaxed">{SJB_IN_PRODUCTION_SOCIALS.playerCards.exampleNote}</p>
+        <ul className="mt-5 grid gap-4 sm:grid-cols-2">{SJB_IN_PRODUCTION_SOCIALS.playerCards.items.map(item => <li key={item.id} className="flex min-h-44 flex-col rounded-md border border-border bg-card p-4">
+          <Badge variant="outline" className="self-start">In progress</Badge>
+          <h4 className="mt-4 text-base font-semibold">{item.title}</h4>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.detail}</p>
+          <div className="mt-4 grid grid-cols-2 items-start gap-3 border-t border-border pt-4">{SJB_IN_PRODUCTION_PLAYER_CARD_EXAMPLES.filter(card => card.teamId === item.id).map(card => <figure key={card.id} className="min-w-0">
+            <a href={card.image} target="_blank" rel="noopener noreferrer" aria-label={`Open ${item.title} ${card.format} example`} className="block bg-muted p-1 focus-visible:outline-2 focus-visible:outline-ring"><img src={card.image} alt={`${item.title} · ${card.format} ${card.ratio} example`} width={card.width} height={card.height} loading="lazy" className="h-auto w-full object-contain" /></a>
+            <figcaption className="mt-2 text-xs"><span className="block font-medium">{card.format} · {card.ratio}</span><span className="text-muted-foreground">{card.width} × {card.height}</span></figcaption>
+          </figure>)}</div>
+          <p className="mt-4 border-t border-border pt-3 text-xs font-medium text-muted-foreground">Preview to follow</p>
+        </li>)}</ul>
       </section>
     </div> :
     section.id === 'team-reveals' ? <TeamRevealSocials /> :
