@@ -85,5 +85,35 @@ It describes the build; it does not approve anything, and sizes are precedent, n
 ### 2026-12 — Playbook: what to collect at kickoff
 **Context:** Starting a new event from this model.
 **What happened:** the Bowl's late questions were about things nobody had supplied: finished shapes, bleed, die lines, rosters, sponsor lists, approvals and which versions were final.
-**Rule now:** at kickoff collect the announced facts with sources, logo masters and colour values, venue and structure dimensions, the materials checklist, languages, participants and rosters, sponsors and licences, who releases work, vendor specifications (bleed, marks, die lines, finished shapes) and who may see what.
+**Rule now:** at kickoff collect the announced facts with sources, logo masters and colour values, venue and structure dimensions, the materials checklist, languages, participants and rosters, sponsors and licences, who releases work, vendor specifications (bleed, marks, die lines, finished shapes) and who may see what. Added from the design sessions (2026-12-13): also collect the current live file for each area, the display font, the locked accent colours, the team side rule, the approved imagery source for each participant, bleed and colour space for each printer, which pieces are Tier 3, the language needs and who signs off.
+**Enforced by:** judgement only.
+
+### 2026-12 — Playbook: which file is the baseline
+**Context:** Deciding what a new design round starts from.
+**What happened:** on the Bowl the Tailgate baseline changed several times (tailgate-start → stage sat → full new → full new copy saturday to export), so work started from an older file was already out of date.
+**Rule now:** the designer's newest live file wins (Illustrator on Desktop/Dropbox, or the live Canva), then their latest chat direction, then this build, then older generated comps as source material only. Ask for the current live file before every round. Treat a difference from the guide as a question about a new standard, not as drift.
+**Enforced by:** judgement only.
+
+### 2026-12 — Playbook: style rules that had to be repeated
+**Context:** Directions the designer gave more than once during the design sessions.
+**What happened:** rounds drifted towards invented motifs, shaded or 3D system pieces, a generic AI look, copied or stretched logo waves and flat art placed in venue mock-ups, and each had to be corrected again.
+**Rule now:** flat vector style, reusing the designer's own vector pieces; no invented motifs, no 3D or shaded system pieces, no generic AI look. Logo waves are interpreted, extended and continued, never copied, tiled, stretched or placed; compositions are symmetric about the centre line. Blues come only from the logo (brand cyan and logo navy). Ribbon, sun and lettering are derived from the logo drawing itself. Realism is Tier 3 only, and means the artwork itself rendered hyper-real, not flat art in a venue mock-up. Work in rounds: 3–4 directions, the designer picks or mixes, then push further.
+**Enforced by:** judgement only.
+
+### 2026-12 — Playbook: live-file build rules
+**Context:** How Illustrator and Canva working files are built so the designer can keep editing them.
+**What happened:** Canva PDF imports misaligned single-letter text, and columns made with spaces did not hold, so pieces had to be rebuilt natively.
+**Rule now:** Illustrator: every logo, burst and text set individually grouped, named layers, nothing non-proportionally scaled, editable vector. Canva: one page per piece, vector shapes and live fonts (Heading Now 31-38 Bold is the house display face for Tier 2–3 working files), layered elements split, a public view link, and EN and ES versions. Build natively in Canva rather than importing a PDF; use separate text boxes rather than spaces for columns. Social and online templates always carry location and date; container wraps carry neither dates nor "first-ever" wording.
+**Enforced by:** judgement only.
+
+### 2026-12 — Playbook: print production checks
+**Context:** Preparing files for printers.
+**What happened:** vendor specs differed by piece (Bowl precedent: bus window film 5 in bleed, Tailgate stage 1 in, credentials 0.125 in); mirrored bleed flipped artwork near the trim; a compound-path counter in a logo once filled in; Canva's API exports RGB only.
+**Rule now:** get each vendor's spec before building (bleed, marks, die lines, finished vs structure size, colour space, quantities). Trim is the exact spec and aspect ratio, with TrimBox/BleedBox set, even bleed, and fonts embedded or outlined. Fill bleed with real surrounding art; mirrored bleed flips anything within ~14 px of trim. Measure alignment from rendered ink, not bounding boxes; target ≤0.025 in. Compare every logo pixel-for-pixel with its source before release. State RGB beside any Canva-exported download. Package one folder per piece (FRONT/BACK), named with trim, bleed and quantity, plus a proof, cut list, print specs and an audit note. Flag low-resolution raster inside print files instead of shipping it silently.
+**Enforced by:** judgement only.
+
+### 2026-12 — Playbook: keeping design sessions and the build in step
+**Context:** Work done in design sessions that must reach the register and survive the session.
+**What happened:** deliverables and reusable production scripts lived in session workspaces, and the build learned of them only when someone reported them.
+**Rule now:** every deliverable produces a design-session note and an "SJB sync:" register update. Reusable production scripts (print packager, ink-alignment audit, layer exporter, bleed builder) must be saved somewhere persistent rather than left in a session workspace. Canva titles start with the event prefix and follow `<EVENT> · Area · Piece · Variant · LANG · Size [· STATUS]`, with one folder per event year.
 **Enforced by:** judgement only.

@@ -20,6 +20,7 @@ const KIND_LABEL: Record<PlaybookKind, string> = {
   "trade-show": "Trade shows",
   hackathon: "Hackathons",
   "field-day": "Field days",
+  "stadium-game": "Stadium games",
 };
 
 export const Route = createFileRoute("/events/presets")({

@@ -21,7 +21,8 @@ export type PlaybookKind =
   | "awards"
   | "trade-show"
   | "hackathon"
-  | "field-day";
+  | "field-day"
+  | "stadium-game";
 
 export type PlaybookPhase = {
   /** e.g. "T-30", "T-7", "Day of", "T+1", "T+14" */
@@ -1215,6 +1216,197 @@ export const EVENT_PLAYBOOKS: EventPlaybook[] = [
       { label: "Flagship registrations driven", target: "600" },
     ],
   },
+  {
+    // Archetype distilled from docs/SJB-EVENT-PLAYBOOK.md. Every fact below is
+    // a placeholder: a real event's facts come from its own single facts file.
+    id: "stadium-bowl-game",
+    kind: "stadium-game",
+    name: "Stadium bowl game",
+    tagline: "Matchup to recap: one identity across social, print and the venue.",
+    intent:
+      "A stadium game with two teams, a tailgate and a public audience — team pages and matchup social, bilingual countdown, a full game-week print run, live game-day posts and winners material built for both outcomes.",
+    subBrand: "bm-tp-master",
+    kitProfileId: "full-launch",
+    seedVariantId: "MV-OP-COVER-POSTER",
+    accent: BRAND.blue,
+    chip: "Bowl game",
+    facts: {
+      name: "Example Bowl",
+      subBrand: "bm-tp-master",
+      city: "Host city (example)",
+      venue: "Host stadium (example)",
+      startDate: "2030-01-01",
+      endDate: "2030-01-01",
+      registrationUrl: "https://example.com/tickets",
+      hashtag: "#ExampleBowl",
+      speakers: [],
+      sponsors: [],
+      tone: "confident",
+    },
+    phases: [
+      {
+        when: "Teams announced",
+        label: "Teams announced",
+        detail: "Matchup social, team pages and player cards.",
+        formats: ["square-1080", "portrait-1080x1350", "story-1080x1920", "x-1600x900"],
+      },
+      {
+        when: "Countdown",
+        label: "Countdown",
+        detail: "Billboards, talent and halftime banners, second-language versions.",
+        formats: ["callout-1200x628", "facebook-cover-1640x624", "instagram-carousel-1080x1350"],
+      },
+      {
+        when: "Game week",
+        label: "Game week print",
+        detail:
+          "Tailgate stage, entry portal, VIP header, barricades, photo wall, containers and merch, credentials, bus windows, flags.",
+        formats: ["email-header-1200x400", "linkedin-link-1200x627"],
+      },
+      {
+        when: "Game day",
+        label: "Game day live",
+        detail: "Live socials and screen loops.",
+        formats: ["story-1080x1920", "instagram-reel-1080x1920", "square-1080"],
+      },
+      {
+        when: "Final whistle",
+        label: "Winners and recap",
+        detail: "Champions cards pre-built for both outcomes, MVP, thank-you and recap.",
+        formats: ["portrait-1080x1350", "square-1080", "youtube-1280x720", "email-header-1200x400"],
+      },
+    ],
+    deliverables: [
+      {
+        surface: "digital",
+        category: "Digital & Web",
+        label: "Logo set, one-sheet, brand guide and brand kit",
+        detail: "Supplied masters with clear-space, minimum-size and one-colour rules.",
+      },
+      {
+        surface: "digital",
+        category: "Digital & Web",
+        label: "Social frames, campaign looks, carousels, stories and calendar",
+        detail: "With captions, in every language the event needs.",
+      },
+      {
+        surface: "digital",
+        category: "Digital & Web",
+        label: "Team pages",
+        detail:
+          "Player cards, social banners, hero banners and matchup sets from supplied logos and confirmed rosters.",
+      },
+      {
+        surface: "digital",
+        category: "Digital & Web",
+        label: "Winners and recap set",
+        detail: "Champions cards for both outcomes, MVP, thank-you and recap.",
+      },
+      {
+        surface: "digital",
+        category: "Digital & Web",
+        label: "App cover and splash",
+        detail: "Sizes from the app vendor.",
+      },
+      {
+        surface: "signage",
+        category: "Signage & Environment",
+        label: "Digital billboards and multi-size ad sets",
+        detail: "Screen sizes from each media owner.",
+      },
+      {
+        surface: "signage",
+        category: "Signage & Environment",
+        label: "Tailgate stage print set",
+        detail: "Strips, pennants, lower front and top badge; sizes and bleed from the stage vendor.",
+      },
+      {
+        surface: "signage",
+        category: "Signage & Environment",
+        label: "Entry areas",
+        detail:
+          "Entrance portal, VIP entrance header, barricade covers, photo wall and registration cubes; structure size kept separate from print area.",
+      },
+      {
+        surface: "signage",
+        category: "Signage & Environment",
+        label: "Step-and-repeat backdrops",
+        detail: "One per ground colour in use.",
+      },
+      {
+        surface: "signage",
+        category: "Signage & Environment",
+        label: "Flags, pennant banners and wayfinding signs",
+        detail: "Flag shape and die line confirmed with the vendor.",
+      },
+      {
+        surface: "signage",
+        category: "Signage & Environment",
+        label: "Bus window graphics and container wraps",
+        detail: "Vendor templates; container wraps carry no dates.",
+      },
+      {
+        surface: "signage",
+        category: "Signage & Environment",
+        label: "Hotel panels and hotel screen",
+        detail: "Measured on site per hotel.",
+      },
+      {
+        surface: "video",
+        category: "Video & Motion",
+        label: "On-field screens and halftime material",
+        detail: "Pixel sizes and codec from the stadium.",
+      },
+      {
+        surface: "video",
+        category: "Video & Motion",
+        label: "Screen loops and venue takeover videos",
+        detail: "Web playback kept separate from vendor exports.",
+      },
+      {
+        surface: "wearable",
+        category: "Wearables & Badges",
+        label: "Credentials and lanyards",
+        detail: "Access zones from operations; bleed from the badge printer.",
+      },
+      {
+        surface: "merch",
+        category: "Merch & Swag",
+        label: "Merchandise, T-shirts, price lists and price tags",
+        detail: "Prices from one data file, changed together with lists and tags.",
+      },
+      {
+        surface: "print",
+        category: "Print & Collateral",
+        label: "Roster and stats tri-fold",
+        detail: "Letter tri-fold; confirmed names, numbers and stats only.",
+        spec: "8.5 × 11 in, tri-fold",
+      },
+      {
+        surface: "print",
+        category: "Print & Collateral",
+        label: "Gift certificate",
+        detail: "Size from the printer.",
+      },
+      {
+        surface: "digital",
+        category: "Sponsorship",
+        label: "Sponsor logos",
+        detail: "Only sponsors supplied by the organiser, unchanged.",
+      },
+      {
+        surface: "digital",
+        category: "Digital & Web",
+        label: "Stadium and game-day schedule",
+        detail: "Times from the event facts file only.",
+      },
+    ],
+    kpis: [
+      { label: "Social reach", target: "250k", detail: "Announcement through recap." },
+      { label: "Print pieces delivered on spec", target: "100%", detail: "No reprints for size or bleed." },
+      { label: "Languages covered", target: "2", detail: "Every public piece in each required language." },
+    ],
+  },
 ];
 
 export const EVENT_PLAYBOOKS_BY_ID: Record<string, EventPlaybook> = Object.fromEntries(
@@ -1524,6 +1716,7 @@ const HEAVY_PHYSICAL_KINDS: PlaybookKind[] = [
   "awards",
   "roadshow",
   "field-day",
+  "stadium-game",
 ];
 
 /**

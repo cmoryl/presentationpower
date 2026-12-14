@@ -51,7 +51,7 @@ describe("One internal Tailgate area", () => {
     expect(tailgateEntryPieces("portal").map(p => [p.wIn, p.hIn])).toEqual([[480, 48], [480, 48]]);
     expect(tailgateEntryPieces("barrier").map(p => [p.wIn, p.hIn])).toEqual([[90, 36]]);
     expect(tailgateEntryPieces("photo-wall").map(p => [p.wIn, p.hIn])).toEqual([[240, 144]]);
-    expect(tailgateEntryPieces("vip").map(p => [p.wIn, p.hIn])).toEqual([[192, 36]]);
+    expect(tailgateEntryPieces("vip").map(p => [p.wIn, p.hIn])).toEqual([[192, 36], [192, 36]]);
     for (const id of ["entrance-portal", "barriers", "photo-wall", "vip-entrance"]) expect(SJB_TAILGATE_SECTIONS.find(s => s.id === id)?.status).toBe("Current");
   });
   it("uses the register's open checklist without a second authority", () => {

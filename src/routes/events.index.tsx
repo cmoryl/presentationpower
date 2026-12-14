@@ -79,6 +79,7 @@ const PLAYBOOK_ICON: Record<
   "trade-show": Building2,
   hackathon: LayoutGrid,
   "field-day": CalendarDays,
+  "stadium-game": Trophy,
 };
 
 function EventsView() {
