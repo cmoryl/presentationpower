@@ -974,4 +974,4 @@
 ## Six Ways to Have a Great Time · December 14
 - [x] New Socials section with the six items, four format cards, supplied previews and downloads; Canva edit links for signed-in staff only.
 - [x] Listed in the production register, Master Assets / Socials strip, designer sources (staff) and recent updates; Spanish wording added.
-- [ ] Email header bar previews: three file names are recorded and show "Preview to follow" until the pictures are supplied.
+- [x] Email header bar previews: the three supplied pictures are saved and shown in the card and listings.

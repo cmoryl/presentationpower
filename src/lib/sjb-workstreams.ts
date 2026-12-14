@@ -413,7 +413,7 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     liveFile: { label: "Four live Canva files · one per format (links below)" },
     links: [{ label: "Socials · Six Ways to Have a Great Time", url: "/events/san-juan-bowl/social#six-ways" }, ...SJB_SIX_WAYS.formats.map(format => ({ label: `${format.title} · live Canva file`, url: format.canvaUrl }))],
     previews: SJB_SIX_WAYS_FILES.map(file => ({ label: `Six Ways · ${file.formatTitle} · ${file.label}`, url: file.url })),
-    specs: [SJB_SIX_WAYS.intro, ...SJB_SIX_WAYS.formats.map(format => `${format.title}: ${format.size} · ${format.count} (${format.detail}).`), ...SJB_SIX_WAYS.items.map(item => `${item.n} ${item.en}${item.enDetail ? ` · ${item.enDetail}` : ""} / ${item.es}${item.esDetail ? ` · ${item.esDetail}` : ""}`), "Email header bar previews are recorded by file name and will be added when the three pictures are supplied."],
+    specs: [SJB_SIX_WAYS.intro, ...SJB_SIX_WAYS.formats.map(format => `${format.title}: ${format.size} · ${format.count} (${format.detail}).`), ...SJB_SIX_WAYS.items.map(item => `${item.n} ${item.en}${item.enDetail ? ` · ${item.enDetail}` : ""} / ${item.es}${item.esDetail ? ` · ${item.esDetail}` : ""}`)],
     direction: ["December 14: added the Six Ways campaign from the design sessions as supplied; previews are the supplied JPGs, unchanged, and nothing was redesigned.", "Item 05 is “Plan Your Route”, never “Plan Your Trip”.", "Item 02 shows El Gran Combo and Myke Towers; the existing artist approval requirements still apply before release."],
     open: [...SJB_SIX_WAYS.open],
   },

@@ -66,11 +66,10 @@ export const SJB_SIX_WAYS = {
     {
       id: "six-ways-email-bars", title: "Email header bars", size: "1200×240 (600px email @2x)", count: "28 bars", detail: "Intro + 01–06, ×4 versions",
       canvaUrl: "https://www.canva.com/d/5smyS2AnR6GVOeu",
-      // Email-bar previews: file names recorded on December 14; flip `supplied` once the three JPGs are saved.
       previews: [
-        preview("sjb-sixways-email-bars-dark-en-set-1200x240.jpg", "Dark · English · 7 bars stacked", "en", undefined, true, false),
-        preview("sjb-sixways-email-bar-light-en-intro-1200x240.jpg", "Light · English · intro bar", "en", [1200, 240], true, false),
-        preview("sjb-sixways-email-bar-dark-es-intro-1200x240.jpg", "Dark · Spanish · intro bar", "es", [1200, 240], true, false),
+        preview("sjb-sixways-email-bars-dark-en-set-1200x240.jpg", "Dark · English · 7 bars stacked", "en", [1200, 1740], true),
+        preview("sjb-sixways-email-bar-light-en-intro-1200x240.jpg", "Light · English · intro bar", "en", [1200, 240], true),
+        preview("sjb-sixways-email-bar-dark-es-intro-1200x240.jpg", "Dark · Spanish · intro bar", "es", [1200, 240], true),
       ],
     },
   ],
