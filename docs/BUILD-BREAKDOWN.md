@@ -1,110 +1,142 @@
-# Presentation Power — Full Build Breakdown
+# TransPerfect Element — Full Build Breakdown
 
-Backend + developer reference for the whole system. Everything here reflects the current
-repo state (routes, server functions, tables, pipelines, scripts).
+Backend + developer reference for the whole system (formerly "Presentation Power").
+Refreshed **2026-12-14** from the repo and the live backend; counts below were measured that day.
+Standing rules live in `AGENTS.md`, `src/lib/AGENTS.md`, `src/components/events/AGENTS.md`,
+`src/lib/print-library/AGENTS.md`, `scripts/AGENTS.md` and `.lovable/rules/*.md` — those win over this file.
+
+---
+
+## 0. At a glance (2026-12-14)
+
+| Measure                                 | Now              | Sept 13 overview |
+| --------------------------------------- | ---------------- | ---------------- |
+| Route files (`src/routes`)              | 277              | —                |
+| Server functions                        | 403 in 106 files | 193 in 50        |
+| Server-only helpers (`*.server.ts`)     | 33               | 5                |
+| Public tables (RLS on all)              | 131              | 54               |
+| Storage buckets (all private)           | 21               | 6                |
+| Migrations                              | 209              | —                |
+| MCP tools                               | 27               | 6                |
+| Module variants / brand modes (DB rows) | 213 / 12         | —                |
+| Test files under `src`                  | 559              | 30               |
+| Maintenance scripts                     | 135              | ~12              |
+
+One governed content system for TransPerfect across four render surfaces: presentation
+(decks → PPTX), print (case studies, e-brochures, press PDF), social/digital kits, and events
+(signage, badges, pillars, step-and-repeat, and the San Juan Bowl event site).
 
 ---
 
 ## 1. Runtime & architecture
 
-| Layer          | Tech                                                 | Notes                                                                      |
-| -------------- | ---------------------------------------------------- | -------------------------------------------------------------------------- |
-| Framework      | TanStack Start v1 (Router v1, React 19)              | file routes in `src/routes`, generated `src/routeTree.gen.ts` (never edit) |
-| Build          | Vite 8 + Tailwind v4 (`src/styles.css`)              | no `tailwind.config.js`; tokens in `@theme`                                |
-| Server runtime | Cloudflare Worker (edge, `nodejs_compat`)            | no child_process, sharp, canvas, native addons                             |
-| Backend        | Lovable Cloud (Postgres + Auth + Storage + pgvector) | 54 public tables, RLS on all                                               |
-| AI             | Lovable AI Gateway (`LOVABLE_API_KEY`)               | chat, vision, embeddings — no user keys                                    |
-| State          | Zustand (`src/lib/deck-store.ts`) + TanStack Query   | deck editing is client-store-driven, persisted via server fns              |
+| Layer          | Tech                                                          | Notes                                                                                                  |
+| -------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Framework      | TanStack Start v1 (`@tanstack/react-start` 1.168, React 19.2) | file routes in `src/routes`, generated `src/routeTree.gen.ts` (never edit)                             |
+| Build          | Vite 8 + Tailwind v4 (`src/styles.css`)                       | no `tailwind.config.js`; tokens in `@theme`; brand tokens generated into `src/styles/brand-tokens.css` |
+| Server runtime | Cloudflare Worker (edge, `nodejs_compat`)                     | no child_process, sharp, canvas, native addons                                                         |
+| Backend        | Lovable Cloud (Postgres + Auth + Storage + pgvector)          | 131 public tables, RLS on all                                                                          |
+| AI             | Lovable AI Gateway (`LOVABLE_API_KEY`)                        | every model id lives only in `src/lib/ai-models.ts` (`AI_MODELS` by area)                              |
+| State          | Zustand (`src/lib/deck-store.ts`) + TanStack Query            | deck editing is client-store-driven, persisted via server fns                                          |
+| Tests          | Vitest 4 + Playwright                                         | vitest setup loads the signage font                                                                    |
 
 **Boundaries**
 
-- `src/lib/*.functions.ts` — typed RPC (`createServerFn`) called from components/loaders. 193 exported server functions across 50 files.
-- `src/lib/*.server.ts` — server-only helpers, filename-blocked from client bundles
-  (`imported-deck-ingest.server.ts`, `knowledge-grounding.server.ts`, `print-synth.server.ts`,
-  `team-access.server.ts`, `translation-engine.server.ts`).
-- `src/routes/api/public/*` — raw HTTP, auth-bypassed on published sites
-  (`pdf-index-proxy.ts`, `brandhub-seed-proxy.ts`). Both are read-only upstream proxies.
-- `src/routes/mcp.ts` + `src/lib/mcp/*` — MCP server exposing 6 tools:
-  `list-decks`, `get-deck`, `create-brief`, `list-print-assets`, `get-print-asset`, `list-campaign-kits`.
-- `src/start.ts` — `functionMiddleware: [attachSupabaseAuth]` (bearer token on every server fn call),
-  `requestMiddleware: [errorMiddleware]` (HTML 500 page via `src/lib/error-page.ts`).
+- `src/lib/*.functions.ts` — thin `createServerFn` declarations only.
+- `src/lib/*.server.ts` — server-only helpers (33), including `event-knowledge.server.ts`,
+  `event-knowledge-oracle.server.ts`, `oracle-mirror.server.ts`, `glossary-oracle.server.ts`,
+  `print-knowledge.server.ts`, `learning.server.ts`, `canva.server.ts`, `canva-sync.server.ts`,
+  `logo-scrub.server.ts`, `notify*.server.ts`, `sjb-master-asset-removals.server.ts`,
+  `sjb-set5-removals.server.ts`.
+- `src/routes/api/*` — agent chat streams (`agent-chat`, `kit-agent-chat`, `print-agent-chat`),
+  `canva-import`, `deck-export-validate`, `deck-export-visual-validate`.
+- `src/routes/api/public/*` — auth-bypassed once published; each handler verifies its caller:
+  `booths.$event`, `venue.$event`, `brandhub-image`, `brandhub-seed-proxy`, `canva-ad`,
+  `canva-sync.$designId`, `canva.callback`, `division-image`, `skin-backdrop`, `pdf-index-proxy`,
+  `health`, and the cron hooks `hooks/canva-sync` and `hooks/logo-scrub`
+  (token held in service-role-only `internal_job_tokens`).
+- `src/routes/mcp.ts` + `src/lib/mcp/*` — MCP server `transperfect-modular-mcp`;
+  `.lovable/mcp/manifest.json` is authoritative (27 tools):
+  `list_decks`, `get_deck`, `list_print_assets`, `get_print_asset`, `list_campaign_kits`, `create_brief`, `list_section_variants`, `list_variants`, `get_taxonomy`, `generate_deck`, `get_deck_job`, `create_deck`, `build_deck`, `search_icons`, `search_knowledge`, `insert_slide`, `author_custom_module`, `delete_slide`, `reorder_slides`, `update_slide_content`, `set_slide_icon`, `change_slide_variant`, `update_slide_notes`, `create_share_link`, `audit_deck_visuals`, `audit_deck_completeness`, `export_deck`.
+- `src/start.ts` — bearer token attached to every server-fn call; `errorMiddleware` renders the 500 page.
 
 **Auth model**
 
-- Supabase email/password + Google. `profiles` auto-created by `handle_new_user()` trigger.
-- Roles live in `user_roles` (`app_role` enum) — never on profiles. Checks go through
-  `public.has_role(uuid, app_role)` (SECURITY DEFINER) inside RLS policies.
-- `@transperfect.com` confirmed emails auto-granted `admin` via
-  `grant_admin_for_transperfect_domain()` triggers on `auth.users`.
-- Shared team login: `team-access.functions.ts` → `teamSignIn` gated by `TEAM_ACCESS_PASSWORD`
-  with brute-force throttling in `team_access_attempts`.
-- Protected server fns use `.middleware([requireSupabaseAuth])` → `context.supabase / userId / claims`.
-  **Never** call those from a public route loader (prerender has no session) — call via
-  `useServerFn` + `useQuery`, or put the loader under `_authenticated`.
+- Email/password + Google. `profiles` auto-created by `handle_new_user()`.
+- Sign-in is deny-by-default (open list in `src/lib/sign-out.ts`); gated pages render nothing until
+  a session is confirmed, because the published audience is public.
+- Sign-up is limited to `@transperfect.com` (plus the shared team account) by the
+  `enforce_signup_domain` trigger on `auth.users`.
+- Roles live in `user_roles` (`app_role`), checked with `public.has_role()`; `@transperfect.com`
+  confirmed emails are auto-granted `admin`.
+- Who sees which main-menu entry is decided only in `src/lib/role-nav.ts`; the admin menu lives only in
+  `src/lib/admin-nav.ts`. Admin pages outside `/admin` wrap in `RequireAdmin`.
+- Sales/viewer roles are create-from-approved only.
+- Protected server fns use `.middleware([requireSupabaseAuth])`; never call them from a public loader.
+  Public data goes through SECURITY DEFINER RPCs with token length ≥16 and expiry enforced.
 
 ---
 
-## 2. Data model (public schema, RLS enabled on all 54 tables)
+## 2. Data model (public schema, RLS enabled on all 131 tables)
+
+Live row counts on 2026-12-14 in brackets.
 
 ### Deck core
 
-| Table                                                                                                                  | Purpose                                                                                         |
-| ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `decks`                                                                                                                | deck header: title, brand_mode_id, archetype_id, context JSONB, share_token/expiry, is_template |
-| `deck_slides`                                                                                                          | position, section_id, variant_id, layout_id, content JSONB, notes                               |
-| `deck_versions`                                                                                                        | snapshot history (`snapshotDeckVersion` / `restoreDeckVersion`)                                 |
-| `deck_comments`, `deck_reviews`                                                                                        | collaboration + review status                                                                   |
-| `deck_share_views`                                                                                                     | anonymous share telemetry, written only by `record_share_view()`                                |
-| `briefs`                                                                                                               | intake: prospect, industry, audience, objective, length target, known facts                     |
-| `surfaces`, `surface_versions`                                                                                         | generic non-deck surface store                                                                  |
-| `print_assets`, `approved_print_variants`, `approved_print_suggestions`                                                | print/collateral pipeline + approval queue                                                      |
-| `campaign_kits`, `saved_modules`, `slide_modules`, `library_slide_examples`                                            | reusable module/kit library                                                                     |
-| `module_families`, `module_variants`, `layout_frameworks`, `section_frameworks`, `narrative_archetypes`, `brand_modes` | taxonomy (read-mostly, served by `taxonomy.functions.ts`)                                       |
+`decks`, `deck_slides`, `deck_versions`, `deck_comments`, `deck_reviews`, `deck_share_views`,
+`briefs`, `deck_jobs` (retry-safe `generate_deck`), `surfaces`, `surface_versions`,
+`print_assets`, `approved_print_variants`, `approved_print_suggestions`, `campaign_kits`,
+`saved_modules`, `slide_modules`, `custom_modules` (with `review_status`), `library_slide_examples`,
+taxonomy: `module_families`, `module_variants` (213), `layout_frameworks`, `section_frameworks`,
+`narrative_archetypes`, `brand_modes` (12).
 
 ### Knowledge / RAG
 
-| Table                                                                               | Purpose                                                                  |
-| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| `brand_assets` (239)                                                                | uploaded source docs per division                                        |
-| `brand_asset_chunks` (2 049)                                                        | embedded chunks; `source_type` distinguishes doc / pptx / pdf origins    |
-| `knowledge_entries` (385)                                                           | curated brand knowledge, division-scoped                                 |
-| `brand_intelligence`, `oracle_knowledge_base`, `oracle_intelligence`                | BrandHub-derived intel + Oracle layer                                    |
-| `pdf_extractions`                                                                   | PDF ingest text + embedding state                                        |
-| `imported_decks` (12)                                                               | PPTX ingest: slides, templates, sections JSONB (masters/layouts/z-order) |
-| `division_imagery` (687), `client_logos` (392), `division_stats`, `division_quotes` | asset libraries                                                          |
+| Table                                                                                                      | Purpose                                                               |
+| ---------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `brand_assets` (296)                                                                                       | uploaded source docs per division                                     |
+| `brand_asset_chunks` (2 226)                                                                               | embedded chunks (halfvec 3072)                                        |
+| `knowledge_entries` (434)                                                                                  | curated brand knowledge; approved learnings carry tag `learned`       |
+| `event_venue_knowledge` (383)                                                                              | event and venue knowledge written by the event sync                   |
+| `oracle_knowledge_base` (691)                                                                              | Oracle store; event, print, PDF and glossary knowledge is mirrored in |
+| `brand_intelligence`, `oracle_intelligence`, `pdf_extractions`                                             | BrandHub intel, Oracle layer, PDF ingest                              |
+| `learning_signals` (61), `learning_suggestions` (3)                                                        | the learning loop (section 9)                                         |
+| `imported_decks` (14), `division_imagery` (957), `client_logos` (392), `division_stats`, `division_quotes` | asset libraries                                                       |
+
+### Events, approvals and integrations
+
+`london_signage_revisions` (append-only, UNIQUE on `rev`), `event_photos`
+(with `guide_status`), `approval_requests`, `sign_templates`, `logo_update_checks`,
+`canva_shared_connection` (service-role only), `internal_job_tokens` (service-role only),
+plus admin-only removal records for Bowl Master Assets and Set 5.
 
 ### Ops
 
-`usage_events`, `ai_events`, `imagery_events`, `admin_audit_log`,
-`ab_experiments` / `ab_variants` / `ab_assignments` / `ab_events`,
-`globallink_config` / `globallink_share_settings` / `globallink_share_activity`,
-`languages`, `glossary_terms`, `deck_translations`, `slide_translations`.
+`usage_events`, `ai_events`, `imagery_events`, `admin_audit_log`, A/B tables, GlobalLink tables,
+`languages`, `glossary_terms`, `deck_translations`, `slide_translations`, `team_access_attempts`.
 
 ### Migration rules
 
-Every `CREATE TABLE public.x` migration must, in order: create → `GRANT` (`authenticated`,
-`service_role`, `anon` only if a policy allows anon reads) → `ENABLE ROW LEVEL SECURITY` → policies.
-Grants are not optional; PostgREST returns permission errors without them.
+Create → `GRANT` (`authenticated`, `service_role`, `anon` only with an anon policy) →
+`ENABLE ROW LEVEL SECURITY` → policies. Seed data as literal `INSERT`s in migrations only.
 
-### Security-definer RPCs (public share surface)
+### Storage buckets (21, all private, signed URLs only)
 
-`get_shared_deck`, `get_shared_deck_locales`, `get_shared_deck_translations`,
-`get_shared_print_asset`, `get_template_deck`, `record_share_view`, `match_brand_chunks`,
-`has_role`, `handle_new_user`, `set_updated_at`, `grant_admin_for_transperfect_domain`.
-Token-gated functions validate `length(token) >= 16` and enforce expiry before returning payloads.
-
-### Storage buckets (all private, signed URLs only)
-
-`brand-assets`, `client-logos`, `division-imagery`, `division-pptx`, `slide-media`, `slide-videos`.
+`brand-assets`, `client-logos`, `division-imagery`, `division-pptx`, `slide-media`, `slide-videos`,
+`slide-files`, `skin-backdrops`, `template-intake`, `deck-exports`, `booth-masters`, `booth-proofs`,
+`london-live-files`, `venue-photos`, `venue-sign-photos`, `venue-artwork`, `event-photos`,
+`partner-submissions`, `canva-sync`, `sjb-credentials`, `sjb-comps`.
 
 ### Secrets
 
-`LOVABLE_API_KEY`, `TEAM_ACCESS_PASSWORD`, plus platform-managed `SUPABASE_*`.
+`LOVABLE_API_KEY`, `TEAM_ACCESS_PASSWORD`, plus platform-managed backend keys.
 Read them inside `.handler()` — never at module scope.
 
 ---
 
 ## 3. Server function map (by domain)
+
+The deck, print, knowledge and admin core below is unchanged in shape; event, Bowl, Canva, learning and approval functions added since are summarised in sections 8–10. Total today: 403 server functions across 106 `*.functions.ts` files.
 
 | File                                                                               | Key exports                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -177,13 +209,30 @@ Parity is regression-tested (`pptx-parity`, `pptx-theme-snapshot`, `accent-expor
 `get_shared_deck*` RPCs. Translations cached per (slide, locale) in `slide_translations`;
 the share viewer shows a locale switcher when `listSharedLocales` returns rows.
 
+### 4.7 Additions since September
+
+- **Corporate deck style** is Spectrum (Nov 2026 guide): constants in `SPECTRUM`
+  (`src/lib/brand-colors.ts`) and `src/lib/spectrum-style.ts`, applied through `skin-s06`;
+  the dark corporate look is retired. Living reference at `/library/spec`, measured audit at `/library/audit`.
+- **Brand colours** live only in `src/lib/brand-colors.ts`; `bun scripts/gen-brand-css.ts` regenerates
+  the CSS tokens and parity tests block drift. Division accent colours are retired outside event work.
+- **Export checks**: `compliance-check.ts` flags unsourced figures and banned words
+  (`/admin/needs-source`); `approved-figures.ts` is the one matcher for checks, export and generator.
+  Saved PowerPoint captures are keyed by `export-capture-key.ts`.
+- **Send to Canva** uses one shared team account and sends the export page's checked `.pptx`.
+- **Page shapes**: letter, A4, tabloid and A3 render with `pageFit` on `ScaledSlide`.
+- **Master decks**: admins may add, remove and reorder slides; each save checkpoints the prior state.
+- **Approvals** live on one page, `/approvals`: Brand, Modules, Sign templates, Learning, Logos, Guide photos.
+- **LogoHub** web checks run daily and only flag changes for admin review.
+- **Brand-kit PDFs** share one section model, layout and export control across brands.
+
 ---
 
 ## 5. Frontend structure worth knowing
 
 - `src/lib/deck-store.ts` — `DeckSlide` / `DeckContext` types, autosave, transitions
   (`SlideTransition`), persistence contract. Additive fields only; no persist migration.
-- `src/components/slide/` — `VariantRenderer.tsx` (59 variants), `ScaledSlide.tsx`,
+- `src/components/slide/` — `VariantRenderer.tsx`, `ScaledSlide.tsx`,
   `SlideStage.tsx` (between-slide transitions, reduced-motion gated), `SlideLightbox`,
   `LiveEditOverlay.tsx` (inline markdown editing).
 - Design tokens only: `accent-ramp.ts`, `slide-accent.ts`, `hero-variants.ts`,
@@ -198,24 +247,23 @@ the share viewer shows a locale switcher when `listSharedLocales` returns rows.
 
 ```bash
 bun install
-bun run dev            # vite dev on :8080
-bunx tsgo --noEmit     # TS-only typecheck (not tsc)
-bunx vitest run        # 198 unit tests / 30 files in src/lib/__tests__
-bun run test:e2e:smoke # Playwright route smoke
+bun run dev              # vite dev on :8080
+bunx tsgo --noEmit       # TS-only typecheck (not tsc)
+bunx vitest run          # 559 test files under src
+bun run test:e2e:smoke   # Playwright route smoke (also :studios, :resize-stability)
+bun run verify:exports   # export verification (also :full, :ci, verify:restyle)
+bun run verify:placement # placement checks
+bun run verify:textfit   # text-fit checks
+bun run verify:pixel     # pixel diff of exports
 bun run lint
-bun run build          # production Worker build
+bun run build            # production Worker build
 ```
 
-Maintenance scripts (`scripts/`):
-
-| Script                                                           | Use                                                                                           |
-| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `embed-imported-decks.ts`                                        | re-embed imported decks; `(asset_id, chunk_index)` upsert + trailing-chunk prune (idempotent) |
-| `reparse-imported-decks.ts`                                      | re-run PPTX parser over stored files after parser changes                                     |
-| `gen-taxonomy-seed.ts`, `gen-variants-chunks.ts`                 | seed/derive taxonomy and variant chunks                                                       |
-| `rag-weight-probe.mjs`, `embed-probe.mjs`, `embed-run.mjs`       | retrieval tuning + embedding diagnostics                                                      |
-| `visual-regression-library.mjs`, `verify-classic-logos.mjs`      | snapshot/asset verification                                                                   |
-| `collab-sim.mjs`, `versions-autosave-sim.mjs`, `video-smoke.mjs` | behavioural sims                                                                              |
+`scripts/` holds 135 maintenance scripts. Ones used most this quarter:
+`gen-brand-css.ts` (brand tokens), `model-bakeoff.py` (compare AI models before switching),
+`sjb-translate-es.ts` (regenerates the Bowl Spanish dictionary `sjb-es.json`),
+`sjb-strip-ai-metadata.py` (strips export metadata from Canva downloads before publishing),
+plus the supplied-file splitter scripts described in `scripts/AGENTS.md`.
 
 ---
 
@@ -235,3 +283,82 @@ Maintenance scripts (`scripts/`):
    `ssr.external` in `vite.config.ts`.
 6. Every content route needs its own `head()` with unique title/description/OG.
 7. Seed data belongs in migrations as literal `INSERT`s — not page-load or server-fn seeding.
+8. Hardcoded event facts live only in their registries: `NEXT_EVENT` / `LONDON_VENUE` for NEXT,
+   `SJB_EVENT` (`src/lib/san-juan-bowl.ts`) for the Bowl. Nothing else may repeat dates or venues.
+9. Every html-to-image capture passes `includeQueryParams: true`.
+10. Every London signage file passes `gateOnQa()` before it is written; print copy is outlined vector.
+11. RGB is the house colour space; CMYK is opt-in and never a silent conversion.
+
+---
+
+## 8. Events
+
+- **NEXT 2026 London** (`/events/next/london`): the 54-panel scenic kit, append-only signage
+  revisions, badges, pillars and step-and-repeat. Print vendors always see the revision in force.
+- **Event playbooks** (`src/lib/event-playbooks.ts`): archetypes a new event starts from. Added
+  December 13: kind `stadium-game` (in `HEAVY_PHYSICAL_KINDS`) and the `stadium-bowl-game`
+  archetype with placeholder facts, five phases (Teams announced, Countdown, Game week print,
+  Game day live, Winners and recap), a stadium materials list and modest KPIs.
+- **Event logs** — read before any new city, venue or signage work:
+  `docs/EVENT-LESSONS.md` (61 entries), `docs/EVENT-DECISIONS.md` (56 entries),
+  `docs/SJB-EVENT-PLAYBOOK.md` (19 entries).
+
+### San Juan Bowl
+
+Standalone public presentation with event-only navigation. Staff pages under
+`/events/san-juan-bowl/*` (24 route files): app, assets, badges, billboards, brand-kit (+ designers,
+guide, lettering, logo-basics, single-colour), creator-zone, email-banners, production,
+social, social-calendar, social-sets, sonesta-screen, sponsors, stadium, stadium-policies, tailgate,
+teams (South Alabama, Fresno State), tshirts. Public mirror under `/share/san-juan-bowl/*`
+(16 route files); edit links, credentials, badges and unreleased comps stay staff-only.
+
+- Data lives in 185 `src/lib/sjb-*.ts` registries; rules in `.lovable/rules/san-juan-bowl.md` and
+  `src/components/events/AGENTS.md`. Bowl sections never link to NEXT tools.
+- English / Spanish switch in the shared page header; the Spanish dictionary is generated
+  (`sjb-es.json`, 3,379+ entries) with reviewed overrides in `scripts/sjb-translate-es.ts`.
+- Canva refreshes are manual, strip export metadata before publishing, and keep saved originals.
+- All user-facing attribution reads TransPerfect.
+
+---
+
+## 9. Knowledge and learning
+
+- **Retrieval**: `src/lib/knowledge-scope.ts` is the shared rulebook for every AI surface
+  (`EMBEDDING_MODEL` `google/gemini-embedding-001`, hybrid dense + BM25 with RRF, similarity floor,
+  division filter that also admits global rows). Event knowledge uses
+  `EVENT_KNOWLEDGE_EMBEDDING_MODEL` (`google/gemini-embedding-2`) in `src/lib/event-knowledge.ts`.
+- **Event sync**: `harvestEventKnowledge()` in `event-knowledge.server.ts` gathers the London
+  harvest (panel specs, families, grounds), the lessons and decisions logs, and the Bowl playbook,
+  writes them to `event_venue_knowledge`, and mirrors them into `oracle_knowledge_base`. It runs
+  from **Learn from this event** on `/events/next/knowledge` — it is not automatic.
+- **Last sync: 2026-12-14.** 351 items recorded and indexed. `event_venue_knowledge` went from
+  306 to 383 rows, including the first 19 San Juan entries; `oracle_knowledge_base` from 614 to 691.
+  Two older event rows remain unindexed and were not part of that run. Before this run the stores
+  had last changed in early October, so re-run the sync after each playbook, lessons or decisions edit.
+- **Knowledge screens** share the `KnowledgeTabs` strip (Entries / Ask Oracle / Oracle KB / Sources);
+  `/admin/knowledge-hub` redirects to `/knowledge`.
+- **Learning loop**: edits, approvals, reports, design and number fixes, MCP slide edits, module,
+  print and event decisions log best-effort to `learning_signals`; admins distill them on
+  `/approvals?tab=learning` into `learning_suggestions`; only approved ones become
+  `knowledge_entries` (tag `learned`) or `event_venue_knowledge` (source `learned`).
+- No voice integration anywhere except baked narration in `/demos` videos.
+
+---
+
+## 10. December 2026 Bowl updates
+
+| Date      | Change                                                                                                                                                                                                             |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Dec 12    | Tailgate stage and entry-area final print sets are the only listed versions.                                                                                                                                       |
+| Dec 13    | Spanish version checked across all areas; language switch moved to the shared header.                                                                                                                              |
+| Dec 13    | Supplied VIP exit header (`SJB_VIP_EXIT_HEADER`) added to Tailgate and asset listings.                                                                                                                             |
+| Dec 13    | Playbook expanded from the design sessions (baseline file, repeated style rules, live-file build rules, print production checks, session/build sync, kickoff checklist); `stadium-bowl-game` archetype added.      |
+| Dec 13–14 | In-production socials section (`sjb-in-production-socials.ts`): four after-game slots, player-card placeholders with Square and Story examples.                                                                    |
+| Dec 14    | Champions comps (`sjb-champions-comps.ts`) and MVP comps (`sjb-mvp-comps.ts`): 12 pages each, both teams, Feed / Square / Story, English and Spanish. Marked not for release; Canva links staff-only.              |
+| Dec 14    | Merch Mercado refreshed from the expanded 35-page Canva master (`sjb-merch-prices.ts`): six price lists, 29 item tags. Open item: list variants on pages 31–35 still conflict and must be reconciled before print. |
+| Dec 14    | Six Ways to Have a Great Time (`sjb-six-ways.ts`, section id `six-ways`): four formats, 13 supplied previews under `public/downloads/sjb-six-ways/`; status "Live Canva files · ready for review".                 |
+| Dec 14    | Event knowledge sync run (section 9).                                                                                                                                                                              |
+
+Open before release: placeholder names, scores and stats on the Champions and MVP comps; the
+"SJB MVP" / "SJB 2026" wording on those comps; Six Ways Spanish copy not yet native-reviewed;
+artist approvals for the performer item; the Merch Mercado list conflict above.
