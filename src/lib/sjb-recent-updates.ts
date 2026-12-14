@@ -17,6 +17,7 @@ import { SJB_PLAYER_CARD_TEMPLATES } from "./sjb-team-cards";
 import { SJB_TAILGATE_STAGE_SCENES } from "./sjb-tailgate-stage-final";
 import { SJB_TEAM_TRIFOLD } from "./sjb-team-trifold";
 import { SJB_MERCH_PRICING } from "./sjb-merch-prices";
+import { SJB_SIX_WAYS, SJB_SIX_WAYS_FILES } from "./sjb-six-ways";
 import { SJB_REGISTRATION_CUBE_REVIEWS } from "./sjb-event-signs";
 import { SJB_TEAM_PAGE_HEROES } from "./sjb-team-page-heroes";
 import { SJB_STEP_REPEAT_SCENES } from './sjb-step-repeat-scenes';
@@ -42,6 +43,14 @@ const bowlKitDate = new Date(`${bowlKit.released}T00:00:00Z`).toLocaleDateString
 });
 
 export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
+  { title: 'Socials · Six Ways to Have a Great Time', detail: 'New campaign in four live formats — master graphic, 4:5 and square carousels, and email header bars — each Dark and Light, in English and Spanish. Live Canva files, ready for review.', date: 'Dec 14, 2026', image: SJB_SIX_WAYS_FILES[0]?.url ?? socialPosts.url, link: { to: '/events/san-juan-bowl/social', hash: SJB_SIX_WAYS.id } },
+  {
+    title: "Merch Mercado · Price lists & price tags",
+    detail: "Expanded live Canva master: six price-list variants and 29 item tags, including the souvenir coin. Current pictures and prices updated; list-variant discrepancies remain flagged before print.",
+    date: "Dec 14, 2026",
+    image: SJB_MERCH_PRICING.lists[0]?.image ?? socialPosts.url,
+    link: { to: "/events/san-juan-bowl/tailgate", hash: "merch-mercado" },
+  },
   { title: 'VIP exit header · SALIDA', detail: 'Supplied 16 × 3 ft exit sign added beside the VIP entrance header. Original PDF preserved; separate from the December 12 package.', date: 'Dec 13, 2026', image: SJB_VIP_EXIT_HEADER.image, link: { to: '/events/san-juan-bowl/tailgate', hash: 'vip-entrance' } },
   { title: 'Feather flags · Realistic scenes', detail: 'All three designs as tapered feather flags, side by side at golden hour, midday and blue hour. Supplied artwork at its real proportions, illustrative surroundings, with enlarged viewing and scene downloads.', date: 'Dec 12, 2026', image: SJB_FEATHER_FLAG_SCENES.scenes[0].image, link: { to: '/events/san-juan-bowl/production', hash: 'feather-flag-scenes' } },
   { title: 'Step and repeat · Realistic scenes', detail: 'White and light blue outdoors; yellow and navy in a reception setting. Current square artwork, illustrative surroundings, with enlarged viewing and scene downloads.', date: 'Dec 12, 2026', image: SJB_STEP_REPEAT_SCENES.scenes[0].image, link: { to: '/events/san-juan-bowl/sponsors', hash: 'step-and-repeat-scenes' } },
@@ -65,13 +74,6 @@ export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
     date: "Dec 12, 2026",
     image: SJB_TEAM_TRIFOLD.sheets[0].image,
     link: { to: "/events/san-juan-bowl/teams/south-alabama", hash: "team-trifold" },
-  },
-  {
-    title: "Merch Mercado · Price lists & price tags",
-    detail: "Expanded live Canva master: six price-list variants and 29 item tags, including the souvenir coin. Current pictures and prices updated; list-variant discrepancies remain flagged before print.",
-    date: "Dec 14, 2026",
-    image: SJB_MERCH_PRICING.lists[0]?.image ?? socialPosts.url,
-    link: { to: "/events/san-juan-bowl/tailgate", hash: "merch-mercado" },
   },
   {
     title: "Registration cubes · Blue and yellow diagonal styles released",

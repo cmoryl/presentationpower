@@ -13,7 +13,7 @@ describe("Bowl recent updates bar", () => {
   });
 
   it("shows the newest work first and every card has artwork", () => {
-    expect(SJB_RECENT_UPDATES[0]?.date).toBe("Dec 13, 2026");
+    expect(SJB_RECENT_UPDATES[0]?.date).toBe("Dec 14, 2026");
     const dated = SJB_RECENT_UPDATES.filter((u) => u.date).map((u) => Date.parse(u.date ?? ""));
     expect(dated.length).toBeGreaterThan(3);
     dated.forEach((time, i) => {
@@ -24,6 +24,6 @@ describe("Bowl recent updates bar", () => {
 
   it("lists the December 12 releases", () => {
     const titles = SJB_RECENT_UPDATES.filter((u) => u.date === "Dec 12, 2026").map((u) => u.title).join(" | ");
-    for (const piece of ["Team tri-fold", "Merch Mercado", "Registration cubes", "Tailgate entry areas", "Tailgate stage · Final print files", "Player card templates"]) expect(titles).toContain(piece);
+    for (const piece of ["Team tri-fold", "Registration cubes", "Tailgate entry areas", "Tailgate stage · Final print files", "Player card templates"]) expect(titles).toContain(piece);
   });
 });

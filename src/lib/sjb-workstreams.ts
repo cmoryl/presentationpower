@@ -46,6 +46,7 @@ import { SJB_APPLICATION_REFRESH } from './sjb-application-refresh';
 import { SJB_TEAM_TRIFOLD as TRIFOLD } from './sjb-team-trifold';
 import { SJB_MERCH_PRICING as MERCH, SJB_MERCH_PRICE_COUNT, SJB_MERCH_PRICE_SECTIONS } from './sjb-merch-prices';
 import { SJB_IN_PRODUCTION_SOCIALS } from './sjb-in-production-socials';
+import { SJB_SIX_WAYS, SJB_SIX_WAYS_FILES } from './sjb-six-ways';
 import { SJB_CHAMPIONS_COMPS, SJB_CHAMPIONS_COMPS_META } from './sjb-champions-comps';
 import { SJB_MVP_COMPS, SJB_MVP_COMPS_META } from './sjb-mvp-comps';
 
@@ -53,7 +54,7 @@ export interface SjbWorkstream {
   id: string;
   name: string;
   tier: 1 | 2 | 3;
-  status: "live" | "released" | "in progress" | "in review" | "concept" | "exploratory" | "templates ready" | "templates ready · layered" | "built from designer's file · awaiting TransPerfect's review";
+  status: "live" | "released" | "in progress" | "in review" | "concept" | "exploratory" | "templates ready" | "templates ready · layered" | "built from designer's file · awaiting TransPerfect's review" | "Live Canva files · ready for review";
   /** ISO date, retaining month precision when the design session supplied no day. */
   updated: string;
   liveFile: { label: string; url?: string };
@@ -408,6 +409,15 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     open: ["Full reveal artwork with the supplied team logos remains in production. TransPerfect selected the December 8 full Fresno State Bulldog and South Alabama Jaguars lockup as replacements for the earlier primary marks across Bowl data. The DOG and Jaguar-only originals remain alternates; earlier fs.png and ja.png are legacy sources. No separate school approval is recorded. Saved Canva previews and shirt artwork are not rewritten by these uploads and must be revised through their live design sources.", "Corner style final pick (Wedge vs Wrap).", "Anton sign-off.", "Varsity Print templates and upcoming set plans are available in the signed-in social calendar, following existing scheduled posts only. Dated artwork has not been saved: Canva returned no updated draft preview. The independent working copy remains unmodified; the original masters are untouched."],
   },
   {
+    id: SJB_SIX_WAYS.id, name: SJB_SIX_WAYS.title, tier: 3, status: SJB_SIX_WAYS.status, updated: SJB_SIX_WAYS.updated,
+    liveFile: { label: "Four live Canva files · one per format (links below)" },
+    links: [{ label: "Socials · Six Ways to Have a Great Time", url: "/events/san-juan-bowl/social#six-ways" }, ...SJB_SIX_WAYS.formats.map(format => ({ label: `${format.title} · live Canva file`, url: format.canvaUrl }))],
+    previews: SJB_SIX_WAYS_FILES.map(file => ({ label: `Six Ways · ${file.formatTitle} · ${file.label}`, url: file.url })),
+    specs: [SJB_SIX_WAYS.intro, ...SJB_SIX_WAYS.formats.map(format => `${format.title}: ${format.size} · ${format.count} (${format.detail}).`), ...SJB_SIX_WAYS.items.map(item => `${item.n} ${item.en}${item.enDetail ? ` · ${item.enDetail}` : ""} / ${item.es}${item.esDetail ? ` · ${item.esDetail}` : ""}`), "Email header bar previews are recorded by file name and will be added when the three pictures are supplied."],
+    direction: ["December 14: added the Six Ways campaign from the design sessions as supplied; previews are the supplied JPGs, unchanged, and nothing was redesigned.", "Item 05 is “Plan Your Route”, never “Plan Your Trip”.", "Item 02 shows El Gran Combo and Myke Towers; the existing artist approval requirements still apply before release."],
+    open: [...SJB_SIX_WAYS.open],
+  },
+  {
     id: SJB_IN_PRODUCTION_SOCIALS.id, name: SJB_IN_PRODUCTION_SOCIALS.title, tier: 3, status: "in progress", updated: "2026-12-14",
     liveFile: { label: "Planning section · current template examples shown; post-game source files and artwork to follow" },
     links: [{ label: "Socials · In-production socials", url: "/events/san-juan-bowl/social#in-production-socials" }, { label: "Champions comps · live Canva file", url: SJB_CHAMPIONS_COMPS_META.canvaUrl }, { label: "MVP comps · live Canva file", url: SJB_MVP_COMPS_META.canvaUrl }],
@@ -433,6 +443,6 @@ export const SJB_PRODUCTION_GROUPS = [
   { id: "production-released", title: "Released · Ready for production", workstreams: ["hotel-elevators"] },
   { id: "production-signage", title: "Signs, stage & transport", workstreams: ["tailgate-dimensions", "halftime-on-field-screens", "pennant-banners", "feather-flags", "bus-wraps"] },
   { id: "print-materials", title: "Print materials & team tri-fold", workstreams: ["team-trifold", "gift-certificate", "merch-mercado-pricing", "application-template-refresh"] },
-  { id: "production-campaigns", title: "Campaigns & screens", workstreams: ["tagline", "screen-loops", "app-backgrounds", "sonesta-screen", "home-hero-grounds", "teams", "in-production-socials"] },
+  { id: "production-campaigns", title: "Campaigns & screens", workstreams: ["tagline", "screen-loops", "app-backgrounds", "sonesta-screen", "home-hero-grounds", "teams", "six-ways", "in-production-socials"] },
   { id: "production-identity", title: "Core identity", workstreams: ["logo-one-sheet", "bowl-icon"] },
 ] as const;

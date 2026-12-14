@@ -72,6 +72,7 @@ describe("Bowl design-session governance", () => {
       ["bowl-icon", 1, "exploratory"],
       ["gift-certificate", 3, "live"],
       ["social-varsity-print", 3, "templates ready \u00b7 layered"],
+      ["six-ways", 3, "Live Canva files · ready for review"],
       ["in-production-socials", 3, "in progress"],
     ]);
   });

@@ -1,3 +1,4 @@
+import { SJB_SIX_WAYS, SJB_SIX_WAYS_FILES } from './sjb-six-ways';
 import { SJB_TAILGATE_ENTRY_FINAL, SJB_TAILGATE_ENTRY_FINAL_PIECES, SJB_TAILGATE_ENTRY_SUPERSEDED_PATHS, SJB_VIP_EXIT_HEADER } from './sjb-tailgate-entry-final';
 import { SJB_STEP_REPEAT_SCENES } from './sjb-step-repeat-scenes';
 import { SJB_FEATHER_FLAG_SCENES } from './sjb-feather-flag-scenes';
@@ -67,7 +68,7 @@ export function inferBowlArea(text: string): SjbAssetArea {
   if (/stadium|field-paint/.test(t)) return 'Stadium';
   if (/gift|print|flyer|poster|napkin/.test(t)) return 'Print';
   if (/sign|flag|bus|hotel|lanyard/.test(t)) return 'Signage';
-  if (/social|calendar|sequence|set[2-6]|varsity|team-announce|canva/.test(t)) return 'Socials';
+  if (/social|calendar|sequence|set[2-6]|varsity|team-announce|canva|six-?ways/.test(t)) return 'Socials';
   if (/logo|lettering|brand|mark|lockup|illustrator/.test(t)) return 'Brand';
   return 'Event materials';
 }
@@ -194,6 +195,8 @@ for (const [path, pointer] of Object.entries(pointers)) if (/sjb-event-signs-tai
 for (const [path, pointer] of Object.entries(pointers)) if (/sjb-merch-mart-prices/.test(path)) add(pointer.url, { status: 'Retired' });
 // Merch Mercado price lists and tag sheet (Dec 12): public previews of the live Canva file, listed under Tailgate, Print and Apparel.
 for (const m of [...SJB_MERCH_PRICING.lists, SJB_MERCH_PRICING.tags]) add(m.image, { id: m.id, title: `Merch Mercado · ${m.label}`, area: 'Tailgate', areas: ['Tailgate', 'Print', 'Apparel'], kind: 'artwork', status: 'Current', language: 'Bilingual', sizeLabel: `${m.width} × ${m.height} px preview · ${m.size}`, formats: ['jpg'], sourceLiveFile: `Live Canva file · ${SJB_MERCH_PRICING.canva.url}`, updated: SJB_MERCH_PRICING.updated, preview: m.image, file: m.file, registered: true, public: true });
+// Six Ways campaign (Dec 14): supplied previews of the four live Canva files, public and listed (ready for review, shown in each title's note); the Canva edit links stay signed-in only.
+for (const f of SJB_SIX_WAYS_FILES) add(f.url, { id: `six-ways:${f.file}`, title: `Six Ways · ${f.formatTitle} · ${f.label}`, area: 'Socials', areas: f.formatId === 'six-ways-email-bars' ? ['Socials', 'Email'] : ['Socials'], kind: 'artwork', status: 'Current', language: f.lang === 'es' ? 'ES' : 'EN', sizeLabel: `${f.width} × ${f.height} px preview · ${f.size}`, formats: ['jpg'], sourceLiveFile: `Live Canva file · ${f.formatTitle} (signed-in staff)`, updated: SJB_SIX_WAYS.updated, preview: f.url, file: f.file, registered: true, public: true });
 for (const original of sjbMasterAssets()) {
   const prior = rows.get(original.url);
   add(original.url, { id: original.id, title: original.label, area: inferBowlArea(`${original.group} ${original.label}`), status: prior?.status !== 'Unlabeled' && prior?.status ? prior.status : classifyBowlAsset(`${original.group} ${original.label} ${original.note}`), public: true, registered: true, original, preview: original.preview, file: original.file, kind: /reference|construction/i.test(original.group) ? 'reference' : /\.ai$|\.psd$|\.zip$/i.test(original.file) ? 'live source' : 'artwork', sourceLiveFile: prior?.sourceLiveFile ?? original.source, language: language(`${original.label} ${original.file}`) });

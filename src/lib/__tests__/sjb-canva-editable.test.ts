@@ -4,7 +4,7 @@ import { sjbCanvaEditable } from '../sjb-canva-editable';
 import { sjbIllustratorMaster } from '../sjb-illustrator-masters';
 describe('public editable Canva exports', () => {
   it('gives every public Canva link a downloadable PowerPoint and PDF', () => {
-    const canva = SJB_PUBLIC_DESIGNER_FILES.flatMap(f => f.files).filter(l => l.kind === 'canva');
+    const canva = SJB_PUBLIC_DESIGNER_FILES.flatMap(f => f.files).filter(l => l.kind === 'canva' && !/\/view$/.test(l.url)); // view-only links (Merch Mercado) carry no editable export
     expect(canva.length).toBeGreaterThan(30);
     const missing = canva.filter(l => { const ex = sjbCanvaEditable(l.url); return !ex?.pptx?.endsWith('.pptx') || !ex?.pdf?.endsWith('.pdf'); }).map(l => l.url);
     expect(missing).toEqual([]);

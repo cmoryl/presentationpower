@@ -1,7 +1,7 @@
 import { forwardRef, type HTMLAttributes } from "react";
 
 export interface SjbArtworkStatusProps extends HTMLAttributes<HTMLSpanElement> {
-  status: "saved" | "draft" | "live" | "released" | "in progress" | "in review" | "concept" | "exploratory" | "demo" | "future" | "templates ready" | "templates ready · layered" | "built from designer's file · awaiting TransPerfect's review";
+  status: "saved" | "draft" | "live" | "released" | "in progress" | "in review" | "concept" | "exploratory" | "demo" | "future" | "templates ready" | "templates ready · layered" | "built from designer's file · awaiting TransPerfect's review" | "Live Canva files · ready for review";
 }
 
 const labels: Record<SjbArtworkStatusProps["status"], string> = {
@@ -10,6 +10,7 @@ const labels: Record<SjbArtworkStatusProps["status"], string> = {
   "in progress": "In progress · Not for release", "in review": "In review · Not for release", concept: "Concept · Not approved",
   exploratory: "Exploratory", demo: "Demo reference", future: "Future reference", "templates ready": "Templates ready", "templates ready · layered": "Templates ready · layered",
   "built from designer's file · awaiting TransPerfect's review": "Built from designer's file · awaiting TransPerfect's review",
+  "Live Canva files · ready for review": "Live Canva files · ready for review",
 };
 
 export const SjbArtworkStatus = forwardRef<HTMLSpanElement, SjbArtworkStatusProps>(
