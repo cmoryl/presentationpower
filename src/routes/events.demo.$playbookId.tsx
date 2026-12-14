@@ -41,6 +41,8 @@ import { AssetPreviewCard } from "@/components/campaigns/AssetPreviewCard";
 import { ForkPresetButton } from "@/components/campaigns/ForkPresetButton";
 import { CustomizeCampaignButton } from "@/components/campaigns/CustomizeCampaignButton";
 import { CollateralGrid } from "@/components/campaigns/CollateralGrid";
+import { ProductionPlan } from "@/components/events/ProductionPlan";
+import { PRODUCTION_RECIPES_BY_PLAYBOOK } from "@/lib/event-production-recipes";
 import { PlaybookGallery } from "@/components/events/PlaybookGallery";
 import type { CollateralContext } from "@/components/events/CollateralArtwork";
 import { getDivisionLogos } from "@/lib/division-logos";
@@ -489,6 +491,20 @@ function PlaybookDemoView() {
           <CollateralGrid items={getExpandedCollateral(playbook)} artworkCtx={artworkCtx} />
         </div>
       </section>
+
+      {/* Lead times and layout recipes, where a past season has been measured */}
+      {PRODUCTION_RECIPES_BY_PLAYBOOK[authored.id] && playbook.facts.startDate ? (
+        <section id="production-plan">
+          <SectionHead
+            eyebrow="Production plan"
+            title="Lead times and layout recipes"
+            desc="When each piece should start and lock, who builds it, and the steps and checks to follow."
+          />
+          <div className="mt-4">
+            <ProductionPlan gameDay={playbook.facts.startDate} />
+          </div>
+        </section>
+      ) : null}
 
       {/* KPI targets */}
       <section>

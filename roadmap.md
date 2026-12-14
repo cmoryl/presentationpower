@@ -975,3 +975,9 @@
 - [x] New Socials section with the six items, four format cards, supplied previews and downloads; Canva edit links for signed-in staff only.
 - [x] Listed in the production register, Master Assets / Socials strip, designer sources (staff) and recent updates; Spanish wording added.
 - [x] Email header bar previews: the three supplied pictures are saved and shown in the card and listings.
+
+## Next-year production readiness · December 14
+- [x] Measure this year's build record per group of pieces (first/last change, working days, changes, corrections).
+- [x] Layout recipes, who-builds judgement and a dated lead-time planner on the Stadium bowl game starting plan; playbook entry and benchmark note.
+- [ ] Record designer hours and printer turnaround per piece — needs next event's data.
+- [ ] Timed trial: brief → editable design → approved print file on three pieces — needs a brief and a reviewer.

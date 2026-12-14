@@ -301,7 +301,7 @@ plus the supplied-file splitter scripts described in `scripts/AGENTS.md`.
   Game day live, Winners and recap), a stadium materials list and modest KPIs.
 - **Event logs** — read before any new city, venue or signage work:
   `docs/EVENT-LESSONS.md` (61 entries), `docs/EVENT-DECISIONS.md` (56 entries),
-  `docs/SJB-EVENT-PLAYBOOK.md` (19 entries).
+  `docs/SJB-EVENT-PLAYBOOK.md` (20 entries).
 
 ### San Juan Bowl
 
