@@ -25,7 +25,13 @@ import { SJB_PERFORMER_FRAME_LOOKS } from '@/lib/sjb-performer-frames';
 import { SjbMobileTicketBanner } from './SjbMobileTicketBanner';
 import { SJB_SELECTED_BILLBOARDS, selectedBillboardArtwork } from '@/lib/sjb-selected-billboards';
 import { SJB_CHAMPIONS_COMPS, SJB_CHAMPIONS_COMPS_META } from '@/lib/sjb-champions-comps';
+import { SJB_MVP_COMPS, SJB_MVP_COMPS_META } from '@/lib/sjb-mvp-comps';
 import { SJB_IN_PRODUCTION_PLAYER_CARD_EXAMPLES, SJB_IN_PRODUCTION_SOCIALS } from '@/lib/sjb-in-production-socials';
+const COMP_GROUPS = [
+  { block: SJB_IN_PRODUCTION_SOCIALS.champions, comps: SJB_CHAMPIONS_COMPS, canvaUrl: SJB_CHAMPIONS_COMPS_META.canvaUrl },
+  { block: SJB_IN_PRODUCTION_SOCIALS.mvp, comps: SJB_MVP_COMPS, canvaUrl: SJB_MVP_COMPS_META.canvaUrl },
+] as const;
+
 export function SocialAreaPage() {
   const share = useSjbShare(); const user = useSessionUser();
   const [language, setLanguage] = useState<'en' | 'es'>('en');
@@ -53,21 +59,21 @@ export function SocialAreaPage() {
     section.id === SJB_IN_PRODUCTION_SOCIALS.id ? <div>
       <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">{SJB_IN_PRODUCTION_SOCIALS.note}</p>
       <ul className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{SJB_IN_PRODUCTION_SOCIALS.items.map(item => <li key={item.id} className="flex min-h-44 flex-col rounded-md border border-border bg-card p-4"><Badge variant="outline" className="self-start">In progress</Badge><h3 className="mt-4 text-base font-semibold">{item.title}</h3><p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{item.detail}</p><p className="mt-4 border-t border-border pt-3 text-xs font-medium text-muted-foreground">{'anchor' in item ? <a href={`#${item.anchor}`} className="text-foreground underline underline-offset-4">{item.anchorLabel}</a> : 'Preview to follow'}</p></li>)}</ul>
-      <section id={SJB_IN_PRODUCTION_SOCIALS.champions.id} aria-labelledby={`${SJB_IN_PRODUCTION_SOCIALS.champions.id}-title`} className="mt-8 scroll-mt-32 border-t border-border pt-6">
-        <div className="flex flex-wrap items-center gap-2"><h3 id={`${SJB_IN_PRODUCTION_SOCIALS.champions.id}-title`} className="text-xl font-semibold">{SJB_IN_PRODUCTION_SOCIALS.champions.title}</h3><Badge variant="outline">Not for release</Badge></div>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{SJB_IN_PRODUCTION_SOCIALS.champions.note}</p>
-        {user && !share && <Button asChild variant="link" size="sm" className="mt-1 px-0"><a href={SJB_CHAMPIONS_COMPS_META.canvaUrl} target="_blank" rel="noopener noreferrer">Live Canva file</a></Button>}
-        <ul className="mt-5 grid gap-4 xl:grid-cols-2">{SJB_IN_PRODUCTION_SOCIALS.champions.items.map(item => <li key={item.id} className="min-w-0 rounded-md border border-border bg-card p-4">
+      {COMP_GROUPS.map(group => <section key={group.block.id} id={group.block.id} aria-labelledby={`${group.block.id}-title`} className="mt-8 scroll-mt-32 border-t border-border pt-6">
+        <div className="flex flex-wrap items-center gap-2"><h3 id={`${group.block.id}-title`} className="text-xl font-semibold">{group.block.title}</h3><Badge variant="outline">Not for release</Badge></div>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{group.block.note}</p>
+        {user && !share && <Button asChild variant="link" size="sm" className="mt-1 px-0"><a href={group.canvaUrl} target="_blank" rel="noopener noreferrer">Live Canva file</a></Button>}
+        <ul className="mt-5 grid gap-4 xl:grid-cols-2">{group.block.items.map(item => <li key={item.id} className="min-w-0 rounded-md border border-border bg-card p-4">
           <h4 className="text-base font-semibold">{item.title}</h4>
           {[language, language === 'en' ? 'es' : 'en'].map(lang => <div key={lang} className="mt-4 border-t border-border pt-4">
             <p className="text-sm font-medium">{lang === 'en' ? 'English' : 'Español'}</p>
-            <div className="mt-3 grid grid-cols-3 items-start gap-3">{SJB_CHAMPIONS_COMPS.filter(comp => comp.teamId === item.id && comp.lang === lang).map(comp => <figure key={comp.id} className="min-w-0">
+            <div className="mt-3 grid grid-cols-3 items-start gap-3">{group.comps.filter(comp => comp.teamId === item.id && comp.lang === lang).map(comp => <figure key={comp.id} className="min-w-0">
               <a href={comp.image} target="_blank" rel="noopener noreferrer" aria-label={`Open ${item.title} ${comp.format} ${lang === 'en' ? 'English' : 'Spanish'} comp`} className="block bg-muted p-1 focus-visible:outline-2 focus-visible:outline-ring"><img src={comp.preview} alt={`${item.title} · ${comp.format} ${comp.ratio} · ${lang === 'en' ? 'English' : 'Spanish'} comp`} width={comp.width} height={comp.height} loading="lazy" className="h-auto w-full object-contain" /></a>
               <figcaption className="mt-2 text-xs"><span className="block font-medium">{comp.format} · {comp.ratio}</span><span className="text-muted-foreground">{comp.width} × {comp.height}</span></figcaption>
             </figure>)}</div>
           </div>)}
         </li>)}</ul>
-      </section>
+      </section>)}
       <section id={SJB_IN_PRODUCTION_SOCIALS.playerCards.id} aria-labelledby={`${SJB_IN_PRODUCTION_SOCIALS.playerCards.id}-title`} className="mt-8 scroll-mt-32 border-t border-border pt-6">
         <h3 id={`${SJB_IN_PRODUCTION_SOCIALS.playerCards.id}-title`} className="text-xl font-semibold">{SJB_IN_PRODUCTION_SOCIALS.playerCards.title}</h3>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{SJB_IN_PRODUCTION_SOCIALS.playerCards.note}</p>

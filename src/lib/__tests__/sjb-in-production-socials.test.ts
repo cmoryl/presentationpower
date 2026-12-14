@@ -4,6 +4,7 @@ import { SJB_SOCIAL_AREA_SECTIONS } from "../sjb-social-area";
 import { SJB_PRODUCTION_GROUPS, SJB_WORKSTREAMS } from "../sjb-workstreams";
 import { SJB_EVENT } from "../san-juan-bowl";
 import { SJB_CHAMPIONS_COMPS, SJB_CHAMPIONS_COMPS_META } from "../sjb-champions-comps";
+import { SJB_MVP_COMPS, SJB_MVP_COMPS_META } from "../sjb-mvp-comps";
 
 describe("Bowl in-production socials", () => {
   it("adds the post-game planning section to Socials and the Production register", () => {
@@ -60,5 +61,21 @@ describe("Bowl in-production socials", () => {
     expect(new Set(SJB_CHAMPIONS_COMPS.map((comp) => comp.image)).size).toBe(12);
     expect(SJB_CHAMPIONS_COMPS.every((comp) => comp.file.endsWith(`-${comp.lang}-${comp.width}x${comp.height}.png`))).toBe(true);
     expect(SJB_IN_PRODUCTION_SOCIALS.champions.note).toContain("not for release");
+  });
+
+  it("lists the 12 MVP comps from the live Canva file: both teams, three sizes, English and Spanish, South Alabama first", () => {
+    expect(SJB_MVP_COMPS).toHaveLength(12);
+    expect(SJB_MVP_COMPS_META.pages).toBe(12);
+    expect(SJB_MVP_COMPS.slice(0, 6).every((comp) => comp.teamId === "south-alabama")).toBe(true);
+    expect(SJB_MVP_COMPS.slice(6).every((comp) => comp.teamId === "fresno-state")).toBe(true);
+    for (const teamId of ["south-alabama", "fresno-state"]) for (const lang of ["en", "es"]) {
+      expect(SJB_MVP_COMPS.filter((comp) => comp.teamId === teamId && comp.lang === lang).map((comp) => [comp.format, comp.width, comp.height])).toEqual([
+        ["Feed", 1080, 1350], ["Square", 1080, 1080], ["Story", 1080, 1920],
+      ]);
+    }
+    expect(new Set([...SJB_MVP_COMPS, ...SJB_CHAMPIONS_COMPS].map((comp) => comp.image)).size).toBe(24);
+    expect(SJB_IN_PRODUCTION_SOCIALS.mvp.note).toContain("not for release");
+    expect(SJB_IN_PRODUCTION_SOCIALS.items.find((item) => item.id === "standout-players")).toMatchObject({ anchor: SJB_MVP_COMPS_META.id });
+    expect(SJB_WORKSTREAMS.find((work) => work.id === SJB_IN_PRODUCTION_SOCIALS.id)?.links?.map((link) => link.url)).toContain(SJB_MVP_COMPS_META.canvaUrl);
   });
 });

@@ -10,7 +10,7 @@ export const SJB_IN_PRODUCTION_SOCIALS = {
   items: [
     { id: "final-score", title: "Final score & result", detail: "Confirmed score, outcome and approved post-game artwork." },
     { id: "champions", title: "Champions", detail: "Winning-team creative, with the approved result and team artwork.", anchor: "in-production-champions", anchorLabel: "12 comps shown below" },
-    { id: "standout-players", title: "MVP & standout players", detail: "Confirmed player recognition, names and verified statistics." },
+    { id: "standout-players", title: "MVP & standout players", detail: "Confirmed player recognition, names and verified statistics.", anchor: "in-production-mvp", anchorLabel: "12 comps shown below" },
     { id: "recap-thanks", title: "Recap & thank-you", detail: "Game highlights, event recap and closing thank-you creative." },
   ],
   champions: {
@@ -20,6 +20,15 @@ export const SJB_IN_PRODUCTION_SOCIALS = {
     items: [
       { id: "south-alabama", title: `${SJB_EVENT.away.name} champions` },
       { id: "fresno-state", title: `${SJB_EVENT.home.name} champions` },
+    ],
+  },
+  mvp: {
+    id: "in-production-mvp",
+    title: "MVP comps",
+    note: "Game MVP comps for a player from either team in Feed 4:5, Square 1:1 and Story 9:16, in English and Spanish. Player name, number, position, score and statistics are placeholders until the MVP is confirmed. Comps only — not a selection and not for release.",
+    items: [
+      { id: "south-alabama", title: `${SJB_EVENT.away.name} MVP` },
+      { id: "fresno-state", title: `${SJB_EVENT.home.name} MVP` },
     ],
   },
   playerCards: {
