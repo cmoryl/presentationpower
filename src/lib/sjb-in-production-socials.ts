@@ -9,10 +9,19 @@ export const SJB_IN_PRODUCTION_SOCIALS = {
   note: "No post-game results or artwork are published yet. These planned content slots will be updated with confirmed information and approved English and Spanish files after the game.",
   items: [
     { id: "final-score", title: "Final score & result", detail: "Confirmed score, outcome and approved post-game artwork." },
-    { id: "champions", title: "Champions", detail: "Winning-team creative, with the approved result and team artwork." },
+    { id: "champions", title: "Champions", detail: "Winning-team creative, with the approved result and team artwork.", anchor: "in-production-champions", anchorLabel: "12 comps shown below" },
     { id: "standout-players", title: "MVP & standout players", detail: "Confirmed player recognition, names and verified statistics." },
     { id: "recap-thanks", title: "Recap & thank-you", detail: "Game highlights, event recap and closing thank-you creative." },
   ],
+  champions: {
+    id: "in-production-champions",
+    title: "Champions comps",
+    note: "Comps for both possible outcomes in Feed 4:5, Square 1:1 and Story 9:16, in English and Spanish. Scores read XX until the result is confirmed. Comps only — not a result and not for release.",
+    items: [
+      { id: "south-alabama", title: `${SJB_EVENT.away.name} champions` },
+      { id: "fresno-state", title: `${SJB_EVENT.home.name} champions` },
+    ],
+  },
   playerCards: {
     id: "in-production-player-cards",
     title: "Player cards",
