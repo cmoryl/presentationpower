@@ -22,7 +22,7 @@ export function SjbMerchMercado({ className = '' }: SjbMerchMercadoProps) {
     <ProductionVisuals visuals={MP.lists.map(list => ({ label: list.label, image: list.image, source: `Canva page ${list.page} · ${list.size} · English + Spanish`, download: list.file, downloadLabel: 'JPG preview' }))} />
 
     <h3 className="mt-8 text-lg font-semibold">Item price tags · Etiquetas de precio</h3>
-    <ProductionVisuals layout="wide" visuals={[{ label: MP.tags.label, image: MP.tags.image, source: `Canva pages 5–${MP.canva.pages} · ${MP.tags.size} · Contact sheet of every tag; Visor and Mesh Bag are pages ${MP.newTagPages}`, download: MP.tags.file, downloadLabel: 'JPG contact sheet' }]} />
+    <ProductionVisuals layout="wide" visuals={[{ label: MP.tags.label, image: MP.tags.image, source: MP.tagSource, download: MP.tags.file, downloadLabel: 'JPG contact sheet' }]} />
 
     <h3 className="mt-10 text-lg font-semibold">Prices · Precios <span className="font-normal text-muted-foreground">· USD · {SJB_MERCH_PRICE_COUNT} items</span></h3>
     <div className="mt-4 gap-5 md:columns-2">{SJB_MERCH_PRICE_SECTIONS.map(section => <table key={section.id} className="sjb-merch-table mb-5 w-full break-inside-avoid border-collapse overflow-hidden rounded-md text-left text-sm">

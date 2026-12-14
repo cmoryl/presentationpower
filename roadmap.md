@@ -1,3 +1,9 @@
+## Merch Mercado live Canva refresh · December 14
+- [x] Identify both same-title files; use the expanded 35-page master with the added souvenir coin as directed.
+- [x] Match current prices to page 1 and individual tags; flag conflicting earlier list variants without changing Canva artwork.
+- [x] Refresh six unchanged sign previews/downloads, the 29-tag sheet, public source link, designer sources and production record across existing galleries.
+- [x] Verify shared desktop/phone images, Spanish wording, actual image download and 24 focused registry tests; preview build OK.
+
 ## Bowl realistic final-shirt examples · December 12
 - [x] Generate studio and hanging navy cotton blanks and composite the final Illustrator artboard unchanged, preserving transparent white ink and lettering; store both in private comp storage.
 - [x] Add a prominent admin-only Realistic shirt examples section before Merch Mart and a separate review workstream; keep original design approval and private earlier comps unchanged.

@@ -6,6 +6,7 @@ import { SJB_TAILGATE_STAGE_FINAL, SJB_TAILGATE_STAGE_FINAL_PIECES, SJB_TAILGATE
 import { sjbCanvaDesignId, sjbCanvaEditable } from './sjb-canva-editable';
 import { sjbIllustratorMaster } from './sjb-illustrator-masters';
 import { SJB_WORKSTREAMS } from './sjb-workstreams';
+import { SJB_MERCH_PRICING as MERCH } from './sjb-merch-prices';
 import { SJB_STAGE_ILLUSTRATOR_SETS } from './sjb-stage-illustrator';
 import { SJB_TAILGATE_DESIGNED } from './sjb-tailgate-designed';
 import { SJB_VIP_HEADER, SJB_ENTRANCE_REFERENCES } from './sjb-entrances';
@@ -59,6 +60,7 @@ const teamDesignerFile = (team: 'home' | 'away'): SjbDesignerFile => {
   };
 };
 const SJB_DESIGNER_FILE_SOURCES: readonly SjbDesignerFile[] = [
+  { id: MERCH.id, title: MERCH.title, area: 'Print & event materials', state: 'Live Canva · saved previews', updated: MERCH.updated, image: MERCH.lists[0]?.image, note: `${MERCH.style} ${MERCH.rules[2]}`, files: [{ label: 'Live Canva file · Public view', url: MERCH.canva.url, kind: 'canva' }, ...[...MERCH.lists, MERCH.tags].map(file => ({ label: `${file.label} · RGB JPG preview`, url: file.image, kind: 'source' as const }))] },
   ...SJB_STEP_REPEAT_SCENES.scenes.map(scene => ({ id: `step-repeat-scene-${scene.id}`, title: `Step and repeat scene · ${scene.label}`, area: 'Print & event materials' as const, state: 'Visualisation only · Not for print', updated: SJB_STEP_REPEAT_SCENES.updated, image: scene.image, note: SJB_STEP_REPEAT_SCENES.note, files: [{ label: 'Scene JPG · Visualisation only', url: scene.image, kind: 'source' as const }] })),
   ...SJB_FEATHER_FLAG_SCENES.scenes.map(scene => ({ id: `feather-flag-scene-${scene.id}`, title: `Feather flag scene · ${scene.label}`, area: 'Print & event materials' as const, state: 'Visualisation only · Not for print', updated: SJB_FEATHER_FLAG_SCENES.updated, image: scene.image, note: SJB_FEATHER_FLAG_SCENES.note, files: [{ label: 'Scene JPG · Visualisation only', url: scene.image, kind: 'source' as const }] })),
   ...SJB_STEP_REPEAT_OPTIONS.flatMap(option => option.colours.map(colour => ({

@@ -82,8 +82,8 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
       MERCH.style,
       `${SJB_MERCH_PRICE_COUNT} items in USD across ${SJB_MERCH_PRICE_SECTIONS.length} sections (${SJB_MERCH_PRICE_SECTIONS.map(s => `${s.en} / ${s.es}`).join('; ')}); the price table reads the single price data file.`,
     ],
-    direction: [`December 12: done and updated. ${MERCH.rules.slice(0, 3).join(' ')}`, MERCH.rules[3], 'The live Canva link is a public view link shown to everyone, share pages included.'],
-    open: [],
+    direction: [...MERCH.rules, 'The live Canva link is a public view link shown to everyone, share pages included.'],
+    open: ['Reconcile the saved list variants on Canva pages 31–35 with page 1 and the individual tags before print release; artwork is retained unchanged.'],
   },
   {
     id: 'matchup-tee-photographic-comps', name: 'Matchup tee · Realistic garment examples', tier: 3, status: 'in review', updated: '2026-12-12', adminOnly: true,

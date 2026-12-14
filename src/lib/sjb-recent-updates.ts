@@ -68,8 +68,8 @@ export const SJB_RECENT_UPDATES: SjbRecentUpdate[] = [
   },
   {
     title: "Merch Mercado · Price lists & price tags",
-    detail: "Bilingual tag-style price lists and item price tags with the live Canva file. The older table-style sheet is no longer listed.",
-    date: "Dec 12, 2026",
+    detail: "Expanded live Canva master: six price-list variants and 29 item tags, including the souvenir coin. Current pictures and prices updated; list-variant discrepancies remain flagged before print.",
+    date: "Dec 14, 2026",
     image: SJB_MERCH_PRICING.lists[0]?.image ?? socialPosts.url,
     link: { to: "/events/san-juan-bowl/tailgate", hash: "merch-mercado" },
   },
