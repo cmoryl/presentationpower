@@ -45,6 +45,7 @@ import { SJB_TAILGATE_SUPERSEDED_NOTE } from "./sjb-tailgate-live-layouts";
 import { SJB_APPLICATION_REFRESH } from './sjb-application-refresh';
 import { SJB_TEAM_TRIFOLD as TRIFOLD } from './sjb-team-trifold';
 import { SJB_MERCH_PRICING as MERCH, SJB_MERCH_PRICE_COUNT, SJB_MERCH_PRICE_SECTIONS } from './sjb-merch-prices';
+import { SJB_IN_PRODUCTION_SOCIALS } from './sjb-in-production-socials';
 
 export interface SjbWorkstream {
   id: string;
@@ -404,6 +405,14 @@ export const SJB_WORKSTREAMS: readonly SjbWorkstream[] = [
     ],
     open: ["Full reveal artwork with the supplied team logos remains in production. TransPerfect selected the December 8 full Fresno State Bulldog and South Alabama Jaguars lockup as replacements for the earlier primary marks across Bowl data. The DOG and Jaguar-only originals remain alternates; earlier fs.png and ja.png are legacy sources. No separate school approval is recorded. Saved Canva previews and shirt artwork are not rewritten by these uploads and must be revised through their live design sources.", "Corner style final pick (Wedge vs Wrap).", "Anton sign-off.", "Varsity Print templates and upcoming set plans are available in the signed-in social calendar, following existing scheduled posts only. Dated artwork has not been saved: Canva returned no updated draft preview. The independent working copy remains unmodified; the original masters are untouched."],
   },
+  {
+    id: SJB_IN_PRODUCTION_SOCIALS.id, name: SJB_IN_PRODUCTION_SOCIALS.title, tier: 3, status: "in progress", updated: "2026-12-14",
+    liveFile: { label: "Planning section · live source files and artwork to follow" },
+    links: [{ label: "Socials · In-production socials", url: "/events/san-juan-bowl/social#in-production-socials" }],
+    specs: [...SJB_IN_PRODUCTION_SOCIALS.items.map(item => `${item.title}: ${item.detail}`), "English and Spanish versions are planned for every post-game piece."],
+    direction: ["December 14: added a shared planning area for post-game marketing; no result, winner, player statistic or artwork has been invented or published.", "Add confirmed post-game information only after the game; preserve English and Spanish versions and existing approval rules."],
+    open: ["Confirmed final score, outcome, player recognition and verified statistics.", "Designer artwork and live source files for each planned post-game piece.", "Release approval before any post-game creative moves to Ready to post."],
+  },
 ];
 
 /** Notes kept for the record whose instruction a later decision replaced; shown apart from current direction. */
@@ -421,6 +430,6 @@ export const SJB_PRODUCTION_GROUPS = [
   { id: "production-released", title: "Released · Ready for production", workstreams: ["hotel-elevators"] },
   { id: "production-signage", title: "Signs, stage & transport", workstreams: ["tailgate-dimensions", "halftime-on-field-screens", "pennant-banners", "feather-flags", "bus-wraps"] },
   { id: "print-materials", title: "Print materials & team tri-fold", workstreams: ["team-trifold", "gift-certificate", "merch-mercado-pricing", "application-template-refresh"] },
-  { id: "production-campaigns", title: "Campaigns & screens", workstreams: ["tagline", "screen-loops", "app-backgrounds", "sonesta-screen", "home-hero-grounds", "teams"] },
+  { id: "production-campaigns", title: "Campaigns & screens", workstreams: ["tagline", "screen-loops", "app-backgrounds", "sonesta-screen", "home-hero-grounds", "teams", "in-production-socials"] },
   { id: "production-identity", title: "Core identity", workstreams: ["logo-one-sheet", "bowl-icon"] },
 ] as const;

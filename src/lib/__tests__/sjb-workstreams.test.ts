@@ -72,6 +72,7 @@ describe("Bowl design-session governance", () => {
       ["bowl-icon", 1, "exploratory"],
       ["gift-certificate", 3, "live"],
       ["social-varsity-print", 3, "templates ready \u00b7 layered"],
+      ["in-production-socials", 3, "in progress"],
     ]);
   });
   it("releases only the approved supplied matchup file to ordinary Production readers", () => {
