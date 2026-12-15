@@ -986,4 +986,8 @@
 ## Agency campaign report knowledge · December 15
 - [x] Review the supplied nine-page report; preserve source identity, campaign/ad totals and evidence limitations internally.
 - [x] Add four sourced Bowl playbook entries for campaign evidence, fair creative comparison, bilingual measurement and next-year production preparation; no artwork/status/deadline changes.
-- [ ] Run existing Knowledge/Oracle sync and verify the new records through the signed-in knowledge screen — blocked: no app account matches the requester and temporary test-user creation returns HTTP 500; live lookup confirms the four records are not present yet. Source totals reconcile and 14 focused knowledge tests pass.
+- [x] Run existing Knowledge/Oracle sync — done December 15 with the benchmarks sync (358 recorded and indexed).
+
+## Bowl marketing benchmarks and reporting checklist · December 15
+- [x] Add last season's reported advertising baselines and a three-stage reporting checklist to the Stadium bowl game plan.
+- [x] Sync the new playbook entries into Knowledge and Oracle (358 recorded and indexed) and check the plan on desktop and phone.

@@ -43,6 +43,8 @@ import { CustomizeCampaignButton } from "@/components/campaigns/CustomizeCampaig
 import { CollateralGrid } from "@/components/campaigns/CollateralGrid";
 import { ProductionPlan } from "@/components/events/ProductionPlan";
 import { PRODUCTION_RECIPES_BY_PLAYBOOK } from "@/lib/event-production-recipes";
+import { MarketingBenchmarks } from "@/components/events/MarketingBenchmarks";
+import { MARKETING_BENCHMARKS_BY_PLAYBOOK } from "@/lib/event-marketing-benchmarks";
 import { PlaybookGallery } from "@/components/events/PlaybookGallery";
 import type { CollateralContext } from "@/components/events/CollateralArtwork";
 import { getDivisionLogos } from "@/lib/division-logos";
@@ -502,6 +504,20 @@ function PlaybookDemoView() {
           />
           <div className="mt-4">
             <ProductionPlan gameDay={playbook.facts.startDate} />
+          </div>
+        </section>
+      ) : null}
+
+      {/* Marketing benchmarks and reporting checklist, where a past campaign was reported */}
+      {MARKETING_BENCHMARKS_BY_PLAYBOOK[authored.id] ? (
+        <section id="marketing-benchmarks">
+          <SectionHead
+            eyebrow="Marketing plan"
+            title="Advertising benchmarks and reporting checklist"
+            desc="Last season's reported advertising results as the baseline to measure against, and what to ask the agency for before, during and after the campaign."
+          />
+          <div className="mt-4">
+            <MarketingBenchmarks benchmarks={MARKETING_BENCHMARKS_BY_PLAYBOOK[authored.id] ?? []} />
           </div>
         </section>
       ) : null}

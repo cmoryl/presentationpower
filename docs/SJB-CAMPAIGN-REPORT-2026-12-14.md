@@ -60,3 +60,7 @@ These are planning recommendations from a limited snapshot, not new approvals, m
 ## Knowledge integration
 
 Four sourced entries in `docs/SJB-EVENT-PLAYBOOK.md` carry the metrics, artist-versus-matchup interpretation, bilingual/format limitations and production implications through the existing event knowledge sync and Oracle mirror. Existing Bowl artwork, register statuses, routes and deadline values are unchanged.
+
+## Benchmarks and reporting checklist (added December 15)
+
+The reported totals now feed next year's stadium plan as baselines in `src/lib/event-marketing-benchmarks.ts`, shown on the Stadium bowl game plan under "Advertising benchmarks and reporting checklist". Baselines: Awareness $0.60 CPM and 0.14% link CTR; Sales LPV $0.14 per landing page view ($0.132–$0.152 by ad group), 1.89% link CTR, 79.9% click-to-page, $2.13 CPM. They are a starting point, not agency-agreed targets; sales, language, size, reach/frequency and whole-campaign baselines remain to be set from next year's first full report. The plan uses generic labels and does not repeat Bowl dates, venue, team or artist names.
