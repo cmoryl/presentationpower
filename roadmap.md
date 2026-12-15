@@ -982,3 +982,8 @@
 - [x] Replace the active-days formula with realistic brief/design/approval/final-file deadlines, vendor-specific allowances, parallel Spanish work and Friday-adjusted weekend dates; next year's actual game date still to confirm.
 - [ ] Record designer hours and printer turnaround per piece — needs next event's data.
 - [ ] Timed trial: brief → editable design → approved print file on three pieces — needs a brief and a reviewer.
+
+## Agency campaign report knowledge · December 15
+- [x] Review the supplied nine-page report; preserve source identity, campaign/ad totals and evidence limitations internally.
+- [x] Add four sourced Bowl playbook entries for campaign evidence, fair creative comparison, bilingual measurement and next-year production preparation; no artwork/status/deadline changes.
+- [ ] Run existing Knowledge/Oracle sync and verify the new records through the signed-in knowledge screen — blocked: no app account matches the requester and temporary test-user creation returns HTTP 500; live lookup confirms the four records are not present yet. Source totals reconcile and 14 focused knowledge tests pass.

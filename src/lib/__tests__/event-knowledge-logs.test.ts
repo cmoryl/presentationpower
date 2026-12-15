@@ -19,7 +19,7 @@ describe("Event logs reach the knowledge sync", () => {
   });
   it("carries the Bowl playbook with a rule in every entry", () => {
     const playbook = parseEventLessons(read("SJB-EVENT-PLAYBOOK.md"));
-    expect(playbook.length).toBe(21);
+    expect(playbook.length).toBe(25);
     for (const entry of playbook) expect(entry.rule, entry.title).not.toBe("");
     expect(playbook.map((e) => e.title)).toContain("Playbook: what to collect at kickoff");
   });
