@@ -1,40 +1,78 @@
 import { describe, expect, it } from "vitest";
 import {
-  LOCK_DAYS_BEFORE,
+  PRODUCTION_MILESTONES,
   PRODUCTION_RECIPES_BY_PLAYBOOK,
   STADIUM_PRODUCTION_RECIPES,
+  productionMilestones,
   productionSchedule,
-  recommendedOffsets,
 } from "@/lib/event-production-recipes";
 import { SJB_EVENT } from "@/lib/san-juan-bowl";
 
 const byId = (id: string) => STADIUM_PRODUCTION_RECIPES.find((r) => r.id === id)!;
 
 describe("stadium production recipes", () => {
-  it("locks print 14 days out, digital 7 and live templates 3", () => {
-    expect(LOCK_DAYS_BEFORE).toEqual({ print: 14, digital: 7, live: 3 });
+  it("allows realistic production time for the pieces with different vendor needs", () => {
+    expect(productionMilestones(byId("signage-flags-vehicles")).lockDaysBefore).toBe(42);
+    expect(productionMilestones(byId("tailgate-print")).lockDaysBefore).toBe(35);
+    expect(productionMilestones(byId("shirts")).lockDaysBefore).toBe(56);
+    expect(productionMilestones(byId("handouts")).lockDaysBefore).toBe(21);
+    expect(productionMilestones(byId("screens")).lockDaysBefore).toBe(14);
+    expect(productionMilestones(byId("after-game")).lockDaysBefore).toBe(14);
   });
 
-  it("starts at twice this year's working days before the lock, never under two weeks", () => {
-    // Signage: 16 working days, print → 14 + 32.
-    expect(recommendedOffsets(byId("signage-flags-vehicles"))).toEqual({ startDaysBefore: 46, lockDaysBefore: 14 });
-    // Tri-fold: 3 working days, print → 14 + 14 floor.
-    expect(recommendedOffsets(byId("handouts"))).toEqual({ startDaysBefore: 28, lockDaysBefore: 14 });
-    // After-game: live → 3 + 14, against 2 days this year.
-    expect(recommendedOffsets(byId("after-game"))).toEqual({ startDaysBefore: 17, lockDaysBefore: 3 });
+  it("briefs the identity first and locks it before dependent design work", () => {
+    const identity = productionMilestones(byId("logo-brand-guide"));
+    const social = productionMilestones(byId("social-looks-calendar"));
+    const signage = productionMilestones(byId("signage-flags-vehicles"));
+    expect(identity.lockDaysBefore).toBe(112);
+    expect(identity.briefDaysBefore).toBeGreaterThan(social.briefDaysBefore);
+    expect(identity.lockDaysBefore).toBeGreaterThan(social.startDaysBefore);
+    expect(identity.lockDaysBefore).toBeGreaterThan(signage.startDaysBefore);
+  });
+
+  it("runs Spanish with the main design work and prepares game-night templates two weeks ahead", () => {
+    expect(productionMilestones(byId("second-language")).startDaysBefore).toBe(84);
+    expect(productionMilestones(byId("after-game"))).toMatchObject({
+      briefDaysBefore: 56,
+      startDaysBefore: 42,
+      approvalDaysBefore: 21,
+      lockDaysBefore: 14,
+    });
+  });
+
+  it("orders every group brief, design start, approval and final files", () => {
+    expect(Object.keys(PRODUCTION_MILESTONES).sort()).toEqual(STADIUM_PRODUCTION_RECIPES.map((r) => r.id).sort());
+    for (const r of STADIUM_PRODUCTION_RECIPES) {
+      const m = productionMilestones(r);
+      expect(m.briefDaysBefore, r.id).toBeGreaterThanOrEqual(m.startDaysBefore);
+      expect(m.startDaysBefore, r.id).toBeGreaterThan(m.approvalDaysBefore);
+      expect(m.approvalDaysBefore, r.id).toBeGreaterThan(m.lockDaysBefore);
+      expect(m.note.length, r.id).toBeGreaterThan(20);
+    }
   });
 
   it("locks every piece no later than it was last changed this year", () => {
     for (const r of STADIUM_PRODUCTION_RECIPES)
-      expect(recommendedOffsets(r).lockDaysBefore, r.id).toBeGreaterThanOrEqual(r.measured.lastChangeDaysBefore);
+      expect(productionMilestones(r).lockDaysBefore, r.id).toBeGreaterThanOrEqual(r.measured.lastChangeDaysBefore);
   });
 
-  it("dates the plan back from game day, earliest start first", () => {
+  it("dates all four milestones back from game day, earliest brief first", () => {
     const plan = productionSchedule("2030-01-01");
-    expect(plan[0]!.recipe.id).toBe("signage-flags-vehicles");
-    expect(plan[0]!.start).toBe("2029-11-16");
-    expect(plan[0]!.lock).toBe("2029-12-18");
-    expect(plan.every((p) => p.start < p.lock)).toBe(true);
+    expect(plan[0]!.recipe.id).toBe("logo-brand-guide");
+    expect(plan[0]).toMatchObject({
+      brief: "2029-07-05",
+      start: "2029-07-17",
+      approval: "2029-08-28",
+      lock: "2029-09-11",
+    });
+    expect(plan.every((p) => p.brief <= p.start && p.start < p.approval && p.approval < p.lock)).toBe(true);
+  });
+
+  it("moves weekend deadlines to the previous Friday", () => {
+    const plan = productionSchedule("2030-01-06");
+    const afterGame = plan.find((p) => p.recipe.id === "after-game")!;
+    expect(afterGame.start).toBe("2029-11-23");
+    expect(afterGame.lock).toBe("2029-12-21");
   });
 
   it("gives every recipe inputs, steps and checks, and belongs to the stadium playbook", () => {

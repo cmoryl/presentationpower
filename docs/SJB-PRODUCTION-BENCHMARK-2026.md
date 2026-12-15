@@ -42,14 +42,38 @@ Measured 2026-12-14 from the build's change history (617 Bowl changes on 31 work
 - Spanish started 11 days out and after-game templates 2 days out. Both must move earlier.
 - Merchandise prices changed two days out and lists and tags disagreed: one price table must feed both.
 
-## Proposal for next year (not a measurement)
+## Practical deadlines for next year (planning allowances, not measurements)
 
-Lock print 14 days out (confirm with each printer), digital 7 days out and game-day templates
-3 days out. Start each piece early enough to fit twice this year's working days before its lock,
-never less than two weeks. The dated plan is computed by `productionSchedule(gameDay)` and shown
-on the Stadium bowl game starting plan under "Lead times and layout recipes".
+The earlier proposal — twice the recorded active days plus a blanket two-week print lock — was
+replaced on 2026-12-15. Active build days are not elapsed project time: they exclude briefing,
+review waits, designer hours, proofing and vendor production. Each group now has four explicit
+milestones and a stated dependency. Two design/review rounds and contingency are included.
 
-## Still to do before these are honest lead times
+| Group | Brief by | Design starts | Approval by | Final files by |
+| --- | ---: | ---: | ---: | ---: |
+| Logo, brand guide and brand kit | 26 weeks | 24 weeks | 18 weeks | 16 weeks |
+| Social looks, frames and calendar | 17 weeks + 1 day | 15 weeks | 10 weeks | 8 weeks |
+| Team pages, matchup sets and player cards | 90 days | 12 weeks | 4 weeks | 2 weeks |
+| Digital billboards and ad sizes | 12 weeks | 10 weeks | 5 weeks | 4 weeks |
+| Tailgate stage and entry-area print | 17 weeks + 1 day | 14 weeks | 7 weeks | 5 weeks |
+| Signage, flags, bus windows and containers | 17 weeks + 1 day | 15 weeks | 8 weeks | 6 weeks |
+| Credentials and badges | 10 weeks | 8 weeks | 5 weeks | 4 weeks |
+| Merchandise price lists and tags | 8 weeks | 6 weeks | 4 weeks | 3 weeks |
+| Shirts | 17 weeks + 1 day | 15 weeks | 10 weeks | 8 weeks |
+| On-field and hotel screens | 8 weeks | 6 weeks | 3 weeks | 2 weeks |
+| Roster tri-fold and handouts | 8 weeks | 6 weeks | 4 weeks | 3 weeks |
+| Spanish version | 90 days | 12 weeks | 4 weeks | 3 weeks |
+| Winners, MVP and recap socials | 8 weeks | 6 weeks | 3 weeks | 2 weeks |
+
+All figures count back from game day. The code keeps exact day offsets where they do not divide
+into whole weeks. Weekend deadlines move to the previous Friday; local holidays and earlier vendor
+or media-owner deadlines win. Spanish is produced alongside English, not as a final-week translation
+pass. Team templates are approved before rosters arrive; final names, numbers and statistics still
+require supplied facts. Printer, garment and media-owner turnarounds remain assumptions until those
+vendors confirm their cutoffs. The dated example is computed by `productionSchedule(gameDay)` and
+shown on the Stadium bowl game starting plan under "Realistic deadlines and layout recipes".
+
+## Still to do before these become measured lead times
 
 1. Record designer hours and printer turnaround per piece during the next event.
 2. Run a trial brief → editable design → approved print file on three pieces (one print, one

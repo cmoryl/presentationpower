@@ -492,13 +492,13 @@ function PlaybookDemoView() {
         </div>
       </section>
 
-      {/* Lead times and layout recipes, where a past season has been measured */}
+      {/* Realistic deadlines and layout recipes, where a past season has been measured */}
       {PRODUCTION_RECIPES_BY_PLAYBOOK[authored.id] && playbook.facts.startDate ? (
         <section id="production-plan">
           <SectionHead
             eyebrow="Production plan"
-            title="Lead times and layout recipes"
-            desc="When each piece should start and lock, who builds it, and the steps and checks to follow."
+            title="Realistic deadlines and layout recipes"
+            desc="Briefing, design, approval and final-file deadlines for each group, plus who builds it and the checks to follow."
           />
           <div className="mt-4">
             <ProductionPlan gameDay={playbook.facts.startDate} />

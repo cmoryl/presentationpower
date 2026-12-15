@@ -979,5 +979,6 @@
 ## Next-year production readiness · December 14
 - [x] Measure this year's build record per group of pieces (first/last change, working days, changes, corrections).
 - [x] Layout recipes, who-builds judgement and a dated lead-time planner on the Stadium bowl game starting plan; playbook entry and benchmark note.
+- [x] Replace the active-days formula with realistic brief/design/approval/final-file deadlines, vendor-specific allowances, parallel Spanish work and Friday-adjusted weekend dates; next year's actual game date still to confirm.
 - [ ] Record designer hours and printer turnaround per piece — needs next event's data.
 - [ ] Timed trial: brief → editable design → approved print file on three pieces — needs a brief and a reviewer.

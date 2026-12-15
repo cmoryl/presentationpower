@@ -6,9 +6,11 @@
 // were corrections. It is build-side activity only — designer hours and
 // printer turnaround were not recorded. `aiRole` is a judgement from that
 // record, not a controlled trial. Everything derived from these numbers
-// (start and lock days) is a planning proposal and is labelled as such.
+// (the milestone offsets) is a planning proposal and is labelled as such.
 //
-// Offsets are relative to game day so no event's date is repeated here.
+// Offsets are relative to game day so no event's date is repeated here. Deadlines
+// use calendar offsets for planning, then move weekend dates to the previous
+// Friday. Local holidays and earlier vendor/media-owner deadlines still win.
 
 export type AiRole = "ai-builds" | "ai-drafts" | "designer-leads";
 
@@ -19,15 +21,6 @@ export const AI_ROLE_LABEL: Record<AiRole, string> = {
 };
 
 export type RecipeOutput = "print" | "digital" | "live";
-
-/** Days before game day by which each kind of output must be locked. Proposal. */
-export const LOCK_DAYS_BEFORE: Record<RecipeOutput, number> = {
-  // Printer turnaround was not recorded this year: confirm with each vendor.
-  print: 14,
-  digital: 7,
-  // Templates for results posted on the day; only the result is filled in live.
-  live: 3,
-};
 
 export type ProductionRecipe = {
   id: string;
@@ -238,28 +231,145 @@ export const STADIUM_PRODUCTION_RECIPES: ProductionRecipe[] = [
   },
 ];
 
+export type ProductionMilestones = {
+  /** Brief, source files, dimensions and decision-makers due. */
+  briefDaysBefore: number;
+  /** Design/layout work starts; later roster fills may continue from approved templates. */
+  startDaysBefore: number;
+  /** Design and language approval complete; only production checking remains. */
+  approvalDaysBefore: number;
+  /** Final files delivered to the vendor, media owner or live-publishing library. */
+  lockDaysBefore: number;
+  /** The practical dependency or allowance behind this group's dates. */
+  note: string;
+};
+
 /**
- * Proposal, not a measurement: lock by the output's lock day, and start early
- * enough to fit twice this year's working days (never less than two weeks).
+ * Practical planning deadlines, not measured vendor promises. They deliberately
+ * replace the earlier "twice last season's active days" formula: elapsed build
+ * activity did not include briefing, review waits, designer hours or vendors.
+ * Two design/review rounds and contingency are included in these windows.
  */
-export function recommendedOffsets(recipe: ProductionRecipe) {
-  const lock = LOCK_DAYS_BEFORE[recipe.output];
-  const start = lock + Math.max(14, recipe.measured.activeDays * 2);
-  return { startDaysBefore: start, lockDaysBefore: lock };
+export const PRODUCTION_MILESTONES: Record<string, ProductionMilestones> = {
+  "logo-brand-guide": {
+    briefDaysBefore: 180,
+    startDaysBefore: 168,
+    approvalDaysBefore: 126,
+    lockDaysBefore: 112,
+    note: "Establish the identity and usage rules before campaign, signage or merchandise layouts depend on them.",
+  },
+  "social-looks-calendar": {
+    briefDaysBefore: 120,
+    startDaysBefore: 105,
+    approvalDaysBefore: 70,
+    lockDaysBefore: 56,
+    note: "Approve the campaign system eight weeks out, then produce scheduled posts from approved templates rather than redesigning each post.",
+  },
+  "team-pages-player-cards": {
+    briefDaysBefore: 90,
+    startDaysBefore: 84,
+    approvalDaysBefore: 28,
+    lockDaysBefore: 14,
+    note: "Approve templates before rosters arrive; fill only supplied facts. Final content assumes confirmed rosters by four weeks out, with factual updates handled without redesign.",
+  },
+  billboards: {
+    briefDaysBefore: 84,
+    startDaysBefore: 70,
+    approvalDaysBefore: 35,
+    lockDaysBefore: 28,
+    note: "Four-week delivery buffer covers size adaptations, language checks and media-owner deadlines; an earlier media booking deadline wins.",
+  },
+  "tailgate-print": {
+    briefDaysBefore: 120,
+    startDaysBefore: 98,
+    approvalDaysBefore: 49,
+    lockDaysBefore: 35,
+    note: "Five-week file deadline allows a physical proof, corrections and large-format production; confirm the printer's actual cutoff at kickoff.",
+  },
+  "signage-flags-vehicles": {
+    briefDaysBefore: 120,
+    startDaysBefore: 105,
+    approvalDaysBefore: 56,
+    lockDaysBefore: 42,
+    note: "The largest print family gets six weeks after final files for proofs, fabrication, delivery and installation planning; earlier vendor deadlines win.",
+  },
+  credentials: {
+    briefDaysBefore: 70,
+    startDaysBefore: 56,
+    approvalDaysBefore: 35,
+    lockDaysBefore: 28,
+    note: "Access zones and quantities must be settled before approval; four weeks remain for the proof, print and fulfilment list.",
+  },
+  "merch-signs": {
+    briefDaysBefore: 56,
+    startDaysBefore: 42,
+    approvalDaysBefore: 28,
+    lockDaysBefore: 21,
+    note: "Prices and product names freeze at approval; one source updates every list and tag, with three weeks for proofing and printing.",
+  },
+  shirts: {
+    briefDaysBefore: 120,
+    startDaysBefore: 105,
+    approvalDaysBefore: 70,
+    lockDaysBefore: 56,
+    note: "Eight-week final-file deadline allows garment sampling, team-mark clearance, production and delivery; confirm the garment vendor's schedule.",
+  },
+  screens: {
+    briefDaysBefore: 56,
+    startDaysBefore: 42,
+    approvalDaysBefore: 21,
+    lockDaysBefore: 14,
+    note: "Two-week delivery leaves time for venue playback checks and file corrections without delaying live content updates.",
+  },
+  handouts: {
+    briefDaysBefore: 56,
+    startDaysBefore: 42,
+    approvalDaysBefore: 28,
+    lockDaysBefore: 21,
+    note: "Templates can be built early, but names and statistics wait for supplied facts; three weeks cover a folded proof and print run.",
+  },
+  "second-language": {
+    briefDaysBefore: 90,
+    startDaysBefore: 84,
+    approvalDaysBefore: 28,
+    lockDaysBefore: 21,
+    note: "Spanish develops alongside English, not after it; book the native reviewer before approval and allow three weeks for final page and artwork checks.",
+  },
+  "after-game": {
+    briefDaysBefore: 56,
+    startDaysBefore: 42,
+    approvalDaysBefore: 21,
+    lockDaysBefore: 14,
+    note: "Both outcomes, MVP and recap templates are approved two weeks ahead; game night supplies only the confirmed result, names and photos.",
+  },
+};
+
+export function productionMilestones(recipe: ProductionRecipe) {
+  const milestones = PRODUCTION_MILESTONES[recipe.id];
+  if (!milestones) throw new Error(`Missing production milestones for ${recipe.id}`);
+  return milestones;
 }
 
 const shift = (iso: string, daysBefore: number) => {
   const d = new Date(`${iso}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() - daysBefore);
+  while (d.getUTCDay() === 0 || d.getUTCDay() === 6) d.setUTCDate(d.getUTCDate() - 1);
   return d.toISOString().slice(0, 10);
 };
 
-/** Dated plan for a game day, earliest start first. */
+/** Dated plan for a game day, earliest brief first. */
 export function productionSchedule(gameDay: string) {
   return STADIUM_PRODUCTION_RECIPES.map((recipe) => {
-    const o = recommendedOffsets(recipe);
-    return { recipe, ...o, start: shift(gameDay, o.startDaysBefore), lock: shift(gameDay, o.lockDaysBefore) };
-  }).sort((a, b) => b.startDaysBefore - a.startDaysBefore);
+    const milestones = productionMilestones(recipe);
+    return {
+      recipe,
+      ...milestones,
+      brief: shift(gameDay, milestones.briefDaysBefore),
+      start: shift(gameDay, milestones.startDaysBefore),
+      approval: shift(gameDay, milestones.approvalDaysBefore),
+      lock: shift(gameDay, milestones.lockDaysBefore),
+    };
+  }).sort((a, b) => b.briefDaysBefore - a.briefDaysBefore);
 }
 
 export const PRODUCTION_RECIPES_BY_PLAYBOOK: Record<string, ProductionRecipe[]> = {

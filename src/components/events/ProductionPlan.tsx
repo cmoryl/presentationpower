@@ -24,13 +24,20 @@ export function ProductionPlan({ gameDay }: { gameDay: string }) {
   const plan = productionSchedule(gameDay);
   return (
     <div className="space-y-4">
-      <p className="max-w-3xl text-sm text-black/60">
-        Measured figures are from last season's build record ({PRODUCTION_BENCHMARK_SOURCE.basis.toLowerCase()}).
-        Start and lock dates are a proposal worked back from {fmt(gameDay)}. Not measured:{" "}
-        {PRODUCTION_BENCHMARK_SOURCE.notMeasured.join("; ")}.
-      </p>
+      <div className="max-w-4xl space-y-2 text-sm text-black/60">
+        <p>
+          Practical deadlines worked back from {fmt(gameDay)}: briefing, design, two review rounds,
+          approval and delivery are planned separately. Weekend deadlines move to the previous Friday;
+          local holidays and earlier vendor or media-owner cutoffs still win.
+        </p>
+        <p>
+          This example calendar is a planning proposal, not a measured vendor promise. Last season's
+          figures come from the build record ({PRODUCTION_BENCHMARK_SOURCE.basis.toLowerCase()}). Not measured:{" "}
+          {PRODUCTION_BENCHMARK_SOURCE.notMeasured.join("; ")}.
+        </p>
+      </div>
       <ul className="grid items-start gap-3 lg:grid-cols-2">
-        {plan.map(({ recipe: r, start, lock, startDaysBefore, lockDaysBefore }) => (
+        {plan.map(({ recipe: r, brief, start, approval, lock, briefDaysBefore, startDaysBefore, approvalDaysBefore, lockDaysBefore, note }) => (
           <li key={r.id} className="rounded-2xl border border-black/10 bg-white/85 p-4">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
               <h3 className="text-base font-semibold text-[#03002C]">{r.piece}</h3>
@@ -38,19 +45,22 @@ export function ProductionPlan({ gameDay }: { gameDay: string }) {
                 {OUTPUT_LABEL[r.output]}
               </span>
             </div>
-            <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-              <div>
-                <dt className="text-xs uppercase tracking-widest text-black/50">Start by</dt>
-                <dd className="font-semibold text-[#03002C]">
-                  {fmt(start)} <span className="font-normal text-black/55">· {startDaysBefore} days out</span>
-                </dd>
-              </div>
-              <div>
-                <dt className="text-xs uppercase tracking-widest text-black/50">Lock by</dt>
-                <dd className="font-semibold text-[#03002C]">
-                  {fmt(lock)} <span className="font-normal text-black/55">· {lockDaysBefore} days out</span>
-                </dd>
-              </div>
+            <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
+              {(
+                [
+                  ["Brief by", brief, briefDaysBefore],
+                  ["Design starts", start, startDaysBefore],
+                  ["Approval by", approval, approvalDaysBefore],
+                  ["Final files by", lock, lockDaysBefore],
+                ] as const
+              ).map(([label, date, days]) => (
+                <div key={label}>
+                  <dt className="text-xs uppercase tracking-widest text-black/50">{label}</dt>
+                  <dd className="font-semibold text-[#03002C]">{fmt(date)}</dd>
+                  <dd className="text-xs font-normal text-black/55">Target · {days} days out</dd>
+                </div>
+              ))}
+              <div className="col-span-2 rounded-lg bg-black/[0.035] p-3 text-black/70">{note}</div>
               <div className="col-span-2">
                 <dt className="text-xs uppercase tracking-widest text-black/50">Last season</dt>
                 <dd className="text-black/70">
