@@ -991,3 +991,7 @@
 ## Bowl marketing benchmarks and reporting checklist · December 15
 - [x] Add last season's reported advertising baselines and a three-stage reporting checklist to the Stadium bowl game plan.
 - [x] Sync the new playbook entries into Knowledge and Oracle (358 recorded and indexed) and check the plan on desktop and phone.
+
+## Bowl measurement pilot brief · December 14
+- [x] Draft pilot campaign brief (tracking, language split, ticket-sale measurement) in Files, using the plan's benchmarks and checklist.
+- [ ] Confirm offer, budget and who runs it — waiting on the owner's answers; nothing set up or spent.
